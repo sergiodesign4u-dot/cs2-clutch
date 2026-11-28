@@ -8047,3 +8047,19 @@ The state token named `--color-focus` in the pack is `--line-focus` here: a ring
 - Writing the 51 states' new names now: the published screens would wear names `kit.css` does not draw until step 8.
 - Raising the column rules' weight instead of moving them (Q2): the order would stay wrong for the next component that sets a margin.
 - Translating the screens' blocks onto roles while moving them: a change of look with no decision, and the theme question belongs to step 7.
+
+## D-270. Step 6's three open questions answered; step 7 opens
+
+**Date:** 2026-11-28. **Stage:** 08, after step 6. **Decided by:** the founder, on the hub's "Open for you, before step 7" (`design/kit/overview.html`, "Step 6, the reconcile"): "Q1–Q3 как рекомендуешь" (Q1 to Q3 as you recommend).
+
+**Decided.**
+1. **Q1.** The twelve deletions of D-269 Q4 stand. On the frozen `design/kit/kit.html` those demos draw their default form or nothing, and no form returns to the system only for the showcase.
+2. **Q2.** The File picker stays in the backlog (`design/kit/docs/backlog.md`, row 1) until stage 12, which colours node 0.10. Its block on `kit.html` keeps running 103px past a 360 window: the one sideways scroll on the stand's 80 pages, a known break of the "no sideways scroll" rule, named in the backlog's row and on the hub rather than fixed.
+3. **Q3.** `--nav-w` and `.page:has(> #sidebar)`, the design pipeline's two rules, stay in `design/system/layout.css` while the screens carry the stand's panel, until stage 13 (handoff), which decides what of the panel a product build keeps.
+
+**Rejected.**
+- Bringing the deleted forms back for a whole `kit.html`: the system would hold forms only a frozen showcase wears, which is what D-269 Q4 deleted them for.
+- Carrying the File picker into the system now: a form control from one grey page, which no coloured screen asks for (D-260).
+- Hiding the File picker block on `kit.html` at 360: the showcase is frozen, and hiding the break would unname it.
+
+**Next.** Step 7, the stress test of the second theme. For this project the second theme is light (D-258: `:root` and `[data-theme="dark"]` hold the product's dark, `[data-theme="light"]` the pairs), so the pack's "dark theme" step walks the light one.
