@@ -47,8 +47,35 @@
 </section>
 
 <section class="kt-sec" id="review7">
-  <h2>Step 7, the light theme as a stress test: for review</h2>
-  <p>The second theme here is light (<code>D-258</code>), so the step walks the light one. <b>Nothing is changed yet</b>: below are what the walk found and seven questions. The source of truth is <code>design/kit/docs/tokens-audit.md</code>, "Stress test of the second theme (step 7)".</p>
+  <h2>Step 7, the light theme as a stress test: accepted and carried out</h2>
+  <p>The second theme here is light (<code>D-258</code>), so the step walks the light one. <b>Accepted</b> on 28 November 2026: "как рекомендуешь" (as you recommend) to Q1 to Q7, <code>D-271</code>. What was done and measured is first; the lists and the seven questions stand under it as they were put. The source of truth is <code>design/kit/docs/tokens-audit.md</code>, "Stress test of the second theme (step 7)".</p>
+  <h3>Carried out</h3>
+  <ul class="kt-list">
+    <li><b>Q1, hover and press.</b> Light <code>--bg-hover</code> is <code>--color-paper-2</code>, <code>--bg-active</code> <code>--color-paper-3</code>, both values the kit had: a tab under the pointer on the page now shows 232,234,244 on 242,243,249, the press a step past it.</li>
+    <li><b>Q2, the light pairs.</b> <code>--text-fail</code>, <code>--text-risk-extreme</code> and <code>--bg-error</code> take the deep red <code>--text-error</code> reads in light; on the red the Badge's bad form reads a new role, <code>--text-on-error</code>, white in light.</li>
+    <li><b>Q3, the escapees.</b> The refusal's words read <code>--text-fail</code>, Copied reads <code>--text-match</code> on a new <code>--bg-match-wash</code>, the Daily ladder's clock a new <code>--text-time</code>. In the dark theme two colours move, as named: the refusal's pink (255,130,151 to 255,143,163) and Copied's green (123,232,160 to 51,204,102).</li>
+    <li><b>Q4, a word on a plate that stays dark.</b> The Footer's captions, the Case head's line and its link read their on-plate roles; the Account head's Steam link reads the theme's ink; the ruler of How this case works keeps a dark plate through <code>--case-how-ruler-under</code>, and the violet light beside its prose takes a light pair, <code>--color-mode-light-paper</code>.</li>
+    <li><b>Q5, the stand's pages.</b> <code>kit.html</code>'s own style reads roles and its phone frames carry the theme; its nineteen samples of the screens' own blocks stay dark in both themes until step 8 takes those blocks onto roles (Q6). The panel's muted words are <code>#8682A8</code> on the stand only.</li>
+    <li><b>Q6 and Q7</b> wait for step 8, as decided. <b>Contrast in both themes</b> is written beside 33 roles in <code>tokens.css</code>, in <code>DESIGN.md</code>, "Two themes: the contrast of every role", and live on <a href="color.html">the colour page</a>.</li>
+  </ul>
+  <h3>Measured after</h3>
+  <ul class="kt-list">
+    <li><b>The walk again</b>, 80 pages in both themes at 1440 and 375, 320 loads, no error: text that fails only in light from 630 runs in 85 places to 214 in 42, and the panel's 702 to 0. What is left is in "Open for you" below or withdrawn on verification.</li>
+    <li><b>The dark theme, element for element</b> against the walk before the change: only the named moved: the refusal's pink wherever a refusal stands, Copied's green and the stand panel's muted words. The ruler's plate moved from a colour to a layer and draws the same.</li>
+    <li><b>Snapshots</b>: 252 checked; the 17 whose state the step changed were shot again (Copied and Not copied, the refusals on the Field and the Sign-in block, the Footer's counters, the hovers and presses of the Tabs, the Segmented control and a menu option), and all 252 then match.</li>
+    <li><b>Two instruments.</b> Codex, read only on <code>gpt-5.6-terra</code>, read the diff: no dark value moved but the two named, every new role and token in both themes, no new primitive read, no syntax error. It missed one break Claude found on screen: the ruler's plate written as a colour in a layer that may only hold a picture, which dropped the ruler's whole background; fixed before the measures above.</li>
+  </ul>
+  <h3>Corrected while carrying it out</h3>
+  <ul class="kt-list">
+    <li><b>P2</b> was not the Proof fields: the component and the product's Proof block wear the on-plate forms; this stand's demo of the round's values did not. The demo and its code sample now do.</li>
+    <li><b>P3</b> was not the Money strip: the stand's own rule on bare <code>code</code> reached its hash. The strip now says the hash inherits its ink.</li>
+    <li><b>S2</b> was misread as captions over dark scenes: the grey under them is the drop shadow of the card above. The depth roles kept their dark value in light, and a navy shadow on paper draws a grey halo. Put to you below.</li>
+  </ul>
+  <h3>Open for you, before step 8</h3>
+  <ul class="kt-list">
+    <li><b>Q8. Shadows in light.</b> All 17 depth roles keep their dark value in light; on paper the navy drops draw grey halos under cards (the stand's captions under them fall to 2.0 to 4.2:1, and every card looks heavier than in dark). Recommended: the 8 drops under a surface (<code>--depth-card</code>, <code>-card-hover</code>, <code>-shell</code>, <code>-fair</code>, <code>-plate-deep</code>, <code>-mode-card</code>, <code>-avatar</code>, <code>-menu</code>) take a light pair at about a third of their alpha, same offsets and blur; the 9 drops under art and the glows keep theirs, since they ground an object or carry colour. Dark does not move.</li>
+    <li><b>Q9. The Item card's facts on a rarity wash.</b> Found by the second walk: the keys and values of the facts ("On sale") stand on the tier's pale wash at the card's foot and read 3.9:1 in light. The wash is the tier at 42 % rising from the foot (<code>item-card.css</code>, D-241). Recommended: a component token for that share, 42 % in dark as now and about 25 % in light, so the facts hold 4.5:1; the words stay as they are. Dark does not move.</li>
+  </ul>
   <h3>How it was measured</h3>
   <ul class="kt-list">
     <li><b>The walk.</b> All 80 pages of the stand, <code>kit.html</code> and <code>shell.html</code> among them, in both themes at 1440 and at a 375 window: 320 loads, no script error, no failed request.</li>
@@ -346,7 +373,7 @@
     <li><b>Step 4, done</b> (<code>D-262</code>): these foundation pages and the founder's first review on screen, its answers in <code>design/kit/docs/tokens-audit.md</code>, "Review of the foundations".</li>
     <li><b>Step 5, done</b> (<code>D-268</code>): the components in rounds, atoms, then molecules, then organisms; each with its file, its states in both themes and its page, added to this panel in the group of its level. Round 0, the Button, is the reference (D-263); round 1, the other 21 atoms, is accepted (D-264); round 2, the 23 molecules, is accepted (D-265), three of them atoms since; round 3a, the Rare mark, the Field, the Account head and the 18 organisms that hold no organism, is accepted (D-266); round 3b, the five organisms that hold one, is accepted (D-267). Measured on the system before the close: <code>shell.html</code> differs only in the screen column's margins, <code>kit.html</code> matches on 37 of its 60 component blocks and the rest wait for the rename map and the screens' blocks.</li>
     <li><b>Step 6, done</b> (<code>D-269</code>): the three lists, your answers, and the work: the screens' blocks in <code>design/system/screens/</code>, the column in <code>layout.css</code>, the rename map measured on the 51 states, the deletions, <code>backlog.md</code>, the second census. <a href="kit.html">kit.html</a> and <a href="shell.html">shell.html</a> load the system's <code>index.css</code>, measured once.</li>
-    <li><b>Step 7, for review</b>: the light theme walked on all 80 pages of the stand in both themes, what breaks and seven questions under "Step 7, the light theme". Nothing changed yet.</li>
+    <li><b>Step 7, carried out</b> (<code>D-271</code>): the light theme's fixes, measured again on the 80 pages in both themes, the dark theme unchanged but the two named colours; Q8 (shadows in light) and Q9 (the Item card's facts on a wash) wait for you under "Step 7, the light theme".</li>
     <li><b>Kept as it was</b>: the screens, on <code>kit.css</code> until step 8, when their markup and their link move together.</li>
   </ul>
 </section>

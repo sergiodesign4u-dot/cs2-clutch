@@ -261,6 +261,47 @@ Parent is one word: `атрибут A<n>` where `DESIGN-artifacts.md` names the 
 
 The four plate rows marked **none** take their origin from a critique row that moved them into variables, not from a pair or a pick that chose their hue; they are on the candidate list in "Open". The plates for tiers 1, 3 and 5 are built by name in `case-blocks.js` and were not drawn on the twelve loads; they are under "Not on these two screens".
 
+### Two themes: the contrast of every role
+
+The product is dark; the light theme overrides the semantic level only (`D-258`), and since stage 08 step 7 (`D-271`) every role with a contrast job holds its threshold in both, but the two dark rarity steps the founder kept at `D-262` (Q3). Measured as `design/kit/color.html` computes it live from `design/system/tokens.css`: each role against the grounds it can stand on (page, card, tile in each theme), its worst case shown; read on 28 November 2026. Roles on a plate that keeps its colour, depth and grounds have no row: their ink is measured on them, at their component.
+
+| Role | Paints | Dark | Light | Threshold |
+|---|---|---|---|---|
+| `--text-hi` | ink | 18.78:1 on the card | 16.36:1 on the tile | 4.5:1 |
+| `--text-body` | ink | 11.99:1 on the card | 9.15:1 on the tile | 4.5:1 |
+| `--text-base` | ink | 7.10:1 on the card | 5.28:1 on the tile | 4.5:1 |
+| `--text-meta` | ink | 7.08:1 on the card | 5.62:1 on the tile | 4.5:1 |
+| `--text-lead` | ink | 15.21:1 on the card | 11.92:1 on the tile | 4.5:1 |
+| `--text-link` | ink | 5.53:1 on the card | 4.91:1 on the tile | 4.5:1 |
+| `--text-money` | ink | 11.86:1 on the card | 5.58:1 on the tile | 4.5:1 |
+| `--text-up` | ink | 10.89:1 on the card | 5.51:1 on the tile | 4.5:1 |
+| `--text-match` | ink | 8.92:1 on the card | 5.51:1 on the tile | 4.5:1 |
+| `--text-error` | ink | 5.83:1 on the card | 5.68:1 on the tile | 4.5:1 |
+| `--text-risk-low` | ink | 8.92:1 on the card | 5.51:1 on the tile | 3:1 |
+| `--text-risk-mid` | ink | 7.37:1 on the card | 4.81:1 on the tile | 3:1 |
+| `--text-risk-high` | ink | 4.45:1 on the card | 3.52:1 on the tile | 3:1 |
+| `--text-risk-off` | ink | 1.37:1 on the card | 1.37:1 on the tile |  |
+| `--bg-act` | fill | 3.99:1 on the tile | 4.06:1 on the tile | 3:1 |
+| `--bg-lit` | fill | 5.72:1 on the tile | 4.06:1 on the tile | 3:1 |
+| `--bg-match` | fill | 9.22:1 on the tile | 3.24:1 on the tile | 3:1 |
+| `--bg-mark` | fill | 19.43:1 on the tile | 16.36:1 on the tile | 3:1 |
+| `--bg-rarity-1` | fill | 12.29:1 on the tile | 3.91:1 on the tile | 3:1 |
+| `--bg-rarity-2` | fill | 3.77:1 on the tile | 4.30:1 on the tile | 3:1 |
+| `--bg-rarity-3` | fill | 4.61:1 on the tile | 3.52:1 on the tile | 3:1 |
+| `--bg-rarity-4` | fill | 2.87:1 on the tile | 5.64:1 on the tile | 3:1 |
+| `--bg-rarity-4-lit` | fill | 4.71:1 on the tile | 3.44:1 on the tile | 3:1 |
+| `--bg-rarity-5` | fill | 3.37:1 on the tile | 4.81:1 on the tile | 3:1 |
+| `--bg-rarity-5-lit` | fill | 4.51:1 on the tile | 3.59:1 on the tile | 3:1 |
+| `--bg-rarity-6` | fill | 2.91:1 on the tile | 5.56:1 on the tile | 3:1 |
+| `--bg-rarity-7` | fill | 14.31:1 on the tile | 3.52:1 on the tile | 3:1 |
+| `--line-soft` | line | 1.40:1 on the tile | 1.18:1 on the tile |  |
+| `--line-error` | line | 6.03:1 on the tile | 5.68:1 on the tile | 3:1 |
+| `--line-focus` | line | 19.43:1 on the tile | 16.36:1 on the tile | 3:1 |
+| `--line-act` | line | 3.99:1 on the tile | 4.06:1 on the tile | 3:1 |
+| `--line-lit` | line | 5.72:1 on the tile | 4.91:1 on the tile | 3:1 |
+| `--line-control` | line | 7.32:1 on the tile | 5.62:1 on the tile | 3:1 |
+
+
 ## Typography
 
 **Display Font:** Roboto (with sans-serif)

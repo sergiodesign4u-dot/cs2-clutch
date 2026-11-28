@@ -640,6 +640,11 @@
   --shadow-edge-ink: inset 0 0 0 1px rgba(6, 10, 30, .1); /* the 1px edge of a tile on a light ground: the white .07 edge vanishes on paper, the navy at .10 draws the same faint edge; technical, the light pair of D-258 */
   --shadow-edge-lit-ink: inset 0 0 0 1px rgba(6, 10, 30, .14); /* the brighter edge (white .10 in the dark) light: navy at .14, a step over --shadow-edge-ink as the dark pair is; technical, the light pair of D-258 */
   --shadow-ring-ink: inset 0 0 0 1px rgba(6, 10, 30, .16); /* the soft ring of a bot's avatar (white .18 in the dark) light; technical, the light pair of D-258 */
+
+  /* ===== The light theme's values, new at stage 08 step 7, D-271: the stress test of the light theme found where a light role had no value
+     that holds; each named "variable, value, why" in tokens-audit.md, "The light theme's values, new at step 7". ===== */
+  --color-green-wash-paper: rgba(17, 107, 53, .12); /* the wash under a done copy on a light ground: --color-green-deep at .12, so the green words on it hold 5.5:1 over a white menu, where the dark wash's light green left them at 1.3:1; technical, the light pair of D-271 Q3 */
+  --color-mode-light-paper: #C2A6EC; /* the violet light at a prose plate's edge on a light ground: the dark --color-mode-light at 45 % over white leaves the body grey beside it at 2.9:1, this lavender 4.6:1 and the plate still violet at its edge; technical, the light pair of D-271 Q4 */
 }
 
 /* the live drop tile on a phone, founder of 4 Nov 2026: "лайв фид в раза два меньше по высоте"; D-209; from design/v4/theme.css */
@@ -942,33 +947,44 @@
   --text-lead-on-plate: var(--color-text-lead); /* the lead white at .9 on the fair blue plate that keeps its colour in both themes: a field's key in the Proof fields' well, the Proof block's scope
      line. Two blocks; it took the place of --proof-fields-key and --proof-scope-ink, no value moved (D-267, Q2). Ink; --text-lead turns to the dark ink
      for paper, this plate does not. */
+
+  /* Roles the stress test of the light theme brought at step 7 (D-271, Q2 and Q3): a component that read a primitive or a role of another
+     job reads one of these, so the theme reaches it; each keeps the value its readers drew in the dark theme */
+  --text-on-error: var(--color-ground); /* the words on the refusal red: the Badge's bad form (Mismatch). Ink: 1 rule in 1 block (Badge); it was
+     --text-on-accent, the same dark ink, which stays dark in both themes while --bg-error turns deep red in light (2.9:1); a role because the
+     red under it turns. 6.1:1 dark on --bg-error; 6.8:1 light (white on the deep red) */
+  --bg-match-wash: var(--color-done-wash); /* the wash under a copy done: the Account menu's Copied. Fill, a wash; the ink on it is --text-match
+     (D-271, Q3: it read --color-done-wash and --color-done, the only colour primitives a component read outside the named exceptions). Dark
+     the green at .18 kit.css draws; the words on it 7.0:1 dark */
+  --text-time: var(--color-blue); /* the blue of a time: the Daily ladder's reset clock, its figure and its dial. Ink: 2 rules in 1 block
+     (Daily ladder); it read --color-blue, which stays light blue on a white panel in light (2.3:1). 7.4:1 dark on the card */
 }
 
 /* THE LIGHT THEME: the pair of every role above; only the semantic level is overridden. */
 [data-theme="light"] {
   /* Ink: words and glyphs */
-  --text-hi: var(--color-ground); /* dark --color-text-hi; light reuses --color-ground, a value the kit already has; 16.4:1 on the light tile */
+  --text-hi: var(--color-ground); /* dark --color-text-hi; light reuses --color-ground, a value the kit already has; 16.4:1 on the light tile. Both themes, step 7: dark 18.8:1 on the card, light 16.4:1 on the tile, threshold 4.5:1. */
   --text-on-plate: var(--color-text-hi); /* the same: the plate under it does not change */
-  --text-body: var(--color-ink-soft); /* dark --color-text-soft; a new light value, its why at the end of the primitives; 9.2:1 on the light tile */
+  --text-body: var(--color-ink-soft); /* dark --color-text-soft; a new light value, its why at the end of the primitives; 9.2:1 on the light tile. Both themes, step 7: dark 12.0:1 on the card, light 9.2:1 on the tile, threshold 4.5:1. */
   --text-body-on-plate: var(--color-text-soft); /* the same: the plate under it does not change */
-  --text-base: var(--color-ink-grey); /* dark --color-text; a new light value, its why at the end of the primitives; 5.3:1 on the light tile */
+  --text-base: var(--color-ink-grey); /* dark --color-text; a new light value, its why at the end of the primitives; 5.3:1 on the light tile. Both themes, step 7: dark 7.1:1 on the card, light 5.3:1 on the tile, threshold 4.5:1. */
   --text-base-on-plate: var(--color-text); /* the same: the plate under it does not change */
-  --text-meta: var(--color-ink-lavender); /* dark --color-text-muted; a new light value, its why at the end of the primitives; 5.6:1 on the light tile */
-  --text-lead: var(--color-ink-lead); /* dark --color-text-lead; a new light value, its why at the end of the primitives; 12.0:1 on the light tile */
-  --text-link: var(--color-pink-deep); /* dark --color-pink; a new light value, its why at the end of the primitives; 4.9:1 on the light tile */
+  --text-meta: var(--color-ink-lavender); /* dark --color-text-muted; a new light value, its why at the end of the primitives; 5.6:1 on the light tile. Both themes, step 7: dark 7.1:1 on the card, light 5.6:1 on the tile, threshold 4.5:1. */
+  --text-lead: var(--color-ink-lead); /* dark --color-text-lead; a new light value, its why at the end of the primitives; 12.0:1 on the light tile. Both themes, step 7: dark 15.2:1 on the card, light 11.9:1 on the tile, threshold 4.5:1. */
+  --text-link: var(--color-pink-deep); /* dark --color-pink; a new light value, its why at the end of the primitives; 4.9:1 on the light tile. Both themes, step 7: dark 5.5:1 on the card, light 4.9:1 on the tile, threshold 4.5:1. */
   --text-link-on-plate: var(--color-pink); /* the same: the plate under it does not change */
-  --text-money: var(--color-money-deep); /* dark --color-money; a new light value, its why at the end of the primitives; 5.6:1 on the light tile */
+  --text-money: var(--color-money-deep); /* dark --color-money; a new light value, its why at the end of the primitives; 5.6:1 on the light tile. Both themes, step 7: dark 11.9:1 on the card, light 5.6:1 on the tile, threshold 4.5:1. */
   --text-money-on-plate: var(--color-money); /* the same: the plate under it does not change */
-  --text-up: var(--color-green-deep); /* dark --color-up; a new light value, its why at the end of the primitives; 5.5:1 on the light tile */
-  --text-match: var(--color-green-deep); /* dark --color-green; a new light value, its why at the end of the primitives; 5.5:1 on the light tile */
+  --text-up: var(--color-green-deep); /* dark --color-up; a new light value, its why at the end of the primitives; 5.5:1 on the light tile. Both themes, step 7: dark 10.9:1 on the card, light 5.5:1 on the tile, threshold 4.5:1. */
+  --text-match: var(--color-green-deep); /* dark --color-green; a new light value, its why at the end of the primitives; 5.5:1 on the light tile. Both themes, step 7: dark 8.9:1 on the card, light 5.5:1 on the tile, threshold 4.5:1. */
   --text-match-on-plate: var(--color-green); /* the same: the plate under it does not change */
-  --text-error: var(--color-footer-age); /* dark --color-error; light reuses --color-footer-age, a value the kit already has; 5.7:1 on the light tile */
+  --text-error: var(--color-footer-age); /* dark --color-error; light reuses --color-footer-age, a value the kit already has; 5.7:1 on the light tile. Both themes, step 7: dark 5.8:1 on the card, light 5.7:1 on the tile, threshold 4.5:1. */
   --text-on-accent: var(--color-ground); /* the same: the plate under it does not change */
   --text-on-plate-soft: var(--color-plate-say); /* the same: the plate under it does not change */
-  --text-risk-low: var(--color-green-deep); /* dark --color-risk-low; a new light value, its why at the end of the primitives; 5.5:1 on the light tile */
-  --text-risk-mid: var(--color-rarity-5); /* dark --color-risk-mid; light reuses --color-rarity-5, a value the kit already has; 4.8:1 on the light tile */
-  --text-risk-high: var(--color-risk-high); /* the same: it holds 3:1 on the light ground */
-  --text-risk-off: var(--color-skull-off-light); /* dark --color-skull-off; a new light value, its why at the end of the primitives; 1.4:1 on the light tile */
+  --text-risk-low: var(--color-green-deep); /* dark --color-risk-low; a new light value, its why at the end of the primitives; 5.5:1 on the light tile. Both themes, step 7: dark 8.9:1 on the card, light 5.5:1 on the tile, threshold 3:1. */
+  --text-risk-mid: var(--color-rarity-5); /* dark --color-risk-mid; light reuses --color-rarity-5, a value the kit already has; 4.8:1 on the light tile. Both themes, step 7: dark 7.4:1 on the card, light 4.8:1 on the tile, threshold 3:1. */
+  --text-risk-high: var(--color-risk-high); /* the same: it holds 3:1 on the light ground. Both themes, step 7: dark 4.5:1 on the card, light 3.5:1 on the tile, threshold 3:1. */
+  --text-risk-off: var(--color-skull-off-light); /* dark --color-skull-off; a new light value, its why at the end of the primitives; 1.4:1 on the light tile. Both themes, step 7: dark 1.4:1 on the card, light 1.4:1 on the tile, threshold . */
 
   /* Fill: grounds and surfaces */
   --bg-page: var(--color-paper); /* dark --color-ground; a new light value, its why at the end of the primitives */
@@ -996,24 +1012,24 @@
   --bg-feed-plate: var(--gradient-paper-feed); /* dark --gradient-feed-plate; a new light value, its why at the end of the primitives */
 
   /* Fill: marks, plates and lights */
-  --bg-act: var(--color-button); /* the same: it holds its threshold on the light ground too */
-  --bg-lit: var(--color-button); /* dark --color-pink; light reuses --color-button, a value the kit already has; 4.1:1 on the light tile */
-  --bg-match: var(--color-green-mid); /* dark --color-green; a new light value, its why at the end of the primitives; 3.2:1 on the light tile */
-  --bg-mark: var(--color-ground); /* dark --color-text-hi; light reuses --color-ground, a value the kit already has; 16.4:1 on the light tile */
+  --bg-act: var(--color-button); /* the same: it holds its threshold on the light ground too. Both themes, step 7: dark 4.0:1 on the tile, light 4.1:1 on the tile, threshold 3:1. */
+  --bg-lit: var(--color-button); /* dark --color-pink; light reuses --color-button, a value the kit already has; 4.1:1 on the light tile. Both themes, step 7: dark 5.7:1 on the tile, light 4.1:1 on the tile, threshold 3:1. */
+  --bg-match: var(--color-green-mid); /* dark --color-green; a new light value, its why at the end of the primitives; 3.2:1 on the light tile. Both themes, step 7: dark 9.2:1 on the tile, light 3.2:1 on the tile, threshold 3:1. */
+  --bg-mark: var(--color-ground); /* dark --color-text-hi; light reuses --color-ground, a value the kit already has; 16.4:1 on the light tile. Both themes, step 7: dark 19.4:1 on the tile, light 16.4:1 on the tile, threshold 3:1. */
   --bg-mark-on-plate: var(--color-text-hi); /* the same: the plate under it does not change */
-  --bg-prose-light: var(--color-mode-light); /* the same: a light, not a ground */
+  --bg-prose-light: var(--color-mode-light-paper); /* dark --color-mode-light; light takes a new value since step 7 (D-271, Q4), its why at the end of the primitives: the dark violet at 45 % over a white card left the prose beside it at 2.9:1 */
   --bg-burger-bars: var(--gradient-burger-ink); /* dark --gradient-burger; a new light value, its why at the end of the primitives; 15.6:1 on the light toggle */
 
   /* Fill: the rarity ladder, the baseline's seven steps (baseline.md 13.4) */
-  --bg-rarity-1: var(--color-plate-r1-a); /* dark --color-rarity-1; light reuses --color-plate-r1-a, a value the kit already has; 3.9:1 on the light tile */
-  --bg-rarity-2: var(--color-rarity-2); /* the same: a rarity is the item's own colour, the baseline's ladder */
-  --bg-rarity-3: var(--color-rarity-3); /* the same: a rarity is the item's own colour, the baseline's ladder */
-  --bg-rarity-4: var(--color-rarity-4); /* the same: a rarity is the item's own colour, the baseline's ladder */
-  --bg-rarity-4-lit: var(--color-rarity-4-lit); /* the same: a rarity is the item's own colour, the baseline's ladder */
-  --bg-rarity-5: var(--color-rarity-5); /* the same: a rarity is the item's own colour, the baseline's ladder */
-  --bg-rarity-5-lit: var(--color-rarity-5-lit); /* the same: a rarity is the item's own colour, the baseline's ladder */
-  --bg-rarity-6: var(--color-rarity-6); /* the same: a rarity is the item's own colour, the baseline's ladder */
-  --bg-rarity-7: var(--color-grey-mid); /* dark --color-rarity-7; a new light value, its why at the end of the primitives; 3.5:1 on the light tile */
+  --bg-rarity-1: var(--color-plate-r1-a); /* dark --color-rarity-1; light reuses --color-plate-r1-a, a value the kit already has; 3.9:1 on the light tile. Both themes, step 7: dark 12.3:1 on the tile, light 3.9:1 on the tile, threshold 3:1. */
+  --bg-rarity-2: var(--color-rarity-2); /* the same: a rarity is the item's own colour, the baseline's ladder. Both themes, step 7: dark 3.8:1 on the tile, light 4.3:1 on the tile, threshold 3:1. */
+  --bg-rarity-3: var(--color-rarity-3); /* the same: a rarity is the item's own colour, the baseline's ladder. Both themes, step 7: dark 4.6:1 on the tile, light 3.5:1 on the tile, threshold 3:1. */
+  --bg-rarity-4: var(--color-rarity-4); /* the same: a rarity is the item's own colour, the baseline's ladder. Both themes, step 7: dark 2.9:1 on the tile, light 5.6:1 on the tile, threshold 3:1. */
+  --bg-rarity-4-lit: var(--color-rarity-4-lit); /* the same: a rarity is the item's own colour, the baseline's ladder. Both themes, step 7: dark 4.7:1 on the tile, light 3.4:1 on the tile, threshold 3:1. */
+  --bg-rarity-5: var(--color-rarity-5); /* the same: a rarity is the item's own colour, the baseline's ladder. Both themes, step 7: dark 3.4:1 on the tile, light 4.8:1 on the tile, threshold 3:1. */
+  --bg-rarity-5-lit: var(--color-rarity-5-lit); /* the same: a rarity is the item's own colour, the baseline's ladder. Both themes, step 7: dark 4.5:1 on the tile, light 3.6:1 on the tile, threshold 3:1. */
+  --bg-rarity-6: var(--color-rarity-6); /* the same: a rarity is the item's own colour, the baseline's ladder. Both themes, step 7: dark 2.9:1 on the tile, light 5.6:1 on the tile, threshold 3:1. */
+  --bg-rarity-7: var(--color-grey-mid); /* dark --color-rarity-7; a new light value, its why at the end of the primitives; 3.5:1 on the light tile. Both themes, step 7: dark 14.3:1 on the tile, light 3.5:1 on the tile, threshold 3:1. */
 
   /* Fill: coloured plates, the same in both themes */
   --bg-mode-cases: var(--gradient-mode-cases); /* the same: a coloured plate is its own ground */
@@ -1034,8 +1050,8 @@
   --bg-sweep: var(--gradient-trust-sweep); /* the same: a coloured plate is its own ground */
 
   /* Line: rules, edges and rings */
-  --line-soft: var(--color-line-light); /* dark --color-line-soft; a new light value, its why at the end of the primitives; 1.2:1 on the light tile */
-  --line-error: var(--color-footer-age); /* dark --color-error; light reuses --color-footer-age, a value the kit already has; 5.7:1 on the light tile */
+  --line-soft: var(--color-line-light); /* dark --color-line-soft; a new light value, its why at the end of the primitives; 1.2:1 on the light tile. Both themes, step 7: dark 1.4:1 on the tile, light 1.2:1 on the tile, threshold . */
+  --line-error: var(--color-footer-age); /* dark --color-error; light reuses --color-footer-age, a value the kit already has; 5.7:1 on the light tile. Both themes, step 7: dark 6.0:1 on the tile, light 5.7:1 on the tile, threshold 3:1. */
   --line-edge: var(--shadow-edge-ink); /* dark --shadow-edge; a new light value, its why at the end of the primitives */
   --line-edge-lit: var(--shadow-edge-lit-ink); /* dark --shadow-edge-lit; a new light value, its why at the end of the primitives */
   --line-lit-top: var(--shadow-tile-lit); /* the same: it lights a coloured plate */
@@ -1062,29 +1078,29 @@
   --depth-stub-text: var(--shadow-stub-text); /* the same for now, read at step 7 */
 
   /* States */
-  --bg-hover: var(--color-paper); /* dark --color-card; light reuses --color-paper, a value the kit already has */
-  --bg-active: var(--color-paper-2); /* dark --color-card-hover; light reuses --color-paper-2, a value the kit already has */
+  --bg-hover: var(--color-paper-2); /* dark --color-card; light reuses --color-paper-2 since step 7 (D-271, Q1): --color-paper was the page itself, so a hover on the page showed nothing; this one parts from the page (1.08:1) and from a white menu (1.2:1) */
+  --bg-active: var(--color-paper-3); /* dark --color-card-hover; light reuses --color-paper-3 since step 7 (D-271, Q1), a step past the hover: 1.14:1 on the page, 1.26:1 on a white menu */
   --depth-card-hover: var(--shadow-card-hover); /* the same: a lift, read again at step 7 */
   --bg-toggle-hover: var(--color-line-light); /* dark --color-burger-hover; light reuses --color-line-light, a value the kit already has */
-  --line-focus: var(--color-ground); /* dark --color-text-hi; light reuses --color-ground, a value the kit already has */
+  --line-focus: var(--color-ground); /* dark --color-text-hi; light reuses --color-ground, a value the kit already has. Both themes, step 7: dark 19.4:1 on the tile, light 16.4:1 on the tile, threshold 3:1. */
 
   /* Roles the atoms brought at step 5 (D-264) */
-  --line-act: var(--color-button); /* the same: the act pink holds 3:1 on the light ground too */
-  --line-lit: var(--color-pink-deep); /* dark --color-pink; light reuses --color-pink-deep, a value the kit already has */
-  --line-control: var(--color-ink-lavender); /* dark --color-text-muted; light reuses --color-ink-lavender, a value the kit already has */
-  --bg-error: var(--color-error); /* the same: the plate keeps its colour in both themes */
+  --line-act: var(--color-button); /* the same: the act pink holds 3:1 on the light ground too. Both themes, step 7: dark 4.0:1 on the tile, light 4.1:1 on the tile, threshold 3:1. */
+  --line-lit: var(--color-pink-deep); /* dark --color-pink; light reuses --color-pink-deep, a value the kit already has. Both themes, step 7: dark 5.7:1 on the tile, light 4.9:1 on the tile, threshold 3:1. */
+  --line-control: var(--color-ink-lavender); /* dark --color-text-muted; light reuses --color-ink-lavender, a value the kit already has. Both themes, step 7: dark 7.3:1 on the tile, light 5.6:1 on the tile, threshold 3:1. */
+  --bg-error: var(--color-footer-age); /* dark --color-error; light reuses --color-footer-age since step 7 (D-271, Q2): the dark red held 2.7:1 on the light tile, this deep red 5.7:1; what stands on it reads --text-on-error */
 
   /* Roles the molecules brought at step 5 (D-265) */
-  --line-focus-on-plate: var(--color-text-hi); /* the same: the plate or the sheet keeps its colour in both themes, read again at step 7 */
+  --line-focus-on-plate: var(--color-text-hi); /* the same: the plate or the sheet keeps its colour in both themes, read again at step 7: it rings on a plate in both themes, the white on the plate's own navy; the colour page measures it on the theme's grounds, where it never stands (dark 19.4:1 on the tile, light 1.1:1 on the page). */
   --text-meta-on-plate: var(--color-text-muted); /* the same: the plate or the sheet keeps its colour in both themes, read again at step 7 */
   --bg-scrim-sheet: var(--color-scrim-sheet); /* the same: the plate or the sheet keeps its colour in both themes, read again at step 7 */
   --bg-handle: var(--color-handle); /* the same: the plate or the sheet keeps its colour in both themes, read again at step 7 */
   --depth-menu: var(--shadow-menu); /* the same: the plate or the sheet keeps its colour in both themes, read again at step 7 */
 
   /* Roles the organisms brought at step 5 (D-266) */
-  --text-fail: var(--color-fail); /* the same: kit.css has one value, read again at step 7 */
+  --text-fail: var(--color-footer-age); /* dark --color-fail; light reuses --color-footer-age since step 7 (D-271, Q2): the dark pink held 1.3 to 1.6:1 on paper, this deep red 6.2:1 on the page, 4.5:1 on --bg-fail-wash */
   --bg-fail-wash: var(--color-fail-wash); /* the same: kit.css has one value, read again at step 7 */
-  --text-risk-extreme: var(--color-risk-extreme); /* the same: kit.css has one value, read again at step 7 */
+  --text-risk-extreme: var(--color-footer-age); /* dark --color-risk-extreme; light reuses --color-footer-age since step 7 (D-271, Q2): the dark red held 2.7:1 on the light tile, a glyph needs 3:1; this one 5.7:1 */
   --bg-error-wash: var(--color-error-wash); /* the same: kit.css has one value, read again at step 7 */
   --line-edge-lit-on-plate: var(--shadow-edge-lit); /* the same: kit.css has one value, read again at step 7 */
 
@@ -1094,6 +1110,11 @@
 
   /* Roles the organisms that hold another brought at step 5 (D-267, Q2) */
   --text-lead-on-plate: var(--color-text-lead); /* the same: the plate keeps its colour in both themes, no value moved, read again at step 7 */
+
+  /* Roles the stress test of the light theme brought at step 7 (D-271, Q2 and Q3) */
+  --text-on-error: var(--color-text-hi); /* dark --color-ground; light reuses --color-text-hi: white on the deep red, 6.8:1 */
+  --bg-match-wash: var(--color-green-wash-paper); /* dark --color-done-wash; a new light value, its why at the end of the primitives; the green words on it 5.5:1 */
+  --text-time: var(--color-rarity-5); /* dark --color-blue; light reuses --color-rarity-5, the deep blue --text-risk-mid takes: 5.8:1 on white, 4.8:1 on the light tile */
 }
 
 /* ===== COMPONENT TOKENS =====
@@ -1213,6 +1234,9 @@
   --ticker-chip-lit: var(--color-pink); /* the pink of the Live drops chip, its live dot and its pause disc, a fill, in the place of --bg-lit there; one block reads it, so it is the block's own
      token, not a role (a role is a job two blocks repeat, D-264); the theme role it stands in for turns light in the light theme, the plate it sits on
      does not (D-266, Q3); no value moved */
+  /* How this case works, step 7 (D-271, Q4; design/system/components/case-how.css) */
+  --case-how-ruler-under: transparent; /* what lies under the ruler's translucent plate (--color-ruler-ground, navy at .6): dark nothing, so the
+     ruler draws over the card exactly as kit.css draws it; light the card's navy, so the plate stays dark in both themes */
 }
 
 [data-theme="light"] {
@@ -1278,4 +1302,7 @@
   --switch-thumb: var(--color-ink-soft); /* dark --color-text-soft; light takes --color-ink-soft, the pair --text-body takes: a dark thumb on a light track */
   /* Ticker, round 3 of step 5, D-266 (design/system/components/ticker.css) */
   --ticker-chip-lit: var(--color-pink); /* the same: the plate keeps its colour in both themes (D-266, Q3) */
+  /* How this case works, step 7 (D-271, Q4; design/system/components/case-how.css) */
+  --case-how-ruler-under: var(--color-card); /* light: the card's navy under the ruler's translucent plate, so the ruler keeps a dark plate as the
+     Case stage does; over paper its navy at .6 turned a grey that left its figures at 3.4:1 */
 }

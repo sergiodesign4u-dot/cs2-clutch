@@ -7,9 +7,9 @@
  * Reads: --text-hi, --text-on-plate, --text-base, --text-body, --text-meta, --text-error, --bg-veil, --bg-wash, --bg-tile, --bg-layer, --bg-lit,
  *   --bg-act-stripes, --bg-stripes-m, --bg-mode-cases, --bg-mode-battles, --line-edge, --line-lit, --line-lit-top-soft, --line-focus; the phone sheet's roles --bg-scrim-sheet, --bg-handle, --depth-menu (D-265);
  *   the roles --text-fail, --bg-fail-wash (Not copied, shared with the Status notice) and --bg-error-wash (Sign out under the pointer, shared with
- *   the Data table), made at round 3's gate (D-266, Q1); geometry, type and motion from the primitives. Read directly and waiting for step 9
- *   (tokens-audit.md, "What the semantic level does not take yet"): --color-done and --color-done-wash, whose origin comments name the Popover
- *   menu (v4 account-home.css), missing from that list because a script or a phone sheet sets the state, never a load.
+ *   the Data table), made at round 3's gate (D-266, Q1); Copied's --text-match and --bg-match-wash since step 7 (D-271, Q3: it read --color-done
+ *   and --color-done-wash, which kept their light green on paper at 1.3:1; in the dark theme its words moved from 123,232,160 to the match green
+ *   51,204,102, a named change of look); geometry, type and motion from the primitives.
  * Carried from design/kit/kit.css part 4.2 (POPOVER MENU, lines 3625 to 3651 for the frame and 3652 to 3709 for --account) at stage 08 step 5,
  *   round 2, by the decisions of step 2 (D-260, Q3): split from the Popover menu as its own component (rename map row 2), .popover--account
  *   becomes .account-menu and each element .popover__x becomes .account-menu__x; the head's avatar is .avatar--xl, no longer sized here by
@@ -68,7 +68,7 @@
 .account-menu__copy-i::after { right: 0; bottom: 0; }
 @media (hover: hover) { .account-menu__copy:hover { background: var(--bg-act-stripes), var(--bg-lit); color: var(--text-on-plate); } }
 .account-menu__copy:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
-.account-menu__copy.is-done { background: var(--color-done-wash); color: var(--color-done); }
+.account-menu__copy.is-done { background: var(--bg-match-wash); color: var(--text-match); }
 .account-menu__copy.is-done .account-menu__copy-i::before { opacity: 0; }
 .account-menu__copy.is-done .account-menu__copy-i::after { width: var(--space-1); height: var(--space-2); right: var(--size-edge); bottom: var(--size-edge); border-width: 0 var(--size-edge) var(--size-edge) 0; border-radius: 0; rotate: 45deg; }
 .account-menu__copy.is-fail { height: auto; padding: var(--space-1) var(--space-2); background: var(--bg-fail-wash); color: var(--text-fail); white-space: normal; text-transform: none; letter-spacing: 0; }

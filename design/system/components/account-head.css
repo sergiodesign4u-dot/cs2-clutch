@@ -53,6 +53,7 @@
 /* the chips: the ID and the Steam account on a dark plate over the art (light: the paper veil, its words the theme's) */
 .account-head__id { display: inline-flex; align-items: center; gap: var(--space-1-5); max-width: 100%; box-sizing: border-box; min-height: var(--size-button-s); margin: 0; padding: 0 var(--space-2-5); overflow: hidden; border-radius: var(--radius-s); background: var(--bg-veil); color: var(--text-body); font-size: var(--size-chip); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-link); white-space: nowrap; }
 .account-head__id > .icon { flex: none; color: var(--text-hi); font-size: var(--size-text); }
+.account-head__id .link--hi { color: var(--text-hi); } /* the Steam link in its ID pill: the pill turns with the theme, so its link reads the theme's high ink, not the on-plate white the Text link's --hi form reads (step 7, D-271 Q4: white on a white pill in light) */
 .account-head__steam { width: fit-content; color: inherit; text-decoration: none; } /* with no Steam account linked, the chip is the missing figure, still the way to Settings */
 .account-head__sr { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* the screen's H1 for a screen reader where the head is the screen's own head, My items (wireframes/account.html h1.wf-vh), D-239 */
 /* the money plate: the header's (.header__money) at the band's scale, the pair and Add funds on one dark plate, so the pink act stands on dark,

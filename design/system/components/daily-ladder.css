@@ -3,7 +3,7 @@
  * CLAUDE.md "a limit never acquires completion mechanics"): no streak, no score, no progress bar, none carried here.
  * Page: design/kit/daily-ladder.html. Stands on Home and the catalogue (design/kit/inventory.md, Daily ladder).
  * Holds: Media slot (a case as .media--case draws it), Button (the guest's Sign in at L, the live tier's open control at M), Icon (the coin).
- * Reads: --text-hi, --text-body, --text-meta, --text-money, --text-money-on-plate, --text-on-plate, --text-on-accent, --text-match-on-plate,
+ * Reads: --text-time (the reset clock, its figure and its dial, since step 7, D-271 Q3), --text-hi, --text-body, --text-meta, --text-money, --text-money-on-plate, --text-on-plate, --text-on-accent, --text-match-on-plate,
  *   --bg-daily-panel, --bg-plate-veil, --bg-stripes, --bg-act-stripes, --bg-mode-upgrade, --bg-mode-battles, --bg-case-violet,
  *   --bg-mark-on-plate, --line-edge, --line-edge-lit, --line-lit-top, --text-meta-on-plate (a locked chip's words, D-265); four of its own tokens (tokens.css,
  *   COMPONENT TOKENS): --daily-hue-legend, --daily-tier-lit-hover, --daily-tier-lift-hover, --daily-tier-lift-live-hover; geometry, type
@@ -61,9 +61,9 @@
 .daily__box-v { font-size: var(--size-m); font-weight: 900; line-height: 1.05; white-space: nowrap; }
 .daily__box-c { color: var(--text-meta); font-size: var(--size-chip); white-space: nowrap; }
 .daily__box--money .daily__box-v { color: var(--text-money); }
-.daily__box--time .daily__box-v { color: var(--color-blue); }
+.daily__box--time .daily__box-v { color: var(--text-time); } /* the reset clock's figure, --text-time since step 7 (D-271, Q3) */
 .daily__box > .icon--coin { font-size: var(--size-title); }
-.daily__clock { flex: 0 0 auto; width: 1em; height: 1em; font-size: var(--size-title); fill: none; stroke: var(--color-blue); stroke-width: 2.2; stroke-linecap: round; }
+.daily__clock { flex: 0 0 auto; width: 1em; height: 1em; font-size: var(--size-title); fill: none; stroke: var(--text-time); stroke-width: 2.2; stroke-linecap: round; }
 @container daily (min-width: 1080px) {
   .daily__head--titled { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 var(--space-5); }
   .daily__head--titled .daily__title { display: contents; }

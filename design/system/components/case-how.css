@@ -10,7 +10,7 @@
  * States: none of its own, it is not interactive. The ruler plays once it is half in view: design/kit/motion.js (rulers) sets .is-on on
  *   .case-how__ruler, and for less motion .is-on with .is-still, so it stands at its end at once; without either it waits, the pin at its
  *   place, the ticket's number and the item hidden.
- * Reads: --text-base, --text-hi, --text-on-plate, --text-body-on-plate, --bg-card, --bg-prose-light, --bg-mark-on-plate, --bg-ring-deep,
+ * Reads: its own --case-how-ruler-under (tokens.css, COMPONENT TOKENS, D-271), --text-base, --text-hi, --text-on-plate, --text-body-on-plate, --bg-card, --bg-prose-light, --bg-mark-on-plate, --bg-ring-deep,
  *   --bg-rarity-2, --bg-rarity-3, --bg-rarity-4-lit, --bg-rarity-5-lit, --line-edge, --depth-skin-card; geometry, type and motion from the
  *   primitives. Colours read in this block only, waiting for step 9 (tokens-audit.md, "How this case works"): --color-ruler-ground,
  *   --shadow-ruler-plate, --color-ruler-track, --color-ruler-gap, --color-ruler-notch, --color-ruler-tear, --color-ruler-step,
@@ -57,7 +57,7 @@
 
 /* the ruler: its own dark plate in the landed item's tier light (--tier, set by --r2 for a Covert round; the default is a Mil-Spec) */
 .case-how__ruler { --tier: var(--bg-rarity-5-lit); position: relative; padding: var(--case-how-ruler-top) var(--space-5) var(--case-how-ruler-foot); border-radius: var(--case-how-ruler-radius); overflow: hidden;
-  background: radial-gradient(70% 60% at 0% 0%, color-mix(in srgb, var(--tier) 16%, transparent), transparent 70%), var(--color-ruler-ground); box-shadow: var(--shadow-ruler-plate); }
+  background: radial-gradient(70% 60% at 0% 0%, color-mix(in srgb, var(--tier) 16%, transparent), transparent 70%), linear-gradient(var(--color-ruler-ground), var(--color-ruler-ground)), var(--case-how-ruler-under); box-shadow: var(--shadow-ruler-plate); } /* the plate's navy at .6 as a layer over --case-how-ruler-under, nothing in dark and the card's navy in light, so the plate stays dark in both themes (step 7, D-271 Q4); only a last layer may be a colour */
 .case-how__ruler--r2 { --tier: var(--bg-rarity-2); }
 .case-how__top { position: relative; }
 .case-how__line { position: relative; height: var(--space-3); border-radius: var(--space-1-5); background: var(--color-ruler-track); }

@@ -12,7 +12,7 @@
  * States: none of its own, it is not interactive. The favourite, the crumb's links and How it works keep their own states; the stage's phases are
  *   set by stage.js on the stage, not on this block.
  * Reads: the block's navy stays dark in both themes, as the Case stage's band it carries (D-266, Q3), so it reads roles the same in both themes:
- *   --text-base-on-plate (the base ink), --text-on-plate (the name), --line-edge-on-plate (its inner hairline, shared with the Footer, the run card
+ *   --text-base-on-plate (the base ink), --text-on-plate (the name), --text-body-on-plate and --text-link-on-plate (the line and How it works, D-271), --line-edge-on-plate (its inner hairline, shared with the Footer, the run card
  *   and the Copyable value's chip); geometry and type from the primitives and the block's --case-head-* custom properties, each with its origin.
  *   Colour primitives read directly, all waiting for step 9: --color-stage (the navy), --shadow-stage (its fall onto the page), --shadow-case-name
  *   (the name's lift), read in this block only (tokens-audit.md, "Colours read in one block only", Case head). No component token.
@@ -40,7 +40,9 @@
 .case-head__how { margin: 0; }
 .case-head__title { min-width: 0; text-align: center; }
 .case-head__name { margin: 0; color: var(--text-on-plate); font-size: var(--case-head-name); font-weight: 900; letter-spacing: var(--tracking-mode-name); line-height: 1; text-shadow: var(--shadow-case-name); text-transform: uppercase; }
-.case-head__line { margin: var(--space-2) 0 0; } /* the held Note line, 8px under the name; 4px on a phone */
+.case-head__line { margin: var(--space-2) 0 0; color: var(--text-body-on-plate); } /* the held Note line, 8px under the name; 4px on a phone; on the head's navy, which stays dark in both themes, it reads the on-plate body (step 7, D-271 Q4: the Note line's --text-body turned dark on it in light, 1.7:1) */
+.case-head__how .link { color: var(--text-link-on-plate); } /* How it works on the same navy: the on-plate pink, and white under the pointer (D-271 Q4) */
+@media (hover: hover) { .case-head__how .link:hover { color: var(--text-on-plate); } }
 .case-head__flank { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-3); }
 
 /* under 900px: the crumb (cut to its parent by .crumb--fit) and How it works share the first row, the name and the favourite the second */

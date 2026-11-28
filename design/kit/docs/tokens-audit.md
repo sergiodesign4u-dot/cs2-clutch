@@ -161,6 +161,24 @@ Carried out at step 6 on the founder's "как рекомендуешь" (as you
 - the deletions of Q4, which the frozen showcase wears where no screen does: the row form of the Drop card, the stacked Mode cards, the Breadcrumb's way back, the Figure's up and down, the Dialog's line on what still works, the Verify form's tick, the glyphs close, crown and skull; each demo draws its default form or nothing;
 - the File picker (`.file`, `backlog.md` row 1), which the system does not carry: its native input stands bare, and at 360 it runs 103px past the window, the page's one sideways scroll.
 
+### The light theme's stress test (step 7), accepted at D-271
+
+Dark changes of look, both named by the founder's "as you recommend" to Q3:
+
+| Variable or rule | Dark before | Dark after | Why |
+|---|---|---|---|
+| `.note--refuse` (Note line) | `--color-refuse`, 255,130,151 | `--text-fail`, 255,143,163 | the refusal's words read the failure's role so the theme reaches them; 9.1:1 on the page against 8.3:1 |
+| `.account-menu__copy.is-done` | `--color-done`, 123,232,160 | `--text-match`, 51,204,102 | Copied reads the green the Copyable value already says Copied in; 7.0:1 on its wash |
+
+Every other change of step 7 moves the light theme only: `--bg-hover`, `--bg-active`, `--bg-error`, `--text-fail`, `--text-risk-extreme`, `--bg-prose-light` take light values; `--text-on-error`, `--bg-match-wash` and `--text-time` are new roles that keep their readers' dark values; `--case-how-ruler-under` is transparent in dark. The Badge's bad form, the Daily ladder's clock, the Footer's captions, the Case head's line and link, the Account head's Steam link and the Money strip's hash read them; in the dark theme each draws what it drew.
+
+## The light theme's values, new at step 7
+
+| Variable | Value | Why |
+|---|---|---|
+| `--color-green-wash-paper` | `rgba(17, 107, 53, .12)` | the wash under a done copy on paper: the deep green at .12, its words 5.5:1 over a white menu, where the dark wash's light green left them at 1.3:1 |
+| `--color-mode-light-paper` | `#C2A6EC` | the violet light at a prose plate's edge on paper: the dark violet at 45 % over white left the body grey beside it at 2.9:1, this lavender 4.6:1 |
+
 ## The light theme's values, new at step 3
 
 The second theme is light (`D-258` point 1), and light grounds do not exist in `kit.css`, so each light value below is new. They stand at the end of the primitive block of `design/system/tokens.css`, each with its why, and only the `[data-theme="light"]` block reads them. **Accepted at step 4's review**, `D-262` (Q1), as written; no row changed. Contrast is measured against the three light grounds (paper `#F2F3F9`, the white card, the light tile `#E8EAF4`) and the worst figure is given. Nine roles take a light value the kit already has instead of a new one: `--text-hi` and `--bg-mark` the ground's navy, `--bg-card` and `--bg-menu` the kit's white, `--text-error` and `--line-error` the footer's deep red `--color-footer-age`, `--text-risk-mid` rarity 5's blue, `--bg-lit` the act pink, `--bg-rarity-1` the rarity 1 plate's dark gold `--color-plate-r1-a`, until now read by nothing.
@@ -208,9 +226,9 @@ The second theme is light (`D-258` point 1), and light grounds do not exist in `
 - **The screens' own blocks on the primitive level (step 6).** `design/system/screens/*.css` carry `kit.css` part 4.4 rule for rule (`D-269`, Q1), so they read colour as it did: 59 primitives, 86 reads across the seven files. Home 15: `--color-green`, `--color-pink`, `--color-plate-veil`, `--color-rule-faint`, `--color-text-hi`, `--color-text-lead`, `--color-text-soft`, `--filter-case-lift`, `--filter-skin-lift`, `--gradient-button-stripes`, `--gradient-daily-panel`, `--gradient-involves-stage`, `--shadow-edge`, `--shadow-edge-bright`, `--shadow-tile-lit-soft`. Case 22: `--color-bar-track`, `--color-card-deep`, `--color-down`, `--color-head-steam`, `--color-pink`, `--color-rarity-2`, `--color-rarity-3`, `--color-rarity-4-lit`, `--color-rarity-5-lit`, `--color-text`, `--color-text-hi`, `--color-text-soft`, `--color-up`, `--gradient-before-plate`, `--gradient-mode-battles`, `--gradient-mode-cases`, `--gradient-stripes`, `--shadow-bar-inset`, `--shadow-before-plate`, `--shadow-observed-row`, `--shadow-tick`, `--shadow-tile-lit`. Provably fair 14: `--color-card`, `--color-hash-well`, `--color-mode-light`, `--color-pink`, `--color-text`, `--color-text-hi`, `--color-text-lead`, `--color-text-soft`, `--gradient-button-stripes`, `--gradient-fair`, `--shadow-edge`, `--shadow-edge-lit`, `--shadow-fair`, `--shadow-tile-lit`. Deposit 5: `--color-button`, `--color-text-hi`, `--color-tile-veil`, `--gradient-row`, `--shadow-edge`. My items 11: `--color-green`, `--color-money`, `--color-text-hi`, `--color-text-soft`, `--color-veil`, `--gradient-menu`, `--gradient-steam`, `--shadow-edge`, `--shadow-figure-text`, `--shadow-shell`, `--shadow-tile-lit`. The catalogue 15: `--color-line-soft`, `--color-pink`, `--color-risk-high`, `--color-risk-low`, `--color-risk-mid`, `--color-skull-off`, `--color-text-hi`, `--color-text-soft`, `--color-tile`, `--color-tile-veil`, `--gradient-button-stripes`, `--gradient-mode-cases-card`, `--shadow-edge`, `--shadow-mode-art`, `--shadow-mode-card`. Responsible play 4: `--color-text-hi`, `--gradient-mode-battles`, `--gradient-stripes-m`, `--shadow-tile-lit-soft`. In the dark theme they read what the roles would; in the light theme a screen's block stays dark. Which of them take a role is a question of step 7, where the theme is tested on the whole showcase, and before the screens get the theme's switch at step 8.
 - **Dropped.** `--size-banner-v4` (read by nothing) and `--size-drop` (read only by grey-era rules no state wears), the pair stage 07 handed over (finding 7).
 
-## Stress test of the second theme (step 7), for review
+## Stress test of the second theme (step 7)
 
-The second theme here is light (`D-258`), so the pack's "dark theme" step walks the light one. Nothing below is changed yet: these are the lists and the founder's questions (hub, "Step 7, the light theme"). Measured on 28 November 2026.
+The second theme here is light (`D-258`), so the pack's "dark theme" step walks the light one. The lists below were put to the founder before any change and accepted as recommended (`D-271`); what was done is in "Changes of look, named", step 7, and three rows were corrected while carrying them out (end of this section). Measured on 28 November 2026.
 
 **How it was measured.** Every page of `design/kit/` (80, `kit.html` and `shell.html` among them, the theme forced on `<html>` for those two, which carry no stand switch) in both themes at 1440 and at a 375 window: 320 loads, no script error, no failed request. Three instruments: (1) element for element, dark against light, every fill, edge and shadow against what lies under it, and every colour that stayed while the ground under it turned; (2) contrast of every visible text run against its worst pixel, text hidden, in both themes, and a failure counted only when it is new in light; (3) every semantic role and component token resolved in a probe in both themes, then compared pair by pair. Codex, read only on `gpt-5.6-terra`, took the source in three tasks: colour declarations in the system's files, the pairs, and the screens' blocks. Every product finding below was looked at on screen before it was kept.
 
@@ -283,6 +301,21 @@ The component sits on a plate kept dark in both themes (`D-266`, Q3), and one of
 | the Money strip's note at 3.47:1 | grey on white on screen, no darker pixel under it |
 | a Segmented option, "Classic", at 4.03:1 | not reproduced at rest on `category-bar.html`; `--text-on-accent` is the same dark ink in both themes |
 | 332 of Codex's 335 primitive reads | the named exceptions of one block or one surface (above); measured in light they hold, but for E1 and E3 |
+
+### Carried out and measured after (D-271)
+
+- **Corrected while carrying it out.** P2 was the stand's demo, not the Proof fields: the component and the product's Proof block wear the on-plate forms, the demo of the round's values on `proof-fields.html` did not; it does now. P3 was the stand's own rule on bare `code` (`_page.css`) reaching the Money strip's hash; the strip now says its hash inherits its ink. S2 was misread: the grey under the stand's captions is the drop shadow of the card above them, a depth role keeping its dark value in light (Q8 below).
+- **Found on screen, missed by the source review.** The ruler's plate first went in as a colour in a background layer that may only hold a picture, which dropped the whole background in both themes; seen on screen, written as a layer, measured again.
+- **The walk again**, 80 pages in both themes at 1440 and 375, 320 loads, no error: text failing only in light from 630 runs in 85 places to 214 in 42; the stand panel's 702 failing runs (both themes) to 0. What is left: the halo captions (Q8), the Item card's facts (Q9), the Feed tile's name kept at P7, three near misses at 4.4 to 4.5:1 on a pink wash (the header's balance, a menu option's code, the Data table's report link), the refusal mark's "!" at 4.1:1 as a glyph (3:1), and the rest withdrawn on verification as before (text clipped by its frame or its pill, the stripes' edge).
+- **The dark theme, element for element**, against the walk before the change: only the named moved (the refusal's pink, Copied's green, the stand panel's muted words); the ruler's plate moved from a colour to a layer and draws the same.
+- **Snapshots**: the 17 whose state the step changed shot again; then all 252 match. Codex, read only, on the diff: none found.
+
+### Open after step 7
+
+| # | What | Measured | Recommended |
+|---|---|---|---|
+| Q8 | all 17 depth roles keep their dark value in light; a navy drop on paper draws a grey halo under every card | the stand's captions under the cards at 2.0 to 4.2:1 | the 8 drops under a surface (`--depth-card`, `-card-hover`, `-shell`, `-fair`, `-plate-deep`, `-mode-card`, `-avatar`, `-menu`) take a light pair at about a third of their alpha, the same offsets and blur; the drops under art and the glows keep theirs |
+| Q9 | the Item card's facts on the tier's wash at its foot (`item-card.css`, the tier at 42 % rising from the foot, D-241) | 3.9:1 in light | a component token for that share, 42 % in dark as now, about 25 % in light (4.5:1 on the red tier) |
 
 ## Findings
 

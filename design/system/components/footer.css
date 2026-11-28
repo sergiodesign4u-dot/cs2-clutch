@@ -10,7 +10,7 @@
  *   language). Its own: the band, the tiles, the columns and their links (.footer__link, the footer's own link form), the strip, the two plates,
  *   the payment cards, the foot.
  * Reads: the block is a dark plate that stays dark in both themes (D-266, Q3), so everything on it reads an on-plate role, a role the same in both
- *   themes or one of its own tokens, the same in both themes too: --text-base-on-plate, --text-on-plate, --text-meta-on-plate, --text-link-on-plate,
+ *   themes or one of its own tokens, the same in both themes too: --text-base-on-plate, --text-body-on-plate (the counters' captions, D-271), --text-on-plate, --text-meta-on-plate, --text-link-on-plate,
  *   --bg-mark-on-plate, --line-edge-on-plate, --footer-target-ring, --line-lit-on-plate,
  *   --line-focus-on-plate; its own tokens (tokens.css, COMPONENT TOKENS) --footer-panel-bg (the block), --footer-note-bg (the strip),
  *   --footer-pay-bg and --footer-pay-bg-hover (a payment card, at rest and under the pointer), --footer-live-dot, --footer-target-ring; and, the same in both themes, --bg-stripes, --bg-stripes-m, --bg-mode-cases, --bg-mode-upgrade, --bg-mode-battles,
@@ -77,6 +77,7 @@
 .footer__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
 .footer__stats::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: var(--space-hair); background: var(--gradient-edge-blue); }
 .footer__stat { --fig-stat-v: var(--footer-stat-v); --fig-stat-c: var(--footer-stat-c); --fig-stat-gap: var(--footer-stat-gap); display: flex; color: inherit; text-decoration: none; align-items: center; justify-content: center; gap: var(--space-3-5); min-width: 0; }
+.footer__stat .fig__c { color: var(--text-body-on-plate); } /* the footer's placing of the Figure it holds: the caption on the footer's plate, which stays dark in both themes, reads the on-plate body; the Figure's own --text-body turned dark on it in light (1.7:1), step 7, D-271 Q4 */
 .footer__stat:focus-visible { outline: var(--size-edge) solid var(--line-focus-on-plate); outline-offset: var(--space-1); border-radius: var(--radius-card); }
 .footer__tile { display: grid; place-items: center; flex: 0 0 auto; width: var(--footer-stat-tile); height: var(--footer-stat-tile); border-radius: var(--radius-card); background: var(--bg-stripes), var(--bg-mode-cases); box-shadow: var(--line-lit-top); color: var(--text-on-plate); font-size: calc(var(--footer-stat-tile) * .56); transition: translate .25s cubic-bezier(.2, .7, .2, 1), rotate .25s cubic-bezier(.2, .7, .2, 1); }
 .footer__stat:nth-child(2) .footer__tile { background: var(--bg-stripes), var(--bg-mode-upgrade); }

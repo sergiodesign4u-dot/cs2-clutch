@@ -8063,3 +8063,28 @@ The state token named `--color-focus` in the pack is `--line-focus` here: a ring
 - Hiding the File picker block on `kit.html` at 360: the showcase is frozen, and hiding the break would unname it.
 
 **Next.** Step 7, the stress test of the second theme. For this project the second theme is light (D-258: `:root` and `[data-theme="dark"]` hold the product's dark, `[data-theme="light"]` the pairs), so the pack's "dark theme" step walks the light one.
+
+## D-271. Step 7: the light theme's stress test accepted and carried out
+
+**Date:** 2026-11-28. **Stage:** 08, step 7. **Decided by:** the founder, on the stress test's lists and Q1 to Q7 on the hub (`design/kit/overview.html`, "Step 7, the light theme"): "как рекомендуешь" (as you recommend).
+
+**Decided.**
+1. **Q1.** Light `--bg-hover` takes `--color-paper-2` and `--bg-active` `--color-paper-3`, both values the kit already had: a hover on the page no longer shows nothing (1.08:1 on the page, 1.2:1 on a white menu), the press a step past it. Dark does not move.
+2. **Q2.** Light `--text-fail`, `--text-risk-extreme` and `--bg-error` take `--color-footer-age`, the deep red the light theme already read for `--text-error` (5.7:1 on the tile). What stands on the red reads a new role, `--text-on-error`: the dark ink as before in dark, white in light (6.8:1). Dark does not move.
+3. **Q3.** Three escapees read roles. The Note line's refusal reads `--text-fail` (dark pink 255,130,151 to 255,143,163, a named change of look). The Account menu's Copied reads `--text-match` and a new role `--bg-match-wash` (dark words 123,232,160 to 51,204,102, a named change of look; light wash a new value, `--color-green-wash-paper`). The Daily ladder's reset clock, its figure and its dial, read a new role `--text-time` (dark `--color-blue` as before, light `--color-rarity-5`).
+4. **Q4.** A word on a plate kept dark reads its on-plate role in its component file: the Footer's counters' captions, the Case head's line and its How it works link (white under the pointer), and the Account head's Steam link reads the theme's ink, since its pill turns. How this case works: the ruler keeps a dark plate in both themes through a component token, `--case-how-ruler-under` (nothing in dark, the card's navy in light), and the violet light beside its prose takes a light pair, `--color-mode-light-paper` (the prose 4.6:1 against 2.9:1). Dark does not move.
+5. **Q5.** `design/kit/kit.html`'s own style reads roles in place of its colour primitives (the token swatches keep the value they show; the origin labels get a pair on the page itself), and its phone frames carry the theme; the stand panel's muted words take a lighter cut of the root's, `#8682A8` (5.5:1 on its navy, 5.1:1 on its switch), on `.kp` only, the root `_nav.css` untouched.
+6. **Q6.** The screens' blocks: the 46 primitives with a role of exactly their dark value take it at step 8 with the link; the light pass on the screens decides the 11 without one.
+7. **Q7.** Whether the light theme stays in the product is decided at step 8, after the founder sees it on the screens. A no removes only the switch in `design/_nav.js`.
+8. **Contrast in both themes** is written beside each of the 33 roles with a contrast job in the light block of `tokens.css`, in `DESIGN.md` ("Two themes: the contrast of every role") and live on `design/kit/color.html`.
+
+**Corrected while carrying it out.**
+- **P2** was not the Proof fields: the component and the product's Proof block wear the on-plate forms; the stand's demo of the round's values on `proof-fields.html` did not. The demo and its code sample now wear `.copy-value--on-plate` and `.kv--on-plate`.
+- **P3** was not the Money strip: the stand's own rule on bare `code` (`_page.css`) reached the hash; the strip now says its hash inherits its on-plate ink, so no host's rule reaches it.
+- **S2** was misread as captions over dark scenes. Measured again, the grey under the stand's captions is the drop shadow of the card above them: the depth roles keep their dark value in light (tokens-audit.md, step 3: "the depth values until step 7"), and a navy shadow on paper draws a grey halo. Not decided here; put to the founder as a new question on the hub.
+- **The ruler's plate** first went in as a colour in a background layer that may only hold a picture, which dropped the whole background in both themes; seen on screen (Codex's diff review did not catch it), written as a layer, measured again: the dark ruler draws as before.
+- **`kit.html`'s nineteen samples of the screens' own blocks** wear `data-theme="dark"`: those blocks read primitives until step 8 (Q6), so on the showcase they stay dark in both themes, as the screens still draw them.
+
+**Measured after.** The 80 pages again in both themes at 1440 and 375: light-only text failures from 630 runs to 214, the stand panel's 702 to 0; the dark theme element for element against the walk before: only the named moved. 252 snapshots, the 17 the step changed shot again, then all match. Codex read only on the diff: none found. Open before step 8, on the hub: Q8, the depth roles in light (a navy drop on paper draws a grey halo), and Q9, the Item card's facts on the tier's wash at 3.9:1.
+
+**Rejected.** Three new roles keeping every dark value for Q3 (a role per job where the job already has one); fixing the stand captions' ink while the halo under them stays; changing the root `--nav-muted`, which draws the roadmap on every page.
