@@ -208,6 +208,82 @@ The second theme is light (`D-258` point 1), and light grounds do not exist in `
 - **The screens' own blocks on the primitive level (step 6).** `design/system/screens/*.css` carry `kit.css` part 4.4 rule for rule (`D-269`, Q1), so they read colour as it did: 59 primitives, 86 reads across the seven files. Home 15: `--color-green`, `--color-pink`, `--color-plate-veil`, `--color-rule-faint`, `--color-text-hi`, `--color-text-lead`, `--color-text-soft`, `--filter-case-lift`, `--filter-skin-lift`, `--gradient-button-stripes`, `--gradient-daily-panel`, `--gradient-involves-stage`, `--shadow-edge`, `--shadow-edge-bright`, `--shadow-tile-lit-soft`. Case 22: `--color-bar-track`, `--color-card-deep`, `--color-down`, `--color-head-steam`, `--color-pink`, `--color-rarity-2`, `--color-rarity-3`, `--color-rarity-4-lit`, `--color-rarity-5-lit`, `--color-text`, `--color-text-hi`, `--color-text-soft`, `--color-up`, `--gradient-before-plate`, `--gradient-mode-battles`, `--gradient-mode-cases`, `--gradient-stripes`, `--shadow-bar-inset`, `--shadow-before-plate`, `--shadow-observed-row`, `--shadow-tick`, `--shadow-tile-lit`. Provably fair 14: `--color-card`, `--color-hash-well`, `--color-mode-light`, `--color-pink`, `--color-text`, `--color-text-hi`, `--color-text-lead`, `--color-text-soft`, `--gradient-button-stripes`, `--gradient-fair`, `--shadow-edge`, `--shadow-edge-lit`, `--shadow-fair`, `--shadow-tile-lit`. Deposit 5: `--color-button`, `--color-text-hi`, `--color-tile-veil`, `--gradient-row`, `--shadow-edge`. My items 11: `--color-green`, `--color-money`, `--color-text-hi`, `--color-text-soft`, `--color-veil`, `--gradient-menu`, `--gradient-steam`, `--shadow-edge`, `--shadow-figure-text`, `--shadow-shell`, `--shadow-tile-lit`. The catalogue 15: `--color-line-soft`, `--color-pink`, `--color-risk-high`, `--color-risk-low`, `--color-risk-mid`, `--color-skull-off`, `--color-text-hi`, `--color-text-soft`, `--color-tile`, `--color-tile-veil`, `--gradient-button-stripes`, `--gradient-mode-cases-card`, `--shadow-edge`, `--shadow-mode-art`, `--shadow-mode-card`. Responsible play 4: `--color-text-hi`, `--gradient-mode-battles`, `--gradient-stripes-m`, `--shadow-tile-lit-soft`. In the dark theme they read what the roles would; in the light theme a screen's block stays dark. Which of them take a role is a question of step 7, where the theme is tested on the whole showcase, and before the screens get the theme's switch at step 8.
 - **Dropped.** `--size-banner-v4` (read by nothing) and `--size-drop` (read only by grey-era rules no state wears), the pair stage 07 handed over (finding 7).
 
+## Stress test of the second theme (step 7), for review
+
+The second theme here is light (`D-258`), so the pack's "dark theme" step walks the light one. Nothing below is changed yet: these are the lists and the founder's questions (hub, "Step 7, the light theme"). Measured on 28 November 2026.
+
+**How it was measured.** Every page of `design/kit/` (80, `kit.html` and `shell.html` among them, the theme forced on `<html>` for those two, which carry no stand switch) in both themes at 1440 and at a 375 window: 320 loads, no script error, no failed request. Three instruments: (1) element for element, dark against light, every fill, edge and shadow against what lies under it, and every colour that stayed while the ground under it turned; (2) contrast of every visible text run against its worst pixel, text hidden, in both themes, and a failure counted only when it is new in light; (3) every semantic role and component token resolved in a probe in both themes, then compared pair by pair. Codex, read only on `gpt-5.6-terra`, took the source in three tasks: colour declarations in the system's files, the pairs, and the screens' blocks. Every product finding below was looked at on screen before it was kept.
+
+### Pairs: none missing
+
+123 semantic roles and 41 component tokens, each with its light pair; no name in one theme only (Claude and Codex). Five local custom properties inside components read a primitive and so carry no pair (`--sec-c` in the Section head, `--tier-hue` in the Daily ladder, `--story-c` in the Icon, `--rare-*` in the Feed tile, `--case-glow` in the Case tile), all within the named exception of one block (`What the semantic level does not take yet`); measured in light, only `--tier-hue` breaks (E3).
+
+### 1. Neighbourhood: what merges in light
+
+| # | What | Measured | Found by | Proposed |
+|---|---|---|---|---|
+| N1 | `--bg-hover` and `--bg-page` are one value in light (`--color-paper`) | a tab under the pointer: fill 242,243,249 on a page of 242,243,249, nothing to see; a Segmented option goes from white .72 at rest to the page's grey under the pointer, so the hover darkens it. Dark: a step lighter, 1.07:1 | Claude (hover measured), Codex (the merge) | Q1 |
+| N2 | the row hairline `--line-soft` a step fainter in light | 1.28:1 against its ground, 1.42:1 in dark, on every table of the stand | Claude | kept: a decorative rule, no threshold; named |
+| N3 | roles that part in dark and meet in light, with no place found where both meet: `--bg-card` and `--bg-menu`; `--bg-card-deep`, `--bg-tile` and `--bg-active`; `--bg-well` and `--bg-hash-well`; `--bg-note-plate` and `--bg-wash`; `--bg-row`, `--bg-layer` and `--bg-daily-panel`; `--bg-act` and `--bg-lit`; `--text-up`, `--text-match` and `--text-risk-low`; `--text-hi` and `--text-on-accent` | no surface merged on any page (instrument 1) | Claude and Codex | kept, named; a later place where two of them meet is a finding |
+
+### 2. Light pairs below their threshold
+
+| # | Role | Light | Where | Found by | Proposed |
+|---|---|---|---|---|---|
+| C1 | `--text-fail` | the dark value kept, 255,143,163: 1.3 to 1.55:1 | the Account menu's "Not copied", the Status notice's failed mark | Claude | Q2 |
+| C2 | `--text-risk-extreme` | the dark value kept: 2.74:1 on the tile, a glyph needs 3 | the fourth risk band's bolt, Case tile and Commit block | Claude and Codex | Q2 |
+| C3 | `--bg-error` | the dark value kept: 2.7:1 on the tile | the refusal mark's disc, the Badge `--bad` | Codex, verified | Q2 |
+| C4 | `--text-risk-off` | 1.37:1, faint by design | an unlit risk mark | Claude and Codex | kept: its comment says the lit marks carry the count |
+
+### 3. Escapees: a component reads a primitive and breaks in light
+
+| # | Where | Read | Measured in light | Found by | Proposed |
+|---|---|---|---|---|---|
+| E1 | the Note line's refusal (`note-line.css`), worn by the Field, the Sign-in block, the Commit block, the Limits panel, the Deposit dock | `--color-refuse` | 2.0 to 2.1:1 on the page | Claude (pixels), Codex (the read) | Q3 |
+| E2 | the Account menu's "Copied" (`account-menu.css`) | `--color-done`, `--color-done-wash` | 1.29:1 | Claude and Codex: the only two colour primitives a component reads outside the named exceptions, with the Button's busy sweep, which holds | Q3 |
+| E3 | the Daily ladder's reset clock, "00:00 UTC" (`daily-ladder.css`) | `--color-blue` | 2.32:1 on white | Claude (pixels), Codex (the read) | Q3 |
+
+**Why step 5 let them through.** Every state was shot in both themes (127 light snapshots), and those were compared for byte drift and looked at once per component, never measured for contrast: the light snapshot of "Copied" shows the defect. And the rule "a colour read in one block stays a primitive until step 9" let a colour on the theme's own ground skip its pair; E1 and E3 are that exception, E2 is not in it at all.
+
+### 4. A plate that stays dark, an ink that turns
+
+The component sits on a plate kept dark in both themes (`D-266`, Q3), and one of its words reads a theme role instead of the on-plate one.
+
+| # | Where | Measured in light | Found by | Proposed |
+|---|---|---|---|---|
+| P1 | the Footer's four counters, the Figure's caption (`footer.css`) | 1.72:1 on the footer plate | Claude | Q4 |
+| P2 | the Proof fields' keys and values on the fair plate (`proof-fields.css`), and the proof lines inside an Item card | 1.15 to 1.89:1 | Claude | Q4 |
+| P3 | the Money strip's hash in its well (`money-strip.css`) | 1.36:1 | Claude | Q4 |
+| P4 | the Case head's line under the name and its "How it works" link (`case-head.css`) | 1.66:1 and 3.14:1 on the head's navy | Claude | Q4 |
+| P5 | the Account head's Steam pill: the pill turns white, its link stays white (`account-head.css`), the reverse case | 1.0:1 | Claude | Q4 |
+| P6 | How this case works: the ruler's translucent plate turns grey over a light page, its figures 3.4:1, its prose 3.7:1 over the violet glow (`case-how.css`) | 3.4 and 3.7:1 | Claude | Q4 |
+| P7 | the Feed tile's weapon name at the foot of a saturated rarity wash | 3.23:1 at worst | Claude | kept, named: the worst pixel of one wash |
+
+### 5. The stand's own pages, not the system
+
+| # | Where | Measured | Found by | Proposed |
+|---|---|---|---|---|
+| S1 | `kit.html`: its own `<style>` reads 53 colour primitives (15 distinct), so its frames stay dark under components that turned light | 104 runs fail at 1440, 110 at 375 | Claude | Q5 |
+| S2 | the stand's captions over its dark demo scenes (`_page.css`, `.cp-dim`, `.cp-cap`) on fifteen pages | 2.0 to 4.2:1 | Claude | Q5 |
+| S3 | the stand panel's muted words (`_page.css`, `--nav-muted`) | 4.02:1, in both themes: not a theme finding | Claude | Q5 |
+| S4 | the File picker block on `kit.html` at 375 | 94px sideways | Claude | named, `D-270` Q2 |
+
+### 6. The screens' blocks on the primitive level
+
+`design/system/screens/*.css`: 57 distinct colour primitives in 132 reads (Codex; D-269 counted 59 by another method). 46 have a role whose dark value is exactly theirs, 11 have none; 42 sit on a plate or a picture at least once, 15 only on the ground. The screens are not on the system until step 8, so no change here can be seen yet. Q6.
+
+### Withdrawn on verification
+
+| Candidate | Why withdrawn |
+|---|---|
+| the Empty state's "See the cases" at 1.11:1 | on screen it is white on the act pink; the worst pixel was the stripes' edge |
+| the Case stage's cards on `case-head.html` at 1.0 to 1.1:1 | the cards stand behind the case and the stand's frame crops them; the same in dark |
+| the Commit block's price chip at 2.17:1 | gold on its dark chip, readable; the worst pixel was the act's stripe |
+| a proof line on the plate at 1.13:1 (`key-value-line.html`) | white on the blue plate on screen |
+| the Money strip's note at 3.47:1 | grey on white on screen, no darker pixel under it |
+| a Segmented option, "Classic", at 4.03:1 | not reproduced at rest on `category-bar.html`; `--text-on-accent` is the same dark ink in both themes |
+| 332 of Codex's 335 primitive reads | the named exceptions of one block or one surface (above); measured in light they hold, but for E1 and E3 |
+
 ## Findings
 
 ### 1. Drift: one role, several values

@@ -12,7 +12,7 @@
 <!-- the stand: the project's panel palette, then the stand's own styles -->
 <link rel="stylesheet" href="../../_nav.css">
 <link rel="stylesheet" href="_page.css">
-<script>window.KIT_SECTIONS = [{ id: 'foundations', label: 'Foundations' }, { id: 'inventory', label: 'Inventory' }, { id: 'review6', label: 'Step 6, the reconcile' }, { id: 'backlog', label: 'Backlog' }, { id: 'review3b', label: 'Round 3b' }, { id: 'review3', label: 'Round 3a' }, { id: 'review2', label: 'Round 2, the molecules' }, { id: 'review', label: 'Round 1, the atoms' }, { id: 'stands', label: 'Where it stands' }];</script>
+<script>window.KIT_SECTIONS = [{ id: 'foundations', label: 'Foundations' }, { id: 'inventory', label: 'Inventory' }, { id: 'review7', label: 'Step 7, the light theme' }, { id: 'review6', label: 'Step 6, the reconcile' }, { id: 'backlog', label: 'Backlog' }, { id: 'review3b', label: 'Round 3b' }, { id: 'review3', label: 'Round 3a' }, { id: 'review2', label: 'Round 2, the molecules' }, { id: 'review', label: 'Round 1, the atoms' }, { id: 'stands', label: 'Where it stands' }];</script>
 <script src="_nav.js"></script>
 </head>
 <body class="kt">
@@ -44,6 +44,49 @@
   <h2>Inventory</h2>
   <p>Every component built so far, read from the stand's registry: its level, its file in the system, its states and where it stands. The level comes from <code>design/kit/inventory.md</code>; a component without a row here does not exist yet.</p>
   <div class="kt-tbl"><table style="min-width:760px"><thead><tr><th>Component</th><th class="n">Level</th><th>Group</th><th>File</th><th>States</th><th>Stands on</th></tr></thead><tbody id="kit-inventory"></tbody></table></div>
+</section>
+
+<section class="kt-sec" id="review7">
+  <h2>Step 7, the light theme as a stress test: for review</h2>
+  <p>The second theme here is light (<code>D-258</code>), so the step walks the light one. <b>Nothing is changed yet</b>: below are what the walk found and seven questions. The source of truth is <code>design/kit/docs/tokens-audit.md</code>, "Stress test of the second theme (step 7)".</p>
+  <h3>How it was measured</h3>
+  <ul class="kt-list">
+    <li><b>The walk.</b> All 80 pages of the stand, <code>kit.html</code> and <code>shell.html</code> among them, in both themes at 1440 and at a 375 window: 320 loads, no script error, no failed request.</li>
+    <li><b>Three instruments.</b> Element for element, dark against light: every fill, edge and shadow against what lies under it, and every colour that stayed while its ground turned. Contrast of every text run against its worst pixel in both themes, counting only what is new in light. Every role and component token resolved in both themes and compared pair by pair.</li>
+    <li><b>Codex</b>, read only on <code>gpt-5.6-terra</code>, in three tasks on the source: colour declarations in the system's files, the pairs, the screens' blocks. Every product finding was looked at on screen before it was kept.</li>
+  </ul>
+  <h3>What holds</h3>
+  <ul class="kt-list">
+    <li><b>No pair missing</b>: 123 roles and 41 component tokens, each in both themes.</li>
+    <li><b>No surface merged at rest</b>: no card, tile, plate or menu lost its edge against what it stands on.</li>
+    <li><b>The switch</b> sets the theme before the first paint on the 78 stand pages that carry it (<code>_nav.js</code> in the head). <code>kit.html</code> and <code>shell.html</code> carry the product's panel, whose switch comes at step 8.</li>
+  </ul>
+  <h3>What breaks</h3>
+  <div class="kt-tbl"><table style="min-width:760px"><thead><tr><th>#</th><th>What</th><th>Measured in light</th><th>Found by</th><th>Proposed</th></tr></thead><tbody>
+    <tr><td>N1</td><td>Hover and the page are one grey in light (<code>--bg-hover</code> = <code>--bg-page</code>): a tab under the pointer shows nothing, a Segmented option darkens into the page</td><td>242,243,249 on 242,243,249</td><td>Claude and Codex</td><td>Q1</td></tr>
+    <tr><td>C1 to C3</td><td>Three light pairs kept their dark value: <code>--text-fail</code> (Not copied, a failed mark), <code>--text-risk-extreme</code> (the fourth band's bolt), <code>--bg-error</code> (the refusal disc, the Badge's bad form)</td><td>1.3 to 1.55, 2.74, 2.7:1</td><td>Claude; Codex for C2 and C3</td><td>Q2</td></tr>
+    <tr><td>E1 to E3</td><td>Escapees, a component reading a primitive: the Note line's refusal (<code>--color-refuse</code>, on five components), the Account menu's Copied (<code>--color-done</code>), the Daily ladder's reset clock (<code>--color-blue</code>)</td><td>2.0 to 2.1, 1.29, 2.32:1</td><td>Claude and Codex</td><td>Q3</td></tr>
+    <tr><td>P1 to P6</td><td>A plate kept dark in both themes, a word on it reading the theme's role: the Footer's counters, the Proof fields on the fair plate, the Money strip's hash, the Case head's line and its link, the Account head's Steam pill (the reverse: the pill turns, its link does not), the ruler of How this case works going grey over a light page</td><td>1.0 to 3.7:1</td><td>Claude</td><td>Q4</td></tr>
+    <tr><td>S1 to S3</td><td>The stand's own pages: <code>kit.html</code>'s own style reads 53 colour primitives, so its frames stay dark under light components; the stand's captions over its dark demo scenes on fifteen pages; the panel's muted words, 4.02:1 in both themes</td><td>104 runs on <code>kit.html</code>; 2.0 to 4.2:1; 4.02:1</td><td>Claude</td><td>Q5</td></tr>
+  </tbody></table></div>
+  <p><b>Why step 5 let them through.</b> Every state was shot in both themes, 127 light snapshots, but they were compared for byte drift and looked at once per component, never measured for contrast; the light snapshot of Copied shows the defect. And "a colour read in one block stays a primitive until step 9" let a colour on the theme's own ground skip its pair: E1 and E3 are that exception, E2 is outside it.</p>
+  <p><b>Named and kept:</b> the row hairline a step fainter in light (1.28 against 1.42:1, decorative, no threshold); eight pairs of roles that part in dark and meet in light, with no place found where both meet; the unlit risk mark at 1.37:1, faint by design; the Feed tile's name at 3.23:1 on the worst pixel of one rarity wash. <b>Withdrawn on verification</b>, six candidates and 332 of Codex's 335 primitive reads, each with its reason in <code>tokens-audit.md</code>.</p>
+  <h3>Q1. Hover and press in light</h3>
+  <p>Hover has to part from both grounds it stands on, the page (242,243,249) and a white menu. Recommended: light <code>--bg-hover</code> takes <code>--color-paper-2</code> (232,234,244, a value the kit already has), and <code>--bg-active</code> one new value a step past it, measured when it is made. Dark does not move.</p>
+  <h3>Q2. The three light pairs below their threshold</h3>
+  <p>Recommended: <code>--text-fail</code> and <code>--text-risk-extreme</code> take the deep red the light theme already reads for <code>--text-error</code> (5.7:1 on the tile); <code>--bg-error</code> takes the same red, and what stands on it reads white in light, since the dark ink on it would fall to 2.9:1 (white holds 6.8:1). Dark does not move.</p>
+  <h3>Q3. The three escapees</h3>
+  <p>Each component reads a role in place of its primitive, so the theme reaches it. Recommended: the refusal's words read <code>--text-fail</code> (in dark the pink moves from 255,130,151 to 255,143,163, a named change of look); Copied reads <code>--text-match</code>, the green the Copyable value already says Copied in, and its wash one new role with a light pair (in dark its green moves from 123,232,160 to 51,204,102); the reset clock reads one new role, the blue of a time, dark <code>--color-blue</code> as now and light the deep blue <code>--text-risk-mid</code> reads (4.8:1). The other way: three new roles that keep every dark value.</p>
+  <h3>Q4. A word on a plate that stays dark</h3>
+  <p>Recommended: each reads its on-plate role in its component file (the Footer's counters, the Proof fields where they stand on the fair plate, the Money strip's hash, the Case head's line and link), the Account head's Steam link reads the theme's ink because its pill turns, and the ruler of How this case works keeps an opaque dark plate in both themes, as the Case stage does. Dark does not move.</p>
+  <h3>Q5. The stand's own pages</h3>
+  <p>Recommended: <code>kit.html</code>'s own style reads roles in place of its 15 primitives, so the frozen showcase follows the theme; the stand's captions over a dark scene read on-plate ink; the panel's muted words take a value that holds 4.5:1 in both themes. None of this is the product.</p>
+  <h3>Q6. The screens' blocks</h3>
+  <p>57 primitives in 132 reads: 46 have a role whose dark value is exactly theirs, 11 have none, 42 sit on a plate at least once. The screens reach the system only at step 8. Recommended: the 46 take their roles at step 8 with the link, which moves no dark pixel by construction, and the light pass on the screens decides the 11, ten of them on a plate.</p>
+  <h3>Q7. The light theme in the product</h3>
+  <p>Yours, and separate from all of the above. If the answer is no, only the switch in <code>design/_nav.js</code> goes, so the theme stops being a feature: the light block of <code>tokens.css</code>, its contrast in <code>DESIGN.md</code>, both themes on the colour page and the stand's switch stay as material. Recommended: decide at step 8, after seeing the light theme on the screens themselves.</p>
+  <h3>After your answers</h3>
+  <p>The fixes, then the light snapshots shot again, the dark and light contrast of every pair written beside its token, in <code>DESIGN.md</code> and on the colour page, and the walk run once more.</p>
 </section>
 
 <section class="kt-sec" id="review6">
@@ -303,7 +346,7 @@
     <li><b>Step 4, done</b> (<code>D-262</code>): these foundation pages and the founder's first review on screen, its answers in <code>design/kit/docs/tokens-audit.md</code>, "Review of the foundations".</li>
     <li><b>Step 5, done</b> (<code>D-268</code>): the components in rounds, atoms, then molecules, then organisms; each with its file, its states in both themes and its page, added to this panel in the group of its level. Round 0, the Button, is the reference (D-263); round 1, the other 21 atoms, is accepted (D-264); round 2, the 23 molecules, is accepted (D-265), three of them atoms since; round 3a, the Rare mark, the Field, the Account head and the 18 organisms that hold no organism, is accepted (D-266); round 3b, the five organisms that hold one, is accepted (D-267). Measured on the system before the close: <code>shell.html</code> differs only in the screen column's margins, <code>kit.html</code> matches on 37 of its 60 component blocks and the rest wait for the rename map and the screens' blocks.</li>
     <li><b>Step 6, done</b> (<code>D-269</code>): the three lists, your answers, and the work: the screens' blocks in <code>design/system/screens/</code>, the column in <code>layout.css</code>, the rename map measured on the 51 states, the deletions, <code>backlog.md</code>, the second census. <a href="kit.html">kit.html</a> and <a href="shell.html">shell.html</a> load the system's <code>index.css</code>, measured once.</li>
-    <li><b>Step 7, next</b>, the three questions answered (<code>D-270</code>): the second theme as a stress test on the whole showcase, which here is the light theme (<code>D-258</code>), and the question of the screens' blocks on the primitive level.</li>
+    <li><b>Step 7, for review</b>: the light theme walked on all 80 pages of the stand in both themes, what breaks and seven questions under "Step 7, the light theme". Nothing changed yet.</li>
     <li><b>Kept as it was</b>: the screens, on <code>kit.css</code> until step 8, when their markup and their link move together.</li>
   </ul>
 </section>
