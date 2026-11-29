@@ -405,6 +405,8 @@ A hybrid: depth comes first from three dark surfaces stepped against the page, t
 
 59 distinct shadows render in all; the four above are the ones with a job named. The rest are literals in the block sheets, many of them a rarity's own light.
 
+In the light theme the eight drops under a surface (the depth roles of a card, its hover, the shell, the fair plate, a money plate, a mode card, a large avatar and a menu) keep their colour, offsets and blur at about a third of the dark alpha, since a navy drop at its dark alpha draws a grey halo on paper; the drops under art and the glows keep their value (`D-272`).
+
 ### Named Rules
 **The Glow On Demand Rule.** Nothing glows at rest except a rarity. A button glows under the pointer or on focus, and stops.
 

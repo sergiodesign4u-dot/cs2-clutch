@@ -645,6 +645,18 @@
      that holds; each named "variable, value, why" in tokens-audit.md, "The light theme's values, new at step 7". ===== */
   --color-green-wash-paper: rgba(17, 107, 53, .12); /* the wash under a done copy on a light ground: --color-green-deep at .12, so the green words on it hold 5.5:1 over a white menu, where the dark wash's light green left them at 1.3:1; technical, the light pair of D-271 Q3 */
   --color-mode-light-paper: #C2A6EC; /* the violet light at a prose plate's edge on a light ground: the dark --color-mode-light at 45 % over white leaves the body grey beside it at 2.9:1, this lavender 4.6:1 and the plate still violet at its edge; technical, the light pair of D-271 Q4 */
+
+  /* ===== The light theme's values, new after stage 08 step 7, D-272: the founder's "as you recommend" to Q8 and Q9. A navy drop at its dark
+     alpha draws a grey halo on paper under every surface; the light pair keeps the drop's colour, offset and blur and takes about a third of
+     its alpha, each named "variable, value, why" in tokens-audit.md, "The light theme's values, new after step 7". ===== */
+  --shadow-card-paper: 0 10px 22px rgba(3, 3, 16, .15); /* the lift under a card on a light ground: --shadow-card at a third of its .45; technical, the light pair of D-272 Q8 */
+  --shadow-card-hover-paper: 0 14px 28px rgba(3, 3, 16, .18); /* the same card lifted under the pointer: --shadow-card-hover at a third of its .55; technical, the light pair of D-272 Q8 */
+  --shadow-shell-paper: var(--shadow-tile-edge), 0 10px 26px rgba(0, 0, 0, .12); /* the header strip's and the rail panel's lift: the hairline of --shadow-shell kept, its --shadow-lift at a third of .35; technical, the light pair of D-272 Q8 */
+  --shadow-fair-paper: 0 14px 34px rgba(6, 10, 30, .17); /* the drop under the fair blue plate: --shadow-fair at a third of its .50; technical, the light pair of D-272 Q8 */
+  --shadow-plate-deep-paper: 0 14px 34px rgba(6, 10, 30, .18); /* the deeper drop under a money plate: --shadow-plate-deep at a third of its .55; technical, the light pair of D-272 Q8 */
+  --shadow-mode-card-paper: inset 0 1px 0 rgba(255, 255, 255, .25), 0 10px 30px rgba(6, 10, 30, .15); /* a mode card's lit top kept, its lift at a third of .45; technical, the light pair of D-272 Q8 */
+  --shadow-avatar-l-paper: 0 0 0 2px rgba(255, 255, 255, .85), 0 6px 14px rgba(6, 10, 30, .15); /* a large avatar's white ring kept, its lift at a third of .45; technical, the light pair of D-272 Q8 */
+  --shadow-menu-paper: 0 24px 48px rgba(0, 0, 0, .17); /* the shadow under an open menu and a phone sheet: --shadow-menu at a third of its .50; technical, the light pair of D-272 Q8 */
 }
 
 /* the live drop tile on a phone, founder of 4 Nov 2026: "лайв фид в раза два меньше по высоте"; D-209; from design/v4/theme.css */
@@ -851,36 +863,36 @@
 
   /* Depth: lifts, glows and the shadows under art */
   --depth-card: var(--shadow-card); /* the lift under a card. Depth: 7 rules in 5 blocks (After my items' second gate, Drop card, Empty state). Depth: a shadow or a glow carries colour but
-     no contrast threshold. The same in both themes for now; step 7 reads whether the light theme needs it softer. */
+     no contrast threshold. Light takes its pair at a third of the alpha since D-272 (Q8). */
   --depth-shell: var(--shadow-shell); /* the edge and lift of the header strip, the rail's panel, the selection bar and the account head. Depth: 4 rules in 4 blocks (After its third look,
-     Header, Rail). Depth: a shadow or a glow carries colour but no contrast threshold. The same in both themes for now; step 7 reads whether the light
-     theme needs it softer. */
+     Header, Rail). Depth: a shadow or a glow carries colour but no contrast threshold. Light takes its pair at a third of
+     the alpha since D-272 (Q8). */
   --depth-fair: var(--shadow-fair); /* the drop under the fair blue plate. Depth: 3 rules in 3 blocks (Before you spend, The page's head, Check a round). Depth: a shadow or a glow carries
-     colour but no contrast threshold. The same in both themes for now; step 7 reads whether the light theme needs it softer. */
+     colour but no contrast threshold. Light takes its pair at a third of the alpha since D-272 (Q8). */
   --depth-plate-deep: var(--shadow-plate-deep); /* the deeper drop under a money plate. Depth: 3 rules in 2 blocks (Payment panel, Before you spend). Depth: a shadow or a glow carries colour but no
-     contrast threshold. The same in both themes for now; step 7 reads whether the light theme needs it softer. */
+     contrast threshold. Light takes its pair at a third of the alpha since D-272 (Q8). */
   --depth-mode-card: var(--shadow-mode-card); /* a mode card's lit top and lift. Depth: 2 rules in 2 blocks (Mode card, The page's head). Depth: a shadow or a glow carries colour but no contrast
-     threshold. The same in both themes for now; step 7 reads whether the light theme needs it softer. */
+     threshold. Light takes its pair at a third of the alpha since D-272 (Q8). */
   --depth-mode-art: var(--shadow-mode-art); /* the shadow under a mode card's art. Depth: 2 rules in 2 blocks (Mode card, The page's head). Depth: a shadow or a glow carries colour but no contrast
-     threshold. The same in both themes for now; step 7 reads whether the light theme needs it softer. */
+     threshold. The same in both themes, kept by D-272 (Q8): a drop under art. */
   --depth-avatar: var(--shadow-avatar-l); /* the white ring and lift of a large avatar. Depth: 2 rules in 2 blocks (Avatar, Popover menu). Depth: a shadow or a glow carries colour but no contrast
-     threshold. The same in both themes for now; step 7 reads whether the light theme needs it softer. */
+     threshold. Light takes its pair at a third of the alpha since D-272 (Q8). */
   --depth-act-glow: var(--shadow-button); /* the pink glow under the act. Depth: 5 rules in 4 blocks (Button, Segmented control, Form controls). Parent: смак. Depth: a shadow or a glow carries
-     colour but no contrast threshold. The same in both themes for now; step 7 reads whether the light theme needs it softer. */
+     colour but no contrast threshold. The same in both themes, kept by D-272 (Q8): a shadow under art or a glow. */
   --depth-skin-drop: var(--shadow-skin-drop); /* the shadow under a skin on a case. Depth: 2 rules in 2 blocks (A case as home draws it, After my items' second gate). Depth: a shadow or a glow
-     carries colour but no contrast threshold. The same in both themes for now; step 7 reads whether the light theme needs it softer. */
+     carries colour but no contrast threshold. The same in both themes, kept by D-272 (Q8): a shadow under art or a glow. */
   --depth-skin-card: var(--shadow-skin-card); /* the shadow under a skin on a card. Depth: 3 rules in 3 blocks (Drop card, Case stage, How this case works). Depth: a shadow or a glow carries colour
-     but no contrast threshold. The same in both themes for now; step 7 reads whether the light theme needs it softer. */
+     but no contrast threshold. The same in both themes, kept by D-272 (Q8): a shadow under art or a glow. */
   --depth-skin-prize: var(--shadow-skin-prize); /* the shadow under the won skin. Depth: 2 rules in 2 blocks (Outcome card, The stage form). Depth: a shadow or a glow carries colour but no contrast
-     threshold. The same in both themes for now; step 7 reads whether the light theme needs it softer. */
+     threshold. The same in both themes, kept by D-272 (Q8): a shadow under art or a glow. */
   --depth-case-lift: var(--filter-case-lift); /* the lift of a case picture. Depth: 2 rules in 2 blocks (Before you spend, What opening a case here involves). Depth: a shadow or a glow carries colour
-     but no contrast threshold. The same in both themes for now; step 7 reads whether the light theme needs it softer. */
+     but no contrast threshold. The same in both themes, kept by D-272 (Q8): a shadow under art or a glow. */
   --depth-skin-lift: var(--filter-skin-lift); /* the lift of a skin picture. Depth: 2 rules in 2 blocks (Before you spend, What opening a case here involves). Depth: a shadow or a glow carries colour
-     but no contrast threshold. The same in both themes for now; step 7 reads whether the light theme needs it softer. */
+     but no contrast threshold. The same in both themes, kept by D-272 (Q8): a shadow under art or a glow. */
   --depth-figure-text: var(--shadow-figure-text); /* the soft shadow under a figure on a plate. Depth: 5 rules in 4 blocks (After its third look, Payment panel, Before you spend). Depth: a shadow or a
-     glow carries colour but no contrast threshold. The same in both themes for now; step 7 reads whether the light theme needs it softer. */
+     glow carries colour but no contrast threshold. The same in both themes, kept by D-272 (Q8): a shadow under art or a glow. */
   --depth-stub-text: var(--shadow-stub-text); /* the shadow under the words of a ticket stub. Depth: 2 rules in 2 blocks (Payment panel, Before you spend). Depth: a shadow or a glow carries colour
-     but no contrast threshold. The same in both themes for now; step 7 reads whether the light theme needs it softer. */
+     but no contrast threshold. The same in both themes, kept by D-272 (Q8): a shadow under art or a glow. */
 
   /* States: born at step 5 with the Button, the reference of round 0, each in both themes */
   --bg-hover: var(--color-card); /* the ground a row or a tile takes under the pointer, a step lighter than the menu or plate it stands in, as the popover's options (D-238) and the item
@@ -889,7 +901,7 @@
   --bg-active: var(--color-card-hover); /* the ground while pressed, a step past the hover: dark, the baseline's own hover navy (--color-card-hover, deep walk of 20 Oct 2026), until now read by
      nothing; light, the light tile. Fill. A ground. */
   --depth-card-hover: var(--shadow-card-hover); /* the lift under a card the pointer brings, a deep navy shadow, as kit.css draws it on the Drop card and the Recent drop card (stage 08 step 5, round 2:
-     kit.css lists it among the state primitives step 5 makes into tokens). Depth: no threshold; the same in both themes for now, read at step 7. */
+     kit.css lists it among the state primitives step 5 makes into tokens). Depth: no threshold; light takes its pair at a third of the alpha since D-272 (Q8). */
   --bg-toggle-hover: var(--color-burger-hover); /* the burger tile under the pointer, a step lighter than the toggle's own --bg-toggle, and on a phone while the drawer it opens is open: the Header's
      burger under 900px and the Rail's toggle from 900px. Two blocks, one job; it took the place of --header-menu-bg-hover and --rail-toggle-bg-hover, no
      value moved (D-266, Q1). Fill. A ground; light a step deeper than the light toggle --color-paper-3. */
@@ -920,7 +932,7 @@
   --bg-scrim-sheet: var(--color-scrim-sheet); /* the veil behind a phone sheet, the Popover menu's and the Account menu's: two blocks since the account menu was split out (rename map row 2). Fill, a
      veil, no threshold; read again at step 7. */
   --bg-handle: var(--color-handle); /* the handle at the top of a phone sheet, the Popover menu's and the Account menu's. Fill; read again at step 7. */
-  --depth-menu: var(--shadow-menu); /* the shadow under an open menu and a phone sheet, the Popover menu's and the Account menu's. Depth, no threshold; read again at step 7. */
+  --depth-menu: var(--shadow-menu); /* the shadow under an open menu and a phone sheet, the Popover menu's and the Account menu's. Depth, no threshold; light takes its pair at a third of the alpha since D-272 (Q8). */
 
   /* Roles the organisms brought at step 5: a job two blocks repeat, each in both themes (D-266, Q1) */
   --text-fail: var(--color-fail); /* the words of a failure: the Account menu's Not copied, select it by hand, the Status notice's failed mark. Two blocks; both read the primitive until
@@ -1061,26 +1073,26 @@
   --line-ring-soft: var(--shadow-ring-ink); /* dark --shadow-avatar-bot; a new light value, its why at the end of the primitives */
 
   /* Depth: lifts, glows and the shadows under art */
-  --depth-card: var(--shadow-card); /* the same for now, read at step 7 */
-  --depth-shell: var(--shadow-shell); /* the same for now, read at step 7 */
-  --depth-fair: var(--shadow-fair); /* the same for now, read at step 7 */
-  --depth-plate-deep: var(--shadow-plate-deep); /* the same for now, read at step 7 */
-  --depth-mode-card: var(--shadow-mode-card); /* the same for now, read at step 7 */
-  --depth-mode-art: var(--shadow-mode-art); /* the same for now, read at step 7 */
-  --depth-avatar: var(--shadow-avatar-l); /* the same for now, read at step 7 */
-  --depth-act-glow: var(--shadow-button); /* the same for now, read at step 7 */
-  --depth-skin-drop: var(--shadow-skin-drop); /* the same for now, read at step 7 */
-  --depth-skin-card: var(--shadow-skin-card); /* the same for now, read at step 7 */
-  --depth-skin-prize: var(--shadow-skin-prize); /* the same for now, read at step 7 */
-  --depth-case-lift: var(--filter-case-lift); /* the same for now, read at step 7 */
-  --depth-skin-lift: var(--filter-skin-lift); /* the same for now, read at step 7 */
-  --depth-figure-text: var(--shadow-figure-text); /* the same for now, read at step 7 */
-  --depth-stub-text: var(--shadow-stub-text); /* the same for now, read at step 7 */
+  --depth-card: var(--shadow-card-paper); /* dark --shadow-card; light --shadow-card-paper since D-272 (Q8): the dark drop at .45 left a caption under a card at 2.0:1 on paper */
+  --depth-shell: var(--shadow-shell-paper); /* dark --shadow-shell; light --shadow-shell-paper since D-272 (Q8), the lift at a third */
+  --depth-fair: var(--shadow-fair-paper); /* dark --shadow-fair; light --shadow-fair-paper since D-272 (Q8), the drop at a third */
+  --depth-plate-deep: var(--shadow-plate-deep-paper); /* dark --shadow-plate-deep; light --shadow-plate-deep-paper since D-272 (Q8), the drop at a third */
+  --depth-mode-card: var(--shadow-mode-card-paper); /* dark --shadow-mode-card; light --shadow-mode-card-paper since D-272 (Q8), the lit top kept, the lift at a third */
+  --depth-mode-art: var(--shadow-mode-art); /* the same: a shadow under art or a glow, kept in light by D-272 (Q8) */
+  --depth-avatar: var(--shadow-avatar-l-paper); /* dark --shadow-avatar-l; light --shadow-avatar-l-paper since D-272 (Q8), the ring kept, the lift at a third */
+  --depth-act-glow: var(--shadow-button); /* the same: a shadow under art or a glow, kept in light by D-272 (Q8) */
+  --depth-skin-drop: var(--shadow-skin-drop); /* the same: a shadow under art or a glow, kept in light by D-272 (Q8) */
+  --depth-skin-card: var(--shadow-skin-card); /* the same: a shadow under art or a glow, kept in light by D-272 (Q8) */
+  --depth-skin-prize: var(--shadow-skin-prize); /* the same: a shadow under art or a glow, kept in light by D-272 (Q8) */
+  --depth-case-lift: var(--filter-case-lift); /* the same: a shadow under art or a glow, kept in light by D-272 (Q8) */
+  --depth-skin-lift: var(--filter-skin-lift); /* the same: a shadow under art or a glow, kept in light by D-272 (Q8) */
+  --depth-figure-text: var(--shadow-figure-text); /* the same: a shadow under art or a glow, kept in light by D-272 (Q8) */
+  --depth-stub-text: var(--shadow-stub-text); /* the same: a shadow under art or a glow, kept in light by D-272 (Q8) */
 
   /* States */
   --bg-hover: var(--color-paper-2); /* dark --color-card; light reuses --color-paper-2 since step 7 (D-271, Q1): --color-paper was the page itself, so a hover on the page showed nothing; this one parts from the page (1.08:1) and from a white menu (1.2:1) */
   --bg-active: var(--color-paper-3); /* dark --color-card-hover; light reuses --color-paper-3 since step 7 (D-271, Q1), a step past the hover: 1.14:1 on the page, 1.26:1 on a white menu */
-  --depth-card-hover: var(--shadow-card-hover); /* the same: a lift, read again at step 7 */
+  --depth-card-hover: var(--shadow-card-hover-paper); /* dark --shadow-card-hover; light --shadow-card-hover-paper since D-272 (Q8), the lift at a third */
   --bg-toggle-hover: var(--color-line-light); /* dark --color-burger-hover; light reuses --color-line-light, a value the kit already has */
   --line-focus: var(--color-ground); /* dark --color-text-hi; light reuses --color-ground, a value the kit already has. Both themes, step 7: dark 19.4:1 on the tile, light 16.4:1 on the tile, threshold 3:1. */
 
@@ -1095,7 +1107,7 @@
   --text-meta-on-plate: var(--color-text-muted); /* the same: the plate or the sheet keeps its colour in both themes, read again at step 7 */
   --bg-scrim-sheet: var(--color-scrim-sheet); /* the same: the plate or the sheet keeps its colour in both themes, read again at step 7 */
   --bg-handle: var(--color-handle); /* the same: the plate or the sheet keeps its colour in both themes, read again at step 7 */
-  --depth-menu: var(--shadow-menu); /* the same: the plate or the sheet keeps its colour in both themes, read again at step 7 */
+  --depth-menu: var(--shadow-menu-paper); /* dark --shadow-menu; light --shadow-menu-paper since D-272 (Q8): the menu keeps its plate, the drop it casts on paper falls to a third */
 
   /* Roles the organisms brought at step 5 (D-266) */
   --text-fail: var(--color-footer-age); /* dark --color-fail; light reuses --color-footer-age since step 7 (D-271, Q2): the dark pink held 1.3 to 1.6:1 on paper, this deep red 6.2:1 on the page, 4.5:1 on --bg-fail-wash */
@@ -1193,6 +1205,8 @@
      does not (D-266, Q3); no value moved */
   /* Hero, round 2 of step 5 (design/system/components/hero.css) */
   --hero-trust-depth-hover: var(--shadow-trust-hover); /* the trust badge's lit edge and green glow under the pointer: a hover depth with no role to take it, one reader */
+  /* Item card, D-272 (Q9; design/system/components/item-card.css) */
+  --item-card-wash: 42%; /* the share of the item's tier in the wash rising from the card's foot (D-241); dark as kit.css draws it */
   /* Media slot, round 1 of step 5 (design/system/components/media-slot.css) */
   --media-case-glow: var(--color-pink); /* the light round a skin in a case when its screen names none: the case tile and the daily case set --case-glow, the others take the act pink; no role
      is a light colour and --color-pink is read on several surfaces */
@@ -1280,6 +1294,8 @@
   --footer-target-ring: var(--shadow-avatar-bot); /* the same: the plate keeps its colour in both themes (D-266, Q3) */
   /* Hero, round 2 of step 5 (design/system/components/hero.css) */
   --hero-trust-depth-hover: var(--shadow-trust-hover); /* the same: the badge is a dark glass plate in both themes, so its glow is the same; read again at step 7 */
+  /* Item card, D-272 (Q9; design/system/components/item-card.css) */
+  --item-card-wash: 25%; /* light: the tier at 25 % from the foot, where 42 % left the facts on the red tier at 3.9:1 over a white card */
   /* Media slot, round 1 of step 5 (design/system/components/media-slot.css) */
   --media-case-glow: var(--color-pink); /* the same: a glow in the brand pink reads on either ground; read again at step 7 with the depth roles */
   /* Money strip, round 2 of step 5 (design/system/components/money-strip.css) */

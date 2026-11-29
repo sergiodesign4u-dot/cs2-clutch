@@ -6,7 +6,7 @@
  *   Figure (.fig--money .fig--title, the value), Icon (.icon--share, .icon--coin), Key-value line (.kv, the facts), Note line (.note, the Exchange line).
  *   The molecule's own: the card's face and its grade, the hexagon behind the skin, the band, the share glyph's box, the acts' veil, how all of it is placed.
  * Reads: --bg-card, --bg-page, --bg-tile, --bg-veil, --bg-rarity-5 (the default tier), --text-hi, --text-body, --text-meta, --line-edge, --line-soft,
- *   --line-lit, --line-focus, --depth-card, --depth-skin-drop; geometry, type and motion from the primitives. The tier is --item-tier, set by the
+ *   --line-lit, --line-focus, --depth-card, --depth-skin-drop, and its own token --item-card-wash (D-272, Q9: the tier's share in the foot's wash, 42 % dark, 25 % light); geometry, type and motion from the primitives. The tier is --item-tier, set by the
  *   page from the rarity ladder (--bg-rarity-1 to -7), as --case-art is on .media--case. Colour primitives read directly, each waiting for step 9
  *   (tokens-audit.md): --color-pink-on-dark (read in the block "After my items' second gate", the card's own D-241 pass: the pink of a card on its way
  *   to Steam) and --color-line (one of the six with one reader per surface: the band's rule on a sold or gone card).
@@ -21,7 +21,7 @@
   --item-card-skin: 1.18; /* the skin's scale over its hexagon at rest, D-241: it overlaps the hexagon's points as a drop tile's skin does; технічне рішення */
 }
 .item-card { --item-tier: var(--bg-rarity-5); position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; padding: var(--space-4) var(--space-3); border-radius: var(--radius-m); text-align: center;
-  background: linear-gradient(to top, color-mix(in srgb, var(--item-tier) 42%, transparent), transparent 62%), linear-gradient(160deg, color-mix(in srgb, var(--item-tier) 14%, var(--bg-card)), var(--bg-card) 55%);
+  background: linear-gradient(to top, color-mix(in srgb, var(--item-tier) var(--item-card-wash), transparent), transparent 62%), linear-gradient(160deg, color-mix(in srgb, var(--item-tier) 14%, var(--bg-card)), var(--bg-card) 55%);
   box-shadow: inset 0 var(--size-edge) 0 color-mix(in srgb, var(--item-tier) 80%, transparent), var(--line-edge), var(--depth-card); transition: translate .2s, box-shadow .2s; } /* D-241: the grade washed up from the foot, its line on the top edge */
 .item-card::after { content: ''; position: absolute; left: 50%; bottom: 0; width: var(--size-tap); height: calc(var(--size-edge) + var(--size-hairline)); translate: -50% 0; border-radius: var(--radius-xs) var(--radius-xs) 0 0; background: var(--item-tier); box-shadow: 0 0 var(--space-3) var(--size-hairline) var(--item-tier); }
 

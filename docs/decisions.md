@@ -8088,3 +8088,17 @@ The state token named `--color-focus` in the pack is `--line-focus` here: a ring
 **Measured after.** The 80 pages again in both themes at 1440 and 375: light-only text failures from 630 runs to 214, the stand panel's 702 to 0; the dark theme element for element against the walk before: only the named moved. 252 snapshots, the 17 the step changed shot again, then all match. Codex read only on the diff: none found. Open before step 8, on the hub: Q8, the depth roles in light (a navy drop on paper draws a grey halo), and Q9, the Item card's facts on the tier's wash at 3.9:1.
 
 **Rejected.** Three new roles keeping every dark value for Q3 (a role per job where the job already has one); fixing the stand captions' ink while the halo under them stays; changing the root `--nav-muted`, which draws the roadmap on every page.
+
+## D-272. Q8 and Q9 of step 7: the drops under a surface and the Item card's wash in light
+
+**Date:** 2026-11-29. **Stage:** 08, after step 7. **Founder:** "как рекомендуешь" (as you recommend), to Q8 and Q9 of the hub's "Open for you, before step 8".
+
+**What was decided and done.**
+1. **Q8.** The 8 depth roles under a surface (`--depth-card`, `-card-hover`, `-shell`, `-fair`, `-plate-deep`, `-mode-card`, `-avatar`, `-menu`) take a light pair: eight new primitives `--shadow-*-paper`, each the dark drop's colour, offsets and blur at about a third of its alpha (`tokens-audit.md`, "The light theme's values, new after step 7"). The 9 others, the drops under art, the act's glow and the two text shadows, keep their dark value in light. Dark does not move.
+2. **Q9.** The Item card's wash rising from its foot reads a component token, `--item-card-wash`: 42 % in dark as before, 25 % in light. Dark does not move.
+
+**Measured after.** The 80 pages in both themes at 1440 and 375, counted by one script on the walk before and the walk after: text failing only in light from 247 runs in 45 places to 70 in 24 (the 214 written at D-271 grouped the same walk by another key), none arriving; dark failures 162 before and after. The halo captions under the Drop card, the Recent drop card, the Item card, the Empty state, the Money strip, the Proof block and eleven more places pass; the Item card's facts on the red tier pass in the card and in the grid. Codex read only on the diff, on `gpt-5.6-terra`: none found (8 of 8 primitives a third with colour and offsets kept, 17 of 17 dark depth values unchanged, the token in both blocks, no em dash).
+
+**Found while measuring, put to the founder.** Two cards on paper cast a drop their component reads straight from a primitive rather than through a depth role, so Q8 did not reach them: the Outcome card (`--shadow-outcome`, its captions at 2.0 to 2.2:1) and the Case head (`--shadow-stage`, the fall of its block, its caption at 2.6:1). Q10 on the hub.
+
+**Rejected.** Softening the drops under art in light too: they ground an object, and no text stands in their halo.

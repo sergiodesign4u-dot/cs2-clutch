@@ -172,6 +172,24 @@ Dark changes of look, both named by the founder's "as you recommend" to Q3:
 
 Every other change of step 7 moves the light theme only: `--bg-hover`, `--bg-active`, `--bg-error`, `--text-fail`, `--text-risk-extreme`, `--bg-prose-light` take light values; `--text-on-error`, `--bg-match-wash` and `--text-time` are new roles that keep their readers' dark values; `--case-how-ruler-under` is transparent in dark. The Badge's bad form, the Daily ladder's clock, the Footer's captions, the Case head's line and link, the Account head's Steam link and the Money strip's hash read them; in the dark theme each draws what it drew.
 
+## The light theme's values, new after step 7
+
+D-272, the founder's "as you recommend" to Q8 and Q9. A drop keeps its colour, its offsets and its blur and takes about a third of its alpha: on paper the dark alpha drew a grey halo under every surface, and the caption under a card fell to 2.0:1.
+
+| Variable | Value | Why |
+|---|---|---|
+| `--shadow-card-paper` | `0 10px 22px rgba(3, 3, 16, .15)` | `--depth-card` light: `--shadow-card` at a third of .45 |
+| `--shadow-card-hover-paper` | `0 14px 28px rgba(3, 3, 16, .18)` | `--depth-card-hover` light: `--shadow-card-hover` at a third of .55 |
+| `--shadow-shell-paper` | `var(--shadow-tile-edge), 0 10px 26px rgba(0, 0, 0, .12)` | `--depth-shell` light: the hairline kept, `--shadow-lift` at a third of .35 |
+| `--shadow-fair-paper` | `0 14px 34px rgba(6, 10, 30, .17)` | `--depth-fair` light: `--shadow-fair` at a third of .50 |
+| `--shadow-plate-deep-paper` | `0 14px 34px rgba(6, 10, 30, .18)` | `--depth-plate-deep` light: `--shadow-plate-deep` at a third of .55 |
+| `--shadow-mode-card-paper` | `inset 0 1px 0 rgba(255, 255, 255, .25), 0 10px 30px rgba(6, 10, 30, .15)` | `--depth-mode-card` light: the lit top kept, the lift at a third of .45 |
+| `--shadow-avatar-l-paper` | `0 0 0 2px rgba(255, 255, 255, .85), 0 6px 14px rgba(6, 10, 30, .15)` | `--depth-avatar` light: the white ring kept, the lift at a third of .45 |
+| `--shadow-menu-paper` | `0 24px 48px rgba(0, 0, 0, .17)` | `--depth-menu` light: `--shadow-menu` at a third of .50 |
+| `--item-card-wash` (component token) | `42%` dark, `25%` light | the tier's share in the wash rising from the Item card's foot (D-241): 42 % left its facts at 3.9:1 on the red tier in light |
+
+The nine other depth roles, the drops under art (`--depth-mode-art`, `-skin-drop`, `-skin-card`, `-skin-prize`, `-case-lift`, `-skin-lift`), the act's glow and the two text shadows, keep their dark value in light: they ground an object or carry colour.
+
 ## The light theme's values, new at step 7
 
 | Variable | Value | Why |
@@ -309,13 +327,15 @@ The component sits on a plate kept dark in both themes (`D-266`, Q3), and one of
 - **The walk again**, 80 pages in both themes at 1440 and 375, 320 loads, no error: text failing only in light from 630 runs in 85 places to 214 in 42; the stand panel's 702 failing runs (both themes) to 0. What is left: the halo captions (Q8), the Item card's facts (Q9), the Feed tile's name kept at P7, three near misses at 4.4 to 4.5:1 on a pink wash (the header's balance, a menu option's code, the Data table's report link), the refusal mark's "!" at 4.1:1 as a glyph (3:1), and the rest withdrawn on verification as before (text clipped by its frame or its pill, the stripes' edge).
 - **The dark theme, element for element**, against the walk before the change: only the named moved (the refusal's pink, Copied's green, the stand panel's muted words); the ruler's plate moved from a colour to a layer and draws the same.
 - **Snapshots**: the 17 whose state the step changed shot again; then all 252 match. Codex, read only, on the diff: none found.
+- **After Q8 and Q9 (D-272)**, the 80 pages again in both themes, counted by one script (light failures whose page, width, selector and text do not fail in dark) on the walk before and after: 247 runs in 45 places to 70 in 24, none arriving, dark failures 162 and 162. The 214 of D-271 grouped the same walk by another key. Left: Q10 below, the Feed tile's name kept at P7, the near misses at 4.4 to 4.5:1, the refusal mark's "!" as a glyph, and the rest withdrawn on verification as before.
 
 ### Open after step 7
 
 | # | What | Measured | Recommended |
 |---|---|---|---|
-| Q8 | all 17 depth roles keep their dark value in light; a navy drop on paper draws a grey halo under every card | the stand's captions under the cards at 2.0 to 4.2:1 | the 8 drops under a surface (`--depth-card`, `-card-hover`, `-shell`, `-fair`, `-plate-deep`, `-mode-card`, `-avatar`, `-menu`) take a light pair at about a third of their alpha, the same offsets and blur; the drops under art and the glows keep theirs |
-| Q9 | the Item card's facts on the tier's wash at its foot (`item-card.css`, the tier at 42 % rising from the foot, D-241) | 3.9:1 in light | a component token for that share, 42 % in dark as now, about 25 % in light (4.5:1 on the red tier) |
+| Q8 | all 17 depth roles keep their dark value in light; a navy drop on paper draws a grey halo under every card | the stand's captions under the cards at 2.0 to 4.2:1 | the 8 drops under a surface (`--depth-card`, `-card-hover`, `-shell`, `-fair`, `-plate-deep`, `-mode-card`, `-avatar`, `-menu`) take a light pair at about a third of their alpha, the same offsets and blur; the drops under art and the glows keep theirs  **Answered, D-272:** as recommended; carried out and measured, the halo captions pass |
+| Q9 | the Item card's facts on the tier's wash at its foot (`item-card.css`, the tier at 42 % rising from the foot, D-241) | 3.9:1 in light | a component token for that share, 42 % in dark as now, about 25 % in light (4.5:1 on the red tier)  **Answered, D-272:** as recommended, `--item-card-wash`; the facts pass in the card and the grid |
+| Q10 | two components read a surface's drop straight from a primitive, so Q8 did not reach them: the Outcome card (`--shadow-outcome`, `0 24px 40px rgba(3, 3, 16, .55)`) and the Case head (`--shadow-stage`, `0 24px 60px rgba(2, 4, 16, .5)`) | the captions under them at 2.0 to 2.2:1 and 2.6:1 in light | a component token each, `--outcome-card-depth` and `--case-head-depth`: the dark primitive in dark, a light pair at a third of the alpha in light, as Q8; the other primitives read directly wait for step 9 as before |
 
 ## Findings
 
