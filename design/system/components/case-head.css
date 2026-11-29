@@ -14,8 +14,9 @@
  * Reads: the block's navy stays dark in both themes, as the Case stage's band it carries (D-266, Q3), so it reads roles the same in both themes:
  *   --text-base-on-plate (the base ink), --text-on-plate (the name), --text-body-on-plate and --text-link-on-plate (the line and How it works, D-271), --line-edge-on-plate (its inner hairline, shared with the Footer, the run card
  *   and the Copyable value's chip); geometry and type from the primitives and the block's --case-head-* custom properties, each with its origin.
- *   Colour primitives read directly, all waiting for step 9: --color-stage (the navy), --shadow-stage (its fall onto the page), --shadow-case-name
- *   (the name's lift), read in this block only (tokens-audit.md, "Colours read in one block only", Case head). No component token.
+ *   Colour primitives read directly, all waiting for step 9: --color-stage (the navy), --shadow-case-name
+ *   (the name's lift), read in this block only (tokens-audit.md, "Colours read in one block only", Case head). Its own --case-head-depth, the fall onto the page (tokens.css, COMPONENT TOKENS; its
+ *   light pair at a third of the alpha, D-273).
  * Carried from design/kit/kit.css part 4.3, CASE HEAD (lines 5082 to 5108) at stage 08 step 5, round 3b, unchanged in look; the colours are read
  *   through the roles that hold them (--color-text, --color-text-hi, --shadow-edge). kit.css writes no rule from this block on the stage it holds.
  *   The screen's placing of it in the shell (.shell__main > :is(.banner, .case-head ...) and its :first-child, kit.css 5812, 5813, 5817, 5820) is
@@ -29,7 +30,7 @@
 }
 
 /* One form. The block: the stage's navy with its inner hairline and its fall, a 24px corner, 18px under the stage; edge to edge under 900px */
-.case-head { position: relative; isolation: isolate; overflow: hidden; padding-bottom: var(--space-4-25); border-radius: var(--radius-l); background: var(--color-stage); box-shadow: var(--line-edge-on-plate), var(--shadow-stage); color: var(--text-base-on-plate); font-size: var(--size-text); line-height: 1.2; } /* v4 drew 20px corners, the ladder's 24, D-228 */
+.case-head { position: relative; isolation: isolate; overflow: hidden; padding-bottom: var(--space-4-25); border-radius: var(--radius-l); background: var(--color-stage); box-shadow: var(--line-edge-on-plate), var(--case-head-depth); color: var(--text-base-on-plate); font-size: var(--size-text); line-height: 1.2; } /* v4 drew 20px corners, the ladder's 24, D-228 */
 @media (max-width: 899px) { .case-head { border-radius: 0; box-shadow: none; } }
 
 /* The head: three columns over the stage, the crumb and How it works at the left, the name and its line in the middle, the favourite at the right;

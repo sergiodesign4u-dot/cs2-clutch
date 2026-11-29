@@ -8102,3 +8102,18 @@ The state token named `--color-focus` in the pack is `--line-focus` here: a ring
 **Found while measuring, put to the founder.** Two cards on paper cast a drop their component reads straight from a primitive rather than through a depth role, so Q8 did not reach them: the Outcome card (`--shadow-outcome`, its captions at 2.0 to 2.2:1) and the Case head (`--shadow-stage`, the fall of its block, its caption at 2.6:1). Q10 on the hub.
 
 **Rejected.** Softening the drops under art in light too: they ground an object, and no text stands in their halo.
+
+## D-273. Q10 of step 7: the Outcome card's and the Case head's drops in light
+
+**Date:** 2026-11-29. **Stage:** 08, after step 7. **Founder:** "как рекомендуешь" (as you recommend), to Q10 of the hub's "Open for you, before step 8".
+
+**What was decided and done.** The two drops Q8 did not reach, because their component read them straight from a primitive, now go through a component token each, by Q8's rule (colour, offsets and blur kept, about a third of the alpha in light):
+1. **Outcome card.** `--outcome-card-depth`: `--shadow-outcome` in dark as before, the new primitive `--shadow-outcome-paper` (`0 24px 40px rgba(3, 3, 16, .18)`, a third of .55) in light.
+2. **Case head.** `--case-head-depth`: `--shadow-stage` in dark as before, the new primitive `--shadow-stage-paper` (`0 24px 60px rgba(2, 4, 16, .17)`, a third of .50) in light. The navy block itself stays dark in both themes (D-266, Q3); only its fall onto the page changes. Under 900px the block has no drop, as before.
+Dark does not move. The other primitives these two components read directly wait for step 9, as before.
+
+**Measured after.** The 80 pages in both themes at 1440 and 375, counted by the same script as D-272 on the walk before and after: text failing only in light from 70 runs in 24 places to 68 in 22, none arriving; dark failures 162 and 162. Element for element, the dark theme moved nowhere (160 loads); in light only the two drops moved. The Case head's captions pass. The Outcome card's captions rise from 2.0 to 2.2:1 to 4.0 to 4.3:1 and still fail: they are the stand's own, 8px under a card whose drop falls 24px with a 40px blur. In the product the card stands only on the Case stage, whose navy stays dark in both themes, so no product text sits in that drop. State snapshots: all 252 match, but for the Drop card's dark hover, which drifted once in four runs with no dark value moved (the second flaky shot after the Money strip's RTP hover). Codex read only on the diff, on `gpt-5.6-terra`: none found (2 of 2 primitives a third with colour, offsets and blur kept, 4 of 4 declarations, the component headers match the code, no em dash).
+
+**Found while measuring, put to the founder.** Q11: the stand's captions under the Outcome card on `outcome-card.html`. Recommended: move them clear of the drop on that page; no system value changes.
+
+**Rejected.** A shared depth role for the two: each drop is read by one block only, and a role is a job two blocks repeat (D-264).

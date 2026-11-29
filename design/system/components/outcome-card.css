@@ -6,9 +6,9 @@
  * Holds: Media slot (.media--skin .outcome__art, the skin in its ring), Figure (.fig--win, the value), Icon (.icon--coin), Button (.button--ghost
  *   .button--s .outcome__sell, a batch's own Sell). The molecule's own: the card, the tier's bar and ring, the chance, the names, the multiple's tab.
  * Reads: --bg-card-deep, --bg-foil, --bg-rarity-1 to -7 (the tier; the ladder's lit steps 4 and 5), --text-hi, --text-body, --text-body-on-plate,
- *   --text-base, --line-edge, --depth-skin-prize, --bg-ring-deep (the ring's depth); its own --outcome-tab-edge and --outcome-tab-up-ink
- *   (tokens.css, COMPONENT TOKENS); geometry, type and motion from the primitives. Colour primitives read directly, all in this block only and waiting
- *   for step 9 (tokens-audit.md, "Outcome card"): --color-tab, --color-up-tab, --shadow-outcome, --shadow-up-tab. The tab is a plate that keeps its
+ *   --text-base, --line-edge, --depth-skin-prize, --bg-ring-deep (the ring's depth); its own --outcome-tab-edge, --outcome-tab-up-ink
+ *   and --outcome-card-depth (the card's drop, its light pair at a third of the alpha, D-273) (tokens.css, COMPONENT TOKENS); geometry, type and motion from the primitives. Colour primitives read directly, all in this block only and waiting
+ *   for step 9 (tokens-audit.md, "Outcome card"): --color-tab, --color-up-tab, --shadow-up-tab. The tab is a plate that keeps its
  *   colour in both themes, so its words read the -on-plate ink and its two component tokens name the same primitive in both.
  * Carried from design/kit/kit.css part 3 (THE STAGE'S OWN CARD, the Outcome card's share of lines 2903 to 2925: the tier, the plate, the ring, the
  *   hidden word) and part 4.2 (OUTCOME CARD, lines 3552 to 3617) at stage 08 step 5, round 2, by the decisions of step 2 (D-260): rename map row 28, the
@@ -45,7 +45,7 @@
 .outcome__card { position: relative; display: grid; grid-template: 'odds odds' auto 'art art' 1fr 'name name' auto 'v v' auto / 1fr auto; align-items: center; gap: var(--space-1) var(--space-2-5);
   box-sizing: border-box; width: var(--outcome-w); max-width: 100%; height: var(--outcome-h); padding: var(--space-4) var(--space-4-25) var(--outcome-foot); border-radius: var(--radius-m); overflow: hidden; text-align: left;
   background: radial-gradient(70% 34% at 50% 100%, color-mix(in srgb, var(--tier) 18%, transparent), transparent), linear-gradient(100deg, color-mix(in srgb, var(--tier) 12%, var(--bg-card-deep)), var(--bg-card-deep) 60%);
-  box-shadow: var(--line-edge), 0 0 var(--blur-outcome) color-mix(in srgb, var(--tier) 22%, transparent), var(--shadow-outcome); }
+  box-shadow: var(--line-edge), 0 0 var(--blur-outcome) color-mix(in srgb, var(--tier) 22%, transparent), var(--outcome-card-depth); }
 .outcome__card::before { content: ''; position: absolute; z-index: 2; left: 50%; top: 0; width: var(--size-tier-bar-w); height: var(--size-tier-bar); margin-left: calc(var(--size-tier-bar-w) / -2); border-radius: 0 0 var(--radius-xs) var(--radius-xs); background: var(--tier); box-shadow: 0 0 var(--blur-tier-bar) var(--size-hairline) var(--tier); }
 .outcome__card::after { content: ''; position: absolute; inset: -30%; z-index: 2; pointer-events: none; opacity: 0; transform: translateX(-60%);
   background: linear-gradient(115deg, transparent 42%, var(--bg-foil) 49%, color-mix(in srgb, var(--tier) 55%, var(--text-hi)) 51%, transparent 58%); }
