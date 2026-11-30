@@ -1,4 +1,4 @@
-/* design/kit/stage.js, THE CASE STAGE'S BEHAVIOUR, stage 07 step 5, D-236: the count, the open and the outcome of the Case stage and the Commit
+/* design/system/js/stage.js, THE CASE STAGE'S BEHAVIOUR, stage 07 step 5, D-236: the count, the open and the outcome of the Case stage and the Commit
    block, played in place on one page as v4's case screen plays them (design/v4/case-page.js row M, case-open.js, case-win.js), reading and
    writing the kit's classes and states only. Section 0 of case.md: the phases are states of one page, nothing is unmounted, one region
    changes what it holds. Loaded after kit.js and motion.js by a page that holds a Case stage; it does nothing on a page without one.

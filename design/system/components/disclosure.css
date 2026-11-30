@@ -5,7 +5,7 @@
  *   the primitives. No colour primitive and no component token: every part found its role.
  * Carried from design/kit/kit.css part 4.1 (DISCLOSURE, lines 2369 to 2389) at stage 08 step 5, round 1, unchanged in look. D-235 for its
  *   motion, the FAQ's in v4 (faq-home.css). Markup is details and summary, so it opens without a script; open is [open], the product's own,
- *   never a class. .is-sliding and .is-closing are set by design/kit/motion.js while an answer slides, the product's script, and kept as it
+ *   never a class. .is-sliding and .is-closing are set by design/system/js/motion.js while an answer slides, the product's script, and kept as it
  *   writes them. */
 
 /* One form: the question row that opens its answer. */

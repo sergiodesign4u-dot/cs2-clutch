@@ -7,7 +7,7 @@
  * Reads: --text-base; geometry and type from the primitives. No component token, no colour primitive.
  * Carried from design/kit/kit.css part 4.3 (CASE GRID, lines 4015 to 4034) at stage 08 step 5, round 3, unchanged in look. kit.css writes no rule
  *   from this block on a held component and no screen writes one on it. A section and a cell hidden by a filter wear [hidden], set by the
- *   catalogue's script (design/kit/catalogue.js). From design/v4/index.html, Featured cases, on kit.css parts 2 and 3 .wf-sec,
+ *   catalogue's script (design/system/js/catalogue.js). From design/v4/index.html, Featured cases, on kit.css parts 2 and 3 .wf-sec,
  *   .wf-grid:has(> .wf-tile), .wf-sec-foot, and case-tiles.css .wf-grid:has(> .wf-tile). Not interactive: no states of its own. */
 
 /* its own geometry, read inside .case-grid only */

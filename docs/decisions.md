@@ -8117,3 +8117,18 @@ Dark does not move. The other primitives these two components read directly wait
 **Found while measuring, put to the founder.** Q11: the stand's captions under the Outcome card on `outcome-card.html`. Recommended: move them clear of the drop on that page; no system value changes.
 
 **Rejected.** A shared depth role for the two: each drop is read by one block only, and a role is a job two blocks repeat (D-264).
+
+## D-274. Step 8, part one: the screens on the system with the pixel proof; the scripts and the marks in the system; Q11
+
+**Date:** 2026-11-30. **Stage:** 08, step 8. **Founder:** "го" (go), to step 8 and Q11 offered with it.
+
+**Done.**
+1. **The screens on the system.** The 44 coloured screens `design/*.html` link `design/system/index.css` instead of `design/kit/kit.css`, and wear the rename map in their markup (`.playwright-mcp/s08/apply-rename.js --write --link`, the transform `D-269` Q3 measured in the browser). Nothing else in them changed but the one label of row 9 and the account head's picture path (`concept/`, `D-269`).
+2. **The scripts and the marks in the system** (`D-258`, pick 2). `kit.js`, `stage.js`, `items.js`, `motion.js`, `catalogue.js`, `fair.js`, `pay.js` and `rp.js` moved by `git mv` to `design/system/js/`, the ways to pay `marks/` to `design/system/marks/`; every screen, stand page and comment that loads or names them points there. `pay.js` reads the crediting note under `.payment-record` (row 4), the one place a script still read a name the rename removed (found by Codex).
+3. **Q11.** On `design/kit/outcome-card.html` the stand's captions stand 28px under the card instead of 8px, clear of its drop; no system value changed. They pass in both themes.
+
+**The pixel proof.** The 51 states and the hub at 1440 and 360 in the product's dark theme: shots and every element's computed style, twice before (for the noise) and after the link, then again after the scripts moved. Every computed difference has its row in `design/kit/docs/tokens-audit.md`, "The pixel proof (step 8)": the tile edge at .07, the refusing ring, the Daily act, the item card's act, rows 20, 21 and 22, mark A and the dock's coin (`D-266`), the refusal's pink and the ruler's layer (`D-271`). Every pixel band beyond the noise lies on an element whose style moved (888 bands); the two that first did not were traced: the cash-out layer's status badges (the tile edge) and the Ticker's frosted chip over Rare marks that take a random phase. No difference without a row. The scripts' move alone moved nothing but the hub's cards, whose text names the new path. Behaviour, one act per script, and the stand's pages: no error. State snapshots: 252, all match. Codex read only on `gpt-5.6-terra`: four found and fixed (the crediting note above, and three stand pages, `chosen-method.html`, `dialog.html`, `icons.html`, still loading `marks/` from the old folder); none of the 44 screens loads an old path.
+
+**Not done yet, and why.** `design/kit/kit.css` is not deleted: three v4 labs still load it (`design/v4/index.html`, `case.html`, `myitems-lab.html`), and on the system they lose their `wf-*` layer (measured: about 3 700 and 16 000 style cells move on Home v4 and the case v4); put to the founder as Q12. The theme switch, the screens' 46 primitives onto roles (`D-271` Q6), the light theme walked on the screens and Q7, and the coverage map on `design/overview.html` are the step's second part.
+
+**Rejected.** Rewriting the labs onto the system: a lab is a frozen record of what the founder approved, and the system's names are not its names.

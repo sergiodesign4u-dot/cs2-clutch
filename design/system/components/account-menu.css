@@ -15,7 +15,7 @@
  *   becomes .account-menu and each element .popover__x becomes .account-menu__x; the head's avatar is .avatar--xl, no longer sized here by
  *   --popover-avatar (row 17); the tile edge reads --line-edge at white .07 (row 30, merged drift). A tile that turns into a plate (the
  *   hover, the focus, My items, Responsible play) carries its words in --text-on-plate, the same white in the dark theme. Open is set by
- *   design/kit/kit.js (aria-expanded on the pill); Copied and Not copied by kit.js too (.is-done, .is-fail on Copy, for 2.4 seconds).
+ *   design/system/js/kit.js (aria-expanded on the pill); Copied and Not copied by kit.js too (.is-done, .is-fail on Copy, for 2.4 seconds).
  *   The keyframes popover-rise is named here and by the Popover menu's --fit: declared once, at the end of popover-menu.css, which loads first. From design/v4/account-home.css. */
 
 /* its own geometry, read inside .account-menu only, D-231; was --popover-*, renamed with the block (row 2) */

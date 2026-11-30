@@ -124,7 +124,7 @@
   <h2>Rule and anti-rule</h2>
   <div class="kt-pair">
     <div class="kt-panel"><h3>Use it</h3><p>The rail's row, a glyph on a tile at 22px, a provider's mark on its sign in button, a counter in the footer: one em of mask in the colour of the words beside it. A row of the rail wears the story form, because the row is where a person points.</p></div>
-    <div class="kt-panel"><h3>Take another component</h3><p>A money amount with its coin is a <b>Figure</b>, which holds the coin and the number. A status or a count in a pill is a <b>Badge</b>. A picture of a skin or a case is a <b>Media slot</b>. The product's own mark is the <b>Logo</b>. A glyph that does something is the <b>Button</b>'s tile, which holds the glyph and owns the press. A payment method's coloured mark is a picture from <code>design/kit/marks/</code>, not a glyph.</p></div>
+    <div class="kt-panel"><h3>Take another component</h3><p>A money amount with its coin is a <b>Figure</b>, which holds the coin and the number. A status or a count in a pill is a <b>Badge</b>. A picture of a skin or a case is a <b>Media slot</b>. The product's own mark is the <b>Logo</b>. A glyph that does something is the <b>Button</b>'s tile, which holds the glyph and owns the press. A payment method's coloured mark is a picture from <code>design/system/marks/</code>, not a glyph.</p></div>
   </div>
 </section>
 
@@ -171,7 +171,7 @@ window.KIT_SHOTS = [
 ];
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.getBoundingClientRect(); b.parentNode.parentNode.parentNode.nextElementSibling.textContent = Math.round(r.width) + ' x ' + Math.round(r.height); });
 </script>
-<script src="motion.js"></script>
+<script src="../system/js/motion.js"></script>
 <script src="_tokens.js"></script>
 <script>
 KitTokens.load().then(function () {

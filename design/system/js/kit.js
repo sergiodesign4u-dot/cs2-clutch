@@ -1,4 +1,4 @@
-/* design/kit/kit.js, THE KIT'S BEHAVIOUR, stage 07 step 5, D-234: one script for the shell and every screen in colour, reading the kit's
+/* design/system/js/kit.js, THE KIT'S BEHAVIOUR, stage 07 step 5, D-234: one script for the shell and every screen in colour, reading the kit's
    classes and states only, as kit.css is one sheet for their look. It was the shell's own inline script (D-232); a screen copy loads this
    file instead of carrying a copy of it.
 

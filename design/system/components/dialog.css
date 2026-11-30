@@ -1,7 +1,7 @@
 /* DIALOG, level 3 (organism). One layer over the page with a close, a heading and its content; the page behind is dimmed by the scrim and inert.
  * Ways out: the close, a press on the scrim, Escape (the modal contract of 0.1 section 6). On open the keyboard goes to the close and runs
  * through the content in the order of the markup, Tab walks the layer's own controls only, and on close it returns to the control that opened
- * it (design/kit/kit.js, "layers", D-251). Content: sign in (--signin: the art column with its title, the three lines Home already shows and
+ * it (design/system/js/kit.js, "layers", D-251). Content: sign in (--signin: the art column with its title, the three lines Home already shows and
  * the Operators art, then the Sign-in block), a plain question (--plain: cash out 5.1, confirm a limit 6.2, the geo gate 2.1 and 2.2 in the
  * grey, which has no close, its acts its ways out), deposit (--pay: Add funds 4.1, the Payment panel) and the filter drawer at the right edge
  * (--drawer, the catalogue 3.1). At 360 it is a sheet from edge to edge; from 600px a card on the ground's rounded corner with its drop; the

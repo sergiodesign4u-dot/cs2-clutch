@@ -1,4 +1,4 @@
-/* design/kit/catalogue.js, stage 07 step 5, D-246: the case catalogue played, what wireframes/_nav.js mountFilterDrawer does for nodes 3.1
+/* design/system/js/catalogue.js, stage 07 step 5, D-246: the case catalogue played, what wireframes/_nav.js mountFilterDrawer does for nodes 3.1
    and 3.2 (D-133, D-143, D-155) on the kit's classes. A page carries no behaviour of its own; this is the kit's seventh script.
    - The bar is a jump list: the section in view is the current chip, and it is kept in sight in the run. The bar never filters.
    - Search and Filters open the drawer, kit.js's layer, Search on Case name. The drawer is a draft: its act says how many cases it would

@@ -8,7 +8,7 @@
  *   cell (rename map row 13, the Button's --fill moved here), the language's cell as the size container --fit reads, the social marks at .8,
  *   the stories its own controls play (the speaker, the flag, the burger lines; their keyframes are the Icon's).
  * States: open beside the page, .is-closed (from 900px), .is-overlay (open over the page with the page dimmed, a product column of 1440 or
- *   less), .is-open (the drawer under 900px), each set by design/kit/kit.js on the toggle and the header's burger; the current row carries
+ *   less), .is-open (the drawer under 900px), each set by design/system/js/kit.js on the toggle and the header's burger; the current row carries
  *   aria-current="page". Hover and focus-visible are this file's.
  * Inputs the page may set: --rail-logo-x, where the logo stands on the header strip, by default the middle of the nearest container or the
  *   window; --rail-page-x, the product column's left edge, where the overlay opens (the page layout sets both, .shell in kit.css).

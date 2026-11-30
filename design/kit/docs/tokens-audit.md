@@ -172,6 +172,33 @@ Dark changes of look, both named by the founder's "as you recommend" to Q3:
 
 Every other change of step 7 moves the light theme only: `--bg-hover`, `--bg-active`, `--bg-error`, `--text-fail`, `--text-risk-extreme`, `--bg-prose-light` take light values; `--text-on-error`, `--bg-match-wash` and `--text-time` are new roles that keep their readers' dark values; `--case-how-ruler-under` is transparent in dark. The Badge's bad form, the Daily ladder's clock, the Footer's captions, the Case head's line and link, the Account head's Steam link and the Money strip's hash read them; in the dark theme each draws what it drew.
 
+## The pixel proof (step 8)
+
+Carried out on the founder's "го" (go), 30 November 2026, `D-274`. The 44 coloured screens `design/*.html` move from `design/kit/kit.css` onto `design/system/index.css`: the link and the rename map written into their markup in one pass (`.playwright-mcp/s08/apply-rename.js --write --link`, the transform step 6 measured in the browser, `D-269` Q3). With them the product's scripts and the ways to pay move by `git mv` into the system (`D-258`, pick 2): `kit.js`, `stage.js`, `items.js`, `motion.js`, `catalogue.js`, `fair.js`, `pay.js` and `rp.js` to `design/system/js/`, `marks/` to `design/system/marks/`.
+
+**How it was measured.** The 51 states of `design/_nav.js` and the hub `design/overview.html`, at 1440 and 360, in the product's dark theme, reduced motion: a full-page shot and the computed style of every element, twice before the move (the second run gives the noise: live counters, the ticker, the stage's clock) and once after the link and the rename, then again after the scripts moved. 104 loads each time, no script error, no failed request. Every pixel band that differs beyond the noise is set against the box of an element whose computed style moved, grown by 40px for its shadow: 888 bands, every one on such an element, the two that first fell outside each traced by hand (below). Then every computed difference is matched to a row of the lists above.
+
+| What differs | Where | The row that explains it |
+|---|---|---|
+| a dark tile's 1px edge, white .05 to .07: the header strip and the rail's panel (`::before`), the footer's strip and payment cards, the icon buttons, the select triggers, the Daily panel, the selection bar, the plate tabs, the status badges, the case stage's run cards, the drop cards, the recent drops, the item cards | every screen, both widths | Merged drift, `--shadow-tile-edge` (`D-260` Q1) |
+| the refusing field's ring, 255,92,122 to 255,77,106 | Provably fair, malformed | Merged drift, `.input[aria-invalid]` (Q2) |
+| the Daily ladder's live act: sides 10px to 20px, at 360 the words 12px to 13px on one line | Home and the catalogue, signed in | Merged drift, `.daily__tier.is-live > .button`; round 2, row 9 |
+| an item card's act: sides 4px to 14px | the cash-out layer over My items | Merged drift, `.item-card__acts > .button` |
+| Recent drops' head link: tracking normal to .32px, 6.4px wider | Case, Deposit's and Sign in's layers over it, 1440 | Step 6, row 20 |
+| the algorithm's links row 40.8px to 20.8px, the links 44.8px, the page 20px shorter at 360 | Provably fair, six states | Step 6, row 21 |
+| the market line under a drop's name underlined | Case and its states | Step 6, row 22 |
+| mark A on a run card of the case stage | Case and its states | Round 3a, `D-266` Q2 |
+| the dock's bonus coin 6px to 8px from its figure | Deposit, four states | Round 3a, `D-266` Q4 |
+| the refusal's words and edge, 255,130,151 to 255,143,163 | Sign in blocked and partial, Provably fair malformed | Step 7, `.note--refuse` (`D-271` Q3) |
+| the ruler's plate a layer instead of a colour, drawn the same | How this case works, 17 states | Step 7, the ruler (`D-271`, found on screen) |
+| the hub's screen cards: their text names `design/system/js/` | `design/overview.html` | the scripts' move itself |
+
+**Noise, not a change.** The Drop card's values read `color(srgb 1 1 1)` for `rgb(255, 255, 255)`, the same white written by `color-mix` (step 6 named it). The Ticker's frosted chip at 360 on `case-degraded.html` differs in a 10px band: the Rare marks under it take a random animation phase on each load (`motion.js`), and the blur of the chip shows it; the chip's own box and every property inside the Ticker are equal. The badges in the cash-out layer's tabs are status badges, the tile edge above.
+
+**And the other way round.** The rows that name a visible change on a screen are all seen above. The rows not seen are the ones the step 6 table marks "no difference", the states no load stands in (a hover or a press, Copied, a saved limit, `.button--icon.button--tap`, which no screen wears), and the light theme's rows, which the dark proof does not reach.
+
+**Behaviour after the scripts moved**, one act per script: the account menu opens, a case opens and lands on its outcome, the 34 marks draw, the catalogue fills, a proof recomputes and agrees, My items fills, Responsible play's limits read, the ruler plays; on the stand the shell, `kit.html`, the Payment panel's marks, the Footer and the Icon load. No error.
+
 ## The light theme's values, new after step 7
 
 D-272, the founder's "as you recommend" to Q8 and Q9. A drop keeps its colour, its offsets and its blur and takes about a third of its alpha: on paper the dark alpha drew a grey halo under every surface, and the caption under a card fell to 2.0:1.

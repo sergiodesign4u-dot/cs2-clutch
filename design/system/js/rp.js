@@ -1,4 +1,4 @@
-/* design/kit/rp.js, stage 07 step 5, D-248: Responsible play played, what wireframes/_nav.js does for node 6.1 (mountRp, the exclusion
+/* design/system/js/rp.js, stage 07 step 5, D-248: Responsible play played, what wireframes/_nav.js does for node 6.1 (mountRp, the exclusion
    dialog, sessBoundary) on the kit's Limits panel. A page carries no behaviour of its own; this is the kit's eighth script.
    - Every act answers under its own row (D-137) and nothing is dimmed (D-58): a guest's press says a limit needs an account and that the
      page reads without one; a saved limit says when it applies; a refusal says what stands.

@@ -15,7 +15,7 @@
  *   decisions of step 2 (D-260): the account form (lines 3652 to 3709, --account) left for design/system/components/account-menu.css
  *   (rename map row 2, Q3); the native Select (.select, .select--l, kit.css 2471 to 2479) is merged into --select and not carried (row 1);
  *   the tile edge of the language trigger reads --line-edge at white .07 (row 30, merged drift). The open and the chosen states are set by
- *   design/kit/kit.js (aria-expanded on the trigger, aria-selected on a select option); the language's current option is aria-current.
+ *   design/system/js/kit.js (aria-expanded on the trigger, aria-selected on a select option); the language's current option is aria-current.
  *   The keyframes popover-rise is named here (--fit on a phone) and by the account menu's sheet: declared once at the end of this file. From design/v4/footer-home.css and kit.css part 3 (the language), D-238 (the select), D-232 (--fit). */
 
 /* its own geometry, read inside .popover only, D-231 */

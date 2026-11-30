@@ -1,6 +1,6 @@
 /* RARE MARK, level 1 (atom). The moving layer a script lays over a drop whose chance in its case is 5 % or less: A, the ring's current, a bright arc
  * running round the drop's ring (5 % or less); B, lightning round the drop (2.5 % or less); C, plasma (1 % or less), the rarest that applies.
- * Page: design/kit/rare-mark.html. Laid by design/kit/motion.js (mark()) on a Feed tile in the ticker (every coloured screen), a Drop card of What is in
+ * Page: design/kit/rare-mark.html. Laid by design/system/js/motion.js (mark()) on a Feed tile in the ticker (every coloured screen), a Drop card of What is in
  *   this case and a run's card on the Case stage (the case screen); new at D-265 (Q6), built first in round 3 (design/kit/inventory.md, Rare mark).
  * Reads: --bg-mark-on-plate (the white of the ring's current, a white mark on a picture); the host's --rarity, which tints the arc; the art
  *   --art-fx-bolt and --art-fx-plasma-tall (design/system/art.css); the shape --shape-ring-mask; no component token, no colour primitive read directly.

@@ -1,4 +1,4 @@
-/* design/kit/pay.js, ADD FUNDS IN PLAY, stage 07 step 5, D-237: the behaviour of the Payment panel and of Deposit's records, reading the
+/* design/system/js/pay.js, ADD FUNDS IN PLAY, stage 07 step 5, D-237: the behaviour of the Payment panel and of Deposit's records, reading the
    kit's classes only, as kit.js and stage.js do. It carries what wireframes/_nav.js does for node 4 (payLayer, mountDeposit, mountPromo,
    mountPayCountry, mountSkinDep, mountCryptoNet, mountCrediting, mountDepositDialog), so every drawn control answers (CLAUDE.md, D-58).
 
@@ -207,7 +207,7 @@
     if (!pane || !m) return;
     var k = kindOf(pane), isCoin = Object.prototype.hasOwnProperty.call(COINS, m);
     if ((k === 'crypto') !== isCoin) return;
-    choose(pane, m, k === 'skins' ? null : 'kit/marks/' + slug(m) + '.svg');
+    choose(pane, m, k === 'skins' ? null : 'system/marks/' + slug(m) + '.svg');
     if (k === 'crypto' && pane.querySelector('.copy-value__v')) coin(pane, m);
   });
 
@@ -251,7 +251,7 @@
     if (cm === 'CS2 skins') { if (who) who.textContent = 'waiting on Steam to complete the trade'; if (when) when.textContent = '1 min · Steam sets this'; if (lead) lead.textContent = 'Your skins have left your Steam inventory. The balance is not there yet, and this state stays until it is.'; }
     else if (isCoin) { if (lead) lead.textContent = 'Your transfer is on its way. The balance is not there yet, and this state stays until it is.'; missing('What arrives, read when it lands'); if (who) who.textContent = 'waiting on the ' + cm + ' network'; if (when) when.textContent = '1 min · the network sets this'; }
     else if (cm === 'Gift Cards') { missing('What the card carries, read on redeeming'); if (who) who.textContent = 'waiting on the reseller to confirm the code'; }
-    var nt = d.querySelector('.record > .note');
+    var nt = d.querySelector('.payment-record > .note'); /* .record is .payment-record since rename map row 4 (D-269), written into the markup at step 8 (D-274) */
     if (nt && (cm === 'CS2 skins' || isCoin)) nt.innerHTML = nt.innerHTML.replace('Not there after 2 minutes?', 'Not there when the ' + (isCoin ? 'network' : 'trade') + ' has finished?');
   }
 })();

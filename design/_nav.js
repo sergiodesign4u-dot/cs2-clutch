@@ -30,7 +30,7 @@ window.DESIGN_NAV = {
         { node: '1.1', label: 'Signed in', file: 'index.html?account', grey: 'index-account.html' }
       ] },
     { node: '1.2', name: 'Provably fair', page: 'design/fair.html',
-      about: 'The public page that says what a proof proves and what it does not, then lets anyone recompute a round, in colour since D-245, assembled from the kit: the Verify form in its six states, the case screen ruler in How a round is fixed, and four one-off blocks of 1.2 on the provably fair blue of the Proof block, played by design/kit/fair.js. No verified mark in any state. Accepted at its gate, 22 Nov 2026.',
+      about: 'The public page that says what a proof proves and what it does not, then lets anyone recompute a round, in colour since D-245, assembled from the kit: the Verify form in its six states, the case screen ruler in How a round is fixed, and four one-off blocks of 1.2 on the provably fair blue of the Proof block, played by design/system/js/fair.js. No verified mark in any state. Accepted at its gate, 22 Nov 2026.',
       labsOf: [],
       states: [
         { node: '1.2', label: 'The verifier idle',            file: 'fair.html',             grey: 'fair.html' },
@@ -41,7 +41,7 @@ window.DESIGN_NAV = {
         { node: '1.4', label: 'Our own proof failed',         file: 'fair-proof-failed.html', grey: 'fair-proof-failed.html' }
       ] },
     { node: '3.1', name: 'Case catalogue', page: 'design/catalogue.html',
-      about: 'The whole shelf in colour since D-246, assembled from the kit: the sticky category bar with Search and Filters, the Daily ladder, thirteen cases in three sections, Emberforge joining Featured by D-247, eight of the covers new, and the filter drawer, played by design/kit/catalogue.js. Accepted by the founder on 23 November 2026.',
+      about: 'The whole shelf in colour since D-246, assembled from the kit: the sticky category bar with Search and Filters, the Daily ladder, thirteen cases in three sections, Emberforge joining Featured by D-247, eight of the covers new, and the filter drawer, played by design/system/js/catalogue.js. Accepted by the founder on 23 November 2026.',
       labsOf: [],
       states: [
         { node: '3.1', label: 'Guest, unfiltered',  file: 'catalogue.html',          grey: 'catalogue.html' },
@@ -53,7 +53,7 @@ window.DESIGN_NAV = {
         { node: '3.2', label: 'Nothing matches',    file: 'catalogue-empty.html',    grey: 'catalogue-empty.html' }
       ] },
     { node: '6.1', name: 'Responsible play', page: 'design/responsible.html',
-      about: 'The four limits a person sets over their own spending and time, in colour since D-248, assembled from the kit: the Limits panel with its periods as Select menus and every press answered under its row, the confirmation of a self exclusion, the head on the account menu\'s Responsible play blue, played by design/kit/rp.js. No ticker, no bonus, no countdown. The head\'s words at the band\'s left and the panel in the middle of the column by D-249 and D-250. Accepted at its gate, 24 Nov 2026.',
+      about: 'The four limits a person sets over their own spending and time, in colour since D-248, assembled from the kit: the Limits panel with its periods as Select menus and every press answered under its row, the confirmation of a self exclusion, the head on the account menu\'s Responsible play blue, played by design/system/js/rp.js. No ticker, no bonus, no countdown. The head\'s words at the band\'s left and the panel in the middle of the column by D-249 and D-250. Accepted at its gate, 24 Nov 2026.',
       labsOf: [],
       states: [
         { node: '6.1', label: 'Guest',                       file: 'responsible.html',            grey: 'responsible-guest.html' },
@@ -75,7 +75,7 @@ window.DESIGN_NAV = {
         { node: '2.6', label: 'Steam unavailable',                file: 'signin-steam-unavailable.html', grey: 'signin-steam-unavailable.html' }
       ] },
     { node: '3.3', name: 'Case screen', page: 'design/case.html',
-      about: 'The case, the open and the outcome on one page, assembled from the kit since D-236: the shell, the Case stage and the Commit block played by design/kit/stage.js, the kit\'s drop table and best drops, and the case\'s four one-off blocks, compared beside the case screen v4, the founder\'s picks of D-213 and D-214, its motion carried whole. Press Open signed in; ?land= decides what lands. The three states D-215 owed are pages of their own. Passed its gate on 20 Nov 2026.',
+      about: 'The case, the open and the outcome on one page, assembled from the kit since D-236: the shell, the Case stage and the Commit block played by design/system/js/stage.js, the kit\'s drop table and best drops, and the case\'s four one-off blocks, compared beside the case screen v4, the founder\'s picks of D-213 and D-214, its motion carried whole. Press Open signed in; ?land= decides what lands. The three states D-215 owed are pages of their own. Passed its gate on 20 Nov 2026.',
       labsOf: ['design/v4/case.html', 'design/v4/open-lab.html', 'design/v4/win-lab.html'],
       states: [
         { node: '3.3', label: 'Guest',                           file: 'case.html',                    grey: 'case.html' },
@@ -89,7 +89,7 @@ window.DESIGN_NAV = {
         { node: '3.6', label: 'Reveal interrupted',              file: 'case-interrupted.html',        grey: 'case-interrupted.html' }
       ] },
     { node: '4.1', name: 'Deposit', page: 'design/deposit-dialog.html',
-      about: 'Add funds in colour since D-237, accepted at its gate on 20 Nov 2026 after D-238, assembled from the kit: the Payment panel, the Status notice and the Dialog, the ways to pay and two blocks of its own as one-offs, played by design/kit/pay.js. Every Add funds now leads here: on Home and the case screen it opens this layer over the page, as the grey does; at its own addresses each route is a page, the method in ?m=. Drawn only in grey before, so built from its nearest relatives in colour. Corrected at its gate by D-238: the bonus as a strip, the Select menu for the country and the network, each way to pay its own mark, step 2 headed by Back and the chosen name, provider tiles, the dock with the rate on a chip and the terms over Pay.',
+      about: 'Add funds in colour since D-237, accepted at its gate on 20 Nov 2026 after D-238, assembled from the kit: the Payment panel, the Status notice and the Dialog, the ways to pay and two blocks of its own as one-offs, played by design/system/js/pay.js. Every Add funds now leads here: on Home and the case screen it opens this layer over the page, as the grey does; at its own addresses each route is a page, the method in ?m=. Drawn only in grey before, so built from its nearest relatives in colour. Corrected at its gate by D-238: the bonus as a strip, the Select menu for the country and the network, each way to pay its own mark, step 2 headed by Back and the chosen name, provider tiles, the dock with the rate on a chip and the terms over Pay.',
       labsOf: [],
       states: [
         { node: '4.1', label: 'The dialog, over the case screen', file: 'deposit-dialog.html',          grey: 'deposit-dialog.html' },
@@ -105,7 +105,7 @@ window.DESIGN_NAV = {
         { node: '4.5', label: 'Payment declined',                 file: 'deposit-declined.html',        grey: 'deposit-declined.html' }
       ] },
     { node: '5.1', name: 'My items', page: 'design/account.html',
-      about: 'The inventory in colour since D-239, its head and the inventory head made live after the gate by D-240, its best item on the band and every card in its grade by D-241, its head a stage for the best item by D-242 (B1, picked by the founder in the lab), assembled from the kit: the Account head, the Item grid and its cards, the Empty state and the cash out Dialog, the Selection bar a one-off of 5.1, played by design/kit/items.js. Tick items and the bar counts and sums them; sell, send to Steam or cash out; the sort keys reorder the grid. Drawn only in grey before, so built from its nearest relatives in colour. Accepted at its gate, 21 Nov 2026.',
+      about: 'The inventory in colour since D-239, its head and the inventory head made live after the gate by D-240, its best item on the band and every card in its grade by D-241, its head a stage for the best item by D-242 (B1, picked by the founder in the lab), assembled from the kit: the Account head, the Item grid and its cards, the Empty state and the cash out Dialog, the Selection bar a one-off of 5.1, played by design/system/js/items.js. Tick items and the bar counts and sums them; sell, send to Steam or cash out; the sort keys reorder the grid. Drawn only in grey before, so built from its nearest relatives in colour. Accepted at its gate, 21 Nov 2026.',
       labsOf: ['design/v4/myitems-lab.html'],
       states: [
         { node: '5.1', label: 'Items held',              file: 'account.html',          grey: 'account.html' },

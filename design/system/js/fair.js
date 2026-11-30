@@ -1,4 +1,4 @@
-/* design/kit/fair.js, stage 07 step 5, D-245: Provably fair played, what wireframes/_nav.js does for node 1.2 (ROUNDS, roundKey,
+/* design/system/js/fair.js, stage 07 step 5, D-245: Provably fair played, what wireframes/_nav.js does for node 1.2 (ROUNDS, roundKey,
    renderVerifierPrefill, mountVerifier) on the kit's classes. A page carries no behaviour of its own; this is the kit's sixth script.
    - A round in the address, ?round=, fills the four fields and nothing is computed: carrying inputs is not asserting a verdict
      (fair-prefilled). Every figure marked data-round reads that round, the AK-47's when the address names none.

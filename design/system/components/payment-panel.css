@@ -21,7 +21,7 @@
  *   row applies. The rules it writes on the Radio inside a provider tile (the pinned corner, the white ring and dot on the chosen tile) are the
  *   tile's own (radio.css says so) and come here. One rule added for the light theme with no change in the dark: on the chosen tile the
  *   provider's name reads --text-on-plate, the plate staying pink in both themes. The keyframes hero-trust-sweep are declared once, in hero.css;
- *   offer-coin is this block's alone and is carried. The steps are set by design/kit/pay.js with [hidden] on the panes. */
+ *   offer-coin is this block's alone and is carried. The steps are set by design/system/js/pay.js with [hidden] on the panes. */
 .pay-panel {
   --pay-dock: 320px; /* wireframes/_wf.css .wf-fund-grid: the dock's column from 900px */
   --pay-head: 260px; /* wireframes/_wf.css .wf-pay-head > *: the code and the country each take at least this, so the pair stacks on a phone */
@@ -97,7 +97,7 @@
 /* modifiers needed by Deposit, D-237. A column of a route's rows, the gift card sellers or the skins to pick, 12px apart, as the grey's
    wf-stack and wf-skindep stand them; a seller's denominations in a row that wraps, as the Amount field's presets; a route's pane, its chosen
    method over its form, and the list of ways to pay, each standing as the panel's own rows do, 20px apart. The deposit layer holds the list
-   and every route and shows one at a time (design/kit/pay.js), so a pane it does not show waits hidden. */
+   and every route and shows one at a time (design/system/js/pay.js), so a pane it does not show waits hidden. */
 .pay-panel__list { display: grid; gap: var(--space-3); min-width: 0; }
 .pay-panel__denoms { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .pay-panel__route, .pay-panel__pick { display: grid; gap: var(--space-5); min-width: 0; }

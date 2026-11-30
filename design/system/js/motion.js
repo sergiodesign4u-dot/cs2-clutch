@@ -1,4 +1,4 @@
-/* design/kit/motion.js, THE KIT'S MOTION, stage 07 step 5, D-235: the motion v4 Home was approved with, carried into the kit so every screen
+/* design/system/js/motion.js, THE KIT'S MOTION, stage 07 step 5, D-235: the motion v4 Home was approved with, carried into the kit so every screen
    built from it moves as v4 does. It only dresses and plays what the kit's markup already holds, reading kit classes; the look of every part is
    in kit.css beside the component it moves, and for whoever asked for less motion nothing here moves. Loaded after kit.js on every screen
    in colour, the shell and the kit page.

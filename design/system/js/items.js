@@ -1,4 +1,4 @@
-/* design/kit/items.js, stage 07 step 5, D-239: My items played, what wireframes/_nav.js does for node 5.1 (mountInvBar, mountInvSort,
+/* design/system/js/items.js, stage 07 step 5, D-239: My items played, what wireframes/_nav.js does for node 5.1 (mountInvBar, mountInvSort,
    mountCashout, coLayer), on the kit's classes. A page carries no behaviour of its own; this is the kit's fifth script.
    - The Selection bar counts and sums what is ticked, or everything held when nothing is (D-128), and says how many values cannot be read.
      Select all ticks every item still held; Deselect all shows while something is ticked.

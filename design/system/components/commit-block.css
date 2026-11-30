@@ -8,7 +8,7 @@
  *   .button--l .button--priced, the open and Sell; .button--ghost .button--l, Open again), Copyable value (.copy-value--inline, the hashes),
  *   Text link (.link, .link--arrow), Note line (.note--refuse, the refusal when short), Icon (the bolts, the coin). It places them and never
  *   restyles them: no hover, focus or press of theirs is written here.
- * States the product script sets (design/kit/stage.js, drawCommit, open, the outcome): data-state="guest", "funded", "short", "open", "outcome",
+ * States the product script sets (design/system/js/stage.js, drawCommit, open, the outcome): data-state="guest", "funded", "short", "open", "outcome",
  *   "interrupted"; the act's aria-busy="true" while it rolls is the Button's own. Its own interactive part is the summary of Round details, a
  *   ring on :focus-visible.
  * Reads: --text-base, --text-body, --text-hi, --text-meta, --text-risk-low, --text-risk-mid, --text-risk-high, --bg-plate, --line-plate-edge,
