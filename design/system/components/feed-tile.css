@@ -7,9 +7,9 @@
  *   mark (.rare-mark, laid on by motion.js, placed by the tile's --mark-* geometry). The
  *   inventory also lists Text link: the two links of the tile (the face and the winner's name) are the tile's own forms, drawn here, and wear no .link.
  * Reads: --text-base, --text-hi, --text-base-on-plate, --text-on-plate, --bg-feed-plate, --bg-mark-on-plate, --bg-rarity-1 to --bg-rarity-7, --bg-lit,
- *   --line-focus, and on the back face the roles --text-meta-on-plate and --line-focus-on-plate (D-265); no component token; geometry, type and motion from the primitives. Colour primitives read
- *   directly, all waiting for step 9: --gradient-feed-back, --shadow-feed-tile, --shadow-feed-skin, --shadow-feed-text and --color-feed-ring-deep (read in
- *   this block only, tokens-audit.md), --color-gold (one of the six with one reader per surface), --color-rare-volt-light, --color-rare-zap,
+ *   --line-focus, and on the back face the roles --text-meta-on-plate and --line-focus-on-plate (D-265); two component tokens, --feed-tile-ring-mid and --feed-tile-ring-foot (D-276, Q14: the ring's middle and its foot, where the drop's name crosses it on a phone, as kit.css drew them in dark and lighter in light); geometry, type and motion from the primitives. Colour primitives read
+ *   directly, all waiting for step 9: --gradient-feed-back, --shadow-feed-tile, --shadow-feed-skin, --shadow-feed-text (read in
+ *   this block only, tokens-audit.md; --color-feed-ring-deep is read through --feed-tile-ring-foot since D-276), --color-gold (one of the six with one reader per surface), --color-rare-volt-light, --color-rare-zap,
  *   --color-rare-orbit-light, --color-rare-orbit-deep, --color-rare-plasma-light, --color-rare-chance, --color-crown-light and --color-crown-deep (each
  *   used in exactly one place, tokens-audit.md), and the rare drop's three lights --shadow-rare-volt, --shadow-rare-orbit, --shadow-rare-plasma-glow and
  *   --filter-rare-skin (depth with one reader, read again at step 7).
@@ -74,7 +74,7 @@
   -webkit-mask: var(--shape-hex-fill) center / 100% 100% no-repeat, var(--shape-hex-inner) center / 100% 100% no-repeat; mask: var(--shape-hex-fill) center / 100% 100% no-repeat, var(--shape-hex-inner) center / 100% 100% no-repeat; }
 /* the stage's ring with its light, one masked layer */
 .feed-tile__hit::after { top: var(--feed-ring-top); width: var(--feed-ring-w); height: var(--feed-ring-h); margin-left: calc(var(--feed-ring-w) / -2);
-  background: linear-gradient(to bottom right, color-mix(in srgb, var(--rarity) 62%, var(--bg-mark-on-plate)), color-mix(in srgb, var(--rarity) 92%, var(--bg-mark-on-plate)), color-mix(in srgb, var(--rarity) 72%, var(--color-feed-ring-deep)));
+  background: linear-gradient(to bottom right, color-mix(in srgb, var(--rarity) 62%, var(--bg-mark-on-plate)), color-mix(in srgb, var(--rarity) var(--feed-tile-ring-mid), var(--bg-mark-on-plate)), color-mix(in srgb, var(--rarity) 72%, var(--feed-tile-ring-foot)));
   -webkit-mask: var(--shape-feed-ring) center / 100% 100% no-repeat; mask: var(--shape-feed-ring) center / 100% 100% no-repeat; }
 .feed-tile__hit:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: calc(-1 * var(--size-edge)); border-radius: var(--radius-s); }
 /* the skin, larger than the ring, a Media slot with no plate */

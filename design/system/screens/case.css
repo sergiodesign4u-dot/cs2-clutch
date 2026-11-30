@@ -5,19 +5,19 @@
  * component or a variant, not carried: the line under Published against observed takes its size, ink and line height from the Note line's .note--l (row 26), its measure and its gap staying here (design/kit/inventory.md, "The rename map"; tokens-audit.md, "Translations onto the
  * system's classes (step 6)").
  * Colours are read through their roles since step 8 (D-275, D-271 Q6): a read whose primitive has a role of exactly its dark value takes it, the
- * on-plate role where the block's ground is a plate that keeps its colour in both themes; ten reads of eight primitives that have no role stay on them (--gradient-before-plate, --shadow-before-plate, --color-head-steam, --shadow-observed-row, --color-bar-track, --shadow-bar-inset, --shadow-tick, --color-down), for the light walk to decide (tokens-audit.md, "The screens' blocks on their roles (step 8)"). */
+ * on-plate role where the block's ground is a plate that keeps its colour in both themes; four primitives that have no role stay on them, a plate's own light and the bar's track, kept by the light walk (D-276, Q13): --color-head-steam, --color-bar-track, --shadow-bar-inset, --shadow-tick; the Before you open plate, the rows' drop and the change against you read roles since D-276 (tokens-audit.md, "The screens' blocks on their roles (step 8)"). */
 
 /* BEFORE YOU OPEN: two plates side by side, each with a striped tile in a mode colour and its mark, a heading, its line and its route; one
    column under 760px. The plate takes a light from its corner in the tile's colour. Contains Icon and Text link. */
 .before { display: grid; grid-template-columns: repeat(2, minmax(0, 600px)); justify-content: center; gap: var(--space-3); }
 .before__p { --before-g: var(--bg-mode-cases); --before-c: var(--line-lit-on-plate); position: relative; display: flex; align-items: flex-start; gap: var(--space-4); margin: 0; padding: 20px 22px; border-radius: var(--radius-m); overflow: hidden;
-  background: radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, var(--before-c) 14%, transparent), transparent 55%), var(--gradient-before-plate); box-shadow: var(--shadow-before-plate);
-  color: var(--text-body-on-plate); font-size: var(--size-label); line-height: 1.55; } /* 20px 22px: v4 .wf-case-info[data-v="d"] > p padding */
+  background: radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, var(--before-c) 14%, transparent), transparent 55%), var(--bg-before-plate); box-shadow: var(--depth-before-plate);
+  color: var(--text-body); font-size: var(--size-label); line-height: 1.55; } /* 20px 22px: v4 .wf-case-info[data-v="d"] > p padding */
 .before__p--steam { --before-g: var(--bg-mode-battles); --before-c: var(--color-head-steam); }
 .before__tile { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border-radius: var(--radius-tile); background: var(--bg-stripes), var(--before-g);
   box-shadow: var(--line-lit-top), 0 6px 16px color-mix(in srgb, var(--before-c) 30%, transparent); color: var(--text-on-plate); font-size: var(--size-tile-icon); } /* 44px: v4 .v4i-ic */
 .before__body { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
-.before__h { color: var(--text-on-plate); font-size: var(--size-text); font-weight: 900; line-height: 1.3; }
+.before__h { color: var(--text-hi); font-size: var(--size-text); font-weight: 900; line-height: 1.3; }
 .before__go { align-self: flex-start; margin-top: var(--space-2); }
 @media (max-width: 759px) { .before { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 599px) {
@@ -34,7 +34,7 @@
 .observed__t tr { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(0, 3fr) minmax(110px, .8fr) minmax(90px, .6fr); align-items: center; gap: 0 var(--space-5-5); }
 .observed__t thead tr { padding: 0 22px; }
 .observed__t thead th { padding: 0 0 var(--space-1); color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); text-align: left; text-transform: uppercase; }
-.observed__tier { --tier: var(--bg-rarity-5-lit); padding: var(--space-4) 22px; border-radius: var(--radius-m); box-shadow: var(--shadow-observed-row);
+.observed__tier { --tier: var(--bg-rarity-5-lit); padding: var(--space-4) 22px; border-radius: var(--radius-m); box-shadow: var(--depth-observed-row);
   background: radial-gradient(50% 140% at 0% 50%, color-mix(in srgb, var(--tier) 18%, transparent), transparent 70%), linear-gradient(100deg, color-mix(in srgb, var(--tier) 8%, var(--bg-card-deep)), var(--bg-card-deep) 60%); }
 .observed__tier--r2 { --tier: var(--bg-rarity-2); }
 .observed__tier--r3 { --tier: var(--bg-rarity-3); }
@@ -56,13 +56,13 @@
 .observed__dl { display: inline-flex; align-items: center; gap: 5px; margin-left: 13px; font-size: var(--size-chip); font-weight: 900; font-variant-numeric: tabular-nums; } /* 13px: the tick's width and its gap, so the change stands under the figure */
 .observed__dl > span[aria-hidden] { font-size: var(--size-micro); }
 .observed__dl.is-up { color: var(--text-up); }
-.observed__dl.is-dn { color: var(--color-down); }
+.observed__dl.is-dn { color: var(--text-down); }
 .observed__t td[data-l]::before { display: none; content: attr(data-l); color: var(--text-body); font-size: var(--size-badge-text); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; }
 .observed__key { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1-5) var(--space-4); max-width: var(--size-measure); margin: var(--space-4) 0 0; color: var(--text-body); font-size: var(--size-xs); line-height: 1.55; }
 .observed__sw { display: inline-flex; align-items: center; gap: var(--space-1-75); color: var(--text-hi); font-weight: 900; white-space: nowrap; }
 .observed__sw::before { content: ''; width: var(--space-2); height: var(--space-2); border-radius: 50%; }
 .observed__sw.is-up::before { background: var(--text-up); box-shadow: 0 0 8px color-mix(in srgb, var(--text-up) 50%, transparent); }
-.observed__sw.is-dn::before { background: var(--color-down); box-shadow: 0 0 8px color-mix(in srgb, var(--color-down) 50%, transparent); }
+.observed__sw.is-dn::before { background: var(--text-down); box-shadow: 0 0 8px color-mix(in srgb, var(--text-down) 50%, transparent); }
 .observed__why { flex: 1 1 100%; max-width: 72ch; }
 .observed--off > .note { margin-top: 0; }
 .observed__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -660,6 +660,8 @@
   /* Q10, D-273: the two drops Q8 did not reach, read by one component each, the same rule (colour, offset and blur kept, about a third of the alpha). */
   --shadow-outcome-paper: 0 24px 40px rgba(3, 3, 16, .18); /* the drop under the Outcome card on a light ground: --shadow-outcome at a third of its .55; technical, the light pair of D-273 Q10 */
   --shadow-stage-paper: 0 24px 60px rgba(2, 4, 16, .17); /* the Case head's fall onto a light page: --shadow-stage at a third of its .50; technical, the light pair of D-273 Q10 */
+  --shadow-before-plate-paper: inset 0 0 0 1px rgba(6, 10, 30, .1), 0 10px 24px rgba(3, 3, 16, .12); /* the Before you open plate on a light ground: its white .06 edge as the navy .10 of --shadow-edge-ink, its drop at a third of .35; technical, the light pair of D-276 Q13 */
+  --shadow-observed-row-paper: inset 0 0 0 1px rgba(6, 10, 30, .1), 0 10px 22px rgba(3, 3, 16, .12); /* a tier row of Published against observed on a light ground: the edge as --shadow-edge-ink, the drop at a third of .35; technical, the light pair of D-276 Q13 */
 }
 
 /* the live drop tile on a phone, founder of 4 Nov 2026: "лайв фид в раза два меньше по высоте"; D-209; from design/v4/theme.css */
@@ -702,6 +704,7 @@
      component's file, step 5. */
   --text-up: var(--color-up); /* a value that went up, a gain. Ink: 3 rules in 3 blocks (Deposit dock, Outcome card, Published against observed). Threshold 4.5:1 (ink). Dark 10.9:1 on
      the card, light 5.5:1 on the light tile. */
+  --text-down: var(--color-down); /* a value that went down, against you; the pair of --text-up. Ink: 1 rule in 1 block (Published against observed, its change and its key's dot). Threshold 4.5:1 (ink). D-276 (Q13): it read --color-down, which held in dark and fell to 2.0:1 on the light row. */
   --text-match: var(--color-green); /* a match, a copy done, a check that agrees. Value close to --text-up, role different: a gain and a match may part. Ink: 2 rules in 2 blocks (Copyable
      value, Before you spend). Parent: атрибут A5. Threshold 4.5:1 (ink). Dark 8.9:1 on the card, light 5.5:1 on the light tile. */
   --text-match-on-plate: var(--color-green); /* the same green on a plate. Value the same as --text-match, role different. Ink: 2 rules in 2 blocks (What opening a case here involves, The Steam
@@ -729,6 +732,7 @@
      ground: the ink roles are measured on it. */
   --bg-card-deep: var(--color-card-deep); /* the stage's own card: a drop, an outcome, a recent drop. Value a step off --bg-card, role different (step 2 kept both). Fill: 11 rules in 5 blocks
      (Published against observed, Drop card, Outcome card). A ground: the ink roles are measured on it. */
+  --bg-before-plate: var(--gradient-before-plate); /* the Before you open plate, a card on the ground with a light in its corner. Fill: 1 rule in 1 block. D-276 (Q13): it had no role and stayed navy in light while the Text link on it turned to the deep pink, 3.1:1; a card that turns since. */
   --bg-menu: var(--color-card-2); /* an open menu's and a media slot's ground. Fill: 3 rules in 2 blocks (Popover menu, Media slot). Parent: атрибут A2. A ground: the ink roles are
      measured on it. */
   --bg-tile: var(--color-tile); /* the dark tile under every control. Fill: 15 rules in 9 blocks (Form controls, Popover menu, Case tile). Parent: смак. A ground: the ink roles are
@@ -845,6 +849,7 @@
   /* Line: rules, edges and rings */
   --line-soft: var(--color-line-soft); /* the hairline between rows and around plates. Line: 9 rules in 7 blocks (After my items' second gate, The filter drawer, Key-value line). Parent:
      атрибут A2. A decorative divider, which 1.4.11 does not bind. Drawn at: dark 1.4:1 on the tile, light 1.2:1 on the light tile. */
+  --line-faint: var(--color-rule-faint); /* the faintest hairline, between the parts of a prose block on the ground (About Clutch). Line: 1 rule in 1 block. D-276 (Q13): white at .08, which is not seen on a light ground. */
   --line-error: var(--color-error); /* the ring of a control that refuses: the Field's declaration and, by D-260 (Q2), the Text field's and Text area's, which drew it in --color-down. Line:
      3 rules in 3 blocks (Field, Form controls, Published against observed). Threshold 3:1 (a line that carries meaning, WCAG 1.4.11). Dark 6.0:1 on the
      tile, light 5.7:1 on the light tile. */
@@ -905,6 +910,8 @@
      nothing; light, the light tile. Fill. A ground. */
   --depth-card-hover: var(--shadow-card-hover); /* the lift under a card the pointer brings, a deep navy shadow, as kit.css draws it on the Drop card and the Recent drop card (stage 08 step 5, round 2:
      kit.css lists it among the state primitives step 5 makes into tokens). Depth: no threshold; light takes its pair at a third of the alpha since D-272 (Q8). */
+  --depth-before-plate: var(--shadow-before-plate); /* the Before you open plate's edge and drop. Depth: 1 rule in 1 block. D-276 (Q13), the pair of --bg-before-plate */
+  --depth-observed-row: var(--shadow-observed-row); /* a tier row's edge and drop, Published against observed. Depth: 1 rule in 1 block. D-276 (Q13): the navy drop at .35 drew a grey halo under each row in light, as Q8 found on the stand */
   --bg-toggle-hover: var(--color-burger-hover); /* the burger tile under the pointer, a step lighter than the toggle's own --bg-toggle, and on a phone while the drawer it opens is open: the Header's
      burger under 900px and the Rail's toggle from 900px. Two blocks, one job; it took the place of --header-menu-bg-hover and --rail-toggle-bg-hover, no
      value moved (D-266, Q1). Fill. A ground; light a step deeper than the light toggle --color-paper-3. */
@@ -991,6 +998,7 @@
   --text-money: var(--color-money-deep); /* dark --color-money; a new light value, its why at the end of the primitives; 5.6:1 on the light tile. Both themes, step 7: dark 11.9:1 on the card, light 5.6:1 on the tile, threshold 4.5:1. */
   --text-money-on-plate: var(--color-money); /* the same: the plate under it does not change */
   --text-up: var(--color-green-deep); /* dark --color-up; a new light value, its why at the end of the primitives; 5.5:1 on the light tile. Both themes, step 7: dark 10.9:1 on the card, light 5.5:1 on the tile, threshold 4.5:1. */
+  --text-down: var(--color-footer-age); /* dark --color-down; light reuses --color-footer-age, the deep red --text-error reads, D-276 (Q13) */
   --text-match: var(--color-green-deep); /* dark --color-green; a new light value, its why at the end of the primitives; 5.5:1 on the light tile. Both themes, step 7: dark 8.9:1 on the card, light 5.5:1 on the tile, threshold 4.5:1. */
   --text-match-on-plate: var(--color-green); /* the same: the plate under it does not change */
   --text-error: var(--color-footer-age); /* dark --color-error; light reuses --color-footer-age, a value the kit already has; 5.7:1 on the light tile. Both themes, step 7: dark 5.8:1 on the card, light 5.7:1 on the tile, threshold 4.5:1. */
@@ -1005,6 +1013,7 @@
   --bg-page: var(--color-paper); /* dark --color-ground; a new light value, its why at the end of the primitives */
   --bg-card: var(--color-text-hi); /* dark --color-card; light reuses --color-text-hi, a value the kit already has */
   --bg-card-deep: var(--color-paper-2); /* dark --color-card-deep; a new light value, its why at the end of the primitives */
+  --bg-before-plate: var(--gradient-paper); /* dark --gradient-before-plate; light reuses --gradient-paper, a card falling from white to paper as the layers do, D-276 (Q13) */
   --bg-menu: var(--color-text-hi); /* dark --color-card-2; light reuses --color-text-hi, a value the kit already has */
   --bg-tile: var(--color-paper-2); /* dark --color-tile; a new light value, its why at the end of the primitives */
   --bg-toggle: var(--color-paper-3); /* dark --color-burger; a new light value, its why at the end of the primitives */
@@ -1066,6 +1075,7 @@
 
   /* Line: rules, edges and rings */
   --line-soft: var(--color-line-light); /* dark --color-line-soft; a new light value, its why at the end of the primitives; 1.2:1 on the light tile. Both themes, step 7: dark 1.4:1 on the tile, light 1.2:1 on the tile, threshold . */
+  --line-faint: var(--color-navy-08); /* dark --color-rule-faint; light reuses --color-navy-08, the pair --bg-track takes (the two were one value in dark), D-276 (Q13) */
   --line-error: var(--color-footer-age); /* dark --color-error; light reuses --color-footer-age, a value the kit already has; 5.7:1 on the light tile. Both themes, step 7: dark 6.0:1 on the tile, light 5.7:1 on the tile, threshold 3:1. */
   --line-edge: var(--shadow-edge-ink); /* dark --shadow-edge; a new light value, its why at the end of the primitives */
   --line-edge-lit: var(--shadow-edge-lit-ink); /* dark --shadow-edge-lit; a new light value, its why at the end of the primitives */
@@ -1096,6 +1106,8 @@
   --bg-hover: var(--color-paper-2); /* dark --color-card; light reuses --color-paper-2 since step 7 (D-271, Q1): --color-paper was the page itself, so a hover on the page showed nothing; this one parts from the page (1.08:1) and from a white menu (1.2:1) */
   --bg-active: var(--color-paper-3); /* dark --color-card-hover; light reuses --color-paper-3 since step 7 (D-271, Q1), a step past the hover: 1.14:1 on the page, 1.26:1 on a white menu */
   --depth-card-hover: var(--shadow-card-hover-paper); /* dark --shadow-card-hover; light --shadow-card-hover-paper since D-272 (Q8), the lift at a third */
+  --depth-before-plate: var(--shadow-before-plate-paper); /* dark --shadow-before-plate; light --shadow-before-plate-paper, D-276 (Q13) */
+  --depth-observed-row: var(--shadow-observed-row-paper); /* dark --shadow-observed-row; light --shadow-observed-row-paper, D-276 (Q13) */
   --bg-toggle-hover: var(--color-line-light); /* dark --color-burger-hover; light reuses --color-line-light, a value the kit already has */
   --line-focus: var(--color-ground); /* dark --color-text-hi; light reuses --color-ground, a value the kit already has. Both themes, step 7: dark 19.4:1 on the tile, light 16.4:1 on the tile, threshold 3:1. */
 
@@ -1190,6 +1202,9 @@
   /* Event banner, round 2 of step 5 (design/system/components/event-banner.css) */
   --banner-edge: var(--shadow-edge); /* the 1px light edge on the banner's own dark scene, on the block from 900px and on each countdown cell: --line-edge turns to an ink edge in the light
      theme, which on a dark picture would not show, and no role holds a light edge on a plate (--line-lit-top is the top edge only) */
+  /* Feed tile, D-276 (Q14; design/system/components/feed-tile.css) */
+  --feed-tile-ring-mid: 92%; /* the share of the rarity in the ring's middle, the rest white; dark as kit.css draws it */
+  --feed-tile-ring-foot: var(--color-feed-ring-deep); /* the dark the ring's rarity is mixed into at its foot, where the drop's name crosses it on a phone; dark as kit.css draws it */
   /* Footer, round 3 of step 5, the dark plate at D-266 (design/system/components/footer.css) */
   --footer-pay-bg-hover: var(--color-footer-pay-hover); /* a payment card's wash under the pointer, white at .08 (v4 footer-home.css .fh-pay:hover), listed by tokens-audit.md among the state colours for step
      5. No role holds it: --bg-hover lifts a ground to the card navy and would redraw the card as a solid; --bg-wash is white at .07, a different value (a
@@ -1295,6 +1310,9 @@
   --data-table-row-edge: var(--color-navy-08); /* dark --color-track; light takes --color-navy-08, the pair --bg-track already takes, so the edge shows on the light deep card as the dark one does on the navy */
   /* Event banner, round 2 of step 5 (design/system/components/event-banner.css) */
   --banner-edge: var(--shadow-edge); /* the same: the scene is dark in both themes, so the edge keeps its white .07 */
+  /* Feed tile, D-276 (Q14; design/system/components/feed-tile.css) */
+  --feed-tile-ring-mid: 70%; /* light: the ring's middle lighter, the rest white, so the dark name over it holds 4.5:1 */
+  --feed-tile-ring-foot: var(--color-text-hi); /* light: the ring's foot mixed into white, where the deep violet under the dark name left it at 2.5:1 on the phone's tile */
   /* Footer, round 3 of step 5, the dark plate at D-266 (design/system/components/footer.css) */
   --footer-pay-bg-hover: var(--color-footer-pay-hover); /* the same: the Footer's block stays dark in both themes (D-266, Q3), so the white wash keeps its value; it took --color-navy-05 in light until then */
   --footer-panel-bg: var(--gradient-panel); /* the same: the plate keeps its colour in both themes (D-266, Q3) */

@@ -8148,3 +8148,16 @@ Dark does not move. The other primitives these two components read directly wait
 **Open for the founder.** Q13: roles with a light pair for four of the 11 (`--text-down`, `--line-faint`, `--depth-observed-row`, and the Before you open plate as a card that turns), the other seven kept. Q14: a component token for the Feed tile's wash, as Q9. Q7 of `D-271`: recommended no, the product ships dark only by principle 4 and a light theme there has no parent; the light pair stays in `tokens.css` as the stress test and the switch leaves `design/_nav.js` once Q13 is carried.
 
 **Rejected.** Deleting `kit.css` outright: three labs the founder approved would lose their `wf-*` layer. Putting the theme logic in each screen's own head: one registry already loads on every screen. A theme switch on the hub: it has nothing to theme.
+
+## D-276. Q13, Q14 and Q7 of step 8: four roles for primitives with none, the Feed tile's ring in light, the product dark only
+
+**Date:** 2026-12-01. **Stage:** 08, step 8. **Founder:** "как рекомендуешь и гоу" (as you recommend, and go), to Q13, Q14 and Q7 of `D-275`.
+
+**Done.**
+1. **Q13.** New roles with a light pair, the dark value the primitive each reader used: `--text-down` (light `--color-footer-age`), `--line-faint` (light `--color-navy-08`), `--bg-before-plate` (light `--gradient-paper`), `--depth-before-plate` and `--depth-observed-row` (light, the new primitives `--shadow-before-plate-paper` and `--shadow-observed-row-paper`: the white edge as navy .10, the drop at a third of .35, offsets and blur kept). `case.css` and `home.css` read them; the Before you open plate's words read `--text-body` and `--text-hi` since its plate turns. Six primitives with no role stay, a plate's own light or the bar's track.
+2. **Q14, corrected while carrying it out.** Measured on screen, the name at 375 crosses the foot of the ring (`.feed-tile__hit::after`), not the wash the recommendation named. Same intent, two component tokens: `--feed-tile-ring-mid` (92 % dark, 70 % light) and `--feed-tile-ring-foot` (`--color-feed-ring-deep` dark, white light). The four light snapshots of `feed-tile.html` shot again, the four dark unchanged.
+3. **Q7: no.** The product ships dark only, by design principle 4; a light theme in the product would have no parent. The light pair stays in `tokens.css` as the stress test (`DESIGN.md`, "Two themes"). The switch stays in `design/_nav.js` until the founder has seen this, then leaves.
+
+**Measured.** Dark: every element's computed style on the 51 states and the hub at 1440 and 360 against the walk before `D-275`, no cell differs on a screen. Light: failing only in light from 267 runs in 10 places to 64 in 7, none arriving; L1 to L5 gone; left the run cards behind the case's picture (withdrawn) and four near misses at 4.0 to 4.4:1. Stand snapshots: 252 checked; the Feed tile's four light ones shot again, two others drift between runs with no change to their files (the Money strip's hover, the Switch's focus). Codex, read only: none found.
+
+**Rejected.** A component token for the Feed tile's wash, as recommended: the wash is not under the name. Keeping the Before you open plate navy with an on-plate link: the founder took the recommendation, a card that turns.

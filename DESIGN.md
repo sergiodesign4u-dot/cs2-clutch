@@ -263,7 +263,7 @@ The four plate rows marked **none** take their origin from a critique row that m
 
 ### Two themes: the contrast of every role
 
-The product is dark; the light theme overrides the semantic level only (`D-258`), and since stage 08 step 7 (`D-271`) every role with a contrast job holds its threshold in both, but the two dark rarity steps the founder kept at `D-262` (Q3). Measured as `design/kit/color.html` computes it live from `design/system/tokens.css`: each role against the grounds it can stand on (page, card, tile in each theme), its worst case shown; read on 28 November 2026. Roles on a plate that keeps its colour, depth and grounds have no row: their ink is measured on them, at their component.
+The product is dark and ships dark only (`D-276`, Q7): the light theme is the system's stress test, kept in `tokens.css` so that a role doing two jobs shows, not a theme a person picks. It overrides the semantic level only (`D-258`), and since stage 08 step 7 (`D-271`) every role with a contrast job holds its threshold in both, but the two dark rarity steps the founder kept at `D-262` (Q3). Measured as `design/kit/color.html` computes it live from `design/system/tokens.css`: each role against the grounds it can stand on (page, card, tile in each theme), its worst case shown; read on 28 November 2026. Roles on a plate that keeps its colour, depth and grounds have no row: their ink is measured on them, at their component.
 
 | Role | Paints | Dark | Light | Threshold |
 |---|---|---|---|---|
