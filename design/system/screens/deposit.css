@@ -4,8 +4,8 @@
  * Carried from design/kit/kit.css part 4.4, Deposit's one-off blocks (D-237) rule for rule with their comments; no value changed. Moved out with a
  * component or a variant, not carried: This deposit is the Payment record component (.record to .payment-record, row 4); What still works' links take .link--l (row 20) (design/kit/inventory.md, "The rename map"; tokens-audit.md, "Translations onto the
  * system's classes (step 6)").
- * Colours are read from the primitive level as kit.css read them, 5 variables, waiting for their roles (tokens-audit.md, "The screens'
- * own blocks on the primitive level (step 6)"). */
+ * Colours are read through their roles since step 8 (D-275, D-271 Q6): a read whose primitive has a role of exactly its dark value takes it, the
+ * on-plate role where the block's ground is a plate that keeps its colour in both themes; none is left on a primitive (tokens-audit.md, "The screens' blocks on their roles (step 8)"). */
 
 /* THE WAYS TO PAY: a group's methods under its Section head, as many tiles to a row as fit at 124px or more, each the method's mark over its
    name, and its mark of service on the corner (No fee, Instant) as a Badge. One-off of 4.1, wireframes/_wf.css .wf-pay-g and .wf-pay-t,
@@ -19,12 +19,12 @@
 }
 .methods { min-width: 0; }
 .methods__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--methods-tile), 1fr)); gap: var(--space-2); }
-.methods__t { position: relative; display: grid; justify-items: center; align-content: center; gap: var(--space-2-5); min-height: calc(var(--size-row) + var(--size-tap)); box-sizing: border-box; padding: var(--space-4) var(--space-2) var(--space-3); border-radius: var(--radius-card); background: var(--color-tile-veil); box-shadow: var(--shadow-edge); color: var(--color-text-hi); font-size: var(--size-label); font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; transition: box-shadow .2s, translate .2s var(--motion-ease-settle); }
+.methods__t { position: relative; display: grid; justify-items: center; align-content: center; gap: var(--space-2-5); min-height: calc(var(--size-row) + var(--size-tap)); box-sizing: border-box; padding: var(--space-4) var(--space-2) var(--space-3); border-radius: var(--radius-card); background: var(--bg-tile-veil); box-shadow: var(--line-edge); color: var(--text-hi); font-size: var(--size-label); font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; transition: box-shadow .2s, translate .2s var(--motion-ease-settle); }
 .methods__mark { display: grid; place-items: center; height: var(--methods-mark); max-width: 100%; }
 .methods__mark > img { display: block; width: auto; height: var(--methods-mark); max-width: 100%; border-radius: var(--radius-xs); object-fit: contain; }
 .methods__mark--skin > img { height: calc(1.5 * var(--methods-mark)); margin: calc(-.25 * var(--methods-mark)) 0; } /* a skin's picture stands in its transparent square: drawn half again as tall so the rifle reads at the plates' size */
-.methods__t:focus-visible { outline: var(--size-edge) solid var(--color-text-hi); outline-offset: var(--size-edge); }
-@media (hover: hover) { .methods__t:hover { translate: 0 calc(-1 * var(--size-lift)); box-shadow: inset 0 0 0 var(--size-hairline) var(--color-button); } }
+.methods__t:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
+@media (hover: hover) { .methods__t:hover { translate: 0 calc(-1 * var(--size-lift)); box-shadow: inset 0 0 0 var(--size-hairline) var(--line-act); } }
 .methods__t > .badge { position: absolute; top: calc(-1 * var(--space-2)); left: var(--space-2); } /* the grey's ribbon on the corner, D-129 */
 .methods > .sec-head { margin-bottom: var(--space-5); } /* room for the ribbons of the first row */
 @media (prefers-reduced-motion: reduce) { .methods__t { transition: none; } }
@@ -34,5 +34,5 @@
    the row is the Disclosure's and the Field's row ground (--gradient-row with its hairline). Contains Section head, Text link, Note line. */
 .works { min-width: 0; }
 .works__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(5 * var(--size-tap)), 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
-.works__i { display: grid; align-content: start; gap: var(--space-1-5); padding: var(--space-4) var(--space-5); border-radius: var(--radius-card); background: var(--gradient-row); box-shadow: var(--shadow-edge); }
+.works__i { display: grid; align-content: start; gap: var(--space-1-5); padding: var(--space-4) var(--space-5); border-radius: var(--radius-card); background: var(--bg-row); box-shadow: var(--line-edge); }
 .works__list + .note { max-width: var(--size-measure); margin-top: var(--space-4); }

@@ -199,6 +199,38 @@ Carried out on the founder's "го" (go), 30 November 2026, `D-274`. The 44 colo
 
 **Behaviour after the scripts moved**, one act per script: the account menu opens, a case opens and lands on its outcome, the 34 marks draw, the catalogue fills, a proof recomputes and agrees, My items fills, Responsible play's limits read, the ruler plays; on the stand the shell, `kit.html`, the Payment panel's marks, the Footer and the Icon load. No error.
 
+## The screens' blocks on their roles (step 8)
+
+Carried out on the founder's "гоу" (go), 1 December 2026, `D-275`, with Q12 as recommended. `D-271` Q6 said the screens' own blocks take, at step 8, the role whose dark value is exactly the primitive they read, and the light pass decides the rest.
+
+**Counted again on the files before the change.** `design/system/screens/*.css` read 59 distinct colour primitives in 134 reads (this count takes the two drop-shadow filters, `--filter-case-lift` and `--filter-skin-lift`, which the 57 of step 7 left out). 48 have a role of exactly their dark value, 11 have none.
+
+**The rule for which role.** Where the block's ground is a plate that keeps its colour in both themes (the fair blue, a mode's gradient, Steam's blue, the Before you open plate, the involves stage, the shelf head), an ink or an edge takes the `-on-plate` role; where the ground turns with the theme (a card, a tile, a row, a layer, the Daily panel, a veil), it takes the role that turns. A veil is a ground: the Steam state's mark and the involves pins stand on `--bg-veil` and `--bg-plate-veil`, which turn white in light, so their words take `--text-hi` and their glyphs `--text-link` and `--text-match`, dark on white.
+
+**Done.** 121 reads moved onto 60 roles, in all seven files; their headers say which primitives stay. Left on the primitive level, 13 reads of the 11 with no role: `--gradient-before-plate`, `--shadow-before-plate`, `--color-head-steam`, `--shadow-observed-row`, `--color-bar-track`, `--shadow-bar-inset`, `--shadow-tick`, `--color-down` (case.css), and `--gradient-involves-stage`, `--shadow-edge-bright`, `--color-rule-faint` (home.css). `kit.html`'s nineteen samples of these blocks no longer wear `data-theme="dark"`: they follow the theme as the screens do.
+
+**The dark theme did not move.** The 51 states and the hub at 1440 and 360, the computed style of every element before and after, with the roadmap's side panel left out of both (the theme switch is new there): 4 446 145 cells, none differs on a screen. The hub's lazy pictures read 2px in one run, the page untouched (load timing). Outside the side panel, the shots differ only in the bands that also differ between the two runs before step 8 (the case stage's random run, the ticker's Rare marks).
+
+**Codex, read only, on the diff:** the 121 reads resolve to exactly their old primitive in dark, 0 missed, 0 loads of `kit.css` left, the moved file's `url()`s resolve the same, no em dash. It named five: the four inks on the two veils above, as if they stood on the plate (withdrawn on verification: on screen the veil is white in light and the ink dark on it, 12.6:1 on the pins and 14.2:1 on the mark at the darkest pixel under them), and `design/_nav.js` failing when required in Node without a `window` (withdrawn: the file has written to `window` since stage 07; the new guard is for `document`, and every script that requires it declares `window`).
+
+## The light theme on the screens (step 8)
+
+The theme switch is in the side panel over the list on every screen in colour (`design/_nav.js`, `D-275`): data-theme on `<html>`, the stand's key in localStorage, set in `<head>` before the first paint (measured: the theme is on `<html>` when `<body>` appears). The 51 states in both themes at 1440 and 375, walked element by element and measured against the lightest pixel under every text run, 204 loads, no error, no sideways scroll.
+
+**Measured.** 12 955 text runs a theme. Failing only in light: 267 runs in 10 places. Dark's own failures: 6, none of them the theme's. Surfaces that merge in light: none. Colours that stay while their ground turns: 20 places: the plates `D-266` Q3 keeps dark (the Bottom bar, the Ticker's chip, the Case head's navy and the run cards on it), the accents whose role keeps one colour in both themes (the act's pink on a checkbox and a badge, the Dialog's scrim, a tile's bolts and favourite on its art), and one that is a defect, L3.
+
+| # | Where | Measured in light | What it is | Proposed |
+|---|---|---|---|---|
+| L1 | Published against observed, the change against you (`.observed__dl.is-dn`, its key's dot), 8 states | 2.0:1 (`--color-down` #FF5C7A on the row) | one of the 11 with no role | Q13 |
+| L2 | Before you open, the Text link on its plate ("Check your settings"), 9 states | 3.1:1 | the plate has no role and stays navy; the Text link reads `--text-link`, which turns to the deep pink | Q13 |
+| L3 | About Clutch, the hairline over each part (`--color-rule-faint`, white at .08) | not seen on the light ground | one of the 11 with no role | Q13 |
+| L4 | Published against observed, a tier row's drop (`--shadow-observed-row`, navy at .35) | a grey halo under each row, as Q8 named on the stand | one of the 11 with no role | Q13 |
+| L5 | the Feed tile's name at the foot of a saturated rarity wash, the ticker, 35 states at 375 | 2.5:1 at worst | P7, kept at step 7 at 3.2:1 on the stand; on the screens the wash is purple at its worst | named, with Q13 |
+| L6 | the bar's empty track and its tick (`--color-bar-track`, `--shadow-bar-inset`, `--shadow-tick`) | the track reads as an outline drawn by its inset shadow | one of the 11, readable | kept, named |
+| L7 | "Gambling Therapy" on Responsible play; a Segmented option, "Community", at 375; the refusal mark's "!" | 4.43, 4.03 (the stripes' edge, as at step 7), 4.33 as a glyph (3:1) | near misses | kept, named |
+
+**Withdrawn on verification.** The case stage's run cards at 1.0 to 1.1:1 on `case.html`: the cards stand behind the case's picture and the worst pixel is the picture's light, the same in dark (as at step 7).
+
 ## The light theme's values, new after step 7
 
 D-272, the founder's "as you recommend" to Q8 and Q9. A drop keeps its colour, its offsets and its blur and takes about a third of its alpha: on paper the dark alpha drew a grey halo under every surface, and the caption under a card fell to 2.0:1.
@@ -336,7 +368,7 @@ The component sits on a plate kept dark in both themes (`D-266`, Q3), and one of
 
 ### 6. The screens' blocks on the primitive level
 
-`design/system/screens/*.css`: 57 distinct colour primitives in 132 reads (Codex; D-269 counted 59 by another method). 46 have a role whose dark value is exactly theirs, 11 have none; 42 sit on a plate or a picture at least once, 15 only on the ground. The screens are not on the system until step 8, so no change here can be seen yet. Q6.
+`design/system/screens/*.css`: 57 distinct colour primitives in 132 reads (Codex; D-269 counted 59 by another method). 46 have a role whose dark value is exactly theirs, 11 have none; 42 sit on a plate or a picture at least once, 15 only on the ground. The screens are not on the system until step 8, so no change here can be seen yet. Q6. **Carried out at step 8, `D-275`:** "The screens' blocks on their roles (step 8)".
 
 ### Withdrawn on verification
 

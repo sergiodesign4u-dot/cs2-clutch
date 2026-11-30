@@ -323,7 +323,9 @@ window.NAV = [
       onHub: true,
       registry: function () { return window.DESIGN_NAV && window.DESIGN_NAV.screens; },
       rows: function () { return window.DESIGN_NAV.rows(); },
-      isCurrent: function (n, rows) { return window.DESIGN_NAV.isCurrent(n, rows); }
+      isCurrent: function (n, rows) { return window.DESIGN_NAV.isCurrent(n, rows); },
+      // the theme switch above the list, stage 08 step 8 (D-275): design/_nav.js owns it and returns null where there is nothing to theme
+      tools: function () { return window.DESIGN_NAV.tools ? window.DESIGN_NAV.tools() : null; }
     },
     'ia/structure.html': {
       dir: 'ia/',
@@ -351,6 +353,8 @@ window.NAV = [
     if (cfg.rows) {
       var flat = cfg.rows();
       if (!flat.length) return null;
+      var tools = cfg.tools ? cfg.tools() : null;
+      if (tools) wrap.appendChild(tools);
       flat.forEach(function (n) {
         // a head row names a group of rows, design/_nav.js's screens; it links nowhere
         if (n.head) { wrap.appendChild(el('div', 'nav-siblings-head', n.head)); return; }

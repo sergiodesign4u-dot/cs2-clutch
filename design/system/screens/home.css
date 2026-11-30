@@ -4,35 +4,35 @@
  * Carried from design/kit/kit.css part 4.4, Home's one-off blocks (D-234) rule for rule with their comments; no value changed. Moved out with a
  * component or a variant, not carried: their links' press grown to 40px is the Text link's .link--tap (rename map row 21) (design/kit/inventory.md, "The rename map"; tokens-audit.md, "Translations onto the
  * system's classes (step 6)").
- * Colours are read from the primitive level as kit.css read them, 15 variables, waiting for their roles (tokens-audit.md, "The screens'
- * own blocks on the primitive level (step 6)"). */
+ * Colours are read through their roles since step 8 (D-275, D-271 Q6): a read whose primitive has a role of exactly its dark value takes it, the
+ * on-plate role where the block's ground is a plate that keeps its colour in both themes; three primitives that have no role stay on them (--gradient-involves-stage, --shadow-edge-bright, --color-rule-faint), for the light walk to decide (tokens-audit.md, "The screens' blocks on their roles (step 8)"). */
 
 /* WHAT OPENING A CASE HERE INVOLVES, Home's SEO block: the paragraph whole under its heading, Nightfall on its striped plate beside it with
    three quotes. Two columns, even under 1000px of its own width, one under 720px, the quotes stacked inside the plate under 560px.
    Carried from v4 seo-home.css (R1, founder of 2 Nov 2026, "давай r1 поставим на главную"; the case's size, founder of 4 Nov 2026).
    Contains Section head, Button, Text link, Icon. */
-.involves { container: involves / inline-size; color: var(--color-text-hi); font-size: var(--size-text); line-height: 1.2; } /* the grey body's 16px at 1.2, inherited in v4 */
+.involves { container: involves / inline-size; color: var(--text-hi); font-size: var(--size-text); line-height: 1.2; } /* the grey body's 16px at 1.2, inherited in v4 */
 .involves__in {
   --involves-pad: var(--space-5-5); /* seo-home.css .sx padding */
   --involves-stage-h: 380px; /* .sx-stage min-height */
   --involves-art: min(96%, 480px); /* .sx-art width */
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "h s" "t s"; column-gap: var(--space-6);
-  padding: var(--involves-pad); border-radius: var(--radius-m); background: var(--gradient-daily-panel); box-shadow: var(--shadow-edge); } /* the same dark ground as the Daily panel */
+  padding: var(--involves-pad); border-radius: var(--radius-m); background: var(--bg-daily-panel); box-shadow: var(--line-edge); } /* the same dark ground as the Daily panel */
 .involves__head { grid-area: h; margin: 0; }
 .involves__text { grid-area: t; min-width: 0; }
-.involves__p { max-width: 60ch; text-wrap: pretty; margin: var(--space-4-25) 0 0; color: var(--color-text-lead); font-size: var(--size-lead); line-height: 1.65; }
+.involves__p { max-width: 60ch; text-wrap: pretty; margin: var(--space-4-25) 0 0; color: var(--text-lead); font-size: var(--size-lead); line-height: 1.65; }
 .involves__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3-5) var(--space-5-5); margin-top: calc(var(--space-5) + var(--space-hair)); }
 .involves__stage { grid-area: s; position: relative; isolation: isolate; min-width: 0; min-height: var(--involves-stage-h); border-radius: var(--radius-card);
-  background: var(--gradient-button-stripes), var(--gradient-involves-stage); box-shadow: var(--shadow-tile-lit-soft); overflow: hidden; }
+  background: var(--bg-act-stripes), var(--gradient-involves-stage); box-shadow: var(--line-lit-top-soft); overflow: hidden; }
 .involves__case { position: absolute; left: 50%; bottom: 0; width: var(--involves-art); aspect-ratio: 3 / 2; translate: calc(-50% + 6.8%) 0; pointer-events: none; } /* the body sits at 43.2% of its picture, case-tiles.css */
 .involves__case-b, .involves__case-f { position: absolute; inset: 0; background: var(--art-case-nightfall) center / 100% auto no-repeat; }
-.involves__case-b { filter: var(--filter-case-lift); }
+.involves__case-b { filter: var(--depth-case-lift); }
 .involves__case-f { z-index: 2; clip-path: var(--shape-case-rim); }
-.involves__case-sk { position: absolute; z-index: 1; left: 46%; top: 26%; width: 70%; height: auto; transform: translate(-50%, -50%) rotate(-8deg); filter: var(--filter-skin-lift); }
+.involves__case-sk { position: absolute; z-index: 1; left: 46%; top: 26%; width: 70%; height: auto; transform: translate(-50%, -50%) rotate(-8deg); filter: var(--depth-skin-lift); }
 .involves__pin { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: var(--space-1-75); box-sizing: border-box; min-height: 30px; padding: 0 var(--space-3); border-radius: var(--radius-button);
-  background: var(--color-plate-veil); box-shadow: var(--shadow-edge-bright); color: var(--color-text-hi); font-size: var(--size-chip); font-weight: 700; white-space: nowrap; }
-.involves__pin > .icon { font-size: 15px; color: var(--color-pink); }
-.involves__pin--ok > .icon { color: var(--color-green); }
+  background: var(--bg-plate-veil); box-shadow: var(--shadow-edge-bright); color: var(--text-hi); font-size: var(--size-chip); font-weight: 700; white-space: nowrap; }
+.involves__pin > .icon { font-size: 15px; color: var(--text-link); }
+.involves__pin--ok > .icon { color: var(--text-match); }
 .involves__pin--1 { left: var(--space-4); top: var(--space-4-25); }
 .involves__pin--2 { right: var(--space-4); top: var(--space-4-25); }
 .involves__pin--3 { left: var(--space-4); bottom: var(--space-4-25); }
@@ -60,9 +60,9 @@
 /* QUESTIONS AND ANSWERS, Home: a lead and Support on the left, the questions on the right, one column under 900px of its own width. The
    questions are the kit's Disclosure, one open at a time by their shared name. Carried from v4 faq-home.css (.fq). Contains Section head,
    Disclosure, Button, Text link. */
-.faq { container: faq / inline-size; color: var(--color-text-hi); font-size: var(--size-text); line-height: 1.2; } /* the grey body's 16px at 1.2, inherited in v4 */
+.faq { container: faq / inline-size; color: var(--text-hi); font-size: var(--size-text); line-height: 1.2; } /* the grey body's 16px at 1.2, inherited in v4 */
 .faq__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-6); align-items: start; }
-.faq__lead p { margin: 0; max-width: 40ch; color: var(--color-text-soft); font-size: var(--size-text); line-height: 1.55; }
+.faq__lead p { margin: 0; max-width: 40ch; color: var(--text-body); font-size: var(--size-text); line-height: 1.55; }
 .faq__lead .button { margin-top: calc(var(--space-4) + var(--space-1)); }
 .faq__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2-5); }
 @container faq (max-width: 900px) {
@@ -75,13 +75,13 @@
 
 /* ABOUT CLUTCH, Home: a lead, then four short parts under H3s in two columns, parted by hairlines; one column under 600px of its own width.
    Carried from v4 faq-home.css (.ab). Contains Section head, Icon. */
-.about { container: about / inline-size; color: var(--color-text-hi); font-size: var(--size-text); line-height: 1.2; } /* the grey body's 16px at 1.2, inherited in v4 */
-.about__lead { margin: 0; max-width: 65ch; text-wrap: pretty; color: var(--color-text-lead); font-size: var(--size-lead); line-height: 1.65; }
+.about { container: about / inline-size; color: var(--text-hi); font-size: var(--size-text); line-height: 1.2; } /* the grey body's 16px at 1.2, inherited in v4 */
+.about__lead { margin: 0; max-width: 65ch; text-wrap: pretty; color: var(--text-lead); font-size: var(--size-lead); line-height: 1.65; }
 .about__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 calc(var(--space-6) + var(--space-2)); margin-top: var(--space-5); }
 .about__i { padding: calc(var(--space-4) + var(--space-1)) 0; border-top: 1px solid var(--color-rule-faint); }
 .about__h { display: flex; align-items: center; gap: var(--space-2-5); margin: 0; font-size: var(--size-m); font-weight: 900; line-height: 1.25; }
-.about__h > .icon { font-size: calc(var(--space-4) + var(--space-1)); color: var(--color-pink); }
-.about__i p { margin: var(--space-2) 0 0; max-width: 60ch; color: var(--color-text-soft); font-size: var(--size-s); line-height: 1.6; }
+.about__h > .icon { font-size: calc(var(--space-4) + var(--space-1)); color: var(--text-link); }
+.about__i p { margin: var(--space-2) 0 0; max-width: 60ch; color: var(--text-body); font-size: var(--size-s); line-height: 1.6; }
 @container about (max-width: 600px) {
   .about__lead { font-size: var(--size-s); }
   .about__grid { grid-template-columns: minmax(0, 1fr); }

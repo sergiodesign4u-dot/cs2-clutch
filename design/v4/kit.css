@@ -1,3 +1,8 @@
+/* design/v4/kit.css, FROZEN since stage 08 step 8 (D-275, the founder's Q12): moved here by git mv from design/kit/kit.css.
+ * Three labs load it and nothing else does: Home v4 (index.html), the case screen v4 (case.html) and My items' head (myitems-lab.html),
+ * whose own wf-* layer it carries. The product reads design/system/ (tokens.css and the component files) since step 8; no value here is
+ * changed again and none is read from here by the product. The text below is the file as it stood at stage 07, its paths unchanged.
+ */
 /* design/_theme.css
  * The one source of look for the coloured copies of stage 06, and the seed of the kit:
  * at stage 07 this file moves to design/kit/kit.css by git mv, its :root byte for byte.

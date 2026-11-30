@@ -130,7 +130,7 @@ components:
 
 **How it was read.** Twelve loads, measured on 18 November 2026 in Chromium: Home as a guest and signed in (`?account`), the case screen as a guest and signed in, and the outcome after an open with a big gain (`?account&land=k`) and with a loss (`?account&land=8`), each at 1440 and 375. On each load every stylesheet rule that matched an element was read for the variables it names, and every visible element outside the project sidebar was read for its computed type, colour, radius and shadow. The frontmatter holds the values the screens render; where that value is a literal in a block sheet rather than a variable, the prose says so.
 
-**What the frontmatter is not.** The colour keys are the variable names of `design/kit/kit.css` without their `--color-` prefix. A colour written as a mix of two others (`--color-rail-icon-*`, the rarity plates) is not a primitive and is left to the tables. The typography roles are measured off the screens; only `--font-family` among them is a variable today, see "Typography".
+**What the frontmatter is not.** The colour keys are the variable names of `design/kit/kit.css` without their `--color-` prefix, today the primitives of `design/system/tokens.css` (the file stands frozen in `design/v4/kit.css` since `D-275`). A colour written as a mix of two others (`--color-rail-icon-*`, the rarity plates) is not a primitive and is left to the tables. The typography roles are measured off the screens; only `--font-family` among them is a variable today, see "Typography".
 
 **Visible place.** The section "Tokens" of `design/kit/kit.html`, built at step 3: the `:root` block live with the origin of each value beside it. Until then this file is read in the repository.
 
@@ -570,5 +570,5 @@ Named here, decided elsewhere. Each is a value or a pair a later step settles wi
 - `design/concept/docs/concept.md`: the founder's taste, the attributes A1 to A5, the logo, the plate, the layout record.
 - `design/concept/docs/references.md`: the techniques S1 to S4, C1, C2, R1, R2.
 - `DESIGN-artifacts.md`: the brand decisions and the origin of every value, the source this file carries from.
-- `design/kit/kit.css`: the values, each with its origin beside it; it was `design/_theme.css` until stage 07 step 3.
+- `design/system/tokens.css`: the values, each with its origin beside it, primitive and semantic since stage 08; it was `design/_theme.css` until stage 07 step 3 and `design/kit/kit.css` until stage 08 step 8, frozen since in `design/v4/kit.css` for three labs (`D-275`).
 - `design/v4/index.html` and `design/v4/case.html` with their block sheets: the code this file was read from.

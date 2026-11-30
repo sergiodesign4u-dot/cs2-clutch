@@ -47,8 +47,33 @@
 </section>
 
 <section class="kt-sec" id="review8">
-  <h2>Step 8, the screens onto the system: part one, the pixel proof</h2>
-  <p>Begun on 30 November 2026 on your "го" (go), <code>D-274</code>. The screens move and are measured first; the theme on the screens comes second, after you have seen this.</p>
+  <h2>Step 8, the screens onto the system: part two, the theme on the screens, for your review</h2>
+  <p>Part two on your "гоу" (go) of 1 December 2026, <code>D-275</code>, with Q12 as recommended. The screens' blocks are on roles, the light theme can be switched on every screen and was walked on all 51 states; what it found is below, with three questions. Part one, the move and its pixel proof (<code>D-274</code>), stands under it as it was put. The source of truth is <code>design/kit/docs/tokens-audit.md</code>, "The screens' blocks on their roles (step 8)" and "The light theme on the screens (step 8)".</p>
+  <h3>Done in part two</h3>
+  <ul class="kt-list">
+    <li><b>Q12, as recommended.</b> <code>kit.css</code> moved by <code>git mv</code> to <code>design/v4/kit.css</code>, frozen, its head saying only Home v4, the case v4 and the My items lab load it; the three labs link it there and load clean. Nothing in <code>design/</code> loads a <code>kit.css</code> of the product's now; the pages and notes that named it as the source say <code>design/system/</code>.</li>
+    <li><b>Q6, the screens' blocks on roles.</b> 121 reads of colour primitives in <code>design/system/screens/</code> take the role whose dark value is exactly theirs, the on-plate role where the block stands on a plate that keeps its colour. 13 reads of 11 primitives have no role and stay; the light pass decides them (Q13). <b>The dark theme did not move</b>: every element's computed style on the 51 states and the hub at 1440 and 360, 4 446 145 cells, none differs outside the side panel.</li>
+    <li><b>The theme switch</b>, Dark and Light, in the side panel over the list on every screen (<code>design/_nav.js</code>), the stand's key, set before the first paint; a theme picked on the stand holds on the screens. The hub has none.</li>
+    <li><b>The coverage map</b> on <a href="../overview.html#coverage">the screens' hub</a> says each lit tile stands on the system in both themes, and the grey ones wait for stage 12 by plan.</li>
+    <li><b>Codex</b>, read only on the diff: the 121 reads resolve to their old primitive in dark, none missed, no load of <code>kit.css</code> left. Five named, all withdrawn on verification: four inks on the Steam state's mark and the involves pins stand on a veil that turns white, so they are dark on white (12.6 and 14.2:1); one about loading the registry in Node, as it always has been.</li>
+  </ul>
+  <h3>The light theme on the screens</h3>
+  <ul class="kt-list">
+    <li><b>Measured</b>: 12 955 text runs a theme at 1440 and 375, against the lightest pixel under each. Failing only in light: 267 runs in 10 places. No surface merges with its ground, no sideways scroll, no error.</li>
+    <li><b>L1.</b> Published against observed: the change against you, red <code>#FF5C7A</code> on the light row, 2.0:1.</li>
+    <li><b>L2.</b> Before you open: its plate has no role and stays navy, and the Text link on it turns to the deep pink, 3.1:1.</li>
+    <li><b>L3.</b> About Clutch: the hairline over each part, white at .08, is not seen on the light ground.</li>
+    <li><b>L4.</b> Published against observed: each row's navy drop draws a grey halo, as Q8 found on the stand.</li>
+    <li><b>L5.</b> The ticker's Feed tile name at the foot of a purple rarity wash, 2.5:1 at worst at 375 (P7 kept it at 3.2:1 on the stand).</li>
+    <li><b>Kept, named</b>: the bar's empty track reads as an outline in light; three near misses at 4.0 to 4.4:1 (a link on Responsible play, a Segmented option's stripe edge, the refusal mark as a glyph). The run cards behind the case's picture were withdrawn: the worst pixel is the picture's light, the same in dark.</li>
+  </ul>
+  <h3>Open for you</h3>
+  <ul class="kt-list">
+    <li><b>Q13. Four of the 11 primitives with no role.</b> Recommended, each a role with a light pair, no dark value moving: <code>--text-down</code> for the change against you, dark <code>#FF5C7A</code> as now, light the deep red <code>--text-error</code> already reads (5.7:1), the pair of <code>--text-up</code> (L1); <code>--line-faint</code> for About Clutch's hairline, dark as now, light the navy at .08 the track already takes (L3); <code>--depth-observed-row</code>, a light pair at a third of the alpha as Q8 (L4); and the Before you open plate a card that turns, <code>--bg-before-plate</code> and its drop with a paper pair, its words then on the roles that turn (L2). The other way for L2: the plate stays navy in both themes and its link takes the on-plate pink. The other seven stay on their primitive: they are a plate's own light or a picture's ground (the Steam blue's glow, the involves stage, the pin's edge, the track, its inset and its tick).</li>
+    <li><b>Q14. The Feed tile's name on its wash (L5).</b> Recommended as Q9 did for the Item card: a component token for the wash's share, as now in dark and lower in light, so the name holds 4.5:1 on the purple. The other way: keep P7 as named.</li>
+    <li><b>Q7. Does the light theme stay in the product?</b> You can see it now on every screen: the switch is at the top of the side panel. Recommended: <b>no</b>. The product ships dark only, as design principle 4 says ("dark and electric, never heavy"); whether the baseline offers a light theme was not walked, so it is no argument here; no barrier, job or rule asks for a light theme, so in the product it would be a capability with no parent, and every screen of stage 12 would be checked twice. The light pair stays in <code>tokens.css</code> as the system's stress test, which is what found L1 to L4; the switch leaves <code>design/_nav.js</code> once Q13 is carried and you have seen it. The other way: yes, and the switch becomes a control of the product, which needs its own place in the IA and a node.</li>
+  </ul>
+  <p class="kt-note"><b>Part one, the pixel proof, as it was put on 30 November.</b></p>
   <h3>What moved</h3>
   <ul class="kt-list">
     <li><b>The 44 coloured screens</b> link <code>design/system/index.css</code> instead of <code>kit.css</code> and wear the rename map in their markup, written in one pass by the transform step 6 measured in the browser.</li>
@@ -62,15 +87,9 @@
     <li><b>Behaviour</b>, one act per script: the account menu, a case opened to its outcome, the 34 marks, the catalogue, a proof recomputed, My items, the limits, the ruler. All answer. 252 state snapshots match.</li>
     <li><b>Codex</b>, read only on the diff: four found and fixed, a script still reading the crediting note under its old name, and three stand pages loading the marks from the old folder.</li>
   </ul>
-  <h3>Open for you</h3>
+  <h3>Asked then</h3>
   <ul class="kt-list">
-    <li><b>Q12. <code>kit.css</code> and the three v4 labs.</b> Nothing in the product loads <code>kit.css</code> now, but Home v4, the case v4 and the My items lab do (<code>design/v4/</code>), and on the system they lose their own <code>wf-*</code> layer. Recommended: move it by <code>git mv</code> into <code>design/v4/</code> as the labs' frozen sheet, its head saying only the labs load it, and the labs link it there; <code>design/kit/</code> then holds no style of the product's. The other ways: delete it and let the labs break (git keeps them), or keep it in <code>design/kit/</code> until the handoff.</li>
-  </ul>
-  <h3>Next, the step's second part</h3>
-  <ul class="kt-list">
-    <li>The screens' 46 colour primitives that have a role of exactly their dark value take that role (<code>D-271</code> Q6): nothing moves in dark, and the screens' own blocks start following the theme.</li>
-    <li>The theme switch in the screens' panel (<code>design/_nav.js</code>), the light theme walked on all 51 states for the first time, its findings to you, and Q7: does the light theme stay in the product.</li>
-    <li>The coverage map on <a href="../overview.html">the screens' hub</a>: what is in colour and what is still grey and waits for stage 12.</li>
+    <li><b>Q12. <code>kit.css</code> and the three v4 labs.</b> Nothing in the product loads <code>kit.css</code> now, but Home v4, the case v4 and the My items lab do (<code>design/v4/</code>), and on the system they lose their own <code>wf-*</code> layer. Recommended: move it by <code>git mv</code> into <code>design/v4/</code> as the labs' frozen sheet, its head saying only the labs load it, and the labs link it there; <code>design/kit/</code> then holds no style of the product's. The other ways: delete it and let the labs break (git keeps them), or keep it in <code>design/kit/</code> until the handoff. <b>Answered, <code>D-275</code>:</b> as recommended.</li>
   </ul>
 </section>
 
@@ -414,7 +433,7 @@
     <li><b>Step 5, done</b> (<code>D-268</code>): the components in rounds, atoms, then molecules, then organisms; each with its file, its states in both themes and its page, added to this panel in the group of its level. Round 0, the Button, is the reference (D-263); round 1, the other 21 atoms, is accepted (D-264); round 2, the 23 molecules, is accepted (D-265), three of them atoms since; round 3a, the Rare mark, the Field, the Account head and the 18 organisms that hold no organism, is accepted (D-266); round 3b, the five organisms that hold one, is accepted (D-267). Measured on the system before the close: <code>shell.html</code> differs only in the screen column's margins, <code>kit.html</code> matches on 37 of its 60 component blocks and the rest wait for the rename map and the screens' blocks.</li>
     <li><b>Step 6, done</b> (<code>D-269</code>): the three lists, your answers, and the work: the screens' blocks in <code>design/system/screens/</code>, the column in <code>layout.css</code>, the rename map measured on the 51 states, the deletions, <code>backlog.md</code>, the second census. <a href="kit.html">kit.html</a> and <a href="shell.html">shell.html</a> load the system's <code>index.css</code>, measured once.</li>
     <li><b>Step 7, carried out</b> (<code>D-271</code>): the light theme's fixes, measured again on the 80 pages in both themes, the dark theme unchanged but the two named colours; Q8 and Q9 answered and carried out (<code>D-272</code>); Q10, two drops Q8 did not reach, answered and carried out (<code>D-273</code>); Q11, the stand's captions under the Outcome card, waits for you and does not hold step 8.</li>
-    <li><b>Step 8, part one</b> (<code>D-274</code>): the 44 screens on <code>design/system/index.css</code> with the rename in their markup, the scripts and the marks in the system, the pixel proof with every difference named; Q12, <code>kit.css</code> and the v4 labs, waits for you. Part two: the screens' primitives onto roles, the theme switch, the light walk, Q7, the coverage map.</li>
+    <li><b>Step 8</b>: part one (<code>D-274</code>), the 44 screens on <code>design/system/index.css</code> with the pixel proof; part two (<code>D-275</code>), <code>kit.css</code> frozen in <code>design/v4/</code> (Q12), the screens' blocks on roles with the dark theme unmoved, the theme switch on every screen, the light theme walked on the 51 states, the coverage map. Q13, Q14 and Q7 wait for you.</li>
   </ul>
 </section>
 <script src="_tokens.js"></script>

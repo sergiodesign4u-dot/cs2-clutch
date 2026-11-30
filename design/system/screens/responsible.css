@@ -4,15 +4,15 @@
  * Carried from design/kit/kit.css part 4.4, Responsible play's one-off blocks (D-248) rule for rule with their comments; no value changed. Moved out with a
  * component or a variant, not carried: the saved limit's answer is the Note line's .note--hi (row 25), in the Limits panel (design/kit/inventory.md, "The rename map"; tokens-audit.md, "Translations onto the
  * system's classes (step 6)").
- * Colours are read from the primitive level as kit.css read them, 4 variables, waiting for their roles (tokens-audit.md, "The screens'
- * own blocks on the primitive level (step 6)"). */
+ * Colours are read through their roles since step 8 (D-275, D-271 Q6): a read whose primitive has a role of exactly its dark value takes it, the
+ * on-plate role where the block's ground is a plate that keeps its colour in both themes; none is left on a primitive (tokens-audit.md, "The screens' blocks on their roles (step 8)"). */
 
 /* THE PAGE'S HEAD: the crumb, the H1 with the menu tile's shield, and the line that says what is set */
-.rp-head { display: grid; justify-items: start; gap: var(--space-3); min-width: 0; box-sizing: border-box; padding: var(--space-5) var(--space-6) var(--space-6); border-radius: var(--radius-m); background: var(--gradient-stripes-m), var(--gradient-mode-battles); box-shadow: var(--shadow-tile-lit-soft); color: var(--color-text-hi); } /* the account menu's Responsible play tile, .popover__tile--rp, v4 account-home.css .am3-t.is-rp */
-.rp-head__h { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-1) 0 0; color: var(--color-text-hi); font-size: var(--size-xl); font-weight: 900; letter-spacing: var(--tracking-score); line-height: 1.05; text-transform: uppercase; overflow-wrap: anywhere; } /* the screen title, --size-xl 900 (D-187), in capitals as every head of the kit */
+.rp-head { display: grid; justify-items: start; gap: var(--space-3); min-width: 0; box-sizing: border-box; padding: var(--space-5) var(--space-6) var(--space-6); border-radius: var(--radius-m); background: var(--bg-stripes-m), var(--bg-mode-battles); box-shadow: var(--line-lit-top-soft); color: var(--text-on-plate); } /* the account menu's Responsible play tile, .popover__tile--rp, v4 account-home.css .am3-t.is-rp */
+.rp-head__h { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-1) 0 0; color: var(--text-on-plate); font-size: var(--size-xl); font-weight: 900; letter-spacing: var(--tracking-score); line-height: 1.05; text-transform: uppercase; overflow-wrap: anywhere; } /* the screen title, --size-xl 900 (D-187), in capitals as every head of the kit */
 .rp-head__h > .icon { flex: none; font-size: .8em; } /* the menu tile's shield at the title's cap height */
-.rp-head > .limits__say { max-width: var(--size-measure); color: var(--color-text-hi); font-size: var(--size-text); } /* the Limits panel's status line, said under the H1 as the grey says it, white on the blue */
-.rp-head > .limits__say .link { color: var(--color-text-hi); text-decoration: underline; } /* Sign in on the blue: the pink would not hold 4.5:1 there */
+.rp-head > .limits__say { max-width: var(--size-measure); color: var(--text-on-plate); font-size: var(--size-text); } /* the Limits panel's status line, said under the H1 as the grey says it, white on the blue */
+.rp-head > .limits__say .link { color: var(--text-on-plate); text-decoration: underline; } /* Sign in on the blue: the pink would not hold 4.5:1 there */
 @media (max-width: 599px) {
   .rp-head { padding: var(--space-4) var(--space-4) var(--space-5); }
   .rp-head__h { font-size: var(--size-head-l); }
