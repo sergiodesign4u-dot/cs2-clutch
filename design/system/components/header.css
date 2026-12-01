@@ -8,7 +8,7 @@
  * Reads: --bg-page, --text-base, --bg-layer, --depth-shell, --bg-veil, --line-edge, --line-focus, --bg-toggle, --bg-burger-bars, --bg-mark
  *   (the plus on Add funds, a white glyph drawn as a fill); the state token --bg-toggle-hover (shared with the Rail's toggle, D-266 Q1: the burger
  *   under the pointer and while the drawer is open); geometry, type and motion from the primitives; the picture --art-fall-near and --art-fall-far
- *   of art.css. Read directly and waiting for step 9: --gradient-header-light, --gradient-header-edge, --shadow-header-edge and
+ *   of art.css. Read directly, kept as primitives at step 9 as the block's own picture (D-278): --gradient-header-light, --gradient-header-edge, --shadow-header-edge and
  *   --shadow-header-fall, read in this block only (tokens-audit.md, "What the semantic level does not take yet").
  *   The fall's mask stops are written black: a mask reads only its alpha, so the colour is no colour of the system.
  * Carried from design/kit/kit.css part 4.3 (HEADER, lines 4559 to 4615) at stage 08 step 5, round 3, D-232. The rename map row 2: the
@@ -20,7 +20,7 @@
 .header {
   --header-room: calc(var(--space-3) + var(--space-2) + var(--size-tile) + var(--space-3-5)); /* v4 theme.css @media (min-width: 900px) .wf-header: padding-left 76px, the room the rail's toggle stands in */
   --header-plate: 46px; /* v4 account-home.css .ac2-plate: the money plate, as tall as the account's pill, pulling 3px out of the 40px row */
-  --header-fig-hit: 5px; /* v4 account-home.css .ac-fig: padding-block 5px with margin-block -5px, each figure a 24px press */
+  --header-fig-hit: 5px; /* v4 account-home.css .ac-fig: padding-block 5px with margin-block -5px, each figure a 24px press; 0 under 600px, where the press is drawn by ::before instead (stage 08 step 9, D-278, C12) */
   --header-edge-inset: 28%; /* v4 theme.css .wf-header .wf-row::before: left 28% right 28%, the pink edge only over the logo */
   --header-fall-mask: radial-gradient(42% 160% at 50% 0%, black 20%, transparent 100%); /* v4 theme.css .v4-fall: the weapons fall in the light only */
   --header-fall-near: 230px; /* v4 theme.css .v4-fall .n: the near tile, 760 by 230, one tile a loop */
@@ -70,6 +70,9 @@
   .header__menu::after { content: ''; display: block; width: var(--size-burger-w); height: var(--size-burger-h); margin: auto; border-radius: calc(var(--radius-xs) / 4); background: var(--bg-burger-bars); }
   /* open: the drawer it opens is open, set by kit.js (aria-expanded) */
   .header__menu[aria-expanded="true"] { background: var(--bg-toggle-hover); }
+  /* the shell's 44 as a press, the drawn 42 and 40 of the baseline kept (stage 08 step 9, D-278, Q2) */
+  .header__menu { position: relative; }
+  .header__menu::before, .header .button:not(.button--s)::before { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--size-tap)); height: max(100%, var(--size-tap)); translate: -50% -50%; }
   .header__end, .header__money { gap: var(--space-2); }
   .header__money { padding-left: var(--space-2-5); }
   /* the header's layer rises over the page while the account's sheet is open, under the rail's drawer (rename map row 2: the Account menu's trigger) */
@@ -77,4 +80,13 @@
 }
 .header__menu:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
 @media (hover: hover) and (max-width: 899px) { .header__menu:hover { background: var(--bg-toggle-hover); } }
+/* under 600px the two figures stand one over the other, 2px apart: each takes a 44px press away from the other, the balance upward and the
+   value of items downward, parting at the middle of their gap; nothing drawn moves (stage 08 step 9, D-278, C12; D-144) */
+@media (max-width: 599px) {
+  .header { --header-fig-hit: 0px; }
+  .header__fig { position: relative; }
+  .header__fig::before { content: ''; position: absolute; left: 0; right: 0; height: var(--size-tap); }
+  .header__fig:first-child::before { bottom: calc(-1 * var(--space-hair) / 2); }
+  .header__fig:last-child::before { top: calc(-1 * var(--space-hair) / 2); }
+}
 @media (prefers-reduced-motion: reduce) { .header__fall > i { animation: none; } .header__menu { transition: none; } }

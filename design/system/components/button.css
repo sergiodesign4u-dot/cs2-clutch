@@ -4,7 +4,7 @@
  * Reads: --text-hi, --text-on-plate, --text-body, --text-meta, --text-error, --text-money-on-plate, --bg-act, --bg-act-stripes, --bg-tile,
  *   --line-edge, --line-focus, --depth-act-glow; its own --button-* tokens (tokens.css, COMPONENT TOKENS); geometry, type and motion from
  *   the primitives; two colours read in this block only, --gradient-button-sheen and --color-price-chip, and --gradient-button-sweep,
- *   wait for step 9 (tokens-audit.md).
+ *   were kept as primitives at step 9 as the block's own picture (D-278) (tokens-audit.md).
  * Carried from design/kit/kit.css part 4.1 (lines 2051 to 2119) at stage 08 step 5, round 0, by the decisions of step 2 (D-260): the arrow
  *   variant deleted; the fill width moved to the rail's sound cell; the glyph over label variant (--stack) and the priced act's label at its
  *   start on a phone moved in from the selection bar and the commit block. From design/v4/buttons.css, D-228. */

@@ -8,7 +8,7 @@
  *   --text-on-plate (the swords turned white), --bg-match (the online ring); motion from --motion-rail-icon and --motion-ease-rail-icon.
  *   Colours read directly: --color-blue and --color-gold are two of the six primitives with one reader per surface (the swords' and the
  *   exchange's blue, the coin's, the cup's and the sparks' gold), and --color-rail-icon-red and --color-rail-icon-cyan are read in this block
- *   only; all four wait for step 9 (tokens-audit.md, "What the semantic level does not take yet").
+ *   only; all four were kept as primitives at step 9 as the block's own picture (D-278) (tokens-audit.md, "What the semantic level does not take yet").
  * Carried from design/kit/kit.css part 4.1 (ICON, lines 2120 to 2136) at stage 08 step 5, round 1, unchanged, and (ICON STORY, D-235, lines
  *   2137 to 2280) with the colours moved onto the semantic level, which in the dark theme read the same value. The story belongs to the atom:
  *   its selectors are on .icon.is-story and .icon-story*, and the host is only the marker .has-story that motion.js sets and the pointer or

@@ -17,7 +17,7 @@
  *   --bg-burger-bars, --bg-mark (the burger's lines drawn white under the pointer), --bg-scrim, --line-edge, --line-focus, the state token
  *   --bg-toggle-hover (shared with the Header's burger, D-266 Q1); its own --rail-foot-line and --rail-drawer-depth-open (tokens.css, COMPONENT TOKENS); geometry, type and motion from the
  *   primitives; the pictures --art-case-coldfront, --art-mode-battles-crossed, --art-mode-showdowns, --art-mode-upgrade of art.css.
- *   Read directly and waiting for step 9: --gradient-rail-giveaways, --shadow-rail-peek, --shadow-rail-chip, --color-rail-chip-sub,
+ *   Read directly, kept as primitives at step 9 as the block's own picture (D-278): --gradient-rail-giveaways, --shadow-rail-peek, --shadow-rail-chip, --color-rail-chip-sub,
  *   --color-rail-tile-chip, --shadow-rail-drawer, read in this block only; --color-blue (a row's focus ring, kit.css's own look) and
  *   --color-ticker (mixed into the social marks), two of the six with one reader per surface (tokens-audit.md, "What the semantic level does
  *   not take yet").

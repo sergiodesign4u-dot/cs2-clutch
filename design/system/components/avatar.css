@@ -2,7 +2,7 @@
  * Page: design/kit/avatar.html. Stands on every coloured screen: Home, the case screen, the catalogue, Deposit, My items, Provably fair,
  *   Responsible play, Sign in (design/kit/inventory.md, Avatar).
  * Reads: --depth-avatar, --line-ring-soft; its own --avatar-bg-bot (tokens.css, COMPONENT TOKENS); geometry from the primitives; three
- *   colours read in this block only, --color-raised, --shadow-avatar and --shadow-avatar-s, wait for step 9 (tokens-audit.md).
+ *   colours read in this block only, --color-raised, --shadow-avatar and --shadow-avatar-s, were kept as primitives at step 9 as the block's own picture (D-278) (tokens-audit.md).
  * Carried from design/kit/kit.css part 4.1 (AVATAR, lines 2322 to 2331) at stage 08 step 5, round 1, by the decisions of step 2 (D-260, rename
  *   map rows 15 to 17): the old .avatar--l (64) is renamed .avatar--xl; the new .avatar--l is 52, the best drop card's own rule
  *   (.recent-drop__who .avatar, --recent-drop-avatar) moved in; the bot's disc, drawn today by the Feed tile's .feed-tile__av--bot, is the

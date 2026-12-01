@@ -7,7 +7,7 @@
  *   at every width, D-228).
  * Reads: --text-base-on-plate, --text-on-plate, --text-body-on-plate, --bg-scrim; one of its own tokens (tokens.css, COMPONENT TOKENS),
  *   --banner-edge; geometry, type and motion from the primitives and its own --banner-* block below. The banner is a dark scene in both
- *   themes, so every ink on it is an on-plate role. Colours read directly and waiting for step 9 (tokens-audit.md "What the semantic level
+ *   themes, so every ink on it is an on-plate role. Colours read directly and kept as primitives at step 9 as the block's own picture (D-278) (tokens-audit.md "What the semantic level
  *   does not take yet"), all read in this block only: --color-banner, --color-banner-clock-phone, --color-banner-cell, --color-banner-rule,
  *   --shadow-banner, --shadow-banner-clock, --shadow-banner-title, --filter-banner-plate, --filter-banner-flare, --filter-banner-flare-still,
  *   --gradient-banner-shade, -shade-phone, -foot, -foot-phone, -hero-mask, -hero-mask-phone, -story-mask-phone, -art-mask, -sweep, -snow-near,

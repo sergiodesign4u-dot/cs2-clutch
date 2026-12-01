@@ -8,7 +8,7 @@
  *   component's own part, so no .link is worn (reported at round 2).
  * Reads: --text-hi, --text-meta, --text-on-plate, --text-body-on-plate, --bg-mark-on-plate, --bg-sweep, --line-focus; one of its own tokens
  *   (tokens.css, COMPONENT TOKENS), --hero-trust-depth-hover; geometry, type and motion from the primitives and its own --hero-* block
- *   below. The badge is a dark glass plate in both themes, so its inks are on-plate roles. Colours read directly and waiting for step 9
+ *   below. The badge is a dark glass plate in both themes, so its inks are on-plate roles. Colours read directly and kept as primitives at step 9 as the block's own picture (D-278)
  *   (tokens-audit.md "What the semantic level does not take yet"), all read in this block only: --color-trustpilot, --color-trust-plate,
  *   --color-trust-off, --color-trust-rule, --gradient-trust, --gradient-trust-edge, --shadow-trust.
  * Carried from design/kit/kit.css part 4.2 (lines 3368 to 3411) at stage 08 step 5, round 2. The keyframes hero-trust-sweep are declared once at

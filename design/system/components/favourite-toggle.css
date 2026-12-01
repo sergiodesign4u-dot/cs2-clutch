@@ -11,6 +11,7 @@
    of the medium height, its word kept for a screen reader (.fav__sr), the case head's (D-232). Pressed is aria-pressed, the product's own. */
 .fav { position: relative; display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--size-button-m); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-s); background: var(--bg-veil); box-shadow: var(--line-edge); color: var(--text-hi); font-family: inherit; font-size: var(--size-label); font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; }
 .fav .icon { font-size: var(--size-title); transition: scale .2s; }
+.fav--square::before { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--size-tap)); height: max(100%, var(--size-tap)); translate: -50% -50%; } /* the drawn 40 kept, the press is the shell's 44 (stage 08 step 9, D-278, Q2) */
 .fav--square { justify-content: center; width: var(--size-button-m); min-height: var(--size-button-m); padding: 0; border-radius: var(--radius-button); background: var(--bg-tile-veil); }
 .fav__sr { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 

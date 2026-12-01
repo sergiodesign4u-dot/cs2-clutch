@@ -10,7 +10,7 @@
  * Reads: --text-on-plate, --text-on-plate-soft, --text-money-on-plate, --text-match-on-plate, --text-link-on-plate, --text-on-accent, --bg-spend-strip,
  *   --bg-fair, --bg-act-stripes, --bg-hash-well-on-plate, --bg-mark-on-plate, --line-lit-top, --depth-plate-deep, --depth-fair, --depth-stub-text,
  *   --depth-figure-text, --depth-case-lift, --depth-skin-lift, --line-edge-lit-on-plate (the hash box's edge, shared with the Proof fields, D-266 Q1); its own --money-strip-* tokens (tokens.css, COMPONENT TOKENS); geometry, type and
- *   motion from the primitives. Colours read in this block only, waiting for step 9 (tokens-audit.md, "Before you spend"): --gradient-spend-stub,
+ *   motion from the primitives. Colours read in this block only, kept as primitives at step 9 as the block's own picture (D-278) (tokens-audit.md, "Before you spend"): --gradient-spend-stub,
  *   --shadow-card-drop, --shadow-word-text, --color-plate-ticket, --color-ruler, --color-ruler-range, --shadow-ruler-mark, --filter-card-skin;
  *   and --color-plate-rule, one of the six colours with one reader per surface (Before you spend, What this case pays).
  * Carried from design/kit/kit.css part 4.4 (lines 5255 to 5383, Before you spend; lines 5492 to 5519, What this case pays, and .spend__v--missing,
@@ -75,6 +75,7 @@
 .money-strip__money { color: var(--text-money-on-plate); font-weight: 700; white-space: nowrap; }
 .money-strip__money > .icon { margin-right: var(--space-1); vertical-align: calc(-1 * var(--space-hair)); } /* the coin to its number: 4px here, 6px on the cards of the drops (D-264) */
 .money-strip__go { position: relative; display: block; margin-top: auto; padding-top: var(--space-3-5); color: var(--text-on-plate); font-size: clamp(var(--size-chip), 1.1cqw, var(--size-xs)); font-weight: 700; letter-spacing: var(--tracking-link); white-space: nowrap; }
+.money-strip__go::before { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--size-tap)); height: max(100%, var(--size-tap)); translate: -50% -50%; } /* its 44 press, nothing drawn, D-144 (stage 08 step 9, D-278, C12) */
 
 /* Ironbound beside the RTP, its height a share of the panel's own width */
 .money-strip__p--rtp { isolation: isolate; clip-path: inset(calc(-1 * var(--money-strip-rtp-rise)) 0 0 0); overflow-x: clip; }

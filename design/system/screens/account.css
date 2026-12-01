@@ -5,7 +5,9 @@
  * component or a variant, not carried: the bar's four acts stand glyph over label under 600px by the Button's .button--stack (row 7) (design/kit/inventory.md, "The rename map"; tokens-audit.md, "Translations onto the
  * system's classes (step 6)").
  * Colours are read through their roles since step 8 (D-275, D-271 Q6): a read whose primitive has a role of exactly its dark value takes it, the
- * on-plate role where the block's ground is a plate that keeps its colour in both themes; none is left on a primitive (tokens-audit.md, "The screens' blocks on their roles (step 8)"). */
+ * on-plate role where the block's ground is a plate that keeps its colour in both themes; none is left on a primitive (tokens-audit.md, "The screens' blocks on their roles (step 8)").
+ * Numbers in the rules (stage 08 step 9, D-278, finding C10): one, the 0px a calc() falls back to while the Selection bar's room is unset,
+ * a zero and not a size. */
 
 /* THE SELECTION BAR: what is ticked, counted and summed, and the four ways out of an inventory, kept on screen while the grid scrolls under
    it, the baseline's sticky bar (research/docs/baseline-account.md section 2) and the grey's (D-85, D-128). With nothing ticked it counts and

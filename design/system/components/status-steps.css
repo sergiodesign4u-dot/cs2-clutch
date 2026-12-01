@@ -2,7 +2,7 @@
  * Page: design/kit/status-steps.html. Stands on Deposit, inside the status notice (Crediting).
  * Reads: --text-hi, --text-meta, --bg-match, --bg-lit; its own --steps-halo-now (tokens.css, COMPONENT TOKENS); geometry and type from the
  *   primitives; one colour read in this block and the popover menu only, --color-line (the ring of a step still to come), one of the six
- *   with one reader per surface, waits for step 9 (tokens-audit.md).
+ *   with one reader per surface, was kept as a primitive at step 9 (D-278) (tokens-audit.md).
  * Carried from design/kit/kit.css part 4.1 (lines 2452 to 2460) at stage 08 step 5, round 1. Not interactive: done, now and later are data the
  *   product sets on the item (.is-done, .is-now), so the component has no states. */
 

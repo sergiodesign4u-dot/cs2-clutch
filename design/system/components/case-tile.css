@@ -6,9 +6,9 @@
  *   --text-risk-off, --bg-lit, --bg-tile, --bg-act-stripes, --bg-mode-cases, --bg-mode-battles, --bg-mode-showdowns, --bg-case-gold,
  *   --bg-case-violet, --line-edge-lit, --line-lit, --line-focus; geometry, type and motion from the primitives. Colour primitives read directly,
  *   each named in the report of round 2: --color-blue and --color-gold (two of the six with one reader per surface), --color-rare-fire,
- *   --color-fav-plate, --gradient-case-violet, --gradient-fade-up and --shadow-tip (read in this block only, tokens-audit.md), --color-price-plate,
+ *   --color-fav-plate, --gradient-case-violet, --gradient-fade-up and --shadow-tip (read in this block only, tokens-audit.md),
  *   --shadow-price-edge (this block's, no role yet), --color-disabled (the busy wash the Button's disabled look also
- *   reads); all wait for step 9. The fourth band's bolt reads the role --text-risk-extreme, shared with the Commit block (D-266, Q1).
+ *   reads); all were kept as primitives at step 9 as the block's own picture (D-278). The price plate under the pointer reads the role --bg-price-plate since step 9 (D-278, finding C4), because the Dialog reads it too. The fourth band's bolt reads the role --text-risk-extreme, shared with the Commit block (D-266, Q1).
  * Carried from design/kit/kit.css part 4.2 (CASE TILE, lines 2545 to 2628) at stage 08 step 5, round 2, unchanged in look. Rules an organism or a
  *   screen writes on this class (.case-grid__cell > .case-tile and the like) stay in kit.css: the Case grid carries them in round 3.
  *   From design/v4/case-tiles.css and theme.css. */
@@ -49,7 +49,7 @@
 .case-tile__cost { color: var(--text-money); font-size: var(--size-title); font-weight: 900; font-variant-numeric: tabular-nums; transition: opacity .2s, translate .25s; }
 .case-tile__cost > .icon--coin { width: .8em; height: .8em; margin-right: var(--space-1-5); vertical-align: -.05em; }
 /* under the pointer or keyboard focus the price stands on a dark plate; the money keeps its plate value there, so it holds its contrast in the light theme too (kit.css has no such line: its one theme is dark, where the two values are the same) */
-.case-tile:is(:hover, :focus-within) .case-tile__price { padding: 0 var(--space-3-5); background: var(--color-price-plate); box-shadow: var(--shadow-price-edge); }
+.case-tile:is(:hover, :focus-within) .case-tile__price { padding: 0 var(--space-3-5); background: var(--bg-price-plate); box-shadow: var(--shadow-price-edge); }
 :where(.case-tile:is(:hover, :focus-within)) .case-tile__cost { color: var(--text-money-on-plate); } /* zero extra weight: the missing and the busy forms keep their own colour */
 :where(.case-tile:is(:hover, :focus-within)) .case-tile__name { color: var(--text-on-plate); } /* the name sits on the tile's card under the pointer, a plate in both themes; --text-on-plate is the same white as --text-hi in the dark theme */
 /* the favourite: the Favourite toggle, its plate drawn inside the tap area as a smaller pill; the plate is dark in both themes, so its words and heart wear the plate ink */

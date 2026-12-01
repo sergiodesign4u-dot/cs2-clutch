@@ -5,7 +5,10 @@
  * component or a variant, not carried: their links' press grown to 40px is the Text link's .link--tap (rename map row 21) (design/kit/inventory.md, "The rename map"; tokens-audit.md, "Translations onto the
  * system's classes (step 6)").
  * Colours are read through their roles since step 8 (D-275, D-271 Q6): a read whose primitive has a role of exactly its dark value takes it, the
- * on-plate role where the block's ground is a plate that keeps its colour in both themes; two primitives that have no role stay on them, the involves stage's plate and its pins' edge, kept by the light walk (D-276, Q13): --gradient-involves-stage, --shadow-edge-bright; About Clutch's hairline reads --line-faint since D-276 (tokens-audit.md, "The screens' blocks on their roles (step 8)"). */
+ * on-plate role where the block's ground is a plate that keeps its colour in both themes; two primitives that have no role stay on them, the involves stage's plate and its pins' edge, kept by the light walk (D-276, Q13): --gradient-involves-stage, --shadow-edge-bright; About Clutch's hairline reads --line-faint since D-276 (tokens-audit.md, "The screens' blocks on their roles (step 8)").
+ * Numbers in the rules (stage 08 step 9, D-278, finding C10): About Clutch's hairline reads --size-hairline, the one number here equal to a
+ * primitive with the same job. The rest are the involves stage's own geometry, carried from v4 and stay numbers: a pin's height of 30, its
+ * mark of 15 and the second pin's top of 54. The stage's sizes are named block variables above their rules (--involves-*). */
 
 /* WHAT OPENING A CASE HERE INVOLVES, Home's SEO block: the paragraph whole under its heading, Nightfall on its striped plate beside it with
    three quotes. Two columns, even under 1000px of its own width, one under 720px, the quotes stacked inside the plate under 560px.
@@ -78,7 +81,7 @@
 .about { container: about / inline-size; color: var(--text-hi); font-size: var(--size-text); line-height: 1.2; } /* the grey body's 16px at 1.2, inherited in v4 */
 .about__lead { margin: 0; max-width: 65ch; text-wrap: pretty; color: var(--text-lead); font-size: var(--size-lead); line-height: 1.65; }
 .about__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 calc(var(--space-6) + var(--space-2)); margin-top: var(--space-5); }
-.about__i { padding: calc(var(--space-4) + var(--space-1)) 0; border-top: 1px solid var(--line-faint); }
+.about__i { padding: calc(var(--space-4) + var(--space-1)) 0; border-top: var(--size-hairline) solid var(--line-faint); }
 .about__h { display: flex; align-items: center; gap: var(--space-2-5); margin: 0; font-size: var(--size-m); font-weight: 900; line-height: 1.25; }
 .about__h > .icon { font-size: calc(var(--space-4) + var(--space-1)); color: var(--text-link); }
 .about__i p { margin: var(--space-2) 0 0; max-width: 60ch; color: var(--text-body); font-size: var(--size-s); line-height: 1.6; }

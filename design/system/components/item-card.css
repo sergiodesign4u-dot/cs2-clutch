@@ -7,7 +7,7 @@
  *   The molecule's own: the card's face and its grade, the hexagon behind the skin, the band, the share glyph's box, the acts' veil, how all of it is placed.
  * Reads: --bg-card, --bg-page, --bg-tile, --bg-veil, --bg-rarity-5 (the default tier), --text-hi, --text-body, --text-meta, --line-edge, --line-soft,
  *   --line-lit, --line-focus, --depth-card, --depth-skin-drop, and its own token --item-card-wash (D-272, Q9: the tier's share in the foot's wash, 42 % dark, 25 % light); geometry, type and motion from the primitives. The tier is --item-tier, set by the
- *   page from the rarity ladder (--bg-rarity-1 to -7), as --case-art is on .media--case. Colour primitives read directly, each waiting for step 9
+ *   page from the rarity ladder (--bg-rarity-1 to -7), as --case-art is on .media--case. Colour primitives read directly, each kept as primitives at step 9 as the block's own picture (D-278)
  *   (tokens-audit.md): --color-pink-on-dark (read in the block "After my items' second gate", the card's own D-241 pass: the pink of a card on its way
  *   to Steam) and --color-line (one of the six with one reader per surface: the band's rule on a sold or gone card).
  * Carried from design/kit/kit.css part 4.2 (ITEM CARD, lines 3413 to 3467) at stage 08 step 5, round 2, by the decisions of step 2 (D-260): rename map
@@ -32,6 +32,8 @@
 .item-card:has(.item-card__top input:checked) { box-shadow: inset 0 0 0 var(--size-edge) var(--line-lit), var(--depth-card); } /* selected: the pressed edge of .fav */
 
 .item-card__top { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: var(--size-button-s); } /* centred on one line, D-243: the founder, the tick and the share "не выровнено, странно выглядит" (not aligned, looks odd) */
+.item-card__top > .check { position: relative; }
+.item-card__top > .check::before { content: ''; position: absolute; left: 50%; top: 50%; width: var(--size-button-s); height: var(--size-button-s); translate: -50% -50%; } /* the tick's press at the small button's 32, a small control inside content (D-144), nothing drawn (stage 08 step 9, D-278, C12) */
 .item-card__share { position: relative; display: inline-grid; place-items: center; width: var(--size-button-s); height: var(--size-button-s); margin-right: calc((var(--size-check) - var(--size-button-s)) / 2); border-radius: var(--radius-s); color: var(--text-body); font-size: var(--size-check); transition: background .15s, color .15s; visibility: hidden; } /* Share this round shows with the acts, D-128; a Text link at D-243, since D-244 the share glyph alone at the tick's size, its words its name (aria-label and title): the founder, "просто иконку share поставим" (just put a share icon). The glyph's edge stands on the card's padding as the tick's does; the colours are the icon button's */
 .item-card__share::after { content: ''; position: absolute; inset: calc((var(--size-button-s) - var(--size-tap)) / 2); } /* the 44px target around the 32px box */
 @media (hover: hover) { .item-card__share:hover { background: var(--bg-tile); color: var(--text-hi); } }

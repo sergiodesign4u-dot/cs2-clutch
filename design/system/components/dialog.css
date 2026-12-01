@@ -16,8 +16,7 @@
  *   container (container: dialog) their own rules and the Field's roomy row read.
  * Reads: --text-hi, --text-body, --text-on-plate and --text-body-on-plate (on the art band and its three lines, plates that keep their colour in
  *   both themes), --bg-layer, --bg-act-stripes, --bg-mode-battles, --bg-lit, --bg-scrim, --line-edge, --line-edge-on-plate; geometry and type
- *   from the primitives. Two colours read in this block only, --shadow-dialog (the card's drop) and --color-price-plate (the plate of a line
- *   Home already shows), wait for step 9 (tokens-audit.md, "What the semantic level does not take yet"). No component token.
+ *   from the primitives. One colour read in this block only, --shadow-dialog (the card's drop), was kept as a primitive at step 9 as the block's own picture (D-278) (tokens-audit.md, "What the semantic level does not take yet"). The plate of a line on the art reads the role --bg-price-plate since step 9 (D-278, finding C4), because the Case tile reads it too. No component token.
  * Carried from design/kit/kit.css part 4.3 (DIALOG, lines 5155 to 5241) and the drawer's three rules on the Dialog's own classes from the
  *   catalogue's FILTER DRAWER (lines 5968, 5969, 5981) at stage 08 step 5, round 3b, unchanged in look. The drawer's width was the screen's
  *   --filter-drawer-w; the Dialog reads it as its own --dialog-w-drawer so the file stands alone. Two rules added for the light theme with no
@@ -67,7 +66,7 @@
 .dialog__art-h { position: relative; z-index: 1; max-width: var(--dialog-art-title); box-sizing: border-box; margin: 0; padding: var(--dialog-art-pad-top) var(--dialog-art-pad-side); color: var(--text-on-plate); font-size: var(--size-title); font-weight: 900; line-height: 1.12; text-transform: uppercase; }
 .dialog__agents { position: absolute; right: var(--dialog-agents-out); bottom: 0; width: auto; height: 100%; }
 .dialog__proofs { display: none; gap: var(--space-2); margin: 0; padding: 0; list-style: none; } /* the three lines Home already shows; only where the art is a column */
-.dialog__proof { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2-5) var(--space-3); border-radius: var(--radius-card); background: var(--color-price-plate); box-shadow: var(--line-edge-on-plate); color: var(--text-on-plate); } /* .sd-pf: the price plate at .82, its .08 hairline as --shadow-edge; the words on the dark plate over the blue, in both themes */
+.dialog__proof { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2-5) var(--space-3); border-radius: var(--radius-card); background: var(--bg-price-plate); box-shadow: var(--line-edge-on-plate); color: var(--text-on-plate); } /* .sd-pf: the price plate at .82, its .08 hairline as --shadow-edge; the words on the dark plate over the blue, in both themes */
 .dialog__proof-tile { flex: none; display: grid; place-items: center; width: var(--dialog-proof-tile); height: var(--dialog-proof-tile); border-radius: var(--radius-s); background: var(--bg-act-stripes), var(--bg-lit); color: var(--text-on-plate); font-size: var(--size-m); } /* .sd-pf-i: 10px corner on the ladder's 8; inset 8px, an 18px glyph */
 .dialog__proof-t { display: grid; min-width: 0; font-size: var(--size-label); line-height: 1.3; }
 .dialog__proof-t b { font-weight: 700; }

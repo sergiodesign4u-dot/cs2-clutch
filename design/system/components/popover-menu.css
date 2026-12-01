@@ -8,7 +8,7 @@
  * Reads: --text-hi, --text-base, --text-body, --text-meta, --text-link, --bg-tile, --bg-menu, --bg-layer, --bg-lit (mixed at 16%, the chosen
  *   option's wash), --bg-hover, --line-edge, --line-lit, --line-focus; the flags from art.css (--art-flag-*); geometry, type and motion from
  *   the primitives. The phone sheet's roles --bg-scrim-sheet, --bg-handle and --depth-menu,
- *   read here and by account-menu.css since the split (D-265). Read directly and waiting for step 9 (tokens-audit.md, "What the semantic level
+ *   read here and by account-menu.css since the split (D-265). Read directly and kept as primitives at step 9 as the block's own picture (D-278) (tokens-audit.md, "What the semantic level
  *   does not take yet"): --shadow-panel, listed as read in the Popover menu block only; --color-line, one of the six with one reader per surface
  *   (the panel's hairline here, the status steps' ring there).
  * Carried from design/kit/kit.css part 4.2 (POPOVER MENU, lines 3619 to 3651 and 3711 to 3773) at stage 08 step 5, round 2, by the
@@ -34,7 +34,8 @@
 .popover__scrim { display: none; }
 
 /* the language: the tile with the flag and the code, its caret; the list of nine opens upward, two to a row */
-.popover--lang .popover__trigger { gap: var(--space-2); min-height: var(--size-tile); padding: 0 var(--space-4); border-radius: var(--radius-tile); background: var(--bg-tile); box-shadow: var(--line-edge); color: var(--text-body); font-size: var(--size-label); font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.popover--lang .popover__trigger::before { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--size-tap)); height: max(100%, var(--size-tap)); translate: -50% -50%; } /* the drawn 42 kept, the press is the shell's 44 (stage 08 step 9, D-278, Q2) */
+.popover--lang .popover__trigger { position: relative; gap: var(--space-2); min-height: var(--size-tile); padding: 0 var(--space-4); border-radius: var(--radius-tile); background: var(--bg-tile); box-shadow: var(--line-edge); color: var(--text-body); font-size: var(--size-label); font-weight: 700; line-height: 1.2; white-space: nowrap; }
 .popover--lang .popover__trigger::after { content: ''; display: inline-block; margin-left: var(--space-1-5); border-style: solid; border-width: var(--popover-caret) var(--space-1) 0; border-color: var(--text-meta) transparent transparent; }
 .popover__flag { flex: 0 0 var(--size-check); width: var(--size-check); height: var(--size-check); border-radius: 50%; background: var(--flag) center / contain no-repeat; }
 .popover__flag--gb { --flag: var(--art-flag-gb); } .popover__flag--de { --flag: var(--art-flag-de); } .popover__flag--cn { --flag: var(--art-flag-cn); }

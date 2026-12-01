@@ -277,3 +277,24 @@ Four grey-only pages, the densest of 83: Settings (5.11), Send to Steam (5.3), H
 5. Borderline: the linked-account row (provider, status, act) has no form of its own; the Field's row form can carry it, untested.
 
 The batch outcome holds nothing new: the grey's send act there was removed by `D-219` and is stale in the grey, not a hole.
+
+### Carried out after the founder's review (D-278)
+
+The founder answered "как рекомендуешь" (as you recommend) to the table and to Q1 to Q3, 1 December 2026. Each row was verified in the file before it was fixed; the statuses below replace "proposed" and "asked" above, which stay as they were written.
+
+| # | Status | What was done | How it was checked |
+|---|---|---|---|
+| C1 | fixed | 132 role comments carry a counted figure: 57 corrected, 32 added, 43 unchanged | the counting script run twice, the second run finding 0 to change; Codex recount on the touched files |
+| C2 | fixed | the tier on the three My items states reads `--bg-rarity-N`; the Money strip's `--r1`/`--r2` named on its page as data a page passes | computed style unchanged on the three states |
+| C3 | fixed | `--color-refuse` deleted, its tile left `kit.html` | no reader outside the frozen `design/v4/kit.css` and prose |
+| C4 | fixed | `--bg-price-plate` in both themes, read by the Case tile and the Dialog | the Dialog's proof lines keep `rgba(11, 10, 34, .82)` on the six sign in states |
+| C5 | fixed | the verdict in `tokens-audit.md`, "Step 9: the verdict on the single-reader colours"; 61 notes made past tense | a grep for "waits for step 9" over the stand and the components finds none |
+| C6, C7, C15, C16, C17 | fixed | the pages' text, by a subagent on text only, its diff read by Claude | every CSS line it changed is a comment; the paths it names exist |
+| C8 | fixed | five rows moved to their level's group, headings 27, 22, 23 | rows counted under each heading |
+| C9 | fixed | `AGENTS.md` on three token levels | read against `D-263` |
+| C10 (Q1) | fixed | 2 numbers read a primitive of the same job, 36 named in the file heads; the first pass's 84 corrected to 39 in rules | computed style unchanged on the case and Home states |
+| C11 | fixed | `h3` on three states | the outline h1, h2, h3 on My items |
+| C12 | fixed, but the Pause | press areas drawn by nothing on the standing links, the market link, the money strip's link and the tick (32); the Pause, 35 by 40, is above the 32 floor and is withdrawn on verification | the press measured at 360 with touch (`s9f/hit2.js`) |
+| C13 (Q2) | fixed, but the header figures | 44 by 44 on the burger, Deposit, the footer's links, the Favourite and the language trigger; the two stacked figures 37 and 27, named as not met | the same |
+| C14 (Q3) | fixed | the Key-value line's key at 11px in every form, the Drop card's key snug so its line keeps one row | before and after shots on the hub; computed style: no case page grew |
+| Dry run | fixed | rows 6 to 10 of `backlog.md` | |

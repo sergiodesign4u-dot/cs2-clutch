@@ -132,7 +132,7 @@ node design/kit/tools/shoot-states.js http://localhost:8765/ popover-menu --chec
 <section class="kt-sec" id="tech">
   <h2>In the code</h2>
   <div class="kt-tbl"><table style="min-width:640px"><thead><tr><th>Token</th><th>Kind</th><th>Dark</th><th>Light</th></tr></thead><tbody id="tok-body"></tbody></table></div>
-  <p class="kt-note">Read live from <code>tokens.css</code>. No component token. The chosen option's wash mixes the role <code>--bg-lit</code> at 16%; the open select's ring is <code>--line-lit</code>, the pink ring a Text field draws on focus. The phone sheet reads three roles the molecules brought, shared with the Account menu since the split (D-265): <code>--bg-scrim-sheet</code>, <code>--bg-handle</code>, <code>--depth-menu</code>. Read directly and waiting for step 9: <code>--shadow-panel</code> (read in this block only) and <code>--color-line</code> (one of the six with one reader per surface). Geometry, type and motion come straight from the primitives; the flags from <code>art.css</code>.</p>
+  <p class="kt-note">Read live from <code>tokens.css</code>. No component token. The chosen option's wash mixes the role <code>--bg-lit</code> at 16%; the open select's ring is <code>--line-lit</code>, the pink ring a Text field draws on focus. The phone sheet reads three roles the molecules brought, shared with the Account menu since the split (D-265): <code>--bg-scrim-sheet</code>, <code>--bg-handle</code>, <code>--depth-menu</code>. Read directly, kept as primitives at step 9 as the block's own picture (D-278): <code>--shadow-panel</code> (read in this block only) and <code>--color-line</code> (one of the six with one reader per surface). Geometry, type and motion come straight from the primitives; the flags from <code>art.css</code>.</p>
   <p>File: <code>design/system/components/popover-menu.css</code>, loaded by <code>design/system/index.css</code> in the atoms' group: built in round 2 as a molecule, it holds no component, so it is an atom since D-265 (Q5).</p>
   <pre>&lt;div class="popover popover--select"&gt;
   &lt;button class="popover__trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="l v"&gt;&lt;span class="popover__val" id="v"&gt;per week&lt;/span&gt;&lt;/button&gt;
@@ -170,7 +170,7 @@ KitTokens.load().then(function () {
     '--shadow-panel', '--depth-menu', '--bg-handle', '--color-line', '--bg-scrim-sheet'];
   var d = document.createElement('div'), l = document.createElement('div'); d.setAttribute('data-theme', 'dark'); l.setAttribute('data-theme', 'light'); document.body.append(d, l);
   document.getElementById('tok-body').innerHTML = T.map(function (n) {
-    var kind = /^--(shadow|color)-/.test(n) ? 'primitive, waits for step 9' : /^--(line-focus|bg-hover)$/.test(n) ? 'state' : 'semantic';
+    var kind = /^--(shadow|color)-/.test(n) ? 'primitive, the block\'s own (D-278)' : /^--(line-focus|bg-hover)$/.test(n) ? 'state' : 'semantic';
     var v = function (el) { return KitTokens.esc(getComputedStyle(el).getPropertyValue(n).trim().slice(0, 60)); };
     return '<tr><td><code>' + n + '</code></td><td>' + kind + '</td><td><code>' + v(d) + '</code></td><td><code>' + v(l) + '</code></td></tr>'; }).join('');
   d.remove(); l.remove();

@@ -3,7 +3,7 @@
  * Page: design/kit/figure.html. Stands on every coloured screen: Home, the case screen, the catalogue, Deposit, My items, Provably fair,
  * Responsible play, Sign in (design/kit/inventory.md, Figure).
  * Reads: --text-hi, --text-meta, --text-body, --text-money, --text-link, --line-focus; geometry, type and tracking from the primitives. One
- *   colour read in this block only, --shadow-fig-stat, waits for step 9 (tokens-audit.md). --text-up and --color-down left with the tones
+ *   colour read in this block only, --shadow-fig-stat, was kept as a primitive at step 9 as the block's own picture (D-278) (tokens-audit.md). --text-up and --color-down left with the tones
  *   up and down at step 6 (D-269, Q4).
  * Carried from design/kit/kit.css part 4.1 (lines 2282 to 2308) at stage 08 step 5, round 1, by the decisions of step 2 (D-260) and step 4 (D-262):
  *   the seven sizes by container named as variants (rename map row 28), the alignment variant .fig--end not carried (row 14, the commit block's

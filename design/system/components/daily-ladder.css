@@ -7,7 +7,7 @@
  *   --bg-daily-panel, --bg-plate-veil, --bg-stripes, --bg-act-stripes, --bg-mode-upgrade, --bg-mode-battles, --bg-case-violet,
  *   --bg-mark-on-plate, --line-edge, --line-edge-lit, --line-lit-top, --text-meta-on-plate (a locked chip's words, D-265); four of its own tokens (tokens.css,
  *   COMPONENT TOKENS): --daily-hue-legend, --daily-tier-lit-hover, --daily-tier-lift-hover, --daily-tier-lift-live-hover; geometry, type
- *   and motion from the primitives and its own --daily-* block below. Colours read directly and waiting for step 9 (tokens-audit.md "What the
+ *   and motion from the primitives and its own --daily-* block below. Colours read directly and kept as primitives at step 9 as the block's own picture (D-278) (tokens-audit.md "What the
  *   semantic level does not take yet"): read in this block only, --color-daily-silver, --color-daily-chip, --shadow-tile-lit-live,
  *   --shadow-daily-lift, --shadow-daily-name, --shadow-daily-skin, --gradient-daily-fade, --gradient-daily-fade-s, --gradient-daily-silver,
  *   --gradient-daily-guardian, --gradient-daily-legend, --gradient-daily-elite; among the six with one reader per surface,

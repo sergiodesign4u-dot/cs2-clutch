@@ -64,11 +64,13 @@
 .drop-card__s { max-width: 100%; overflow: hidden; color: var(--text-hi); font-size: var(--size-text); font-weight: 900; white-space: nowrap; text-overflow: ellipsis; }
 .drop-card__ax { margin-top: var(--size-edge); color: color-mix(in srgb, var(--tier) 65%, var(--text-hi)); font-size: var(--size-unit); text-wrap: balance; }
 /* the market line: a quiet Text link, placed and sized by the card; its colour, underline and hover are the link's */
-.drop-card__mkt { margin-top: var(--size-edge); font-size: var(--size-unit); letter-spacing: normal; }
+.drop-card__mkt { position: relative; margin-top: var(--size-edge); font-size: var(--size-unit); letter-spacing: normal; }
+.drop-card__mkt::before { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--size-tap)); height: max(100%, var(--size-tap)); translate: -50% -50%; } /* the market link's 44 press, nothing drawn, D-144 (stage 08 step 9, D-278, C12) */
 /* the facts: two Key-value lines (--fact) in the cells under the words; the tier tints the tickets' figure (--kv-tint); the key wraps over its figure in a narrow card */
 .drop-card__ch { grid-area: ch; }
 .drop-card__t { grid-area: t; --kv-tint: var(--tier); }
 .drop-card .drop-card__t { padding-top: var(--space-1-5); font-size: var(--size-xs); }
+.drop-card .kv__k { letter-spacing: var(--tracking-snug); } /* the key at the Key-value line's 11px (D-278, Q3) with the snug tracking the fitted card had at 9px, so a ticket range of 100 000 stays on its line in a 164px card */
 @container drop-card (max-width: 160px) { .drop-card__t .kv__k { flex-basis: 100%; } }
 
 /* STATES. Hover lifts the card by --size-lift, lights its edge and its glow in its tier, and turns the skin; the lift is a rest of the card, so the
@@ -120,5 +122,4 @@
   .drop-card--fit .drop-card__s { font-size: var(--size-label); }
   .drop-card--fit .kv--fact { flex-wrap: nowrap; gap: var(--space-1-5); font-size: var(--size-chip); }
   .drop-card--fit .drop-card__t { font-size: var(--size-chip); }
-  .drop-card--fit .kv__k { font-size: var(--size-micro); letter-spacing: var(--tracking-snug); }
 }

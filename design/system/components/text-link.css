@@ -19,6 +19,9 @@
 /* content */
 .link--arrow { font-size: var(--size-xs); }
 .link--arrow::after { content: ' \2192'; }
+/* a standing link's press area, D-144: a text link takes its 44 as a hit area, nothing drawn and nothing moved (stage 08 step 9, D-278, finding C12) */
+.link--arrow { position: relative; }
+.link--arrow::before { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--size-tap)); height: max(100%, var(--size-tap)); translate: -50% -50%; }
 
 /* tone */
 .link--quiet { color: var(--text-body); font-weight: 400; text-decoration: underline; }

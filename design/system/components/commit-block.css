@@ -13,7 +13,7 @@
  *   ring on :focus-visible.
  * Reads: --text-base, --text-body, --text-hi, --text-meta, --text-risk-low, --text-risk-mid, --text-risk-high, --bg-plate, --line-plate-edge,
  *   --line-focus, --text-risk-extreme (the fourth band, shared with the Case tile, D-266 Q1); geometry, type and motion from the primitives. One colour read in
- *   this block only, waiting for step 9 (tokens-audit.md, "Commit block"): --color-skull-off-plate, an unlit bolt on the plate.
+ *   this block only, kept as primitives at step 9 as the block's own picture (D-278) (tokens-audit.md, "Commit block"): --color-skull-off-plate, an unlit bolt on the plate.
  * Carried from design/kit/kit.css part 4.3 (COMMIT BLOCK, lines 4276 to 4345) and the Figure's .fig--end (lines 2306 to 2308) at stage 08 step 5,
  *   round 3, by the decisions of step 2 (D-260): rename map row 8, the priced act's label at its start on a phone is .button--priced's own (built
  *   in round 1), so the block's rule and its --commit-act-pad-s are not carried; row 14, .fig--end leaves the Figure and the act aligns the
@@ -68,7 +68,7 @@
 .commit__risk[data-risk="low"] { --rc: var(--text-risk-low); } .commit__risk[data-risk="medium"] { --rc: var(--text-risk-mid); }
 .commit__risk[data-risk="high"] { --rc: var(--text-risk-high); } .commit__risk[data-risk="extreme"] { --rc: var(--text-risk-extreme); }
 .commit__bolts { display: flex; flex: none; align-items: center; justify-content: center; gap: var(--space-1); width: var(--commit-bolts-w); height: var(--commit-bolts-h); font-size: var(--commit-bolt); }
-.commit__bolts > .icon { display: block; color: var(--color-skull-off-plate); vertical-align: 0; } /* a primitive read directly: in this block only, step 9 */
+.commit__bolts > .icon { display: block; color: var(--color-skull-off-plate); vertical-align: 0; } /* a primitive read directly: in this block only, kept at step 9 (D-278) */
 .commit__bolts > .icon.is-on { color: var(--rc); }
 .commit__band { order: 2; color: var(--text-body); font-size: var(--size-xs); font-weight: 700; white-space: nowrap; }
 

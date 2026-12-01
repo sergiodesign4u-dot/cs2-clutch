@@ -100,7 +100,7 @@ KitTokens.load().then(function () {
   var T = ['--text-body', '--text-hi', '--text-on-plate', '--bg-note-plate', '--bg-wash', '--bg-stripes-s', '--bg-mode-battles', '--line-edge', '--text-fail', '--bg-fail-wash'];
   var d = document.createElement('div'), l = document.createElement('div'); d.setAttribute('data-theme', 'dark'); l.setAttribute('data-theme', 'light'); document.body.append(d, l);
   document.getElementById('tok-body').innerHTML = T.map(function (n) {
-    var kind = /^--color-/.test(n) ? 'primitive, waits for step 9' : 'semantic';
+    var kind = /^--color-/.test(n) ? 'primitive, the block\'s own (D-278)' : 'semantic';
     var v = function (el) { return KitTokens.esc(getComputedStyle(el).getPropertyValue(n).trim().slice(0, 60)); };
     return '<tr><td><code>' + n + '</code></td><td>' + kind + '</td><td><code>' + v(d) + '</code></td><td><code>' + v(l) + '</code></td></tr>'; }).join('');
   d.remove(); l.remove();

@@ -123,7 +123,7 @@ node design/kit/tools/shoot-states.js http://localhost:8765/ field --check   # s
 <section class="kt-sec" id="tech">
   <h2>In the code</h2>
   <div class="kt-tbl"><table style="min-width:640px"><thead><tr><th>Token</th><th>Kind</th><th>Dark</th><th>Light</th></tr></thead><tbody id="tok-body"></tbody></table></div>
-  <p class="kt-note">Read live from <code>tokens.css</code>. No component token: the label and the row's words read the ink roles, the row its plate (<code>--bg-row</code>), the declaration the tile under every control (<code>--bg-tile</code>), the refusal ring <code>--line-error</code>, the link <code>--text-link</code> and its ring <code>--line-focus</code>. Read directly and waiting for step 9: <code>--color-pink-edge</code>, the made declaration's edge, read in this block only (<code>tokens-audit.md</code>). Geometry, type and motion come straight from the primitives.</p>
+  <p class="kt-note">Read live from <code>tokens.css</code>. No component token: the label and the row's words read the ink roles, the row its plate (<code>--bg-row</code>), the declaration the tile under every control (<code>--bg-tile</code>), the refusal ring <code>--line-error</code>, the link <code>--text-link</code> and its ring <code>--line-focus</code>. Read directly, kept as primitives at step 9 as the block's own picture (D-278): <code>--color-pink-edge</code>, the made declaration's edge, read in this block only (<code>tokens-audit.md</code>). Geometry, type and motion come straight from the primitives.</p>
   <p>File: <code>design/system/components/field.css</code>, loaded by <code>design/system/index.css</code> in the molecules' group, after the Checkbox it shares its element with.</p>
   <pre>&lt;div class="field"&gt;&lt;label class="field__l" for="nonce"&gt;Nonce&lt;/label&gt;&lt;input class="input" id="nonce" type="text"&gt;&lt;/div&gt;
 &lt;div class="field field--row"&gt;&lt;div class="field__t"&gt;&lt;h3 class="field__k"&gt;Deposit limit&lt;/h3&gt;&lt;span class="field__v"&gt;Caps what you can put in over a period.&lt;/span&gt;&lt;/div&gt;&lt;div class="field__c"&gt;...&lt;/div&gt;&lt;/div&gt;
@@ -151,7 +151,7 @@ KitTokens.load().then(function () {
   var T = ['--text-body', '--text-hi', '--text-link', '--bg-row', '--bg-tile', '--line-edge', '--line-error', '--line-focus', '--color-pink-edge'];
   var d = document.createElement('div'), l = document.createElement('div'); d.setAttribute('data-theme', 'dark'); l.setAttribute('data-theme', 'light'); document.body.append(d, l);
   document.getElementById('tok-body').innerHTML = T.map(function (n) {
-    var kind = /^--color-/.test(n) ? 'primitive, waits for step 9' : /^--line-focus$/.test(n) ? 'state' : 'semantic';
+    var kind = /^--color-/.test(n) ? 'primitive, the block\'s own (D-278)' : /^--line-focus$/.test(n) ? 'state' : 'semantic';
     var v = function (el) { return KitTokens.esc(getComputedStyle(el).getPropertyValue(n).trim().slice(0, 60)); };
     return '<tr><td><code>' + n + '</code></td><td>' + kind + '</td><td><code>' + v(d) + '</code></td><td><code>' + v(l) + '</code></td></tr>'; }).join('');
   d.remove(); l.remove();

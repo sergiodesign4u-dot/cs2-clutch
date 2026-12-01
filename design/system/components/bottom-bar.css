@@ -6,7 +6,7 @@
  * Holds: Icon (the mark of each item, .icon--home, .icon--box), placed and sized here in .bottom-bar__mark. Its own: the bar and its items.
  * Reads: --text-on-plate, --text-meta-on-plate, --text-link-on-plate, --line-focus-on-plate; its own --bottom-bar-edge (its top edge, tokens.css COMPONENT TOKENS, D-266 Q3); geometry and type
  *   from the primitives. One colour primitive read directly: --color-ticker, the bar's ground, one of the six with one reader per surface
- *   (bottom bar, rail; tokens-audit.md, "What the semantic level does not take yet"), waiting for step 9. Because that ground keeps its near
+ *   (bottom bar, rail; tokens-audit.md, "What the semantic level does not take yet"), kept as a primitive at step 9 (D-278). Because that ground keeps its near
  *   black in both themes, the words, marks and its top edge read the on-plate roles, which keep theirs: the same white, grey, pink and navy line kit.css draws (D-266, Q3).
  * Carried from design/kit/kit.css part 4.3 (BOTTOM BAR, lines 4002 to 4013) at stage 08 step 5, round 3. Part 3's "the bottom bar" (lines 1509
  *   to 1512) writes on the grey's .wf-bar, which no coloured state wears: not carried. The page's room for the bar (.shell padding-bottom under

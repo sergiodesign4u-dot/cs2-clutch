@@ -15,7 +15,7 @@
  *   that keep their colour in both themes), --bg-act-stripes, --bg-spend-strip, --bg-sweep, --bg-stripes, --bg-tile-veil, --bg-veil,
  *   --bg-mark-on-plate, --line-lit-top, --line-edge, --line-act, --line-focus, --depth-plate-deep, --depth-figure-text, --depth-stub-text;
  *   its own --pay-panel-prov-ring (tokens.css, COMPONENT TOKENS); the coin art --art-coin of art.css; geometry, type and motion from the
- *   primitives. One colour read in this block only, --gradient-mode-cases-deep (the chosen tile's plate), waits for step 9 (tokens-audit.md,
+ *   primitives. One colour read in this block only, --gradient-mode-cases-deep (the chosen tile's plate), was kept as a primitive at step 9 as the block's own picture (D-278) (tokens-audit.md,
  *   "What the semantic level does not take yet").
  * Carried from design/kit/kit.css part 4.3 (PAYMENT PANEL, lines 5006 to 5080) at stage 08 step 5, round 3b, unchanged in look. No rename map
  *   row applies. The rules it writes on the Radio inside a provider tile (the pinned corner, the white ring and dot on the chosen tile) are the

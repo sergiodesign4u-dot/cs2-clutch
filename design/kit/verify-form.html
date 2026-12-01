@@ -73,7 +73,7 @@
 
 <section class="kt-sec" id="states">
   <h2>States</h2>
-  <p>No states under the pointer: the form is not interactive. What it holds keeps its own (each control's focus and refusal ring, the act's press, Copy). The results above are set by the product's script, <code>fair.js</code>, which joins the system at step 8: on a press it writes each field's refusal under it and sets <code>aria-invalid</code> on its control, and it replaces the result area whole; the form's own line (<code>[data-fair-say]</code>, a <code>.note--refuse</code>) shows only when it has words, by <code>hidden</code>. They are shown in Variants as the script writes them.</p>
+  <p>No states under the pointer: the form is not interactive. What it holds keeps its own (each control's focus and refusal ring, the act's press, Copy). The results above are set by the product's script, <code>fair.js</code>, in <code>design/system/js/</code>: on a press it writes each field's refusal under it and sets <code>aria-invalid</code> on its control, and it replaces the result area whole; the form's own line (<code>[data-fair-say]</code>, a <code>.note--refuse</code>) shows only when it has words, by <code>hidden</code>. They are shown in Variants as the script writes them.</p>
 </section>
 
 <section class="kt-sec" id="tech">
@@ -87,7 +87,7 @@
   &lt;div class="verify__acts"&gt;&lt;button class="button button--primary button--m" type="submit"&gt;Recompute it yourself&lt;/button&gt;&lt;/div&gt;
   &lt;div class="verify__out" role="status"&gt;&lt;p class="verify__say"&gt;Your recomputation and ours agree.&lt;/p&gt;...&lt;/div&gt;
 &lt;/form&gt;</pre>
-  <p>Stands on: <a href="../fair.html">Provably fair</a>, <a href="../fair-prefilled.html">prefilled</a>, <a href="../fair-malformed.html">malformed</a>, <a href="../fair-matched.html">matched</a>, <a href="../fair-proof-failed.html">failed</a>, <a href="../fair-unavailable.html">unavailable</a>. Until step 8 those screens still read <code>kit.css</code>.</p>
+  <p>Stands on: <a href="../fair.html">Provably fair</a>, <a href="../fair-prefilled.html">prefilled</a>, <a href="../fair-malformed.html">malformed</a>, <a href="../fair-matched.html">matched</a>, <a href="../fair-proof-failed.html">failed</a>, <a href="../fair-unavailable.html">unavailable</a>. Those screens read the system (<code>design/system/index.css</code>); <code>kit.css</code> is frozen at <code>design/v4/kit.css</code> since <code>D-275</code>.</p>
 </section>
 <script>
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.getBoundingClientRect(), c = b.closest('.cp-cell').querySelector('.cp-dim'); if (c) c.textContent = Math.round(r.width) + ' x ' + Math.round(r.height); });

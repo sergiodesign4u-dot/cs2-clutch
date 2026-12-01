@@ -6,7 +6,7 @@
  *   no Badge in this card (reported, design/kit/inventory.md lists both under Contains).
  * Reads: --bg-mode-cases-card, --bg-mode-battles, --bg-mode-showdowns, --bg-mode-upgrade (the four cards' colours), --depth-mode-card, --depth-mode-art,
  *   --text-on-plate, --text-base-on-plate; geometry, type and motion from the primitives; the art is the --art-mode-* pictures of art.css. Colour
- *   primitives read directly, all in this block only and waiting for step 9 (tokens-audit.md, "Mode card"): --gradient-mode-foot,
+ *   primitives read directly, all in this block only and kept as primitives at step 9 as the block's own picture (D-278) (tokens-audit.md, "Mode card"): --gradient-mode-foot,
  *   --shadow-mode-art-warm, --shadow-mode-knife, --shadow-mode-name, --shadow-mode-line, --color-mode-later, --shadow-mode-later, --color-mode-scrim.
  *   The mask stops are written black: a mask reads only its alpha, so the colour is no colour of the system.
  * Carried from design/kit/kit.css part 4.2 (MODE CARD, lines 3469 to 3550) at stage 08 step 5, round 2, unchanged in look. The keyframes mode-card-*

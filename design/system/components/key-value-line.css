@@ -13,7 +13,7 @@
 /* One anatomy: the key (.kv__k) and its value (.kv__v) on one baseline, the value at the end. Content: a line, a total (a rule over it), a money
    total, a rule (the key on a fixed column, the value in the body ink, a limit's direction), a value nobody has (D-124). */
 .kv { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); font-size: var(--size-chip); }
-.kv__k { color: var(--text-meta); font-size: var(--size-micro); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.kv__k { color: var(--text-meta); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; }
 .kv__v { color: var(--text-hi); font-weight: 900; font-variant-numeric: tabular-nums; text-align: right; }
 .kv__v--missing { color: var(--text-meta); font-weight: 700; } /* a value that cannot be read, or has no market, the Figure's missing form (D-124): None on sale, no copy on sale to buy; D-239 */
 .kv--money .kv__v { color: var(--text-money); } /* a value that is money, in the money colour (the cash out's You receive, D-239) */
@@ -27,7 +27,9 @@
    figure to the end; wraps when the card is narrow. A container with a tier sets --kv-tint to the tier's colour on the cell that carries it, and the
    value takes 35 % of it into its white (the drop card's tier cell); with no tint the value is plain white. */
 .kv--fact { flex-wrap: wrap; justify-content: flex-end; gap: var(--size-edge) var(--space-2); margin: 0; padding: var(--space-3) 0 0; color: var(--text-hi); font-size: var(--size-label); font-weight: 900; line-height: 1.2; text-align: right; white-space: nowrap; }
-.kv--fact .kv__k { flex: none; margin-right: auto; color: var(--text-body); font-size: var(--size-badge-text); }
+.kv--fact .kv__k { flex: none; margin-right: auto; color: var(--text-body); font-size: var(--size-unit); }
+/* the key at 11px, --size-unit, in every form: the key names a chance, a price or a limit, and odds and cost must read where money is spent (principle 3); 9px
+   (--size-micro) and 10px (--size-badge-text) until stage 08 step 9 (D-278, Q3) */
 :where(.kv--fact) .kv__v:where(:not(.kv__v--missing)) { color: color-mix(in srgb, var(--kv-tint, var(--text-hi)) 35%, var(--text-hi)); } /* zero weight: a missing or money value keeps its own colour */
 
 /* Ground: on a plate that keeps its colour in both themes (D-266, Q3), the Proof block's dark hash well on the fair blue. Named for the roles it

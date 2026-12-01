@@ -19,5 +19,5 @@ Stage packs are not in this repo. They live in `AI Design Workflow/` alongside i
    - Four files in `research/docs/` are named migration residue in `README.md` and `docs/decisions.md`. Naming them is the decision; they are not orphans.
    - Stage 01 carries two openly named gaps. They are in `README.md`. Reporting them again is not a finding.
    - Wireframes, when they exist, are grey on purpose and do not get coloured in place.
-   - Token levels are exactly two, primitive and semantic. Component tokens wait for stage 09.
+   - Token levels are three since `D-263` (stage 08 step 5): primitive, semantic and component. A component token exists where a component needs a value no role holds; a colour read by one block only stays a primitive that block reads (`D-278`). Not a finding by itself.
 5. **Response language is Ukrainian.** The files themselves are English, and that is deliberate.

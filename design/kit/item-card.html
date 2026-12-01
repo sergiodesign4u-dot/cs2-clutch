@@ -98,7 +98,7 @@
 
 <section class="kt-sec" id="when">
   <h2>When to use</h2>
-  <p>A skin a person owns or once won, shown as a thing to act on or to read about: My items, the history's Items tab and a player's shelf. The value is the card's one gold figure; what taking the item out to Steam costs shows with the acts ("Out to Steam", D-128), so nothing is spent behind a pretty card (design principle 3). The acts are the voice's plain verbs, "Sell for coins", "Send to Steam", and Exchange says it is not here yet instead of hiding (D-239).</p>
+  <p>A skin a person owns or once won, shown as a thing to act on or to read about: My items, the history's Items tab and a player's shelf. The value is the card's one gold figure; what taking the item out to Steam costs shows with the acts ("Out to Steam", D-128), so nothing is spent behind a pretty card (design principle 3). The acts are the voice's plain verbs, "Sell for coins", "Send to Steam", and Exchange says it is not here yet instead of hiding (D-239). On a screen with no hover (touch), the acts, Share and the cost out to Steam open with focus anywhere inside the card or with the tick; the hover rule sits only under <code>@media (hover: hover)</code>. A card on its way to Steam (<code>.is-sending</code>) is the ledger form: a status band in place of the tick and no acts, so it cannot be ticked.</p>
 </section>
 
 <section class="kt-sec" id="rule">
@@ -135,7 +135,7 @@ node design/kit/tools/shoot-states.js http://localhost:8765/ item-card --check  
 <section class="kt-sec" id="tech">
   <h2>In the code</h2>
   <div class="kt-tbl"><table style="min-width:640px"><thead><tr><th>Token</th><th>Kind</th><th>Dark</th><th>Light</th></tr></thead><tbody id="tok-body"></tbody></table></div>
-  <p class="kt-note">Read live from <code>tokens.css</code>. No component token: the card's face, its wash and its words read the semantic level, and the tier is the page's <code>--item-tier</code>. Two colour primitives are read directly and wait for step 9: <code>--color-pink-on-dark</code> (the pink of a card on its way to Steam) and <code>--color-line</code> (the band's rule on a sold or gone card, one of the six primitives with one reader per surface). Geometry, type and motion come straight from the primitives.</p>
+  <p class="kt-note">Read live from <code>tokens.css</code>. One component token, <code>--item-card-wash</code> (D-272, Q9): the tier's share in the wash rising from the card's foot, 42% dark and 25% light, where 42% left the facts on the red tier at 3.9:1 over a white card. The card's face and its words read the semantic level, and the tier is the page's <code>--item-tier</code>. Two colour primitives are read directly, kept as primitives at step 9 as the block's own picture (D-278): <code>--color-pink-on-dark</code> (the pink of a card on its way to Steam) and <code>--color-line</code> (the band's rule on a sold or gone card, one of the six primitives with one reader per surface). Geometry, type and motion come straight from the primitives.</p>
   <p>File: <code>design/system/components/item-card.css</code>, loaded by <code>design/system/index.css</code> in the molecules' group.</p>
   <pre>&lt;article class="item-card" style="--item-tier: var(--bg-rarity-2)"&gt;
   &lt;div class="item-card__top"&gt;&lt;label class="check"&gt;&lt;input type="checkbox" aria-label="Select AWP Asiimov"&gt;&lt;/label&gt;

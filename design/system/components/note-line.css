@@ -3,7 +3,7 @@
  * play, Sign in (design/kit/inventory.md, Note line).
  * Reads: --text-meta, --text-body, --text-base, --text-hi, --text-on-plate, --bg-error, a role the atoms brought (tokens.css, D-264), and
  *   --text-fail, the refusal line's words since step 7 (D-271, Q3: it read --color-refuse, which kept its light pink on paper at 2.1:1; in the
- *   dark theme the pink moved from 255,130,151 to 255,143,163, a named change of look); geometry and type from the primitives.
+ *   dark theme the pink moved from 255,130,151 to 255,143,163, a named change of look; --color-refuse, read by nothing after that, was deleted at step 9, D-278); geometry and type from the primitives.
  * Carried from design/kit/kit.css part 4.1 (lines 2413 to 2424) at stage 08 step 5, round 1, by the decisions of step 2 (D-260): the saved limit's
  *   tone (.note--hi, rename map row 25, from .limits__answer:not(.note--refuse)) and the size L (.note--l, row 26, from .spend__note and
  *   .observed > .note). The refusal is the one that carries the "!" mark, D-231. */

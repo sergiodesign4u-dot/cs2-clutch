@@ -7,8 +7,8 @@
  *   .button--s .outcome__sell, a batch's own Sell). The molecule's own: the card, the tier's bar and ring, the chance, the names, the multiple's tab.
  * Reads: --bg-card-deep, --bg-foil, --bg-rarity-1 to -7 (the tier; the ladder's lit steps 4 and 5), --text-hi, --text-body, --text-body-on-plate,
  *   --text-base, --line-edge, --depth-skin-prize, --bg-ring-deep (the ring's depth); its own --outcome-tab-edge, --outcome-tab-up-ink
- *   and --outcome-card-depth (the card's drop, its light pair at a third of the alpha, D-273) (tokens.css, COMPONENT TOKENS); geometry, type and motion from the primitives. Colour primitives read directly, all in this block only and waiting
- *   for step 9 (tokens-audit.md, "Outcome card"): --color-tab, --color-up-tab, --shadow-up-tab. The tab is a plate that keeps its
+ *   and --outcome-card-depth (the card's drop, its light pair at a third of the alpha, D-273) (tokens.css, COMPONENT TOKENS); geometry, type and motion from the primitives. Colour primitives read directly, all in this block only and kept as primitives
+ *   at step 9 as the block's own picture (D-278) (tokens-audit.md, "Outcome card"): --color-tab, --color-up-tab, --shadow-up-tab. The tab is a plate that keeps its
  *   colour in both themes, so its words read the -on-plate ink and its two component tokens name the same primitive in both.
  * Carried from design/kit/kit.css part 3 (THE STAGE'S OWN CARD, the Outcome card's share of lines 2903 to 2925: the tier, the plate, the ring, the
  *   hidden word) and part 4.2 (OUTCOME CARD, lines 3552 to 3617) at stage 08 step 5, round 2, by the decisions of step 2 (D-260): rename map row 28, the

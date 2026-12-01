@@ -17,7 +17,7 @@
  *   brand pink as a line where something is lit), --case-stage-card-bg, --bg-ring-deep, --bg-mark-on-plate (the white in the run card's ring
  *   and in the pointers), --text-base-on-plate, --text-body-on-plate, --text-on-plate, --text-money-on-plate, --line-edge-on-plate,
  *   --depth-card, --depth-skin-card; no component token; geometry, type and motion from the primitives and the block's --stage-* custom properties,
- *   each with its origin. Colour primitives read directly, all waiting for step 9: --gradient-stage-band, --gradient-stage-edge, --gradient-stage-cell,
+ *   each with its origin. Colour primitives read directly, all kept at step 9 as the block's own picture (D-278): --gradient-stage-band, --gradient-stage-edge, --gradient-stage-cell,
  *   --color-pointer-deep, --shadow-case-stage (read in this block only, tokens-audit.md), and --gradient-stage-bam and --shadow-stage-wave (the hit's
  *   flash and wave, elements stage.js adds after a press, so the count at load did not see them; read by this block only).
  * Carried from design/kit/kit.css part 4.3, CASE STAGE (lines 4036 to 4253, its play D-236 at 4227 to 4253) and the case stage's share of RARE MARKS ON

@@ -12,7 +12,7 @@
  *   place, the ticket's number and the item hidden.
  * Reads: its own --case-how-ruler-under (tokens.css, COMPONENT TOKENS, D-271), --text-base, --text-hi, --text-on-plate, --text-body-on-plate, --bg-card, --bg-prose-light, --bg-mark-on-plate, --bg-ring-deep,
  *   --bg-rarity-2, --bg-rarity-3, --bg-rarity-4-lit, --bg-rarity-5-lit, --line-edge, --depth-skin-card; geometry, type and motion from the
- *   primitives. Colours read in this block only, waiting for step 9 (tokens-audit.md, "How this case works"): --color-ruler-ground,
+ *   primitives. Colours read in this block only, kept as primitives at step 9 as the block's own picture (D-278) (tokens-audit.md, "How this case works"): --color-ruler-ground,
  *   --shadow-ruler-plate, --color-ruler-track, --color-ruler-gap, --color-ruler-notch, --color-ruler-tear, --color-ruler-step,
  *   --color-ruler-quarter, --shadow-ruler-pin.
  * Carried from design/kit/kit.css part 4.4 (the case screen's one-off blocks, HOW THIS CASE WORKS, lines 5566 to 5629) at stage 08 step 5,

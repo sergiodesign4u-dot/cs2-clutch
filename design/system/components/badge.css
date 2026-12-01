@@ -2,7 +2,7 @@
  * Page: design/kit/badge.html. Stands on Home, the case screen, the catalogue, Deposit, My items, Provably fair (design/kit/inventory.md, Badge).
  * Reads: --text-body, --text-on-plate, --text-on-accent, --text-on-error (the bad form, D-271), --bg-tile, --bg-act, --bg-match, --line-edge; its own --badge-bg-bonus (tokens.css, COMPONENT TOKENS) and
  *   the role --bg-error (D-264); geometry, type from the primitives; one colour read in this block only,
- *   --color-badge-ink, waits for step 9 (tokens-audit.md).
+ *   --color-badge-ink, was kept as a primitive at step 9 as the block's own picture (D-278) (tokens-audit.md).
  * Carried from design/kit/kit.css part 4.1 (BADGE, lines 2310 to 2320) at stage 08 step 5, round 1, unchanged in look. From the 5 % badge,
  *   account-home.css. Not interactive: no states. */
 

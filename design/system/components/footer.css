@@ -15,7 +15,7 @@
  *   --line-focus-on-plate; its own tokens (tokens.css, COMPONENT TOKENS) --footer-panel-bg (the block), --footer-note-bg (the strip),
  *   --footer-pay-bg and --footer-pay-bg-hover (a payment card, at rest and under the pointer), --footer-live-dot, --footer-target-ring; and, the same in both themes, --bg-stripes, --bg-stripes-m, --bg-mode-cases, --bg-mode-upgrade, --bg-mode-battles,
  *   --bg-mode-showdowns, --line-pink-fade, --line-lit-top. The components it holds keep their own look (read again at step 7). Geometry, type and
- *   motion from the primitives. Colour primitives read directly, all read in this block only and waiting for step 9 (tokens-audit.md, "What the semantic level
+ *   motion from the primitives. Colour primitives read directly, all read in this block only and kept as primitives at step 9 as the block's own picture (D-278) (tokens-audit.md, "What the semantic level
  *   does not take yet"): --gradient-footer-light, --shadow-footer-lift, --gradient-footer-band, --gradient-footer-fade, --gradient-edge-blue,
  *   --shadow-footer-plate, --gradient-footer-fair, --color-footer-pt, --color-footer-age, --shadow-footer-age, --color-footer-pay, --shadow-footer-pay.
  * Carried from design/kit/kit.css part 4.3 (FOOTER, lines 4397 to 4558) and the footer's light in ICON STORY (line 2154) at stage 08 step 5,
@@ -178,7 +178,8 @@
 @media (pointer: coarse) {
   .footer__block { --footer-col-gap: 20px; }
   .footer__col { gap: 0; }
-  .footer__link { display: flex; align-items: center; min-height: var(--size-button-m); }
+  .footer__link { position: relative; display: flex; align-items: center; min-height: var(--size-button-m); }
+  .footer__link::before { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--size-tap)); height: max(100%, var(--size-tap)); translate: -50% -50%; } /* the drawn row stays 40, the press is the shell's 44 (stage 08 step 9, D-278, Q2) */
   @container footer (max-width: 1000px) { .footer__pay > li { height: var(--size-button-m); } }
 }
 @media (prefers-reduced-motion: reduce) { .footer__live { animation: none; } .footer__tile, .footer__plate, .footer__go, .footer__pay a { transition: none; } }

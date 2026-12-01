@@ -5,7 +5,13 @@
  * component or a variant, not carried: the line under Published against observed takes its size, ink and line height from the Note line's .note--l (row 26), its measure and its gap staying here (design/kit/inventory.md, "The rename map"; tokens-audit.md, "Translations onto the
  * system's classes (step 6)").
  * Colours are read through their roles since step 8 (D-275, D-271 Q6): a read whose primitive has a role of exactly its dark value takes it, the
- * on-plate role where the block's ground is a plate that keeps its colour in both themes; four primitives that have no role stay on them, a plate's own light and the bar's track, kept by the light walk (D-276, Q13): --color-head-steam, --color-bar-track, --shadow-bar-inset, --shadow-tick; the Before you open plate, the rows' drop and the change against you read roles since D-276 (tokens-audit.md, "The screens' blocks on their roles (step 8)"). */
+ * on-plate role where the block's ground is a plate that keeps its colour in both themes; four primitives that have no role stay on them, a plate's own light and the bar's track, kept by the light walk (D-276, Q13): --color-head-steam, --color-bar-track, --shadow-bar-inset, --shadow-tick; the Before you open plate, the rows' drop and the change against you read roles since D-276 (tokens-audit.md, "The screens' blocks on their roles (step 8)").
+ * Numbers in the rules (stage 08 step 9, D-278, finding C10): a tier row's type reads --size-s, the one number here equal to a primitive with the
+ * same job. The rest are this block's own geometry, carried from v4 with the rule they sit in, and stay numbers: the plates' column of 600 and
+ * a plate's padding of 20 and 22, its tile of 44 (38 on a phone) and the tile's drop of 6 and 16; the table's columns of 150, 110 and 90 and its
+ * rows' sides of 22; the tier's hexagon of 22 by 19 and its glow of 6; the bar's least width of 6, its glow of 12, its marker's reach of 5 and
+ * its centring of 1.5; the gaps of 5 and the 13 before the change; a key dot's glow of 8; and the 1px of the visually hidden key. A value equal
+ * to a primitive of another job (20 is the title's size, 44 the press area) is not read from it: equal by chance is not the same value. */
 
 /* BEFORE YOU OPEN: two plates side by side, each with a striped tile in a mode colour and its mark, a heading, its line and its route; one
    column under 760px. The plate takes a light from its corner in the tile's colour. Contains Icon and Text link. */
@@ -39,7 +45,7 @@
 .observed__tier--r2 { --tier: var(--bg-rarity-2); }
 .observed__tier--r3 { --tier: var(--bg-rarity-3); }
 .observed__tier--r4 { --tier: var(--bg-rarity-4-lit); }
-.observed__tier > * { padding: 0; color: var(--text-hi); font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; text-align: left; } /* 15px: v4 .wf-table[data-v="d"] .v4b-tier > * */
+.observed__tier > * { padding: 0; color: var(--text-hi); font-size: var(--size-s); font-weight: 900; font-variant-numeric: tabular-nums; text-align: left; } /* 15px: v4 .wf-table[data-v="d"] .v4b-tier > *; --size-s since step 9 (D-278) */
 .observed__tier > th { display: flex; align-items: center; gap: var(--space-3); font-size: var(--size-text); }
 .observed__tier > :last-child { color: var(--text-body); font-weight: 700; }
 .observed__hex { flex: 0 0 auto; width: 22px; height: 19px; background: linear-gradient(135deg, color-mix(in srgb, var(--tier) 55%, var(--bg-mark-on-plate)), var(--tier));

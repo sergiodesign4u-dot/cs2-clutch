@@ -57,7 +57,8 @@
   <h2>Variants and sizes</h2>
   <p>One axis, size, and one content rule. Heights below are read from the rendered options, not from the stylesheet.</p>
   <ul class="kt-list">
-    <li><b>Size = the weight of the choice beside it.</b> M 44 is the choice that sits beside the act it feeds: the count of cases beside Open, the presets of an amount. S 32 is a quiet key beside a list: the sort over the items (D-243, the founder at My items called the sort buttons "such huge buttons"). Below 44px the press area stays 44px.</li>
+    <li><b>Size = the weight of the choice beside it.</b> M (44px, the default) is for a choice that changes what is about to be spent or opened: the count beside Open, the presets of an amount. S (32px, <code>.seg--s</code>, the small button's height) is for a quiet key beside a list: the sort on My items, a sticker count; the sort over the items (D-243, the founder at My items called the sort buttons "such huge buttons"). Below 44px the press area stays 44px.</li>
+    <li><b>Empty start = a setting or a shortcut.</b> A group that holds a setting always has one option chosen: the count starts at 1, the sort at its first key. A group of shortcuts that fills another control may start with none chosen, and an option shows chosen only while that control holds its value: Deposit's amount presets, where <code>pay.js</code> sets <code>aria-pressed</code> when the amount equals a preset.</li>
     <li><b>Content = a number, a word or a section.</b> A count or an amount is a digit that keeps its width. A key is a short phrase. A section is a link, so the option is an anchor and its chosen state is <code>aria-current</code>: the category bar's run.</li>
     <li><b>Width = the layout.</b> An option never grows to fill; a row of six presets wraps to a second row at 360 rather than leave the page, which its container asks for (<code>.amount__presets</code>).</li>
   </ul>

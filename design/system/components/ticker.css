@@ -8,7 +8,7 @@
  *   writes nothing on them (kit.css has no .ticker__i .feed-tile rule). A rare drop's mark on a tile is the Rare mark atom, not drawn here. Its
  *   own: the strip, the chip with its label and the pause (an 18px round outside the button family, inventory.md), the clip and the run.
  * Reads: --text-base, --text-on-plate, --bg-page, --bg-mark-on-plate, --line-focus-on-plate; its own --ticker-chip-lit (the chip's dot and pause, tokens.css COMPONENT TOKENS, D-266 Q3); geometry, type and
- *   motion from the primitives. Colour primitives read directly, read in this block only and waiting for step 9 (tokens-audit.md, "What the
+ *   motion from the primitives. Colour primitives read directly, read in this block only and kept as primitives at step 9 as the block's own picture (D-278) (tokens-audit.md, "What the
  *   semantic level does not take yet"): --color-ticker-chip, --shadow-ticker-chip, --color-ticker-halo. The chip keeps its dark in both themes,
  *   so its words, its dot, its pause and its ring read the on-plate roles, which keep the white and pink kit.css draws (D-266, Q3). The strip
  *   itself stands on the page's ground (--bg-page, --text-base) and turns with the theme.

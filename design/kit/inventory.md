@@ -494,9 +494,9 @@ Written on 26 November 2026 after the founder accepted the three levels one gate
 
 ### The table
 
-"Coloured" counts the states of 51 that draw the component's root visible at either width; "grey pages" is the product, from the tables above. Within level 3 the order is the load order: an organism that holds another comes after it.
+"Coloured" counts the states of 51 that draw the component's root visible at either width; "grey pages" is the product, from the tables above. Within level 3 the order is the load order: an organism that holds another comes after it. Moved to their level's group at stage 08 step 9 (`D-278`, finding C8): `D-265` had changed their level in the row and left the row in its old group.
 
-#### Level 1, atoms (23)
+#### Level 1, atoms (27 since `D-265`; 23 at step 2)
 
 | Component | Class | Level | Axes and values | Coloured | Grey pages | Contains | Since step 2 |
 |---|---|---|---|---|---|---|---|
@@ -524,13 +524,15 @@ Written on 26 November 2026 after the founder accepted the three levels one gate
 | Text field | `.input` | 1 | Size: M 40, L 52 (an amount). Emphasis: boxed, bare (inside a stepper). Its refusal ring reads `--color-error`. | 19: Catalogue, Deposit, My items, Provably fair, Responsible play | 25 | nothing from the kit | kept |
 | Text link | `.link` | 1 | Tone: pink, quiet, hi (white). Content: in running text (the text's size), standing alone with an arrow. Size of the standing link: S 12, M 13, L 16. Press floor `--tap`, 40px. | 42: Case, Catalogue, Deposit, Home, My items, Provably fair, Responsible play, Sign in | 133 | nothing from the kit | kept; `--s`, `--l`, `--tap` new, `--hi` a tone only |
 | Rare mark | `.rare-mark` | 1 | One form, its turn and steps set by the script on a rare drop. | set by a script, not counted at load | not counted | nothing from the kit | new, D-265 (Q6): laid by the Feed tile, the Drop card and the Case stage; built first in round 3 |
+| Breadcrumb | `.crumb` | 1 | Emphasis by its ground: plain, lit (on a coloured band), fit (in the case head). Content: the way back only (`--back`, a phone; verify at step 6). | 33: Case, Catalogue, Deposit, My items, Provably fair, Responsible play, Sign in | 74 | nothing from the kit | kept; D-265: Contains read from the coloured markup; level 1 by the recount |
+| Hero | `.hero` | 1 | One form. | 2: Home | 2 | nothing from the kit | kept; D-265: Contains read from the coloured markup; level 1 by the recount |
+| Popover menu | `.popover` | 1 | Content: language list, select list (`--select`, the former Select). | 51: Case, Catalogue, Deposit, Home, My items, Provably fair, Responsible play, Sign in | 133 | nothing from the kit | kept; the Select merged in, the account form split out; D-265: Contains read from the coloured markup; level 1 by the recount |
 
-#### Level 2, molecules (23)
+#### Level 2, molecules (22 since `D-265`; 23 at step 2)
 
 | Component | Class | Level | Axes and values | Coloured | Grey pages | Contains | Since step 2 |
 |---|---|---|---|---|---|---|---|
 | Amount field | `.amount` | 2 | One form. | 3: Deposit | 3 | Text field, Segmented control | kept; D-265: Contains read from the coloured markup |
-| Breadcrumb | `.crumb` | 1 | Emphasis by its ground: plain, lit (on a coloured band), fit (in the case head). Content: the way back only (`--back`, a phone; verify at step 6). | 33: Case, Catalogue, Deposit, My items, Provably fair, Responsible play, Sign in | 74 | nothing from the kit | kept; D-265: Contains read from the coloured markup; level 1 by the recount |
 | Case tile | `.case-tile` | 2 | Data: the case's colour (pink, blue, violet, gold, ember). | 8: Catalogue, Home | 8 | Media slot, Favourite toggle, Icon | kept; D-265: Contains read from the coloured markup |
 | Category bar | `.catbar` | 2 | One form, sticky. Its run is a Segmented control; its two glyph acts are the Button's tile at the 44px floor. | 7: Catalogue | 7 | Button, Icon, Badge, Segmented control | kept |
 | Chosen method | `.chosen` | 2 | One form. | 7: Deposit | 7 | Button | kept; D-265: Contains read from the coloured markup |
@@ -541,24 +543,22 @@ Written on 26 November 2026 after the founder accepted the three levels one gate
 | Event banner | `.banner` | 2 | One form. | 2: Home | 2 | Media slot, Button | kept |
 | Feed tile | `.feed-tile` | 2 | Data: the skin's tier; a rare drop's mark, set by the script. | 39: Case, Catalogue, Deposit, Home, My items, Provably fair, Sign in | 104 | Media slot, Avatar, Icon, Rare mark | kept; D-265: Contains read from the coloured markup |
 | Filter chip | `.chip` | 2 | One form. | 2: Catalogue | 2 | Button | kept |
-| Hero | `.hero` | 1 | One form. | 2: Home | 2 | nothing from the kit | kept; D-265: Contains read from the coloured markup; level 1 by the recount |
 | Item card | `.item-card` | 2 | Data: tier. Content: my items, ledger, public shelf. Chosen and sold are states. | 3: My items | 6 | Media slot, Checkbox, Button, Figure, Icon, Key-value line, Note line | kept; its acts back to the Button S; D-265: Contains read from the coloured markup |
 | Mode card | `.mode-card` | 2 | Data: the mode. Content: side, stacked (`--stack`, verify at step 6). | 2: Home | 2 | Button | kept; D-265: Contains read from the coloured markup |
 | Outcome card | `.outcome` | 2 | Data: tier. Content: one round, a batch. | 1: Case | 4 | Media slot, Button, Figure, Icon | kept; D-265: Contains read from the coloured markup |
-| Popover menu | `.popover` | 1 | Content: language list, select list (`--select`, the former Select). | 51: Case, Catalogue, Deposit, Home, My items, Provably fair, Responsible play, Sign in | 133 | nothing from the kit | kept; the Select merged in, the account form split out; D-265: Contains read from the coloured markup; level 1 by the recount |
 | Account menu | `.account-menu` | 2 | One form: the head (avatar XL, name, two figures), the rows, Sign out. | 27: Case, Catalogue, Deposit, Home, My items, Responsible play | 85 | Avatar, Button, Icon | new, split from the Popover menu by its head; D-265: Contains read from the coloured markup |
 | Recent drop card | `.recent-drop` | 2 | Data: tier. Its avatar is the Avatar L; the tier ring is the card's. | 11: Case, Deposit, Sign in | 13 | Media slot, Figure, Avatar | kept |
 | Section head | `.sec-head` | 2 | Size: M, L. Data: the mode's colour. | 38: Case, Catalogue, Deposit, Home, My items, Provably fair, Responsible play, Sign in | 59 | Text link, Badge, Icon | kept; D-265: Contains read from the coloured markup |
 | Withdraw item | `.withdraw-item` | 2 | One form. | none | 5 | Media slot, Figure, Key-value line, Icon | kept; stands on no coloured screen yet, waits for the rollout; D-265: Contains read from the coloured markup |
 | Money strip | `.money-strip` | 2 | Content: Before you spend (Home: the strip and the Every round plate), What this case pays (the case: the strip and four panels). | 13: Case, Deposit, Home, Sign in | 37 (`wf-figs`, generic) | Button, Icon, Note line | new, from the one-off `.spend` on two screens; D-265: Contains read from the coloured markup |
 | Payment record | `.payment-record` | 2 | One form: the payment's lines, the line that decides last, its acts. | 1: Deposit | 5 | Key-value line, Note line, Button, Text link | new, from the one-off `.record`, also support's upheld state; D-265: Contains read from the coloured markup |
+| Field | `.field` | 2 | Content: a label over a control, a row, a declaration. Size: M, roomy. | 28: Catalogue, Deposit, My items, Provably fair, Responsible play, Sign in | 29 | Text field, Popover menu, Text area, Checkbox, Switch, Button, Note line | kept; rises from 2 to 3: its select is now the Popover menu, a molecule; D-265: level 2 by the recount |
+| Account head | `.account-head` | 2 | Content: plain (the other account pages), stage (My items, D-242). | 4: My items | 28 | Breadcrumb, Avatar, Figure, Button, Badge, Tabs, Media slot | kept; D-265: level 2 by the recount |
 
-#### Level 3, organisms (25)
+#### Level 3, organisms (23 since `D-265`; 25 at step 2)
 
 | Component | Class | Level | Axes and values | Coloured | Grey pages | Contains | Since step 2 |
 |---|---|---|---|---|---|---|---|
-| Field | `.field` | 2 | Content: a label over a control, a row, a declaration. Size: M, roomy. | 28: Catalogue, Deposit, My items, Provably fair, Responsible play, Sign in | 29 | Text field, Popover menu, Text area, Checkbox, Switch, Button, Note line | kept; rises from 2 to 3: its select is now the Popover menu, a molecule; D-265: level 2 by the recount |
-| Account head | `.account-head` | 2 | Content: plain (the other account pages), stage (My items, D-242). | 4: My items | 28 | Breadcrumb, Avatar, Figure, Button, Badge, Tabs, Media slot | kept; D-265: level 2 by the recount |
 | Bottom bar | `.bottom-bar` | 3 | One form. | 51: Case, Catalogue, Deposit, Home, My items, Provably fair, Responsible play, Sign in | 132 | Icon | kept |
 | Case grid | `.case-grid` | 3 | Content: Home's row of five, the catalogue's shelf. | 8: Catalogue, Home | 8 | Section head, Case tile | kept |
 | Case stage | `.case-stage` | 3 | One form. Data: the tier, set by the drop. | 11: Case, Deposit, Sign in | 13 | Media slot, Outcome card, Button, Rare mark | kept; D-265: Contains read from the coloured markup |

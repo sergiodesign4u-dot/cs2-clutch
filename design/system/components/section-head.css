@@ -7,7 +7,7 @@
  * Reads: --text-hi (the title), --text-on-plate (the mark on its tile), --text-meta (the sub line), --bg-stripes, --bg-mode-cases,
  *   --bg-mode-upgrade, --bg-mode-battles, --bg-mode-showdowns (the tile), --line-lit-top (its lit edge), --bg-lit (Cases' line); geometry
  *   and type from the primitives. Three colours read in this block only, --color-head-upgrade, --color-head-battles and --color-head-showdowns,
- *   the line of a head in its mode's colour, and wait for step 9 (tokens-audit.md). No component token.
+ *   the line of a head in its mode's colour, and were kept as primitives at step 9 as the block's own picture (D-278) (tokens-audit.md). No component token.
  * Carried from design/kit/kit.css part 4.2 (SECTION HEAD, lines 3808 to 3847) at stage 08 step 5, round 2, by the decisions of step 2 (D-260):
  *   the sub line's arrow link at its size (.sec-head__sub .link--arrow, line 3830, row 20) is the Text link's --l, so its rule is not carried.
  *   The screens' own rules on the head (the Steam state in it, the margins of a block's head, the flame over it) stay in kit.css. From

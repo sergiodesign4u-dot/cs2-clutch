@@ -8,7 +8,7 @@
  *   words and its control's cell, the declaration's row with its sentence and links, and the act line; it places what it holds and never
  *   redraws it: the control's own states (focus, the refusal ring aria-invalid sets) are the atom's.
  * Reads: --text-body, --text-hi, --text-link, --bg-row, --bg-tile, --line-edge, --line-error, --line-focus; geometry, type and motion from the
- *   primitives. One colour read in this block only, --color-pink-edge (the made declaration's edge), waits for step 9 (tokens-audit.md,
+ *   primitives. One colour read in this block only, --color-pink-edge (the made declaration's edge), was kept as a primitive at step 9 as the block's own picture (D-278) (tokens-audit.md,
  *   "What the semantic level does not take yet").
  * Carried from design/kit/kit.css part 4.2 (FIELD, lines 3328 to 3360) at stage 08 step 5, round 3, unchanged in look. The rules other blocks
  *   write on it stay in kit.css until their block is built: the Limits panel's (.limits__rows .field__k, .limits .field__c) move with the
