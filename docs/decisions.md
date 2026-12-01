@@ -8210,3 +8210,13 @@ Dark does not move. The other primitives these two components read directly wait
 **Measured.** Computed style of every element on the 51 states and the hub, before and after the deletion, 104 loads: no element of a screen differs; the only rows are the two known noises, the hub's lazy pictures and the case stage's baked card on `case-degraded.html` at 360, whose drop shows or not with the Rare marks' random phase (named at `D-274`). The stand's 79 pages, `kit.html` and `shell.html` load at 375 and 1440 with no failed request, no script error and no sideways scroll.
 
 **Rejected.** Keeping the 21 as a record of the baseline's register: `tokens.css` is the product's values, the record is `DESIGN-artifacts.md`.
+
+## D-280. The check instruments of stage 08 committed
+
+**Date:** 2026-12-02. **Stage:** 08, after the close. **Founder:** "давай зафиксируем все важное в документацию что ми делали" (let us put everything important we did into the documentation).
+
+**Done.** The instruments that proved stage 08's steps 8 and 9, until now kept only in a session's scratch folder, are in `design/kit/tools/` beside `shoot-states.js`, each with a head that says what it reads, writes and found clean at the close: `snap-screens.js` and `snap-diff.py` (computed style of the 51 states and the hub, with the noise taken out), `proof-pairs.js` (the pairs of `pixel-proof.html`), `recount-roles.py`, `unread-tokens.py`, `screen-numbers.py`, `press-areas.js`, `stand-walk.js`. `design/kit/docs/architecture.md` and its page carry a section "Checking the system" with when to run each and the five traps the stage met (byte checks and a PNG optimiser, a subpixel shift of the stand's captions, a hover snapshot that drifts once, a value equal by chance, a pattern rewrite cutting inside `<code>`).
+
+**Measured.** Run again on the committed versions: 0 unread primitives of 515; 37 numbers in the screens' rules; the role figures current; the stand's 79 pages clean at 375 and 1440 with 694 of 694 names written on a page; the press areas as `D-278` measured.
+
+**Rejected.** Leaving them in `.playwright-mcp/`, ignored by git: a proof nobody can rerun after the next clone is a claim.

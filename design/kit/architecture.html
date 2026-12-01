@@ -12,7 +12,7 @@
 <!-- the stand: the project's panel palette, then the stand's own styles -->
 <link rel="stylesheet" href="../../_nav.css">
 <link rel="stylesheet" href="_page.css">
-<script>window.KIT_SECTIONS = [{ id: 'ladders', label: 'Two ladders' }, { id: 'roles', label: 'Roles and their names' }, { id: 'reads', label: 'What a component reads' }, { id: 'themes', label: 'The themes' }, { id: 'folders', label: 'Two folders' }, { id: 'states', label: 'States' }, { id: 'imports', label: 'Why @import by level' }, { id: 'five', label: 'Adding a component' }, { id: 'change', label: 'Where a change goes' }];</script>
+<script>window.KIT_SECTIONS = [{ id: 'ladders', label: 'Two ladders' }, { id: 'roles', label: 'Roles and their names' }, { id: 'reads', label: 'What a component reads' }, { id: 'themes', label: 'The themes' }, { id: 'folders', label: 'Two folders' }, { id: 'states', label: 'States' }, { id: 'imports', label: 'Why @import by level' }, { id: 'five', label: 'Adding a component' }, { id: 'change', label: 'Where a change goes' }, { id: 'checks', label: 'Checking the system' }];</script>
 <script src="_nav.js"></script>
 </head>
 <body class="kt">
@@ -145,6 +145,29 @@
     <tr><td><b>A form</b>: a variant, a part, a state</td><td>the component's file and its page</td><td>the component's page and <code>inventory.md</code></td></tr>
     <tr><td><b>A screen's markup</b></td><td>the screen, wearing the system's classes</td><td>a screen never holds a value of its own</td></tr>
   </tbody></table></div>
+</section>
+
+<section class="kt-sec" id="checks">
+  <h2>Checking the system</h2>
+  <p>The instruments stage 08 used to prove a change moved nothing it did not name, kept in <code>design/kit/tools/</code> so the next stage runs them as they were run. Each script says in its head what it reads, what it writes and what counted as clean at the close (D-279). They need Playwright and the local server on port 8765; what they write goes to <code>.playwright-mcp/tools-out/</code>, which git ignores.</p>
+  <div class="kt-tbl"><table style="min-width:640px"><thead><tr><th>Tool</th><th>What it proves</th><th>When to run it</th></tr></thead><tbody>
+    <tr><td><code>shoot-states.js</code></td><td>the state snapshots a component page cites, re-shot or compared byte for byte (<code>--check</code>)</td><td>after any change to a component or its page</td></tr>
+    <tr><td><code>snap-screens.js</code>, <code>snap-diff.py</code></td><td>the computed style of every element on the 51 states and the hub, before and after</td><td>around any change to <code>design/system/</code>: two records before, one after</td></tr>
+    <tr><td><code>proof-pairs.js</code></td><td>full-page pairs of the eight screens, the bands that moved</td><td>when the screens move as a whole; it made the pairs of the proof page</td></tr>
+    <tr><td><code>recount-roles.py</code></td><td>the readers of every role, written into its comment</td><td>after a change that moves a read</td></tr>
+    <tr><td><code>unread-tokens.py</code></td><td>the primitives no product file reads</td><td>before a stage closes</td></tr>
+    <tr><td><code>screen-numbers.py</code></td><td>the pixel numbers in the screens' own rules, beside the primitives of the same value</td><td>when a screen's block is touched</td></tr>
+    <tr><td><code>press-areas.js</code></td><td>how far a press lands on each small control at 360 with touch</td><td>after a change to a control's size or to the shell</td></tr>
+    <tr><td><code>stand-walk.js</code></td><td>the stand's pages at 375 and 1440: errors, sideways scroll, text under 11px or at a half pixel, every token named on a page</td><td>before a stand change is published</td></tr>
+  </tbody></table></div>
+  <p><b>What the instruments taught, so it is not learnt twice.</b></p>
+  <ul class="kt-list">
+    <li>A snapshot is compared by its bytes: a PNG optimiser over <code>screens/states/</code> makes every one drift.</li>
+    <li>A change to the stand's own type moves the captions above a snapshot by a fraction of a pixel; look before re-shooting.</li>
+    <li>A hover snapshot can drift once and not again; repeat the check before believing it.</li>
+    <li>A value equal to a primitive is not the same value unless the job is the same.</li>
+    <li>A text rewrite by pattern can cut a sentence inside a <code>&lt;code&gt;</code> span; count the tags before and after.</li>
+  </ul>
 </section>
 
 </div></main>

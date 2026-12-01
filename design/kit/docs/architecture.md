@@ -93,3 +93,21 @@ A card on the hub is not a sixth: the registry draws it.
 - **A form** (a variant, a part, a state): the component's file and its page.
 - **A screen's markup:** the screen, wearing the system's classes. A screen never holds a value of its own.
 - **A value a page hands the system:** only as data a component's page names (the Item card's tier from a rarity role, the Money strip's two plate colours, `D-278`), never a look of the screen's own.
+
+## Checking the system
+
+The instruments stage 08 used to prove a change moved nothing it did not name, kept in `design/kit/tools/` so the next stage runs them as they were run, never from memory. Each script says in its head what it reads, what it writes and what counted as clean at the close (`D-279`). They need Playwright and the local server on port 8765; what they write goes to `.playwright-mcp/tools-out/`, which git ignores.
+
+| Tool | What it proves | When to run it |
+|---|---|---|
+| `shoot-states.js <base> <component> [--check]` | the state snapshots a component page cites, re-shot or compared byte for byte | after any change to a component or its page; a drift is looked at before it is re-shot |
+| `snap-screens.js <tag>` and `snap-diff.py a b [noise]` | the computed style of every element on the 51 states and the hub, before and after | around any change to `design/system/`: two records before (the noise), one after |
+| `proof-pairs.js <before> <after>` | the full-page pairs of the eight screens, the bands that moved and how far | when the screens move as a whole; it made the pairs of `pixel-proof.html` |
+| `recount-roles.py [--write]` | the readers of every role, written into its comment | after a change that moves a read; a figure that counts the past is a defect (C1) |
+| `unread-tokens.py` | the primitives no product file reads | before a stage closes; a name it prints is deleted or kept by a decision (R3) |
+| `screen-numbers.py` | the pixel numbers in the screens' own rules, beside the primitives of the same value | when a screen's block is touched; a primitive is read only where its job is the same (Q1) |
+| `press-areas.js` | how far a press lands on each small control at 360 with touch | after a change to a control's size or to the shell |
+| `stand-walk.js` | the stand's 79 pages at 375 and 1440: errors, sideways scroll, text under 11px or at a half pixel, every token named on a page | before a stand change is published |
+
+**What the instruments taught, so it is not learnt twice.** A snapshot is compared by its bytes, so a PNG optimiser run over `screens/states/` makes every one drift; optimise only the images a page cites. A change to the stand's own type moves the captions above a snapshot by a fraction of a pixel and re-shoots it with nothing in the component changed; look at it before accepting. A hover snapshot can drift once and not again (the Money strip, the Switch): repeat the check before believing it. A value equal to a primitive is not the same value unless the job is the same. A text rewrite done by pattern can cut a sentence inside a `<code>` span: count the tags before and after.
+
