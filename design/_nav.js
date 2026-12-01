@@ -19,17 +19,11 @@
  *
  * Own namespace on purpose, DESIGN_NAV and dz-*: the root file owns NAV_* and nav-*.
  *
- * THE THEME SWITCH, stage 08 step 8 (D-275). Every screen in colour loads this file in its <head>, so the theme it was left in is set
- * before the first paint, as design/kit/_nav.js does for the stand: data-theme on <html>, dark the product's own (:root of
- * design/system/tokens.css), light the pair of D-258. The choice is one value in localStorage under the stand's key, so a theme picked
- * on the stand holds on the screens and back. The two presses stand above the list in the side panel (DESIGN_NAV.tools, drawn by
- * /_nav.js); the hub has nothing to theme and shows none.
+ * ONE THEME ON THE SCREENS, stage 08 step 8. The screens ship dark only (D-276, Q7: no light theme in the product, design
+ * principle 4). The light pair stays in design/system/tokens.css as the stress test and is switched on the stand alone
+ * (design/kit/_nav.js); the switch D-275 put on the screens left with D-277, and a light theme picked on the stand no longer
+ * reaches them.
  */
-(function () {
-  if (typeof document === 'undefined' || !document.documentElement) return;
-  try { if (localStorage.getItem('kit-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
-})();
-
 window.DESIGN_NAV = {
   screens: [
     { node: '1.0', name: 'Home', page: 'design/index.html',
@@ -168,28 +162,6 @@ window.DESIGN_NAV = {
     var best = null, top = -1;
     rows.forEach(function (r) { var f = fit(r); if (f > top) { top = f; best = r; } });
     return best === row;
-  };
-
-  // The theme switch above the side panel's list, D-275: Dark and Light, the one in force pressed. None on the hub.
-  D.tools = function () {
-    if (/\/design\/(overview\.html)?$/.test(location.pathname)) return null;
-    var root = document.documentElement, wrap = el('div', 'nav-theme');
-    wrap.setAttribute('role', 'group'); wrap.setAttribute('aria-label', 'Theme');
-    function paint() {
-      var t = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-      [].forEach.call(wrap.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-t') === t)); });
-    }
-    [['dark', 'Dark'], ['light', 'Light']].forEach(function (p) {
-      var b = el('button', null, p[1]); b.type = 'button'; b.setAttribute('data-t', p[0]);
-      b.addEventListener('click', function () {
-        if (p[0] === 'light') root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
-        try { localStorage.setItem('kit-theme', p[0]); } catch (e) {}
-        paint();
-      });
-      wrap.appendChild(b);
-    });
-    paint();
-    return wrap;
   };
 
   // ---- the hub, design/overview.html ----

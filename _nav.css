@@ -123,13 +123,6 @@ a.nav-sibling:hover { opacity: 1; background: rgba(255, 255, 255, 0.05); }
 .nav-sibling-l { flex: 1 1 auto; min-width: 0; font-size: 12.5px; line-height: 1.35; }
 .nav-siblings > .nav-sections { padding-left: 37px; margin: 0 0 5px; }
 
-/* The theme switch a hub may put above its list (design/_nav.js puts it on every screen in colour, stage 08 step 8, D-275):
-   two presses, the one in force filled; the stand panel's .kp-theme in the panel's own variables */
-.nav-theme { display: flex; gap: 4px; margin: 2px 0 8px; padding: 3px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); }
-.nav-theme button { flex: 1; min-height: 30px; padding: 0 8px; border: 0; border-radius: 6px; font: inherit; font-size: 12px; color: var(--nav-fg); opacity: 0.75; background: none; cursor: pointer; }
-.nav-theme button[aria-pressed="true"] { color: var(--nav-bg); opacity: 1; background: var(--nav-fg); font-weight: 700; }
-.nav-theme button:focus-visible { outline: 2px solid var(--nav-active); outline-offset: 2px; }
-
 /* From 900px the panel can be put away with a grip on its seam, founder of 1 November 2026. Hidden, it slides out and --nav-w
    drops to 0, so every page that keeps clear of the panel by var(--nav-w) takes the width; the grip stays at the edge as a tab. */
 #sidebar { transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1); }

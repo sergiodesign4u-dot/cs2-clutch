@@ -8161,3 +8161,13 @@ Dark does not move. The other primitives these two components read directly wait
 **Measured.** Dark: every element's computed style on the 51 states and the hub at 1440 and 360 against the walk before `D-275`, no cell differs on a screen. Light: failing only in light from 267 runs in 10 places to 64 in 7, none arriving; L1 to L5 gone; left the run cards behind the case's picture (withdrawn) and four near misses at 4.0 to 4.4:1. Stand snapshots: 252 checked; the Feed tile's four light ones shot again, two others drift between runs with no change to their files (the Money strip's hover, the Switch's focus). Codex, read only: none found.
 
 **Rejected.** A component token for the Feed tile's wash, as recommended: the wash is not under the name. Keeping the Before you open plate navy with an on-plate link: the founder took the recommendation, a card that turns.
+
+## D-277. The theme switch leaves the screens
+
+**Date:** 2026-12-01. **Stage:** 08, step 8. **Founder:** "го" (go), after the report on `D-276` said the switch leaves next.
+
+**Done.** As `D-271` Q7 fixed what a no removes, only the switch on the screens: in `design/_nav.js` the head script that applied the stand's key (`kit-theme`) and `DESIGN_NAV.tools()`, in `/_nav.js` the `tools` hook that drew it over the list, in `/_nav.css` the `.nav-theme` rules. The `[data-theme="light"]` blocks of `tokens.css`, the contrast pairs, both themes on `color.html` and the stand's own switch stay, as the proof of the architecture. `design/_nav.js` stays in the screens' `<head>`: it holds the registry and moving it back would touch 44 files for nothing.
+
+**Measured.** With `kit-theme` set to light in storage, Home, the case screen, Provably fair and the hub at 1440 and 360 open with no `data-theme`, the page ground `rgb(6, 10, 30)`, no switch in the panel, 60 rows in the list, no error, no sideways scroll; the stand at the same moment opens light.
+
+**Rejected.** Keeping the hook in `/_nav.js` for a later tool: a hook nothing uses is dead code.
