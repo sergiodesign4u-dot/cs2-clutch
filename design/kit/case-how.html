@@ -111,7 +111,7 @@
     &lt;div class="case-how__got"&gt;&lt;span class="case-how__art"&gt;...&lt;/span&gt;&lt;span class="case-how__gn"&gt;&lt;b&gt;AK-47 Redline&lt;/b&gt;&lt;span&gt;1 to 640&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;&lt;/div&gt;
 &lt;/section&gt;</pre>
-  <p>Stands on: <a href="../case.html">the case screen</a>, <a href="../fair.html">Provably fair</a>, and the case shown in <a href="../deposit-dialog.html">Deposit</a> and <a href="../signin-dialog.html">Sign in</a>. Until step 8 those screens still read <code>kit.css</code>, where the block is the one-off <code>.how</code> with <code>.ruler</code>; step 6 moves their markup onto this file's names by the rename map (row 5), and <code>motion.js</code> then reads <code>.case-how__ruler</code>.</p>
+  <p>Stands on: <a href="../case.html">the case screen</a>, <a href="../fair.html">Provably fair</a>, and the case shown in <a href="../deposit-dialog.html">Deposit</a> and <a href="../signin-dialog.html">Sign in</a>. Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>.</p>
 </section>
 <script>
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.firstElementChild.getBoundingClientRect(), t = b.nextElementSibling; if (t) t.textContent = b.dataset.label + ': ' + Math.round(r.width) + ' x ' + Math.round(r.height); });

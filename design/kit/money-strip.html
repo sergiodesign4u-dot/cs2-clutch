@@ -116,7 +116,7 @@ node design/kit/tools/shoot-states.js http://localhost:8765/ money-strip --check
     &lt;div class="money-strip__p money-strip__p--rtp"&gt;&lt;span class="money-strip__k"&gt;Tested RTP, Ironbound&lt;/span&gt;&lt;span class="money-strip__v"&gt;94.2&lt;small&gt; %&lt;/small&gt;&lt;/span&gt;&lt;span class="money-strip__say"&gt;In coins at our values.&lt;/span&gt;&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;&lt;p class="note note--l money-strip__note"&gt;Buying an item outright is cheaper on average than opening for it.&lt;/p&gt;&lt;/section&gt;</pre>
-  <p>Stands on: <a href="../index.html">Home</a> (Before you spend), <a href="../case.html">the case screen</a> (What this case pays), and, as the case's block shown in their dialogs, <a href="../deposit.html">Deposit</a> and <a href="../signin.html">Sign in</a>. Until step 8 those screens still read <code>kit.css</code>, where the block is the one-off <code>.spend</code>; step 6 moves their markup onto this file's forms by the rename map (rows 3 and 26).</p>
+  <p>Stands on: <a href="../index.html">Home</a> (Before you spend), <a href="../case.html">the case screen</a> (What this case pays), and, as the case's block shown in their dialogs, <a href="../deposit.html">Deposit</a> and <a href="../signin.html">Sign in</a>. Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>.</p>
 </section>
 <script>
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.firstElementChild.getBoundingClientRect(), t = b.nextElementSibling; if (t) t.textContent = b.dataset.label + ': ' + Math.round(r.width) + ' x ' + Math.round(r.height); });

@@ -100,7 +100,7 @@
     &lt;div class="empty__acts"&gt;&lt;a class="button button--primary button--m" href="..."&gt;See the cases&lt;/a&gt;&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</pre>
-  <p>Stands on: <a href="../catalogue.html">the catalogue</a> (nothing matches, shown by <a href="../catalogue-empty.html">its empty state</a>) and <a href="../account.html">My items</a> (<a href="../account-empty.html">empty</a>). Until step 8 those screens still read <code>kit.css</code>; step 6 moves their markup onto this file's forms by the rename map.</p>
+  <p>Stands on: <a href="../catalogue.html">the catalogue</a> (nothing matches, shown by <a href="../catalogue-empty.html">its empty state</a>) and <a href="../account.html">My items</a> (<a href="../account-empty.html">empty</a>). Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>.</p>
 </section>
 <script>
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.firstElementChild.getBoundingClientRect(), t = b.nextElementSibling; if (t) t.textContent = Math.round(r.width) + ' x ' + Math.round(r.height); });

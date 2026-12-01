@@ -93,7 +93,7 @@
   &lt;p class="note"&gt;Not there after 2 minutes? &lt;a class="link" href="..."&gt;Support&lt;/a&gt; answers within 72 hours.&lt;/p&gt;
   &lt;div class="payment-record__acts"&gt;&lt;a class="button button--ghost button--m" href="..."&gt;Cases&lt;/a&gt;&lt;/div&gt;
 &lt;/section&gt;</pre>
-  <p>Stands on: <a href="../deposit.html">Deposit</a>, in its paid state (<a href="../deposit-crediting.html">crediting</a>). Until step 8 that screen still reads <code>kit.css</code>, where the block is the one-off <code>.record</code>; step 6 moves its markup onto this file's forms by the rename map (rows 3 and 24).</p>
+  <p>Stands on: <a href="../deposit.html">Deposit</a>, in its paid state (<a href="../deposit-crediting.html">crediting</a>). Since step 8 (<code>D-274</code>) that screen reads this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>.</p>
 </section>
 <script>
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.firstElementChild.getBoundingClientRect(), p = b.querySelector('.payment-record__lines').getBoundingClientRect(), t = b.nextElementSibling; if (t) t.textContent = 'record ' + Math.round(r.width) + ' x ' + Math.round(r.height) + ', plate ' + Math.round(p.width) + ' wide'; });

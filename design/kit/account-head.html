@@ -120,7 +120,7 @@ node design/kit/tools/shoot-states.js http://localhost:8765/ account-head --chec
   &lt;/div&gt;
   &lt;nav class="tabs tabs--plate" aria-label="Account"&gt;...&lt;/nav&gt;
 &lt;/div&gt;</pre>
-  <p>Stands on: <a href="../account.html">My items</a>, <a href="../account-empty.html">My items, nothing held</a>, <a href="../account-degraded.html">My items, values not readable</a>. Until step 8 those screens still read <code>kit.css</code>.</p>
+  <p>Stands on: <a href="../account.html">My items</a>, <a href="../account-empty.html">My items, nothing held</a>, <a href="../account-degraded.html">My items, values not readable</a> and <a href="../cashout-dialog.html">My items behind the cash out dialog</a>. Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>.</p>
 </section>
 <script>
 /* the skin's picture as an absolute address, as items.js writes it: a url() in a custom property resolves where the stylesheet reads it */

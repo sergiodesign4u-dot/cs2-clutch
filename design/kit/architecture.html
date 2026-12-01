@@ -12,7 +12,7 @@
 <!-- the stand: the project's panel palette, then the stand's own styles -->
 <link rel="stylesheet" href="../../_nav.css">
 <link rel="stylesheet" href="_page.css">
-<script>window.KIT_SECTIONS = [{ id: 'ladders', label: 'Two ladders' }, { id: 'roles', label: 'Roles and their names' }, { id: 'reads', label: 'What a component reads' }, { id: 'themes', label: 'The themes' }, { id: 'folders', label: 'Two folders' }, { id: 'imports', label: 'Why @import by level' }, { id: 'five', label: 'Adding a component' }, { id: 'change', label: 'Where a change goes' }];</script>
+<script>window.KIT_SECTIONS = [{ id: 'ladders', label: 'Two ladders' }, { id: 'roles', label: 'Roles and their names' }, { id: 'reads', label: 'What a component reads' }, { id: 'themes', label: 'The themes' }, { id: 'folders', label: 'Two folders' }, { id: 'states', label: 'States' }, { id: 'imports', label: 'Why @import by level' }, { id: 'five', label: 'Adding a component' }, { id: 'change', label: 'Where a change goes' }];</script>
 <script src="_nav.js"></script>
 </head>
 <body class="kt">
@@ -88,7 +88,7 @@
 
 <section class="kt-sec" id="themes">
   <h2>The themes</h2>
-  <p>The product is dark from its first day (design principle 4, D-258). <code>:root</code> holds the dark roles and <code>[data-theme="dark"]</code> repeats them, so a part of a page can stay dark inside a light one. <code>[data-theme="light"]</code> overrides the semantic level only, never a primitive. Every role has its pair, and a pair is not a mirror: contrast is measured against the opposite ground, so the light theme takes another step of a colour, or a new value named "variable, value, why" in <code>tokens-audit.md</code>.</p>
+  <p>The product is dark from its first day (design principle 4, D-258) and ships dark only (D-276, Q7): the light pair is the system's stress test, kept so that a role doing two jobs shows, switched on the stand alone; the screens carry no switch since D-277. <code>:root</code> holds the dark roles and <code>[data-theme="dark"]</code> repeats them, so a part of a page can stay dark inside a light one. <code>[data-theme="light"]</code> overrides the semantic level only, never a primitive. Every role has its pair, and a pair is not a mirror: contrast is measured against the opposite ground, so the light theme takes another step of a colour, or a new value named "variable, value, why" in <code>tokens-audit.md</code>.</p>
 </section>
 
 <section class="kt-sec" id="folders">
@@ -96,13 +96,23 @@
   <div class="ar-folders">
     <div class="kt-panel"><h3><code>design/system/</code>: what the product loads</h3><p class="kt-note">A package that can be lifted out whole.</p><ul>
       <li><code>tokens.css</code>: primitive, semantic, the light pair</li><li><code>base.css</code>: the reset, the page's type and ground</li><li><code>art.css</code>: the pictures</li>
-      <li><code>index.css</code>, from step 5: tokens, base, art, then <code>@import</code> by level, then layout, then the screens</li><li><code>layout.css</code>: the shell's layout and the screen's column, after the components (step 6, D-269)</li><li><code>components/</code>: one file per component</li><li><code>screens/</code>: a screen's own blocks and their placing, one file per screen (D-259; written at step 6)</li></ul></div>
+      <li><code>index.css</code>, from step 5: tokens, base, art, then <code>@import</code> by level, then layout, then the screens</li><li><code>layout.css</code>: the shell's layout and the screen's column, after the components (step 6, D-269)</li><li><code>js/</code> and <code>marks/</code>: the product's scripts and marks, moved in at step 8 (D-274)</li><li><code>components/</code>: one file per component</li><li><code>screens/</code>: a screen's own blocks and their placing, one file per screen (D-259; written at step 6)</li></ul></div>
     <div class="kt-panel"><h3><code>design/kit/</code>: what shows the system to a person</h3><p class="kt-note">Never loaded by a screen.</p><ul>
       <li><code>_nav.js</code>: the one registry of the stand, panel and cards; <code>_page.css</code>: the stand's styles; <code>_tokens.js</code>: reads tokens.css for these pages</li>
       <li><code>overview.html</code>: the hub</li><li>a page per foundation and, from step 5, per component</li>
-      <li><code>docs/</code>: the audit, the census, the architecture; the inventory stays at <code>design/kit/inventory.md</code> (D-258)</li></ul></div>
+      <li><code>pixel-proof.html</code>: the proof of stage 08, in its own group, Check, after the levels</li><li><code>docs/</code>: the audit, the census, the critique log, the backlog, the architecture; the inventory stays at <code>design/kit/inventory.md</code> (D-258)</li></ul></div>
   </div>
-  <p>A product class in the stand, or a stand style in a component's file, is a defect.</p>
+  <p>A product class in the stand, or a stand style in a component's file, is a defect. Stage 07's flat kit stays frozen at <code>design/v4/kit.css</code> (D-275, Q12); no screen links it.</p>
+</section>
+
+<section class="kt-sec" id="states">
+  <h2>States</h2>
+  <ul class="kt-list">
+    <li><b>Drawn by the component that has it.</b> Never added to one that has none, never faked with a class the product does not wear. The ring is <code>:focus-visible</code>, never <code>:focus</code>.</li>
+    <li><b>Hover sits under <code>@media (hover: hover)</code>.</b> A touch screen opens what hover opens by focus or by the choice itself: the Item card's acts open with the tick.</li>
+    <li><b>Shown in both themes.</b> Rest live, the other states as snapshots, re-shot by <code>design/kit/tools/shoot-states.js</code> and checked byte for byte with <code>--check</code>.</li>
+    <li><b>A press area is drawn by nothing.</b> Where a control is drawn smaller than its press, a centred <code>::before</code> of at least <code>--size-tap</code>, 44px, is the press and nothing visible moves; a small control inside content keeps at least 32px. Two controls stacked closer than that part their presses at the middle of their gap (D-144, D-278).</li>
+  </ul>
 </section>
 
 <section class="kt-sec" id="imports">

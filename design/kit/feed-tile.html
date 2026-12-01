@@ -133,7 +133,7 @@ node design/kit/tools/shoot-states.js http://localhost:8765/ feed-tile --check  
   &lt;/div&gt;
   &lt;span class="icon icon--box feed-tile__mode" aria-label="Case opening"&gt;&lt;/span&gt;
 &lt;/div&gt;</pre>
-  <p>Stands on: <a href="../index.html">Home</a>, <a href="../case.html">the case screen</a>, <a href="../catalogue.html">the catalogue</a>, <a href="../deposit.html">Deposit</a>, <a href="../account.html">My items</a>, <a href="../fair.html">Provably fair</a>, <a href="../signin.html">Sign in</a>, inside the ticker's <code>.ticker__i</code>. Until step 8 those screens still read <code>kit.css</code>; step 6 moves their markup onto this file's forms by the rename map (D-264 Q5: a bot's disc is <code>.avatar--bot</code>). The ticker, which places the tiles and writes <code>.ticker__i .feed-tile</code>, is an organism of round 3.</p>
+  <p>Stands on: <a href="../index.html">Home</a>, <a href="../case.html">the case screen</a>, <a href="../catalogue.html">the catalogue</a>, <a href="../deposit.html">Deposit</a>, <a href="../account.html">My items</a>, <a href="../fair.html">Provably fair</a>, <a href="../signin.html">Sign in</a>, inside the ticker's <code>.ticker__i</code>. Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>. The ticker, which places the tiles and writes <code>.ticker__i .feed-tile</code>, is an organism of round 3.</p>
 </section>
 <script>
 window.KIT_SHOTS = [

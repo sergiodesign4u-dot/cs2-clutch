@@ -298,3 +298,61 @@ The founder answered "как рекомендуешь" (as you recommend) to the
 | C13 (Q2) | fixed, but the header figures | 44 by 44 on the burger, Deposit, the footer's links, the Favourite and the language trigger; the two stacked figures 37 and 27, named as not met | the same |
 | C14 (Q3) | fixed | the Key-value line's key at 11px in every form, the Drop card's key snug so its line keeps one row | before and after shots on the hub; computed style: no case page grew |
 | Dry run | fixed | rows 6 to 10 of `backlog.md` | |
+
+### The second pass, after the fixes (1 Dec 2026)
+
+The taxonomy again on the touched files, Codex read only on the diff (`D-278`), and the living documents brought to the system at the close.
+
+| # | Class | What | Found by | Status |
+|---|---|---|---|---|
+| R1 | Usage against reality | 40 places where a component's screens or counts disagreed with the 51 states measured: 12 records of `design/kit/_nav.js`, 7 pages' "Stands on", 14 cells of `inventory.md` (the Checkbox on Sign in, the Recent drops on 9 states, not 4; counts given "of 45 pages" now "of 51 states"; three components that wait for stage 12 now say so with their grey pages) | a subagent on the computed snapshot, its diff read by Claude | fixed |
+| R2 | Page says what the file does not | 61 component pages said "Until step 8 those screens still read `kit.css`"; nine of the first rewrites cut a sentence inside a code span and were repaired; one comment in `design/system/js/kit.js` | the subagent, verified by Claude | fixed |
+| R3 | Primitive with no reader | 21 primitives that no product file reads (no rule, no screen, no script): ten were step 1's orphans, kept; the rest lost their reader at step 6 or 7; only `kit.html`, the foundation pages and `design/archive/` name them | Claude, by script | asked: Q4 of the close |
+| R4 | Coverage | every name of `tokens.css` shown on a stand page: 715 of 715 (674 by their name, the 41 icons by theirs on `icons.html`) | Claude | clean |
+
+## Stage 08: the stage contract, as a checklist
+
+The third instrument, separate from the defect tables: every line of the pack's "Input and output", its gates and its "Done when" (`AI Design Workflow/08 - Tokens Components.md`), answered done, not done, or skipped on purpose with the reason. Read on 1 December 2026, at the close.
+
+| # | Line of the contract | Answer | Where it stands, or why not |
+|---|---|---|---|
+| 1 | Input gate: the root `/_nav.js` holds the Design System group with its four children and their pages | done | step 1, `D-258`; the group carries `wip`, which stage 11 takes off |
+| 2 | Output: `design/system/` two levels with state tokens in both themes, read by stage 09 with nothing to move | done, with a named difference | three levels since `D-263`: 536 primitives, 132 roles, 47 component tokens, each role and token in both themes. The pack's "two, not three" lost to the Button's eight tokens, a founder decision |
+| 3 | Output: component pages with five blocks | done | 71 pages in the fixed order (step 9, page format) |
+| 4 | Output: `census.md` with both measures | done | step 1 and step 6 |
+| 5 | Output: `inventory.md` with the rename map | done | 30 rows, executed at `D-274`, marked so at step 9 |
+| 6 | Output: `backlog.md` | done | 10 rows; 6 to 10 from the dry run |
+| 7 | Output: the stand, foundations, a page per component, the hub | done | 79 pages in the registry, plus `kit.html` and `shell.html` |
+| 8 | Output: the theme switch in `design/_nav.js` and `design/kit/_nav.js` | skipped on purpose | the founder's "no" to a light product (`D-276` Q7) removed the screens' switch (`D-277`), as the pack says a "no" does; the stand's switch stays |
+| 9 | `tokens-audit.md`: usage, four kinds of finding, candidates, the split, the three named lists | done | the numbers' "after" are on `pixel-proof.html`, "Token audit in numbers" |
+| 10 | `census.md`: both measures from computed style, drift, one job several forms, controls without a form closed or deferred | done | 11 controls: 1 withdrawn, 6 closed, 4 in the backlog |
+| 11 | Consolidation: a row per component, the variants as axes, the rename map, the counts before and after | done | 67 to 71, 72 on paper |
+| 12 | `tokens.css`: primitive and semantic, every role and state token paired, the pair not a mirror, no new value, names from the audit | done, with named differences | the pair is `[data-theme="light"]`, since the second theme is light (`D-258`); new values exist for the light theme, each named in `tokens-audit.md`, "The light theme's values" |
+| 13 | Components in files with `base.css` and `index.css`; colour only through roles, geometry from primitives; no hex, pixel or font name in a class | done, with a named exception | no hex and no such pixel in a component; a colour read by one block stays that block's primitive (`D-278`); the screens' blocks keep 36 named numbers of their own geometry |
+| 14 | Order by level in four places, the same | done | `@import`, the registry's groups, the inventory's groups (C8 fixed), the rounds |
+| 15 | Clean folders: no stand file or html in `design/system/`, no product CSS in `design/kit/` | done | 0 html under `design/system/` |
+| 16 | Foundations accepted before the components, every founder edit a row in "Review of the foundations" | done | step 4, `D-262` |
+| 17 | Every component page: five blocks in order, read from the render | done | step 9, page format, 71 of 71 |
+| 18 | No state added or faked, `:focus-visible`, snapshots re-shot after the last change | done | 252 of 252 match after step 9's re-shoot |
+| 19 | Every component has its five things | done | 71 each (Codex, step 9) |
+| 20 | Reconciliation with the product by three lists, two counts per unworn class | done | step 6, `D-269` |
+| 21 | `backlog.md` started | done | step 6 |
+| 22 | Coverage: no token and no class of `base.css` unseen on a page; no icon outside `icons.html` | done | R4 above, 715 of 715 |
+| 23 | The component list not cut: everything in the inventory has a file and a page | done, with one deferral | 71 built; the File picker in the backlog with its anatomy |
+| 24 | The hub: panel, cards with live minis, Inventory; no stand page renders the roadmap | done | `design/kit/overview.html` |
+| 25 | The second theme stress-tested twice, escapees named with why step 5 missed them, every pair AA in `tokens.css`, `DESIGN.md` and `color.html` | done, with a named exception | steps 7 and 8; the two dark rarity steps the founder kept (`D-262` Q3) stay under 3:1 |
+| 26 | The decision on the second theme, and what a "no" does | done | `D-276` Q7, `D-277` |
+| 27 | The pixel proof of step 8, whole and explained | done | `D-274`; `pixel-proof.html` |
+| 28 | `kit.css` deleted, no link left | skipped on purpose | frozen at `design/v4/kit.css` (`D-275` Q12): the three v4 labs still link it; no screen does |
+| 29 | `kit.html` frozen, `shell.html` the same as the header and bottom bar pages | done | `D-268`; `kit.html` lost one tile at step 9 with `--color-refuse` |
+| 30 | `@import` chain checked locally, stand isolated | done | every load of step 9 on the local server, no failed request |
+| 31 | The coverage map on `design/overview.html` shows the grey screens | done | the hub's "Coverage": the screens with a coloured copy lit, every other one marked "grey, waits for stage 12" |
+| 32 | The dry run | done | 4 pages, 38 uses, 5 new holes |
+| 33 | `wireframes/` unchanged | done | its last commit is `b737419`, before stage 08 |
+| 34 | `pixel-proof.html` built and registered as its own group | done | group "Check" after the levels |
+| 35 | `/impeccable audit` run, verified, fixed, the taxonomy run again on touched files | done | step 9 and the second pass above |
+| 36 | The close by the ritual: `architecture.md` and `DESIGN.md` updated, `CLAUDE.md` "Tokens" replaced, budget counted, status Done | not done yet | `architecture.md`, its page and `DESIGN.md` updated; the `CLAUDE.md` table and the status wait for the founder's go |
+| 37 | `design/system/CLAUDE.md`, ten lines or fewer | not done yet | drafted, waits for the same go |
+| 38 | This checklist, separate from the defect tables | done | this table |
+
+**Not all green, on purpose.** 38 lines: 29 done; 5 done with a named difference, exception or deferral (2, 12, 13, 23, 25); 2 skipped by a founder decision (8, 28); 2 waiting for the close's go (36, 37).

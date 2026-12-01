@@ -41,8 +41,8 @@
   function settle() { rail.classList.remove('is-open', 'is-overlay'); menu.setAttribute('aria-expanded', 'false'); setRail(wide.matches && !compact()); }
   if (rail) { settle(); wide.addEventListener('change', settle); }
 
-  /* the account menu answers under its old name and its own (.account-menu, rename map row 2, D-269): the screens wear .popover--account until
-     their markup moves at step 8, the showcase's shell already wears .account-menu */
+  /* the account menu answers under its own name (.account-menu, rename map row 2, D-269); the screens wear it since their markup moved at
+     step 8 (D-274), and no coloured screen wears .popover--account any more */
   function closePops(keep) { d.querySelectorAll('.popover__trigger[aria-expanded="true"], .account-menu__trigger[aria-expanded="true"]').forEach(function (t) { if (t !== keep) t.setAttribute('aria-expanded', 'false'); }); }
   /* the Select menu (.popover--select, D-238): an option is the choice, shown on the trigger with its flag; the list closes, the keyboard goes
      back to the trigger and the page hears "pick" with the value and its place in the list */

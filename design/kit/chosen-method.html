@@ -96,7 +96,7 @@
   &lt;span class="chosen__mark"&gt;&lt;img src="marks/bitcoin.svg" alt="" width="60" height="40"&gt;&lt;/span&gt;
   &lt;div class="chosen__t"&gt;&lt;span class="chosen__k"&gt;Crypto&lt;/span&gt;&lt;h3 class="chosen__v"&gt;Bitcoin&lt;/h3&gt;&lt;/div&gt;
 &lt;/div&gt;</pre>
-  <p>Stands on: <a href="../deposit-dialog.html">Deposit, the Add funds dialog</a> and the route pages: <a href="../deposit-crypto.html">crypto</a>, <a href="../deposit-card.html">card</a>, <a href="../deposit-giftcards.html">gift cards</a>, <a href="../deposit-skins.html">skins</a>. Until step 8 those screens still read <code>kit.css</code>; step 6 moves their markup onto this file's forms by the rename map.</p>
+  <p>Stands on: <a href="../deposit-dialog.html">Deposit, the Add funds dialog</a> and the route pages: <a href="../deposit-crypto.html">crypto</a>, <a href="../deposit-card.html">card</a>, <a href="../deposit-giftcards.html">gift cards</a>, <a href="../deposit-skins.html">skins</a>. Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>.</p>
 </section>
 <script>
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.getBoundingClientRect(); var d = b.closest('.cell').querySelector('.cp-dim'); d.textContent = Math.round(r.width) + ' x ' + Math.round(r.height); });

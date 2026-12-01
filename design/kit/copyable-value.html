@@ -116,7 +116,7 @@
   &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class="copy-value copy-value--on-plate"&gt;&lt;span class="copy-value__k"&gt;Server seed hash, published before the round&lt;/span&gt;&lt;div class="copy-value__row"&gt;&lt;code class="copy-value__v"&gt;4f2a91c7&hellip;&lt;/code&gt;&lt;button class="button button--ghost button--s" type="button"&gt;Copy&lt;/button&gt;&lt;/div&gt;&lt;span class="copy-value__said" role="status" aria-live="polite"&gt;&lt;/span&gt;&lt;/div&gt;</pre>
-  <p>Stands on: <a href="../deposit-crypto.html">Deposit, the crypto address</a>, <a href="../case.html">the case screen</a> (the server seed hash under the open act), <a href="../fair.html">Provably fair</a> and <a href="../signin-steam-refused.html">Sign in, when Steam refused</a> (the reference). Until step 8 those screens still read <code>kit.css</code>; step 6 moves their markup onto this file's forms by the rename map.</p>
+  <p>Stands on: <a href="../deposit-crypto.html">Deposit, the crypto address</a>, <a href="../case.html">the case screen</a> (the server seed hash under the open act), <a href="../fair.html">Provably fair</a> and <a href="../signin-steam-refused.html">Sign in, when Steam refused</a> (the reference). Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>.</p>
 </section>
 <script>
 document.querySelectorAll('.copy-value__qr[data-dim]').forEach(function (q) { var d = q.closest('.cell').querySelector('.cp-dim'); if (d) d.textContent = 'QR: ' + Math.round(q.getBoundingClientRect().width) + ' x ' + Math.round(q.getBoundingClientRect().height); });

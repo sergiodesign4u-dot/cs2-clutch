@@ -163,7 +163,7 @@ node design/kit/tools/shoot-states.js http://localhost:8765/ icon --check   # st
   <pre>&lt;i class="icon icon--search" aria-hidden="true"&gt;&lt;/i&gt;
 &lt;i class="icon icon--coin" aria-hidden="true"&gt;&lt;/i&gt;
 &lt;a class="rail__item has-story" href="..."&gt;&lt;i class="icon icon--box" aria-hidden="true"&gt;&lt;/i&gt;Cases&lt;/a&gt;   &lt;!-- motion.js redraws the glyph as .icon.is-story --&gt;</pre>
-  <p>Stands on: <a href="../index.html">Home</a>, <a href="../case.html">the case screen</a>, <a href="../catalogue.html">the catalogue</a>, <a href="../deposit.html">Deposit</a>, <a href="../account.html">My items</a>, <a href="../fair.html">Provably fair</a>, <a href="../responsible.html">Responsible play</a>, <a href="../signin.html">Sign in</a>. Until step 8 those screens still read <code>kit.css</code>; step 6 moves their markup onto this file's forms by the rename map. The Button's page still draws its glyphs with the stand's own helper, which the same step switches to this atom.</p>
+  <p>Stands on: <a href="../index.html">Home</a>, <a href="../case.html">the case screen</a>, <a href="../catalogue.html">the catalogue</a>, <a href="../deposit.html">Deposit</a>, <a href="../account.html">My items</a>, <a href="../fair.html">Provably fair</a>, <a href="../responsible.html">Responsible play</a>, <a href="../signin.html">Sign in</a>. Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>. The Button's page still draws its glyphs with the stand's own helper, which the same step switches to this atom.</p>
 </section>
 <script>
 window.KIT_SHOTS = [

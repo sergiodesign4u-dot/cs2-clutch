@@ -110,7 +110,7 @@
 &lt;div class="kv kv--total kv--money"&gt;&lt;span class="kv__k"&gt;You receive&lt;/span&gt;&lt;span class="kv__v"&gt;85.05 coins&lt;/span&gt;&lt;/div&gt;
 &lt;div class="kv kv--fact"&gt;&lt;span class="kv__k"&gt;Tickets&lt;/span&gt;&lt;span class="kv__v"&gt;1 to 640&lt;/span&gt;&lt;/div&gt;
 &lt;div class="kv kv--on-plate"&gt;&lt;span class="kv__k"&gt;Nonce&lt;/span&gt;&lt;span class="kv__v"&gt;41 207&lt;/span&gt;&lt;/div&gt;</pre>
-  <p>Stands on six of the coloured screens: <a href="../case.html">the case screen</a>, <a href="../deposit.html">Deposit</a>, <a href="../account.html">My items</a>, <a href="../fair.html">Provably fair</a>, <a href="../responsible.html">Responsible play</a>, <a href="../signin.html">Sign in</a>. Until step 8 those screens still read <code>kit.css</code>; step 6 moves their markup onto this file's forms by the rename map.</p>
+  <p>Stands on six of the coloured screens: <a href="../case.html">the case screen</a>, <a href="../deposit.html">Deposit</a>, <a href="../account.html">My items</a>, <a href="../fair.html">Provably fair</a>, <a href="../responsible.html">Responsible play</a>, <a href="../signin.html">Sign in</a>. Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>.</p>
 </section>
 <script>
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.getBoundingClientRect(), v = b.querySelector('.fig__v') || b, c = getComputedStyle(v), t = b.nextElementSibling; if (t) t.textContent = (b.dataset.dim === 'font' ? Math.round(parseFloat(c.fontSize)) + 'px value, ' : '') + Math.round(r.width) + ' x ' + Math.round(r.height); });

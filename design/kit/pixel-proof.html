@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS2 Clutch - Design system, the proof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
+<!-- the system through its one entry point, as a screen links it -->
+<link rel="stylesheet" href="../system/index.css">
+<!-- the stand: the project's panel palette, then the stand's own styles -->
+<link rel="stylesheet" href="../../_nav.css">
+<link rel="stylesheet" href="_page.css">
+<script>window.KIT_SECTIONS = [{ id: 'pairs', label: 'Before and after' }, { id: 'critique', label: 'Critique by class' }, { id: 'audit', label: 'Token audit in numbers' }, { id: 'consolidation', label: 'Consolidation' }, { id: 'census', label: 'Census of forms' }, { id: 'theme', label: 'The theme' }, { id: 'dryrun', label: 'The dry run' }, { id: 'contract', label: 'The stage contract' }, { id: 'open', label: 'Open at the close' }];</script>
+<script src="_nav.js"></script>
+</head>
+<body class="kt">
+<main class="kt-main"><div class="kt-wrap">
+
+<style>
+  .pp-pairs { display: grid; gap: 32px; }
+  .pp-pair { margin: 0; display: grid; gap: 10px; }
+  .pp-pair h3 { margin: 0; }
+  .pp-row { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 899px) { .pp-row { grid-template-columns: minmax(0, 1fr); } }
+  .pp-shot { margin: 0; display: grid; gap: 6px; }
+  .pp-shot img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: var(--line-edge); }
+  .pp-shot--s img { max-width: 480px; }
+  .pp-why { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; }
+  .pp-key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: #ff3b6b; vertical-align: -1px; }
+</style>
+<header class="kt-head">
+  <span class="kt-eyebrow">The check &middot; evidence about the system, not a part of it</span>
+  <h1>The proof</h1>
+  <p class="kt-lead">This page collects what stage 08 changed on the screens and why:</p>
+  <ul class="kt-list">
+    <li>every screen of the sample before the move onto the system and after it, each difference with the row that explains it;</li>
+    <li>the critique by class, with who found what;</li>
+    <li>the audit, the consolidation and the census in numbers;</li>
+    <li>the theme and the dry run on the grey.</li>
+  </ul>
+  <p class="kt-lead">Built at step 9, 1 December 2026. The full logs are <code>design/kit/docs/tokens-audit.md</code>, <code>census.md</code> and <code>critique.md</code>.</p>
+</header>
+
+<section class="kt-sec" id="pairs">
+  <h2>Before and after, every screen of the sample</h2>
+  <p><b>Before</b> is the commit before <code>D-274</code> (<code>49ea41c</code>), when the 44 coloured screens still linked <code>design/kit/kit.css</code>. <b>After</b> is today, on <code>design/system/index.css</code>, with everything stage 08 decided since (<code>D-275</code> to <code>D-278</code>).</p>
+  <p>Each screen is shot in its first state in <code>design/_nav.js</code>: full page, dark theme, reduced motion, the clock and the randomness fixed, at 1440 and in a 375 window (measured 360). The shots are scaled down. A <span class="pp-key"></span> mark in the gutter shows a band of rows where a pixel moved by more than 8 levels in one channel. Fainter changes, 3 to 8 levels, are counted under each pair.</p>
+  <p class="kt-note">The other 43 states have no shots here. They were compared element by element by computed style, first at <code>D-274</code> (104 loads) and again at <code>D-278</code>, and every difference has its row in <code>tokens-audit.md</code>, "The pixel proof (step 8)". So they count as compared, not as unchecked.</p>
+  <div class="pp-pairs">
+
+    <figure class="pp-pair" id="pp-home">
+      <h3>Home</h3>
+      <div class="pp-row">
+        <figure class="pp-shot"><img src="screens/proof/pp-index-1440.jpg" alt="Home at 1440, before on the left and after on the right, no band marked" loading="lazy"><figcaption class="kt-note">1440: no band beyond 8 levels; 11 453 pixels at 3 to 8.</figcaption></figure>
+        <figure class="pp-shot pp-shot--s"><img src="screens/proof/pp-index-375.jpg" alt="Home at 360, before and after, no band marked" loading="lazy"><figcaption class="kt-note">360: no band; 6 966 faint pixels.</figcaption></figure>
+      </div>
+      <ul class="pp-why"><li>The faint pixels: the 1px edge of every dark card, tile and strip went from white at .05 to .07. Merged drift, <code>--shadow-tile-edge</code> (<code>D-260</code> Q1).</li></ul>
+    </figure>
+
+    <figure class="pp-pair" id="pp-case">
+      <h3>Case screen</h3>
+      <div class="pp-row">
+        <figure class="pp-shot"><img src="screens/proof/pp-case-1440.jpg" alt="The case screen at 1440, before and after, five bands marked" loading="lazy"><figcaption class="kt-note">1440: 5 bands; 22 972 faint pixels.</figcaption></figure>
+        <figure class="pp-shot pp-shot--s"><img src="screens/proof/pp-case-375.jpg" alt="The case screen at 360, before and after, twelve bands marked" loading="lazy"><figcaption class="kt-note">360: 12 bands; 14 733 faint pixels.</figcaption></figure>
+      </div>
+      <ul class="pp-why">
+        <li>Mark A on a run card of the case stage, the first band. Round 3a, <code>D-266</code> Q2.</li>
+        <li>The head link of Recent drops, "What usually drops": letter spacing from normal to .32px. Step 6, rename map row 20.</li>
+        <li>The market line under a drop's name is now underlined. Step 6, row 22.</li>
+        <li>The Chance and Tickets keys on every drop card went from 10px (9px in the fitted card) to 11px; the card keeps its height. <code>D-278</code>, Q3.</li>
+        <li>The faint pixels: the tile edge, as on Home.</li>
+      </ul>
+    </figure>
+
+    <figure class="pp-pair" id="pp-catalogue">
+      <h3>Case catalogue</h3>
+      <div class="pp-row">
+        <figure class="pp-shot"><img src="screens/proof/pp-catalogue-1440.jpg" alt="The catalogue at 1440, before and after, no band marked" loading="lazy"><figcaption class="kt-note">1440: no band; 11 451 faint pixels.</figcaption></figure>
+        <figure class="pp-shot pp-shot--s"><img src="screens/proof/pp-catalogue-375.jpg" alt="The catalogue at 360, before and after, no band marked" loading="lazy"><figcaption class="kt-note">360: no band; 6 835 faint pixels.</figcaption></figure>
+      </div>
+      <ul class="pp-why"><li>The faint pixels: the tile edge, as on Home.</li></ul>
+    </figure>
+
+    <figure class="pp-pair" id="pp-deposit">
+      <h3>Deposit, its first state: Add funds over the case screen</h3>
+      <div class="pp-row">
+        <figure class="pp-shot"><img src="screens/proof/pp-deposit_dialog-1440.jpg" alt="Add funds over the case screen at 1440, before and after, four bands marked" loading="lazy"><figcaption class="kt-note">1440: 4 bands; 17 278 faint pixels.</figcaption></figure>
+        <figure class="pp-shot pp-shot--s"><img src="screens/proof/pp-deposit_dialog-375.jpg" alt="Add funds over the case screen at 360, before and after, eleven bands marked" loading="lazy"><figcaption class="kt-note">360: 11 bands; 13 611 faint pixels.</figcaption></figure>
+      </div>
+      <ul class="pp-why"><li>All the bands belong to the case screen under the layer: the head link, the market line and the drop cards' keys (rows 20 and 22, <code>D-278</code> Q3). The layer itself shows no band; the faint pixels are its tile edges.</li></ul>
+    </figure>
+
+    <figure class="pp-pair" id="pp-items">
+      <h3>My items</h3>
+      <div class="pp-row">
+        <figure class="pp-shot"><img src="screens/proof/pp-account-1440.jpg" alt="My items at 1440, before and after, two bands marked" loading="lazy"><figcaption class="kt-note">1440: 2 bands; 18 709 faint pixels.</figcaption></figure>
+        <figure class="pp-shot pp-shot--s"><img src="screens/proof/pp-account-375.jpg" alt="My items at 360, before and after, six bands marked" loading="lazy"><figcaption class="kt-note">360: 6 bands; 12 795 faint pixels.</figcaption></figure>
+      </div>
+      <ul class="pp-why"><li>The Starting at and On sale keys on every item card went from 9px to 11px; the card keeps its height. <code>D-278</code>, Q3.</li><li>The faint pixels: the tile edge, plus the edges of the plate tabs and badges, from the same row.</li></ul>
+    </figure>
+
+    <figure class="pp-pair" id="pp-fair">
+      <h3>Provably fair</h3>
+      <div class="pp-row">
+        <figure class="pp-shot"><img src="screens/proof/pp-fair-1440.jpg" alt="Provably fair at 1440, before and after, one band marked" loading="lazy"><figcaption class="kt-note">1440: 1 band; 9 153 faint pixels.</figcaption></figure>
+        <figure class="pp-shot pp-shot--s"><img src="screens/proof/pp-fair-375.jpg" alt="Provably fair at 360, before and after; after is 20px shorter, so everything under the algorithm moves up" loading="lazy"><figcaption class="kt-note">360: 2 bands; the second is the whole page below, moved up 20px.</figcaption></figure>
+      </div>
+      <ul class="pp-why"><li>The row with the algorithm's two links went from 40.8px to 20.8px high, while each link keeps a 44px press area. At 360 the page is 20px shorter, so everything below it moves up. Step 6, rename map row 21.</li></ul>
+    </figure>
+
+    <figure class="pp-pair" id="pp-responsible">
+      <h3>Responsible play</h3>
+      <div class="pp-row">
+        <figure class="pp-shot"><img src="screens/proof/pp-responsible-1440.jpg" alt="Responsible play at 1440, before and after, two bands marked" loading="lazy"><figcaption class="kt-note">1440: 2 bands; 8 818 faint pixels.</figcaption></figure>
+        <figure class="pp-shot pp-shot--s"><img src="screens/proof/pp-responsible-375.jpg" alt="Responsible play at 360, before and after, two bands marked" loading="lazy"><figcaption class="kt-note">360: 2 bands; 4 929 faint pixels.</figcaption></figure>
+      </div>
+      <ul class="pp-why"><li>The keys of a limit (Extend, Shorten and the keys of the facts) went from 9px to 11px. <code>D-278</code>, Q3.</li></ul>
+    </figure>
+
+    <figure class="pp-pair" id="pp-signin">
+      <h3>Sign in, its first state: the dialog over the case screen</h3>
+      <div class="pp-row">
+        <figure class="pp-shot"><img src="screens/proof/pp-signin_dialog-1440.jpg" alt="The sign in dialog over the case screen at 1440, before and after, four bands marked" loading="lazy"><figcaption class="kt-note">1440: 4 bands; 17 279 faint pixels.</figcaption></figure>
+        <figure class="pp-shot pp-shot--s"><img src="screens/proof/pp-signin_dialog-375.jpg" alt="The sign in dialog over the case screen at 360, before and after, eleven bands marked" loading="lazy"><figcaption class="kt-note">360: 11 bands; 13 609 faint pixels.</figcaption></figure>
+      </div>
+      <ul class="pp-why"><li>As on Deposit, the bands belong to the case screen under the layer. The dialog's proof lines keep their plate: it is now read through <code>--bg-price-plate</code> (<code>D-278</code>, C4), at the same value.</li></ul>
+    </figure>
+  </div>
+  <p><b>The check in reverse.</b> Every row that names a visible change in the dark theme shows either in the pairs above or in the computed-style proof of the other states. Three kinds of rows do not show:</p>
+  <ul class="kt-list">
+    <li>hover, press and focus states, which no page load captures;</li>
+    <li>the light theme's rows, which a dark proof does not reach;</li>
+    <li>the press areas of <code>D-278</code>, which draw nothing, so no pixel shows them.</li>
+  </ul>
+</section>
+
+<section class="kt-sec" id="critique">
+  <h2>Critique by class, stage 08</h2>
+  <p>Every critique in this stage ran on two instruments, and each instrument's full set of findings was taken before the sets were merged. The "Found by" column is not bookkeeping: it shows which classes an instrument systematically misses.</p>
+  <div class="kt-tbl"><table style="min-width:820px"><thead><tr><th>Step</th><th>Class</th><th class="n">Found</th><th>Found by</th><th class="n">Fixed</th><th class="n">Withdrawn</th><th>Kept or deferred</th></tr></thead><tbody>
+    <tr><td>7</td><td>Two roles meeting in light (neighbourhood)</td><td class="n">3</td><td>Claude measured, Codex the merge</td><td class="n">1</td><td class="n">0</td><td>2, named: a decorative hairline, pairs that never meet</td></tr>
+    <tr><td>7</td><td>A light pair below its threshold</td><td class="n">4</td><td>Claude; Codex on two</td><td class="n">3</td><td class="n">0</td><td>1, faint by design</td></tr>
+    <tr><td>7</td><td>Escapee: a component reads a primitive</td><td class="n">3</td><td>Claude by pixels, Codex by the read</td><td class="n">3</td><td class="n">0</td><td>0</td></tr>
+    <tr><td>7</td><td>A plate stays dark, its ink turns</td><td class="n">7</td><td>Claude</td><td class="n">6</td><td class="n">0</td><td>1, the worst pixel of one wash</td></tr>
+    <tr><td>7</td><td>The stand's own pages</td><td class="n">4</td><td>Claude</td><td class="n">3</td><td class="n">0</td><td>1, <code>D-270</code></td></tr>
+    <tr><td>7</td><td>Candidates that did not hold</td><td class="n">7</td><td>Claude, Codex</td><td class="n">-</td><td class="n">7</td><td>-</td></tr>
+    <tr><td>7, after</td><td>Depth in light, a token per drop (Q8 to Q11)</td><td class="n">4</td><td>Claude on screen</td><td class="n">4</td><td class="n">0</td><td>0</td></tr>
+    <tr><td>8</td><td>Light on the screens (L1 to L7)</td><td class="n">7</td><td>Claude</td><td class="n">5</td><td class="n">1</td><td>2, readable or near misses</td></tr>
+    <tr><td>9</td><td>Counts, primitives, roles (C1 to C5)</td><td class="n">5</td><td>Codex 2, Claude 3</td><td class="n">5</td><td class="n">1 (W1)</td><td>0</td></tr>
+    <tr><td>9</td><td>A page says what the file does not (C6, C7); the reader's gaps (C15 to C17)</td><td class="n">5</td><td>the reader</td><td class="n">5</td><td class="n">1 (W10)</td><td>0</td></tr>
+    <tr><td>9</td><td>Level and rules (C8, C9)</td><td class="n">2</td><td>Codex</td><td class="n">2</td><td class="n">0</td><td>0</td></tr>
+    <tr><td>9</td><td>Numbers in the screens' rules (C10)</td><td class="n">1</td><td>Codex, counted by Claude</td><td class="n">1</td><td class="n">0</td><td>0</td></tr>
+    <tr><td>9</td><td>Structure against the grey (C11)</td><td class="n">1</td><td>impeccable</td><td class="n">1</td><td class="n">0</td><td>0</td></tr>
+    <tr><td>9</td><td>Press areas and small type (C12 to C14)</td><td class="n">3</td><td>impeccable, measured by Claude</td><td class="n">3</td><td class="n">0</td><td>2 parts: the stacked header figures, the Pause</td></tr>
+    <tr><td>9</td><td>Page against screen (W9)</td><td class="n">1</td><td>Claude</td><td class="n">-</td><td class="n">1</td><td>-</td></tr>
+    <tr><td>9</td><td>Contrast, look, words (W2 to W8)</td><td class="n">7</td><td>impeccable, Codex</td><td class="n">-</td><td class="n">7</td><td>-</td></tr>
+    <tr><td>9, second pass</td><td>Primitives that no product file reads</td><td class="n">1</td><td>Claude</td><td class="n">-</td><td class="n">-</td><td>asked, below</td></tr>
+  </tbody></table></div>
+  <p><b>What the column shows.</b></p>
+  <ul class="kt-list">
+    <li>Codex found what lives in the source: stale counts, rows in the wrong group, a rule that contradicts a decision.</li>
+    <li>Claude found what lives in pixels: every contrast failure in light, the press areas, the colours no product rule reads.</li>
+    <li>Only the reader found pages that answer the wrong question.</li>
+    <li><code>/impeccable audit</code> brought 9 rows, and 7 of them did not hold. All 7 were about contrast and look, set against a visual language this product inherits on purpose.</li>
+  </ul>
+</section>
+
+<section class="kt-sec" id="audit">
+  <h2>Token audit in numbers</h2>
+  <div class="kt-tbl"><table style="min-width:640px"><thead><tr><th>What</th><th>Before, <code>kit.css</code>, 26 Nov</th><th>After, <code>design/system/</code>, 1 Dec</th></tr></thead><tbody>
+    <tr><td>Rules</td><td>3663 in one file</td><td>3115 in 82 files (71 components, 7 screens, tokens, base, layout, art)</td></tr>
+    <tr><td>Rules no coloured state wears</td><td>1326</td><td>not carried: the grey-era rules stay in <code>design/v4/kit.css</code>, frozen (<code>D-275</code> Q12)</td></tr>
+    <tr><td>Values in <code>:root</code></td><td>554, one level</td><td>536 primitives; the pictures live in <code>art.css</code></td></tr>
+    <tr><td>Semantic roles</td><td>0</td><td>132, each in both themes, with its readers counted</td></tr>
+    <tr><td>Component tokens</td><td>0</td><td>47, each in both themes</td></tr>
+    <tr><td>Drift merged</td><td>148 near-identical pairs, 32 of them between two variables</td><td>the tile edge at one value on 1758 controls; the refusal ring in one red; four rows in "Merged drift"</td></tr>
+    <tr><td>Values written past a variable</td><td>87 pixel literals equal to a variable</td><td>in components, no hex and no such pixel literal; in the screens' rules, 2 now read a primitive and 36 are named as block geometry</td></tr>
+    <tr><td>Variables with an origin comment</td><td>554 of 554</td><td>every primitive has its origin; every role has its parent and its contrast</td></tr>
+    <tr><td>Read by nothing</td><td>10</td><td>21 read by no product file (asked below)</td></tr>
+    <tr><td>References to a variable no file declares</td><td>24</td><td>only values a page or a script sets: <code>--r1</code>, <code>--r2</code>, <code>--selbar-room</code> and the like</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="kt-sec" id="consolidation">
+  <h2>Consolidation in numbers</h2>
+  <ul class="kt-list">
+    <li><b>Rows in the inventory:</b>
+      <ul>
+        <li>67 components at stage 07;</li>
+        <li>71 after step 2: the native Select merged into the Popover menu, and five entered;</li>
+        <li>72 on paper since <code>D-265</code>: 71 built, plus the File picker in the backlog.</li>
+      </ul>
+      By level: 27 atoms, 22 molecules, 23 organisms.</li>
+    <li><b>Classes carried by the rename map:</b> 30 rows, written into the screens at <code>D-274</code>.</li>
+    <li><b>Deleted as dead:</b>
+      <ul>
+        <li><code>.button--arrow</code>, <code>.select</code> with <code>.select--l</code>, and <code>.dialog__open</code>;</li>
+        <li>two classes moved into the component that holds them: <code>.button--fill</code>, <code>.fig--end</code>;</li>
+        <li>two variables dropped at step 3, and <code>--color-refuse</code> at step 9.</li>
+      </ul></li>
+  </ul>
+</section>
+
+<section class="kt-sec" id="census">
+  <h2>Census of forms, both measures</h2>
+  <p>The census is the opposite kind of proof to the pairs. The pairs show that nothing changed by accident; the census shows that the set of forms was closed on purpose. Both measures were taken from computed style on the 51 states at 1440 and 360, 102 loads each.</p>
+  <div class="kt-tbl"><table style="min-width:640px"><thead><tr><th>What</th><th>Step 1, before the system</th><th>Step 6, after it</th></tr></thead><tbody>
+    <tr><td>Controls measured</td><td>21 990, 8 885 of them visible</td><td>the same; the rename changes classes, never the page structure</td></tr>
+    <tr><td>Families</td><td>36</td><td>36: 27 read exactly as before, 9 differ, each by a named row</td></tr>
+    <tr><td>Forms in the families that moved</td><td>Button 26, Popover menu 5, Text link 11</td><td>Button 24, Popover menu 3 plus 2 for the Account menu, Text link 10</td></tr>
+    <tr><td>The costliest drift, the tile edge</td><td>.05 on 1 166 controls, .07 on 592</td><td>.07 on all 1 758</td></tr>
+    <tr><td>One job, several forms</td><td>70 jobs</td><td>70, each form now a named variant</td></tr>
+    <tr><td>Controls with no form in colour</td><td>11</td><td>1 withdrawn, 6 closed by a form the kit already has, 4 sent to the backlog; the backlog also holds the Account head's plain form on a phone</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="kt-sec" id="theme">
+  <h2>The theme, three numbers</h2>
+  <p>The second theme here is light (<code>D-258</code>), and the product ships dark only (<code>D-276</code> Q7). Light is the stress test: it shows where one role is doing two jobs.</p>
+  <ul class="kt-list">
+    <li><b>Neighbourhood on the stand (step 7):</b> 3 cases where two roles meet in light. One was parted (<code>--bg-hover</code> from the page); two are named and kept.</li>
+    <li><b>The second pass on the screens (step 8):</b> no surfaces merging. 10 places fail only in light; they are grouped into 7 rows, and <code>D-276</code> fixed 5 of them.</li>
+    <li><b>Escapees from step 5:</b> 3 components read a primitive that broke in light:
+      <ul>
+        <li>the Note line's refusal (<code>--color-refuse</code>);</li>
+        <li>the Account menu's Copied (<code>--color-done</code>);</li>
+        <li>the Daily ladder's clock (<code>--color-blue</code>).</li>
+      </ul></li>
+  </ul>
+  <p><b>Why the step 5 switch missed them.</b> There were two holes:</p>
+  <ul class="kt-list">
+    <li>every state was shot in both themes and compared for byte drift, but never measured for contrast;</li>
+    <li>the rule that a colour read by one block stays a primitive let a colour on the theme's own ground skip its light pair.</li>
+  </ul>
+  <p>Both holes are closed now: the light walk measures every run of text, and step 9 decided the 167 single-reader colours one by one.</p>
+</section>
+
+<section class="kt-sec" id="dryrun">
+  <h2>The dry run on the grey</h2>
+  <p>Four pages that are still grey only, the densest of 83, were checked on paper against the inventory, the census, the component pages and <code>microcopy.md</code>: Settings 5.11, Send to Steam 5.3, History 5.9 and the batch outcome 3.6. They hold 38 component uses.</p>
+  <ul class="kt-list">
+    <li>One known hole came up again: the Account head on a phone, backlog row 5.</li>
+    <li>Five new holes were found. They are now rows 6 to 10 of <code>design/kit/docs/backlog.md</code>, for stage 12.</li>
+  </ul>
+</section>
+
+<section class="kt-sec" id="contract">
+  <h2>The stage contract, as a checklist</h2>
+  <p>The third instrument, kept apart from the defect tables: every line of the pack's input and output, its gates and its "Done when", answered. The table is in <code>design/kit/docs/critique.md</code>, "Stage 08: the stage contract, as a checklist". Of its 38 lines:</p>
+  <ul class="kt-list">
+    <li><b>29 are done.</b></li>
+    <li><b>5 are done with a named difference.</b>
+      <ul>
+        <li>Three token levels, not two, since <code>D-263</code>.</li>
+        <li>The pair of each role lives in the light theme, since the second theme is light (<code>D-258</code>).</li>
+        <li>A colour read by one block stays that block's primitive (<code>D-278</code>).</li>
+        <li>The File picker stays in the backlog.</li>
+        <li>The two dark rarity steps the founder kept stay under 3:1 (<code>D-262</code>).</li>
+      </ul></li>
+    <li><b>2 are skipped by a founder decision.</b>
+      <ul>
+        <li>The switch is gone from the screens (<code>D-277</code>).</li>
+        <li><code>kit.css</code> is frozen at <code>design/v4/</code>, not deleted (<code>D-275</code>).</li>
+      </ul></li>
+    <li><b>2 wait for the close's go:</b> the <code>CLAUDE.md</code> section and <code>design/system/CLAUDE.md</code>.</li>
+  </ul>
+</section>
+
+<section class="kt-sec" id="open">
+  <h2>Open at the close</h2>
+  <ul class="kt-list">
+    <li><b>21 primitives that no product file reads</b>, found by the second pass of the taxonomy:
+      <ul>
+        <li>sizes: <code>--size-panel</code>, <code>--size-btn-s</code>, <code>-m</code>, <code>-l</code>, <code>--size-mode</code>, <code>--size-daily</code>;</li>
+        <li>colours: <code>--color-mode</code>, <code>--color-timer</code>, <code>--color-mode-glow</code>, <code>--color-footer-base</code>, <code>--color-footer-edge</code>, <code>--color-field-edge</code>, <code>--color-rare-gold</code>, <code>--color-plate-r3-a</code>, <code>-r3-b</code>, <code>-r5-a</code>, <code>--color-done</code>;</li>
+        <li>shapes and motion: <code>--shape-hex-line</code>, <code>--shape-hex-outer</code>, <code>--shape-case-mark</code>, <code>--motion-rare-drop</code>.</li>
+      </ul>
+      Ten of them were already orphans at step 1 and were kept; the rest lost their last reader at step 6 or 7. Only <code>kit.html</code>, the stand's foundation pages and <code>design/archive/</code> still name them. Put to the founder at the close.</li>
+    <li><b>The header figures at 360:</b> their press areas are 37 and 27 high, because they stack inside a 64px strip (<code>D-278</code>, named).</li>
+  </ul>
+</section>
+
+</div></main>
+</body>
+</html>

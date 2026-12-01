@@ -126,7 +126,7 @@ node design/kit/tools/shoot-states.js http://localhost:8765/ text-field --check 
 &lt;input class="input input--l" id="amount" type="text" inputmode="decimal" value="40.00"&gt;
 &lt;div class="input-unit"&gt;&lt;input class="input" type="text" inputmode="decimal"&gt;&lt;span&gt;coins&lt;/span&gt;&lt;/div&gt;
 &lt;!-- refused: the script sets aria-invalid="true" and aria-describedby, and writes the reason beside it --&gt;</pre>
-  <p>Stands on: <a href="../catalogue.html">the catalogue</a> (the filter drawer), <a href="../deposit.html">Deposit</a>, <a href="../account.html">My items</a>, <a href="../fair.html">Provably fair</a>, <a href="../responsible.html">Responsible play</a>. Until step 8 those screens still read <code>kit.css</code>; step 6 moves their markup onto this file's forms by the rename map.</p>
+  <p>Stands on: <a href="../catalogue.html">the catalogue</a> (the filter drawer), <a href="../deposit.html">Deposit</a>, <a href="../account.html">My items</a>, <a href="../fair.html">Provably fair</a>, <a href="../responsible.html">Responsible play</a>. Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>.</p>
 </section>
 <script>
 window.KIT_SHOTS = [

@@ -89,7 +89,7 @@
   &lt;span class="notice__mark" aria-hidden="true"&gt;&lt;span class="icon icon--history"&gt;&lt;/span&gt;&lt;/span&gt;
   &lt;div class="notice__body"&gt;&lt;h2 class="notice__h"&gt;Crediting&lt;/h2&gt;&lt;p class="notice__p"&gt;...&lt;/p&gt;&lt;ol class="steps"&gt;...&lt;/ol&gt;&lt;/div&gt;
 &lt;/div&gt;</pre>
-  <p>Stands on: <a href="../deposit-crediting.html">Deposit, crediting</a>, <a href="../deposit-declined.html">declined</a>, <a href="../deposit-ceiling-reached.html">a limit reached</a>, <a href="../deposit-ceiling-pending.html">a raise pending</a>, <a href="../signin-steam-refused.html">Sign in, Steam refused</a>, <a href="../signin-steam-unavailable.html">Steam unavailable</a>. Until step 8 those screens still read <code>kit.css</code>.</p>
+  <p>Stands on: <a href="../deposit-crediting.html">Deposit, crediting</a>, <a href="../deposit-declined.html">declined</a>, <a href="../deposit-ceiling-reached.html">a limit reached</a>, <a href="../deposit-ceiling-pending.html">a raise pending</a>, <a href="../signin-steam-refused.html">Sign in, Steam refused</a>, <a href="../signin-steam-unavailable.html">Steam unavailable</a>. Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>.</p>
 </section>
 <script>
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.getBoundingClientRect(), c = b.closest('.cp-cell').querySelector('.cp-dim'); if (c) c.textContent = Math.round(r.width) + ' x ' + Math.round(r.height); });

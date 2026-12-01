@@ -115,7 +115,7 @@ node design/kit/tools/shoot-states.js http://localhost:8765/ checkbox --check   
   <p>File: <code>design/system/components/checkbox.css</code>, loaded by <code>design/system/index.css</code> in the atoms' group.</p>
   <pre>&lt;label class="check"&gt;&lt;input type="checkbox"&gt;&lt;span&gt;I agree to the Terms of use and the Privacy policy.&lt;/span&gt;&lt;/label&gt;
 &lt;label class="check"&gt;&lt;input type="checkbox" aria-label="Select AK-47 Slate, Field-Tested"&gt;&lt;/label&gt;</pre>
-  <p>Stands on: <a href="../catalogue.html">the catalogue</a>, <a href="../deposit.html">Deposit</a>, <a href="../account.html">My items</a>. The Field's declaration (Deposit, the case screen's commit, Sign in) wears the same class with its own row around it. Until step 8 those screens still read <code>kit.css</code>; step 6 moves their markup onto this file's forms by the rename map.</p>
+  <p>Stands on: <a href="../catalogue.html">the catalogue</a>, <a href="../deposit.html">Deposit</a>, <a href="../account.html">My items</a> and <a href="../signin.html">Sign in</a>, where only the Field's declaration wears it. The Field's declaration (Deposit, the case screen's commit, Sign in) wears the same class with its own row around it. Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>.</p>
 </section>
 <script>
 window.KIT_SHOTS = [

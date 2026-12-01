@@ -99,7 +99,7 @@
   &lt;span class="input-unit"&gt;&lt;input class="input input--l" id="amt" type="text" inputmode="decimal" value="40.00"&gt;&lt;span&gt;US dollars&lt;/span&gt;&lt;/span&gt;
   &lt;div class="seg amount__presets" role="group" aria-label="Presets"&gt;&lt;button class="seg__opt" type="button" aria-pressed="false"&gt;$5&lt;/button&gt;...&lt;/div&gt;
 &lt;/div&gt;</pre>
-  <p>Stands on: <a href="../deposit-dialog.html">Deposit, the Add funds dialog</a> and its card route, <a href="../deposit-card.html">the card page</a>. It stands on Deposit only. Until step 8 those screens still read <code>kit.css</code>; step 6 moves their markup onto this file's forms by the rename map.</p>
+  <p>Stands on: <a href="../deposit-dialog.html">Deposit, the Add funds dialog</a> and its card route, <a href="../deposit-card.html">the card page</a>. It stands on Deposit only. Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>.</p>
 </section>
 <script>
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.getBoundingClientRect(); var d = b.closest('.cell').querySelector('.cp-dim'); d.textContent = Math.round(r.width) + ' x ' + Math.round(r.height); });

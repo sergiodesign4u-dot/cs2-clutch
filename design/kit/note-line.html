@@ -98,7 +98,7 @@
   <pre>&lt;p class="note"&gt;No provider fee on this route&lt;/p&gt;
 &lt;p class="note note--l"&gt;Buying an item outright is cheaper on average than opening for it.&lt;/p&gt;
 &lt;p class="note note--refuse"&gt;A nonce is a whole number. This one has a decimal point in it.&lt;/p&gt;</pre>
-  <p>Stands on seven of the coloured screens: <a href="../case.html">the case screen</a>, <a href="../catalogue.html">the catalogue</a>, <a href="../deposit.html">Deposit</a>, <a href="../account.html">My items</a>, <a href="../fair.html">Provably fair</a>, <a href="../responsible.html">Responsible play</a>, <a href="../signin.html">Sign in</a>. Until step 8 those screens still read <code>kit.css</code>; step 6 moves their markup onto this file's forms by the rename map.</p>
+  <p>Stands on seven of the coloured screens: <a href="../case.html">the case screen</a>, <a href="../catalogue.html">the catalogue</a>, <a href="../deposit.html">Deposit</a>, <a href="../account.html">My items</a>, <a href="../fair.html">Provably fair</a>, <a href="../responsible.html">Responsible play</a>, <a href="../signin.html">Sign in</a>. Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>.</p>
 </section>
 <script>
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.getBoundingClientRect(), v = b.querySelector('.fig__v') || b, c = getComputedStyle(v), t = b.nextElementSibling; if (t) t.textContent = (b.dataset.dim === 'font' ? Math.round(parseFloat(c.fontSize)) + 'px value, ' : '') + Math.round(r.width) + ' x ' + Math.round(r.height); });

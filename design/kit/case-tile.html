@@ -129,7 +129,7 @@ node design/kit/tools/shoot-states.js http://localhost:8765/ case-tile --check  
   &lt;/a&gt;
   &lt;button class="fav case-tile__fav" type="button" aria-pressed="false" aria-label="Favorite, marked by 829 people"&gt;&lt;span class="case-tile__count"&gt;829&lt;/span&gt;&lt;span class="icon icon--heart" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
 &lt;/article&gt;</pre>
-  <p>Stands on: <a href="../index.html">Home</a>, <a href="../catalogue.html">the catalogue</a>. Until step 8 those screens still read <code>kit.css</code>; step 6 moves their markup onto this file's forms. The rules the Case grid writes on this class (<code>.case-grid__cell &gt; .case-tile</code>) stay in <code>kit.css</code> until the organism is carried in round 3.</p>
+  <p>Stands on: <a href="../index.html">Home</a>, <a href="../catalogue.html">the catalogue</a>. Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>. The rules the Case grid writes on this class (<code>.case-grid__cell &gt; .case-tile</code>) stay in <code>kit.css</code> until the organism is carried in round 3.</p>
 </section>
 <script>
 window.KIT_SHOTS = [

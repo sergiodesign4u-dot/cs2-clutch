@@ -97,7 +97,7 @@
   &lt;span class="chip__t"&gt;Under 10 coins&lt;/span&gt;
   &lt;button class="button button--close chip__x" type="button" aria-label="Remove filter: Under 10 coins"&gt;&lt;/button&gt;
 &lt;/span&gt;</pre>
-  <p>Stands on: <a href="../catalogue-filtered.html">the catalogue with filters in force</a>, <a href="../catalogue-empty.html">the empty answer</a>; the chips are drawn by <code>catalogue.js</code> from the drawer's choices. Until step 8 those screens still read <code>kit.css</code>; step 6 moves their markup onto this file's forms by the rename map.</p>
+  <p>Stands on: <a href="../catalogue-filtered.html">the catalogue with filters in force</a>, <a href="../catalogue-empty.html">the empty answer</a>; the chips are drawn by <code>catalogue.js</code> from the drawer's choices. Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>.</p>
 </section>
 <script>
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.getBoundingClientRect(); var d = b.closest('.cell').querySelector('.cp-dim'); d.textContent = Math.round(r.width) + ' x ' + Math.round(r.height); });

@@ -261,6 +261,16 @@ Parent is one word: `атрибут A<n>` where `DESIGN-artifacts.md` names the 
 
 The four plate rows marked **none** take their origin from a critique row that moved them into variables, not from a pair or a pick that chose their hue; they are on the candidate list in "Open". The plates for tiers 1, 3 and 5 are built by name in `case-blocks.js` and were not drawn on the twelve loads; they are under "Not on these two screens".
 
+### The levels, the roles and the state tokens
+
+Stage 08 split the one flat list into levels in `design/system/tokens.css`, the source; the tables above are the colour part of its first level, each value with its origin carried as it was recorded.
+
+- **Primitive, 536.** Every raw value with its origin: colour 168, shadow 96, gradient 68, size 63, icon 42, motion 29, space 15, tracking 14, blur 12, shape 11, filter 8, radius 8, font 2. The pictures live beside it in `design/system/art.css`.
+- **Semantic, 132 roles**, each a `var()` of a primitive with its readers counted, its parent and its contrast, in both themes: ink `--text-*` 29, fill `--bg-*` 66, line `--line-*` 18, depth `--depth-*` 19. A role is named by the surface it paints; `-on-plate` marks the same job on a plate that keeps its colour.
+- **State tokens**, made with the first component that wears the state, in both themes: `--bg-hover`, `--bg-active`, `--line-focus` (`D-263`), then `--line-act`, `--line-lit`, `--line-control`, `--bg-toggle-hover`, `--line-focus-on-plate`. The ring is drawn on `:focus-visible` only.
+- **Component tokens, 47**, where a component needs a value no role holds, each in both themes (the Button's eight since `D-263`, `--item-card-wash` since `D-272`, the drops of `D-273`).
+- **What a component reads:** colour only through a role or its own token, geometry, type and motion straight from the primitives. A colour read by one block only stays a primitive that block reads, its own picture (`D-278`); one read by two blocks becomes a role (`--bg-price-plate`, the price's plate and the sign in dialog's proof lines).
+
 ### Two themes: the contrast of every role
 
 The product is dark and ships dark only (`D-276`, Q7): the light theme is the system's stress test, kept in `tokens.css` so that a role doing two jobs shows, not a theme a person picks. It overrides the semantic level only (`D-258`), and since stage 08 step 7 (`D-271`) every role with a contrast job holds its threshold in both, but the two dark rarity steps the founder kept at `D-262` (Q3). Measured as `design/kit/color.html` computes it live from `design/system/tokens.css`: each role against the grounds it can stand on (page, card, tile in each theme), its worst case shown; read on 28 November 2026. Roles on a plate that keeps its colour, depth and grounds have no row: their ink is measured on them, at their component.
@@ -345,6 +355,8 @@ Measured on the screens at 1440, with the 375 value after the slash where it cha
 | `--size-panel` | `24px` | наявний бренд | наявний бренд, baseline walk of 20 Oct 2026, computed style |
 | `--size-stat` | `30px` | наявний бренд | наявний бренд, baseline walk of 20 Oct 2026, computed style, statistic-score |
 | `--size-micro` | `9px` | наявний бренд | наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style |
+
+**The key beside a chance, a price or a limit is 11px**, `--size-unit`, in every form of the Key-value line (`D-278`, Q3): odds and cost must read where money is spent (principle 3). It was 9px and 10px until stage 08 step 9; badges stay at 10px.
 
 
 ## Layout
