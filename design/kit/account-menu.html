@@ -163,7 +163,7 @@ document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.getBoun
 <script>
 KitTokens.load().then(function () {
   var T = ['--text-hi', '--text-on-plate', '--text-base', '--text-body', '--text-meta', '--text-error', '--bg-veil', '--bg-wash', '--bg-tile', '--bg-layer', '--bg-lit', '--bg-act-stripes', '--bg-stripes-m', '--bg-mode-cases', '--bg-mode-battles',
-    '--line-edge', '--line-lit', '--line-lit-top-soft', '--line-focus', '--depth-avatar', '--depth-menu', '--bg-handle', '--bg-error-wash', '--bg-scrim-sheet', '--color-done', '--color-done-wash', '--text-fail', '--bg-fail-wash'];
+    '--line-edge', '--line-lit', '--line-lit-top-soft', '--line-focus', '--depth-avatar', '--depth-menu', '--bg-handle', '--bg-error-wash', '--bg-scrim-sheet', '--color-done-wash', '--text-fail', '--bg-fail-wash'];
   var d = document.createElement('div'), l = document.createElement('div'); d.setAttribute('data-theme', 'dark'); l.setAttribute('data-theme', 'light'); document.body.append(d, l);
   document.getElementById('tok-body').innerHTML = T.map(function (n) {
     var kind = /^--(shadow|color)-/.test(n) ? 'primitive, the block\'s own (D-278)' : /^--line-focus$/.test(n) ? 'state' : n === '--depth-avatar' ? 'semantic, read by the Avatar XL' : 'semantic';

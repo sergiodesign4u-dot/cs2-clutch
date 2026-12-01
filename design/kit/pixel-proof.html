@@ -12,7 +12,7 @@
 <!-- the stand: the project's panel palette, then the stand's own styles -->
 <link rel="stylesheet" href="../../_nav.css">
 <link rel="stylesheet" href="_page.css">
-<script>window.KIT_SECTIONS = [{ id: 'pairs', label: 'Before and after' }, { id: 'critique', label: 'Critique by class' }, { id: 'audit', label: 'Token audit in numbers' }, { id: 'consolidation', label: 'Consolidation' }, { id: 'census', label: 'Census of forms' }, { id: 'theme', label: 'The theme' }, { id: 'dryrun', label: 'The dry run' }, { id: 'contract', label: 'The stage contract' }, { id: 'open', label: 'Open at the close' }];</script>
+<script>window.KIT_SECTIONS = [{ id: 'pairs', label: 'Before and after' }, { id: 'critique', label: 'Critique by class' }, { id: 'audit', label: 'Token audit in numbers' }, { id: 'consolidation', label: 'Consolidation' }, { id: 'census', label: 'Census of forms' }, { id: 'theme', label: 'The theme' }, { id: 'dryrun', label: 'The dry run' }, { id: 'contract', label: 'The stage contract' }, { id: 'open', label: 'The close' }];</script>
 <script src="_nav.js"></script>
 </head>
 <body class="kt">
@@ -156,7 +156,7 @@
     <tr><td>9</td><td>Press areas and small type (C12 to C14)</td><td class="n">3</td><td>impeccable, measured by Claude</td><td class="n">3</td><td class="n">0</td><td>2 parts: the stacked header figures, the Pause</td></tr>
     <tr><td>9</td><td>Page against screen (W9)</td><td class="n">1</td><td>Claude</td><td class="n">-</td><td class="n">1</td><td>-</td></tr>
     <tr><td>9</td><td>Contrast, look, words (W2 to W8)</td><td class="n">7</td><td>impeccable, Codex</td><td class="n">-</td><td class="n">7</td><td>-</td></tr>
-    <tr><td>9, second pass</td><td>Primitives that no product file reads</td><td class="n">1</td><td>Claude</td><td class="n">-</td><td class="n">-</td><td>asked, below</td></tr>
+    <tr><td>9, second pass</td><td>Primitives that no product file reads</td><td class="n">1</td><td>Claude</td><td class="n">-</td><td class="n">-</td><td>deleted at the close, <code>D-279</code></td></tr>
   </tbody></table></div>
   <p><b>What the column shows.</b></p>
   <ul class="kt-list">
@@ -172,13 +172,13 @@
   <div class="kt-tbl"><table style="min-width:640px"><thead><tr><th>What</th><th>Before, <code>kit.css</code>, 26 Nov</th><th>After, <code>design/system/</code>, 1 Dec</th></tr></thead><tbody>
     <tr><td>Rules</td><td>3663 in one file</td><td>3115 in 82 files (71 components, 7 screens, tokens, base, layout, art)</td></tr>
     <tr><td>Rules no coloured state wears</td><td>1326</td><td>not carried: the grey-era rules stay in <code>design/v4/kit.css</code>, frozen (<code>D-275</code> Q12)</td></tr>
-    <tr><td>Values in <code>:root</code></td><td>554, one level</td><td>536 primitives; the pictures live in <code>art.css</code></td></tr>
+    <tr><td>Values in <code>:root</code></td><td>554, one level</td><td>515 primitives; the pictures live in <code>art.css</code></td></tr>
     <tr><td>Semantic roles</td><td>0</td><td>132, each in both themes, with its readers counted</td></tr>
     <tr><td>Component tokens</td><td>0</td><td>47, each in both themes</td></tr>
     <tr><td>Drift merged</td><td>148 near-identical pairs, 32 of them between two variables</td><td>the tile edge at one value on 1758 controls; the refusal ring in one red; four rows in "Merged drift"</td></tr>
     <tr><td>Values written past a variable</td><td>87 pixel literals equal to a variable</td><td>in components, no hex and no such pixel literal; in the screens' rules, 2 now read a primitive and 36 are named as block geometry</td></tr>
     <tr><td>Variables with an origin comment</td><td>554 of 554</td><td>every primitive has its origin; every role has its parent and its contrast</td></tr>
-    <tr><td>Read by nothing</td><td>10</td><td>21 read by no product file (asked below)</td></tr>
+    <tr><td>Read by nothing</td><td>10</td><td>0: the 21 that no product file read were deleted at the close (<code>D-279</code>)</td></tr>
     <tr><td>References to a variable no file declares</td><td>24</td><td>only values a page or a script sets: <code>--r1</code>, <code>--r2</code>, <code>--selbar-room</code> and the like</td></tr>
   </tbody></table></div>
 </section>
@@ -248,9 +248,9 @@
 
 <section class="kt-sec" id="contract">
   <h2>The stage contract, as a checklist</h2>
-  <p>The third instrument, kept apart from the defect tables: every line of the pack's input and output, its gates and its "Done when", answered. The table is in <code>design/kit/docs/critique.md</code>, "Stage 08: the stage contract, as a checklist". Of its 38 lines:</p>
+  <p>The third instrument, kept apart from the defect tables: every line of the pack's input and output, its gates and its "Done when", answered. The table is in <code>design/kit/docs/critique.md</code>, "Stage 08: the stage contract, as a checklist". Of its 38 lines, after the close:</p>
   <ul class="kt-list">
-    <li><b>29 are done.</b></li>
+    <li><b>31 are done</b>, the two of the close among them.</li>
     <li><b>5 are done with a named difference.</b>
       <ul>
         <li>Three token levels, not two, since <code>D-263</code>.</li>
@@ -264,20 +264,14 @@
         <li>The switch is gone from the screens (<code>D-277</code>).</li>
         <li><code>kit.css</code> is frozen at <code>design/v4/</code>, not deleted (<code>D-275</code>).</li>
       </ul></li>
-    <li><b>2 wait for the close's go:</b> the <code>CLAUDE.md</code> section and <code>design/system/CLAUDE.md</code>.</li>
+    <li><b>2 done at the close</b> (<code>D-279</code>): the <code>CLAUDE.md</code> rule on tokens replaced, <code>design/system/CLAUDE.md</code> written.</li>
   </ul>
 </section>
 
 <section class="kt-sec" id="open">
-  <h2>Open at the close</h2>
+  <h2>What the close settled, and what stays open</h2>
   <ul class="kt-list">
-    <li><b>21 primitives that no product file reads</b>, found by the second pass of the taxonomy:
-      <ul>
-        <li>sizes: <code>--size-panel</code>, <code>--size-btn-s</code>, <code>-m</code>, <code>-l</code>, <code>--size-mode</code>, <code>--size-daily</code>;</li>
-        <li>colours: <code>--color-mode</code>, <code>--color-timer</code>, <code>--color-mode-glow</code>, <code>--color-footer-base</code>, <code>--color-footer-edge</code>, <code>--color-field-edge</code>, <code>--color-rare-gold</code>, <code>--color-plate-r3-a</code>, <code>-r3-b</code>, <code>-r5-a</code>, <code>--color-done</code>;</li>
-        <li>shapes and motion: <code>--shape-hex-line</code>, <code>--shape-hex-outer</code>, <code>--shape-case-mark</code>, <code>--motion-rare-drop</code>.</li>
-      </ul>
-      Ten of them were already orphans at step 1 and were kept; the rest lost their last reader at step 6 or 7. Only <code>kit.html</code>, the stand's foundation pages and <code>design/archive/</code> still name them. Put to the founder at the close.</li>
+    <li><b>21 primitives that no product file read</b>, found by the second pass of the taxonomy (ten of them orphans since step 1): <b>deleted at the close</b> (<code>D-279</code>), with their tiles in <code>kit.html</code> and their rows on the foundation pages and in <code>DESIGN.md</code>; their values stay recorded in <code>DESIGN-artifacts.md</code>.</li>
     <li><b>The header figures at 360:</b> their press areas are 37 and 27 high, because they stack inside a 64px strip (<code>D-278</code>, named).</li>
   </ul>
 </section>

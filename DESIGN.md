@@ -194,8 +194,6 @@ Parent is one word: `атрибут A<n>` where `DESIGN-artifacts.md` names the 
 | `--color-card` | `#0F0E2B` | атрибут A2 | наявний бренд, baseline.md 5 |
 | `--color-card-2` | `#090827` | атрибут A2 | наявний бренд, baseline.md 5 |
 | `--color-raised` | `#223660` | атрибут A1 | наявний бренд, baseline.md 5 |
-| `--color-mode` | `#100F2C` | наявний бренд | наявний бренд, baseline walk of 20 Oct 2026, computed style, game-preview |
-| `--color-timer` | `rgba(2, 12, 23, .7)` | наявний бренд | наявний бренд, baseline walk of 20 Oct 2026, computed style, banner-timer |
 | `--color-card-hover` | `#17144B` | наявний бренд | наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style, case-card:hover |
 | `--color-tile` | `#0B0A22` | смак | рішення користувача, D-209, the side menu's tile marked OK by the founder on 4 Nov 2026 (origin read from the sheet header) |
 
@@ -265,7 +263,7 @@ The four plate rows marked **none** take their origin from a critique row that m
 
 Stage 08 split the one flat list into levels in `design/system/tokens.css`, the source; the tables above are the colour part of its first level, each value with its origin carried as it was recorded.
 
-- **Primitive, 536.** Every raw value with its origin: colour 168, shadow 96, gradient 68, size 63, icon 42, motion 29, space 15, tracking 14, blur 12, shape 11, filter 8, radius 8, font 2. The pictures live beside it in `design/system/art.css`.
+- **Primitive, 515.** Every raw value with its origin: colour 157, shadow 96, gradient 68, size 57, icon 42, motion 28, space 15, tracking 14, blur 12, radius 8, shape 8, filter 8, font 2. The 21 that no product file read left at the close (`D-279`); their values stay recorded in `DESIGN-artifacts.md`. The pictures live beside it in `design/system/art.css`.
 - **Semantic, 132 roles**, each a `var()` of a primitive with its readers counted, its parent and its contrast, in both themes: ink `--text-*` 29, fill `--bg-*` 66, line `--line-*` 18, depth `--depth-*` 19. A role is named by the surface it paints; `-on-plate` marks the same job on a plate that keeps its colour.
 - **State tokens**, made with the first component that wears the state, in both themes: `--bg-hover`, `--bg-active`, `--line-focus` (`D-263`), then `--line-act`, `--line-lit`, `--line-control`, `--bg-toggle-hover`, `--line-focus-on-plate`. The ring is drawn on `:focus-visible` only.
 - **Component tokens, 47**, where a component needs a value no role holds, each in both themes (the Button's eight since `D-263`, `--item-card-wash` since `D-272`, the drops of `D-273`).
@@ -352,7 +350,6 @@ Measured on the screens at 1440, with the 375 value after the slash where it cha
 | `--size-label` | `14px` | наявний бренд | наявний бренд, baseline walk of 20 Oct 2026, computed style, case-card__name |
 | `--size-text` | `16px` | наявний бренд | наявний бренд, baseline walk of 20 Oct 2026, computed style, game-preview__name |
 | `--size-title` | `20px` | наявний бренд | наявний бренд, baseline walk of 20 Oct 2026, computed style, header__title, case-card__price |
-| `--size-panel` | `24px` | наявний бренд | наявний бренд, baseline walk of 20 Oct 2026, computed style |
 | `--size-stat` | `30px` | наявний бренд | наявний бренд, baseline walk of 20 Oct 2026, computed style, statistic-score |
 | `--size-micro` | `9px` | наявний бренд | наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style |
 
@@ -383,12 +380,8 @@ A full height left rail and a header that starts at its edge, the baseline's two
 
 | Token | Value | Parent | Origin, as recorded |
 |---|---|---|---|
-| `--size-btn-s` | `28px` | наявний бренд | наявний бренд, baseline walk of 20 Oct 2026, computed style, small-button |
-| `--size-btn-m` | `40px` | наявний бренд | наявний бренд, baseline walk of 20 Oct 2026, computed style, sign-in-btn |
-| `--size-btn-l` | `48px` | наявний бренд | наявний бренд, baseline walk of 20 Oct 2026, computed style, large-button |
 | `--size-ticker` | `120px` | наявний бренд | наявний бренд, baseline walk of 20 Oct 2026, computed style, drops-live-feed |
 | `--size-banner` | `340px` | наявний бренд | наявний бренд, baseline walk of 20 Oct 2026, computed style, banner-content |
-| `--size-mode` | `160px` | наявний бренд | наявний бренд, baseline walk of 20 Oct 2026, computed style, game-preview |
 | `--size-drop` | `92px` | наявний бренд | наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style |
 | `--size-rail` | `250px` | наявний бренд | наявний бренд, baseline.md 13, the rail measured above 1440 |
 | `--size-rail-collapsed` | `70px` | наявний бренд | наявний бренд, baseline.md 13, the rail measured at 1440 and below |
@@ -496,8 +489,6 @@ Icons are masks in the colour of the text around them, Solar Bold plus drawn mar
 | Token | Value | Parent | Origin, as recorded |
 |---|---|---|---|
 | `--shape-hex-fill` | `SVG mask, data URI` | наявний бренд | наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style |
-| `--shape-hex-line` | `SVG mask, data URI` | наявний бренд | наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style |
-| `--shape-hex-outer` | `SVG mask, data URI` | смак | рішення користувача, D-209, founder of 31 Oct 2026 |
 | `--shape-hex-inner` | `SVG mask, data URI` | смак | рішення користувача, D-209, founder of 31 Oct 2026 |
 | `--shape-feed-ring` | `SVG mask, data URI` | технічне рішення | технічне рішення, the performance pass of 10 Nov 2026, D-214 (origin read from the sheet header) |
 | `--shape-ring-mask` | `SVG mask, data URI` | смак | рішення користувача, D-214, rare-mark.css, founder of 10 Nov 2026 (origin read from the sheet header) |
@@ -531,25 +522,16 @@ Declared in `design/kit/kit.css` (moved from `design/_theme.css` at step 3) and 
 | Token | Value | Parent | Origin, as recorded |
 |---|---|---|---|
 | `--color-scrim` | `rgba(6, 10, 30, .72)` | атрибут A3 | структура, wireframes/_wf.css, stage 04 drew it black at 66 % |
-| `--color-footer-base` | `#030214` | наявний бренд | наявний бренд, walk of the baseline site on 22 Oct 2026, computed style, copyright-wrapper, D-196 |
-| `--color-mode-glow` | `#2B1751` | наявний бренд | наявний бренд, founder screenshots of 20 Oct 2026, pixel at the foot of the Cases card |
-| `--color-rare-gold` | `var(--color-rarity-1)` | смак | підібрано під характер, D-209 rare drops of 1 Nov 2026, D-224 |
 | `--color-rare-fire` | `#FF5A2E` | смак | підібрано під характер, D-209 rare drops of 1 Nov 2026 |
 | `--color-rare-zap` | `#8FD3FF` | смак | підібрано під характер, D-209 rare drops of 1 Nov 2026 |
-| `--color-field-edge` | `#CECED4` | атрибут A2 | наявний бренд, D-186 |
-| `--color-footer-edge` | `#65A3FF` | атрибут A1 | наявний бренд, baseline.md 13.2 |
 | `--color-rarity-7` | `#DDDDDD` | атрибут A4 | наявний бренд, baseline.md 13.4 |
 | `--color-risk-extreme` | `#FF4D3D` | смак | founder of 2 Nov 2026 in case-tiles.css, D-209 |
 | `--color-plate-r1-a` | `#9E6905` | **none** | stage 06 critique of 10 Nov 2026, row 15, D-215 |
 | `--color-plate-r1-b` | `#B4400F` | **none** | stage 06 critique of 10 Nov 2026, row 15, D-215 |
-| `--color-plate-r3-a` | `#A62BC4` | **none** | stage 06 critique of 10 Nov 2026, row 15, D-215 |
-| `--color-plate-r3-b` | `#4A1260` | **none** | stage 06 critique of 10 Nov 2026, row 15, D-215 |
-| `--color-plate-r5-a` | `var(--color-rarity-5)` | **none** | stage 06 critique of 10 Nov 2026, row 15, D-215 |
 | `--color-plate-r5-b` | `#1B2A8F` | **none** | stage 06 critique of 10 Nov 2026, row 15, D-215 |
 | `--size-action-label` | `20px` | атрибут A3 | рішення користувача, D-187 |
 | `--size-rarity-line` | `2px` | атрибут A4 | рішення користувача, D-190, D-59 |
 | `--size-action` | `56px` | атрибут A2 A3 | рішення користувача, D-187 |
-| `--size-daily` | `344px` | наявний бренд | наявний бренд, baseline walk of 20 Oct 2026, computed style, daily-cases-bg |
 | `--shadow-action` | `0 8px 36px rgba(251, 63, 138, .45)` | атрибут A3 | рішення користувача, D-187 |
 | `--shadow-glow` | `0 0 12px` | атрибут A4 | рішення користувача, D-187 |
 | `--mix-rarity-tint` | `18%` | атрибут A4 | рішення користувача, D-188 |
@@ -560,9 +542,7 @@ Declared in `design/kit/kit.css` (moved from `design/_theme.css` at step 3) and 
 | `--mix-light-pad` | `55%` | атрибут A3 | рішення користувача, D-188 |
 | `--motion-rail-icon` | `.95s` | смак | підібрано під характер, design principle 2, D-209 |
 | `--motion-ease-rail-icon` | `cubic-bezier(.3, .7, .3, 1)` | смак | підібрано під характер, D-209 |
-| `--motion-rare-drop` | `4s` | смак | підібрано під характер, long enough to watch, short enough to compare, D-209 |
 | `--shape-hex` | `SVG mask, data URI` | наявний бренд | наявний бренд, founder screenshots of 20 Oct 2026, pixel, the ticker drop |
-| `--shape-case-mark` | `SVG mask, data URI` | смак | рішення користувача, D-213, stage-lab.html rows H to J |
 
 Four icons, `--icon-close`, `--icon-mute`, `--icon-google` and `--icon-crown`, and eight pictures, `--art-banner` and the seven of the Daily panel's earlier build, `--art-daily-bg`, `--art-daily-rings`, `--art-daily-1` to `-5`, are not drawn either. The first three icons sit in a dialog and a toggle that the loads did not open.
 

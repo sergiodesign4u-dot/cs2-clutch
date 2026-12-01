@@ -13,27 +13,27 @@ Facts, not decisions. What every custom property of `design/kit/kit.css` is, whe
 
 ## The numbers
 
-Counted now so step 9 prints them as "before"; the "after" column is filled at step 9.
+Counted now so step 9 prints them as "before"; the "after" column was filled at the close, 2 December 2026, for the rows the system still has an answer to (`D-279`); `design/kit/pixel-proof.html` shows them.
 
 | What | Before (26 Nov 2026) | After |
 |---|---|---|
-| Rules in `kit.css` | 3663 | |
-| Rules no coloured state wears at load | 1326 (parts 2 and 3, on `wf-*`: 979; part 4: 347) | |
-| Variables in `:root` | 554 | |
+| Rules in `kit.css` | 3663 | 3115 in 82 files of `design/system/` |
+| Rules no coloured state wears at load | 1326 (parts 2 and 3, on `wf-*`: 979; part 4: 347) | not carried; they stay in `design/v4/kit.css`, frozen (`D-275` Q12) |
+| Variables in `:root` | 554 | 515 primitives, 132 roles and 47 component tokens in each theme |
 | by kind | color 147, shadow 81, size 65, gradient 63, art 55, icon 44, motion 29, space 15, tracking 14, blur 12, shape 11, radius 8, filter 8, font 2 | |
 | Distinct colour values written in `kit.css` (variables and the colours inside gradients and shadows) | 231 | |
 | Custom properties declared inside a component rule, not in `:root` | 432 names, 844 declarations, 382 of them a literal pixel value | |
 | `:root` variables used in at least one live rule | 497 | |
 | used only in rules no state wears | 47 | |
-| used nowhere (orphans) | 10 | |
+| used nowhere (orphans) | 10 | 0: 21 read by no product file deleted at the close (`D-279`) |
 | used exactly once | 218 | |
 | painting two or three surfaces (ink, fill, line) in live rules | 18 | |
-| with an origin comment beside the declaration | 554 of 554 | |
+| with an origin comment beside the declaration | 554 of 554 | every primitive; every role with its readers, parent and contrast |
 | named in `DESIGN.md` | 140 | |
 | Near-identical colour pairs (drift candidates) | 148, 32 of them between two variables | |
-| Pixel literals in a rule equal to a `--space-*`, `--size-*` or `--radius-*` value | 87 | |
+| Pixel literals in a rule equal to a `--space-*`, `--size-*` or `--radius-*` value | 87 | 0 in components; in the screens' rules 2 read a primitive, 36 named as block geometry (`D-278`) |
 | References to a variable no file declares | 24 (11 set by a style attribute or a script, 13 declared nowhere) | |
-| Semantic roles | 0 (stage 07 named none, by design) | |
+| Semantic roles | 0 (stage 07 named none, by design) | 132 |
 
 ## Changes of look, named
 

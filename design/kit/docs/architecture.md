@@ -6,7 +6,7 @@ The rules of `design/system/`, the code the product loads, and of `design/kit/`,
 
 They are different axes, and mixing them is the commonest mistake (`CLAUDE.md`, "Two ladders").
 
-**The ladder of tokens: where a value comes from.** Two levels a theme can see, in one file, `design/system/tokens.css`, and a third a component owns. At the close: 536 primitives, 132 roles and 47 component tokens, every role and component token in both themes.
+**The ladder of tokens: where a value comes from.** Two levels a theme can see, in one file, `design/system/tokens.css`, and a third a component owns. At the close: 515 primitives, 132 roles and 47 component tokens, every role and component token in both themes.
 
 1. **Primitive.** A raw value with its origin comment beside it, carried from `design/kit/kit.css` line for line: `--color-*`, `--space-*`, `--radius-*`, `--size-*`, `--tracking-*`, `--font-*`, `--motion-*`, `--shadow-*`, `--gradient-*`, `--blur-*`, `--filter-*`, `--shape-*`, `--icon-*`. The pictures, `--art-*`, live beside it in `design/system/art.css` (`D-259`).
 2. **Semantic.** A role a component reads: a job that repeats in two blocks or more, may part from its neighbour, and paints one surface. Every role is a `var()` of a primitive, never a literal, and its comment says who reads it, its parent and its contrast in both themes.

@@ -100,7 +100,7 @@
 (function () {
   var cs = getComputedStyle(document.documentElement), esc = KitTokens.esc;
   document.querySelectorAll('[data-v]').forEach(function (b) { b.textContent = cs.getPropertyValue(b.getAttribute('data-v')).trim(); });
-  var TYPE = ['--size-xl', '--size-l', '--size-m', '--size-s', '--size-xs', '--size-unit', '--size-chip', '--size-label', '--size-text', '--size-title', '--size-panel', '--size-stat', '--size-micro', '--size-lead', '--size-badge-text', '--size-tile-icon', '--size-head-l'];
+  var TYPE = ['--size-xl', '--size-l', '--size-m', '--size-s', '--size-xs', '--size-unit', '--size-chip', '--size-label', '--size-text', '--size-title', '--size-stat', '--size-micro', '--size-lead', '--size-badge-text', '--size-tile-icon', '--size-head-l'];
   function px(p) { var d = document.createElement('div'); d.style.cssText = 'position:absolute;visibility:hidden;width:var(' + p + ')'; document.body.appendChild(d); var w = d.getBoundingClientRect().width; d.remove(); return w; }
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; if (reduce) document.getElementById('mo-reduced').hidden = false;
   KitTokens.load().then(function (t) {

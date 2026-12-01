@@ -99,18 +99,11 @@
   --size-label: 14px; /* a case name, a button label, a description; наявний бренд, baseline walk of 20 Oct 2026, computed style, case-card__name, game-preview__description */
   --size-text: 16px; /* a mode name, a section line, a tier name, a large button; наявний бренд, baseline walk of 20 Oct 2026, computed style, game-preview__name, header__description */
   --size-title: 20px; /* a section title, a price; наявний бренд, baseline walk of 20 Oct 2026, computed style, header__title, case-card__price */
-  --size-panel: 24px; /* the Daily cases heading; наявний бренд, baseline walk of 20 Oct 2026, computed style, daily-case-progress-home__main-header */
   --size-stat: 30px; /* a footer counter; наявний бренд, baseline walk of 20 Oct 2026, computed style, statistic-score; 22px at 390 */
-  --size-btn-s: 28px; /* a small button; наявний бренд, baseline walk of 20 Oct 2026, computed style, small-button */
-  --size-btn-m: 40px; /* a button: Sign in, Support, Available cases; наявний бренд, baseline walk of 20 Oct 2026, computed style, sign-in-btn */
-  --size-btn-l: 48px; /* a large button: All cases; наявний бренд, baseline walk of 20 Oct 2026, computed style, large-button */
   --size-ticker: 120px; /* the live drop ticker; наявний бренд, baseline walk of 20 Oct 2026, computed style, drops-live-feed */
   --size-banner: 340px; /* the event banner at 1440; наявний бренд, baseline walk of 20 Oct 2026, computed style, banner-content */
-  --size-mode: 160px; /* a mode card; наявний бренд, baseline walk of 20 Oct 2026, computed style, game-preview */
   --size-edge: 2px; /* the edge of a pill, filled or ghost; наявний бренд, baseline walk of 20 Oct 2026, computed style, rose-button border */
   --color-text-soft: #CECED4; /* a description on a mode card; наявний бренд, baseline walk of 20 Oct 2026, computed style, game-preview__description */
-  --color-mode: #100F2C; /* a mode card; наявний бренд, baseline walk of 20 Oct 2026, computed style, game-preview */
-  --color-timer: rgba(2, 12, 23, .7); /* a countdown plate over art; наявний бренд, baseline walk of 20 Oct 2026, computed style, banner-timer */
   --color-risk-low: #33CC66; /* a low-risk mark; наявний бренд, baseline walk of 20 Oct 2026, computed style, risk-level__skull */
   --color-risk-mid: #65A3FF; /* a medium-risk mark; наявний бренд, baseline walk of 20 Oct 2026, computed style, risk-level__skull */
   --color-risk-high: #D22BCE; /* a high-risk mark; наявний бренд, baseline walk of 20 Oct 2026, computed style drew #7E2DC8, 2.89:1, so rarity step 3 carries it */
@@ -121,7 +114,6 @@
   /* The baseline look, third pass, D-194: every block walked element by element, pseudo-elements included */
   --size-micro: 9px; /* a skin name under its weapon in the ticker; наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style, cases-live-tape-item h6 */
   --shape-hex-fill: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 136 118%22%3E%3Cpath d=%22M123,58 L96,106 L40,106 L13,58 L40,12 L96,12 Z%22/%3E%3C/svg%3E"); /* the inner hexagon behind a drop, filled with its rarity; наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style, hex-bg path.color-fill, viewBox 136 by 118 */
-  --shape-hex-line: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 136 118%22 fill=%22none%22 stroke=%22%23000%22%3E%3Cpath stroke-width=%22.5%22 d=%22M135,58 L102,117 L34,117 L1,58 L34,1 L102,1 Z%22/%3E%3Cpath stroke-width=%221%22 stroke-dasharray=%224 2%22 d=%22M5,58 L36,4 L100,4 L131,58 L100,114 L36,114 Z%22/%3E%3Cpath stroke-width=%221%22 d=%22M123,58 L96,106 L40,106 L13,58 L40,12 L96,12 Z%22/%3E%3C/svg%3E"); /* the three hexagon lines behind a drop, one dashed; наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style, hex-bg path.outer-stroke, color-stroke, color-fill-stroke */
   --color-mode-light: #7E2DC8; /* the purple light behind a mode card art, blurred 40px at 80 %; наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style, game-preview::before */
   --color-card-hover: #17144B; /* a case card under the pointer; наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style, case-card:hover */
   --blur-mode: 40px; /* the blur of the light behind a mode card art; наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style, game-preview::before filter */
@@ -229,7 +221,6 @@
   --gradient-button-sheen: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, .26) 50%, transparent 58%); /* the light that crosses a filled button under the pointer; рішення користувача, D-209 update of 4 Nov 2026, buttons-lab.html; from buttons.css as --btn-sheen */
 
   /* v4: Shapes and masks, an outline a layer is cut to */
-  --shape-hex-outer: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 136 118%22 fill=%22none%22 stroke=%22%23000%22%3E%3Cpath stroke-width=%22.5%22 d=%22M135,58 L102,117 L34,117 L1,58 L34,1 L102,1 Z%22/%3E%3Cpath stroke-width=%221%22 stroke-dasharray=%224 2%22 d=%22M5,58 L36,4 L100,4 L131,58 L100,114 L36,114 Z%22/%3E%3C/svg%3E"); /* the outer two of --shape-hex-line, the same paths; рішення користувача, D-209, founder of 31 Oct 2026: "как у нас сейчас плюс как на дедди скинс подложку для скинов"; also the rare drops' hexagon, rare-drops.css; from theme.css as --v4-hex-outer */
   --shape-hex-inner: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 136 118%22 fill=%22none%22 stroke=%22%23000%22%3E%3Cpath stroke-width=%221.6%22 d=%22M123,58 L96,106 L40,106 L13,58 L40,12 L96,12 Z%22/%3E%3C/svg%3E"); /* the inner line of --shape-hex-line, drawn a little heavier to carry the gradient; рішення користувача, D-209, founder of 31 Oct 2026: "самый внутренний бордер сделаем градиентом"; from theme.css as --v4-hex-inner */
   --shape-feed-ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 176 158'%3E%3Cdefs%3E%3Cfilter id='a' filterUnits='userSpaceOnUse' x='-20' y='-20' width='176' height='158'%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-20' y='-20' width='176' height='158'%3E%3CfeGaussianBlur stdDeviation='6.9'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' stroke='%23000' stroke-width='3.6' stroke-linejoin='round'%3E%3Cpath filter='url(%23b)' stroke-opacity='.28' transform='translate(-4.2 -4.2)' d='M128 59L98 110.96L38 110.96L8 59L38 7.04L98 7.04Z'/%3E%3Cpath filter='url(%23a)' stroke-opacity='.55' transform='translate(-2.1 -2.1)' d='M128 59L98 110.96L38 110.96L8 59L38 7.04L98 7.04Z'/%3E%3Cpath d='M128 59L98 110.96L38 110.96L8 59L38 7.04L98 7.04Z'/%3E%3C/g%3E%3C/svg%3E"); /* a live drop's ring and its light in one mask, no filter; технічне рішення, the performance pass of 10 Nov 2026, D-214; from theme.css as --v4-feed-ring */
   --shape-ring-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 136 118'%3E%3Cpath d='M128 59L98 110.96L38 110.96L8 59L38 7.04L98 7.04Z' fill='none' stroke='%23000' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E"); /* the ring a rare mark's current runs round; рішення користувача, D-214, rare-mark.css, founder of 10 Nov 2026; from rare-mark.css as --rm-ringmask */
@@ -290,26 +281,15 @@
   /* ===== Kept at the cleanup of stage 07 step 3, D-229: v4's own scripts and rules reach these, some only for a rarity, a hover or a risk the
      twelve measured loads did not draw (case-blocks.js builds the rarity plates by name), so they are the product's and stay ===== */
   --color-scrim: rgba(6, 10, 30, .72); /* the ground behind a dialog; the ground at 72 %; структура, wireframes/_wf.css, stage 04 drew it black at 66 % */
-  --color-footer-base: #030214; /* the strip under the footer, the copyright row; наявний бренд, walk of the baseline site on 22 Oct 2026, computed style, copyright-wrapper, D-196 */
-  --color-mode-glow: #2B1751; /* the purple glow at the art end of a mode card; наявний бренд, founder screenshots of 20 Oct 2026, pixel at the foot of the Cases card */
-  --color-rare-gold: var(--color-rarity-1); /* the rare drop's colour, --color-rarity-1, the top of the ladder, written as its variable since D-224; підібрано під характер, D-209 rare drops of 1 Nov 2026; from rare-drops.css as --rd-gold */
   --color-rare-fire: #FF5A2E; /* ember, as Emberforge's light in v4; підібрано під характер, D-209 rare drops of 1 Nov 2026; from rare-drops.css as --rd-fire */
   --color-rare-zap: #8FD3FF; /* lightning, --color-blue lifted; підібрано під характер, D-209 rare drops of 1 Nov 2026; from rare-drops.css as --rd-zap */
-  --color-field-edge: #CECED4; /* edge of a field or a checkbox, never text; наявний бренд; рішення користувача, D-186 */
-  --color-footer-edge: #65A3FF; /* the 2px line across the top of the footer; наявний бренд, baseline.md 13.2 */
   --color-rarity-7: #DDDDDD; /* rarity step 7; наявний бренд, baseline.md 13.4 */
   --color-risk-extreme: #FF4D3D; /* the fourth band of the risk bolts, founder of 2 Nov 2026 in case-tiles.css: "4 штуки: Low, Medium, High и Extreme"; D-209; no case carries it yet, its threshold not decided; from case-tiles.css as --color-risk-extreme */
   --color-plate-r1-a: #9E6905; /* from theme.css as --v4-plate-r1-a */
   --color-plate-r1-b: #B4400F; /* from theme.css as --v4-plate-r1-b */
-  --color-plate-r3-a: #A62BC4; /* from theme.css as --v4-plate-r3-a */
-  --color-plate-r3-b: #4A1260; /* from theme.css as --v4-plate-r3-b */
-  --color-plate-r5-a: var(--color-rarity-5); /* from theme.css as --v4-plate-r5-a */
   --color-plate-r5-b: #1B2A8F; /* from theme.css as --v4-plate-r5-b */
-  --size-daily: 344px; /* the Daily cases panel; наявний бренд, baseline walk of 20 Oct 2026, computed style, daily-cases-bg */
   --motion-rail-icon: .95s; /* one story; longer than a state change because it is the event, shorter than a wait; підібрано під характер, design principle 2; D-209, the side menu's icons; from rail-icons.css as --ri-play */
   --motion-ease-rail-icon: cubic-bezier(.3, .7, .3, 1); /* підібрано під характер; the side menu's icons, D-209; from rail-icons.css as --ri-ease */
-  --motion-rare-drop: 4s; /* one landing and its afterglow, then again; підібрано під характер, long enough to watch, short enough to compare; D-209 rare drops of 1 Nov 2026; from rare-drops.css as --rd-loop */
-  --shape-case-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23FF8DBD'/%3E%3Cstop offset='1' stop-color='%23FB3F8A'/%3E%3C/linearGradient%3E%3ClinearGradient id='l' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23FB3F8A' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23FB3F8A'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' x1='1' y1='0' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23FB3F8A' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23FB3F8A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='0' y='0' width='22' height='2' fill='url(%23l)'/%3E%3Crect x='50' y='0' width='22' height='2' fill='url(%23r)'/%3E%3Cpath d='M22 0h28L36 17z' fill='url(%23g)'/%3E%3Cpath d='M29 3h14l-7 8z' fill='%23140F36'/%3E%3Ccircle cx='36' cy='21.5' r='2.2' fill='%23FB3F8A'/%3E%3C/svg%3E"); /* the reel's pointer, a cut chevron in the pink; рішення користувача, D-213, stage-lab.html rows H to J: "стрелочки сделай интереснее, визуальнее"; from case-stage.css as --v4c-mark */
 
   /* ===== Stage 07 step 3 batch 2, the molecules' language, D-231 ===== */
   /* the geometry two or more molecules read: the half steps of the ladder (a quarter, a half or three quarters of the way to the next step,
@@ -453,7 +433,6 @@
   --color-tab: #1A1940; /* v4 case-stage.css: z .v4c-won-x background, the multiple's tab. Outcome card; рішення користувача, D-209 (v4) carried by D-231 */
   --color-up-tab: #0F2E33; /* v4 case-stage.css: z .v4c-won-x.is-up background, the tab of an item worth more than the open. Outcome card; рішення користувача, D-209 (v4) carried by D-231 */
   --color-wash: rgba(255, 255, 255, .07); /* v4 account-home.css: .am3-copy background. Popover menu; рішення користувача, D-209 (v4) carried by D-231 */
-  --color-done: #7BE8A0; /* v4 account-home.css: .am3-copy.is-done color, Copied. Popover menu; рішення користувача, D-209 (v4) carried by D-231 */
   --color-done-wash: rgba(51, 204, 102, .18); /* v4 account-home.css: .am3-copy.is-done background. Popover menu; рішення користувача, D-209 (v4) carried by D-231 */
   --color-fail: #FF8FA3; /* v4 account-home.css: .am3-copy.is-fail color, Not copied. Popover menu; рішення користувача, D-209 (v4) carried by D-231 */
   --color-fail-wash: rgba(209, 39, 62, .2); /* v4 account-home.css: .am3-copy.is-fail background. Popover menu; рішення користувача, D-209 (v4) carried by D-231 */

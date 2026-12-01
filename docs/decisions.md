@@ -8196,3 +8196,17 @@ Dark does not move. The other primitives these two components read directly wait
 **Not met, named.** The header figures stay under 44 at 360: stacked in a 64px strip above the ticker, 44 each would need the strip to grow. The ticker's Pause stays 35 by 40: above the 32 a small control inside content keeps (`D-144`), so C12 is withdrawn for it.
 
 **Rejected.** Reading a primitive by value alone, which ties a padding to a type size; growing a control's drawn height to 44, which moves the shell the baseline drew; a separate role for the key's size, which no theme would move.
+
+## D-279. Stage 08 closed: the rule on tokens replaced, the system's own CLAUDE.md, 21 unread primitives deleted
+
+**Date:** 2026-12-02. **Stage:** 08, step 9, the close. **Founder:** "го" (go), to the close's report: the table of what leaves and enters `CLAUDE.md` with its budget, the draft of `design/system/CLAUDE.md`, and Q4 with its recommendation.
+
+**Done.**
+1. **`CLAUDE.md`, the close by the ritual.** Deleted: the paragraph "Values migrate, they are never re-derived" with stage 07's rule that "залишаємо" goes into `design/kit/kit.css` and `kit.html` is regenerated, a rule pointing into a frozen file; the migration chain it told is in this file. Added in its place, one paragraph, "Tokens; values migrate, they are never re-derived": where the code and the stand live, the levels (primitive, semantic, a component token where no role holds the value), a value changed only by "variable, was, becomes, why" in its token, a markup change on the component and its screens, a role and a state in both themes or not at all, a new component as five things. "Two ladders" names the component token. Budget: 131 lines before, 131 after.
+2. **`design/system/CLAUDE.md`**, eight lines, loaded when work happens in that folder. Its six rules as the pack sets them, with two named differences: three levels, not two (`D-263`), and the pair in `[data-theme="light"]`, the second theme here (`D-258`).
+3. **Q4, as recommended:** the 21 primitives no product file read are deleted from `tokens.css` (`--size-panel`, `--size-btn-s`, `-m`, `-l`, `--size-mode`, `--size-daily`, `--color-mode`, `--color-timer`, `--color-mode-glow`, `--color-footer-base`, `--color-footer-edge`, `--color-field-edge`, `--color-rare-gold`, `--color-plate-r3-a`, `-r3-b`, `-r5-a`, `--color-done`, `--shape-hex-line`, `--shape-hex-outer`, `--shape-case-mark`, `--motion-rare-drop`), with their 21 tiles in `kit.html`, the Account menu page's listing, the Daily cases row of `typography.html`, `geometry.html`'s list and their rows in `DESIGN.md`. Their values stay recorded in `DESIGN-artifacts.md` and `research/docs/baseline.md`. 515 primitives remain.
+4. **Status:** Tokens + Components is Done in `README.md`, with a section "Tokens"; `/_nav.js` already carried `done: true` on the child since step 4, and `wip` stays on the Design System group until stage 11.
+
+**Measured.** Computed style of every element on the 51 states and the hub, before and after the deletion, 104 loads: no element of a screen differs; the only rows are the two known noises, the hub's lazy pictures and the case stage's baked card on `case-degraded.html` at 360, whose drop shows or not with the Rare marks' random phase (named at `D-274`). The stand's 79 pages, `kit.html` and `shell.html` load at 375 and 1440 with no failed request, no script error and no sideways scroll.
+
+**Rejected.** Keeping the 21 as a record of the baseline's register: `tokens.css` is the product's values, the record is `DESIGN-artifacts.md`.
