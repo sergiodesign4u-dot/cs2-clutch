@@ -207,3 +207,73 @@ Read against "Вхід і вихід" and "Готово, коли" of the stage 
 | This checklist | done | |
 
 **After the close, `D-257`.** Row A1 once more: the strip's cards are drawn by the case's published chances, not evenly. Measured over 1 260 cards of the fast part, each item's share sits within about a point of its chance; before, the code drew each of the nine evenly, one in nine. The no near miss check still finds 0 violations.
+
+## Stage 08, step 9: the check, first pass, 1 Dec 2026
+
+**What was read.** `design/system/` (tokens, base, layout, art, index, the 71 component files, the seven screens' blocks, the scripts), the 80 pages of `design/kit/` with their registry and docs, the 44 coloured screens (51 states) and, for structure, their grey originals in `wireframes/`. The theme switch had left the screens before the pass (`D-277`), so every screen was read in the product's one theme.
+
+**Instruments, each taken in full before any merge.**
+
+| Instrument | How it ran | Coverage it reported |
+|---|---|---|
+| Codex, read only | gpt-5.6-terra, effort medium, no `--write`, three tasks by method: tokens and sources (10 classes), structure, registry and coverage (12), states, theme, pixel proof and the grey (7) | 131 roles in each theme, 537 primitives, 78 CSS files, 44 screens, 80 stand pages, 71 imports, 30 rename rows, 156 rows of the three named lists, 8 grey pairs, 30 contrast pairs recomputed |
+| Reader, a clean-context subagent | Sonnet; the repository only, the logs, `decisions.md` and `tokens-audit.md` forbidden; the next stage's question on one component a level: Segmented control, Item card, Payment panel | 3 pages, 3 CSS files, `architecture.md` |
+| Claude, page against screen | the same class string on the stand page and on every state, computed style compared (15 properties, dark, 1440; `scratchpad/s9/pvs.js`) | 757 class strings, 51 states |
+| Claude, page format | the order of the page's sections, Anatomy pointing at classes, a rule naming another component, States in both themes or saying there are none | 71 pages |
+| Claude, state snapshots | `design/kit/tools/shoot-states.js --check` on every page that declares `KIT_SHOTS` | 41 pages, 252 snapshots |
+| Claude, single-reader colours | every primitive step 3 left "read in one block only, for step 9", its readers counted again in `design/system/` | 167 names |
+| `/impeccable audit` | a subagent, read only: the 51 states at 1440 and at 360 with touch, 106 loads; the detector on eight main pages at both widths | 106 loads, 16 detector runs |
+| Claude, press areas | from the centre of each control the impeccable pass named, how far out a press still lands on it, at 360 with touch (`hit.js`) | 14 selectors on three screens |
+| Dry run on the grey, a subagent | Sonnet; the four densest grey-only pages against the inventory, the census, the component pages and `microcopy.md` | 4 pages of 83 grey-only, 38 component uses |
+
+**Dedup.** Two rows are one when they name the same declaration or the same element for the same reason; a row found by two instruments says so in "Found by".
+
+### Findings, merged, before the founder's review
+
+Status: proposed (a fix is put to the founder), asked (a decision is the founder's), withdrawn on verification (with the reason).
+
+| # | Class | Where | What | Found by | Status |
+|---|---|---|---|---|---|
+| C1 | Usage counts | `tokens.css`, the semantic comments | figures of readers out of date since step 8 moved 121 reads onto roles: of 21 roles counted, 15 differ (`--text-hi` says 117 rules, 115 read it; `--bg-act` 9, 13; `--line-edge` 61, 57) | Codex; recounted by Claude on five | proposed: recount all 131 roles by script and write the figures |
+| C2 | Primitive read by a page | `account.html`, `account-degraded.html`, `cashout-dialog.html` (`--item-tier: var(--color-rarity-N)`), `index.html` (`--r1`, `--r2` from `--color-plate-r*`) | a screen sets a colour from the primitive level; the Item card page says the tier is `var(--bg-rarity-N)` | Codex | proposed: the tier from its role; the Money strip's two plate colours named on its page as data a page may pass |
+| C3 | Primitive with no reader | `tokens.css`, `--color-refuse` | read by no rule of the product since the Note line took `--text-fail` (`D-271` Q3); only the stand lists it | Claude (Codex counted the stand's listing as a reader) | proposed: delete it, with its line in `tokens-audit.md` |
+| C4 | A single-reader colour that repeated | `--color-price-plate`, read by `case-tile.css` and `dialog.css` | two blocks read it, both headers still say "read in this block only" | Claude | proposed: a role, `--bg-price-plate`, the same value in both themes (a plate under money) |
+| C5 | Single-reader colours, the verdict | 167 names step 3 left for step 9 | 145 read by one block each are the block's own picture (the banner, the ladder, the ruler, the footer's plates, the rare marks): unique, kept as primitives; 17 already read through a role or a component token; one repeated (C4); one orphan (C3). About 30 stand pages and 28 component headers still say "waits for step 9" | Claude | proposed: the verdict recorded in `tokens-audit.md`, the notes made past tense |
+| C6 | Page says something the file does not | `item-card.html`, In the code | "No component token" while the card reads `--item-card-wash` (`D-272`, Q9) | reader, verified by Claude | proposed: the note corrected |
+| C7 | Page says something the file does not | `payment-panel.html` (twice), `dialog.html`, `limits-panel.html`, `verify-form.html` | "joins the system at step 6 / step 8", future tense for steps that are done; the reader could not tell whether `pay.js` is in the system | reader | proposed: present tense, with where each now lives |
+| C8 | Level | `design/kit/inventory.md`, "Level 2, molecules" and "Level 3, organisms" | Breadcrumb, Hero and Popover menu (level 1) listed under level 2; Field and Account head (level 2) under level 3; their own rows, `_nav.js` and `index.css` are right | Codex | proposed: the rows moved to their level's group |
+| C9 | Rules that contradict | `AGENTS.md`, hard rule 4 | "Component tokens wait for stage 09", against `architecture.md` and `D-263` | Codex | proposed: the line brought to `D-263` |
+| C10 | Numbers in a rule | `design/system/screens/*.css`: case 37, home 23, fair 9, account 9, catalogue 3, responsible 2, deposit 1 | 84 pixel values written as numbers in the screens' own blocks, carried rule for rule from `kit.css` (`D-269`) | Codex (case), counted by Claude | asked: Q1 |
+| C11 | Structure against the grey | the Cash out dialog on `account.html`, `account-degraded.html`, `cashout-dialog.html` | "What goes out" is an `h4` under the dialog's `h2`; the grey draws it `h3` (`wireframes/_nav.js`) | impeccable | proposed: `h3`, as the grey |
+| C12 | Press area at 360 | the Item card's tick (20 by 20), arrow links (16 to 20 high), the Drop card's market link (14), the header's figures (16), the money strip's link (30), the ticker's Pause (35 by 40) | under the grey's rule that a text link takes its 44 as a hit area and a small button inside content keeps at least 32 (`D-144`, "Kept under 44, and why") | impeccable, measured by Claude | proposed: the hit area the grey gave them, nothing visible moving |
+| C13 | Press area at 360, the shell | the burger and the header's icon buttons (42), the header's Deposit (40), the footer's links (40), the Favourite (40) | under 44, which the same record calls the shell's floor; the sizes are the baseline's | impeccable, measured by Claude | asked: Q2 |
+| C14 | Small type on money and odds | the Drop card's Chance and Tickets (10px, 9px at 360), the Item card's Starting at and On sale (9px), the limit rules' keys (9px), the No fee and Instant badges (10px), the proof's version badge (10px) | `--size-micro` 9px is the baseline's, `--size-badge-text` 10px a founder pick (`D-209`); principle 3 asks odds and cost to be legible | impeccable | asked: Q3 |
+| C15 | Reader could not understand | `segmented-control.html` | how to choose M or S outside the two named places; whether a group may start with nothing chosen | reader | proposed: one rule of choice and the empty start named on the page |
+| C16 | Reader could not understand | `item-card.html` | how the acts open on a screen with no hover (the tick and focus open them, `item-card.css`); whether a card on its way to Steam can be ticked | reader | proposed: both written on the page |
+| C17 | Reader could not understand | `payment-panel.html` | where Pay's refusal is drawn (the Deposit dock's) | reader | proposed: one line naming the dock |
+| W1 | Count missing | `tokens.css`, `--bg-rarity-1` and `--bg-rarity-7` | no figure of readers | Codex | withdrawn on verification: "no state draws it yet" is the figure, zero |
+| W2 | A state that moves the layout | `case-tile.css`, the price under the pointer | padding grows on hover | Codex | withdrawn on verification: measured, the tile keeps 322px, the price's words do not move, only its plate widens around them |
+| W3 | A state that moves the layout | `account-menu.css` `.is-fail`, `case-tile.css` `.is-missing`, `rail.css` `.is-closed`, `ticker.css` the Pause at rest | geometry changes with the class | Codex | withdrawn on verification: an answer, a data state and the rail's own toggle are not pointer states; the Pause shows on hover by `D-176` ("Pause shows on hover, on keyboard focus and while the strip is held") and measured, nothing in the ticker's head moves |
+| W4 | Contrast | `deposit.html`, the Payment panel's offer | 4.0:1, white on the pink gradient | impeccable | withdrawn on verification: against the lightest pixel under the words, 5.14:1 (`one.js`); the detector took one stop of the gradient |
+| W5 | Contrast | `account.html`, `.account-head__word` | 1.0:1 | impeccable | withdrawn on verification: the skin's name drawn as a watermark, `aria-hidden="true"` |
+| W6 | Contrast | `account.html`, an Item card's name on its tier wash | grey on a moving hue | impeccable | withdrawn on verification: step 8's pixel walk, 0 runs under threshold there |
+| W7 | Look | every page: palette, glow, the font, the pulsing dot, the marquee, the side stripe, nested cards | detector rules | impeccable | withdrawn on verification: the inherited visual language (`D-18`, `D-181`) and the founder's motion (`D-235`); every loop stops under reduced motion |
+| W8 | Words | Provably fair, Home's FAQ, Sign in | a single word on the last line | impeccable | withdrawn on verification: a string that breaks a layout is shortened, never re-laid (`CLAUDE.md`, Voice); none breaks a layout |
+| W9 | Page against screen | the 71 components | 259 differences of a component's own properties between the stand and a screen | Claude | withdrawn on verification, all: a state the class does not carry (`aria-pressed`, `aria-selected`), the holder's modifier (`.seg--s`), a gap the container sets on what it holds, or `kit.html`; no value a page states differs from the screen |
+| W10 | Reader could not understand | `item-card.html`, `segmented-control.html` | the card's width; which rarity is which grade | reader | withdrawn on verification: the width is the Item grid's, as the page says; the ladder is in `tokens.css` and `baseline.md` 13.4, which the reader was not given |
+
+**Clean, with what was counted.** Pairs in the two themes: 131 roles in each, none missing (Codex). Two roles merging in one theme: none (Codex). A component reading a primitive past the six left by `D-275` and `D-276`: none (Codex). Faked states, `:focus` for `:focus-visible`: none (Codex). The registry, the pages, the files and the inventory: 71 each, no mismatch (Codex). The `@import` order against the levels: holds, lines 14 to 39, 43 to 64, 67 to 89 (Codex). Old paths: only historical mentions (Codex). `wireframes/`: no commit since 20 Nov (Codex). Contrast figures in the files: 30 recomputed, none off by more than 0.1 (Codex). Page format: 71 pages in the fixed order, every Anatomy pointing at classes, every rule naming another component, every interactive page's States in both themes (Claude). State snapshots: 252 of 252 byte-equal (Claude). The impeccable pass: no console error, no failed request, no sideways scroll at 360, one `h1` and one `main` a page, no image without alt and no unnamed control in 106 loads.
+
+**The reader's "understood as", checked against what was meant.** Every decision it wrote down for the three components matches the files, but one: it took the Item card page's "No component token" at its word and then listed `--item-card-wash` from the CSS, which is C6. Its "could not understand" list was not empty: C15 to C17.
+
+### The dry run on the grey
+
+Four grey-only pages, the densest of 83: Settings (5.11), Send to Steam (5.3), History (5.9), the batch outcome of two (3.6); 38 component uses, about 22 components. Known holes: 1 (the Account head's plain form at 360, backlog row 5, hit on two pages). New holes, proposed for `backlog.md` at the go:
+
+1. The copy picker on Send to Steam: Offer list and Selected skin, one-off rows of the inventory with no file or page.
+2. A ledger filter on History: a button stepping through values (All cases, Any date) and a lone pressed toggle (Still held); the Segmented control presses only inside a group and the Button has no pressed face.
+3. The string "Language" as a Settings row: no row in `microcopy.md` 5.11 (only the rail's accessible names, G8 and G9).
+4. The provider "X" on Settings: the grey draws it, `microcopy.md` 5.11 has Discord and Google only.
+5. Borderline: the linked-account row (provider, status, act) has no form of its own; the Field's row form can carry it, untested.
+
+The batch outcome holds nothing new: the grey's send act there was removed by `D-219` and is stale in the grey, not a hole.

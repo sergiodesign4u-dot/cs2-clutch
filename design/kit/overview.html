@@ -12,7 +12,7 @@
 <!-- the stand: the project's panel palette, then the stand's own styles -->
 <link rel="stylesheet" href="../../_nav.css">
 <link rel="stylesheet" href="_page.css">
-<script>window.KIT_SECTIONS = [{ id: 'foundations', label: 'Foundations' }, { id: 'inventory', label: 'Inventory' }, { id: 'review8', label: 'Step 8, the move' }, { id: 'review7', label: 'Step 7, the light theme' }, { id: 'review6', label: 'Step 6, the reconcile' }, { id: 'backlog', label: 'Backlog' }, { id: 'review3b', label: 'Round 3b' }, { id: 'review3', label: 'Round 3a' }, { id: 'review2', label: 'Round 2, the molecules' }, { id: 'review', label: 'Round 1, the atoms' }, { id: 'stands', label: 'Where it stands' }];</script>
+<script>window.KIT_SECTIONS = [{ id: 'foundations', label: 'Foundations' }, { id: 'inventory', label: 'Inventory' }, { id: 'review9', label: 'Step 9, the check' }, { id: 'review8', label: 'Step 8, the move' }, { id: 'review7', label: 'Step 7, the light theme' }, { id: 'review6', label: 'Step 6, the reconcile' }, { id: 'backlog', label: 'Backlog' }, { id: 'review3b', label: 'Round 3b' }, { id: 'review3', label: 'Round 3a' }, { id: 'review2', label: 'Round 2, the molecules' }, { id: 'review', label: 'Round 1, the atoms' }, { id: 'stands', label: 'Where it stands' }];</script>
 <script src="_nav.js"></script>
 </head>
 <body class="kt">
@@ -44,6 +44,58 @@
   <h2>Inventory</h2>
   <p>Every component built so far, read from the stand's registry: its level, its file in the system, its states and where it stands. The level comes from <code>design/kit/inventory.md</code>; a component without a row here does not exist yet.</p>
   <div class="kt-tbl"><table style="min-width:760px"><thead><tr><th>Component</th><th class="n">Level</th><th>Group</th><th>File</th><th>States</th><th>Stands on</th></tr></thead><tbody id="kit-inventory"></tbody></table></div>
+</section>
+
+<section class="kt-sec" id="review9">
+  <h2>Step 9, the check: the defect table, for your review</h2>
+  <p>First pass of the stage's final check, 1 December 2026, on your "го" (go). Nothing is fixed yet: the pack asks for the table first, your priorities, then the fixes. The theme switch left the screens before the pass (<code>D-277</code>), so every screen was read in the product's one theme. The full log, with how each instrument ran and what it counted, is <code>design/kit/docs/critique.md</code>, "Stage 08, step 9".</p>
+  <h3>How it was read</h3>
+  <ul class="kt-list">
+    <li><b>Codex</b>, read only, three tasks by method: tokens and sources, structure and coverage, states and the grey. 131 roles in each theme, 537 primitives, 78 CSS files, 44 screens, 80 stand pages.</li>
+    <li><b>A reader</b> with a clean context and the repository only, asked the next stage's question: how to place a Segmented control, an Item card and a Payment panel on a new screen.</li>
+    <li><b>Claude</b>: the page against the screen (757 class strings, computed style), the format of 71 component pages, 252 state snapshots, the 167 colours read by one block, the press areas at 360.</li>
+    <li><b><code>/impeccable audit</code></b>: the 51 states at 1440 and at 360 with touch, 106 loads, and its detector on eight pages.</li>
+    <li><b>A dry run</b> on the four densest grey-only pages against the system.</li>
+  </ul>
+  <h3>Findings</h3>
+  <div class="kt-tbl"><table style="min-width:760px"><thead><tr><th>#</th><th>Where</th><th>What</th><th>Found by</th><th>Proposed</th></tr></thead><tbody>
+    <tr><td>C1</td><td><code>tokens.css</code>, role comments</td><td>Reader counts out of date since step 8 moved 121 reads onto roles: 15 of 21 counted differ (<code>--text-hi</code> says 117, 115 read it).</td><td>Codex</td><td>Recount all 131 by script.</td></tr>
+    <tr><td>C2</td><td>My items, Cash out, Home (<code>style=""</code>)</td><td>A screen sets the Item card's tier from a primitive, <code>--color-rarity-N</code>; its page says <code>--bg-rarity-N</code>.</td><td>Codex</td><td>The tier from its role.</td></tr>
+    <tr><td>C3</td><td><code>--color-refuse</code></td><td>Read by nothing in the product since <code>D-271</code>.</td><td>Claude</td><td>Delete it.</td></tr>
+    <tr><td>C4</td><td><code>--color-price-plate</code></td><td>Read by two blocks, the Case tile and the Dialog; both say "this block only".</td><td>Claude</td><td>A role, <code>--bg-price-plate</code>.</td></tr>
+    <tr><td>C5</td><td>167 colours left "for step 9"</td><td>The verdict: 145 are one block's own picture, kept as primitives; 17 already behind a role or token; C3 and C4. About 58 notes still say "waits for step 9".</td><td>Claude</td><td>Record the verdict; notes in past tense.</td></tr>
+    <tr><td>C6</td><td>Item card page</td><td>Says "No component token"; the card reads <code>--item-card-wash</code> (<code>D-272</code>).</td><td>Reader</td><td>Correct the note.</td></tr>
+    <tr><td>C7</td><td>Payment panel, Dialog, Limits panel, Verify form pages</td><td>"Joins the system at step 6 / 8", future tense for done steps.</td><td>Reader</td><td>Present tense, where each lives.</td></tr>
+    <tr><td>C8</td><td><code>inventory.md</code></td><td>Five rows under the wrong level heading (Breadcrumb, Hero, Popover menu; Field, Account head).</td><td>Codex</td><td>Move them.</td></tr>
+    <tr><td>C9</td><td><code>AGENTS.md</code></td><td>"Component tokens wait for stage 09", against <code>D-263</code>.</td><td>Codex</td><td>Bring the line to <code>D-263</code>.</td></tr>
+    <tr><td>C10</td><td>The screens' own blocks</td><td>84 pixel values as numbers, carried rule for rule from <code>kit.css</code> (<code>D-269</code>).</td><td>Codex, Claude</td><td>Q1</td></tr>
+    <tr><td>C11</td><td>Cash out dialog</td><td>"What goes out" is <code>h4</code>; the grey draws <code>h3</code>.</td><td>impeccable</td><td><code>h3</code>.</td></tr>
+    <tr><td>C12</td><td>Content controls at 360</td><td>Press area under the grey's rule (<code>D-144</code>: a text link takes 44, a small button inside content at least 32): the Item card's tick 20 by 20, arrow links 16 to 20 high, the Drop card's market link 14, the header's figures 16, the money strip's link 30, the ticker's Pause 35 by 40.</td><td>impeccable, Claude</td><td>The hit area, nothing visible moves.</td></tr>
+    <tr><td>C13</td><td>The shell at 360</td><td>Burger and icon buttons 42, header Deposit 40, footer links 40, Favourite 40: under the shell's 44.</td><td>impeccable, Claude</td><td>Q2</td></tr>
+    <tr><td>C14</td><td>Odds and cost labels</td><td>Chance and Tickets on the Drop card 10px (9 at 360), the Item card's Starting at and On sale 9px, the limit rules' keys 9px.</td><td>impeccable</td><td>Q3</td></tr>
+    <tr><td>C15</td><td>Segmented control page</td><td>The reader could not tell how to choose M or S outside the two named places, or whether a group may start with nothing chosen.</td><td>Reader</td><td>Write both.</td></tr>
+    <tr><td>C16</td><td>Item card page</td><td>How the acts open with no hover; whether a card on its way to Steam can be ticked.</td><td>Reader</td><td>Write both.</td></tr>
+    <tr><td>C17</td><td>Payment panel page</td><td>Where Pay's refusal is drawn (the Deposit dock).</td><td>Reader</td><td>One line.</td></tr>
+  </tbody></table></div>
+  <h3>Withdrawn on verification</h3>
+  <ul class="kt-list">
+    <li><b>W1</b> (Codex): no count on rarity 1 and 7. "No state draws it yet" is the count, zero.</li>
+    <li><b>W2, W3</b> (Codex): states that change geometry. The Case tile's price under the pointer, measured: the tile keeps 322px, the price's words stay put, only its plate widens. The others are an answer, a data state, the rail's own toggle and the ticker's Pause, which shows on hover by <code>D-176</code> and moves nothing in its row.</li>
+    <li><b>W4 to W6</b> (impeccable): contrast. The Payment panel's offer is 5.14:1 against the lightest pixel (the detector took one stop of the gradient); the account's big word is a watermark, hidden from readers; the Item card's name passed step 8's pixel walk.</li>
+    <li><b>W7, W8</b> (impeccable): the palette, glow, font, pulsing dot, marquee, side stripe and nested cards are the inherited language (<code>D-18</code>, <code>D-181</code>) and your motion (<code>D-235</code>), every loop still under reduced motion; a lone last word is a string, shortened only if it breaks a layout, and none does.</li>
+    <li><b>W9</b> (Claude): 259 differences between a component on its page and on a screen, every one a state the class does not carry, the holder's modifier or a gap the container sets.</li>
+    <li><b>W10</b> (reader): the Item card's width and the rarity names are answered where it was not allowed to look (the Item grid's page, <code>tokens.css</code>).</li>
+  </ul>
+  <h3>Clean</h3>
+  <p>Pairs in both themes, 131 roles, none missing; no two roles merging in one theme; no component reading a primitive past the six <code>D-275</code> and <code>D-276</code> left; no faked state and no <code>:focus</code> for <code>:focus-visible</code>; registry, pages, files and inventory 71 each; the <code>@import</code> order by level; no live old path; no commit in <code>wireframes/</code>; 30 contrast figures recomputed; 71 component pages in the fixed order; 252 of 252 snapshots byte-equal; no error, no failed request and no sideways scroll in 106 loads.</p>
+  <h3>The dry run on the grey</h3>
+  <p>Four grey-only pages of 83, the densest: Settings, Send to Steam, History and the batch outcome of two; 38 component uses. One known hole (the Account head at 360, backlog row 5) and five new ones, to go into <code>backlog.md</code> for stage 12: the copy picker on Send to Steam (Offer list, Selected skin); a ledger filter on History (a button stepping through values, a lone pressed toggle); the strings "Language" and "X" on Settings, missing from <code>microcopy.md</code>; and, borderline, the linked-account row, which the Field's row form may carry.</p>
+  <h3>Asked</h3>
+  <ul class="kt-list">
+    <li><b>Q1. The 84 numbers in the screens' blocks (C10).</b> Recommended: each value equal to an existing primitive reads it, proven by computed style that nothing moves; the others stay as numbers, named in the file's head as that block's own geometry, since no other block reads them.</li>
+    <li><b>Q2. The shell under 44 at 360 (C13).</b> Recommended: keep the baseline's 40 and 42 as drawn and give each a 44 press area that moves nothing, as C12 does for content.</li>
+    <li><b>Q3. Labels on odds and cost at 9 and 10px (C14).</b> Recommended: Chance, Tickets, Starting at, On sale and the limit rules' keys to 11px, the baseline's own <code>--size-unit</code>, at both widths, because principle 3 asks odds and cost to be legible where money is spent; badges stay at 10px. This changes how those rows look; I will show them before and after.</li>
+  </ul>
 </section>
 
 <section class="kt-sec" id="review8">
@@ -447,7 +499,7 @@
     <li><b>Step 5, done</b> (<code>D-268</code>): the components in rounds, atoms, then molecules, then organisms; each with its file, its states in both themes and its page, added to this panel in the group of its level. Round 0, the Button, is the reference (D-263); round 1, the other 21 atoms, is accepted (D-264); round 2, the 23 molecules, is accepted (D-265), three of them atoms since; round 3a, the Rare mark, the Field, the Account head and the 18 organisms that hold no organism, is accepted (D-266); round 3b, the five organisms that hold one, is accepted (D-267). Measured on the system before the close: <code>shell.html</code> differs only in the screen column's margins, <code>kit.html</code> matches on 37 of its 60 component blocks and the rest wait for the rename map and the screens' blocks.</li>
     <li><b>Step 6, done</b> (<code>D-269</code>): the three lists, your answers, and the work: the screens' blocks in <code>design/system/screens/</code>, the column in <code>layout.css</code>, the rename map measured on the 51 states, the deletions, <code>backlog.md</code>, the second census. <a href="kit.html">kit.html</a> and <a href="shell.html">shell.html</a> load the system's <code>index.css</code>, measured once.</li>
     <li><b>Step 7, carried out</b> (<code>D-271</code>): the light theme's fixes, measured again on the 80 pages in both themes, the dark theme unchanged but the two named colours; Q8 and Q9 answered and carried out (<code>D-272</code>); Q10, two drops Q8 did not reach, answered and carried out (<code>D-273</code>); Q11, the stand's captions under the Outcome card, waits for you and does not hold step 8.</li>
-    <li><b>Step 8</b>: part one (<code>D-274</code>), the 44 screens on <code>design/system/index.css</code> with the pixel proof; part two (<code>D-275</code>), <code>kit.css</code> frozen in <code>design/v4/</code> (Q12), the screens' blocks on roles with the dark theme unmoved, the theme switch on every screen, the light theme walked on the 51 states, the coverage map. Q13, Q14 and Q7 answered and carried out (<code>D-276</code>): four roles with a light pair, the Feed tile's ring, the product dark only. The switch left the screens (<code>D-277</code>). Next: step 9.</li>
+    <li><b>Step 8</b>: part one (<code>D-274</code>), the 44 screens on <code>design/system/index.css</code> with the pixel proof; part two (<code>D-275</code>), <code>kit.css</code> frozen in <code>design/v4/</code> (Q12), the screens' blocks on roles with the dark theme unmoved, the theme switch on every screen, the light theme walked on the 51 states, the coverage map. Q13, Q14 and Q7 answered and carried out (<code>D-276</code>): four roles with a light pair, the Feed tile's ring, the product dark only. The switch left the screens (<code>D-277</code>). <b>Step 9 begun</b>: the check on every instrument, its defect table above for your review (<a href="#review9">Step 9, the check</a>).</li>
   </ul>
 </section>
 <script src="_tokens.js"></script>
