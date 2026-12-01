@@ -22,7 +22,7 @@ body.kt { margin: 0; background: var(--bg-page); color: var(--text-body); font-f
 .kp-out { display: block; margin-bottom: 14px; padding: 7px 9px; border-radius: 7px; font-size: 12px; color: var(--nav-fg); background: rgba(255, 255, 255, .04); border: 1px solid var(--nav-rule); }
 .kp-out:hover { border-color: var(--nav-active); background: rgba(233, 77, 139, .12); }
 .kp-head { display: grid; gap: 3px; padding: 0 6px 14px; margin-bottom: 12px; border-bottom: 1px solid var(--nav-rule); }
-.kp-badge { justify-self: start; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--nav-bg); background: var(--nav-badge); }
+.kp-badge { justify-self: start; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--nav-bg); background: var(--nav-badge); }
 .kp-sub { font-size: 11px; color: var(--nav-muted); }
 .kp-all { margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--nav-active); }
 .kp-all:hover { text-decoration: underline; }
@@ -31,7 +31,7 @@ body.kt { margin: 0; background: var(--bg-page); color: var(--text-body); font-f
 .kp-theme button[aria-pressed="true"] { color: var(--nav-bg); background: var(--nav-fg); font-weight: 700; }
 .kp-theme button:focus-visible, .kp-gh:focus-visible, .kp a:focus-visible, .kp-toggle:focus-visible { outline: 2px solid var(--nav-active); outline-offset: 2px; }
 .kp-group { margin-bottom: 4px; }
-.kp-gh { display: flex; width: 100%; align-items: center; gap: 6px; padding: 6px 8px; border: 0; border-radius: 6px; background: none; font: inherit; font-size: 10px; font-weight: 700;
+.kp-gh { display: flex; width: 100%; align-items: center; gap: 6px; padding: 6px 8px; border: 0; border-radius: 6px; background: none; font: inherit; font-size: 11px; font-weight: 700;
   letter-spacing: .13em; text-transform: uppercase; color: var(--nav-muted); cursor: pointer; text-align: left; }
 .kp-gh:hover { color: var(--nav-fg); }
 .kp-gh::after { content: ''; margin-left: auto; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); opacity: .6; transition: transform .2s; }
@@ -39,7 +39,7 @@ body.kt { margin: 0; background: var(--bg-page); color: var(--text-body); font-f
 .kp-n { font-weight: 400; letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .kp-pages { display: none; flex-direction: column; margin: 2px 0 6px 8px; padding-left: 8px; border-left: 1px solid var(--nav-rule); }
 .kp-group.is-open > .kp-pages { display: flex; }
-.kp-sub-h { padding: 8px 8px 2px; font-size: 9.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--nav-muted); }
+.kp-sub-h { padding: 8px 8px 2px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--nav-muted); }
 .kp-page { display: block; padding: 5px 8px; border-radius: 6px; color: var(--nav-fg); opacity: .72; }
 .kp-page:hover { opacity: 1; background: rgba(255, 255, 255, .05); }
 .kp-page.is-current { color: var(--nav-active); opacity: 1; font-weight: 600; background: rgba(233, 77, 139, .08); }
@@ -80,11 +80,11 @@ body.kt { margin: 0; background: var(--bg-page); color: var(--text-body); font-f
 .kt-tbl { overflow-x: auto; }
 :where(.kt) table { width: 100%; border-collapse: collapse; font-size: 13px; }
 :where(.kt) th, :where(.kt) td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
-:where(.kt) th { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-meta); }
+:where(.kt) th { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-meta); }
 :where(.kt) td b { color: var(--text-hi); }
 .kt .n { font-variant-numeric: tabular-nums; white-space: nowrap; }
 :where(.kt) pre:where(:not([class]), [class^="kt-"], [class*=" kt-"], [class^="cp-"], [class*=" cp-"], [class^="co-"], [class^="ty-"], [class^="ic-"]) { margin: 0; padding: 14px 16px; border-radius: 10px; background: var(--bg-tile); box-shadow: var(--line-edge); overflow-x: auto; font-size: 12px; line-height: 1.5; color: var(--text-body); }
-.kt-tag { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; color: var(--text-hi); background: var(--bg-wash); box-shadow: var(--line-edge); }
+.kt-tag { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; color: var(--text-hi); background: var(--bg-wash); box-shadow: var(--line-edge); }
 .kt-ok { color: var(--text-match); font-weight: 700; } .kt-bad { color: var(--text-error); font-weight: 700; } .kt-na { color: var(--text-meta); }
 
 /* a scene: a piece of the product shown inside the stand, on the product's own ground; theme columns keep their own theme */
@@ -92,15 +92,15 @@ body.kt { margin: 0; background: var(--bg-page); color: var(--text-body); font-f
 .kt-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 699px) { .kt-pair { grid-template-columns: 1fr; } }
 .kt-pair > div { display: grid; gap: 8px; min-width: 0; }
-.kt-theme-lbl { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-meta); }
+.kt-theme-lbl { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-meta); }
 
 /* tiles */
 .kt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 12px; }
 .kt-grid--s { grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr)); }
 .kt-tile { display: grid; gap: 6px; align-content: start; min-width: 0; padding: 10px; border-radius: 10px; background: var(--bg-card); box-shadow: var(--line-edge); font-size: 12px; }
-.kt-tile b { color: var(--text-hi); font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; overflow-wrap: anywhere; }
+.kt-tile b { color: var(--text-hi); font-family: var(--font-mono); font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
 .kt-tile .v { font-family: var(--font-mono); font-size: 11px; color: var(--text-meta); overflow-wrap: anywhere; }
-.kt-tile .o { font-size: 11.5px; color: var(--text-meta); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.kt-tile .o { font-size: 12px; color: var(--text-meta); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .kt-chip { height: 56px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(128, 128, 160, .25); }
 .kt-checker { background-color: #8a8a9a; background-image: linear-gradient(45deg, #b9b9c6 25%, transparent 25%, transparent 75%, #b9b9c6 75%), linear-gradient(45deg, #b9b9c6 25%, transparent 25%, transparent 75%, #b9b9c6 75%);
   background-size: 12px 12px; background-position: 0 0, 6px 6px; }
