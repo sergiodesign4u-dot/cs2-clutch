@@ -91,6 +91,10 @@
 /* ===== The shell's layout and the screen's column, after every component (D-269, Q2): a component's own margin no longer wins over the column ===== */
 @import "layout.css";
 
+/* ===== Patterns, design/system/patterns/ (stage 09, D-281): fixed compositions of the components above, no look of their own. After the
+   column's general rule, since a pattern places a block in the column; before the screens' own blocks, which may still adjust it ===== */
+@import "patterns/page-head.css";
+
 /* ===== The screens' own blocks, design/system/screens/ (D-259): one file a screen, not components, loaded last so a block's rule is read
    after what it holds; their placing of what they hold goes with them (D-269, Q1) ===== */
 @import "screens/home.css";

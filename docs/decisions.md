@@ -8220,3 +8220,40 @@ Dark does not move. The other primitives these two components read directly wait
 **Measured.** Run again on the committed versions: 0 unread primitives of 515; 37 numbers in the screens' rules; the role figures current; the stand's 79 pages clean at 375 and 1440 with 694 of 694 names written on a page; the press areas as `D-278` measured.
 
 **Rejected.** Leaving them in `.playwright-mcp/`, ignored by git: a proof nobody can rerun after the next clone is a claim.
+
+## D-281. Stage 09 step 1: one pattern, the Page head, and eleven rules of use, one filled act counted per window
+
+**Date:** 2026-12-02. **Stage:** 09, step 1. **Founder,** on the candidate tables: "1. да 2. б я думаю одна дія на екран праймери а не на страницу 3. ага згоден" (1. yes; 2. b, I think it is one primary act per screen, not per page; 3. yes, agreed).
+
+**The input gate** passed with every input present; the inventory lives at `design/kit/inventory.md` since `D-258`, and that is not a hole.
+
+**The count.** The grey corpus, all 133 pages of `wireframes/` rendered at 1440 and 375 and mapped to components through the stage 07 inventory, a screen being a product screen (21) and not an IA node. 78 distinct whole containers: none on three screens, 5 on two, 73 on one. Runs of blocks in a screen's column: 21 on three screens or more, five after the shell's placing and duplicates were taken out.
+
+**Decided.**
+1. **One pattern, the Page head** (`design/system/patterns/page-head.css`): the crumb, the H1, a line and sometimes acts, opening the column on five grey screens (the catalogue, Provably fair, Responsible play, Legal, Support), with the Account head + H1 of four more folded in (My items, History, Profile, Settings). What it holds is the band's placing from 900px, which stood five times: cut from `screens/fair.css`, `screens/responsible.css`, `screens/catalogue.css` and, for the Case head and the Account head, from `layout.css`, where the Event banner and the Commit block keep it because they are not heads. `.page-head` is on the head of 27 coloured pages. The patterns load after `layout.css` and before the screens' own blocks.
+2. **Not patterns.** The state head (H1, Status notice, section): it has no rule of its own, plain column flow. The act and its reason: a shared obligation, not a shared layout, so rule R8. Record lines with acts: four jobs that only look alike in grey. Five compositions on two screens wait as markup, named in `architecture.md`, "Rules of use".
+3. **Eleven rules of use** in `design/kit/docs/architecture.md`, "Rules of use", each with its source, rebuilt on `architecture.html` and repeated under "Constraints" on the sixteen component pages they name.
+4. **R1 counts a window, not a page:** no more than one `.button--primary` in view at 1440 by 900 or 375 by 812, shell and content together. The colour breaks the rule as the grey and `D-226` wrote it, and the founder chose to name the places as exceptions rather than change the screens: (a) the outcome, (b) a guest's header Sign in beside the screen's act, (c) the Footer's Support beside a screen's last act, (d) My items' Add funds beside the inventory's act, (e) Home's Open a case with All cases, (f) the sticky commit bar repeating the commit on a phone.
+5. **R7 (one Account head, first) and C6 (no Breadcrumb on eight screens) are chance,** by the founder's judgement: no decision says why.
+
+**Measured.** By the window, scrolled half a window at a time: grey 124 of 266 windows with one filled act and 14 with two, all of them (a) or (f); colour 30 of 94 with one and 60 with two or three, all of them (a) to (e). The pattern: `snap-screens.js` over the 51 states and the hub at 1440 and 360, two records before and one after, 104 loads and 4 446 695 cells, 0 differences; `proof-pairs.js` over the eight screens at 1440 and a measured 360 (clientWidth 360, scrollWidth 360), 0 bands and 0 faint pixels; on all five heads at 1440 the matching rules are the pattern's. The stand: 79 pages clean at 375 and 1440. 56 state snapshots on 11 component pages were re-shot after looking: the Constraints panel above the States block moves them by a pixel, the component is unchanged.
+
+**Found on the way.** `proof-pairs.js` shot its phone pairs in a 375 window, and headless Chromium draws overlay scrollbars, so the stage 08 pairs captioned "measured 360" are 375 wide. The tool takes its widths from `PP_WIDTHS` now and prints the measured width; `pixel-proof.html` says so beside the new pairs.
+
+**Rejected.** Writing R1 as decided and sending the colour's windows with two filled acts to the backlog: the founder chose to name them. The title's type in the pattern (`--size-xl` 900, `--tracking-score`, capitals), though it repeats on three heads: a pattern carries no look, and that repetition is a component the system lacks, named and not built here.
+
+**The cost.** R1 now carries six named exceptions, and R2 of `conventions.md` 1.6, "the footer never competes with the main action", stands in the grey and not in the colour.
+
+## D-282. Stage 09 step 2: the patterns' stand, the group after the Organisms
+
+**Date:** 2026-12-03. **Stage:** 09, step 2. **Founder:** "го" (go) to step 2.
+
+**What was done.**
+1. `design/kit/patterns.html`, the group's page: when to take a pattern and when the components alone, told by four cases of this product (History opening its column takes the pattern; Home's Event banner, Deposit's declined state and an act with its reason take the components); the condition, three named screens of `wireframes/`, never of the coloured sample; the Page head as a card with its two counts, 9 grey and 4 in colour; the five candidates on two screens and the three compositions weighed and not taken.
+2. `design/kit/page-head.html`, the pattern's page: Provably fair at 1440 loaded live, its head outlined and its five parts pinned by measuring the screen, each part named with its component's page; the insets read off the frame (8px left, 12px right, 8px under the live drops) and the 16px column edge at 360, where the pattern does nothing; the four heads' own markup drawn by the system side by side, the Case head pointed to its own page; the routes it stands on from `ia/docs/flows.md`, Flows 1a, 2a, 4, 5 and 6; rule and anti-rule with its Constraints, R6 and R1; the nine grey screens by name with links, four in colour, five waiting for stage 12, and the case screen in colour outside the count, said aloud; the file read live and the markup to copy.
+3. `design/kit/_frame.js`: a product screen in a scaled, inert frame on a stand page, the pipeline's panel taken out with the room the screen keeps for it, the stand's theme carried in, timers cleared after 3 seconds so the frame is a still.
+4. The registry: the group Patterns after Organisms and before Check (`design/kit/_nav.js`), level "pattern", so the hub's cards and its Inventory carry the Page head; the group's own page is not a row. The hub's counts carry a Patterns tile. `design/kit/inventory.md` has the section "Stage 09 step 2: the patterns". `architecture.md` and `architecture.html` point to both pages.
+
+**Measured.** `stand-walk.js`: 81 pages at 375 and 1440, no error, no sideways scroll, no stand text under 11px, 694 names of `tokens.css` all written. Both new pages reach a quiet network in 6 of 6 loads at 1440 and 375.
+
+**Rejected.** Seven live frames on the pattern's page, one per variant: the network never went quiet for the stand's checks (`networkidle` in Playwright), with about a thousand files loaded at once; the cause inside Playwright was not found. The variants are the heads' own markup instead, two frames are left, and `_frame.js` says to keep to two or three. The case screen's head as a framed screen: its stage bakes its art into blobs on load, the heaviest frame; its own page shows it live.

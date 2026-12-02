@@ -28,10 +28,7 @@
   .fair-head__acts > .button { flex: 1 1 auto; }
   .fair-scope { padding: var(--space-3-5) var(--space-4); }
 }
-@media (min-width: 900px) {
-  .shell__main > .fair-head { margin-inline: var(--space-2) var(--space-3); } /* a band, as the Account head and the case head stand */
-  .shell__main > .fair-head:first-child { margin-top: calc(var(--space-2) - var(--space-6)); }
-}
+/* the head stands as a band from 900px by the Page head pattern, patterns/page-head.css (D-281) */
 .shell__main > .fair-head ~ * { margin-top: calc(var(--space-6) + var(--space-4)); } /* the page's blocks apart as the case screen's (.spend--pays) */
 
 /* HOW A ROUND IS FIXED: the case screen's How this case works (.how and its ruler, the AK-47's round 417, the round the worked rounds of this

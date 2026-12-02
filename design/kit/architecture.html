@@ -12,7 +12,7 @@
 <!-- the stand: the project's panel palette, then the stand's own styles -->
 <link rel="stylesheet" href="../../_nav.css">
 <link rel="stylesheet" href="_page.css">
-<script>window.KIT_SECTIONS = [{ id: 'ladders', label: 'Two ladders' }, { id: 'roles', label: 'Roles and their names' }, { id: 'reads', label: 'What a component reads' }, { id: 'themes', label: 'The themes' }, { id: 'folders', label: 'Two folders' }, { id: 'states', label: 'States' }, { id: 'imports', label: 'Why @import by level' }, { id: 'five', label: 'Adding a component' }, { id: 'change', label: 'Where a change goes' }, { id: 'checks', label: 'Checking the system' }];</script>
+<script>window.KIT_SECTIONS = [{ id: 'ladders', label: 'Two ladders' }, { id: 'roles', label: 'Roles and their names' }, { id: 'reads', label: 'What a component reads' }, { id: 'themes', label: 'The themes' }, { id: 'folders', label: 'Two folders' }, { id: 'states', label: 'States' }, { id: 'imports', label: 'Why @import by level' }, { id: 'five', label: 'Adding a component' }, { id: 'change', label: 'Where a change goes' }, { id: 'usage', label: 'Rules of use' }, { id: 'checks', label: 'Checking the system' }];</script>
 <script src="_nav.js"></script>
 </head>
 <body class="kt">
@@ -122,8 +122,9 @@
 /* molecules */  @import "components/case-tile.css";  ...
 /* organisms */  @import "components/field.css";  ...  @import "components/dialog.css";
 /* the column */ @import "layout.css";
+/* patterns */   @import "patterns/page-head.css";
 /* screens */    @import "screens/home.css";  ...  @import "screens/responsible.css";</pre>
-  <p>Bottom up: a container loads after what it holds, so the cascade lets a container adjust its parts and never the other way round. Alphabetical order would load the Button after the Dialog that styles it. The column comes after every component: it sets a block's margins at the weight a component may set its own, and loaded first, from <code>base.css</code>, it lost to the Note line's <code>margin: 0</code>, the Dialog's <code>margin: auto</code> and the Limits panel (found at step 6, D-269).</p>
+  <p>Bottom up: a container loads after what it holds, so the cascade lets a container adjust its parts and never the other way round. Alphabetical order would load the Button after the Dialog that styles it. The patterns (stage 09, D-281) come after the column and before the screens: a pattern is built from components and places a block in the column. The column comes after every component: it sets a block's margins at the weight a component may set its own, and loaded first, from <code>base.css</code>, it lost to the Note line's <code>margin: 0</code>, the Dialog's <code>margin: auto</code> and the Limits panel (found at step 6, D-269).</p>
 </section>
 
 <section class="kt-sec" id="five">
@@ -145,6 +146,27 @@
     <tr><td><b>A form</b>: a variant, a part, a state</td><td>the component's file and its page</td><td>the component's page and <code>inventory.md</code></td></tr>
     <tr><td><b>A screen's markup</b></td><td>the screen, wearing the system's classes</td><td>a screen never holds a value of its own</td></tr>
   </tbody></table></div>
+</section>
+
+<section class="kt-sec" id="usage">
+  <h2>Rules of use</h2>
+  <p>Written at stage 09 step 1 (D-281) from one pass over the whole product: the 133 grey pages of <code>wireframes/</code> gave the count, the 44 coloured pages gave the check. A pattern is what repeats on three screens or more; a rule of use is what never happened although it could. Every rule names its source, and each component it names repeats it under "Constraints" on its own page. This section is the one author; the source is <code>design/kit/docs/architecture.md</code>, "Rules of use".</p>
+  <p><b>Composition</b> says how many stand together or beside what, and is checked by counting. <b>Context</b> says where a component never appears, and is checked against the list of screens. "Take this component, not that one" is a substitution and stays the anti-rule on the component's page. <b>A screen is what is in view at once</b>, a window of 1440 by 900 or 375 by 812, not the whole page (the founder, D-281); a layer is a screen of its own.</p>
+  <div class="kt-tbl"><table style="min-width:760px"><thead><tr><th>#</th><th>Rule</th><th>Class</th><th>Where it comes from</th><th>Components</th></tr></thead><tbody>
+    <tr id="r1"><td>R1</td><td>No more than one <code>.button--primary</code> in view at once, shell and content together; a second act in view takes <code>.button--ghost</code>. A page for reading may carry none; Responsible play carries none. <b>Named exceptions</b> (D-281): (a) the outcome, Open again and Sell; (b) a guest's header Sign in beside the screen's own filled act (the case screen, Provably fair, the catalogue, Home); (c) the Footer's Support beside a screen's last act once the footer is in view (Deposit, the catalogue's empty and filtered states, Responsible play); (d) My items, the Account head's Add funds beside the inventory's act; (e) Home, Open a case beside All cases, All cases beside the daily case's act on a phone; (f) the case screen at 360, the sticky commit bar repeating the commit's act, one act counted once</td><td>composition</td><td><code>conventions.md</code> 1.6 and 9; stage 04 critique 3.3, fixed by D-140; <code>DESIGN.md</code>, D-226; the count, half a window at a time: grey 14 windows of 266 with two, all (a) or (f); colour 60 of 94 with two or three, all (a) to (e)</td><td>Button, Header, Footer, Account head, Commit block</td></tr>
+    <tr id="r3"><td>R3</td><td>One Status notice on a screen; two never stack</td><td>composition</td><td>the count: never more than one, on 6 screens</td><td>Status notice</td></tr>
+    <tr id="r4"><td>R4</td><td>One Empty state on a screen</td><td>composition</td><td>the count: never more than one, on 7 screens</td><td>Empty state</td></tr>
+    <tr id="r5"><td>R5</td><td>One Dialog open at a time; while it is open its act is the screen's act</td><td>composition</td><td>the count, 5 screens; <code>conventions.md</code> 1.6</td><td>Dialog</td></tr>
+    <tr id="r6"><td>R6</td><td>One Breadcrumb, at the head of the screen, alone or inside a head</td><td>composition</td><td>the count: never more than one, on 11 screens</td><td>Breadcrumb</td></tr>
+    <tr id="r8"><td>R8</td><td>An act that refuses or costs carries its Note line beside it; a disabled look never stands alone</td><td>composition</td><td>D-58; <code>conventions.md</code> 9; the count, 9 screens; Exchange on My items, D-239</td><td>Button, Note line</td></tr>
+    <tr id="c1"><td>C1</td><td>On a boundary and on a failure no Ticker, and the Header's Add funds carries no bonus: Responsible play in every state, Deposit at its ceiling, the system pages</td><td>context</td><td>the count: 13 grey pages; D-79, D-94, node 0.8 section 3</td><td>Ticker, Header</td></tr>
+    <tr id="c2"><td>C2</td><td>The shell is never stripped: Header, Rail, Bottom bar and Footer on every screen; the one exception is the 500 whose carriers cannot render</td><td>context</td><td>the count: 132 of 133 grey pages; <code>conventions.md</code> 4</td><td>Header, Rail, Bottom bar, Footer</td></tr>
+    <tr id="c3"><td>C3</td><td>Money is never a Bottom bar item; the Bottom bar holds only what the Rail holds</td><td>context</td><td>root <code>CLAUDE.md</code>, "Information architecture", "Baseline"</td><td>Bottom bar, Rail</td></tr>
+    <tr id="c4"><td>C4</td><td>The Limits panel, the Daily ladder and the Money strip never carry a streak, a status, a score or a completion mark</td><td>context</td><td>root <code>CLAUDE.md</code>, "Product substance"; <code>DESIGN.md</code></td><td>Limits panel, Daily ladder, Money strip</td></tr>
+    <tr id="c5"><td>C5</td><td>While a layer is open the Bottom bar stays behind its scrim, and the Header's Sign in behind it does not count against the layer's act</td><td>context</td><td><code>conventions.md</code> 1.6 and 9.1</td><td>Dialog, Bottom bar, Header</td></tr>
+  </tbody></table></div>
+  <p><b>Weighed and not taken.</b> R2, no filled act in the Footer: the founder named the Footer's Support as exception (c) of R1 instead. R7, one Account head and first, and C6, no Breadcrumb on eight screens: chance, by the founder's judgement, since no decision says why. The looks that live in <code>DESIGN.md</code> are not rules of use.</p>
+  <p><b>Patterns.</b> One, the <a class="link" href="page-head.html">Page head</a> (<code>design/system/patterns/page-head.css</code>), on five grey screens and four more folded in from the Account head. The compositions that stand on two screens wait as markup under <a class="link" href="patterns.html#candidates">Patterns, Candidates</a>. Patterns load after <code>layout.css</code> and before the screens' own blocks: they place a block in the column, so they read after the column's general rule.</p>
 </section>
 
 <section class="kt-sec" id="checks">

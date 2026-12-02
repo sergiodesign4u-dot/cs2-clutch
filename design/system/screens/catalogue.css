@@ -35,8 +35,7 @@
 .shell__main > .shelf-about { margin-top: calc(2 * var(--space-6)); }
 @media (min-width: 900px) {
   .shelf-sec, .shelf-state { scroll-margin-top: calc(var(--size-header) + var(--size-tap) + 2 * var(--space-3) + var(--space-5)); }
-  .shell__main > .shelf-head { margin-inline: var(--space-2) var(--space-3); } /* a band, as the Account head and the case head stand */
-  .shell__main > .shelf-head:first-child { margin-top: calc(var(--space-2) - var(--space-6)); }
+  /* the head stands as a band by the Page head pattern, patterns/page-head.css (D-281) */
 }
 
 /* WHAT IS IN FORCE: the chips, Clear all and the count; the chips wrap and a cross is never cut (node 3.1 section 9) */

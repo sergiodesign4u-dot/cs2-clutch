@@ -17,17 +17,21 @@ if (!BEFORE || !AFTER) { console.error('usage: proof-pairs.js <before-base> <aft
 fs.mkdirSync(path.join(OUT, 'shots'), { recursive: true });
 global.window = {}; global.document = { getElementById: () => null, addEventListener: () => {} }; require(path.join(REPO, 'design/_nav.js'));
 const SCR = window.DESIGN_NAV.screens.map(s => s.states[0].file);
+/* The widths, PP_WIDTHS=1440,360 for instance. 375 was the default at stage 08; headless Chromium draws overlay scrollbars, so a 375 window
+   is a 375 page, not 360: stage 09 step 1 measures 360 with a 360 window and prints clientWidth and scrollWidth beside each shot (D-281). */
+const WIDTHS = (process.env.PP_WIDTHS || '1440,375').split(',').map(Number);
 const key = (f, w) => f.replace(/\.html$/, '').replace(/\W/g, '_') + '-' + w;
 (async () => { const b = await pw.chromium.launch();
-  for (const f of SCR) for (const w of [1440, 375]) for (const [tag, base] of [['before', BEFORE], ['after', AFTER]]) {
+  for (const f of SCR) for (const w of WIDTHS) for (const [tag, base] of [['before', BEFORE], ['after', AFTER]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce', deviceScaleFactor: 1 });
     await ctx.addInitScript(() => { try { localStorage.clear(); } catch (e) {} let x = 42; Math.random = () => { x = (x * 16807) % 2147483647; return (x - 1) / 2147483646; }; });
     const p = await ctx.newPage(); await p.clock.install({ time: new Date('2026-12-01T12:00:00Z') }).catch(() => {});
     await p.goto(base + 'design/' + f, { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
     await p.addStyleTag({ content: '*, *::before, *::after { animation-play-state: paused !important; caret-color: transparent !important; } #sidebar, .nav-toggle { visibility: hidden !important; }' });
+    const cw = await p.evaluate(() => [document.documentElement.clientWidth, document.documentElement.scrollWidth]); if (w < 900) console.log(key(f, w), tag, 'clientWidth', cw[0], 'scrollWidth', cw[1]);
     await p.screenshot({ path: path.join(OUT, 'shots', key(f, w) + '-' + tag + '.png'), fullPage: true }); await ctx.close(); }
   const p = await b.newPage({ viewport: { width: 1200, height: 800 } }); const all = {};
-  for (const f of SCR) for (const w of [1440, 375]) { const k = key(f, w); const u = t => 'data:image/png;base64,' + fs.readFileSync(path.join(OUT, 'shots', k + '-' + t + '.png')).toString('base64');
+  for (const f of SCR) for (const w of WIDTHS) { const k = key(f, w); const u = t => 'data:image/png;base64,' + fs.readFileSync(path.join(OUT, 'shots', k + '-' + t + '.png')).toString('base64');
     const r = await p.evaluate(async ([a, c]) => { const L = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s; }); const A = await L(a), B = await L(c);
       const W = Math.min(A.width, B.width), H = Math.min(A.height, B.height); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d', { willReadFrequently: true });
       x.drawImage(A, 0, 0); const da = x.getImageData(0, 0, W, H).data; x.clearRect(0, 0, W, H); x.drawImage(B, 0, 0); const db = x.getImageData(0, 0, W, H).data;

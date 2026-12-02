@@ -61,8 +61,8 @@
   .shell__main { padding-inline: 0; }
   .shell__main > .commit { width: auto; } /* the commit stands in the slot with the case head's insets, not across its full width */
   .shell__main > * { margin-inline: max(var(--shell-gutter), (100% - var(--shell-column)) / 2); }
-  .shell__main > :is(.banner, .case-head, .commit, .account-head) { margin-inline: var(--space-2) var(--space-3); }
-  .shell__main > :is(.banner, .case-head, .account-head):first-child { margin-top: calc(var(--space-2) - var(--space-6)); } /* 8px under the live drops, as they sit 8px under the header */
+  .shell__main > :is(.banner, .commit) { margin-inline: var(--space-2) var(--space-3); } /* the Case head and the Account head stand so as page heads, patterns/page-head.css (D-281) */
+  .shell__main > .banner:first-child { margin-top: calc(var(--space-2) - var(--space-6)); } /* 8px under the live drops, as they sit 8px under the header */
 }
 @media (min-width: 1200px) { .shell__main { --shell-gutter: var(--space-7); } } /* 56px, v4 theme.css --v4-gutter from 1200px */
 @media (max-width: 899px) {

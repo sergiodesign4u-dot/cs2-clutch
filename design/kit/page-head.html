@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS2 Clutch - Design system, Page head</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
+<!-- the system through its one entry point, as a screen links it -->
+<link rel="stylesheet" href="../system/index.css">
+<!-- the stand: the project's panel palette, then the stand's own styles -->
+<link rel="stylesheet" href="../../_nav.css">
+<link rel="stylesheet" href="_page.css">
+<script>window.KIT_SECTIONS = [{ id: 'anatomy', label: 'Anatomy' }, { id: 'variants', label: 'Variants' }, { id: 'when', label: 'When to use' }, { id: 'rule', label: 'Rule and anti-rule' }, { id: 'stands', label: 'Where it stands' }, { id: 'tech', label: 'In the code' }];</script>
+<script src="_nav.js"></script>
+</head>
+<body class="kt">
+<main class="kt-main"><div class="kt-wrap">
+
+<style>
+  .ph-shot { position: relative; border-radius: 12px; overflow: hidden; box-shadow: var(--line-edge); background: var(--bg-page); }
+  .ph-pins { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .ph-band { position: absolute; border: 2px dashed var(--text-link); border-radius: 12px; }
+  .ph-pin { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; font-size: 12px; font-weight: 900; line-height: 1; color: var(--text-on-plate); background: var(--bg-act); box-shadow: 0 0 0 2px var(--bg-page); }
+  .ph-gap { position: absolute; font-size: 11px; font-weight: 700; line-height: 1; color: var(--text-on-plate); background: var(--bg-act); padding: 4px 6px; border-radius: 4px; white-space: nowrap; }
+  .ph-row { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 18px; align-items: start; }
+  @media (max-width: 899px) { .ph-row { grid-template-columns: minmax(0, 1fr); } }
+  .ph-phone { max-width: 360px; }
+  .ph-n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; font-weight: 900; color: var(--text-on-plate); background: var(--bg-act); }
+  .ph-vars { display: grid; gap: 14px; }
+  .ph-live { padding: 12px; overflow: hidden; }
+  .ph-var { margin: 0; display: grid; gap: 8px; align-content: start; } /* a caption over its specimen, not a card around one */
+  .ph-var figcaption { display: grid; gap: 4px; font-size: 13px; }
+  .ph-var figcaption b { color: var(--text-hi); }
+</style>
+<header class="kt-head">
+  <span class="kt-eyebrow">Patterns &middot; a placing, no look of its own</span>
+  <h1>Page head</h1>
+  <p class="kt-lead">The head a screen below Home opens with: the crumb, the one H1, a line under it and sometimes its acts, standing as a band at the top of the column. The pattern holds one thing, where the head stands; what it looks like stays with each head. Everything on this page is the product's own screens, loaded live through <code>design/system/index.css</code>.</p>
+</header>
+
+<section class="kt-sec" id="anatomy">
+  <h2>Anatomy</h2>
+  <p>Provably fair at 1440, its head outlined. The numbers are pinned on the live screen by measuring it, so they move if the screen moves.</p>
+  <div class="ph-shot kf" id="ph-main" data-src="../fair.html" data-w="1440" data-h="640" data-title="Provably fair at 1440, the Page head outlined"></div>
+  <div class="kt-tbl"><table style="min-width:680px"><thead><tr><th>#</th><th>Part</th><th>What stands there</th><th>Whose it is</th></tr></thead><tbody>
+    <tr><td><span class="ph-n">1</span></td><td><b>The band</b></td><td>The head's own element, its first child in <code>.shell__main</code>. From 900px it leaves the column's padding: <span data-m="left">8px</span> from the column's left edge and <span data-m="right">12px</span> from its right, the header strip's insets, and <span data-m="top">8px</span> under the live drops when it opens the column. Measured on the frame above.</td><td>the pattern, <code>.page-head</code> in <code>design/system/patterns/page-head.css</code></td></tr>
+    <tr><td><span class="ph-n">2</span></td><td><b>The crumb</b></td><td>Home, then the page. Lit on a coloured band; plain on the page's ground in the Account head; fitted to its parent in the Case head under 900px.</td><td><a class="link" href="breadcrumb.html">Breadcrumb</a></td></tr>
+    <tr><td><span class="ph-n">3</span></td><td><b>The one H1</b></td><td>"Provably fair: check any round yourself". Its type, <code>--size-xl</code> at 900 in capitals with <code>--tracking-score</code>, <code>--size-head-l</code> under 600px, is written three times, once per screen.</td><td>the screen's own class (<code>.fair-head__h</code>); the title is a component the system lacks, named in <code>page-head.css</code> and not built here</td></tr>
+    <tr><td><span class="ph-n">4</span></td><td><b>A line under it</b></td><td>"This page is public. You do not need an account to read it, and you do not need one to check a round."</td><td>the screen's own class (<code>.fair-head__sub</code>)</td></tr>
+    <tr><td><span class="ph-n">5</span></td><td><b>Its acts</b>, sometimes</td><td>Check a round, filled; Read the algorithm, outlined. A second act in the head takes the ghost form (R1).</td><td><a class="link" href="button.html">Button</a></td></tr>
+  </tbody></table></div>
+  <div class="ph-row">
+    <div class="ph-shot ph-phone kf" id="ph-phone" data-src="../fair.html" data-w="360" data-h="560" data-title="Provably fair at 360"></div>
+    <div class="kt-panel"><h3>Under 900px the pattern does nothing</h3><p>The head takes the column's own edges, <span data-m="pleft">16px</span> from the screen's left here, measured, and stays in the column's flow under the live drops. Nothing else changes: the band is a desktop placing, as the Event banner's is. The Case head's edge to edge run on a phone is not this pattern's: it stays in <code>layout.css</code> with the banner's (<a class="link" href="shell.html">Shell</a>).</p></div>
+  </div>
+</section>
+
+<section class="kt-sec" id="variants">
+  <h2>Variants</h2>
+  <p>Five heads wear the pattern in colour today. The placing is the same on all five; the ground, the art and what the head holds are each head's own. Below, each head is the screen's own markup drawn by the system, outside its column: its look, not its place, which the frames above show.</p>
+  <div class="ph-vars">
+    <figure class="ph-var"><figcaption><b>Provably fair, <code>.fair-head</code></b><span>A coloured band; the crumb lit, the H1, a line, two acts, and what the page proves beside them.</span></figcaption><div class="kt-scene ph-live"><section class="fair-head page-head"><nav class="crumb crumb--lit" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span aria-current="page">Provably fair</span></li></ol></nav><div class="fair-head__row"><div class="fair-head__lead"><div role="heading" aria-level="3" class="fair-head__h">Provably fair: check any round yourself</div><p class="fair-head__sub">This page is public. You do not need an account to read it, and you do not need one to check a round.</p><div class="fair-head__acts"><a class="button button--primary button--l" href="#check">Check a round</a><a class="button button--ghost button--l" href="#algorithm">Read the algorithm</a></div></div><div class="fair-head__scope"><div class="fair-scope"><span class="fair-scope__k">What this proves</span><p>The result of this round was fixed before you clicked, and it was not changed afterwards.</p></div><div class="fair-scope"><span class="fair-scope__k">What this does not prove</span><p>That the chances we publish are the chances the round used.</p><span class="fair-scope__k fair-scope__k--then">Where that is answered</span><ul><li>The observed rate beside every published percentage on the case screen</li><li>The published chance and current value on every item</li><li>The tested return and the expected value at that price</li></ul></div></div></div></section></div></figure>
+    <figure class="ph-var"><figcaption><b>The catalogue, <code>.shelf-head</code></b><span>A coloured band with its art; the crumb lit, the H1 in two lines, no acts.</span></figcaption><div class="kt-scene ph-live"><header class="shelf-head page-head"><span class="shelf-head__art" aria-hidden="true"></span><nav class="crumb crumb--lit" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span aria-current="page">Cases</span></li></ol></nav><div role="heading" aria-level="3" class="shelf-head__h"><span class="shelf-head__h-1">All CS2 cases,</span> <span class="shelf-head__h-2">with published chances and values</span></div></header></div></figure>
+    <figure class="ph-var"><figcaption><b>Responsible play, <code>.rp-head</code></b><span>A coloured band; the crumb lit, the H1 with its shield, and the status line, a guest's Sign in in it.</span></figcaption><div class="kt-scene ph-live"><header class="rp-head page-head"><nav class="crumb crumb--lit" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span aria-current="page">Responsible play</span></li></ol></nav><div role="heading" aria-level="3" class="rp-head__h"><span class="icon icon--shield" aria-hidden="true"></span>Responsible play</div><p class="limits__say" role="status" data-rp-say data-when="guest">Reading this page needs no account. Setting a limit does: <a class="link" href="../signin.html" data-layer="signin-layer">Sign in</a>.</p><p class="limits__say" role="status" data-rp-say data-when="account" hidden>No limits are set.</p></header></div></figure>
+    <figure class="ph-var"><figcaption><b>My items, the <a class="link" href="account-head.html">Account head</a></b><span>One organism holds the whole head: the plain crumb, the H1 for a screen reader, the account, the money with Add funds, the tabs.</span></figcaption><div class="kt-scene ph-live"><div class="account-head account-head--stage page-head" role="region" aria-label="My account"><nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="../index.html?account">Home</a></li><li><a href="../account.html">My account</a></li><li><span aria-current="page">My items</span></li></ol></nav><div role="heading" aria-level="3" class="account-head__sr">My items</div><div class="account-head__row" style="--item-tier: var(--bg-rarity-2)"><span class="account-head__word" aria-hidden="true" data-show-word>Asiimov</span><div class="account-head__who"><img class="avatar avatar--xl" src="../visuals/avatars/a5.webp" alt=""><div class="account-head__names"><p class="account-head__id">ID acc-7f3a91c4</p><p class="account-head__id account-head__id--steam"><span class="icon icon--steam" aria-hidden="true"></span><a class="link link--quiet link--hi" href="../../wireframes/settings.html#cfg-steam">Steam nightjar_cs</a></p></div><p class="account-head__name">nightjar_cs</p></div><div class="account-head__money"><div class="account-head__figs"><span class="fig fig--money fig--title"><span class="fig__v" data-money="balance"><span class="icon icon--coin" aria-hidden="true"></span>74.20</span><span class="fig__c">Balance</span></span><span class="fig fig--soft fig--title"><span class="fig__v" data-money="held"><span class="icon icon--pistol" aria-hidden="true"></span>140.95</span><span class="fig__c">Value of items held</span></span></div><a class="button button--primary button--m account-head__add" href="../deposit.html" data-layer="deposit-layer" aria-label="Add funds. We add 5.00% in coins on top, up to 100 coins per 24 hours"><span class="button__label">Add funds</span><span class="badge button__pin" aria-hidden="true">5%</span></a></div><figure class="account-head__show" data-show><span class="account-head__skin" style="--skin: url(../concept/assets/skins/awp-asiimov.png)" aria-hidden="true" data-show-skin><img src="../concept/assets/skins/awp-asiimov.png" alt="" data-show-img><span class="account-head__foil"></span></span><figcaption class="account-head__cap"><span class="account-head__k">Highest value</span><span data-show-name>AWP Asiimov</span><span class="fig fig--money"><span class="fig__v"><span class="icon icon--coin" role="img" aria-label="coins"></span><span data-show-v>66.05</span></span></span></figcaption></figure></div><nav class="tabs tabs--plate" aria-label="Account"><span class="tabs__t" aria-current="page"><span class="icon icon--box" aria-hidden="true"></span>My items</span><a class="tabs__t" href="../../wireframes/history.html"><span class="icon icon--history" aria-hidden="true"></span>History</a><a class="tabs__t" href="../../wireframes/profile.html"><span class="icon icon--user" aria-hidden="true"></span>Profile</a><a class="tabs__t" href="../../wireframes/settings.html"><span class="icon icon--settings" aria-hidden="true"></span>Settings</a></nav></div></div></figure>
+    <figure class="ph-var"><figcaption><b>The case screen, the <a class="link" href="case-head.html">Case head</a></b><span>One organism holds the head and the stage: the fitted crumb, How it works, the case's name, the favourite, the stage under them. It is shown live with its stage on its own page, <a class="link" href="case-head.html#anatomy">Case head, Anatomy</a>.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="kt-sec" id="when">
+  <h2>When to use</h2>
+  <p>A person meets a Page head the moment they arrive somewhere below Home, before anything else of that place. The routes are in <code>ia/docs/flows.md</code>:</p>
+  <ul class="kt-list">
+    <li><b>Flow 1a, browsing the catalogue:</b> Cases in the rail opens S-C1, and its head says what the shelf is before the bar and the grid.</li>
+    <li><b>Flow 4, checking a round:</b> the link after a reveal, or a link from outside with no account, lands on Provably fair, and its head says what the page proves before the form.</li>
+    <li><b>Flow 2a, setting a limit:</b> the footer column or the account menu's row opens Responsible play, and its head says whether a limit is set.</li>
+    <li><b>Flow 5, the account's own pages:</b> the account menu opens My items, History, Profile or Settings, each under the Account head.</li>
+    <li><b>Flow 6, the shell's own pages:</b> the footer opens Legal and Support, each with its crumb and H1.</li>
+  </ul>
+  <p><code>DESIGN.md</code> calls Home the lobby of the stage; a Page head is the door of every room off it. It is never on Home, which opens with the Event banner, and never on a layer.</p>
+</section>
+
+<section class="kt-sec" id="rule">
+  <h2>Rule and anti-rule</h2>
+  <div class="kt-pair">
+    <div class="kt-panel"><h3>Take the pattern</h3><p>A screen below Home whose column opens with its own head: the crumb, the one H1, a line, perhaps its acts. Put <code>page-head</code> on the head's element beside its own class, as the first child of <code>.shell__main</code>, and the band stands where the other five stand. Legal, Support, History, Profile and Settings take it so at the rollout.</p></div>
+    <div class="kt-panel"><h3>Take the components alone</h3><p>Home opens with the <a class="link" href="event-banner.html">Event banner</a>, which is not a head: it carries no crumb and is placed by <code>layout.css</code>. A layer's heading is the <a class="link" href="dialog.html">Dialog</a>'s own. A heading inside a page is the <a class="link" href="section-head.html">Section head</a>. Deposit's and Sign in's states, an H1 with the <a class="link" href="status-notice.html">Status notice</a> under it, are the column's plain flow: no rule of their own to hold, so no pattern.</p></div>
+  </div>
+  <div class="kt-panel kt-limits" id="constraints"><h3>Constraints</h3><ul class="kt-list">
+    <li>One Breadcrumb, at the head of the screen, alone or inside a head. <a class="link" href="architecture.html#r6">R6</a></li>
+    <li>One filled act in view. A guest's header Sign in may stand beside the head's own act (exception b); on My items, the Account head's Add funds beside the inventory's act (exception d). <a class="link" href="architecture.html#r1">R1</a></li>
+  </ul><p>Written once, in <a class="link" href="architecture.html#usage">Architecture, Rules of use</a> (stage 09, D-281).</p></div>
+</section>
+
+<section class="kt-sec" id="stands">
+  <h2>Where it stands</h2>
+  <p>The proof the pattern exists, counted on the grey corpus, all of <code>wireframes/</code>, where the whole product is; never on the coloured sample (D-281).</p>
+  <div class="kt-tbl"><table style="min-width:640px"><thead><tr><th>Screen</th><th>Node</th><th>Grey</th><th>In colour</th></tr></thead><tbody>
+    <tr><td>Case catalogue</td><td>3.1, 3.2</td><td><a class="link" href="../../wireframes/catalogue.html">catalogue.html</a></td><td><a class="link" href="../catalogue.html">catalogue.html</a></td></tr>
+    <tr><td>Provably fair</td><td>1.2 to 1.4</td><td><a class="link" href="../../wireframes/fair.html">fair.html</a></td><td><a class="link" href="../fair.html">fair.html</a></td></tr>
+    <tr><td>Responsible play</td><td>6.1, 6.3</td><td><a class="link" href="../../wireframes/responsible.html">responsible.html</a></td><td><a class="link" href="../responsible.html">responsible.html</a></td></tr>
+    <tr><td>Legal</td><td>0.9</td><td><a class="link" href="../../wireframes/legal.html">legal.html</a></td><td>grey, stage 12</td></tr>
+    <tr><td>Support</td><td>0.10</td><td><a class="link" href="../../wireframes/support.html">support.html</a></td><td>grey, stage 12</td></tr>
+    <tr><td>My items</td><td>5.1</td><td><a class="link" href="../../wireframes/account.html">account.html</a></td><td><a class="link" href="../account.html">account.html</a></td></tr>
+    <tr><td>History</td><td>5.9</td><td><a class="link" href="../../wireframes/history.html">history.html</a></td><td>grey, stage 12</td></tr>
+    <tr><td>Profile</td><td>5.10</td><td><a class="link" href="../../wireframes/profile.html">profile.html</a></td><td>grey, stage 12</td></tr>
+    <tr><td>Settings</td><td>5.11</td><td><a class="link" href="../../wireframes/settings.html">settings.html</a></td><td>grey, stage 12</td></tr>
+  </tbody></table></div>
+  <p><b>Nine grey screens, four of them in colour.</b> The other five are the rollout's queue, not a defect. The first five carry the crumb and the H1 as the column's first blocks; the last four carry the Account head and the page's H1, folded in by the founder at D-281.</p>
+  <p><b>One more in colour, outside the count:</b> the case screen. Its grey head is the crumb, How it works and the stage, with the case's name on the stage, so the walk did not count it as this composition. In colour its Case head stood as a band by the same rule in <code>layout.css</code>, so it wears <code>page-head</code> and that rule now lives here once.</p>
+</section>
+
+<section class="kt-sec" id="tech">
+  <h2>In the code</h2>
+  <p>File: <code>design/system/patterns/page-head.css</code>, loaded by <code>design/system/index.css</code> after <code>layout.css</code> and before the screens' own blocks: a pattern places a block in the column, so it reads after the column's general rule. It holds no colour, type or shape, only the placing, read from the spacing primitives. The rule as the file holds it, read live:</p>
+  <pre id="ph-css">reading design/system/patterns/page-head.css</pre>
+  <p>The markup: the head's own class carries its look, <code>page-head</code> beside it carries its place.</p>
+  <pre>&lt;main class="shell__main"&gt;
+  &lt;!-- the live drops first, then the head --&gt;
+  &lt;section class="fair-head page-head" aria-labelledby="h1-fair"&gt;
+    &lt;nav class="crumb crumb--lit" aria-label="Breadcrumb"&gt;&lt;ol&gt;
+      &lt;li&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span aria-current="page"&gt;Provably fair&lt;/span&gt;&lt;/li&gt;
+    &lt;/ol&gt;&lt;/nav&gt;
+    &lt;h1 class="fair-head__h" id="h1-fair"&gt;Provably fair: check any round yourself&lt;/h1&gt;
+    &lt;p class="fair-head__sub"&gt;This page is public. You do not need an account to read it, and you do not need one to check a round.&lt;/p&gt;
+    &lt;a class="button button--primary button--l" href="#check"&gt;Check a round&lt;/a&gt;
+    &lt;a class="button button--ghost button--l" href="#algorithm"&gt;Read the algorithm&lt;/a&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;div class="account-head account-head--stage page-head" ...&gt;   &lt;!-- a whole head in one organism --&gt;
+&lt;section class="case-head page-head" ...&gt;</pre>
+  <p class="kt-note">Proved at stage 09 step 1: the computed style of 51 states and the hub at 1440 and 360 unchanged after the move, 0 differences; the pairs are on <a class="link" href="pixel-proof.html#stage09">The proof</a>.</p>
+</section>
+
+</div></main>
+<script src="_frame.js"></script>
+<script>
+(function () {
+  function rect(el, s) { var r = el.getBoundingClientRect(); return { l: r.left * s, t: r.top * s, w: r.width * s, h: r.height * s }; }
+  // the anatomy: pin the parts on the live screen and write the measured insets into the table
+  var main = document.getElementById('ph-main');
+  var pins = document.createElement('div'); pins.className = 'ph-pins'; main.appendChild(pins);
+  KitFrame.on(main, function (doc, s) {
+    var head = doc.querySelector('.page-head'), col = doc.querySelector('.shell__main'), tick = doc.querySelector('.ticker'); if (!head || !col) return;
+    var h = rect(head, s), c = col.getBoundingClientRect(), hr = head.getBoundingClientRect();
+    var parts = [head.querySelector('.crumb'), head.querySelector('h1'), head.querySelector('.fair-head__sub'), head.querySelector('.button')];
+    var html = '<span class="ph-band" style="left:' + h.l + 'px;top:' + h.t + 'px;width:' + h.w + 'px;height:' + h.h + 'px"></span><span class="ph-pin" style="left:' + (h.l + h.w) + 'px;top:' + h.t + 'px">1</span>';
+    parts.forEach(function (el, i) { if (!el) return; var r = rect(el, s); html += '<span class="ph-pin" style="left:' + (r.l - 18) + 'px;top:' + (r.t + r.h / 2) + 'px">' + (i + 2) + '</span>'; });
+    var L = Math.round(hr.left - c.left), R = Math.round(c.right - hr.right), T = tick ? Math.round(hr.top - tick.getBoundingClientRect().bottom) : null;
+    html += '<span class="ph-gap" style="left:' + (h.l + 8) + 'px;top:' + (h.t + h.h + 6) + 'px">' + L + 'px from the column, ' + R + 'px on the right' + (T !== null ? ', ' + T + 'px under the live drops' : '') + '</span>';
+    pins.innerHTML = html;
+    var m = function (k, v) { var e = document.querySelector('[data-m="' + k + '"]'); if (e) e.textContent = v + 'px'; };
+    m('left', L); m('right', R); if (T !== null) m('top', T);
+  });
+  KitFrame.on(document.getElementById('ph-phone'), function (doc) {
+    var head = doc.querySelector('.page-head'); if (!head) return;
+    var e = document.querySelector('[data-m="pleft"]'); if (e) e.textContent = Math.round(head.getBoundingClientRect().left) + 'px';
+  });
+  fetch('../system/patterns/page-head.css').then(function (r) { return r.text(); }).then(function (t) {
+    document.getElementById('ph-css').textContent = t.replace(/^\/\*[\s\S]*?\*\/\s*/, '').trim();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+/* design/system/patterns/page-head.css, stage 09 step 1 (D-281): THE PAGE HEAD, the first pattern of the system.
+ *
+ * What it is. The head a screen opens with, standing as a band at the top of the column: the crumb, the one H1, a line under it and
+ * sometimes its acts. Built from Breadcrumb, a title, a lede line and Button; on the account screens and the case screen the whole head
+ * is one organism, the Account head and the Case head, which carry their own crumb.
+ *
+ * Where it stands (the grey corpus, wireframes/*.html, counted at stage 09 step 1): Breadcrumb + H1 opening the column on five screens,
+ * the case catalogue (3.1, 3.2), Provably fair (1.2 to 1.4), Responsible play (6.1, 6.3), Legal (0.9) and Support (0.10); and the
+ * Account head + H1 on four, My items, History, Profile and Settings (D-281 folds them in). In colour today: the catalogue (.shelf-head),
+ * Provably fair (.fair-head), Responsible play (.rp-head), My items (.account-head) and the case screen (.case-head). Legal, Support,
+ * History, Profile and Settings are still grey and take it at the rollout, stage 12.
+ *
+ * What moved here, cut and not copied. The band's placing from 900px: its insets, the header strip's 8px on the left and 12px on the
+ * right, and its pull up to 8px under the live drops when it opens the column. It stood five times: in screens/fair.css,
+ * screens/responsible.css and screens/catalogue.css, and in layout.css for the Case head and the Account head, beside the Event banner
+ * and the Commit block, which keep it there because they are not heads. Under 900px a head takes the column's own edges; the Case head's
+ * edge to edge run on a phone stays in layout.css with the banner's, as before.
+ *
+ * What did not move, and why. Every head keeps its ground, its art, its gap and its padding on its screen or in its component: they
+ * differ, and a pattern carries no look of its own. The title's type (--size-xl 900, --tracking-score, capitals, --size-head-l under
+ * 600px) repeats on three heads; that is a component the system lacks, not a rule a pattern may hold, and it is named, not built here.
+ *
+ * Its page: design/kit/page-head.html (stage 09 step 2). */
+
+@media (min-width: 900px) {
+  .shell__main > .page-head { margin-inline: var(--space-2) var(--space-3); } /* a band, as the Event banner stands */
+  .shell__main > .page-head:first-child { margin-top: calc(var(--space-2) - var(--space-6)); } /* 8px under the live drops, as they sit 8px under the header */
+}

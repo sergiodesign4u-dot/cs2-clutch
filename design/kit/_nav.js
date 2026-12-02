@@ -264,6 +264,18 @@
         { file: 'dialog.html', label: 'Dialog', sub: 'Forms and notices', css: 'components/dialog.css', states: "open and closed: [hidden] on .dialog__layer, set by kit.js (shown open in a stand frame); no hover, focus or press of its own (the close and the acts are the Button's)", screens: "Sign in (the page form and the dialog), Deposit (Add funds), My items (Cash out), Responsible play (a confirm), the catalogue (the filters); the sign in and Add funds layers wait hidden on every screen",
           about: "One layer over the page with a close, a heading and its content, the page dimmed behind: sign in in two columns, a plain question, Add funds, the filters at the right edge; a sheet at 360, a card from 600px.",
           miniHtml: "<div class=\"dialog dialog--plain\" style=\"max-width:240px\"><div class=\"dialog__body\" style=\"padding:14px\"><p class=\"dialog__h\" style=\"font-size:16px\">Cash out</p><p class=\"dialog__p\" style=\"font-size:12px\">Sold to us, paid to your wallet.</p></div></div>" } ] },
+      // The patterns, stage 09 step 2 (D-282): fixed compositions of the components above, after the last level as their @import stands
+      // after the components'; the pack's ladder Foundations, Atoms, Molecules, Organisms, Patterns, Check. level 'pattern' puts the rows
+      // into the hub's inventory beside the components
+      { label: 'Patterns', level: 'pattern', pages: [
+        { file: 'patterns.html', label: 'Patterns', sub: 'The group', css: 'patterns/', states: 'none: a pattern has no states, its components keep theirs',
+          screens: 'the rule of choice, the condition of three screens, the candidates',
+          about: 'When to take a pattern and when the components alone, the condition a pattern exists on (three grey screens), every pattern as a card with its two counts, and the candidates that wait for a third screen.',
+          miniHtml: '<div style="display:grid;gap:6px;width:180px"><i style="height:22px;border-radius:6px;background:var(--bg-fair)"></i><i style="height:10px;border-radius:3px;background:var(--bg-wash)"></i><i style="height:10px;width:70%;border-radius:3px;background:var(--bg-wash)"></i></div>' },
+        { file: 'page-head.html', label: 'Page head', sub: 'Patterns', css: 'patterns/page-head.css', states: 'none: the placing only; the crumb, the acts and the heads keep their own',
+          screens: 'grey 9: the catalogue, Provably fair, Responsible play, Legal, Support, My items, History, Profile, Settings; in colour 4 of them, and the case screen outside the count',
+          about: 'The head a screen below Home opens with, the crumb, the one H1, a line and sometimes its acts, standing as a band at the top of the column from 900px.',
+          miniHtml: "<header class=\"shelf-head\" style=\"width:300px;padding:14px 16px;min-height:0\"><nav class=\"crumb crumb--lit\" aria-label=\"Breadcrumb\"><ol><li><a href=\"#\">Home</a></li><li><span aria-current=\"page\">Cases</span></li></ol></nav><p class=\"shelf-head__h\" style=\"font-size:16px;margin:6px 0 0\"><span class=\"shelf-head__h-1\" style=\"font-size:18px\">All CS2 cases,</span> <span class=\"shelf-head__h-2\" style=\"font-size:10px\">with published chances and values</span></p></header>" } ] },
       // The check, stage 08 step 9: evidence about the system, not a part of it, so it stands after the levels (the pack's group of the check)
       { label: 'Check', pages: [
         { file: 'pixel-proof.html', label: 'The proof', about: 'Every screen of the sample before the move onto the system and after it, each difference with the row that explains it; the critique by class, the audit, the consolidation and the census in numbers.' } ] }
@@ -333,6 +345,7 @@
     var inv = document.getElementById('kit-inventory'); if (!inv) return;
     var rows = [];
     window.KIT_NAV.groups.forEach(function (g) { if (!g.level) return; g.pages.forEach(function (p) {
+      if (/\/$/.test(p.css || '')) return; // a group's own page (patterns.html) is not a row
       rows.push('<tr><td><a href="' + p.file + '">' + esc(p.label) + '</a></td><td class="n">' + g.level + '</td><td>' + esc(p.sub || '') + '</td><td><code>design/system/' + esc(p.css) + '</code></td><td>' + esc(p.states) + '</td><td>' + esc(p.screens) + '</td></tr>'); }); });
     inv.innerHTML = rows.join('');
   }

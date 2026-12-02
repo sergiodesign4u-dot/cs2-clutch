@@ -18,8 +18,7 @@
   .rp-head__h { font-size: var(--size-head-l); }
 }
 @media (min-width: 900px) {
-  .shell__main > .rp-head { margin-inline: var(--space-2) var(--space-3); } /* a band, as the Account head and Provably fair's head stand */
-  .shell__main > .rp-head:first-child { margin-top: calc(var(--space-2) - var(--space-6)); }
+  /* the head stands as a band by the Page head pattern, patterns/page-head.css (D-281) */
   .shell__main > .rp-head + .limits { margin-inline: auto; } /* the panel in the middle of the column, the founder at D-249: "I would centre the blocks"; the head's words stay at the band's left, D-250 */
 }
 

@@ -12,7 +12,7 @@
 <!-- the stand: the project's panel palette, then the stand's own styles -->
 <link rel="stylesheet" href="../../_nav.css">
 <link rel="stylesheet" href="_page.css">
-<script>window.KIT_SECTIONS = [{ id: 'pairs', label: 'Before and after' }, { id: 'critique', label: 'Critique by class' }, { id: 'audit', label: 'Token audit in numbers' }, { id: 'consolidation', label: 'Consolidation' }, { id: 'census', label: 'Census of forms' }, { id: 'theme', label: 'The theme' }, { id: 'dryrun', label: 'The dry run' }, { id: 'contract', label: 'The stage contract' }, { id: 'open', label: 'The close' }];</script>
+<script>window.KIT_SECTIONS = [{ id: 'pairs', label: 'Before and after' }, { id: 'critique', label: 'Critique by class' }, { id: 'audit', label: 'Token audit in numbers' }, { id: 'consolidation', label: 'Consolidation' }, { id: 'census', label: 'Census of forms' }, { id: 'theme', label: 'The theme' }, { id: 'dryrun', label: 'The dry run' }, { id: 'contract', label: 'The stage contract' }, { id: 'open', label: 'The close' }, { id: 'stage09', label: 'Stage 09, the Page head' }];</script>
 <script src="_nav.js"></script>
 </head>
 <body class="kt">
@@ -274,6 +274,65 @@
     <li><b>21 primitives that no product file read</b>, found by the second pass of the taxonomy (ten of them orphans since step 1): <b>deleted at the close</b> (<code>D-279</code>), with their tiles in <code>kit.html</code> and their rows on the foundation pages and in <code>DESIGN.md</code>; their values stay recorded in <code>DESIGN-artifacts.md</code>.</li>
     <li><b>The header figures at 360:</b> their press areas are 37 and 27 high, because they stack inside a 64px strip (<code>D-278</code>, named).</li>
   </ul>
+</section>
+
+<section class="kt-sec" id="stage09">
+  <h2>Stage 09: the screens on the Page head pattern</h2>
+  <p>Stage 09 step 1 (D-281) moved the band's placing of five heads out of <code>screens/fair.css</code>, <code>screens/responsible.css</code>, <code>screens/catalogue.css</code> and <code>layout.css</code> into <code>design/system/patterns/page-head.css</code>, and put <code>.page-head</code> on the head of 27 coloured pages. A refactor: nothing was to move.</p>
+  <p><b>Before</b> is the commit <code>05c7a3f</code>, served from an archive; <b>after</b> is the change. Each screen whose head took the class, in its first state, full page, dark, reduced motion, the clock and the randomness fixed, at 1440 and in a 360 window, its width read on the page. Shot with <code>design/kit/tools/proof-pairs.js</code> at <code>PP_WIDTHS=1440,360</code>.</p>
+  <p class="kt-note"><b>Found on the way, about the stage 08 pairs above.</b> Their captions say "a 375 window (measured 360)". Headless Chromium draws overlay scrollbars, so a 375 window is a page 375 wide: measured at this step on five screens, clientWidth 375. Those pairs prove 375, not 360. The tool now takes its widths from <code>PP_WIDTHS</code> and prints the measured width beside each shot (D-281); the computed-style proof of stage 08 ran at 360 and is not touched by this.</p>
+  <p class="kt-note"><b>Every state, by computed style:</b> <code>snap-screens.js</code> over the 51 states and the hub at 1440 and 360, two records before for the noise and one after: 104 loads, 4 446 695 cells compared, <b>0 differences</b>, 0 structure mismatches. <b>And the rule now comes from the pattern:</b> on all five heads at 1440 the matching rules are <code>.shell__main &gt; .page-head</code> and <code>.page-head:first-child</code>, 8px and 12px insets, 24px pulled up, as before.</p>
+  <div class="pp-pairs">
+    <figure class="pp-pair" id="pp9-fair">
+      <h3>Provably fair <code>.fair-head</code></h3>
+      <div class="pp-row">
+        <figure class="pp-shot"><img src="screens/proof/s9/pp-fair-1440.jpg" alt="Provably fair at 1440, before on the left and after on the right, no band marked" loading="lazy"><figcaption class="kt-note">1440: no band, no faint pixel.</figcaption></figure>
+        <figure class="pp-shot pp-shot--s"><img src="screens/proof/s9/pp-fair-360.jpg" alt="Provably fair at 360, before and after, no band marked" loading="lazy"><figcaption class="kt-note">360, measured (clientWidth 360, scrollWidth 360): no band, no faint pixel.</figcaption></figure>
+      </div>
+    </figure>
+    <figure class="pp-pair" id="pp9-catalogue">
+      <h3>The case catalogue <code>.shelf-head</code></h3>
+      <div class="pp-row">
+        <figure class="pp-shot"><img src="screens/proof/s9/pp-catalogue-1440.jpg" alt="The case catalogue at 1440, before on the left and after on the right, no band marked" loading="lazy"><figcaption class="kt-note">1440: no band, no faint pixel.</figcaption></figure>
+        <figure class="pp-shot pp-shot--s"><img src="screens/proof/s9/pp-catalogue-360.jpg" alt="The case catalogue at 360, before and after, no band marked" loading="lazy"><figcaption class="kt-note">360, measured (clientWidth 360, scrollWidth 360): no band, no faint pixel.</figcaption></figure>
+      </div>
+    </figure>
+    <figure class="pp-pair" id="pp9-responsible">
+      <h3>Responsible play <code>.rp-head</code></h3>
+      <div class="pp-row">
+        <figure class="pp-shot"><img src="screens/proof/s9/pp-responsible-1440.jpg" alt="Responsible play at 1440, before on the left and after on the right, no band marked" loading="lazy"><figcaption class="kt-note">1440: no band, no faint pixel.</figcaption></figure>
+        <figure class="pp-shot pp-shot--s"><img src="screens/proof/s9/pp-responsible-360.jpg" alt="Responsible play at 360, before and after, no band marked" loading="lazy"><figcaption class="kt-note">360, measured (clientWidth 360, scrollWidth 360): no band, no faint pixel.</figcaption></figure>
+      </div>
+    </figure>
+    <figure class="pp-pair" id="pp9-case">
+      <h3>The case screen <code>.case-head</code></h3>
+      <div class="pp-row">
+        <figure class="pp-shot"><img src="screens/proof/s9/pp-case-1440.jpg" alt="The case screen at 1440, before on the left and after on the right, no band marked" loading="lazy"><figcaption class="kt-note">1440: no band, no faint pixel.</figcaption></figure>
+        <figure class="pp-shot pp-shot--s"><img src="screens/proof/s9/pp-case-360.jpg" alt="The case screen at 360, before and after, no band marked" loading="lazy"><figcaption class="kt-note">360, measured (clientWidth 360, scrollWidth 360): no band, no faint pixel.</figcaption></figure>
+      </div>
+    </figure>
+    <figure class="pp-pair" id="pp9-signin-dialog">
+      <h3>Sign in, over the case screen <code>.case-head</code></h3>
+      <div class="pp-row">
+        <figure class="pp-shot"><img src="screens/proof/s9/pp-signin_dialog-1440.jpg" alt="Sign in, over the case screen at 1440, before on the left and after on the right, no band marked" loading="lazy"><figcaption class="kt-note">1440: no band, no faint pixel.</figcaption></figure>
+        <figure class="pp-shot pp-shot--s"><img src="screens/proof/s9/pp-signin_dialog-360.jpg" alt="Sign in, over the case screen at 360, before and after, no band marked" loading="lazy"><figcaption class="kt-note">360, measured (clientWidth 360, scrollWidth 360): no band, no faint pixel.</figcaption></figure>
+      </div>
+    </figure>
+    <figure class="pp-pair" id="pp9-deposit-dialog">
+      <h3>Add funds, over the case screen <code>.case-head</code></h3>
+      <div class="pp-row">
+        <figure class="pp-shot"><img src="screens/proof/s9/pp-deposit_dialog-1440.jpg" alt="Add funds, over the case screen at 1440, before on the left and after on the right, no band marked" loading="lazy"><figcaption class="kt-note">1440: no band, no faint pixel.</figcaption></figure>
+        <figure class="pp-shot pp-shot--s"><img src="screens/proof/s9/pp-deposit_dialog-360.jpg" alt="Add funds, over the case screen at 360, before and after, no band marked" loading="lazy"><figcaption class="kt-note">360, measured (clientWidth 360, scrollWidth 360): no band, no faint pixel.</figcaption></figure>
+      </div>
+    </figure>
+    <figure class="pp-pair" id="pp9-account">
+      <h3>My items <code>.account-head</code></h3>
+      <div class="pp-row">
+        <figure class="pp-shot"><img src="screens/proof/s9/pp-account-1440.jpg" alt="My items at 1440, before on the left and after on the right, no band marked" loading="lazy"><figcaption class="kt-note">1440: no band, no faint pixel.</figcaption></figure>
+        <figure class="pp-shot pp-shot--s"><img src="screens/proof/s9/pp-account-360.jpg" alt="My items at 360, before and after, no band marked" loading="lazy"><figcaption class="kt-note">360, measured (clientWidth 360, scrollWidth 360): no band, no faint pixel.</figcaption></figure>
+      </div>
+    </figure>
+  </div>
 </section>
 
 </div></main>
