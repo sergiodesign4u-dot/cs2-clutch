@@ -24,7 +24,9 @@
   window.KIT_NAV = {
     groups: [
       { label: 'System', pages: [
-        { file: 'overview.html', label: 'Overview', about: 'The hub: every page of the stand as a card.' } ] },
+        { file: 'overview.html', label: 'Overview', about: 'The hub: every page of the stand as a card.' },
+        // stage 09 step 3 (D-283): the roadmap's System guide opens here, second after the hub; one record, so it is listed once
+        { file: 'why.html', label: 'System guide', about: 'Why the system looks as it does, where its values come from, the four doors into it, how it grows, its backlog.' } ] },
       { label: 'Foundations', pages: [
         { file: 'architecture.html', label: 'Architecture', mini: 'arch',
           about: 'The rules first: the ladder of tokens and the ladder of components, how roles are named, what a component reads, the two folders, the five things a component needs.' },

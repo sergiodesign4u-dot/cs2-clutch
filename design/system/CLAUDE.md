@@ -3,6 +3,8 @@
 2. A component reads colour only through a role or its own token; a colour read by one block only stays that block's primitive (D-278).
 3. Geometry, type and motion come straight from the primitives; no hex, pixel or font name in a component.
 4. Two jobs are two roles; one use is not yet a role.
-5. A new component: its css here, its page in design/kit/, its record in design/kit/_nav.js in its level's group, its row in design/kit/inventory.md with its level, its @import in its level's group of index.css, not at the end.
-6. Every role, state token and component token has its pair in [data-theme="light"] (the second theme, D-258), or it does not exist.
+5. New appears here first, then on a screen (D-284). A new component: its css here, its page in design/kit/, its record in design/kit/_nav.js in its level's group, its row in design/kit/inventory.md with its level, its @import in its level's group of index.css, not at the end.
+6. A state is a token, not a style in a class: hover, press and focus read --bg-hover, --bg-active, --line-focus and their kin, never a colour written in a :hover.
+7. Every role, state token and component token has its value in [data-theme="light"] too (D-258); one without it is a defect.
+8. A pattern lives in patterns/: from three grey screens, built from components, no style of its own (D-281).
 Details: design/kit/docs/architecture.md.

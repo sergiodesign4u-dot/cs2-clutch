@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS2 Clutch - Design system, System guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
+<!-- the system through its one entry point, as a screen links it -->
+<link rel="stylesheet" href="../system/index.css">
+<!-- the stand: the project's panel palette, then the stand's own styles -->
+<link rel="stylesheet" href="../../_nav.css">
+<link rel="stylesheet" href="_page.css">
+<script>window.KIT_SECTIONS = [{ id: 'why', label: 'Why the system is so' }, { id: 'origin', label: 'Where the values come from' }, { id: 'use', label: 'How to use it' }, { id: 'grow', label: 'How to grow it' }, { id: 'backlog', label: 'Backlog of the system' }];</script>
+<script src="_nav.js"></script>
+</head>
+<body class="kt">
+<main class="kt-main"><div class="kt-wrap">
+
+<style>
+  .wy-plate { margin: 0; display: grid; gap: 8px; }
+  .wy-plate img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: var(--line-edge); }
+  .wy-plate figcaption { font-size: 13px; color: var(--text-meta); max-width: 100ch; }
+  .wy-line { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  @media (max-width: 899px) { .wy-line { grid-template-columns: minmax(0, 1fr); } }
+  .wy-step { display: grid; gap: 6px; align-content: start; padding: 14px 16px; border-top: 2px solid var(--text-link); }
+  .wy-step + .wy-step { border-left: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+  @media (max-width: 899px) { .wy-step + .wy-step { border-left: 0; } }
+  .wy-step b { color: var(--text-hi); font-size: 14px; }
+  .wy-step span { font-size: 13px; }
+  .wy-step code { overflow-wrap: anywhere; }
+  .wy-doors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 1099px) { .wy-doors { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 599px) { .wy-doors { grid-template-columns: minmax(0, 1fr); } }
+  .wy-door { display: grid; gap: 8px; align-content: start; padding: 16px 18px; border-radius: 12px; background: var(--bg-card); box-shadow: var(--line-edge); color: inherit; text-decoration: none; }
+  .wy-door:hover { box-shadow: var(--line-edge), 0 0 0 2px var(--text-link); }
+  .wy-door:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 2px; }
+  .wy-door .q { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-meta); }
+  .wy-door b { font-size: 16px; color: var(--text-hi); }
+  .wy-door.is-no .q { color: var(--text-link); }
+  .wy-order { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 80ch; }
+</style>
+<header class="kt-head">
+  <span class="kt-eyebrow">System &middot; the guide</span>
+  <h1>System guide</h1>
+  <p class="kt-lead">For a person who did not build this system: why it looks the way it does, how to build a screen from it, and how to add what it lacks. Every answer below points to the page that holds the whole of it.</p>
+</header>
+
+<section class="kt-sec" id="why">
+  <h2>Why the system is so</h2>
+  <p><b>The look is inherited, the finish is ours.</b> The colour register, the structure, the voice and the type are the closest established competitor's, collected from its pages before anything was derived (<code>CLAUDE.md</code>, "Baseline"; <code>D-18</code>, <code>D-181</code>): navy and near-black grounds, a hot pink for the act, gold for money, the seven-step rarity ladder, Roboto alone. What the founder asked to change was the finish, in their own words of 19 October 2026: the baseline felt "dated, sharp corners, flat, static, boring", and the product should be "energetic, attention-grabbing, so that you want to come back" (translated). Research had recorded the same words about people: The Opener is scared off by a platform that "feels slow or visually dead". So the taste and the data were read as one signal, and five attribute pairs were built from both (<code>design/concept/docs/concept.md</code>, "Attributes").</p>
+  <div class="kt-tbl"><table style="min-width:820px"><thead><tr><th>Attribute, this and not that</th><th>What it means in the system</th><th>Where it is seen</th></tr></thead><tbody>
+    <tr><td><b>A1. Alive, not static</b></td><td>Depth in two dark steps, an item's lift (<code>--depth-card</code>, <code>0 10px 22px</code>) and a container's; icons that play a short story under the pointer; the live drops passing overhead. On a still screen, light and depth carry what motion carries later.</td><td><a class="link" href="depth.html">Depth and surface</a>, <a class="link" href="icons.html">Icons and art</a>, <a class="link" href="ticker.html">Ticker</a></td></tr>
+    <tr><td><b>A2. Rounded and of one piece, not cut and patched</b></td><td>The baseline rendered ten radii and four button heights. Now one corner ladder, 4, 8, 12, 16 and 24px (<code>D-228</code>), cards and buttons at 12px, and three button heights, 32, 40 and 52px, so the product reads as built by one hand.</td><td><a class="link" href="geometry.html">Geometry and motion</a>, <a class="link" href="button.html">Button</a></td></tr>
+    <tr><td><b>A3. Energy in the item and the one action, calm at the money</b></td><td>One filled act in view (rule R1), in a deep pink, <code>#DF055C</code>, not the brand pink <code>#FB3F8A</code>: a 13px white label on the brand pink's light stripe read 3.1:1, the deeper pink of the same hue holds 4.5:1. Every other act is outlined. Money is a calm warm gold, <code>#FFC44D</code>, never lit.</td><td><a class="link" href="button.html">Button</a>, <a class="link" href="architecture.html#r1">R1</a>, <a class="link" href="color.html">Colour</a></td></tr>
+    <tr><td><b>A4. Game-like through the skin and its rarity, not through decoration</b></td><td>Rarity is light: a ring on the item card, a hexagon under a live drop, a plate per tier, never a side stripe (the founder withdrew it on seeing it drawn, <code>D-189</code>). The diagonal stripes are the texture mark, allowed on a filled act and on the tile beside a section heading only. Skins are the real in-game items, never generated. The gold rarity step never sits flat on a blue ground: one person in the research said gold on blue "puts me off".</td><td><a class="link" href="item-card.html">Item card</a>, <a class="link" href="rare-mark.html">Rare mark</a>, <a class="link" href="section-head.html">Section head</a></td></tr>
+    <tr><td><b>A5. Honest numbers in plain sight, not hidden in the show</b></td><td>Every price in gold beside its chance; the published figures stand before the act, large, and the act carries its price in a chip. Trust is the product, and what answers the doubt people record is the chance and the value at the moment of spending (<code>D-14</code>).</td><td><a class="link" href="figure.html">Figure</a>, <a class="link" href="money-strip.html">Money strip</a>, <a class="link" href="commit-block.html">Commit block</a></td></tr>
+  </tbody></table></div>
+  <div class="kt-panel"><h3>The test for anything new: a job or a rarity</h3><p>The founder named "AI slop" as the thing to avoid and then refused to ban its parts outright: glows, gradients and icons in circles stay, as the references use them (<code>concept.md</code>, "Designer's taste"). So the test is one question. <b>An element that carries no job and no rarity is out.</b> A glow lights the one act or a rarity; a card is never glass, though a small plate over moving art may blur what is behind it (<code>D-226</code>); a radius or a shadow comes from the ladder, never by eye.</p></div>
+
+  <h3>The brand plate</h3>
+  <figure class="wy-plate"><img src="../concept/assets/brand-plate.png" alt="The brand plate of stage 06: identity, palette, rarity ladder, type specimen, shape ladder, depth, icon language, UI components, applications, key visual, social tiles and footer strip" loading="lazy" width="1536" height="1024"><figcaption>One plate, collected rather than chosen from three: the route for a brand that already exists (<code>D-18</code>). Approved by the founder as the language on 19 October 2026. From it the system takes the pink, <code>#FB3F8A</code> (zone 2, <code>D-185</code>), the style of the icons, line icons of one rounded stroke (zone 7), and the tone, one lit pink act among quiet ghosts (zone 8). Every other value is the baseline's, and the plate's drift from it is shown beside it in <code>DESIGN-artifacts.md</code>.</figcaption></figure>
+
+  <h3>The references: what was taken, from where, and what was refused</h3>
+  <p>A reference here says how something is done, never why it fits: that is the attribute's job (<code>design/concept/docs/references.md</code>). The base is not a reference, it is the baseline. The references were walked live on 19 October 2026.</p>
+  <div class="kt-tbl"><table style="min-width:820px"><thead><tr><th>Source</th><th>Taken</th><th>Refused</th></tr></thead><tbody>
+    <tr><td><b>skin.fans</b>, the level of finish to aim at</td><td>S1, one radius family, every surface on a step of it (the principle, not its values); S2, depth by a soft low shadow, one for an item and one for a container; S3, the one primary act lit with a glow of its own colour, in our pink, not their yellow; S4, rarity in two marks that agree</td><td>DIN Pro and DIN Pro Cond (the type is Roboto, <code>D-182</code>); its cartoon illustration, which is its own voice; the yellow primary</td></tr>
+    <tr><td><b>skin.club</b>, two details</td><td>C1, a rarity mark that glows, so rarity reads in the live drops at a glance; C2, the price as a chip beside the act, and the age of a published figure printed beside it</td><td>chamfered parallelogram buttons (the founder chose rounded); Montserrat with three display faces; the violet primary (the colour is inherited); the hexagon frame behind every item, a brand mark of its own</td></tr>
+    <tr><td><b>Carbon, iOS</b>, through Refero, for the reveal</td><td>R1, the outcome as a hold and a receipt: the item alone, one sentence of what you now hold, one next act</td><td>none named; a substitute, since none of the five benchmark products is in Refero</td></tr>
+    <tr><td><b>WishWish, iOS</b>, through Refero</td><td>R2, each item's chance printed on the item before the open, the rare step marked as everywhere else; it confirms the case screen's shape rather than adding to it</td><td>none named</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="kt-sec" id="origin">
+  <h2>Where the values come from</h2>
+  <p>No value here was taken from the air. Each came down one line, and each step kept its origin in a comment beside it. The brand pink as the example:</p>
+  <div class="wy-line">
+    <div class="wy-step"><b>1. A pixel of the plate</b><span>Zone 2 of <code>brand-plate.png</code>, sampled: <code>#FB3F8A</code>. Or the baseline's own value, walked on its live pages.</span></div>
+    <div class="wy-step"><b>2. DESIGN-artifacts.md</b><span>The value with its origin, <code>рішення користувача, D-185</code> and <code>піксель плейта, зона 2</code>, and the attribute it answers, A3.</span></div>
+    <div class="wy-step"><b>3. The stage 06 theme</b><span><code>design/_theme.css</code>, one <code>:root</code> of values by kind, which the concept's screens read.</span></div>
+    <div class="wy-step"><b>4. The stage 07 kit</b><span>The theme moved into <code>kit.css</code> by <code>git mv</code>, values unchanged; frozen at <code>design/v4/kit.css</code> since <code>D-275</code>.</span></div>
+    <div class="wy-step"><b>5. tokens.css</b><span><code>--color-pink: #FB3F8A</code>, a primitive with its comment, read through the names built on it, such as <code>--color-pink-on-dark</code>; a component reads only roles.</span></div>
+  </div>
+  <p>Each token's origin is one word, carried from <code>DESIGN-artifacts.md</code> or from the comment beside it: an attribute pair, a founder's pick recorded with their words, a technical rule (contrast, structure), or the inherited brand. They are read live on <a class="link" href="color.html">Colour</a>, where every swatch shows its comment, and in <code>DESIGN.md</code>, "Tokens with their origin". A value changes only by a decision written "variable, was, becomes, why" in <code>design/kit/docs/tokens-audit.md</code>.</p>
+</section>
+
+<section class="kt-sec" id="use">
+  <h2>How to use it</h2>
+  <p>Four doors for four questions. The fourth is a door of its own, not a room behind the third: a person building a screen for the first time looks for permission, and finds the prohibition only after doing it their own way.</p>
+  <div class="wy-doors">
+    <a class="wy-door" href="overview.html"><span class="q">Which component do I take?</span><b>Overview</b><span>Every component as a card, by level, with its page, its states and where it stands.</span></a>
+    <a class="wy-door" href="patterns.html"><span class="q">Which composition already exists?</span><b>Patterns</b><span>The fixed compositions, the condition they exist on, and the candidates waiting for a third screen.</span></a>
+    <a class="wy-door" href="architecture.html"><span class="q">What are the rules?</span><b>Architecture</b><span>The two ladders, the roles and their names, what a component reads, the themes, where a change goes.</span></a>
+    <a class="wy-door is-no" href="architecture.html#usage"><span class="q">What may I not do?</span><b>Rules of use</b><span>Eleven rules, each with its source: one filled act in view, one Status notice, no ticker on a boundary, the shell never stripped.</span></a>
+  </div>
+  <div class="kt-panel"><h3>The order of choice</h3><ol class="wy-order">
+    <li><b>Is there a pattern?</b> If the screen needs a composition the system already holds, take it whole: a screen below Home opening its column takes the <a class="link" href="page-head.html">Page head</a>.</li>
+    <li><b>No pattern: build from the components.</b> Take each from its page, in the variant its rule names, and read its Constraints before placing it.</li>
+    <li><b>No component: that is an order for the system, not an exception on the screen.</b> The missing piece is built in <code>design/system/</code> with its page and its states first, then the screen takes it. A screen that draws its own button has started a second system.</li>
+  </ol></div>
+</section>
+
+<section class="kt-sec" id="grow">
+  <h2>How to grow it</h2>
+  <div class="kt-panel"><p><b>New goes into the system first, then onto the screen.</b> A component is five things at once: its css, its page, its record in the stand's registry, its row in the inventory and its <code>@import</code> in its level's group. A composition on three grey screens becomes a pattern in <code>design/system/patterns/</code>; a value enters <code>tokens.css</code> at its level with its origin. Every kind of new, with its addresses, is in <a class="link" href="architecture.html#contribute">Architecture, Contribution to the system</a> (<code>D-284</code>).</p></div>
+</section>
+
+<section class="kt-sec" id="backlog">
+  <h2>Backlog of the system</h2>
+  <p>What the system lacks, written down instead of drawn on a screen. A screen that needs one of these orders it from the system; which rows close, and when, is the founder's call. The source is <code>design/kit/docs/backlog.md</code>, and this is its one visible place.</p>
+  <h3>Found by building Send to Steam from the system alone</h3>
+  <p>Stage 09 step 5 (<code>D-285</code>): the eight pages of nodes 5.3 to 5.8, <a class="link" href="../withdraw.html">Send to Steam</a> and its states, built with no style on the screen. Twelve rows: nine found by building it, the first of them confirming a row of stage 08, and three by its critique.</p>
+  <div class="kt-tbl"><table style="min-width:900px"><thead><tr><th class="n">#</th><th>What is missing</th><th>What it was needed for</th><th>Level that closes it</th><th>Priority</th></tr></thead><tbody>
+    <tr><td class="n">11</td><td><b>The copy card and the shelf it stands in</b> (row 6, confirmed): a selectable card per copy on sale, with its price against Steam, float, stickers and price, in a strip that scrolls sideways</td><td>choosing which copy of a skin is bought. Built from the ledger with a Radio per row, it holds, but at 360 every copy becomes a card of five lines: <code>withdraw-many.html</code> measures 11 821px tall with 35 copies</td><td>component (molecule, the copy card), its shelf a variant of an existing list or a pattern</td><td>high</td></tr>
+    <tr><td class="n">12</td><td><b>The wear bar</b>: the float as a mark on the wear scale</td><td>reading a float at a glance; the grey draws it on every copy</td><td>component (atom)</td><td>medium</td></tr>
+    <tr><td class="n">13</td><td><b>A labelled range with its value</b> (Float from, to)</td><td>narrowing the shelf. The Key-value line was borrowed as its label: the key wraps to two lines ("Float / from") and the range stretches between key and value</td><td>component (molecule: label, Range, value)</td><td>medium</td></tr>
+    <tr><td class="n">14</td><td><b>A row of acts</b> outside an organism: Cancel and Send side by side</td><td>the main act and its way back. They sit on one line only as inline buttons in one paragraph, with the gap of a space; the Notice, the Empty state and the Payment record each own their own acts row</td><td>layout (the column's rule) or a pattern, counted on the grey first</td><td>medium</td></tr>
+    <tr><td class="n">15</td><td><b>A row of figures</b>: two published times side by side, and the frozen balance beside the value held</td><td>the published median and nine in ten; the restriction's two frozen figures. Side by side in one line the two figures read as one ("1 h 40 m 6 h 15 m"), so the screen stacks them, one figure a line</td><td>component or pattern (a figure group); the grey's <code>wf-figs</code></td><td>medium</td></tr>
+    <tr><td class="n">16</td><td><b>A step number on a section head</b> (1 Items to send, 2 What this settles at)</td><td>the two steps of the request; the Section head carries an icon tile and no number, so the numbers are gone in colour</td><td>component variant (Section head)</td><td>low</td></tr>
+    <tr><td class="n">17</td><td><b>The clock reads what was settled</b></td><td>the grey's clock shows the items, copies and difference the press settled (round 15, <code>WF_SESS</code> "struck"); in colour the clock is its own sample, the AK at 18.90, whatever was sent</td><td>behaviour (<code>design/system/js/withdraw.js</code>, a second part for the clock)</td><td>medium</td></tr>
+    <tr><td class="n">18</td><td><b>Where a screen's behaviour lives</b></td><td><code>withdraw.js</code> followed <code>pay.js</code> and <code>items.js</code> into <code>design/system/js/</code>; the rule of contribution (<code>D-284</code>) names a component, a rule of use, a composition and a value, and no fifth kind for behaviour</td><td>rule (<code>architecture.md</code>, "Contribution to the system")</td><td>medium</td></tr>
+    <tr><td class="n">19</td><td><b>Strings the system does not hold</b>: the copy table's heads (Choose, Against Steam, Float, Stickers), the badge "{n}% vs Steam", "Showing {n} of {n}", "Nothing is going out: every item was removed or has no copy on sale. Change what is selected."</td><td>the copy shelf and its refusal. The last three are the grey's own words in <code>wireframes/_nav.js</code>, missing from <code>voice/docs/microcopy.md</code>; the heads were written for the ledger and close with row 11</td><td>microcopy (<code>microcopy.md</code> 5.3, by <code>voice.md</code>)</td><td>medium</td></tr>
+    <tr><td class="n">20</td><td><b>The settled total, emphasised, beside the act</b></td><td>the money moment: "Total difference" is a Key-value line at the weight of "Our commission 0.00", and the line that says which way the balance moves is plain text under a table; principle 3 asks cost and value legible where money is spent (critique A of this step)</td><td>component variant (Key-value line's total, or a figure group with the act)</td><td>high</td></tr>
+    <tr><td class="n">21</td><td><b>A summary bar that keeps the act in reach at 360</b></td><td>at 360 Send stands about 3 000px down <code>withdraw.html</code>, under the copy picker; the Commit block's sticky bar does this for the case screen only</td><td>component variant (the Commit block's bar for a settlement) or a pattern</td><td>medium</td></tr>
+    <tr><td class="n">22</td><td><b>The copy picker closed on its chosen copy</b></td><td>the cheapest copy is chosen already, and five open pickers make <code>withdraw-many.html</code> 11 821px at 360; a closed row with the chosen copy and "Change" would ask nothing of the person who takes the default</td><td>component (with row 11), a Disclosure holding the picker</td><td>high</td></tr>
+  </tbody></table></div>
+  <h3>Left by the reconcile of stage 08</h3>
+  <p>A form a grey page needs and no coloured screen draws yet, kept with who closes it (<code>D-269</code>, Q5).</p>
+  <div class="kt-tbl"><table style="min-width:760px"><thead><tr><th>What</th><th>Where it shows</th><th>Why it waits</th><th>What it is made of</th><th>Who closes it</th></tr></thead><tbody>
+    <tr><td>File picker</td><td>Support and contact, 0.10</td><td>one grey page, no coloured screen; until then its block on <code>kit.html</code> runs 103px past a 360 window, left named (D-270)</td><td>a read-only Text field with the file's name, a ghost Button S, Choose a file</td><td>stage 12, with 0.10</td></tr>
+    <tr><td>A text area with a file attached</td><td>Support and contact, 0.10</td><td>it waits for the File picker</td><td>the Text area, the File picker under it</td><td>with the File picker</td></tr>
+    <tr><td>The roomy field label</td><td>Support's questions, 0.10</td><td>one grey page; the Field draws one size</td><td>the Field's label one type step up</td><td>stage 12, with 0.10</td></tr>
+    <tr><td>A legal page's table of contents</td><td>Legal and policy pages, 0.9</td><td>no coloured screen carries a legal page</td><td>the Footer's link form in one column, the current section in white</td><td>stage 12, with 0.9</td></tr>
+    <tr><td>The Account head's plain form at a phone</td><td>the account pages of round 1, 29 grey pages</td><td>369px and 432px wide against a 328px column; no coloured screen wears it yet</td><td>its rows folded for a phone column, by its own breakpoints</td><td>stage 12, before the first account page</td></tr>
+    <tr><td>The copy picker of Send to Steam</td><td>Send to Steam, 5.3</td><td>an offer list and the chosen skin as one-off rows, no file or page (the dry run, D-278)</td><td>the Radio's choice tile, the Withdraw item</td><td>stage 12, with 5.3</td></tr>
+    <tr><td>A ledger filter</td><td>History, 5.9</td><td>a stepping button and a lone pressed toggle; the Button has no pressed face</td><td>a Button with <code>aria-pressed</code>, or the Popover menu's select form</td><td>stage 12, with 5.9</td></tr>
+    <tr><td>The string "Language"</td><td>Settings, 5.11</td><td>no row in <code>microcopy.md</code> 5.11</td><td>a string by <code>voice.md</code>; the Field's row form</td><td>stage 12, with 5.11</td></tr>
+    <tr><td>The provider "X"</td><td>Settings, 5.11</td><td>the grey draws it, <code>microcopy.md</code> has Discord and Google only</td><td>the string, or X out of the grey by a decision</td><td>stage 12, with 5.11</td></tr>
+    <tr><td>The linked-account row, borderline</td><td>Settings, 5.11</td><td>no form of its own, the Field's row form untested for it</td><td>the Field's row form with a Badge and a link</td><td>stage 12, with 5.11</td></tr>
+  </tbody></table></div>
+</section>
+
+</div></main>
+</body>
+</html>

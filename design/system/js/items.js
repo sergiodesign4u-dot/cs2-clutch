@@ -181,7 +181,7 @@
       paint(); tell('Sold ' + t.length + (t.length === 1 ? ' item' : ' items') + ', +' + f2(got) + ' coins.'); say.classList.remove('note--refuse'); return;
     }
     say.classList.add('note--refuse'); tell('');
-    if (kind === 'steam') { var ks = t.map(function (i) { return keyOf(cardOf(i)); }); a.setAttribute('href', '../wireframes/' + (ks.length > 1 ? 'withdraw-many.html?items=' + ks.join(',') : 'withdraw.html?item=' + ks[0])); return; }
+    if (kind === 'steam') { var ks = t.map(function (i) { return keyOf(cardOf(i)); }); a.setAttribute('href', (ks.length > 1 ? 'withdraw-many.html?items=' + ks.join(',') : 'withdraw.html?item=' + ks[0])); return; }
     if (kind === 'cash') { st.net = 0; coPaint(); }
   }, true);
 

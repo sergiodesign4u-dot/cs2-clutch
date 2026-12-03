@@ -116,6 +116,19 @@ window.DESIGN_NAV = {
         { node: '5.1', label: 'Values degraded',         file: 'account-degraded.html', grey: 'account-degraded.html' },
         { node: '5.1', label: 'Cash out, the layer',     file: 'cashout-dialog.html',   grey: 'cashout-dialog.html' },
         { node: '5.2', label: 'Inventory empty',         file: 'account-empty.html',    grey: 'account-empty.html' }
+      ] },
+    { node: '5.3', name: 'Withdrawal', page: 'design/withdraw.html',
+      about: 'Send to Steam, the first screen built in colour from the system alone at stage 09 step 5 (D-285): every block a system class, its behaviour design/system/js/withdraw.js, nothing drawn on the screen; what the system lacked is in design/kit/docs/backlog.md.',
+      labsOf: [],
+      states: [
+        { node: '5.3', label: 'Before the request',         file: 'withdraw.html',                    grey: 'withdraw.html' },
+        { node: '5.3', label: 'Several items at once',      file: 'withdraw-many.html',               grey: 'withdraw-many.html' },
+        { node: '5.3', label: 'Requested, the clock running', file: 'withdraw-clock.html',            grey: 'withdraw-clock.html' },
+        { node: '5.4', label: 'Not eligible, limit stated', file: 'withdraw-not-eligible.html',       grey: 'withdraw-not-eligible.html' },
+        { node: '5.5', label: 'Steam degraded',             file: 'withdraw-steam-degraded.html',     grey: 'withdraw-steam-degraded.html' },
+        { node: '5.6', label: 'Account restricted, appeal', file: 'withdraw-restricted.html',         grey: 'withdraw-restricted.html' },
+        { node: '5.7', label: 'Restriction upheld',         file: 'withdraw-restriction-upheld.html', grey: 'withdraw-restriction-upheld.html' },
+        { node: '5.8', label: 'Trade offer expired',        file: 'withdraw-offer-expired.html',      grey: 'withdraw-offer-expired.html' }
       ] }
   ]
 };

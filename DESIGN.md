@@ -513,6 +513,25 @@ Icons are masks in the colour of the text around them, Solar Bold plus drawn mar
 - **Don't** add a glow or a gradient with no job: it lights the act or a rarity, or it goes (`concept.md` section 1, the slop test).
 - **Don't** make a card or a panel glass (`concept.md` section 1, point 1). The one exception is a small plate that carries text over moving art, which may blur what is behind it: the Live drops pill, the event countdown, the Not launched yet plate (`D-226`).
 
+## Contribution to the system
+
+New enters the system before any screen wears it. A component arrives as its file, its page, its record in the stand's registry, its row in the inventory and its import in its level's group; a composition that stands on three grey screens arrives as a pattern; a value arrives as a token at its level; a rule of use arrives as a row with its source and a constraint on each component's page. A screen draws nothing the system does not hold. The addresses are in `design/kit/docs/architecture.md`, "Contribution to the system" (`D-284`).
+
+**A state is a token, with its value in both themes at once.** It is made with the first component that wears it (`D-263`) and measured where it is drawn.
+
+| Token | What it paints | Dark | Light | Measured, dark / light | Threshold |
+|---|---|---|---|---|---|
+| `--bg-hover` | the ground of a row or tile under the pointer | `#0F0E2B` | `#E8EAF4` | the label on it, `--text-hi`: 18.78:1 / 16.36:1 | 4.5:1 |
+| `--bg-active` | the ground while pressed | `#17144B` | `#E2E5F1` | the label on it: 16.96:1 / 15.62:1 | 4.5:1 |
+| `--bg-toggle-hover` | the burger tile under the pointer | `#241F58` | `#D5D8E8` | the label on it: 14.87:1 / 13.85:1 | 4.5:1 |
+| `--line-focus` | the keyboard ring, on `:focus-visible` only | `#FFFFFF` | `#060A1E` | on the tile: 19.43:1 / 16.36:1 | 3:1 |
+| `--line-focus-on-plate` | the ring on a plate that keeps its colour in both themes | `#FFFFFF` | `#FFFFFF` | at the lightest pixel under the ring: Proof block 5.22:1, Bottom bar 19.67:1, Footer 18.50:1 in both; Money strip 2.90:1 / 1.11:1, Feed tile 1.43:1 / 1.05:1, Ticker 19.63:1 / 1.28:1 | 3:1 |
+| `--line-act` | a ghost act's edge, a box or radio under the pointer | `#DF055C` | `#DF055C` | on the tile: 3.99:1 / 4.06:1 | 3:1 |
+| `--line-lit` | a lit edge: the pressed Favourite, the ring inside a field | `#FB3F8A` | `#C8004F` | on the tile: 5.72:1 / 4.91:1 | 3:1 |
+| `--line-control` | a choice at rest: an unticked box, an unchosen radio | `#9E9DB1` | `#5A5974` | on the tile: 7.32:1 / 5.62:1 | 3:1 |
+
+A hover or pressed ground differs from the ground it stands on by only 1.0 to 1.4:1. The state does not rely on that difference: the pointer is already on the element, and the keyboard's state is the ring. The plate ring's three blocks under 3:1 go to the audit of stage 09 step 6.
+
 ## Not on these two screens
 
 **Updated after publication, 19 November 2026, `D-229`.** This list was read from twelve loads and missed what a rarity, a hover or a risk draws: 21 of its rows are reached by v4's own sheets and scripts and stay in the kit; the other 12 left it with direction 2's art for `design/archive/theme-d2.css`. `DESIGN-artifacts.md` section 16 names each.

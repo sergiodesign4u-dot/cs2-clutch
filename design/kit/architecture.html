@@ -12,7 +12,7 @@
 <!-- the stand: the project's panel palette, then the stand's own styles -->
 <link rel="stylesheet" href="../../_nav.css">
 <link rel="stylesheet" href="_page.css">
-<script>window.KIT_SECTIONS = [{ id: 'ladders', label: 'Two ladders' }, { id: 'roles', label: 'Roles and their names' }, { id: 'reads', label: 'What a component reads' }, { id: 'themes', label: 'The themes' }, { id: 'folders', label: 'Two folders' }, { id: 'states', label: 'States' }, { id: 'imports', label: 'Why @import by level' }, { id: 'five', label: 'Adding a component' }, { id: 'change', label: 'Where a change goes' }, { id: 'usage', label: 'Rules of use' }, { id: 'checks', label: 'Checking the system' }];</script>
+<script>window.KIT_SECTIONS = [{ id: 'ladders', label: 'Two ladders' }, { id: 'roles', label: 'Roles and their names' }, { id: 'reads', label: 'What a component reads' }, { id: 'themes', label: 'The themes' }, { id: 'folders', label: 'Two folders' }, { id: 'states', label: 'States' }, { id: 'imports', label: 'Why @import by level' }, { id: 'contribute', label: 'Contribution' }, { id: 'change', label: 'Where a change goes' }, { id: 'usage', label: 'Rules of use' }, { id: 'checks', label: 'Checking the system' }];</script>
 <script src="_nav.js"></script>
 </head>
 <body class="kt">
@@ -127,16 +127,22 @@
   <p>Bottom up: a container loads after what it holds, so the cascade lets a container adjust its parts and never the other way round. Alphabetical order would load the Button after the Dialog that styles it. The patterns (stage 09, D-281) come after the column and before the screens: a pattern is built from components and places a block in the column. The column comes after every component: it sets a block's margins at the weight a component may set its own, and loaded first, from <code>base.css</code>, it lost to the Note line's <code>margin: 0</code>, the Dialog's <code>margin: auto</code> and the Limits panel (found at step 6, D-269).</p>
 </section>
 
-<section class="kt-sec" id="five">
-  <h2>Adding a component: five things at once</h2>
-  <ol class="kt-list">
-    <li><code>design/system/components/&lt;name&gt;.css</code>, its states in both themes.</li>
-    <li><code>design/kit/&lt;name&gt;.html</code>, its page with five blocks.</li>
-    <li>A record in <code>design/kit/_nav.js</code>, in the group of its level.</li>
-    <li>A row in <code>design/kit/inventory.md</code> with its level.</li>
-    <li>An <code>@import</code> in its level's group in <code>index.css</code>, never at the end of the file.</li>
-  </ol>
-  <p class="kt-note">A card on the hub is not a sixth: the registry draws it.</p>
+<section class="kt-sec" id="contribute">
+  <h2>Contribution to the system</h2>
+  <p><b>New appears first in <code>design/system/</code>, then on a screen, never the other way round</b> (<code>D-284</code>). A screen that needs what the system lacks orders it from the system; it does not draw it. Five kinds of new, each with its addresses.</p>
+  <div class="kt-tbl"><table style="min-width:720px"><thead><tr><th>New</th><th>Goes to</th><th>Not ready without</th></tr></thead><tbody>
+    <tr><td><b>A component</b></td><td><ol class="kt-list">
+      <li><code>design/system/components/&lt;name&gt;.css</code>, its states in both themes;</li>
+      <li><code>design/kit/&lt;name&gt;.html</code>, its page with the five blocks: anatomy, variants, when to use, rule and anti-rule, states;</li>
+      <li>its record in <code>design/kit/_nav.js</code>, <b>in the group of its level</b>;</li>
+      <li>its row in <code>design/kit/inventory.md</code>, <b>with its level</b>;</li>
+      <li>its <code>@import</code> <b>in its level's group</b> of <code>index.css</code>, never at the end of the file.</li></ol></td>
+      <td>All five. The last two are the ones skipped: the system is already assembled, appending at the end looks safe, and that is how the ladder of levels falls apart in a few months. A card on the hub is not a sixth: the registry draws it.</td></tr>
+    <tr><td><b>A rule of use</b></td><td>A row in <a class="link" href="#usage">Rules of use</a>, its source filled in: counted on the grey screens, taken by a decision, or caught by a critique on two screens or more; then Constraints on the page of every component it names, with a link back.</td><td>Its source. A rule that lives in someone's head or in a chat does not hold the next time.</td></tr>
+    <tr><td><b>A composition</b></td><td>On three grey screens, counted on <code>wireframes/</code>: <code>design/system/patterns/&lt;name&gt;.css</code>, its page, its record in the Patterns group, its row in the inventory, its <code>@import</code> after <code>layout.css</code> and before the screens. On two: markup, and a row under Candidates on <a class="link" href="patterns.html#candidates">Patterns</a>.</td><td>Three named grey screens, never the coloured sample. It holds a placing, no look: a look it seems to need is a missing component, built first.</td></tr>
+    <tr><td><b>A value</b></td><td><code>tokens.css</code> at its level: a raw value with its origin is a primitive; a role named by the surface it paints is semantic; a component token only where no role holds it (<code>D-263</code>). A change is a row in <code>tokens-audit.md</code>, "variable, was, becomes, why".</td><td>A state's token has its value in both themes at once.</td></tr>
+    <tr><td><b>Anything else on a screen</b></td><td>Forbidden. A screen's page holds markup on the system's classes and the data a component's page names: no <code>&lt;style&gt;</code>, no value, no colour of its own. A block one screen alone wears lives in <code>design/system/screens/&lt;screen&gt;.css</code> and reads roles and primitives as a component does.</td><td>Nothing makes it ready: it is turned back to one of the four rows above.</td></tr>
+  </tbody></table></div>
 </section>
 
 <section class="kt-sec" id="change">
@@ -153,7 +159,7 @@
   <p>Written at stage 09 step 1 (D-281) from one pass over the whole product: the 133 grey pages of <code>wireframes/</code> gave the count, the 44 coloured pages gave the check. A pattern is what repeats on three screens or more; a rule of use is what never happened although it could. Every rule names its source, and each component it names repeats it under "Constraints" on its own page. This section is the one author; the source is <code>design/kit/docs/architecture.md</code>, "Rules of use".</p>
   <p><b>Composition</b> says how many stand together or beside what, and is checked by counting. <b>Context</b> says where a component never appears, and is checked against the list of screens. "Take this component, not that one" is a substitution and stays the anti-rule on the component's page. <b>A screen is what is in view at once</b>, a window of 1440 by 900 or 375 by 812, not the whole page (the founder, D-281); a layer is a screen of its own.</p>
   <div class="kt-tbl"><table style="min-width:760px"><thead><tr><th>#</th><th>Rule</th><th>Class</th><th>Where it comes from</th><th>Components</th></tr></thead><tbody>
-    <tr id="r1"><td>R1</td><td>No more than one <code>.button--primary</code> in view at once, shell and content together; a second act in view takes <code>.button--ghost</code>. A page for reading may carry none; Responsible play carries none. <b>Named exceptions</b> (D-281): (a) the outcome, Open again and Sell; (b) a guest's header Sign in beside the screen's own filled act (the case screen, Provably fair, the catalogue, Home); (c) the Footer's Support beside a screen's last act once the footer is in view (Deposit, the catalogue's empty and filtered states, Responsible play); (d) My items, the Account head's Add funds beside the inventory's act; (e) Home, Open a case beside All cases, All cases beside the daily case's act on a phone; (f) the case screen at 360, the sticky commit bar repeating the commit's act, one act counted once</td><td>composition</td><td><code>conventions.md</code> 1.6 and 9; stage 04 critique 3.3, fixed by D-140; <code>DESIGN.md</code>, D-226; the count, half a window at a time: grey 14 windows of 266 with two, all (a) or (f); colour 60 of 94 with two or three, all (a) to (e)</td><td>Button, Header, Footer, Account head, Commit block</td></tr>
+    <tr id="r1"><td>R1</td><td>No more than one <code>.button--primary</code> in view at once, shell and content together; a second act in view takes <code>.button--ghost</code>. A page for reading may carry none; Responsible play carries none. <b>Named exceptions</b> (D-281): (a) the outcome, Open again and Sell; (b) a guest's header Sign in beside the screen's own filled act (the case screen, Provably fair, the catalogue, Home); (c) the Footer's Support beside a screen's last act once the footer is in view (Deposit, the catalogue's empty and filtered states, Responsible play, and since <code>D-285</code> Send to Steam's Send at 1440: the first screen built after the rule met the same pair, so the case is the class, not the list); (d) My items, the Account head's Add funds beside the inventory's act; (e) Home, Open a case beside All cases, All cases beside the daily case's act on a phone; (f) the case screen at 360, the sticky commit bar repeating the commit's act, one act counted once</td><td>composition</td><td><code>conventions.md</code> 1.6 and 9; stage 04 critique 3.3, fixed by D-140; <code>DESIGN.md</code>, D-226; the count, half a window at a time: grey 14 windows of 266 with two, all (a) or (f); colour 60 of 94 with two or three, all (a) to (e)</td><td>Button, Header, Footer, Account head, Commit block</td></tr>
     <tr id="r3"><td>R3</td><td>One Status notice on a screen; two never stack</td><td>composition</td><td>the count: never more than one, on 6 screens</td><td>Status notice</td></tr>
     <tr id="r4"><td>R4</td><td>One Empty state on a screen</td><td>composition</td><td>the count: never more than one, on 7 screens</td><td>Empty state</td></tr>
     <tr id="r5"><td>R5</td><td>One Dialog open at a time; while it is open its act is the screen's act</td><td>composition</td><td>the count, 5 screens; <code>conventions.md</code> 1.6</td><td>Dialog</td></tr>
