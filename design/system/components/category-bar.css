@@ -20,7 +20,7 @@
 .catbar__run::-webkit-scrollbar { display: none; }
 /* how the run places what it holds: an option is a link here, so it keeps its width, takes no underline and never wraps */
 .catbar__run > .seg__opt { flex: none; text-decoration: none; white-space: nowrap; }
-.catbar__run > .seg__opt:focus-visible { outline-offset: calc(-1 * var(--size-edge) - var(--space-hair)); } /* a scroller cuts an outer ring: the offset only, the ring is the atom's */
+/* a scroller cuts an outer ring: its options wear the atom's inset ring, .seg__opt--inset (stage 09 step 6, D-286: the state moved down to the atom) */
 .catbar__acts { display: flex; flex: none; gap: var(--space-2); margin-left: auto; }
 .catbar__acts > .button > .icon { font-size: var(--size-tile-icon); } /* the bar sizes the glyph its acts hold, kit.css line 2645 */
 /* under 1200px each act folds to its glyph in a square of the 44px press, its word kept for a screen reader (kit.css lines 2647 to 2650);

@@ -25,3 +25,5 @@
 }
 .seg__opt:not([aria-pressed="true"], [aria-current="true"]):active { background: var(--bg-active); box-shadow: var(--line-edge-lit); }
 .seg__opt:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
+/* inset: the ring drawn inside the option, for a parent that clips an outer ring (the Category bar's scrolling run). The bar wrote this offset on the atom's state until stage 09 step 6 (D-286); it is the atom's now */
+.seg__opt--inset:focus-visible { outline-offset: calc(-1 * var(--size-edge) - var(--space-hair)); }

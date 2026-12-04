@@ -265,7 +265,7 @@ Stage 08 split the one flat list into levels in `design/system/tokens.css`, the 
 
 - **Primitive, 515.** Every raw value with its origin: colour 157, shadow 96, gradient 68, size 57, icon 42, motion 28, space 15, tracking 14, blur 12, radius 8, shape 8, filter 8, font 2. The 21 that no product file read left at the close (`D-279`); their values stay recorded in `DESIGN-artifacts.md`. The pictures live beside it in `design/system/art.css`.
 - **Semantic, 132 roles**, each a `var()` of a primitive with its readers counted, its parent and its contrast, in both themes: ink `--text-*` 29, fill `--bg-*` 66, line `--line-*` 18, depth `--depth-*` 19. A role is named by the surface it paints; `-on-plate` marks the same job on a plate that keeps its colour.
-- **State tokens**, made with the first component that wears the state, in both themes: `--bg-hover`, `--bg-active`, `--line-focus` (`D-263`), then `--line-act`, `--line-lit`, `--line-control`, `--bg-toggle-hover`, `--line-focus-on-plate`. The ring is drawn on `:focus-visible` only.
+- **State tokens**, made with the first component that wears the state, in both themes: `--bg-hover`, `--bg-active`, `--line-focus` (`D-263`), then `--line-act`, `--line-lit`, `--line-control`, `--bg-toggle-hover`, `--line-focus-on-plate` and its pair `--line-focus-on-plate-pair` (`D-286`). The ring is drawn on `:focus-visible` only.
 - **Component tokens, 47**, where a component needs a value no role holds, each in both themes (the Button's eight since `D-263`, `--item-card-wash` since `D-272`, the drops of `D-273`).
 - **What a component reads:** colour only through a role or its own token, geometry, type and motion straight from the primitives. A colour read by one block only stays a primitive that block reads, its own picture (`D-278`); one read by two blocks becomes a role (`--bg-price-plate`, the price's plate and the sign in dialog's proof lines).
 
@@ -525,12 +525,13 @@ New enters the system before any screen wears it. A component arrives as its fil
 | `--bg-active` | the ground while pressed | `#17144B` | `#E2E5F1` | the label on it: 16.96:1 / 15.62:1 | 4.5:1 |
 | `--bg-toggle-hover` | the burger tile under the pointer | `#241F58` | `#D5D8E8` | the label on it: 14.87:1 / 13.85:1 | 4.5:1 |
 | `--line-focus` | the keyboard ring, on `:focus-visible` only | `#FFFFFF` | `#060A1E` | on the tile: 19.43:1 / 16.36:1 | 3:1 |
-| `--line-focus-on-plate` | the ring on a plate that keeps its colour in both themes | `#FFFFFF` | `#FFFFFF` | at the lightest pixel under the ring: Proof block 5.22:1, Bottom bar 19.67:1, Footer 18.50:1 in both; Money strip 2.90:1 / 1.11:1, Feed tile 1.43:1 / 1.05:1, Ticker 19.63:1 / 1.28:1 | 3:1 |
+| `--line-focus-on-plate` | the ring on a plate that keeps its colour in both themes | `#FFFFFF` | `#FFFFFF` | at the lightest pixel under the ring: Proof block 5.22:1, Bottom bar 19.67:1, Footer 18.50:1 in both; Money strip 2.90:1 / 1.11:1, Feed tile 1.43:1 / 1.05:1, Ticker 19.63:1 / 1.28:1, so on those three it is two-tone since `D-286`, row below | 3:1 |
+| `--line-focus-on-plate-pair` | the navy band either side of the plate ring where the ring crosses grounds both light and dark: the Ticker, the Money strip, the Feed tile's back face | `#060A1E` | `#060A1E` | against the white ring it bands: 19.6:1 in both; so at every point one band holds at least 4.4:1 (the square root of 19.6) against any ground | 3:1 |
 | `--line-act` | a ghost act's edge, a box or radio under the pointer | `#DF055C` | `#DF055C` | on the tile: 3.99:1 / 4.06:1 | 3:1 |
 | `--line-lit` | a lit edge: the pressed Favourite, the ring inside a field | `#FB3F8A` | `#C8004F` | on the tile: 5.72:1 / 4.91:1 | 3:1 |
 | `--line-control` | a choice at rest: an unticked box, an unchosen radio | `#9E9DB1` | `#5A5974` | on the tile: 7.32:1 / 5.62:1 | 3:1 |
 
-A hover or pressed ground differs from the ground it stands on by only 1.0 to 1.4:1. The state does not rely on that difference: the pointer is already on the element, and the keyboard's state is the ring. The plate ring's three blocks under 3:1 go to the audit of stage 09 step 6.
+A hover or pressed ground differs from the ground it stands on by only 1.0 to 1.4:1. The state does not rely on that difference: the pointer is already on the element, and the keyboard's state is the ring. The plate ring's three blocks under 3:1 were closed at stage 09 step 6 (`D-286`): no single colour held, because each ring crosses a light and a dark ground at once (the Ticker's chip and the paper around it, the Feed tile's gold face and the page), so the ring became white between two navy bands.
 
 ## Not on these two screens
 

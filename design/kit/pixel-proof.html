@@ -12,7 +12,7 @@
 <!-- the stand: the project's panel palette, then the stand's own styles -->
 <link rel="stylesheet" href="../../_nav.css">
 <link rel="stylesheet" href="_page.css">
-<script>window.KIT_SECTIONS = [{ id: 'pairs', label: 'Before and after' }, { id: 'critique', label: 'Critique by class' }, { id: 'audit', label: 'Token audit in numbers' }, { id: 'consolidation', label: 'Consolidation' }, { id: 'census', label: 'Census of forms' }, { id: 'theme', label: 'The theme' }, { id: 'dryrun', label: 'The dry run' }, { id: 'contract', label: 'The stage contract' }, { id: 'open', label: 'The close' }, { id: 'stage09', label: 'Stage 09, the Page head' }];</script>
+<script>window.KIT_SECTIONS = [{ id: 'pairs', label: 'Before and after' }, { id: 'critique', label: 'Critique by class' }, { id: 'audit', label: 'Token audit in numbers' }, { id: 'consolidation', label: 'Consolidation' }, { id: 'census', label: 'Census of forms' }, { id: 'theme', label: 'The theme' }, { id: 'dryrun', label: 'The dry run' }, { id: 'contract', label: 'The stage contract' }, { id: 'open', label: 'The close' }, { id: 'stage09', label: 'Stage 09, the Page head' }, { id: 'check09', label: 'Stage 09, the check' }];</script>
 <script src="_nav.js"></script>
 </head>
 <body class="kt">
@@ -333,6 +333,25 @@
       </div>
     </figure>
   </div>
+</section>
+
+<section class="kt-sec" id="check09">
+  <h2>Stage 09, the check</h2>
+  <p>Step 6 (<code>D-286</code>): four sets taken apart and merged after, Codex (read only), a clean-context reader given the next stage's question, the browser, and <code>/impeccable audit</code>. Every finding verified in the current file before a fix; the founder set the priorities ("all as you recommend"). The full log, with every row and every reason, is the stage 09 section of <code>design/kit/docs/critique.md</code>.</p>
+  <div class="kt-tbl"><table style="min-width:760px"><thead><tr><th>Class</th><th>Found by</th><th>Found</th><th>Fixed</th><th>Withdrawn on verification</th><th>Deferred</th><th>Status</th></tr></thead><tbody><tr><td>A rule of use wider than its source</td><td>Codex</td><td>1</td><td>1</td><td>0</td><td>0</td><td>fixed: C1 narrowed to its named set</td></tr><tr><td>A state overridden from above</td><td>Codex</td><td>1</td><td>1</td><td>0</td><td>0</td><td>fixed: the atom's <code>.seg__opt--inset</code></td></tr><tr><td>A state written as a value</td><td>Codex</td><td>32</td><td>0</td><td>32</td><td>0</td><td>withdrawn: the icon's pivot points, the drawing's geometry</td></tr><tr><td>A declared list with nothing behind it</td><td>Codex</td><td>1</td><td>0</td><td>1</td><td>0</td><td>withdrawn: the File picker is backlog row 1</td></tr><tr><td>A skipped heading</td><td>impeccable</td><td>87 heads</td><td>87</td><td>0</td><td>0</td><td>fixed: <code>h4</code> to <code>h2</code>, computed style identical</td></tr><tr><td>A press under its floor</td><td>Claude</td><td>2</td><td>1</td><td>0</td><td>1</td><td>fixed: the link presses 48; deferred: the Radio, to backlog row 11</td></tr><tr><td>A focus ring under 3:1</td><td>Claude</td><td>3 blocks</td><td>3</td><td>0</td><td>0</td><td>fixed: the ring two-tone, a new role in both themes</td></tr><tr><td>Could not understand</td><td>reader</td><td>9</td><td>5</td><td>3</td><td>1</td><td>fixed in the pages; withdrawn where the answer was written; deferred: backlog row 23</td></tr><tr><td>Understood wrong</td><td>reader</td><td>1</td><td>1</td><td>0</td><td>0</td><td>fixed: which pages each tool reads</td></tr><tr><td>Documentation out of step (second pass)</td><td>Codex</td><td>2</td><td>2</td><td>0</td><td>0</td><td>fixed: the audit row and the backlog row</td></tr><tr><td>Detector noise</td><td>impeccable</td><td>4 kinds</td><td>0</td><td>4</td><td>0</td><td>withdrawn: static reads, the sidebar, the hub, joined strings</td></tr></tbody></table></div>
+  <p class="kt-note"><b>Holes found in the dark theme: none.</b> No role or state token stood in one theme only, at either pass (179 against 179, then the new role paired). The one theme defect, the plate ring, failed in both themes, because each of its rings crosses a light and a dark ground at once.</p>
+  <figure class="pp-shot"><img src="screens/proof/s9/ring-two-tone.jpg" alt="The plate ring after the fix, focused, dark theme above and light below: the Ticker's pause, the Money strip's panel, the Feed tile's case; a white ring between two navy bands on each" loading="lazy"><figcaption class="kt-note">The plate ring after the fix, dark above and light below: the Ticker's pause, the Money strip's panel, the Feed tile's case. Before, the white alone fell to 1.28, 1.11 and 1.05:1 at its lightest pixel; now one band holds at least 4.4:1 at every point.</figcaption></figure>
+  <p class="kt-note"><b>The fixes moved nothing they did not name.</b> <code>snap-screens.js</code> over 120 loads, two records of the last commit for the noise and one after: 5 071 165 cells, the one structure change the 87 heads of the Payment panel, the one difference the link that now presses 48. <code>shoot-states.js --check</code> over the 41 pages with snapshots: the six intended focus shots changed; three pages' shots moved by a fraction of a pixel because a line of text was added above them, re-shot.</p>
+  <h3>The stage in numbers</h3>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What</th><th>How many</th></tr></thead><tbody>
+    <tr><td>Components with states, shot in both themes</td><td>41 of 71</td></tr>
+    <tr><td>Components with no states, not interactive</td><td>30</td></tr>
+    <tr><td>Patterns taken into the system</td><td>1, the Page head (9 grey screens, 27 coloured pages)</td></tr>
+    <tr><td>Candidates waiting for a third screen</td><td>5, on <a class="link" href="patterns.html#candidates">Patterns</a></td></tr>
+    <tr><td>Rules of use, each with its source</td><td>11, Constraints on 20 component pages</td></tr>
+    <tr><td>Rows in <code>backlog.md</code></td><td>23: 10 from stage 08, 13 from stage 09</td></tr>
+    <tr><td>Screens built from the system alone</td><td>1 node, 8 pages: Send to Steam</td></tr>
+  </tbody></table></div>
 </section>
 
 </div></main>

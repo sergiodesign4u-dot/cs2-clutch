@@ -899,6 +899,7 @@
   --line-focus-on-plate: var(--color-text-hi); /* the focus ring of a link on a plate that keeps its colour in both themes: a Money strip panel, the Feed tile's back face. Two blocks; it took the
      place of --money-strip-line-focus and --feed-tile-line-focus-back, no value moved. --line-focus turns navy on paper, the plate under these rings does
      not. Line. Threshold 3:1, measured against each plate in its component's file. Read by 9 rules in 6 blocks (Footer, Bottom bar, Feed tile). */
+  --line-focus-on-plate-pair: var(--color-ground); /* the navy band either side of --line-focus-on-plate where a ring crosses grounds both light and dark (the Ticker, the Money strip, the Feed tile's back face): the white holds on the dark, the navy on the light, so one band keeps 3:1 at every point. Stage 09 step 6, D-286: measured at the lightest and darkest pixel under the band, white alone fell to 2.90, 1.43 and 1.28. Read by 3 rules in 3 blocks (Feed tile, Money strip, Ticker). */
   --text-meta-on-plate: var(--color-text-muted); /* quiet words on a plate that keeps its colour: a locked Daily tier's chip, the word bot on the Feed tile's back face. Two blocks; it took the place of
      --daily-chip-text-locked and --feed-tile-text-bot. --text-meta turns dark in light, the plate does not. Ink, measured against each plate in its
      component's file. Read by 9 rules in 5 blocks (Footer, Key-value line, Bottom bar). */
@@ -1082,6 +1083,7 @@
 
   /* Roles the molecules brought at step 5 (D-265) */
   --line-focus-on-plate: var(--color-text-hi); /* the same: the plate or the sheet keeps its colour in both themes, read again at step 7: it rings on a plate in both themes, the white on the plate's own navy; the colour page measures it on the theme's grounds, where it never stands (dark 19.4:1 on the tile, light 1.1:1 on the page). */
+  --line-focus-on-plate-pair: var(--color-ground); /* the same navy in light: the plate keeps its colour (D-286) */
   --text-meta-on-plate: var(--color-text-muted); /* the same: the plate or the sheet keeps its colour in both themes, read again at step 7 */
   --bg-scrim-sheet: var(--color-scrim-sheet); /* the same: the plate or the sheet keeps its colour in both themes, read again at step 7 */
   --bg-handle: var(--color-handle); /* the same: the plate or the sheet keeps its colour in both themes, read again at step 7 */

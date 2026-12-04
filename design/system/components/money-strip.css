@@ -50,7 +50,7 @@
 /* a link inside the strip keeps the strip's ink and loses its underline; its ring is drawn inside the panel, white on the plate in both themes.
    A Button inside keeps its own states (the atom), so the rule leaves it out. */
 .money-strip a:not(.button) { color: inherit; text-decoration: none; }
-.money-strip a:not(.button):focus-visible { outline: var(--size-edge) solid var(--line-focus-on-plate); outline-offset: calc(-1 * var(--space-thin)); }
+.money-strip a:not(.button):focus-visible { outline: var(--size-edge) solid var(--line-focus-on-plate); outline-offset: calc(-1 * var(--space-thin)); box-shadow: inset 0 0 0 calc(var(--space-thin) + var(--size-edge)) var(--line-focus-on-plate-pair); } /* two-tone, drawn inside as the ring is: navy on both sides of the white (D-286) */
 .money-strip small { font-size: .56em; font-weight: 700; }
 .money-strip code { color: inherit; font-family: var(--font-mono); font-size: var(--size-chip); letter-spacing: var(--tracking-link); overflow-wrap: anywhere; } /* the hash takes the strip's on-plate ink, said here so a host's own rule on code cannot reach it: the stand's did, in light (step 7, D-271 Q4) */
 .money-strip__nw { white-space: nowrap; }

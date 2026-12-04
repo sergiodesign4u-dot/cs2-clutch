@@ -100,7 +100,7 @@ a.feed-tile__who { margin-block: calc(-1 * var(--space-1-5)); padding-block: var
 .feed-tile__whon { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--size-xs); }
 a.feed-tile__who .feed-tile__whon { text-decoration: underline; text-underline-offset: var(--feed-underline); }
 .feed-tile__bot { color: var(--text-meta-on-plate); font-size: var(--size-chip); letter-spacing: var(--tracking-label); line-height: 1.25; text-transform: uppercase; }
-.feed-tile__case:focus-visible, a.feed-tile__who:focus-visible { outline: var(--size-edge) solid var(--line-focus-on-plate); outline-offset: var(--size-edge); border-radius: var(--radius-xs); }
+.feed-tile__case:focus-visible, a.feed-tile__who:focus-visible { outline: var(--size-edge) solid var(--line-focus-on-plate); outline-offset: var(--size-edge); border-radius: var(--radius-xs); box-shadow: 0 0 0 calc(3 * var(--size-edge)) var(--line-focus-on-plate-pair); } /* two-tone (D-286) */
 
 /* STATES. The back face opens under the pointer and for a keyboard inside it; the skin turns a little with it. Each link of the face and the back takes the
    system's ring on :focus-visible, never on :focus. The avatar inside keeps its own look and adds no state. */

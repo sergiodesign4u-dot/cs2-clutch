@@ -47,7 +47,7 @@
 .ticker__pause { position: relative; display: inline-flex; flex: 0 0 var(--ticker-pause); align-items: center; justify-content: center; width: var(--ticker-pause); height: var(--ticker-pause); padding: 0; border: 0; border-radius: 50%; background: var(--ticker-chip-lit); color: transparent; font-size: 0; cursor: pointer; }
 .ticker__pause::before { content: ''; position: absolute; inset: var(--ticker-pause-hit); }
 .ticker__pause::after { content: ''; flex: 0 0 auto; width: var(--ticker-pause-w); height: var(--ticker-pause-h); background: linear-gradient(90deg, var(--bg-mark-on-plate) 0 var(--ticker-pause-bar), transparent var(--ticker-pause-bar) calc(2 * var(--ticker-pause-bar)), var(--bg-mark-on-plate) calc(2 * var(--ticker-pause-bar))); }
-.ticker__pause:focus-visible { outline: var(--size-edge) solid var(--line-focus-on-plate); outline-offset: var(--size-edge); }
+.ticker__pause:focus-visible { outline: var(--size-edge) solid var(--line-focus-on-plate); outline-offset: var(--size-edge); box-shadow: 0 0 0 calc(3 * var(--size-edge)) var(--line-focus-on-plate-pair); } /* two-tone: the white ring between two navy bands, so one of them holds 3:1 on any ground it crosses (stage 09 step 6, D-286) */
 /* the dot shows while the strip runs and nothing is aimed at it; the pause takes its place on hover, on focus and while held */
 .ticker:is(:hover, :focus-within, .is-held) .ticker__lbl::before, .ticker:is(:hover, :focus-within, .is-held) .ticker__lbl::after { display: none; }
 @media (hover: hover) {

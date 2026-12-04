@@ -172,6 +172,21 @@ Dark changes of look, both named by the founder's "as you recommend" to Q3:
 
 Every other change of step 7 moves the light theme only: `--bg-hover`, `--bg-active`, `--bg-error`, `--text-fail`, `--text-risk-extreme`, `--bg-prose-light` take light values; `--text-on-error`, `--bg-match-wash` and `--text-time` are new roles that keep their readers' dark values; `--case-how-ruler-under` is transparent in dark. The Badge's bad form, the Daily ladder's clock, the Footer's captions, the Case head's line and link, the Account head's Steam link and the Money strip's hash read them; in the dark theme each draws what it drew.
 
+### Stage 09 step 6: the plate ring made two-tone (`D-286`)
+
+The founder: "все как рекомендуешь" (all as you recommend), to the defect table of stage 09 step 6, row 6. Measured first with one colour per block, the white, `--line-focus` and the navy: every one failed, because each ring crosses a light and a dark ground at once.
+
+| Variable or rule | Was | Becomes | Why |
+|---|---|---|---|
+| `--line-focus-on-plate-pair` (new role, both themes) | none | `var(--color-ground)`, `#060A1E` in dark and in light | the navy band either side of the white ring; with white at 19.6:1 against it, one band holds at least 4.4:1 on any ground |
+| `.ticker__pause:focus-visible` | white ring at 2px, offset 2px | the same ring over a navy band of 6px (`box-shadow`, `3 * --size-edge`) | the pause on the paper fell to 1.28:1 in light |
+| `.money-strip a:not(.button):focus-visible` | white ring at 2px, inset 3px | the same ring over an inset navy band of 5px (`--space-thin + --size-edge`) | 2.90:1 in dark, 1.11:1 in light at the lightest pixel |
+| `.feed-tile__case`, `a.feed-tile__who` `:focus-visible` | white ring at 2px, offset 2px | the same ring over a navy band of 6px | 1.43:1 on the gold face in dark, 1.05:1 on the paper in light |
+| `.seg__opt--inset:focus-visible` (Segmented control, new form) | `.catbar__run > .seg__opt:focus-visible` in `category-bar.css`, offset `-(--size-edge + --space-hair)` | the same offset in `segmented-control.css`, worn by the bar's options as `.seg__opt--inset` | no change of look: the state moved down to its atom (row 2 of the step 6 table); the bar's focus snapshots did not drift |
+| `.link--tap` (Text link) | static | `position: relative` | no change of look: a Section head's positioned title covered the top of the link's press, 35px high on Send to Steam at 360; positioned, it presses 48 (row 5 of the step 6 table) |
+
+The Proof block, the Bottom bar and the Footer keep the one-colour ring: 5.22, 19.67 and 18.50:1 at their worst pixel, in both themes. Their focus snapshots and the three blocks' were re-shot; nothing else drifted.
+
 ## The pixel proof (step 8)
 
 Carried out on the founder's "го" (go), 30 November 2026, `D-274`. The 44 coloured screens `design/*.html` move from `design/kit/kit.css` onto `design/system/index.css`: the link and the rename map written into their markup in one pass (`.playwright-mcp/s08/apply-rename.js --write --link`, the transform step 6 measured in the browser, `D-269` Q3). With them the product's scripts and the ways to pay move by `git mv` into the system (`D-258`, pick 2): `kit.js`, `stage.js`, `items.js`, `motion.js`, `catalogue.js`, `fair.js`, `pay.js` and `rp.js` to `design/system/js/`, `marks/` to `design/system/marks/`.

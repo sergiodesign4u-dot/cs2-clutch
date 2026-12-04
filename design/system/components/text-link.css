@@ -34,4 +34,4 @@
 .link--l { font-size: var(--size-text); }
 
 /* the press grown by 12px above and below (40px at a 16px line) and the room given back, for a link that sits in a row of acts or under an answer (row 21): vertical padding makes the target, the negative margin keeps the layout where it was */
-.link--tap { display: inline-block; padding: var(--space-3) 0; margin-block: calc(-1 * var(--space-3)); }
+.link--tap { position: relative; display: inline-block; padding: var(--space-3) 0; margin-block: calc(-1 * var(--space-3)); } /* positioned so a positioned neighbour drawn before it (a Section head's title) does not cover the top of its press: Send to Steam's link pressed 35 high before (stage 09 step 6, D-286) */
