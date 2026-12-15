@@ -36,6 +36,9 @@
           about: 'One family in four weights, the seventeen sizes the product sets, tracking, line height and the measure, each in the product\'s own words.' },
         { file: 'geometry.html', label: 'Geometry and motion', mini: 'geom',
           about: 'Space shown as space and corners as corners, the sizes of controls and of the shell, the breakpoints, and motion as it stands.' },
+        // stage 10 step 2 (D-288): width is geometry, so it reads beside the rest of it
+        { file: 'responsive.html', label: 'Responsive', mini: 'resp',
+          about: 'The three ways read top down, fluid, container and point, live: the two points, the measure, the auto-fit grid, the fluid type, and the census and audit of step 1.' },
         { file: 'icons.html', label: 'Icons and art', mini: 'icons',
           about: 'The glyph set at working sizes in the roles\' colours, the payment and provider marks, and the 55 pictures of art.css.' },
         { file: 'depth.html', label: 'Depth and surface', mini: 'depth',
@@ -331,6 +334,7 @@
     type: '<span style="font-weight:900;font-size:40px;line-height:1;color:var(--text-hi)">Aa</span><span style="display:grid;gap:4px;font-size:12px;line-height:1.2"><b style="color:var(--text-hi);text-transform:uppercase;font-size:13px;font-weight:900">Before you spend</b><span style="color:var(--text-body)">Tested RTP, in coins</span><span style="color:var(--text-money);font-weight:900">1 250</span></span>',
     geom: [4, 8, 12, 16, 24, 32].map(function (n) { return '<i style="width:' + n + 'px;height:' + n + 'px;background:var(--bg-lit);border-radius:2px"></i>'; }).join('') + '<i style="width:40px;height:40px;border:3px solid var(--text-hi);border-radius:12px 0 0 0;border-right:0;border-bottom:0;margin-left:10px"></i>',
     icons: ['box', 'battle', 'shield', 'steam', 'gift', 'crown', 'bolt', 'skull'].map(function (n) { return '<i class="kt-ic" style="--i:var(--icon-' + n + ');font-size:24px;color:var(--text-hi)"></i>'; }).join(''),
+    resp: [40, 64, 96].map(function (w) { return '<i style="width:' + w + 'px;height:48px;border-radius:6px;background:var(--bg-tile);box-shadow:var(--line-edge-lit)"></i>'; }).join(''),
     depth: '<i style="width:44px;height:44px;border-radius:10px;background:var(--bg-card);box-shadow:var(--depth-card)"></i><i style="width:44px;height:44px;border-radius:10px;background:var(--bg-mode-cases);box-shadow:var(--line-lit-top)"></i><i style="width:44px;height:44px;border-radius:10px;background:var(--bg-fair);box-shadow:var(--depth-fair)"></i>'
   };
   // a card is a link, so a link in its sample is drawn as a span: a link inside a link breaks the card in two

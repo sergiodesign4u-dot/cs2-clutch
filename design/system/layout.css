@@ -37,7 +37,7 @@
    sections, What opening a case here involves, Questions and answers and About Clutch, 64px. */
 .shell__main { overflow-x: clip; /* a case's art may reach past a tile at the column's edge and never past the page, v4 theme.css .wf-main */
   --shell-gutter: var(--space-6); /* v4 theme.css --v4-gutter, 32px from 900px */
-  --shell-column: 1560px; } /* v4 theme.css .wf-main > :not(.wf-event), the widest column, centred past it; the case head lines up with it (--case-head-page) */
+  --shell-column: var(--container-page); } /* v4 theme.css .wf-main > :not(.wf-event), the widest column, centred past it; the case head lines up with it (--case-head-page) */
 .shell__main > * + * { margin-top: var(--space-6); }
 .shell__main > .banner + .hero { margin-top: var(--space-5); }
 .shell__main > .hero + * { margin-top: 0; }

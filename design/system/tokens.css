@@ -62,11 +62,11 @@
   --color-rarity-6: #305F8D; /* rarity step 6; наявний бренд, baseline.md 13.4 */
 
   /* Type, the scale 13 15 18 24 40 */
-  --size-xl: 40px; /* case name, the screen title, weight 900; рішення користувача, D-187 */
-  --size-l: 24px; /* section heading, a figure in a panel, weight 900; рішення користувача, D-187 */
-  --size-m: 18px; /* skin name on a card, price on the act, weight 700; рішення користувача, D-187 */
-  --size-s: 15px; /* body, figures in a card, weight 400; рішення користувача, D-187 */
-  --size-xs: 13px; /* meta, labels, the peg, weight 400; рішення користувача, D-187 */
+  --size-xl: 2.5rem; /* 40px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* case name, the screen title, weight 900; рішення користувача, D-187 */
+  --size-l: 1.5rem; /* 24px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* section heading, a figure in a panel, weight 900; рішення користувача, D-187 */
+  --size-m: 1.125rem; /* 18px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* skin name on a card, price on the act, weight 700; рішення користувача, D-187 */
+  --size-s: .9375rem; /* 15px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* body, figures in a card, weight 400; рішення користувача, D-187 */
+  --size-xs: .8125rem; /* 13px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* meta, labels, the peg, weight 400; рішення користувача, D-187 */
 
   /* Shape, glow and the one family */
   --radius-s: 8px; /* small: chips, ticker tiles; наявний бренд, baseline.md 13.2 */
@@ -94,12 +94,12 @@
   /* Light, the lit stage of D-188 moved here */
 
   /* The baseline look, taken as it is, D-192: computed styles of the baseline site read on 20 Oct 2026 */
-  --size-unit: 11px; /* a countdown unit; наявний бренд, baseline walk of 20 Oct 2026, computed style, banner-timer__countdown-unit */
-  --size-chip: 12px; /* a small button label, a case name on a phone; наявний бренд, baseline walk of 20 Oct 2026, computed style, small-button, case-card__name at 390 */
-  --size-label: 14px; /* a case name, a button label, a description; наявний бренд, baseline walk of 20 Oct 2026, computed style, case-card__name, game-preview__description */
-  --size-text: 16px; /* a mode name, a section line, a tier name, a large button; наявний бренд, baseline walk of 20 Oct 2026, computed style, game-preview__name, header__description */
-  --size-title: 20px; /* a section title, a price; наявний бренд, baseline walk of 20 Oct 2026, computed style, header__title, case-card__price */
-  --size-stat: 30px; /* a footer counter; наявний бренд, baseline walk of 20 Oct 2026, computed style, statistic-score; 22px at 390 */
+  --size-unit: .6875rem; /* 11px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* a countdown unit; наявний бренд, baseline walk of 20 Oct 2026, computed style, banner-timer__countdown-unit */
+  --size-chip: .75rem; /* 12px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* a small button label, a case name on a phone; наявний бренд, baseline walk of 20 Oct 2026, computed style, small-button, case-card__name at 390 */
+  --size-label: .875rem; /* 14px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* a case name, a button label, a description; наявний бренд, baseline walk of 20 Oct 2026, computed style, case-card__name, game-preview__description */
+  --size-text: 1rem; /* 16px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* a mode name, a section line, a tier name, a large button; наявний бренд, baseline walk of 20 Oct 2026, computed style, game-preview__name, header__description */
+  --size-title: 1.25rem; /* 20px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* a section title, a price; наявний бренд, baseline walk of 20 Oct 2026, computed style, header__title, case-card__price */
+  --size-stat: 1.875rem; /* 30px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* a footer counter; наявний бренд, baseline walk of 20 Oct 2026, computed style, statistic-score; 22px at 390 */
   --size-ticker: 120px; /* the live drop ticker; наявний бренд, baseline walk of 20 Oct 2026, computed style, drops-live-feed */
   --size-banner: 340px; /* the event banner at 1440; наявний бренд, baseline walk of 20 Oct 2026, computed style, banner-content */
   --size-edge: 2px; /* the edge of a pill, filled or ghost; наявний бренд, baseline walk of 20 Oct 2026, computed style, rose-button border */
@@ -112,7 +112,7 @@
   --color-skull-off: #272D3F; /* a risk skull not lit; наявний бренд, founder screenshots of 20 Oct 2026, pixel, the dark skulls under a case */
 
   /* The baseline look, third pass, D-194: every block walked element by element, pseudo-elements included */
-  --size-micro: 9px; /* a skin name under its weapon in the ticker; наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style, cases-live-tape-item h6 */
+  --size-micro: .5625rem; /* 9px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* a skin name under its weapon in the ticker; наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style, cases-live-tape-item h6 */
   --shape-hex-fill: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 136 118%22%3E%3Cpath d=%22M123,58 L96,106 L40,106 L13,58 L40,12 L96,12 Z%22/%3E%3C/svg%3E"); /* the inner hexagon behind a drop, filled with its rarity; наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style, hex-bg path.color-fill, viewBox 136 by 118 */
   --color-mode-light: #7E2DC8; /* the purple light behind a mode card art, blurred 40px at 80 %; наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style, game-preview::before */
   --color-card-hover: #17144B; /* a case card under the pointer; наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style, case-card:hover */
@@ -132,6 +132,24 @@
   --size-bar: 64px; /* the bottom bar on mobile; рішення користувача, D-191, an icon over a 13px label; структура, wireframes/_wf.css, stage 04 drew 56 */
   --size-measure: 68ch; /* the longest line of prose; структура, wireframes/_wf.css, stage 04 */
   --size-tap: 44px; /* the smallest target, WCAG 2.5.5; структура, wireframes/_wf.css, stage 04 */
+
+  /* Width, stage 10 step 2 (D-288), from design/kit/docs/responsive.md: the census of part A and the audit of part B. Geometry, not colour,
+     so none of these has a theme pair. Everything that adapts is in rem, %, ch or fr; px stays for what does not scale (a hairline, a shadow).
+     THE REGISTRY OF POINTS. @media is computed before the cascade of variables, so a query cannot read var(): it carries this same number
+     as a literal, and no other number may stand in a product @media. The token is the registry, the query its use; step 6 greps both.
+     Two points are the ceiling, not a quota. Not taken: 1200 (the shell's gutter turns fluid at step 3, the components' 1200 turn
+     @container at step 4) and the strays 760, 808, 1100 and 360 (container or fluid at step 4). */
+  --bp-layer-float: 37.5rem; /* 600px. Part A: 61 of the product's 120 width conditions stand at 600. Part B: the layer screens 2.1, 2.2, 2.4, 6.2 and the layers of 4.1 and 5.1; under this width a layer is a sheet from the bottom edge, from it the layer floats with its radius and shadow (dialog.css). A layer measures the viewport, Q3 of D-287 */
+  --bp-shell-wide: 56.25rem; /* 900px. Part A: 45 conditions, and the shell already switches here (layout.css, the Rail, the Bottom bar, the Header, kit.js). From this width the rail stands as a column beside the page, the bottom bar goes, the header's menus stop being sheets; under it the rail is a drawer. The shell of every screen, ia/docs/pages/navigation.md */
+  --container-page: 97.5rem; /* 1560px, the widest product column, centred past it; was --shell-column in layout.css, v4 theme.css .wf-main > :not(.wf-event); структура */
+  --grid-gap: var(--space-4); /* the gap of a grid of cards, the Case grid's 16px; the measure of prose is --size-measure above, the pack's --container-text */
+  --grid-col-min: 11rem; /* 176px, the narrowest card in a grid; was the Item grid's --igrid-min, v4 case-body.css .wf-drops[data-v="f"], the drop card's smallest width. The column count is never a token: repeat(auto-fit, minmax(var(--grid-col-min), 1fr)) counts it */
+  /* Fluid type: two steps the screens already pair, a phone size and a wide size switched at a point today. The low end is the size at 360,
+     so a 360 screen does not move; the high end is today's wide size, reached at 900 and held; the middle has a rem addend, so zoom and the
+     user's font size still scale it (WCAG 1.4.4); its terms are rounded so the line passes just under the low end at 360 and just over the
+     high end at 900, and clamp() lands each end exactly (26.0006px at 360 was measured with the exact fractions). font-size never switches at a point. Body text stays constant: the measure keeps it legible. */
+  --size-page-title: clamp(1.625rem, 1.0413rem + 2.5935vw, 2.5rem); /* 26px at 360 to 40px from 900: a screen's H1, the pair --size-head-l and --size-xl that Catalogue, Provably fair and Responsible play switch at 599 today (screens/catalogue.css, fair.css, responsible.css); read by those heads from step 4 */
+  --size-block-title: clamp(1.25rem, .9997rem + 1.112vw, 1.625rem); /* 20px at 360 to 26px from 900: a block's title, the pair --size-title and --size-head-l that the Account head's name and the Chosen method's figure switch at 599 today; read by them from step 4 */
 
   /* Icons, Solar Bold and four drawn marks since D-193, DESIGN-artifacts 7; drawn as a mask, so they take the colour of the text */
   --icon-box: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cg fill=%22%23000%22 fill-rule=%22evenodd%22%3E%3Cpath d=%22M3 12.6V11.2C3 9.4 4.4 8 6.2 8h11.6C19.6 8 21 9.4 21 11.2v1.4zM8.4 8h1.3v4.6H8.4zM14.3 8h1.3v4.6h-1.3z%22/%3E%3Cpath d=%22M3 13.8h18v6.4c0 .5-.4.8-.8.8H3.8c-.5 0-.8-.3-.8-.8zM7.2 13.8h1.3V21H7.2zM15.5 13.8h1.3V21h-1.3zM9.7 13.8h4.6v5.4H9.7z%22/%3E%3C/g%3E%3Cpath d=%22M10.9 13.8v2.4a1.1 1.1 0 0 0 2.2 0v-2.4%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.3%22/%3E%3Cg stroke=%22%23000%22 stroke-width=%221.4%22%3E%3Cpath d=%22M12 2v2.6M7.3 3.2l1.1 2.1M16.7 3.2l-1.1 2.1M3.6 5.5l2 1.1M20.4 5.5l-2 1.1%22/%3E%3C/g%3E%3C/svg%3E"); /* drawn for D-193 after the baseline's icon of the same job, founder screenshots of 20 Oct 2026 */
@@ -263,7 +281,7 @@
   --size-mark: 28px; /* рішення користувача, D-209; the plus and minus mark of a FAQ row; faq-home.css */
   --size-check: 20px; /* підібрано під характер; a checkbox or radio box; the fav glyph's size, case-tiles.css, so a box reads as one size with the icons */
   --size-switch-w: 40px; /* a switch's track; підібрано під характер, the medium button's height laid flat */
-  --size-lead: 17px; /* рішення користувача, D-209; a lead paragraph and a FAQ question, seo-home.css and faq-home.css */
+  --size-lead: 1.0625rem; /* 17px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* рішення користувача, D-209; a lead paragraph and a FAQ question, seo-home.css and faq-home.css */
   --color-text-lead: rgba(255, 255, 255, .9); /* рішення користувача, D-209; a lead paragraph's white at 90 %, seo-home.css */
   --color-well: rgba(6, 8, 24, .6); /* рішення користувача, D-209 round 8; the sunken panel an open FAQ answer sits in, Home v4 */
   --color-tile-veil: rgba(11, 10, 34, .7); /* рішення користувача, D-213; a count option not chosen, case-stage.css */
@@ -272,7 +290,7 @@
   --size-switch-h: 24px; /* a switch's track height; підібрано під характер, the check box plus its 2px edges */
 
   /* ===== The founder's review of the atoms, 19 Nov 2026, D-230: the badge, the sound tile and the case art as Home draws them ===== */
-  --size-badge-text: 10px; /* a badge's words; рішення користувача, D-209, account-home.css, the 5 % bonus badge on Add funds, the one badge v4 draws */
+  --size-badge-text: .625rem; /* 10px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* a badge's words; рішення користувача, D-209, account-home.css, the 5 % bonus badge on Add funds, the one badge v4 draws */
   --size-badge-pad: 5px; /* a badge's sides; рішення користувача, D-209, account-home.css, the same badge */
   --size-tile-icon: 22px; /* the mark on a square icon tile; рішення користувача, D-209, theme.css, the sound and the flag on the closed rail */
   --color-case-violet: #A35CFF; /* Nightfall's light behind its skin; рішення користувача, D-209, theme.css, the case tile's --case */
@@ -302,7 +320,7 @@
   --space-3-5: 14px; /* heading-home.css .wf-sec-head h2 gap, the section tile to its title; case-tiles.css .wf-tile:hover .wf-tile-price padding, the price plate's sides / рішення користувача, D-209; a Daily card's inset and the lead's distance under a wide head; design/v4/daily-home.css: .dc-card padding, .dc-head.has-title .dc-l / v4 case-body.css: row F .v4b-row padding-inline, th margin-bottom; account-home.css: .am3-head gap. Drop card, Popover menu */
   --space-4-25: 18px; /* v4 case-body.css: row F .v4b-row padding-bottom; case-blocks.css: .v4d-w7 a padding-bottom; case-stage.css: z7 card padding-inline. Drop card, Recent drop card, Outcome card; рішення користувача, D-209 (v4) carried by D-231 */
   --space-5-5: 28px; /* рішення користувача, D-209; the Daily panel's inset; design/v4/daily-home.css: .dc padding / the title's and the countdown's top and the act's foot from 900px; v4 banner.css: .wf-event .wf-event-name, .wf-event-clock, .wf-event-go */
-  --size-head-l: 26px; /* theme.css .wf-sec-head:has(+ .wf-grid .wf-tile) h2, the Featured cases title; trust-badge.css .v4-trust-score, the Trustpilot score / a countdown figure; v4 theme.css: .wf-event-cell b, font-size; рішення користувача, D-209 (v4) carried by D-231 */
+  --size-head-l: 1.625rem; /* 26px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* theme.css .wf-sec-head:has(+ .wf-grid .wf-tile) h2, the Featured cases title; trust-badge.css .v4-trust-score, the Trustpilot score / a countdown figure; v4 theme.css: .wf-event-cell b, font-size; рішення користувача, D-209 (v4) carried by D-231 */
   --size-lift: 3px; /* v4 case-blocks.css: .v4d-w7 a:hover translateY; case-body.css row F :hover, a card rising under the pointer. Drop card, Recent drop card; рішення користувача, D-209 (v4) carried by D-231 */
   --size-tier-bar: 3px; /* v4 case-blocks.css: .v4d-w7 a::after height, the tier's short bar at the card's foot; case-body.css row F ::before, the line of the 100 000. Drop card, Recent drop card, Outcome card; рішення користувача, D-209 (v4) carried by D-231 */
   --size-tier-bar-w: 44px; /* v4 case-blocks.css: .v4d-w7 a::after width. Drop card, Recent drop card, Outcome card; рішення користувача, D-209 (v4) carried by D-231 */

@@ -13,7 +13,7 @@
 
 /* its own geometry, read inside .item-grid only */
 .item-grid {
-  --igrid-min: 176px; /* v4 case-body.css .wf-drops[data-v="f"]: the drop card's smallest width on the grid */
+  --igrid-min: var(--grid-col-min); /* v4 case-body.css .wf-drops[data-v="f"]: the drop card's smallest width on the grid */
 }
 .item-grid { display: grid; gap: var(--space-4); min-width: 0; }
 .item-grid__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-4); }

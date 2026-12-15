@@ -187,6 +187,45 @@ The founder: "все как рекомендуешь" (all as you recommend), to
 
 The Proof block, the Bottom bar and the Footer keep the one-colour ring: 5.22, 19.67 and 18.50:1 at their worst pixel, in both themes. Their focus snapshots and the three blocks' were re-shot; nothing else drifted.
 
+### Stage 10 step 2: width into tokens, the type scale into rem (`D-288`)
+
+The founder: "да" (yes), to step 2 of stage 10. The source is `design/kit/docs/responsive.md`, parts A and B. Three kinds of change:
+- **The scale into rem.** Fifteen type sizes move from px to rem and keep the same value at the browser's default 16px; only a reader who has set a larger font size sees them grow. The pack's rule: everything that adapts is in rem, and no font-size is in px.
+- **Values carried as variables.** Two values that already stood in a component file now read new primitives. The look does not change.
+- **New primitives.** The two points, the page container, the grid and two fluid steps. The two fluid steps are not read by a screen until step 4, so no screen moves at this step. The computed-style proof over every coloured state is in "Proof" below.
+
+| Variable or rule | Was | Becomes | Why |
+|---|---|---|---|
+| `--size-xl` | `40px` | `2.5rem` | the same size at 16px; a reader's own font size now reaches it (WCAG 1.4.4) |
+| `--size-l` | `24px` | `1.5rem` | the same size at 16px; a reader's own font size now reaches it (WCAG 1.4.4) |
+| `--size-m` | `18px` | `1.125rem` | the same size at 16px; a reader's own font size now reaches it (WCAG 1.4.4) |
+| `--size-s` | `15px` | `.9375rem` | the same size at 16px; a reader's own font size now reaches it (WCAG 1.4.4) |
+| `--size-xs` | `13px` | `.8125rem` | the same size at 16px; a reader's own font size now reaches it (WCAG 1.4.4) |
+| `--size-unit` | `11px` | `.6875rem` | the same size at 16px; a reader's own font size now reaches it (WCAG 1.4.4) |
+| `--size-chip` | `12px` | `.75rem` | the same size at 16px; a reader's own font size now reaches it (WCAG 1.4.4) |
+| `--size-label` | `14px` | `.875rem` | the same size at 16px; a reader's own font size now reaches it (WCAG 1.4.4) |
+| `--size-text` | `16px` | `1rem` | the same size at 16px; a reader's own font size now reaches it (WCAG 1.4.4) |
+| `--size-title` | `20px` | `1.25rem` | the same size at 16px; a reader's own font size now reaches it (WCAG 1.4.4) |
+| `--size-stat` | `30px` | `1.875rem` | the same size at 16px; a reader's own font size now reaches it (WCAG 1.4.4) |
+| `--size-micro` | `9px` | `.5625rem` | the same size at 16px; a reader's own font size now reaches it (WCAG 1.4.4) |
+| `--size-lead` | `17px` | `1.0625rem` | the same size at 16px; a reader's own font size now reaches it (WCAG 1.4.4) |
+| `--size-head-l` | `26px` | `1.625rem` | the same size at 16px; a reader's own font size now reaches it (WCAG 1.4.4) |
+| `--size-badge-text` | `10px` | `.625rem` | the same size at 16px; a reader's own font size now reaches it (WCAG 1.4.4) |
+| `--shell-column` (layout.css) | `1560px` | `var(--container-page)` | the widest product column is a primitive now, `--container-page: 97.5rem`; the same 1560px |
+| `--igrid-min` (item-grid.css) | `176px` | `var(--grid-col-min)` | the narrowest card of a grid is a primitive now, `--grid-col-min: 11rem`; the same 176px |
+| `--bp-layer-float` (new) | none | `37.5rem` | 600px, the registry of the point where a layer stops being a sheet; part A, 61 of 120 width conditions |
+| `--bp-shell-wide` (new) | none | `56.25rem` | 900px, the registry of the point where the shell goes wide; part A, 45 conditions |
+| `--container-page` (new) | none | `97.5rem` | 1560px, was `--shell-column` |
+| `--grid-gap` (new) | none | `var(--space-4)` | the gap of a grid of cards, the Case grid's 16px |
+| `--grid-col-min` (new) | none | `11rem` | 176px, was the Item grid's `--igrid-min` |
+| `--size-page-title` (new) | none | `clamp(1.625rem, 1.0413rem + 2.5935vw, 2.5rem)` | 26px at 360 to 40px from 900, the pair the screens' H1s switch at 599 today; read from step 4 |
+| `--size-block-title` (new) | none | `clamp(1.25rem, .9997rem + 1.112vw, 1.625rem)` | 20px at 360 to 26px from 900, the pair the Account head's name and the Chosen method's figure switch at 599 today; read from step 4 |
+
+**Not changed at this step, and named.**
+- **The space scale stays in px.** The pack wants vertical spacing in rem too; that question is put to the founder with step 2.
+- **The component tokens of type stay in px until step 4,** which removes their switches. They are `--sec-head-l-s`, `--daily-name-s`, `--daily-heading`, `--daily-heading-s`, `--outcome-name`, `--banner-end-phone` and the other component-level sizes.
+- **`--size-measure: 68ch` stays as it was.** It is the pack's `--container-text` under the name the system already gave it, and 17 blocks read it.
+
 ## The pixel proof (step 8)
 
 Carried out on the founder's "го" (go), 30 November 2026, `D-274`. The 44 coloured screens `design/*.html` move from `design/kit/kit.css` onto `design/system/index.css`: the link and the rename map written into their markup in one pass (`.playwright-mcp/s08/apply-rename.js --write --link`, the transform step 6 measured in the browser, `D-269` Q3). With them the product's scripts and the ways to pay move by `git mv` into the system (`D-258`, pick 2): `kit.js`, `stage.js`, `items.js`, `motion.js`, `catalogue.js`, `fair.js`, `pay.js` and `rp.js` to `design/system/js/`, `marks/` to `design/system/marks/`.

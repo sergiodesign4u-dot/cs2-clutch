@@ -8362,3 +8362,52 @@ The root `/_nav.js` holds the Design System group with `wip: true` and its four 
 **Findings carried, not edited.**
 - The registry and `wireframes/docs/screens.md` disagree on the node of `gate-notlaunched.html` (2.2 or 2.1) and `responsible-excluded.html` (6.3 or 6.1). The grey is frozen, and neither changes a category.
 - `design/overview.html` has two `@media` that are both true at 900.
+
+
+## D-288. Stage 10 step 2: width into tokens, the type scale into rem, the Responsive page, and Q2 corrected
+
+**Date:** 2026-12-15. **Stage:** 10, step 2. **Founder:** "да" (yes) to starting step 2; "да ок все как рекомендуешь делаем" (yes, ok, all as you recommend, let's do it) to the three questions of step 2's report.
+
+**Tokens, in `design/system/tokens.css`, primitive level, block "Width".** Each change has its row in `design/kit/docs/tokens-audit.md`, "Stage 10 step 2".
+- **Two points.** Neither has a theme pair: width is geometry, not colour. `@media` cannot read `var()`, so each query carries the same number as a literal; the token is the registry and the query its use.
+  - `--bp-layer-float: 37.5rem` (600px). Part A: 61 of the 120 width conditions.
+  - `--bp-shell-wide: 56.25rem` (900px). Part A: 45 conditions, where the shell already switches.
+- **Container and grid.**
+  - `--container-page: 97.5rem`. It was `--shell-column: 1560px` in `layout.css`, which now reads it.
+  - `--grid-gap: var(--space-4)`.
+  - `--grid-col-min: 11rem`. It was the Item grid's `--igrid-min: 176px`, which now reads it.
+  - The measure of prose stays `--size-measure: 68ch`, already read by 17 blocks.
+- **Type.** Fifteen shared type sizes move from px to rem, the same at the browser's default 16px. Two fluid steps are added:
+  - `--size-page-title`: `clamp(1.625rem, 1.0413rem + 2.5935vw, 2.5rem)`, 26px at 360 to 40px from 900;
+  - `--size-block-title`: `clamp(1.25rem, .9997rem + 1.112vw, 1.625rem)`, 20px at 360 to 26px from 900.
+
+  Their middle terms carry a rem addend for zoom (WCAG 1.4.4), and their terms are rounded so `clamp()` lands both ends exactly. A first draft gave 26.0006px at 360. The screens read the two steps from step 4.
+
+**Proof.** `snap-screens.js` recorded all 120 coloured loads at 360 and 1440, twice before the change (from the committed tree, served on another port) and once after. `snap-diff.py` with the second before as noise finds no structure mismatch and no real difference. Two kinds of noise remain:
+- the port in image urls;
+- the lazy preview images of `design/overview.html`, which load the same way on both servers.
+
+**The page.** `design/kit/responsive.html` is a Foundations page of the stand, after Geometry, and the Responsive child of the roadmap is `done: true`; the group stays `wip` until stage 11. It has ten sections:
+- Three ways, Points, Container and measure, Grid and Type, each with live demos in frames that can be dragged;
+- Shell, filled at step 3;
+- Component behaviour and Pattern behaviour, filled at step 4;
+- New behaviour: the audit found none;
+- Census and audit: the three tables of step 1, each row marked as staying or moving and at which step.
+
+Also changed:
+- `design/kit/typography.html` shows the rem scale and the two fluid steps live.
+- `design/kit/geometry.html` links to the page.
+- `responsive.md` carries the ladder and the registry of points.
+
+**Q2 of `D-287` corrected.** "Four across held by `--grid-col-min` and the page container" was wrong: a minimum cannot hold a maximum. Measured with the pipeline panel closed, `auto-fit` on 176px counts 2 at 360 and 6 at 1258. The grey's "four" was never the product's only count either: Home's Featured cases stands five a row by `D-198`, and the catalogue's shelf four and never three over one by `D-246`. So the Case grid keeps its counts as its own `@container` steps, and `--grid-col-min` serves the Item grid and any grid with no chosen count. Part C's verdict for the Case grid moves from FLUID to CONTAINER, and its totals become 51 adapting (8 fluid, 37 container, 6 point). `D-287`'s line stays as written; this record corrects it.
+
+**Decided.**
+- The two points as above.
+- The Q2 correction.
+- The space scale stays in px at this step and moves to rem at step 4, together with the component tokens of type, so one proof run covers both.
+
+**Rejected.**
+- A third point at 1200.
+- A token for the column count.
+- A cap `minmax(max(var(--grid-col-min), (100% - 3 * gap) / 4), 1fr)`, which holds four but breaks Home's five and gives three over one on the shelf.
+- A pure `vw` middle term.

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS2 Clutch - Design system, responsive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
+<!-- the system through its one entry point, as a screen links it -->
+<link rel="stylesheet" href="../system/index.css">
+<!-- the stand: the project's panel palette, then the stand's own styles -->
+<link rel="stylesheet" href="../../_nav.css">
+<link rel="stylesheet" href="_page.css">
+<script>window.KIT_SECTIONS = [{ id: 'ways', label: 'Three ways' }, { id: 'points', label: 'Points' }, { id: 'measure', label: 'Container and measure' }, { id: 'grid', label: 'Grid' }, { id: 'type', label: 'Type' }, { id: 'shell', label: 'Shell' }, { id: 'components', label: 'Component behaviour' }, { id: 'patterns', label: 'Pattern behaviour' }, { id: 'new', label: 'New behaviour' }, { id: 'census', label: 'Census and audit' }];</script>
+<script src="_nav.js"></script>
+</head>
+<body class="kt">
+<main class="kt-main"><div class="kt-wrap">
+
+<style>
+  /* the stand's demos only: a frame the founder drags by its corner, and what it holds. Not product css: the system's own rules live in design/system/. */
+  .rs-frame { container: rs-frame / inline-size; inline-size: 100%; max-inline-size: 100%; min-inline-size: 200px; overflow: auto; resize: horizontal; resize: inline;
+    padding: 16px; border-radius: 12px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge), inset -3px -3px 0 0 var(--bg-lit); }
+  .rs-bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; font-size: 12px; color: var(--text-meta); }
+  .rs-bar b { color: var(--text-hi); font-variant-numeric: tabular-nums; }
+  .rs-ladder { display: grid; gap: 12px; }
+  .rs-step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 14px; align-items: start; }
+  .rs-step > span { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--bg-tile); box-shadow: var(--line-edge); color: var(--text-hi); font-weight: 900; font-size: 16px; }
+  .rs-pair > div { align-content: start; }
+  .rs-tiles { display: flex; flex-wrap: wrap; gap: var(--grid-gap); }
+  .rs-tiles i, .rs-grid i { display: grid; place-items: center; min-height: 56px; border-radius: 10px; background: var(--bg-tile); box-shadow: var(--line-edge); font-style: normal; font-size: 13px; color: var(--text-hi); }
+  .rs-tiles i { flex: 1 1 7rem; }
+  .rs-th { display: grid; gap: 12px; }
+  .rs-th > div { padding: 14px; border-radius: 10px; background: var(--bg-tile); box-shadow: var(--line-edge); }
+  .rs-th .rs-wide { display: none; }
+  @container rs-frame (min-width: 37.5rem) {
+    .rs-th { grid-template-columns: 2fr 3fr; }
+    .rs-th .rs-wide { display: inline; } .rs-th .rs-narrow { display: none; }
+  }
+  .rs-p { margin: 0; font-size: var(--size-text); line-height: 1.55; color: var(--text-body); }
+  .rs-p--m { max-inline-size: var(--size-measure); }
+  .rs-lbl { display: block; margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-meta); }
+  .rs-cmp { display: grid; gap: 18px; }
+  .rs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-col-min)), 1fr)); gap: var(--grid-gap); }
+  .rs-type { display: grid; gap: 14px; }
+  .rs-type > div { display: grid; gap: 6px; padding: 16px; border-radius: 12px; background: var(--bg-page); box-shadow: var(--line-edge); min-width: 0; }
+  .rs-h { margin: 0; font-weight: 900; line-height: 1.15; text-transform: uppercase; color: var(--text-hi); overflow-wrap: anywhere; }
+  .rs-h--page { font-size: var(--size-page-title); }
+  .rs-h--block { font-size: var(--size-block-title); }
+  .rs-ends { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 12px; color: var(--text-meta); }
+  .rs-track { position: relative; height: 6px; border-radius: 3px; background: var(--bg-track, var(--bg-tile)); }
+  .rs-track u { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--text-link); }
+  .rs-lbl code, .rs-bar code, .rs-census th code { font-size: inherit; } /* the stand's code at .86em would fall under 11px in an 11px or 12px line */
+  .rs-stay { color: var(--text-meta); }
+  .rs-move { color: var(--text-hi); }
+  .rs-census details { border-radius: 12px; background: var(--bg-card); box-shadow: var(--line-edge); padding: 12px 16px; }
+  .rs-census summary { cursor: pointer; font-weight: 700; color: var(--text-hi); }
+  .rs-census summary:focus-visible { outline: 2px solid var(--text-hi); outline-offset: 2px; }
+  .rs-census caption { text-align: left; padding: 0 0 8px; caption-side: top; }
+  .rs-census td { vertical-align: top; }
+</style>
+<header class="kt-head">
+  <span class="kt-eyebrow">Foundations &middot; tokens.css</span>
+  <h1>Responsive</h1>
+  <p class="kt-lead">One layout that breathes, with two named changes of behaviour and no mobile, tablet or desktop version. Fluid first, then a container, and a point only where the fluid way cannot work. Every demo on this page is live: drag the corner of a frame, or the edge of the window.</p>
+  <p class="kt-note">Source: <code>design/kit/docs/responsive.md</code>, step 1 of stage 10 (D-287), and the tokens of step 2 (D-288). Width lives in the geometry too: <a href="geometry.html">Geometry and motion</a>.</p>
+</header>
+
+<section class="kt-sec" id="ways">
+  <h2>Three ways</h2>
+  <p>Read top down and take the first way that works. A step lower is taken only when the one above cannot do the job.</p>
+  <div class="rs-ladder">
+    <div class="rs-step"><span>1</span><h3>Fluid</h3><p>The default, and it needs no rule: percentages, <code>minmax()</code>, <code>auto-fit</code>, <code>flex-wrap</code>, <code>clamp()</code>. The block follows its place at every width.</p></div>
+    <div class="rs-step"><span>2</span><h3>Container</h3><p>When a block must hold a measure or change by the place it stands in: <code>max-inline-size</code> on a token, or <code>@container</code> on its place. A component measures its place, never the window.</p></div>
+    <div class="rs-step"><span>3</span><h3>Point</h3><p>Only when the change belongs to the whole viewport: the shell and the layers over the page. There are two, and the next section names them.</p></div>
+  </div>
+  <div class="kt-pair rs-pair">
+    <div>
+      <span class="rs-lbl">1. Fluid: six tiles, no rule</span>
+      <div class="rs-frame" data-w>
+        <div class="rs-tiles"><i>Tile</i><i>Tile</i><i>Tile</i><i>Tile</i><i>Tile</i><i>Tile</i></div>
+      </div>
+      <div class="rs-bar"><span>Drag the frame's corner. <code>flex: 1 1 7rem</code>, <code>flex-wrap</code></span><span>frame <b data-out></b></span></div>
+    </div>
+    <div>
+      <span class="rs-lbl">2. Container: prose held to the measure</span>
+      <div class="rs-frame" data-w>
+        <p class="rs-p rs-p--m">Every case shows the chance and current value of each item, plus tested RTP and expected value at that cost. Withdrawals go to Steam, commission free.</p>
+      </div>
+      <div class="rs-bar"><span><code>max-inline-size: var(--size-measure)</code></span><span>frame <b data-out></b></span></div>
+    </div>
+  </div>
+  <div>
+    <span class="rs-lbl">3. A threshold: the block changes behaviour at 37.5rem</span>
+    <div class="rs-frame" data-w>
+      <div class="rs-th">
+        <div><h3>The form</h3><p class="kt-note"><span class="rs-narrow">Under 37.5rem: one column, the receipt below.</span><span class="rs-wide">From 37.5rem: two columns, the receipt beside.</span></p></div>
+        <div><h3>The receipt</h3><p class="kt-note">The same two blocks, placed by their frame, not by the window.</p></div>
+      </div>
+    </div>
+    <div class="rs-bar"><span>A stand demo: <code>@container</code> on the frame at 37.5rem. Drag it under 600px to see the switch.</span><span>frame <b data-out></b></span></div>
+  </div>
+  <p class="kt-note">Sample lines: microcopy 0.4-2. The form and the receipt stand for the Payment panel of Deposit (4.1), drawn as boxes.</p>
+</section>
+
+<section class="kt-sec" id="points">
+  <h2>Points</h2>
+  <p>Two points, a ceiling and not a quota. A point is named by what changes on it, never by a device. Both are in <code>rem</code>, so a person with a larger font size meets the change earlier, at a width where their text no longer fits.</p>
+  <div class="kt-tbl"><table style="min-width:760px">
+    <thead><tr><th>Token</th><th>rem</th><th>px</th><th>What changes</th><th>Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><td><code>--bp-layer-float</code></td><td class="n"><b data-v="--bp-layer-float"></b></td><td class="n">600</td><td>Under it a layer (Dialog, Popover menu, Account menu) is a sheet from the bottom edge; from it the layer floats with its radius and shadow.</td><td>Census A: 600 is 61 of the product's 120 width conditions. Audit B: the layer screens 2.1, 2.2, 2.4, 6.2 and the layers of 4.1 and 5.1. Q3 makes the layer a legal home for <code>@media</code>.</td></tr>
+      <tr><td><code>--bp-shell-wide</code></td><td class="n"><b data-v="--bp-shell-wide"></b></td><td class="n">900</td><td>From it the rail stands as a column beside the page, the bottom bar goes, and the header's menus stop being sheets.</td><td>Census A: 45 conditions, where the shell already switches (<code>layout.css</code>, Rail, Bottom bar, Header, Account menu, <code>kit.js</code>). Audit B: the shell of every screen.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="kt-panel">
+    <h3>@media cannot read var()</h3>
+    <p>A media query is evaluated before the cascade of custom properties, so the query carries the same number as a literal: <code>@media (min-width: 56.25rem)</code>. That is not two sources of truth. The token is the registry and the query is its use, and step 6 greps that every <code>@media</code> in <code>design/system/</code> gives exactly these two numbers.</p>
+  </div>
+  <h3>Not taken</h3>
+  <ul class="kt-list">
+    <li><b>1200.</b> The shell's gutter becomes fluid at step 3; the components' 1200 become <code>@container</code> at step 4.</li>
+    <li><b>760, 808, 1100 and 360.</b> Four strays, each in one or two places (<code>screens/case.css</code>, the Dialog's width, the Event banner, the Popover menu): a container or a fluid rule at step 4.</li>
+  </ul>
+</section>
+
+<section class="kt-sec" id="measure">
+  <h2>Container and measure</h2>
+  <p>Two widths hold the page. <code>--container-page</code>, <span data-v="--container-page"></span> (1560px), is the widest product column, centred past it. <code>--size-measure</code>, <span data-v="--size-measure"></span>, is the measure of prose, the pack's <code>--container-text</code>: already read by 17 blocks, the Prose, the Empty state, the Dialog and the Status notice among them. Below, the same paragraph with and without it. At full width the second runs so long that the eye loses the start of the next line.</p>
+  <div class="rs-frame" data-w>
+    <div class="rs-cmp">
+      <div><span class="rs-lbl">With <code>--size-measure</code></span><p class="rs-p rs-p--m">Every case shows the chance and current value of each item, plus tested RTP and expected value at that cost. Withdrawals go to Steam, commission free. Close the Steam tab and press Sign in again. Nothing you chose is lost.</p></div>
+      <div><span class="rs-lbl">Without it</span><p class="rs-p">Every case shows the chance and current value of each item, plus tested RTP and expected value at that cost. Withdrawals go to Steam, commission free. Close the Steam tab and press Sign in again. Nothing you chose is lost.</p></div>
+    </div>
+  </div>
+  <div class="rs-bar"><span>Sample lines: microcopy 0.4-2 and 0.10-15.</span><span>frame <b data-out></b></span></div>
+</section>
+
+<section class="kt-sec" id="grid">
+  <h2>Grid</h2>
+  <p>A grid of cards is <code>repeat(auto-fit, minmax(var(--grid-col-min), 1fr))</code> with <code>gap: var(--grid-gap)</code>. <code>--grid-col-min</code> is <span data-v="--grid-col-min"></span> (176px, the Item grid's narrowest card, which now reads it) and <code>--grid-gap</code> is 16px. The column count is never a token: the grid counts for itself, and on a wide frame it counts past four. <b>Q2 corrected at step 2, for the founder:</b> a minimum cannot hold a maximum, so the Case grid keeps its counts as its own <code>@container</code> steps, the second way of the ladder: five a row on Home (<code>D-198</code>) and four on the catalogue's shelf, never three over one (<code>D-246</code>). An auto-fit grid would break both. <code>--grid-col-min</code> serves the Item grid and any grid with no chosen count.</p>
+  <div class="rs-frame" data-w>
+    <div class="rs-grid" id="rs-grid"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
+  </div>
+  <div class="rs-bar"><span>Drag the frame: <b id="rs-cols"></b> columns, and nobody set the number.</span><span>frame <b data-out></b></span></div>
+</section>
+
+<section class="kt-sec" id="type">
+  <h2>Type</h2>
+  <p>Two steps of the scale are fluid. Each runs from what the product already sets at 360 to what it sets from 900, and grows between them as the window is dragged. The middle term carries a <code>rem</code> addend, never a pure <code>vw</code>: a pure <code>vw</code> ignores the person's font size, and the page would stop scaling with zoom (WCAG 1.4.4).</p>
+  <div class="rs-type">
+    <div>
+      <span class="rs-lbl"><code>--size-page-title</code>, a screen's H1: <b data-px-of="rs-t1"></b> now</span>
+      <p class="rs-h rs-h--page" id="rs-t1">Published against observed</p>
+      <div class="rs-track" aria-hidden="true"><u data-fill="rs-t1" data-lo="26" data-hi="40"></u></div>
+      <div class="rs-ends"><span>26px, 1.625rem at 360</span><span>40px, 2.5rem from 900</span></div>
+      <code>clamp(1.625rem, 1.0413rem + 2.5935vw, 2.5rem)</code>
+      <p class="kt-note">The pair Catalogue, Provably fair and Responsible play already set on their H1s, 26 on a phone and 40 wide. Sample line: microcopy G120.</p>
+    </div>
+    <div>
+      <span class="rs-lbl"><code>--size-block-title</code>, a block's title: <b data-px-of="rs-t2"></b> now</span>
+      <p class="rs-h rs-h--block" id="rs-t2">Before you spend</p>
+      <div class="rs-track" aria-hidden="true"><u data-fill="rs-t2" data-lo="20" data-hi="26"></u></div>
+      <div class="rs-ends"><span>20px, 1.25rem at 360</span><span>26px, 1.625rem from 900</span></div>
+      <code>clamp(1.25rem, .9997rem + 1.112vw, 1.625rem)</code>
+      <p class="kt-note">The pair on the Account head's name and the Chosen method's figure. Sample line: microcopy 0.4-25.</p>
+    </div>
+  </div>
+  <div class="kt-panel">
+    <h3>font-size never switches at a point</h3>
+    <p>A size switched at a point jumps while a person drags the window and leaves widths between the points where it is too large or too small. Type grows by <code>clamp()</code> and nothing else. Body text stays constant: its readability is the measure, not the size. These tokens have no theme pair: geometry is not colour.</p>
+  </div>
+  <h3>The shared scale, now in rem</h3>
+  <p>Identical to the old pixels at the browser's default 16px; a larger default font now reaches every step. The px column is measured on this page, so it moves when the font size does.</p>
+  <div class="kt-tbl"><table style="min-width:520px"><thead><tr><th>Token</th><th>rem</th><th>px here</th><th>Sample</th></tr></thead><tbody id="rs-scale"></tbody></table></div>
+</section>
+
+<section class="kt-sec" id="shell">
+  <h2>Shell</h2>
+  <p>Filled at step 3.</p>
+</section>
+
+<section class="kt-sec" id="components">
+  <h2>Component behaviour</h2>
+  <p>Filled at step 4.</p>
+</section>
+
+<section class="kt-sec" id="patterns">
+  <h2>Pattern behaviour</h2>
+  <p>Filled at step 4.</p>
+</section>
+
+<section class="kt-sec" id="new">
+  <h2>New behaviour</h2>
+  <p>The audit found none: History (5.9) stays wider, not a split view (Q1, D-287).</p>
+</section>
+
+<section class="kt-sec rs-census" id="census">
+  <h2>Census and audit</h2>
+  <p>The three tables of step 1, as <code>design/kit/docs/responsive.md</code> holds them. The last column says what happens to each row: <b>stays</b> where it is, or <b>moves</b> at step 3 (the shell) or step 4 (components, containers, the screens' own blocks).</p>
+  <ul class="kt-list">
+    <li>Part A: a query that stays as a point, a container threshold already in place, the pattern's one query and the video's named exception stay; a point inside a component, a screen's own block and the one token move at step 4; the shell's 1200 moves at step 3.</li>
+    <li>Part B: a SAME screen stays; a WIDER screen moves at step 4, where the components that carry its width are rebuilt.</li>
+    <li>Part C: NOT ADAPTING stays; the shell's four (Header, Rail, Bottom bar, Account menu) move at step 3; the two other layers stay as points; a component with a width query to move or a grid to rebuild on <code>auto-fit</code> moves at step 4; one already measuring its place stays.</li>
+  </ul>
+  <h3>A. The census: what adapts today</h3>
+  <p>Seven viewport widths in the product's <code>@media</code>, 22 thresholds in its <code>@container</code>; none of them is in rem and none is a token.</p>
+<div class="kt-tbl"><table style="min-width:640px"><caption class="kt-note">Part A, the main number: the seven viewport widths of the product's <code>@media</code>.</caption><thead><tr>
+<th>Width</th>
+<th><code>@media</code> using it</th>
+<th>Where</th>
+<th>Moved or stayed</th>
+</tr></thead><tbody>
+<tr><td>600</td><td>61</td><td>29 components, 5 of the 7 files in <code>screens/</code>, <code>tokens.css</code>: 35 files</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>900</td><td>45</td><td>the shell (<code>layout.css</code>, Rail, Bottom bar, Header, Account menu; <code>kit.js</code> reads it too), 15 other components, 4 files in <code>screens/</code>, the Page head pattern: 26 files</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1200</td><td>9</td><td>the shell's gutter in <code>layout.css</code>, Account head, Case head, Category bar, Event banner, Section head, <code>screens/account.css</code>: 7 files</td><td><span class="kt-tag rs-move">moves at step 3 and step 4</span></td></tr>
+<tr><td>760</td><td>2</td><td><code>screens/case.css</code> (Before you open, Published against observed)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>808</td><td>1</td><td>Dialog, its width between 600 and 807, written <code>max-width: 807px</code></td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>1100</td><td>1</td><td>Event banner, between 900 and 1099</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>360</td><td>1</td><td>Popover menu, a part folded under 359</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+</tbody></table></div>
+  <details>
+    <summary>Every width query in the product, file by file (166 rows)</summary>
+<div class="kt-tbl"><table style="min-width:1000px"><caption class="kt-note">Part A, every width query in the product, file by file.</caption><thead><tr>
+<th>File and line</th>
+<th>Query</th>
+<th>What it changes</th>
+<th>Kind</th>
+<th>Lives in</th>
+<th>Stays or moves</th>
+<th>Moved or stayed</th>
+</tr></thead><tbody>
+<tr><td><code>components/account-head.css:77</code></td><td><code>@media (min-width: 600px)</code></td><td>1 rule: height, width</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/account-head.css:78</code></td><td><code>@media (min-width: 900px)</code></td><td>1 rule: --account-head-pad</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/account-head.css:79</code></td><td><code>@media (min-width: 1200px)</code></td><td>2 rules: background, bottom, content, height, padding-right, pointer-events, position, right, and more</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/account-head.css:83</code></td><td><code>@media (max-width: 599px)</code></td><td>5 rules: display, flex-basis, font-size, grid-template-columns, margin-left, padding, width</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/account-head.css:120</code></td><td><code>@media (max-width: 1199px)</code></td><td>1 rule: --account-head-title</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/account-head.css:121</code></td><td><code>@media (max-width: 899px)</code></td><td>6 rules: --account-head-agents, --account-head-hero, --account-head-lift, --account-head-skin, --account-head-word, align-items, align-self, grid-template, and more</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/account-head.css:129</code></td><td><code>@media (max-width: 599px)</code></td><td>3 rules: --account-head-hero, --account-head-lift, --account-head-skin, --account-head-title, left, right, width</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/account-menu.css:98</code></td><td><code>@media (max-width: 899px)</code></td><td>5 rules: animation, background, border-radius, content, display, height, inset, margin, and more</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/account-menu.css:106</code></td><td><code>@media (max-width: 599px)</code></td><td>2 rules: display, padding</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/bottom-bar.css:26</code></td><td><code>@media (min-width: 900px)</code></td><td>1 rule: display</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/breadcrumb.css:45</code></td><td><code>@media (max-width: 899px)</code></td><td>3 rules: content, display, font-size, line-height, margin-right</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/button.css:23</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: min-height</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/button.css:55</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: flex-direction, font-size, gap, letter-spacing, padding</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/button.css:57</code></td><td><code>@media (max-width: 599px)</code></td><td>4 rules: clip-path, height, overflow, padding, position, white-space, width</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/button.css:71</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: justify-content, padding-left</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/case-grid.css:21</code></td><td><code>@container case-grid (min-width: 480px)</code></td><td>1 rule: flex-basis</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/case-grid.css:22</code></td><td><code>@container case-grid (min-width: 720px)</code></td><td>1 rule: flex-basis</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/case-grid.css:27</code></td><td><code>@container case-grid (min-width: 0)</code></td><td>1 rule: flex-basis</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/case-grid.css:28</code></td><td><code>@container case-grid (min-width: 640px)</code></td><td>1 rule: flex-basis</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/case-head.css:34</code></td><td><code>@media (max-width: 899px)</code></td><td>1 rule: border-radius, box-shadow</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/case-head.css:39</code></td><td><code>@media (min-width: 1200px)</code></td><td>1 rule: padding-left</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/case-head.css:50</code></td><td><code>@media (max-width: 899px)</code></td><td>4 rules: align-items, flex-direction, grid-area, grid-template-areas, grid-template-columns, justify-content, padding, row-gap, and more</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/case-head.css:56</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: margin-top</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/case-how.css:56</code></td><td><code>@media (max-width: 899px)</code></td><td>2 rules: grid-area, grid-template-columns, margin-top</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/case-how.css:110</code></td><td><code>@media (max-width: 599px)</code></td><td>4 rules: display, height, margin-inline, padding, width</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/case-stage.css:65</code></td><td><code>@media (max-width: 899px)</code></td><td>1 rule: --stage-band-h, --stage-card-h, --stage-card-w, --stage-case, --stage-inset</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/case-stage.css:66</code></td><td><code>@media (min-width: 600px) and (max-width: 899px)</code></td><td>1 rule: --stage-reach</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/case-stage.css:67</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: --stage-band-fade, --stage-band-h, --stage-card-h, --stage-card-w, --stage-case, --stage-col-room, --stage-h, --stage-mark-h, and more</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/case-stage.css:79</code></td><td><code>@media (max-width: 599px)</code></td><td>3 rules: height</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/case-stage.css:108</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: display</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/case-stage.css:124</code></td><td><code>@container (max-width: 110px)</code></td><td>1 rule: height, top</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/case-stage.css:154</code></td><td><code>@media (max-width: 599px)</code></td><td>2 rules: left</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/case-stage.css:177</code></td><td><code>@media (max-width: 899px)</code></td><td>1 rule: column-gap</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/case-stage.css:203</code></td><td><code>@media (max-width: 599px)</code></td><td>2 rules: align-content, grid-template-columns, row-gap</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/case-stage.css:235</code></td><td><code>@media (max-width: 899px)</code></td><td>1 rule: --stage-bam</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/case-stage.css:261</code></td><td><code>@container (max-width: 110px)</code></td><td>2 rules: height, inset, top</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/category-bar.css:28</code></td><td><code>@media (max-width: 1199px)</code></td><td>2 rules: clip-path, height, overflow, padding, position, white-space, width</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/category-bar.css:32</code></td><td><code>@media (min-width: 600px)</code></td><td>1 rule: gap, padding</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/category-bar.css:33</code></td><td><code>@media (min-width: 1200px)</code></td><td>2 rules: display, padding</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/category-bar.css:38</code></td><td><code>@media (min-width: 900px)</code></td><td>1 rule: top</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/chosen-method.css:27</code></td><td><code>@media (max-width: 599px)</code></td><td>2 rules: --chosen-mark, font-size</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/commit-block.css:39</code></td><td><code>@media (max-width: 899px)</code></td><td>1 rule: margin-inline, width</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/commit-block.css:41</code></td><td><code>@media (min-width: 900px)</code></td><td>4 rules: align-items, column-gap, display, grid-column, grid-template-columns, justify-self</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/commit-block.css:47</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: padding</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/commit-block.css:55</code></td><td><code>@media (max-width: 899px)</code></td><td>2 rules: align-items, flex-direction, gap, text-align</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/commit-block.css:59</code></td><td><code>@media (max-width: 599px)</code></td><td>4 rules: align-items, flex, flex-direction, font-size, gap, min-width, text-align, width</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/commit-block.css:85</code></td><td><code>@media (max-width: 599px)</code></td><td>2 rules: flex-direction, width</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/copyable-value.css:33</code></td><td><code>@media (min-width: 600px)</code></td><td>1 rule: grid-template-columns</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/daily-ladder.css:67</code></td><td><code>@container daily (min-width: 1080px)</code></td><td>6 rules: align-items, display, gap, grid-column, grid-row, grid-template-columns, justify-content, justify-self, and more</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/daily-ladder.css:75</code></td><td><code>@container daily (min-width: 761px) and (max-width: 1079px)</code></td><td>3 rules: flex, flex-basis</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/daily-ladder.css:117</code></td><td><code>@container daily (min-width: 761px) and (max-width: 1199px)</code></td><td>2 rules: bottom, margin-top</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/daily-ladder.css:139</code></td><td><code>@container daily (max-width: 760px)</code></td><td>20 rules: -webkit-mask, align-items, background, border-radius, bottom, display, flex-basis, font-size, and more</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/daily-ladder.css:162</code></td><td><code>@container daily (max-width: 760px)</code></td><td>1 rule: translate</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/daily-ladder.css:163</code></td><td><code>@container daily (min-width: 440px) and (max-width: 760px)</code></td><td>4 rules: font-size, grid-column, grid-template-columns</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/daily-ladder.css:169</code></td><td><code>@container daily (max-width: 459px)</code></td><td>5 rules: align-items, display, gap, grid-template-columns, height, white-space, width</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/daily-ladder.css:176</code></td><td><code>@container daily (min-width: 761px) and (max-width: 1079px)</code></td><td>1 rule: flex</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/daily-ladder.css:179</code></td><td><code>@container daily (min-width: 900px) and (max-width: 1079px)</code></td><td>5 rules: align-items, display, flex, gap, grid-column, grid-row, grid-template-columns, justify-content, and more</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/daily-ladder.css:186</code></td><td><code>@container daily (min-width: 460px) and (max-width: 760px)</code></td><td>6 rules: display, flex, flex-wrap, grid-column, grid-template-columns, width</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/daily-ladder.css:194</code></td><td><code>@container daily (min-width: 761px) and (max-width: 899px)</code></td><td>3 rules: align-items, display, flex, gap, grid-column, grid-row, grid-template-columns, width</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/daily-ladder.css:199</code></td><td><code>@container daily (min-width: 761px)</code></td><td>1 rule: font-size</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/data-table.css:36</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: gap, grid-template-columns</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/data-table.css:58</code></td><td><code>@media (max-width: 599px)</code></td><td>7 rules: align-items, background, border-radius, box-shadow, clip-path, color, content, display, and more</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/dialog.css:58</code></td><td><code>@media (min-width: 600px)</code></td><td>1 rule: border-radius, box-shadow</td><td>point</td><td>layer over the page</td><td>stays (Q3), number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/dialog.css:59</code></td><td><code>@media (min-width: 600px) and (max-width: 807px)</code></td><td>1 rule: max-width</td><td>point</td><td>layer over the page</td><td>stays (Q3), number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/dialog.css:86</code></td><td><code>@container dialog (min-width: 760px)</code></td><td>7 rules: --dialog-art-pad-side, --dialog-art-pad-top, --dialog-art-title, --dialog-close-side, --dialog-close-top, --dialog-pad-foot, --dialog-pad-side, --dialog-pad-top, and more</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/dialog.css:102</code></td><td><code>@media (max-width: 599px)</code></td><td>2 rules: align-items, min-height, padding</td><td>point</td><td>layer over the page</td><td>stays (Q3), number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/dialog.css:108</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: max-width, min-height</td><td>point</td><td>layer over the page</td><td>stays (Q3), number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/drop-card.css:74</code></td><td><code>@container drop-card (max-width: 160px)</code></td><td>1 rule: flex-basis</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/drop-card.css:115</code></td><td><code>@media (max-width: 599px)</code></td><td>8 rules: align-items, align-self, column-gap, flex-wrap, font-size, gap, grid-template-areas, grid-template-columns, and more</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/event-banner.css:105</code></td><td><code>@media (min-width: 900px)</code></td><td>1 rule: border-radius, box-shadow</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/event-banner.css:109</code></td><td><code>@media (min-width: 900px) and (max-width: 1099px)</code></td><td>2 rules: grid-template-columns, width</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/event-banner.css:114</code></td><td><code>@media (min-width: 1200px)</code></td><td>1 rule: left</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/event-banner.css:118</code></td><td><code>@media (min-width: 600px) and (max-width: 899px)</code></td><td>4 rules: bottom, height, left, right, top, width</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/event-banner.css:126</code></td><td><code>@media (max-width: 599px)</code></td><td>14 rules: --ph-h, --scene-pos, --scene-size, -webkit-backdrop-filter, -webkit-mask, backdrop-filter, background, bottom, and more</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/feed-tile.css:60</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: --feed-back-gap, --feed-back-pad-foot, --feed-back-pad-side, --feed-back-pad-top, --feed-bar, --feed-case-h, --feed-case-w, --feed-hex-h, and more</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/feed-tile.css:85</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: line-height</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/feed-tile.css:130</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: --mark-bolt-out, --mark-ring-h, --mark-ring-top, --mark-ring-w</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/field.css:46</code></td><td><code>@container dialog (min-width: 760px)</code></td><td>1 rule: font-size, min-height, padding</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/filter-chip.css:17</code></td><td><code>@media (max-width: 599px)</code></td><td>2 rules: min-height, width</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/footer.css:101</code></td><td><code>@container footer-brand (max-width: 341px)</code></td><td>1 rule: grid-template-columns</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/footer.css:147</code></td><td><code>@container footer (max-width: 1000px)</code></td><td>8 rules: --footer-agents-w, --footer-stat-tile, --footer-stat-v, gap, grid-template-columns, height, justify-content, width</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/footer.css:157</code></td><td><code>@container footer (max-width: 560px)</code></td><td>14 rules: --footer-band-pad, --footer-foot-pad, --footer-stat-c, --footer-stat-gap, --footer-stat-tile, --footer-stat-v, align-items, border-radius, and more</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/footer.css:173</code></td><td><code>@media (max-width: 899px)</code></td><td>2 rules: --footer-light-h, --footer-light-inset, border-radius, box-shadow, padding</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/footer.css:183</code></td><td><code>@container footer (max-width: 1000px)</code></td><td>1 rule: height</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/header.css:65</code></td><td><code>@media (max-width: 899px)</code></td><td>11 rules: -webkit-tap-highlight-color, align-items, background, border, border-radius, box-shadow, content, cursor, and more</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/header.css:82</code></td><td><code>@media (hover: hover) and (max-width: 899px)</code></td><td>1 rule: background</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/header.css:85</code></td><td><code>@media (max-width: 599px)</code></td><td>5 rules: --header-fig-hit, bottom, content, height, left, position, right, top</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/hero.css:26</code></td><td><code>@media (min-width: 900px)</code></td><td>2 rules: align-items, display, flex-wrap, gap, justify-content, margin, padding, text-align, and more</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/item-grid.css:27</code></td><td><code>@media (min-width: 600px)</code></td><td>1 rule: gap, grid-template-columns</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/limits-panel.css:40</code></td><td><code>@media (min-width: 600px)</code></td><td>1 rule: grid-template-columns</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/limits-panel.css:53</code></td><td><code>@media (min-width: 600px)</code></td><td>5 rules: flex, flex-basis, flex-wrap, justify-content, min-width, width</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/limits-panel.css:60</code></td><td><code>@media (max-width: 599px)</code></td><td>5 rules: flex, flex-basis, max-width</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/mode-card.css:59</code></td><td><code>@container (max-width: 159px)</code></td><td>1 rule: letter-spacing, padding</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/mode-card.css:87</code></td><td><code>@container mode-row (max-width: 515px) or ((min-width: 624px) and (max-width: 991px))</code></td><td>7 rules: --dy, --rx, --ry, -webkit-mask, align-self, aspect-ratio, font-size, margin, and more</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/mode-row.css:21</code></td><td><code>@media (min-width: 900px)</code></td><td>1 rule: padding-top</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/mode-row.css:22</code></td><td><code>@container mode-row (min-width: 624px)</code></td><td>1 rule: grid-template-columns</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/mode-row.css:23</code></td><td><code>@container mode-row (max-width: 515px)</code></td><td>1 rule: column-gap</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/mode-row.css:24</code></td><td><code>@container mode-row (max-width: 515px) or ((min-width: 624px) and (max-width: 991px))</code></td><td>1 rule: padding-top, row-gap</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/money-strip.css:46</code></td><td><code>@container money-strip (max-width: 819px)</code></td><td>1 rule: --money-strip-fig, --money-strip-row-gap, --money-strip-rtp, --money-strip-stub</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/money-strip.css:47</code></td><td><code>@container money-strip (max-width: 575px)</code></td><td>1 rule: --money-strip-case-h, --money-strip-rtp</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/money-strip.css:48</code></td><td><code>@container money-strip (max-width: 479px)</code></td><td>1 rule: --money-strip-case-h</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/money-strip.css:135</code></td><td><code>@container money-strip (max-width: 819px)</code></td><td>11 rules: --money-strip-col-b, --money-strip-col-c, --money-strip-fig-max, --money-strip-hash-grow, --money-strip-row-fold-gap, --money-strip-shield-h, --money-strip-shield-w, align-items, and more</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/money-strip.css:148</code></td><td><code>@container money-strip (max-width: 575px)</code></td><td>6 rules: background, border-radius, bottom, content, grid-column, grid-template-columns, height, left, and more</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/money-strip.css:156</code></td><td><code>@container money-strip (max-width: 479px)</code></td><td>14 rules: --money-strip-case-bottom-s, --money-strip-row-stack-gap, --money-strip-skin-rise-s, align-items, border-radius, bottom, content, flex, and more</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/money-strip.css:174</code></td><td><code>@container money-strip (max-width: 479px)</code></td><td>1 rule: right</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/money-strip.css:188</code></td><td><code>@container money-strip (max-width: 979px)</code></td><td>9 rules: align-items, border-radius, border-top, display, flex-direction, font-size, gap, grid-column, and more</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/money-strip.css:199</code></td><td><code>@container money-strip (max-width: 479px)</code></td><td>5 rules: border-radius, border-top, display, grid-template-columns, min-height</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/outcome-card.css:99</code></td><td><code>@media (max-width: 599px)</code></td><td>9 rules: display, font-size, gap, height, justify-self, line-height, max-width, min-width, and more</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/payment-panel.css:50</code></td><td><code>@media (max-width: 599px)</code></td><td>2 rules: align-items, flex-direction, gap, padding, width</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/payment-panel.css:90</code></td><td><code>@media (min-width: 600px)</code></td><td>1 rule: grid-template-columns</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/payment-panel.css:91</code></td><td><code>@media (min-width: 900px)</code></td><td>2 rules: gap, grid-template-columns, position, top</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/popover-menu.css:56</code></td><td><code>@media (max-width: 359px)</code></td><td>1 rule: display</td><td>point</td><td>layer over the page</td><td>stays (Q3), number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/popover-menu.css:87</code></td><td><code>@container (max-width: 59px)</code></td><td>4 rules: bottom, display, flex-basis, gap, height, left, padding, width</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/popover-menu.css:95</code></td><td><code>@media (max-width: 899px)</code></td><td>4 rules: animation, background, border, border-radius, box-shadow, content, display, flex, and more</td><td>point</td><td>layer over the page</td><td>stays (Q3), number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/proof-block.css:28</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: --proof-pad</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/proof-fields.css:27</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: padding</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/rail.css:119</code></td><td><code>@media (min-width: 900px)</code></td><td>26 rules: align-items, background, border, border-radius, bottom, box-shadow, box-sizing, clip-path, and more</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/rail.css:157</code></td><td><code>@media (min-width: 900px) and (max-height: 600px)</code></td><td>2 rules: display, min-height</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/rail.css:162</code></td><td><code>@media (max-width: 899px)</code></td><td>7 rules: background, border-radius, box-shadow, box-sizing, content, display, flex, gap, and more</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/rail.css:188</code></td><td><code>@media (min-width: 900px) and (hover: hover) and (prefers-reduced-motion: no-preference)</code></td><td>1 rule: background</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/recent-drop-card.css:75</code></td><td><code>@media (max-width: 599px)</code></td><td>4 rules: font-size, height, padding</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/recent-drops.css:24</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: gap, grid-auto-columns</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/section-head.css:36</code></td><td><code>@media (max-width: 599px)</code></td><td>3 rules: border-radius, flex-basis, font-size, height, width</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/section-head.css:41</code></td><td><code>@media (min-width: 900px)</code></td><td>4 rules: align-items, align-self, background, content, display, gap, grid-area, grid-column, and more</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/section-head.css:47</code></td><td><code>@media (min-width: 1200px)</code></td><td>3 rules: grid-area, grid-template-columns</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/signin-block.css:59</code></td><td><code>@container dialog (min-width: 760px)</code></td><td>4 rules: --signin-go-above, --signin-or-above, --signin-or-below, flex, gap, margin-bottom, margin-top</td><td>container</td><td>component</td><td>stays, threshold to rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>components/tabs.css:19</code></td><td><code>@media (min-width: 900px)</code></td><td>1 rule: --tabs-plate-pad</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/ticker.css:70</code></td><td><code>@media (max-width: 899px)</code></td><td>1 rule: --ticker-start, padding-block</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/ticker.css:71</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: --ticker-chip-inset, min-height, padding-block</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/verify-form.css:20</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: padding</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/verify-form.css:30</code></td><td><code>@media (min-width: 600px)</code></td><td>1 rule: grid-template-columns</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>components/withdraw-item.css:34</code></td><td><code>@media (min-width: 600px)</code></td><td>2 rules: --art, gap, left, padding</td><td>point</td><td>component</td><td>moves to @container on its place</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>layout.css:16</code></td><td><code>@media (min-width: 900px)</code></td><td>7 rules: --rail-logo-x, --rail-page-x, display, grid-area, grid-column, grid-row, grid-template-areas, grid-template-columns, and more</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>layout.css:26</code></td><td><code>@media (max-width: 899px)</code></td><td>3 rules: padding, padding-bottom, padding-top</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>layout.css:60</code></td><td><code>@media (min-width: 900px)</code></td><td>5 rules: margin-inline, margin-top, padding-inline, width</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>layout.css:67</code></td><td><code>@media (min-width: 1200px)</code></td><td>1 rule: --shell-gutter</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-move">moves at step 3</span></td></tr>
+<tr><td><code>layout.css:68</code></td><td><code>@media (max-width: 899px)</code></td><td>4 rules: margin-inline, margin-top</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>patterns/page-head.css:25</code></td><td><code>@media (min-width: 900px)</code></td><td>2 rules: margin-inline, margin-top</td><td>point</td><td>pattern</td><td>stays, the pattern's one query</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>screens/account.css:37</code></td><td><code>@media (max-width: 599px)</code></td><td>4 rules: display, flex-basis, gap, grid-template-columns, margin-left, padding</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/account.css:43</code></td><td><code>@media (min-width: 900px)</code></td><td>1 rule: bottom</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/account.css:69</code></td><td><code>@media (min-width: 900px)</code></td><td>2 rules: grid-area, grid-template-columns, margin-top</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/account.css:73</code></td><td><code>@media (min-width: 1200px)</code></td><td>2 rules: grid-area, grid-template-columns</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/case.css:28</code></td><td><code>@media (max-width: 759px)</code></td><td>1 rule: grid-template-columns</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/case.css:29</code></td><td><code>@media (max-width: 599px)</code></td><td>2 rules: flex-basis, font-size, gap, height, padding, width</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/case.css:75</code></td><td><code>@media (max-width: 759px)</code></td><td>9 rules: clip-path, display, gap, grid-area, grid-template-areas, grid-template-columns, height, margin, and more</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/catalogue.css:21</code></td><td><code>@media (max-width: 599px)</code></td><td>5 rules: font-size, gap, height, margin-top, min-height, padding, right, width</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/catalogue.css:36</code></td><td><code>@media (min-width: 900px)</code></td><td>1 rule: scroll-margin-top</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/catalogue.css:62</code></td><td><code>@media (max-width: 599px)</code></td><td>3 rules: padding, padding-inline, padding-left</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/fair.css:24</code></td><td><code>@media (max-width: 899px)</code></td><td>1 rule: gap, grid-template-columns</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/fair.css:25</code></td><td><code>@media (max-width: 599px)</code></td><td>4 rules: flex, font-size, gap, padding</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/fair.css:49</code></td><td><code>@media (max-width: 899px)</code></td><td>1 rule: grid-template</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/fair.css:50</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: padding</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/fair.css:64</code></td><td><code>@media (max-width: 899px)</code></td><td>1 rule: grid-template-columns</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/fair.css:65</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: padding</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/home.css:42</code></td><td><code>@container involves (max-width: 1000px)</code></td><td>2 rules: --involves-stage-h, column-gap, font-size</td><td>container</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/home.css:46</code></td><td><code>@container involves (min-width: 721px) and (max-width: 1000px)</code></td><td>2 rules: grid-template-columns, left, right, top</td><td>container</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/home.css:50</code></td><td><code>@container involves (max-width: 720px)</code></td><td>2 rules: --involves-art, --involves-stage-h, grid-template-areas, grid-template-columns, grid-template-rows, margin-top, row-gap</td><td>container</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/home.css:54</code></td><td><code>@container involves (max-width: 560px)</code></td><td>6 rules: --involves-art, --involves-pad, --involves-stage-h, align-items, align-self, bottom, display, flex-direction, and more</td><td>container</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/home.css:71</code></td><td><code>@container faq (max-width: 900px)</code></td><td>4 rules: align-items, display, flex-wrap, gap, grid-template-columns, justify-content, margin-top, max-width</td><td>container</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/home.css:77</code></td><td><code>@container faq (max-width: 600px)</code></td><td>1 rule: font-size</td><td>container</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/home.css:88</code></td><td><code>@container about (max-width: 600px)</code></td><td>3 rules: font-size, grid-template-columns, padding</td><td>container</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/responsible.css:16</code></td><td><code>@media (max-width: 599px)</code></td><td>2 rules: font-size, padding</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>screens/responsible.css:20</code></td><td><code>@media (min-width: 900px)</code></td><td>1 rule: margin-inline</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>tokens.css:646</code></td><td><code>@media (max-width: 599px)</code></td><td>1 rule: --size-drop-v4</td><td>point</td><td>token</td><td>moves: fluid, or the Feed tile's container</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>js/kit.js:25</code></td><td><code>matchMedia('(min-width: 900px)')</code></td><td>the shell's script: the rail as a column or a drawer</td><td>point</td><td>shell</td><td>stays, number from the registry</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>design/index.html:25</code></td><td><code>&lt;source media="(max-width: 599px)"&gt;</code></td><td>the event video picks its phone file</td><td>point</td><td>a screen's file</td><td>stays as the one named exception (Q4)</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+</tbody></table></div>
+  </details>
+  <h3>B. The width audit: what a wider screen gives the person</h3>
+<div class="kt-tbl"><table style="min-width:520px"><caption class="kt-note">Part B, the estimate.</caption><thead><tr>
+<th>Category</th>
+<th>Screens</th>
+<th>Nodes</th>
+</tr></thead><tbody>
+<tr><td>SAME</td><td>19</td><td><code>0.3</code>, <code>0.4</code>, <code>2.1</code>, <code>2.2</code>, <code>2.4</code>, <code>2.5</code>, <code>2.6</code>, <code>3.2</code>, <code>3.7</code>, <code>4.2</code>, <code>4.4</code>, <code>5.2</code>, <code>5.4</code>, <code>5.5</code>, <code>5.6</code>, <code>5.7</code>, <code>5.8</code>, <code>6.2</code>, <code>7.2</code></td></tr>
+<tr><td>WIDER, GRID</td><td>11</td><td><code>1.0</code>, <code>1.1</code>, <code>3.1</code>, <code>3.3</code>, <code>3.5</code>, <code>3.6</code>, <code>4.1</code>, <code>5.1</code>, <code>5.3</code>, <code>5.10</code>, <code>7.3</code></td></tr>
+<tr><td>WIDER, AIR</td><td>12</td><td><code>0.9</code>, <code>0.10</code>, <code>1.2</code>, <code>1.3</code>, <code>1.4</code>, <code>4.3</code>, <code>4.5</code>, <code>5.9</code>, <code>5.11</code>, <code>6.1</code>, <code>6.3</code>, <code>7.1</code></td></tr>
+<tr><td>NEW BEHAVIOUR</td><td>0</td><td>none, by Q1</td></tr>
+</tbody></table></div>
+  <details open>
+    <summary>Screen by screen (42 rows)</summary>
+<div class="kt-tbl"><table style="min-width:1000px"><caption class="kt-note">Part B, the width audit, one row per screen.</caption><thead><tr>
+<th>Node</th>
+<th>Screen</th>
+<th>Pages</th>
+<th>What the person does here</th>
+<th>Category</th>
+<th>Mechanism</th>
+<th>Job or barrier</th>
+<th>Why</th>
+<th>Moved or stayed</th>
+</tr></thead><tbody>
+<tr><td><code>0.3</code></td><td>System pages</td><td>7</td><td>Lands on a wrong address or a failure and takes one of two ways out</td><td>SAME</td><td>none, the message box keeps its width</td><td>n/a</td><td>One message and two routes (<code>sitemap.md</code> "Cluster 0. Global shell"); at 1440 the message measures 491px and nothing else is on the page</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>0.4</code></td><td>Cookie consent</td><td>8</td><td>Answers the consent question, or opens layer 2 and sets three switches</td><td>SAME</td><td>fluid, <code>flex-wrap</code> puts the two actions beside the text when they fit</td><td>n/a</td><td>A layer over Home; only what is inside the layer counts, and inside it is three short rows and two buttons</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>0.9</code></td><td>Legal and policy</td><td>6</td><td>Reads a document: the short version, the contents, the clauses, the version history</td><td>WIDER, AIR</td><td>container, the document held to its measure; the contents list beside it</td><td>n/a</td><td>Reading continuous text is the whole job; today a 220px contents column stands beside the document from 900 (<code>_wf.css</code>, node 0.9 block); the identity grid of six facts is the GRID part and is minor</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>0.10</code></td><td>Support and contact</td><td>10</td><td>Reads the answers, writes a message or an appeal, follows a ticket to its answer</td><td>WIDER, AIR</td><td>container on the form and the answers</td><td>n/a</td><td>Accordions, a three-field form and a ticket record; a form must not stretch to 1156px</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>1.0</code></td><td>Home</td><td>1</td><td>Decides whether this place is real, then picks a case from the featured grid</td><td>WIDER, GRID</td><td>fluid, <code>auto-fit</code> on the case tile grids and the figures row</td><td>n/a</td><td>"The featured case grid directly on the page" (<code>sitemap.md</code> "Cluster 1"); grids go 2 across at 360 and 4 at 1440 today; the closing prose is the AIR part</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>1.1</code></td><td>Home, account exists</td><td>1</td><td>The same page in the account state</td><td>WIDER, GRID</td><td>fluid, as <code>1.0</code></td><td>n/a</td><td>"A different first screen, not a different page" (<code>sitemap.md</code> "Cluster 1"); same grids</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>1.2</code></td><td>Provably fair, public, with the verifier</td><td>4</td><td>Reads what is proven and what is not, then pastes a round and recomputes it</td><td>WIDER, AIR</td><td>container, prose and the verifier form held to the measure</td><td>n/a</td><td>"Opens and explains before it asks anyone to paste a seed" (<code>sitemap.md</code> "Cluster 1"); prose and a four-field form; the two scope boxes side by side are minor</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>1.3</code></td><td>Verifier, malformed round</td><td>1</td><td>Sees which part of the round is missing and fixes it</td><td>WIDER, AIR</td><td>container, as <code>1.2</code></td><td>n/a</td><td>The node is the verifier form in an error state; the form's measure governs</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>1.4</code></td><td>Verifier, our own proof failed</td><td>1</td><td>Reads that our proof failed and takes the report route</td><td>WIDER, AIR</td><td>container, as <code>1.2</code></td><td>n/a</td><td>The node is the verifier block with a report route and a deadline; read, not arranged</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>2.1</code></td><td>Geo gate</td><td>3</td><td>Waits for the market check, reads the verdict, continues or stops</td><td>SAME</td><td>none, the dialog keeps its width (520px at 1440, measured)</td><td>n/a</td><td>A dialog with one verdict and one route; "dialog" in <code>sitemap.md</code> "Cluster 2"</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>2.2</code></td><td>Geo blocked</td><td>2</td><td>Reads why this market is not served</td><td>SAME</td><td>none, as <code>2.1</code></td><td>n/a</td><td>A dead end by design with its legal ground; a few lines in the same dialog</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>2.4</code></td><td>Sign in with Steam</td><td>5</td><td>Ticks the two declarations and signs in with Steam</td><td>SAME</td><td>none for the form; the art panel beside it, if kept, is the dialog's own <code>@container</code></td><td>n/a</td><td>A consent gate and four buttons; at 1440 the dialog widens to 700px only to add an image panel, which no job asks for (see section 4)</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>2.5</code></td><td>Steam refused</td><td>1</td><td>Reads a readable failure and tries again</td><td>SAME</td><td>none</td><td>n/a</td><td>One message, route back into <code>2.4</code> (<code>sitemap.md</code> "Cluster 2", <code>B5</code>)</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>2.6</code></td><td>Steam unavailable</td><td>1</td><td>Reads that Steam is down and keeps reading the product</td><td>SAME</td><td>none</td><td>n/a</td><td>One message, route into <code>3.3</code></td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>3.1</code></td><td>Case catalogue</td><td>6</td><td>Browses sections of case tiles, filters, picks one</td><td>WIDER, GRID</td><td>fluid, <code>auto-fit</code> on the tile grid; the filter drawer stays a drawer</td><td>n/a</td><td>Cards in columns is the screen (<code>flows.md</code> "Flow 1a"); 2 across at 360, 4 at 1440 today</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>3.2</code></td><td>Catalogue, nothing matches</td><td>1</td><td>Learns nothing matches and which facet to relax</td><td>SAME</td><td>none</td><td>n/a</td><td>The node is the empty message with its route out (<code>flows.md</code> "Flow 1a", "States"); the grid it replaces is gone</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>3.3</code></td><td>Case screen, phase 1 choosing</td><td>6</td><td>Reads chance, value, RTP and EV for every item and presses open</td><td>WIDER, GRID</td><td>fluid, <code>auto-fit</code> on the item grid, best drops and the figures; the tier table in its own container</td><td>n/a</td><td>Nine item cards, six best drops and four figures read across; item grid 4 across at 1440 today; the stage stays one capped block</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>3.5</code></td><td>Case screen, phase 2, the open</td><td>3</td><td>Watches the reveal land on the settled roll, 1, 2 or 5 reels</td><td>WIDER, GRID</td><td>fluid, the reel is a strip of cells that shows more of the run as it widens; the stage frame is capped</td><td>n/a</td><td>The reel is a one-row grid of item cells; width shows more of the run, it does not change what the reveal does (see section 4)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>3.6</code></td><td>Case screen, phase 3, the outcome</td><td>3</td><td>Reads what was won and its value, then opens again, sells or sends</td><td>WIDER, GRID</td><td>container, one row of N won cards (N is 1, 2 or 5) and each card adapts by <code>@container</code></td><td>n/a</td><td>The row holds 5 cards at 360 and at 1440 alike (measured); width goes into each card, not into more columns (see section 4)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>3.7</code></td><td>Interrupted reveal</td><td>1</td><td>Finds the settled result waiting and acts on it</td><td>SAME</td><td>none</td><td>n/a</td><td>One result card, its value line and three actions; nothing to arrange</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>4.1</code></td><td>Deposit</td><td>7</td><td>Picks a method from 35 tiles or picks skins, enters an amount, reads the receipt and pays</td><td>WIDER, GRID</td><td>fluid, <code>auto-fit</code> on the method grid and the skin grid; container on the amount form; the receipt dock's placement by <code>@container</code></td><td>n/a</td><td>27 plus 8 method tiles go 2 across at 360 and 6 to 8 at 1440 today; the amount form with its receipt beside it from 900 is the AIR part</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>4.2</code></td><td>Deposit limit reached this period</td><td>1</td><td>Reads that deposits stop and what still works</td><td>SAME</td><td>none</td><td>n/a</td><td>A stop with what still works (<code>sitemap.md</code> "Cluster 4"), two short blocks</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>4.3</code></td><td>Limit raise pending</td><td>1</td><td>Reads that the old limit holds, and can still deposit inside it</td><td>WIDER, AIR</td><td>container on the form, as the amount step of <code>4.1</code></td><td>n/a</td><td>The node is the amount form with a notice above it; the form governs</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>4.4</code></td><td>Crediting, with a named timer</td><td>1</td><td>Waits on a named state with its timer</td><td>SAME</td><td>none</td><td>n/a</td><td>One status and one receipt, <code>C3</code></td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>4.5</code></td><td>Payment declined</td><td>1</td><td>Reads the decline and tries again with the ceiling preserved</td><td>WIDER, AIR</td><td>container on the form, as <code>4.3</code></td><td>n/a</td><td>The amount form again, with the decline above it</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>5.1</code></td><td>Account and inventory</td><td>3</td><td>Sees what they hold, selects items, sends, sells or cashes out</td><td>WIDER, GRID</td><td>fluid, <code>auto-fit</code> on the inventory grid; the cash out layer keeps its dialog width</td><td>n/a</td><td>Item cards are the screen; one column at 360, 5 across at 1440 today; the cash out layer inside it is SAME</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>5.2</code></td><td>Inventory empty</td><td>1</td><td>Reads that nothing is held yet and goes back to the catalogue</td><td>SAME</td><td>none</td><td>n/a</td><td>One empty message with its route, <code>sitemap.md</code> "Cluster 5"</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>5.3</code></td><td>Withdrawal, with the public clock</td><td>3</td><td>Picks a copy on sale, reads the settlement, sends to Steam, follows the clock</td><td>WIDER, GRID</td><td>fluid, the strip of copies on sale shows more copies as it widens; the settlement table in its own container</td><td>n/a</td><td>"A strip whose whole job is to be compared across" (<code>_wf.css</code>, withdrawal block, <code>D-111</code>), which took the whole width for that reason; the settlement and clock are the AIR part</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>5.4</code></td><td>Not eligible, limit stated</td><td>1</td><td>Reads which limit stops this withdrawal</td><td>SAME</td><td>none</td><td>n/a</td><td>One refusal with its limit, <code>G5</code></td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>5.5</code></td><td>Steam degraded</td><td>1</td><td>Reads the live banner and where the withdrawal is now</td><td>SAME</td><td>none</td><td>n/a</td><td>A status record with a banner; the clock reads the same at every width</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>5.6</code></td><td>Account restricted, notice and appeal</td><td>1</td><td>Reads the ground and goes to appeal</td><td>SAME</td><td>none</td><td>n/a</td><td>A notice, the frozen balance and one route into <code>0.10</code></td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>5.7</code></td><td>Restriction upheld</td><td>1</td><td>Reads that the restriction stands, with its ground</td><td>SAME</td><td>none</td><td>n/a</td><td>A dead end by design with its record, two short blocks</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>5.8</code></td><td>Trade offer expired</td><td>1</td><td>Reads why the figure changed and resends from the same record</td><td>SAME</td><td>none; the settlement table in its own container</td><td>n/a</td><td>A record with one decision; the table is a table, not a reason for the screen to change</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>5.9</code></td><td>History</td><td>16</td><td>Reads every roll with its hash and checks rolls against <code>1.2</code>, one route per row; reads the other ledgers</td><td>WIDER, AIR</td><td>container, the ledger held to its column; its rows widen into columns from the shell's point, the order kept and no column dropped</td><td>n/a</td><td>The node decided its desktop at 03b (<code>ia/docs/pages/history.md</code>, "Desktop from 900"); a proof beside the list would be an IA change, and Related Job 3 is secondary for The Opener (Q1)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>5.10</code></td><td>Profile</td><td>3</td><td>Reads the daily case status, the messages, the public profile entry</td><td>WIDER, GRID</td><td>fluid, the three panels go into columns by <code>auto-fit</code></td><td>n/a</td><td>Three independent panels; 1 column at 360, 2 at 1440 today; each panel's own text is held by the panel</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>5.11</code></td><td>Settings</td><td>4</td><td>Sets the trade URL and the switches</td><td>WIDER, AIR</td><td>container on every form group; the groups may sit in two columns as a consequence</td><td>n/a</td><td>A form must not stretch; the trade URL field is the precondition of the exit (<code>sitemap.md</code> "Cluster 5")</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>6.1</code></td><td>Responsible play</td><td>2</td><td>Reads what the tools do and sets a limit</td><td>WIDER, AIR</td><td>container on the prose and the four limit rows</td><td>n/a</td><td>Text plus four label and control rows; at 1440 the page already holds to a column of about 720px</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>6.2</code></td><td>Self exclusion confirmation</td><td>1</td><td>Confirms with the period stated</td><td>SAME</td><td>none, the dialog keeps its width (520px at 1440)</td><td>n/a</td><td>"The one choice on this screen a person cannot undo on impulse" (<code>sitemap.md</code> "Cluster 6"); a confirmation is the pack's own example of SAME</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>6.3</code></td><td>Boundary in force</td><td>2</td><td>Reads what is in force and what still works</td><td>WIDER, AIR</td><td>container, as <code>6.1</code></td><td>n/a</td><td>The <code>6.1</code> page with the boundary block on top; "holds without being a thing to engage with" (<code>sitemap.md</code> "Cluster 6"), so width must add nothing to it</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>7.1</code></td><td>Public result</td><td>5</td><td>A stranger reads one result and its round proof, and can recompute it</td><td>WIDER, AIR</td><td>container on the record; the art band capped (<code>_wf.css</code>, result block)</td><td>n/a</td><td>One object and its proof record; at width a 64 character hash sits on one line instead of wrapping, which is the only gain</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>7.2</code></td><td>Result gone or private</td><td>1</td><td>Reads that the result is not available and goes to <code>1.2</code></td><td>SAME</td><td>none</td><td>n/a</td><td>One message and its route</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>7.3</code></td><td>Public profile</td><td>5</td><td>A stranger reads the shelf of what one account has won</td><td>WIDER, GRID</td><td>fluid, <code>auto-fit</code> on the shelf</td><td>n/a</td><td>"The shelf of <code>0.6</code> cards" (<code>sitemap.md</code> "Cluster 7"); 2 across at 360, 4 at 1440 today</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+</tbody></table></div>
+  </details>
+  <h3>C. The component registry: who carries width</h3>
+<div class="kt-tbl"><table style="min-width:640px"><caption class="kt-note">Part C, the estimate.</caption><thead><tr>
+<th>Level</th>
+<th>In the registry</th>
+<th>Adapts</th>
+<th>Fluid</th>
+<th>Container</th>
+<th>Point</th>
+<th>Not adapting, with a reason</th>
+</tr></thead><tbody>
+<tr><td>level 1</td><td>27</td><td>10</td><td>4</td><td>5</td><td>1</td><td>17</td></tr>
+<tr><td>level 2</td><td>22</td><td>19</td><td>2</td><td>16</td><td>1</td><td>3</td></tr>
+<tr><td>level 3</td><td>23</td><td>21</td><td>2</td><td>15</td><td>4</td><td>2</td></tr>
+<tr><td>pattern</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td><b>all</b></td><td><b>73</b></td><td><b>51</b></td><td><b>8</b></td><td><b>37</b></td><td><b>6</b></td><td><b>22</b></td></tr>
+</tbody></table></div>
+  <details open>
+    <summary>The registry (73 rows)</summary>
+<div class="kt-tbl"><table style="min-width:900px"><caption class="kt-note">Part C, the component registry.</caption><thead><tr>
+<th>Level</th>
+<th>Component</th>
+<th>Screens</th>
+<th>Widest category</th>
+<th>Verdict</th>
+<th>Why, and what it does today</th>
+<th>Moved or stayed</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>Avatar</td><td>42</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>its size is a variant the placer picks (S, M, L, XL); nothing switches on width</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Badge</td><td>42</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>a chip of fixed size on its host</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Button</td><td>42</td><td>WIDER, GRID</td><td>CONTAINER</td><td>4 @media 599 today (height, stacked form, the label folded to its glyph, start alignment): read the placer's container</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>1</td><td>Checkbox</td><td>10</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>a control of fixed size</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Disclosure</td><td>42</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>takes its parent's width; nothing switches</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Favourite toggle</td><td>12</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>a control of fixed size</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Figure</td><td>42</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>size variants are set by the placer (rename row 28)</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Icon</td><td>42</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>a glyph of fixed size</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Key-value line</td><td>15</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>a flex line that takes its parent's width</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Logo</td><td>42</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>one form at every width</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Media slot</td><td>19</td><td>WIDER, GRID</td><td>FLUID</td><td>aspect-ratio and percentages: the picture follows its slot</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Note line</td><td>33</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>text that takes its parent's width</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Prose</td><td>13</td><td>WIDER, GRID</td><td>CONTAINER</td><td>the measure: continuous text held to --size-measure (68ch) on every AIR screen</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Radio</td><td>4</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>a control of fixed size</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Range</td><td>2</td><td>WIDER, GRID</td><td>FLUID</td><td>the track fills its field</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Segmented control</td><td>3</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>options keep their size; the bar is placed by its host</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Status steps</td><td>6</td><td>WIDER, GRID</td><td>FLUID</td><td>the steps share the width</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Switch</td><td>1</td><td>WIDER, AIR</td><td>NOT ADAPTING</td><td>a control of fixed size</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Tabs</td><td>6</td><td>WIDER, GRID</td><td>CONTAINER</td><td>1 @media 900 today (the plate's padding)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>1</td><td>Text area</td><td>5</td><td>WIDER, AIR</td><td>NOT ADAPTING</td><td>fills its Field</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Text field</td><td>12</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>fills its Field</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Text link</td><td>42</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>inline text</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Rare mark</td><td>8</td><td>WIDER, GRID</td><td>FLUID</td><td>percentages of the card it marks</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>Breadcrumb</td><td>24</td><td>WIDER, GRID</td><td>CONTAINER</td><td>1 @media 899 today (folds to one back link, smaller type)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>1</td><td>Hero</td><td>3</td><td>WIDER, GRID</td><td>CONTAINER</td><td>1 @media 900 today (lays the line in a row)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>1</td><td>Popover menu</td><td>42</td><td>WIDER, GRID</td><td>POINT</td><td>layer: @media 899 turns it into a sheet over the screen, @media 359 folds a part; it is drawn over the page, so it measures the viewport</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>1</td><td>File picker</td><td>1</td><td>WIDER, AIR</td><td>NOT ADAPTING</td><td>no css yet (backlog row 1)</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>2</td><td>Amount field</td><td>3</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>fills its form</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>2</td><td>Case tile</td><td>4</td><td>WIDER, GRID</td><td>FLUID</td><td>sized by its grid</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>2</td><td>Category bar</td><td>2</td><td>WIDER, GRID</td><td>CONTAINER</td><td>4 @media today (the word folds under 1200, padding from 600, sticky offset from 900)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>2</td><td>Chosen method</td><td>3</td><td>WIDER, GRID</td><td>CONTAINER</td><td>1 @media 599 today (mark and type)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>2</td><td>Copyable value</td><td>8</td><td>WIDER, GRID</td><td>CONTAINER</td><td>1 @media 600 today (two columns)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>2</td><td>Daily ladder</td><td>4</td><td>WIDER, GRID</td><td>CONTAINER</td><td>12 @container already, on 10 px thresholds</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>2</td><td>Drop card</td><td>8</td><td>WIDER, GRID</td><td>CONTAINER</td><td>1 @container already, plus one large @media 599 block to move in</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>2</td><td>Empty state</td><td>7</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>a message centred in its place</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>2</td><td>Event banner</td><td>3</td><td>WIDER, GRID</td><td>CONTAINER</td><td>5 @media today, and the art direction of its video on Home</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>2</td><td>Feed tile</td><td>37</td><td>WIDER, GRID</td><td>CONTAINER</td><td>3 @media 599 today (the phone tile at half height, founder 4 Nov 2026)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>2</td><td>Filter chip</td><td>2</td><td>WIDER, GRID</td><td>CONTAINER</td><td>1 @media 599 today (height, width)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>2</td><td>Item card</td><td>3</td><td>WIDER, GRID</td><td>FLUID</td><td>sized by its grid</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>2</td><td>Mode card</td><td>3</td><td>WIDER, GRID</td><td>CONTAINER</td><td>2 @container already</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>2</td><td>Outcome card</td><td>2</td><td>WIDER, GRID</td><td>CONTAINER</td><td>1 @media 599 today; on 3.6 the width goes into this card</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>2</td><td>Account menu</td><td>35</td><td>WIDER, GRID</td><td>POINT</td><td>layer of the header: @media 899 turns it into a sheet</td><td><span class="kt-tag rs-move">moves at step 3</span></td></tr>
+<tr><td>2</td><td>Recent drop card</td><td>8</td><td>WIDER, GRID</td><td>CONTAINER</td><td>1 @media 599 today (type, height)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>2</td><td>Section head</td><td>29</td><td>WIDER, GRID</td><td>CONTAINER</td><td>3 @media today (599, 900, 1200)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>2</td><td>Withdraw item</td><td>5</td><td>WIDER, GRID</td><td>CONTAINER</td><td>1 @media 600 today</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>2</td><td>Money strip</td><td>16</td><td>WIDER, GRID</td><td>CONTAINER</td><td>9 @container already</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>2</td><td>Payment record</td><td>5</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>a record that takes its parent's width</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>2</td><td>Field</td><td>14</td><td>WIDER, GRID</td><td>CONTAINER</td><td>1 @container already (the roomy row inside a Dialog)</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>2</td><td>Account head</td><td>6</td><td>WIDER, GRID</td><td>CONTAINER</td><td>7 @media today (600, 900, 1200, 599, 899, 1199)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>3</td><td>Bottom bar</td><td>42</td><td>WIDER, GRID</td><td>POINT</td><td>shell: shown under 900, gone from 900</td><td><span class="kt-tag rs-move">moves at step 3</span></td></tr>
+<tr><td>3</td><td>Case grid</td><td>1</td><td>WIDER, GRID</td><td>CONTAINER</td><td>4 @container steps of flex-basis today, kept: the counts are founder decisions, five on Home (D-198), four on the shelf (D-246), which auto-fit cannot hold (Q2 corrected at step 2)</td><td><span class="kt-tag">stays</span></td></tr>
+<tr><td>3</td><td>Case stage</td><td>8</td><td>WIDER, GRID</td><td>CONTAINER</td><td>9 @media and 2 @container today; the reveal, so 360 must not move a pixel</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>3</td><td>Commit block</td><td>8</td><td>WIDER, GRID</td><td>CONTAINER</td><td>6 @media today</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>3</td><td>Data table</td><td>12</td><td>WIDER, GRID</td><td>CONTAINER</td><td>2 @media 599 today (rows become cards)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>3</td><td>Footer</td><td>42</td><td>WIDER, GRID</td><td>CONTAINER</td><td>4 @container already, plus 1 @media 899 to move in</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>3</td><td>Header</td><td>42</td><td>WIDER, GRID</td><td>POINT</td><td>shell: 2 @media today (899, 599)</td><td><span class="kt-tag rs-move">moves at step 3</span></td></tr>
+<tr><td>3</td><td>Item grid</td><td>3</td><td>WIDER, GRID</td><td>FLUID</td><td>1 @media 600 today (columns); becomes auto-fit</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>3</td><td>Mode row</td><td>3</td><td>WIDER, GRID</td><td>CONTAINER</td><td>3 @container already, plus 1 @media 900</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>3</td><td>Rail</td><td>42</td><td>WIDER, GRID</td><td>POINT</td><td>shell: 3 @media today (900, 899, and a short window)</td><td><span class="kt-tag rs-move">moves at step 3</span></td></tr>
+<tr><td>3</td><td>Recent drops</td><td>8</td><td>WIDER, GRID</td><td>FLUID</td><td>1 @media 599 today (the strip's column size)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>3</td><td>Status notice</td><td>14</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>a notice that takes its parent's width</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>3</td><td>Ticker</td><td>37</td><td>WIDER, GRID</td><td>CONTAINER</td><td>2 @media today (899, 599): it sits at the top of the main column</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>3</td><td>How this case works</td><td>13</td><td>WIDER, GRID</td><td>CONTAINER</td><td>2 @media today (899, 599)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>3</td><td>Proof fields</td><td>4</td><td>WIDER, AIR</td><td>CONTAINER</td><td>1 @media 599 today (padding)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>3</td><td>Deposit dock</td><td>3</td><td>WIDER, GRID</td><td>NOT ADAPTING</td><td>placed by the Payment panel; nothing of its own switches</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>3</td><td>Limits panel</td><td>3</td><td>WIDER, AIR</td><td>CONTAINER</td><td>3 @media today (600, 599)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>3</td><td>Verify form</td><td>3</td><td>WIDER, AIR</td><td>CONTAINER</td><td>2 @media today (599, 600)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>3</td><td>Proof block</td><td>4</td><td>WIDER, AIR</td><td>CONTAINER</td><td>1 @media 599 today (padding)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>3</td><td>Case head</td><td>8</td><td>WIDER, GRID</td><td>CONTAINER</td><td>4 @media today (899, 1200, 599)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>3</td><td>Sign-in block</td><td>3</td><td>SAME</td><td>CONTAINER</td><td>1 @container already (inside the Dialog)</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>3</td><td>Payment panel</td><td>3</td><td>WIDER, GRID</td><td>CONTAINER</td><td>3 @media today (599, 600, 900: the receipt beside the form from 900)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td>3</td><td>Dialog</td><td>6</td><td>WIDER, GRID</td><td>POINT</td><td>layer: 4 @media today (599 a sheet, 600 radius, 600 to 807 width) plus 1 @container for its content</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td>pattern</td><td>Page head</td><td>13</td><td>WIDER, GRID</td><td>CONTAINER</td><td>one query, 1 @media 900 today (margin): the pattern adapts in its own file</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+</tbody></table></div>
+  </details>
+</section>
+
+<script>
+(function () {
+  var root = document.documentElement, cs = getComputedStyle(root);
+  document.querySelectorAll('[data-v]').forEach(function (b) { b.textContent = cs.getPropertyValue(b.getAttribute('data-v')).trim(); });
+  function px(el) { return parseFloat(getComputedStyle(el).fontSize); }
+  function r1(n) { return Math.round(n * 10) / 10; }
+  // the frames: each reports its own width, the grid its column count, measured and never set
+  var grid = document.getElementById('rs-grid'), colsOut = document.getElementById('rs-cols');
+  function cols() { return getComputedStyle(grid).gridTemplateColumns.split(' ').filter(function (t) { return parseFloat(t) > 0; }).length; }
+  var ro = new ResizeObserver(function (es) {
+    es.forEach(function (e) {
+      var f = e.target, out = f.parentNode.querySelector('[data-out]');
+      if (f.nextElementSibling && f.nextElementSibling.querySelector('[data-out]')) out = f.nextElementSibling.querySelector('[data-out]');
+      if (out) out.textContent = Math.round(f.getBoundingClientRect().width) + 'px';
+    });
+    colsOut.textContent = cols();
+  });
+  document.querySelectorAll('[data-w]').forEach(function (f) { ro.observe(f); });
+  // the fluid titles: their size now, and where they stand between the two ends
+  function type() {
+    document.querySelectorAll('[data-px-of]').forEach(function (b) { var t = document.getElementById(b.getAttribute('data-px-of')); b.textContent = r1(px(t)) + 'px'; });
+    document.querySelectorAll('[data-fill]').forEach(function (u) {
+      var t = document.getElementById(u.getAttribute('data-fill')), lo = +u.getAttribute('data-lo'), hi = +u.getAttribute('data-hi'), base = px(root) / 16;
+      u.style.width = Math.max(0, Math.min(100, (px(t) / base - lo) / (hi - lo) * 100)) + '%';
+    });
+  }
+  type(); addEventListener('resize', type);
+  // the shared scale, read from tokens.css on this page
+  var SCALE = [['--size-micro', 'a rail row\'s mark', 'Not launched yet'], ['--size-badge-text', 'a badge\'s word', 'Sign in'], ['--size-unit', 'a unit, a caption', 'Balance'], ['--size-chip', 'a chip, a tab', 'Check a round'],
+    ['--size-xs', 'meta, a note', 'Tested RTP'], ['--size-label', 'a row\'s label', 'Best drops'], ['--size-s', 'the page\'s own size', 'Withdrawals go to Steam'], ['--size-text', 'prose', 'Nothing you chose is lost'],
+    ['--size-lead', 'a page head\'s lead', 'Commission free'], ['--size-m', 'a small heading', 'What is in this case'], ['--size-title', 'a section heading', 'Ways to play'], ['--size-l', 'a panel\'s heading', 'Before you spend'],
+    ['--size-head-l', 'a prose section\'s heading', 'How this case works'], ['--size-stat', 'a published figure', '1 250'], ['--size-xl', 'the screen title', 'Published']];
+  var probe = document.createElement('span'); probe.style.cssText = 'position:absolute;visibility:hidden'; document.body.appendChild(probe);
+  document.getElementById('rs-scale').innerHTML = SCALE.map(function (s) {
+    probe.style.fontSize = 'var(' + s[0] + ')';
+    return '<tr><td><code>' + s[0] + '</code><div class="kt-note">' + s[1] + '</div></td><td class="n">' + cs.getPropertyValue(s[0]).trim() + '</td><td class="n"><b>' + r1(px(probe)) + 'px</b></td><td><span style="font-size:var(' + s[0] + ');font-weight:900;line-height:1.2;color:var(--text-hi);text-transform:uppercase">' + s[2] + '</span></td></tr>';
+  }).join('');
+  probe.remove();
+})();
+</script>
+
+</div></main>
+</body>
+</html>

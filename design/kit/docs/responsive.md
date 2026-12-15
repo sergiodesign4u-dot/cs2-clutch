@@ -1,6 +1,6 @@
 # Responsive: what already adapts, what each screen does with width, who carries it
 
-Stage 10 of the pipeline. This file is the stage's source of truth for width. Step 1 wrote parts A, B and C on 15 December 2026, by `D-287`. Steps 2 to 4 add four more parts: the ladder of the three ways, the registry of points with the reason for each, the registry of container thresholds, and the shell decision, with what moved and from where.
+Stage 10 of the pipeline. This file is the stage's source of truth for width. Step 1 wrote parts A, B and C on 15 December 2026, by `D-287`. Step 2 added the ladder of the three ways and the registry of points (`D-288`); steps 3 and 4 add the shell decision, the registry of container thresholds and what moved, and from where.
 
 **Who reads it.**
 - Step 2 derives the points from part A's list.
@@ -8,7 +8,7 @@ Stage 10 of the pipeline. This file is the stage's source of truth for width. St
 - At stage 12 an agent reads its own screen's row in part B, so it does not decide width for itself.
 - At stage 13 the developer reads the decisions here and does not have to guess them.
 
-**Where it is seen.** On `design/kit/responsive.html`, the Responsive child of the Design System group, built at step 2. Until then the file is shown only by the review page of step 1, which stays out of the repository, as the pack's step 1 requires.
+**Where it is seen.** On `design/kit/responsive.html`, the Responsive child of the Design System group, built at step 2: section "Census and audit" carries parts A, B and C, and the sections above it carry the ladder, the points and the rest.
 
 **The rule it serves.** One layout that breathes, with at most two named changes of behaviour; there is no mobile, tablet or desktop version. The order is fluid first, then a container, and a breakpoint only when the fluid way cannot work. A component measures its place (`@container`); a screen's file holds no width query (stage pack `10 - Responsive.md`, "Принципи етапу").
 
@@ -23,9 +23,61 @@ The founder, 15 December 2026, to the review page of step 1: "все как ре
 
   The product has no NEW BEHAVIOUR screen, so step 5 runs in its short form.
 - **Q2. Four across stays the maximum of a case grid,** held by `--grid-col-min` and the page container, not by a column count. The grey caps case grids at four columns on every wide screen (`wireframes/_wf.css`, round 14: "each section holds four"). Step 2 sets the numbers.
+  **Corrected at step 2, for the founder (`D-288`).** Measured on the coloured screens with the pipeline panel closed, a minimum cannot hold a maximum. An `auto-fit` grid on `--grid-col-min` (176px) counts 2 at 360 and 6 at 1258, and the grey's "four" was never the product's only count: Home's Featured cases stands five a row by `D-198`, the catalogue's shelf four and never three over one by `D-246`. Both are chosen counts that `auto-fit` would break. So the Case grid keeps them as its own `@container` steps, the second way of the ladder, and `--grid-col-min` serves the Item grid and any grid with no chosen count. Rejected: a cap `minmax(max(var(--grid-col-min), (100% - 3 * gap) / 4), 1fr)`, which holds four but breaks Home's five and gives three over one on the shelf.
 - **Q3. A layer over the page is a third legal home for `@media`, beside the shell.** The Dialog, the Popover menu and the Account menu turn into a sheet over the screen on a phone. They have no place to measure, so they measure the viewport. What a layer holds still adapts by `@container`, as the Field and the Sign-in block already do.
 - **Q4. The event video on Home keeps `<source media>` as the one named exception** in a screen's file. It chooses which file downloads, and CSS cannot. Its number is read from the registry, and the step 6 grep allows it by name.
 - **Q5. `design/system/screens/*.css` counts as a screen's file.** Its 18 `@media` and 7 `@container` move at step 4 into each block's own `@container`, declared by the screen's layout.
+
+## The ladder of the three ways
+
+Read top down, and take the first way that works (stage pack, "Три способи адаптації: де межа"):
+
+| Way | The question | The means | How many in the product | When |
+|---|---|---|---|---|
+| Fluid | will the content stretch by itself? | `clamp()`, `%`, `minmax()` with `auto-fit`, `flex-wrap`, `aspect-ratio` | no limit | by default, always first |
+| Container | is the line too long? | `max-width` with `margin-inline: auto`, the measure in `ch`; a component's `@container` on its place | one page container, one measure | text, forms, any continuous prose; a component that changes form in a narrow place |
+| Point | does the behaviour change? | `@media`, in the shell and in a layer over the page only (Q3) | two | when the fluid way cannot work, with the audit row that says why |
+
+A component measures its place, the shell and a layer measure the viewport. Whoever places a component declares the `container-type`, not the component itself (the pack's principle; today 10 components declare their own, which step 4 sorts out).
+
+## The registry of points
+
+Written into `design/system/tokens.css`, block "Width", at step 2 (`D-288`). `@media` cannot read `var()`: it is computed before the cascade of variables, so the query carries the same number as a literal. The token is the registry, the query its use; they are not two sources of truth. Step 6 checks by grep that every `@media` in `design/system/` gives exactly these two numbers.
+
+| Point | rem | px | What changes there | Where it comes from |
+|---|---|---|---|---|
+| `--bp-layer-float` | 37.5rem | 600 | a layer (the Dialog) stops being a sheet from the bottom edge and floats with its radius and shadow | part A: 61 of the 120 width conditions stand at 600; part B: the layer screens 2.1, 2.2, 2.4, 6.2 and the layers of 4.1 and 5.1 |
+| `--bp-shell-wide` | 56.25rem | 900 | the rail stands as a column beside the page instead of a drawer, the bottom bar goes, the header's menus (Account menu, Popover menu) stop being sheets | part A: 45 conditions, the shell switching here already; the shell of every screen, `ia/docs/pages/navigation.md` |
+
+**Not taken.**
+- **1200.** It moves 9 conditions today. The shell's gutter (32 to 56px) turns fluid at step 3, and the components' 1200 turn into `@container` at step 4.
+- **760, 808, 1100 and 360.** These are strays, one or two conditions each: the case screen's blocks, the Dialog's width, the Event banner and the Popover menu. They become container or fluid at step 4.
+
+A third point would be a founder decision named out loud, not a side effect.
+
+**Other values of width, also in `tokens.css`:**
+- `--container-page: 97.5rem` (1560px): the widest product column, read by `layout.css` as `--shell-column`.
+- `--size-measure: 68ch`: the measure of prose, the pack's `--container-text`. It was already read by 17 blocks before this stage.
+- `--grid-gap: var(--space-4)` and `--grid-col-min: 11rem`: a grid counts its own columns by `repeat(auto-fit, minmax(var(--grid-col-min), 1fr))`, and the column count is never a token. The Item grid reads `--grid-col-min` today.
+- **Fluid type.** The shared scale is in rem since step 2, the same at 16px. Two fluid steps are added and read from step 4:
+  - `--size-page-title`: 26px at 360 to 40px from 900;
+  - `--size-block-title`: 20px at 360 to 26px from 900.
+
+  The low end is the 360 size, so a phone does not move. The middle term has a rem addend, so zoom still scales it. font-size never switches at a point.
+
+None of these values has a theme pair: width is geometry, not colour.
+
+## The shell
+
+Written at step 3: the form of the shell at width, derived from the navigation model of `ia/docs/pages/navigation.md`.
+
+## Container thresholds
+
+Written at step 4: every `@container` of the system with its threshold in rem and the reason for it. Part A lists the 22 thresholds of today.
+
+## What moved, and from where
+
+Written at steps 3 and 4.
 
 ## A. The census: what adapts today, and by what
 
@@ -361,9 +413,9 @@ The audit is per screen and adaptation lives in the component, so this list cann
 |---|---|---|---|---|---|---|
 | level 1 | 27 | 10 | 4 | 5 | 1 | 17 |
 | level 2 | 22 | 19 | 2 | 16 | 1 | 3 |
-| level 3 | 23 | 21 | 3 | 14 | 4 | 2 |
+| level 3 | 23 | 21 | 2 | 15 | 4 | 2 |
 | pattern | 1 | 1 | 0 | 1 | 0 | 0 |
-| **all** | **73** | **51** | **9** | **36** | **6** | **22** |
+| **all** | **73** | **51** | **8** | **37** | **6** | **22** |
 
 ### The registry
 
@@ -419,7 +471,7 @@ The audit is per screen and adaptation lives in the component, so this list cann
 | 2 | Field | 14 | WIDER, GRID | CONTAINER | 1 @container already (the roomy row inside a Dialog) |
 | 2 | Account head | 6 | WIDER, GRID | CONTAINER | 7 @media today (600, 900, 1200, 599, 899, 1199) |
 | 3 | Bottom bar | 42 | WIDER, GRID | POINT | shell: shown under 900, gone from 900 |
-| 3 | Case grid | 1 | WIDER, GRID | FLUID | 4 @container steps of flex-basis today; becomes auto-fit on --grid-col-min (question Q2) |
+| 3 | Case grid | 1 | WIDER, GRID | CONTAINER | 4 @container steps of flex-basis today, kept: the counts are founder decisions, five on Home (D-198), four on the shelf (D-246), which auto-fit cannot hold (Q2 corrected at step 2) |
 | 3 | Case stage | 8 | WIDER, GRID | CONTAINER | 9 @media and 2 @container today; the reveal, so 360 must not move a pixel |
 | 3 | Commit block | 8 | WIDER, GRID | CONTAINER | 6 @media today |
 | 3 | Data table | 12 | WIDER, GRID | CONTAINER | 2 @media 599 today (rows become cards) |
