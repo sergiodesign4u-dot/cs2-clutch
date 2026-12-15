@@ -14,4 +14,4 @@
 .chip { display: inline-flex; align-items: center; gap: var(--space-1); max-width: 100%; min-height: var(--size-button-s); box-sizing: border-box; padding-left: var(--space-3); border-radius: var(--radius-card); background: var(--bg-tile-veil); box-shadow: var(--line-edge); color: var(--text-hi); font-size: var(--size-chip); font-weight: 700; line-height: 1.2; }
 .chip__t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chip > .chip__x { flex: none; width: var(--size-button-s); min-height: var(--size-button-s); background: none; color: var(--text-body); } /* the chip's own cross, a close button at the chip's height; named .chip__x at stage 07 step 6 */
-@media (max-width: 599px) { .chip--tap { min-height: var(--size-tap); } .chip--tap > .chip__x { width: var(--size-tap); min-height: var(--size-tap); } } /* a chip and its cross at the 44px floor on a phone, the catalogue's filters in force (D-246); declared at stage 07 step 6 */
+/* the 44px floor on a phone is set by its holder at the point: layout.css, stage 10 step 4 round 2 (D-291) */

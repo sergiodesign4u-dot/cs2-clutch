@@ -661,7 +661,7 @@
 }
 
 /* the live drop tile on a phone, founder of 4 Nov 2026: "лайв фид в раза два меньше по высоте"; D-209; from design/v4/theme.css */
-@media (max-width: 599px) {
+@media (width < 37.5rem) {
   :root { --size-drop-v4: 86px; }
 }
 

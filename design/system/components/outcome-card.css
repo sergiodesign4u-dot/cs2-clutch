@@ -96,7 +96,7 @@
 .outcome--batch .outcome__v .fig__v { gap: var(--space-1-5); font-size: var(--outcome-name); }
 .outcome--batch .outcome__v .icon--coin { font-size: var(--size-text); }
 .outcome--batch .outcome__x { min-width: var(--outcome-x-tab-s); padding: calc(var(--space-1) + var(--size-hairline)) var(--space-4-25) var(--space-1); font-size: var(--size-xs); }
-@media (max-width: 599px) {
+@container stage-row (width < 36.25rem) {
   .outcome:not(.outcome--batch) .outcome__art { justify-self: center; width: var(--outcome-art-s); }
   .outcome--batch .outcome__card { height: var(--outcome-batch-h-s); padding: var(--space-3) var(--space-2) calc(var(--outcome-foot) - var(--space-3)); }
   .outcome--batch .outcome__odds { display: none; }

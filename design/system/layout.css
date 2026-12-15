@@ -10,11 +10,11 @@
    page from the header's top, the live drops under the header, the screen's slot, the footer; as Home v4 lays them out (kit.css part 2, the
    grey screen body, and v4 theme.css). design/kit/shell.html carries it as markup; a screen copy keeps body.page and .shell and fills #screen.
    The page keeps clear of the design pipeline's own panel by --nav-w (_nav.css), 0 where that panel is absent. */
-.shell { min-height: 100vh; }
-.shell__main { min-width: 0; padding: var(--space-6) var(--space-3) var(--space-6) var(--space-2); }
+.shell { --shell-sticky-top: 0px; min-height: 100vh; } /* where a sticky block stops: the window's top under 900, under the header strip from 900; read by the Category bar (D-291) */
+.shell__main { container: page / inline-size; /* the page: what styles its own box at a width measures the column, stage 10 step 4 round 2 (D-291) */ min-width: 0; padding: var(--space-6) var(--space-3) var(--space-6) var(--space-2); }
 .shell > .footer { margin-top: var(--space-7); }
 @media (width >= 56.25rem) {
-  .shell { --rail-page-x: var(--nav-w, 0px); --rail-logo-x: calc((100vw - var(--nav-w, 0px)) / 2 - var(--space-3));
+  .shell { --shell-sticky-top: var(--size-header); --rail-page-x: var(--nav-w, 0px); --rail-logo-x: calc((100vw - var(--nav-w, 0px)) / 2 - var(--space-3));
     display: grid; grid-template-columns: var(--size-rail-collapsed) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; grid-template-areas: "header header" "rail feed" "rail main" "rail footer"; margin-left: var(--nav-w, 0px); }
   .shell.is-wide { grid-template-columns: calc(var(--size-rail) + var(--space-3)) minmax(0, 1fr); }
   .shell > .rail { grid-row: 1 / -1; grid-column: 1; }
@@ -59,6 +59,7 @@
 .shell__main > :is(.item-grid, .empty) + .note, .shell__main > .note + .selbar { margin-top: var(--space-4); }
 @media (width >= 56.25rem) {
   .shell__main { padding-inline: 0; }
+  .shell__main > .banner { border-radius: var(--radius-m); box-shadow: var(--banner-edge), var(--shadow-banner); } /* a block, inset in the column with the header strip's corner; it runs edge to edge under 900 (moved from event-banner.css, D-291) */
   .shell__main > .commit { width: auto; } /* the commit stands in the slot with the case head's insets, not across its full width */
   .shell__main > * { margin-inline: max(var(--shell-gutter), (100% - var(--shell-column)) / 2); }
   .shell__main > :is(.banner, .commit) { margin-inline: var(--space-2) var(--space-3); } /* the Case head and the Account head stand so as page heads, patterns/page-head.css (D-281) */
@@ -74,4 +75,5 @@
 /* a small button at the 44px floor on a phone, in the page column (the shelf state's chips, Withdraw's Remove, D-246; a layer's head is
    dialog.css's): the column is the shell's and measures the window, so its holder sets the Button's mode here, moved from
    button.css at stage 10 step 4 (D-290) */
-@media (width < 37.5rem) { .shell__main .button--s-tap { min-height: var(--size-tap); } }
+@media (width < 37.5rem) { .shell__main .button--s-tap { min-height: var(--size-tap); }
+  .shell__main .chip--tap { min-height: var(--size-tap); } .shell__main .chip--tap > .chip__x { width: var(--size-tap); min-height: var(--size-tap); } } /* the Filter chip's floor, moved from filter-chip.css (D-291) */

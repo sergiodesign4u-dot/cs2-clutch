@@ -27,6 +27,17 @@
   .cp-shot figcaption { font-size: 12px; color: var(--text-meta); }
   .cp-w { display: grid; gap: 18px; }
   .cp-w__col { display: grid; gap: 6px; width: min(var(--w), 100%); max-width: 100%; justify-self: start; }
+
+  /* Behaviour at width (stage 10 step 4, round 2): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; }
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+  .cp-wbox { box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
+  .cp-wplace--page { container: page / inline-size; } /* as the page column, layout.css */
 </style>
 
 <header class="kt-head">
@@ -49,11 +60,25 @@
     <li><b>The molecule's own:</b> the scene, the title, the countdown and the placing of the act. <b>Held, not redrawn:</b> the Media slot and the Button, each with its own states.</li>
     <li>On a stand page the countdown is a still sample: no script loads here (the countdown's numbers and the story's <code>.is-story</code> are the product's scripts, which move into the system at step 8).</li>
   </ul>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The banner measures the page column, <code>@container page</code>, in <code>event-banner.css</code>; the shell declares it (<code>.shell__main { container: page / inline-size }</code>, <code>layout.css</code>). Four ranges of the column:</p>
+    <ul class="kt-list">
+      <li><b>Under 35.5rem (568px):</b> the phone form, as tall as the window is wide, never over 400px; the title over the sky, the countdown and a full width act over the snow.</li>
+      <li><b>35.5rem to under 51.875rem (568 to 830px):</b> the tablet form, 340px tall, the title top left, the countdown top right, the act at the foot.</li>
+      <li><b>51.875rem to under 64.375rem (830 to 1030px):</b> the narrow desktop, the countdown in 60px cells and the title leaving room for them.</li>
+      <li><b>From 70rem (1120px):</b> the title and the act keep v4's column, <code>--banner-content-v4</code> centred. Between 64.375rem and 70rem the desktop form holds without that rule.</li>
+      <li><b>The block frame</b> (the radius and the shadow from a 900 window) moved to <code>layout.css</code> with the bleed under 900: it is the shell's, not the banner's.</li>
+      <li><b>The video's <code>&lt;source media&gt;</code></b> stays a window query, the named exception of D-287, Q4: an attribute of the markup cannot read a container.</li>
+    </ul>
+    <p><b>Why this way:</b> 35.5rem is exact, the column at a 600 window; 70rem is the stand's 1440 window, so only the windows 1190 to 1199 take the wide form early; 64.375rem is exact for a 1100 window. 51.875rem (830px) is the column at a 900 window only to the nearest: the column is 867 at 899, so the windows 862 to 899 now get the desktop form early. The live places under Anatomy, Behaviour at width, show the first cut.</p>
+<div class="cp-wpair"><figure class="cp-wfig" style="--w:320px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--page"><section class="banner" aria-label="Event"><span class="media banner__story" aria-hidden="true"></span><div class="banner__art" aria-hidden="true"></div><p class="banner__title">Coldfront week</p><div class="banner__clock" role="timer" aria-label="Time left in Coldfront week"><span class="banner__cell"><b>11</b><span>Days</span></span><span class="banner__cell"><b>05</b><span>Hours</span></span><span class="banner__cell"><b>19</b><span>Minutes</span></span><span class="banner__cell"><b>16</b><span>Seconds</span></span><span class="banner__end">Ends 30&nbsp;Nov&nbsp;2026,&nbsp;18:00&nbsp;UTC</span></div><a class="button button--ghost button--l banner__act" href="#anatomy">See Coldfront</a></section></div></div><figcaption>A 320px place, <code>container: page</code>, the title's top edge: <b data-wprobe=".banner__title|top"></b></figcaption></figure><figure class="cp-wfig" style="--w:640px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--page"><section class="banner" aria-label="Event"><span class="media banner__story" aria-hidden="true"></span><div class="banner__art" aria-hidden="true"></div><p class="banner__title">Coldfront week</p><div class="banner__clock" role="timer" aria-label="Time left in Coldfront week"><span class="banner__cell"><b>11</b><span>Days</span></span><span class="banner__cell"><b>05</b><span>Hours</span></span><span class="banner__cell"><b>19</b><span>Minutes</span></span><span class="banner__cell"><b>16</b><span>Seconds</span></span><span class="banner__end">Ends 30&nbsp;Nov&nbsp;2026,&nbsp;18:00&nbsp;UTC</span></div><a class="button button--ghost button--l banner__act" href="#anatomy">See Coldfront</a></section></div></div><figcaption>A 640px place, <code>container: page</code>, the title's top edge: <b data-wprobe=".banner__title|top"></b></figcaption></figure></div>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">
   <h2>Variants and sizes</h2>
-  <p>One form, no variants. It is cut by the window, as Home lays it, and the cuts below are read from the render of the same markup at each width (the heights from the banner, the rest from its parts).</p>
+  <p>One form, no variants. It is cut by the page column it stands in, as Home lays it, and the cuts below are read from the render of the same markup at each window (the heights from the banner, the rest from its parts). The window names the rows; the rules read the column, see Behaviour at width.</p>
   <div class="kt-tbl"><table style="min-width:720px"><thead><tr><th>Window</th><th>Cut</th><th>Banner</th><th>Title</th><th>Countdown</th><th>Act</th></tr></thead><tbody>
     <tr><td class="n">under 600 (360, 390)</td><td>a phone: as tall as the window is wide, never over 400; no corner</td><td class="n">360 x 360, 390 x 390</td><td class="n">317 x 131, 320 x 132</td><td class="n">328 x 72, 358 x 72, over the act</td><td class="n">328 x 52, 358 x 52, full width</td></tr>
     <tr><td class="n">600 to 899 (700)</td><td>the wide cut at 340, title top left, countdown top right, act at the foot</td><td class="n">700 x 340</td><td class="n">300 x 124</td><td class="n">332 x 108</td><td class="n">240 x 52</td></tr>
@@ -62,7 +87,7 @@
   </tbody></table></div>
   <p class="kt-note">The sample at the top of this page is <span class="cp-dim" data-dim-live></span> at this window. The act is the large ghost at every width (D-228), so the cost of the money is never hidden by it (design principle 3 holds: the banner carries no price).</p>
   <ul class="kt-list">
-    <li><b>Axis: the window, never the content.</b> The three cuts above answer the window's width, not the banner's own, as Home lays it.</li>
+    <li><b>Axis: the place, never the content.</b> The cuts above answer the page column's width, not the banner's own content and not the window, as Home lays it.</li>
     <li><b>Story playing (<code>.is-story</code>).</b> A page's script adds the class once the video in the Media slot plays: the slot fades in over the layers (<code>--motion-banner-fade</code>) and they hold still under it, and on a phone the soldier and the case fade out. The video is the product's (3.5 MB) and is not loaded on the stand, so the state is named here and not drawn.</li>
   </ul>
 </section>
@@ -128,6 +153,13 @@ KitTokens.load().then(function () {
 });
 </script>
 
+<script>
+/* Behaviour at width: each caption reads the property its rule changes from the computed style, once the fonts are in, so the pair proves itself */
+document.fonts.ready.then(function () { document.querySelectorAll('[data-wprobe]').forEach(function (o) {
+  var p = o.getAttribute('data-wprobe').split('|'), el = o.closest('.cp-wfig').querySelector(p[0]), r = el.getBoundingClientRect();
+  o.textContent = p[1] === 'size' ? Math.round(r.width) + ' x ' + Math.round(r.height) : p[1] + ': ' + getComputedStyle(el).getPropertyValue(p[1]).trim();
+}); });
+</script>
 </div></main>
 </body>
 </html>

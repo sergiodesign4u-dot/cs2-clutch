@@ -27,6 +27,17 @@
   .cp-matrix .cell { display: grid; gap: 6px; justify-items: center; }
   .cp-dim { font-size: 11px; color: var(--text-meta); font-variant-numeric: tabular-nums; }
   .cp-empty { font-size: 12px; color: var(--text-meta); max-width: 200px; margin: 0 auto; }
+
+  /* Behaviour at width (stage 10 step 4, round 2): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; }
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+  .cp-wbox { box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
+  .cp-wplace--pay-panel { container: pay-panel / inline-size; } /* as payment-panel.css, on .pay-panel */
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Molecules &middot; Inputs and menus &middot; level 2</span>
@@ -40,12 +51,22 @@
     <div class="chosen"><a class="button button--icon chosen__back" href="#anatomy" aria-label="Back to the ways to pay"></a><span class="chosen__mark"><img src="../system/marks/bitcoin.svg" alt="" width="60" height="40"></span><div class="chosen__t"><span class="chosen__k">Crypto</span><h3 class="chosen__v">Bitcoin</h3></div></div>
   </div></div></div>
 <div class="kt-tbl"><table style="min-width:620px"><thead><tr><th>Part</th><th>Class or element</th><th>What to change there</th></tr></thead><tbody>
-    <tr><td><b>The row</b></td><td><code>.chosen</code></td><td>the gap between its three parts (<code>--space-3</code>) and the mark's height, the block's one variable <code>--chosen-mark</code> (40px, 32px under 600). <i>The molecule's own.</i></td></tr>
+    <tr><td><b>The row</b></td><td><code>.chosen</code></td><td>the gap between its three parts (<code>--space-3</code>) and the mark's height, the block's one variable <code>--chosen-mark</code> (40px, 32px in a pay panel under 35.5rem). <i>The molecule's own.</i></td></tr>
     <tr><td><b>Back</b></td><td>a <a href="button.html">Button</a> tile: <code>.button.button--icon.chosen__back</code></td><td>the molecule draws only the chevron in the tile's borders (<code>.chosen__back::before</code>); the tile, its hover, focus and press are the Button's</td></tr>
     <tr><td><b>The mark</b></td><td><code>.chosen__mark</code> with an <code>img</code></td><td>the method's picture at the mark's height, <code>object-fit: contain</code>, one <code>--radius-xs</code> corner. <i>The molecule's own.</i> The inventory lists the <a href="media-slot.html">Media slot</a> here; see the questions in the round's report</td></tr>
     <tr><td><b>The family</b></td><td><code>.chosen__k</code></td><td>the small capitals over the name, in <code>--text-body</code>. <i>The molecule's own.</i></td></tr>
-    <tr><td><b>The name</b></td><td><code>.chosen__v</code> (an <code>h3</code>, the H1 on a route's page)</td><td>the large Section head's type: <code>--size-head-l</code>, 900, capitals; <code>--size-title</code> under 600. <i>The molecule's own.</i></td></tr>
+    <tr><td><b>The name</b></td><td><code>.chosen__v</code> (an <code>h3</code>, the H1 on a route's page)</td><td>the large Section head's type: <code>--size-head-l</code>, 900, capitals; <code>--size-title</code> in a pay panel under 35.5rem. <i>The molecule's own.</i></td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The row measures the pay panel it stands in, not the window: <code>@container pay-panel (width &lt; 35.5rem)</code> in <code>chosen-method.css</code>. The <a href="payment-panel.html">Payment panel</a> declares the container (<code>.pay-panel { container: pay-panel / inline-size }</code>).</p>
+    <ul class="kt-list">
+      <li><b>In a panel under 35.5rem (568px):</b> <code>--chosen-mark</code> steps from 40px to <code>--space-6</code>, 32px, and the name from <code>--size-head-l</code> to <code>--size-title</code>.</li>
+      <li><b>From 35.5rem:</b> the mark is 40px and the name is the large head's type.</li>
+    </ul>
+    <p><b>Why this way:</b> the panel is the page's width on a route and the dialog's width inside the deposit dialog, so the row follows the room it has. In the deposit dialog the phone mark lasts to a window near 650, longer than the old 599, because the sheet's panel is narrower than the window.</p>
+<div class="cp-wpair"><figure class="cp-wfig" style="--w:320px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--pay-panel"><div class="chosen"><a class="button button--icon chosen__back" href="#anatomy" aria-label="Back to the ways to pay"></a><span class="chosen__mark"><img src="../system/marks/bitcoin.svg" alt="" width="60" height="40"></span><div class="chosen__t"><span class="chosen__k">Crypto</span><h3 class="chosen__v">Bitcoin</h3></div></div></div></div><figcaption>A 320px place, <code>container: pay-panel</code>, the name: <b data-wprobe=".chosen__v|font-size"></b></figcaption></figure><figure class="cp-wfig" style="--w:640px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--pay-panel"><div class="chosen"><a class="button button--icon chosen__back" href="#anatomy" aria-label="Back to the ways to pay"></a><span class="chosen__mark"><img src="../system/marks/bitcoin.svg" alt="" width="60" height="40"></span><div class="chosen__t"><span class="chosen__k">Crypto</span><h3 class="chosen__v">Bitcoin</h3></div></div></div></div><figcaption>A 640px place, <code>container: pay-panel</code>, the name: <b data-wprobe=".chosen__v|font-size"></b></figcaption></figure></div>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">
@@ -53,7 +74,7 @@
   <p>One form. The only axis is the mark's content, and it changes the picture, not the molecule. The mark's height is read from the rendered sample, not from the stylesheet.</p>
   <ul class="kt-list">
     <li><b>Content = the mark's picture.</b> A wide mark (Visa or Mastercard, 124 by 40), a narrow one (Bitcoin, 60 by 40), or <code>.chosen__mark--skin</code> where the route is skins: a skin is drawn half again as tall in its transparent square so the rifle reads at the plates' size.</li>
-    <li><b>Size = the window's.</b> Under 600px the mark steps down to 32px and the name to <code>--size-title</code>, so the name keeps its room. Narrow the window to see it.</li>
+    <li><b>Size = the pay panel's.</b> In a pay panel under 35.5rem (568px) the mark steps down to 32px and the name to <code>--size-title</code>, so the name keeps its room. The two live places under Anatomy, Behaviour at width, show it.</li>
   </ul>
   <div class="kt-scene"><div class="kt-tbl"><table class="cp-matrix" style="min-width:620px">
     <thead><tr><th>Mark</th><th>Row, and the mark as rendered</th><th>Where it stands</th></tr></thead>
@@ -114,6 +135,13 @@ KitTokens.load().then(function () {
 });
 </script>
 
+<script>
+/* Behaviour at width: each caption reads the property its rule changes from the computed style, once the fonts are in, so the pair proves itself */
+document.fonts.ready.then(function () { document.querySelectorAll('[data-wprobe]').forEach(function (o) {
+  var p = o.getAttribute('data-wprobe').split('|'), el = o.closest('.cp-wfig').querySelector(p[0]), r = el.getBoundingClientRect();
+  o.textContent = p[1] === 'size' ? Math.round(r.width) + ' x ' + Math.round(r.height) : p[1] + ': ' + getComputedStyle(el).getPropertyValue(p[1]).trim();
+}); });
+</script>
 </div></main>
 </body>
 </html>

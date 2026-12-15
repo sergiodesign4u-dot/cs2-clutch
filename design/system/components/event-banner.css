@@ -101,21 +101,18 @@
 @keyframes banner-snow-near { from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, var(--scene-pos); } to { background-position: -60px 300px, -60px 300px, -60px 300px, -84px 420px, -84px 420px, -84px 420px, var(--scene-pos); } }
 @keyframes banner-snow-far { from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, var(--scene-pos); } to { background-position: -30px 230px, -30px 230px, -30px 230px, -44px 340px, -44px 340px, -44px 340px, var(--scene-pos); } }
 @keyframes banner-sweep { 0%, 70% { transform: translateX(-110%); } 100% { transform: translateX(110%); } }
-/* a block from 900px: inset in its column with the header strip's corner */
-@media (min-width: 900px) {
-  .banner { border-radius: var(--radius-m); box-shadow: var(--banner-edge), var(--shadow-banner); }
-}
+/* a block from 900px, inset in its column with the header strip's corner: the shell's, with the bleed under 900, so it stands in layout.css since stage 10 step 4 round 2 (D-291) */
 /* a narrow desktop, 900 to 1099px: 60px cells give the title room */
-@media (min-width: 900px) and (max-width: 1099px) {
+@container page (51.875rem <= width < 64.375rem) {
   .banner__clock { grid-template-columns: repeat(4, var(--banner-cell-narrow)); }
   .banner__title { width: min(var(--banner-title), 100% - var(--banner-title-room-narrow)); }
 }
 /* a wide screen: the title and the act keep v4's column; the countdown keeps the kit's (v4's theme.css rule for it loses to banner.css) */
-@media (min-width: 1200px) {
+@container page (width >= 70rem) {
   .banner__title, .banner__act { left: max(var(--banner-gutter), (100% - var(--banner-content-v4)) / 2); }
 }
 /* a tablet, 600 to 899px: the desktop's form at 340px, the title top left, the countdown top right, the act at the foot */
-@media (min-width: 600px) and (max-width: 899px) {
+@container page (35.5rem <= width < 51.875rem) {
   .banner__art { height: var(--size-banner); }
   .banner__title { top: var(--space-5); left: var(--space-4); width: min(var(--banner-title-tablet), 100% - var(--banner-title-room-tablet)); }
   .banner__clock { top: var(--space-5); right: var(--space-4); }
@@ -123,7 +120,7 @@
 }
 /* a phone: as tall as the window is wide, the title over the sky, the countdown and a full-width act over the snow. The act is the family's
    large 52, D-228, not v4's 44px bar, so the countdown stands 8px over it as v4's did: 12 + 52 + 8 from the foot */
-@media (max-width: 599px) {
+@container page (width < 35.5rem) {
   .banner { --ph-h: clamp(var(--size-banner), var(--banner-scene-phone), var(--banner-phone-max)); --scene-size: auto var(--banner-scene-phone); --scene-pos: right var(--banner-scene-phone-x) top var(--banner-scene-phone-y); }
   .banner::before { background: var(--gradient-banner-shade-phone), var(--gradient-banner-foot-phone), var(--art-banner-plate) var(--scene-pos) / var(--scene-size) no-repeat; }
   .banner__art { height: var(--ph-h); }

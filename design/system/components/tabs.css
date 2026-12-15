@@ -16,7 +16,7 @@
 
 /* ground: on a plate, the account head's bar. Equals .account-head > .tabs of kit.css, rename map row 27 */
 .tabs--plate { --tabs-plate-pad: var(--space-4); /* the account head's --account-head-pad: its 12px padding stepped up a rung for a page band; 24px where its place is 800px or wider */ padding: 0 var(--tabs-plate-pad); border-bottom: 0; border-radius: 0 0 var(--radius-l) var(--radius-l); background: var(--bg-plate); box-shadow: var(--line-edge), var(--depth-shell); }
-@container (width >= 50rem) { .tabs--plate { --tabs-plate-pad: var(--space-5); } } /* by its place since stage 10 step 4 (D-290): the account head is 810px at a 900 window and 867 at 899, so 800 keeps every window from 900 and reaches 832 to 899 too */
+@container account-head (width >= 50rem) { .tabs--plate { --tabs-plate-pad: var(--space-5); } } /* by its place since stage 10 step 4 (D-290): the account head is 810px at a 900 window and 867 at 899, so 800 keeps every window from 900 and reaches 832 to 899 too */
 .tabs--plate .tabs__t > .icon { font-size: var(--size-m); }
 .tabs--plate .tabs__t[aria-current="page"] { background: linear-gradient(to top, color-mix(in srgb, var(--bg-lit) 22%, transparent), transparent); } /* the current one lit from its foot in pink */
 .tabs--plate .tabs__t[aria-current="page"] > .icon { color: var(--text-link); }

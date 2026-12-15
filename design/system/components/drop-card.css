@@ -71,7 +71,7 @@
 .drop-card__t { grid-area: t; --kv-tint: var(--tier); }
 .drop-card .drop-card__t { padding-top: var(--space-1-5); font-size: var(--size-xs); }
 .drop-card .kv__k { letter-spacing: var(--tracking-snug); } /* the key at the Key-value line's 11px (D-278, Q3) with the snug tracking the fitted card had at 9px, so a ticket range of 100 000 stays on its line in a 164px card */
-@container drop-card (max-width: 160px) { .drop-card__t .kv__k { flex-basis: 100%; } }
+@container drop-card (width <= 10rem) { .drop-card__t .kv__k { flex-basis: 100%; } }
 
 /* STATES. Hover lifts the card by --size-lift, lights its edge and its glow in its tier, and turns the skin; the lift is a rest of the card, so the
    hover is the card's own. The atoms inside keep their own hover (the market link) and add none. Not focusable: nothing in the card takes focus but its link. */
@@ -112,7 +112,7 @@
   mask: linear-gradient(black, black) top / 100% var(--drop-card-fire-rise) no-repeat, linear-gradient(90deg, black 6.9%, transparent 6.9% 93.1%, black 93.1%); }
 /* needed by .data-table, D-232: the card that takes its row form where the table gives it the whole width, under 600px, from design/v4/case-body.css row F @media (max-width: 599px). Its value is a --title Figure above 600px and an 18px one here, so
    the size is the card's to switch: the markup cannot change with the width. */
-@media (max-width: 599px) {
+@container data-table (width < 35.5rem) {
   .drop-card--fit { grid-template-columns: var(--drop-card-row-art) minmax(0, 1fr); grid-template-rows: auto 1fr auto auto; grid-template-areas: 'v name' 'art name' 'art ch' 'art t'; column-gap: var(--space-3-5);
     padding: var(--space-3) var(--space-3-5) var(--space-3-5); text-align: left; }
   .drop-card--fit::after { left: calc(var(--space-3-5) + var(--drop-card-row-art) / 2); }

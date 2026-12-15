@@ -59,6 +59,16 @@
     <tr><td><b>Declaration</b></td><td><code>.field.field--declare.check</code> (one <code>&lt;label&gt;</code> with the <a href="checkbox.html">Checkbox</a>)</td><td>the row on the dark tile; its pink edge once ticked; the refusal ring once named as missing</td></tr>
     <tr><td><b>Sentence</b></td><td><code>.field__s</code> and its links</td><td>the declaration's words; its links in the pink, underlined under the pointer</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The declaration row reads the dialog: <code>@container dialog (width &gt;= 47.5rem)</code> in <code>field.css</code>, and <code>.dialog { container: dialog page / inline-size }</code> declares it. Round 2 rewrote the threshold from 760px to 47.5rem, exactly. Behaviour is unchanged, no band moved.</p>
+    <ul class="kt-list">
+      <li><b>A dialog of 47.5rem (760px) and more:</b> <code>--roomy</code> is 58px tall, 12px and 16px of padding, the sentence at <code>--size-s</code>.</li>
+      <li><b>Under 47.5rem, and outside a dialog:</b> the size M row.</li>
+    </ul>
+    <p><b>Why this way:</b> the row is roomy where the sign in dialog has its two columns; the dialog is the place, not the window.</p>
+
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">

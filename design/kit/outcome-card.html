@@ -23,6 +23,17 @@
   .cp-batch { width: 220px; max-width: 100%; }
   .cp-cap { display: block; margin-top: 28px; font-size: 12px; color: var(--text-meta); text-align: center; } /* 28px clears the card's drop (24px down, 40px blur), D-274 (Q11): at 8px the caption stood in it at 4.0:1 in light */
   .cp-dim { font-size: 11px; color: var(--text-meta); font-variant-numeric: tabular-nums; }
+
+  /* Behaviour at width (stage 10 step 4, round 2): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; }
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+  .cp-wbox { box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
+  .cp-wplace--stage-row { container: stage-row / inline-size; } /* as case-stage.css, on .case-stage__row */
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Molecules &middot; Cards &middot; level 2</span>
@@ -39,13 +50,23 @@
   <div class="kt-tbl"><table style="min-width:720px"><thead><tr><th>Part</th><th>Class or element</th><th>What to change there</th></tr></thead><tbody>
     <tr><td><b>The wrapper</b> (the molecule's own)</td><td><code>.outcome</code>, <code>--r1</code> to <code>--r7</code>, <code>--batch</code></td><td>the tier (<code>--tier</code>, from the ladder; the lit steps for 4 and 5, as the drop card draws them); the foot room and the card's sizes (<code>--outcome-*</code>)</td></tr>
     <tr><td><b>The card</b> (the molecule's own)</td><td><code>.outcome__card</code></td><td>300 by 330 (a batch 220 by 270); the tier's wash, its glow, the short bar at the top edge, and the band of light that crosses it once when <code>.is-on</code> is set</td></tr>
-    <tr><td><b>The chance</b> (the molecule's own)</td><td><code>.outcome__odds</code></td><td>the published chance over the skin: the figure in a step of the tier, the word under it; hidden on a batch under 600px</td></tr>
+    <tr><td><b>The chance</b> (the molecule's own)</td><td><code>.outcome__odds</code></td><td>the published chance over the skin: the figure in a step of the tier, the word under it; hidden on a batch in a stage row under 36.25rem</td></tr>
     <tr><td><b>The skin in its ring</b></td><td>a <a href="media-slot.html">Media slot</a> (<code>.media--skin .outcome__art</code>) holding <code>.outcome__plate</code>, the <code>.outcome__ring</code> svg and the picture</td><td>the plate's fill and the ring's gradient and glow, light from the top left; the picture a little larger than its frame; the plate and the ring are the card's own, the slot is the atom's</td></tr>
     <tr><td><b>The names</b> (the molecule's own)</td><td><code>.outcome__name</code>, <code>__w</code>, <code>__wear</code>, <code>__s</code></td><td>the gun, then the wear after a dot in white, then the skin's name at 22px; a word for a screen reader in <code>.outcome__sr</code></td></tr>
     <tr><td><b>The value</b></td><td>a <a href="figure.html">Figure</a>, <code>.fig--win</code>, placed by <code>.outcome__v</code>, with the <a href="icon.html">coin</a></td><td>the grid area and the coin's size; the figure's 30px is the atom's variant</td></tr>
     <tr><td><b>The multiple's tab</b> (the molecule's own)</td><td><code>.outcome__x</code>, <code>.is-up</code></td><td>a plate that keeps its colour in both themes: dark navy, green on a gain; the multiple of the open's price in tabular figures</td></tr>
     <tr><td><b>A batch's Sell</b></td><td>a <a href="button.html">Button</a>, <code>.button--ghost .button--s .outcome__sell</code></td><td>only its place under the card; the Button keeps its size and states</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The card measures the stage row it stands in: <code>@container stage-row (width &lt; 36.25rem)</code> in <code>outcome-card.css</code>. The <a href="case-stage.html">Case stage</a> declares the container on its row (<code>.case-stage__row { container: stage-row / inline-size }</code>).</p>
+    <ul class="kt-list">
+      <li><b>Under 36.25rem (580px):</b> the single card's art takes <code>--outcome-art-s</code> and sits centred; a batch card is shorter (<code>--outcome-batch-h-s</code>), its chance is hidden, its art and words step down.</li>
+      <li><b>From 36.25rem:</b> the card keeps its roomy form.</li>
+    </ul>
+    <p><b>Why this way:</b> 36.25rem is the row's width at a 600 window, exact, so no window moves. A batch in a narrow row on a wide screen takes the small form.</p>
+<div class="cp-wpair"><figure class="cp-wfig" style="--w:320px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--stage-row"><div class="outcome outcome--r1"><div class="outcome__card"><span class="outcome__odds"><b>0.008&#160;%</b> <span>chance<span class="outcome__sr"> on this case</span></span></span><span class="media media--skin outcome__art"><span class="outcome__plate" aria-hidden="true"></span><svg class="outcome__ring" viewBox="0 0 136 118" aria-hidden="true" focusable="false"><defs><linearGradient id="oc-ring-1-w1" x1="0" y1="0" x2="1" y2="1"><stop offset="0"></stop><stop offset=".5"></stop><stop offset="1"></stop></linearGradient></defs><path d="M128 59L98 110.96L38 110.96L8 59L38 7.04L98 7.04Z" stroke="url(#oc-ring-1-w1)"></path></svg><img src="../concept/assets/skins/karambit-tiger-tooth.png" alt=""></span><span class="outcome__name"><span class="outcome__w">&#9733; Karambit<span class="outcome__wear"><span class="outcome__sr">, wear </span>FN</span></span><b class="outcome__s">Tiger Tooth</b></span><span class="fig fig--win outcome__v"><span class="fig__v"><i class="icon icon--coin" aria-hidden="true"></i>1940.00<span class="outcome__sr">&#160;coins</span></span></span><span class="outcome__x is-up">&times;156.45<span class="outcome__sr"> of the price</span></span></div></div></div></div><figcaption>A 320px place, <code>container: stage-row</code>, the art's box: <b data-wprobe=".outcome__art|size"></b></figcaption></figure><figure class="cp-wfig" style="--w:640px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--stage-row"><div class="outcome outcome--r1"><div class="outcome__card"><span class="outcome__odds"><b>0.008&#160;%</b> <span>chance<span class="outcome__sr"> on this case</span></span></span><span class="media media--skin outcome__art"><span class="outcome__plate" aria-hidden="true"></span><svg class="outcome__ring" viewBox="0 0 136 118" aria-hidden="true" focusable="false"><defs><linearGradient id="oc-ring-1-w2" x1="0" y1="0" x2="1" y2="1"><stop offset="0"></stop><stop offset=".5"></stop><stop offset="1"></stop></linearGradient></defs><path d="M128 59L98 110.96L38 110.96L8 59L38 7.04L98 7.04Z" stroke="url(#oc-ring-1-w2)"></path></svg><img src="../concept/assets/skins/karambit-tiger-tooth.png" alt=""></span><span class="outcome__name"><span class="outcome__w">&#9733; Karambit<span class="outcome__wear"><span class="outcome__sr">, wear </span>FN</span></span><b class="outcome__s">Tiger Tooth</b></span><span class="fig fig--win outcome__v"><span class="fig__v"><i class="icon icon--coin" aria-hidden="true"></i>1940.00<span class="outcome__sr">&#160;coins</span></span></span><span class="outcome__x is-up">&times;156.45<span class="outcome__sr"> of the price</span></span></div></div></div></div><figcaption>A 640px place, <code>container: stage-row</code>, the art's box: <b data-wprobe=".outcome__art|size"></b></figcaption></figure></div>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">
@@ -118,6 +139,13 @@ KitTokens.load().then(function () {
 });
 </script>
 
+<script>
+/* Behaviour at width: each caption reads the property its rule changes from the computed style, once the fonts are in, so the pair proves itself */
+document.fonts.ready.then(function () { document.querySelectorAll('[data-wprobe]').forEach(function (o) {
+  var p = o.getAttribute('data-wprobe').split('|'), el = o.closest('.cp-wfig').querySelector(p[0]), r = el.getBoundingClientRect();
+  o.textContent = p[1] === 'size' ? Math.round(r.width) + ' x ' + Math.round(r.height) : p[1] + ': ' + getComputedStyle(el).getPropertyValue(p[1]).trim();
+}); });
+</script>
 </div></main>
 </body>
 </html>

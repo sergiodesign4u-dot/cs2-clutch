@@ -57,7 +57,7 @@
   --feed-wave-glow: 16px; /* kit.css A RARE DROP, .feed-tile__wave box-shadow: the landing wave's outer and inner light, a literal in the rule; on the block; D-235 */
 }
 /* the same on a phone, as --size-drop-v4 in :root; v4 theme.css @media (max-width: 599px), founder of 4 Nov 2026 */
-@media (max-width: 599px) {
+@container ticker (width < 37.5rem) {
   .feed-tile { --feed-bar: 28px; --feed-hex-w: 45px; --feed-hex-h: 39px; --feed-hex-top: 11.5px; --feed-ring-w: 78px; --feed-ring-h: 70px; --feed-ring-top: -3.8px; --feed-skin: 44px; --feed-skin-above: 2px; --feed-skin-below: 3px; --feed-pad-top: 4px; --feed-pad-side: 3px; --feed-pad-foot: 6px; --feed-name: 11px; --feed-sub: 11px; --feed-sub-gap: 1px; --feed-back-pad-top: 6px; --feed-back-pad-side: 6px; --feed-back-pad-foot: 8px; --feed-back-gap: 4px; --feed-case-w: 60px; --feed-case-h: 34px; }
 }
 .feed-tile { --rarity: var(--bg-rarity-6); position: relative; display: block; box-sizing: border-box; flex: none; width: var(--size-drop-v4); border-radius: var(--radius-s); background: radial-gradient(70% 42% at 50% 100%, color-mix(in srgb, var(--rarity) 38%, transparent), transparent), var(--bg-feed-plate); box-shadow: var(--shadow-feed-tile); color: var(--text-base); font-family: var(--font-family); font-size: var(--size-text); line-height: 1.2; }
@@ -82,7 +82,7 @@
 .feed-tile__w, .feed-tile__s { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: var(--shadow-feed-text); }
 .feed-tile__w { font-size: var(--feed-name); font-weight: 700; line-height: 1; }
 .feed-tile__s { margin-top: var(--feed-sub-gap); font-size: var(--feed-sub); line-height: 1; letter-spacing: var(--tracking-feed-sub); opacity: .85; }
-@media (max-width: 599px) { .feed-tile__w, .feed-tile__s { line-height: 1.2; } }
+@container ticker (width < 37.5rem) { .feed-tile__w, .feed-tile__s { line-height: 1.2; } }
 /* the mode mark, an Icon in the gold */
 .feed-tile__mode { position: absolute; z-index: 2; top: var(--space-2); right: var(--space-2); color: var(--color-gold); font-size: var(--feed-mark); opacity: .9; pointer-events: none; }
 /* the back face: the case it came from, its name, then who won it, on one centred column; hidden behind a slanted edge until it wipes in. Its plate is navy
@@ -127,7 +127,7 @@ a.feed-tile__who .feed-tile__whon { text-decoration: underline; text-underline-o
   --mark-fire-rise: 100px; /* v4 rare-mark.css .wf-feed-i.rm-c > .rm-fire: how far the flame rises over the tile */
   --mark-fire-side: 14%; /* the same, how far it spreads past each side */
 }
-@media (max-width: 599px) { .feed-tile { --mark-ring-top: 5px; --mark-ring-w: 60px; --mark-ring-h: 52px; --mark-bolt-out: 6px; } }
+@container ticker (width < 37.5rem) { .feed-tile { --mark-ring-top: 5px; --mark-ring-w: 60px; --mark-ring-h: 52px; --mark-bolt-out: 6px; } }
 /* the tile lends its ground to a layer under it, for C's flame and for a rare drop's lit edge */
 .feed-tile:is(.is-mark-c, .feed-tile--rare) { isolation: isolate; background: none; }
 .feed-tile:is(.is-mark-c, .feed-tile--rare)::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(70% 42% at 50% 100%, color-mix(in srgb, var(--rarity) 38%, transparent), transparent), var(--bg-feed-plate); pointer-events: none; transition: box-shadow .4s; }

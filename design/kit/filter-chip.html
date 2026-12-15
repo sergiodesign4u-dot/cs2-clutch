@@ -44,13 +44,23 @@
     <tr><td><b>The pill</b></td><td><code>.chip</code></td><td>the tile's veil and edge, one <code>--radius-card</code> corner, 12px bold words; its height is the small button's, <code>--size-button-s</code>; it never grows past its container. <i>The molecule's own.</i></td></tr>
     <tr><td><b>The words</b></td><td><code>.chip__t</code></td><td>one line that ends in an ellipsis when it does not fit. <i>The molecule's own.</i></td></tr>
     <tr><td><b>The cross</b></td><td>a <a href="button.html">Button</a> close: <code>.button.button--close.chip__x</code></td><td>the molecule sets its size (the pill's height, a square) and a quiet body-ink face with no fill (<code>.chip &gt; .chip__x</code>); the cross itself, its focus ring and its press are the Button's</td></tr>
-    <tr><td><b>The 44px floor</b></td><td><code>.chip--tap</code></td><td>under 600px the chip and its cross rise to <code>--size-tap</code> for a thumb (D-246); above 600px it changes nothing</td></tr>
+    <tr><td><b>The 44px floor</b></td><td><code>.chip--tap</code></td><td>under a 600 window the chip and its cross rise to <code>--size-tap</code> for a thumb (D-246), set by the page column that holds it; from a 600 window it changes nothing</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The chip has no query of its own. The holder sets its floor: <code>layout.css</code>, <code>@media (width &lt; 37.5rem) { .shell__main .chip--tap { min-height: var(--size-tap) } .shell__main .chip--tap &gt; .chip__x { width: var(--size-tap); min-height: var(--size-tap) } }</code>. The rule moved there from <code>filter-chip.css</code> (D-291).</p>
+    <ul class="kt-list">
+      <li><b>Under 37.5rem (a 600 window):</b> the chip and its cross stand at the 44px press.</li>
+      <li><b>From 37.5rem:</b> the chip is 32px.</li>
+    </ul>
+    <p><b>Why a point, not a container:</b> the floor is the thumb's, and a thumb belongs to the window; the shell measures the window, so the holder sets the chip's mode at the point, the same rule as the Button's <code>--s-tap</code> (D-290). No window moves.</p>
+
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">
   <h2>Variants and sizes</h2>
-  <p>One form. The size is set by the window, not by the chip: 32px high from 600px up, 44px high under it where <code>.chip--tap</code> is worn. Heights below are read from the rendered samples, so narrow the window to see them change.</p>
+  <p>One form. The size is set by the window, not by the chip: 32px high from a 600 window up, 44px high under it where <code>.chip--tap</code> is worn. Heights below are read from the rendered samples, so narrow the window to see them change.</p>
   <ul class="kt-list">
     <li><b>Width = the words, up to the container.</b> A long name is cut with an ellipsis; its full words stay in the cross's accessible name.</li>
     <li><b>Clear all is not part of it.</b> The ghost small Button beside the group belongs to the Filters in force block of the catalogue.</li>

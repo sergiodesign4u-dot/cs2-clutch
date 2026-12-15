@@ -72,5 +72,5 @@
   .recent-drop:is(:hover, :focus-visible) :is(.recent-drop__w, .recent-drop__s) { opacity: 0; }
 }
 @media (hover: none) { .recent-drop__who { position: static; opacity: 1; margin-top: auto; padding: var(--space-2) 0 0; background: none; } .recent-drop__who .avatar--l, .recent-drop__wn { display: none; } }
-@media (max-width: 599px) { .recent-drop { padding: var(--space-3-5) var(--space-2-5) var(--space-4); } .recent-drop__v .fig__v { font-size: var(--size-m); } .recent-drop__s { font-size: var(--size-label); } .recent-drop__art { height: var(--size-card-art-s); } }
+@container recent-strip (width < 35.5rem) { .recent-drop { padding: var(--space-3-5) var(--space-2-5) var(--space-4); } .recent-drop__v .fig__v { font-size: var(--size-m); } .recent-drop__s { font-size: var(--size-label); } .recent-drop__art { height: var(--size-card-art-s); } }
 @media (prefers-reduced-motion: reduce) { .recent-drop, .recent-drop__art > img, .recent-drop__who, .recent-drop__art, .recent-drop__w, .recent-drop__s { transition: none; } }

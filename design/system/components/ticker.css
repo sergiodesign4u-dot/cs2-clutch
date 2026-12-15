@@ -34,7 +34,7 @@
   --ticker-start: var(--space-2); /* v4 theme.css .wf-feed-run: padding-left 8px from 900px; 16px under 900px */
   --ticker-arrive: .9s; /* v4 theme.css .wf-feed-i.is-new: a new drop's swing */
 }
-.ticker { position: relative; box-sizing: border-box; min-height: var(--size-ticker); padding-block: var(--space-2) 0; background: var(--bg-page); color: var(--text-base); font-family: var(--font-family); font-size: var(--size-text); line-height: 1.2; }
+.ticker { container: ticker / inline-size; /* the place a Feed tile measures, the window's width under 900 (D-291) */ position: relative; box-sizing: border-box; min-height: var(--size-ticker); padding-block: var(--space-2) 0; background: var(--bg-page); color: var(--text-base); font-family: var(--font-family); font-size: var(--size-text); line-height: 1.2; }
 
 /* the chip: Live drops with its dot, the pause in the dot's place */
 .ticker__head { position: absolute; z-index: 3; top: var(--ticker-chip-inset); right: var(--ticker-chip-inset); display: flex; align-items: center; gap: var(--space-1-5); box-sizing: border-box; min-height: var(--ticker-chip); padding: 0 var(--space-3) 0 var(--space-2); border-radius: var(--radius-pill);

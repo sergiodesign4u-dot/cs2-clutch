@@ -55,6 +55,16 @@
     <tr><td><b>Tiles</b></td><td><code>.account-menu__grid</code>, <code>__tile</code>, <code>__tile--items</code>, <code>__case</code>, <code>__tile--rp</code></td><td>My items first and full width on the Cases plate with the case rising behind it; four tiles two to a row; Responsible play on the battles blue</td></tr>
     <tr><td><b>Sign out</b></td><td><code>.account-menu__out</code></td><td>the quiet row at the foot, red under the pointer</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The menu is a layer, and a layer measures the window, so both rules stay points (D-287, Q3). Nothing changed in round 2.</p>
+    <ul class="kt-list">
+      <li><b>Under 56.25rem (a 900 window):</b> the panel rises from the bottom as a sheet over a dimmed page, with a handle and its own close (<code>@media (width &lt; 56.25rem)</code>).</li>
+      <li><b>Under 37.5rem (a 600 window):</b> the pill is the avatar alone, the name and the chevron hidden.</li>
+    </ul>
+    <p><b>Why this way:</b> a sheet is fixed to the window's bottom and covers the page, so no container can decide it; the menu has no place of its own to measure.</p>
+
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">

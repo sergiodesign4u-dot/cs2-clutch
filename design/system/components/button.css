@@ -53,7 +53,7 @@
 .button__icon { flex: none; width: 1em; height: 1em; } /* 1em, what every coloured screen draws (kit.css's later .icon rule won over its 1.25em), D-267 Q1 */
 .button__pin { position: absolute; top: calc(-1 * var(--space-2)); right: calc(-1 * var(--space-2)); }
 /* a glyph over its label under 600px, four short acts in a quarter of 328px each (the selection bar's acts, D-239); since step 2, D-260 */
-@container (width < 35rem) { .button--stack { flex-direction: column; gap: var(--space-1); padding: var(--space-2) var(--space-1); font-size: var(--size-unit); letter-spacing: normal; } }
+@container selbar (width < 35rem) { .button--stack { flex-direction: column; gap: var(--space-1); padding: var(--space-2) var(--space-1); font-size: var(--size-unit); letter-spacing: normal; } }
 /* .button--fold: under 600 the label folds away and the button is a square of its height (Add funds on a phone, D-232). Its holder sets
    it, since stage 10 step 4 (D-290): the Header is the shell and measures the window, so the rule stands in header.css under the layer point */
 /* a proper name in its own case, the provider's mark before it (sign in, D-232) */
@@ -65,7 +65,7 @@
   --button-dot: 5px; /* v4 case-page.css: .v4c-roll i, a dot after Rolling; рішення користувача, D-209 (v4) carried by D-232 */
 }
 .button--priced { gap: var(--space-3-5); padding-right: var(--space-2); }
-@container (width < 35.5rem) { .button--priced:not([aria-busy="true"]) { justify-content: space-between; padding-left: var(--space-4-25); } } /* the label at the start, the price at the end on a phone, as v4 .v4c-go; moved in from the commit block at step 2, D-260; by its place since stage 10 step 4 (D-290): 35.5rem is the Commit's width at a 600 window; 18px, kit.css --commit-act-pad-s */
+@container commit (width < 35.5rem) { .button--priced:not([aria-busy="true"]) { justify-content: space-between; padding-left: var(--space-4-25); } } /* the label at the start, the price at the end on a phone, as v4 .v4c-go; moved in from the commit block at step 2, D-260; by its place since stage 10 step 4 (D-290): 35.5rem is the Commit's width at a 600 window; 18px, kit.css --commit-act-pad-s */
 .button__price { display: inline-flex; align-items: center; gap: var(--space-1-5); box-sizing: border-box; min-height: var(--button-price-h); padding: 0 var(--space-3) 0 var(--space-2); border-radius: var(--radius-button); background: var(--color-price-chip); color: var(--text-money-on-plate); font-size: var(--size-lead); font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-link); }
 .button__price > .icon--coin { width: var(--button-price-coin); height: var(--button-price-coin); }
 .button--priced[aria-busy="true"] { justify-content: center; padding-right: var(--space-4-25); }

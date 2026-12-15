@@ -25,14 +25,13 @@
 .catbar__acts > .button > .icon { font-size: var(--size-tile-icon); } /* the bar sizes the glyph its acts hold, kit.css line 2645 */
 /* under 1200px each act folds to its glyph in a square of the 44px press, its word kept for a screen reader (kit.css lines 2647 to 2650);
    the Button's own fold (.button--fold) folds under 600px, so this is the bar's placing, not a variant of the atom */
-@media (max-width: 1199px) {
+@container page (width < 70rem) {
   .catbar__acts > .button { width: var(--size-tap); padding: 0; }
   .catbar__acts .button__label { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
-@media (min-width: 600px) { .catbar { gap: var(--space-3); padding: var(--space-3); } }
-@media (min-width: 1200px) { .catbar { padding: var(--space-3) var(--space-4); } .catbar__l { display: block; } }
+@container page (width >= 35.5rem) { .catbar { gap: var(--space-3); padding: var(--space-3); } }
+@container page (width >= 70rem) { .catbar { padding: var(--space-3) var(--space-4); } .catbar__l { display: block; } }
 .catbar [hidden] { display: none; } /* a section a filter emptied takes its chip, and with no section left the run and its label go (D-58) */
 
 /* sticky: the bar that stays while the shelves scroll, on the ground so nothing shows through (D-246); under the header strip from 900px, at the window's top under that, where the header scrolls away */
-.catbar--sticky { position: sticky; z-index: 25; top: 0; background: var(--bg-plate), var(--bg-page); }
-@media (min-width: 900px) { .catbar--sticky { top: var(--size-header); } }
+.catbar--sticky { position: sticky; z-index: 25; top: var(--shell-sticky-top, 0px); background: var(--bg-plate), var(--bg-page); }

@@ -43,6 +43,6 @@
 
 /* roomy: the declaration row where the sign in dialog has its two columns, signin-home.css @container dlg (min-width: 760px) .sd--e .sd-cbx:
    58px tall, 12px and 16px of padding, the sentence at 15px; it reads the Dialog's container, so outside a dialog it is the size M row (D-232) */
-@container dialog (min-width: 760px) {
+@container dialog (width >= 47.5rem) {
   .field--declare.field--roomy { min-height: calc(var(--size-tap) + var(--space-3-5)); padding: var(--space-3) var(--space-4); font-size: var(--size-s); }
 }

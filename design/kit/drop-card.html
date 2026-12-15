@@ -36,6 +36,17 @@
   .cp-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 24px 20px; }
   .cp-narrow { max-width: 270px; margin: 0 auto; width: 100%; }
   .cp-fit { width: 100%; }
+
+  /* Behaviour at width (stage 10 step 4, round 2): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; }
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+  .cp-wbox { box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
+  .cp-wplace--data-table { container: data-table / inline-size; } /* as data-table.css, on .data-table--drops .data-table__t */
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Molecules &middot; Cards &middot; level 2</span>
@@ -57,14 +68,24 @@
 <tr><td><b>Tickets</b></td><td><code>.kv.kv--fact.drop-card__t</code></td><td>the same line; the tier tints its figure (<code>--kv-tint</code>); the key wraps over the figure in a narrow card</td></tr>
 <tr><td><b>Tier bar</b></td><td><code>.drop-card::after</code></td><td>the short bar on the foot in the tier's colour and light</td></tr>
 <tr><td><b>Spoken words</b></td><td><code>.drop-card__sr</code></td><td>the unit the figure leaves to a screen reader ("coins")</td></tr>
-</tbody></table></div></section>
+</tbody></table></div>  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The fit form measures the table it stands in: <code>@container data-table (width &lt; 35.5rem)</code> in <code>drop-card.css</code>. The <a href="data-table.html">Data table</a> declares the container on its table (<code>.data-table--drops .data-table__t { container: data-table / inline-size }</code>, the grid form only: a real table under size containment loses the height of its rows); the card is a container of its own, <code>drop-card</code>, which its own narrow rule reads.</p>
+    <ul class="kt-list">
+      <li><b><code>--fit</code> in a table under 35.5rem:</b> the grid is the skin's column (<code>--drop-card-row-art</code>, 104px) and the words, the value at <code>--size-m</code>, 18px. From 35.5rem the card keeps the column form.</li>
+      <li><b>The card's own 160px rule:</b> <code>@container drop-card (width &lt;= 10rem)</code>, the key of the ticket line takes its own line. It was <code>max-width: 160px</code>; the value is the same, written in rem.</li>
+    </ul>
+    <p><b>Why this way:</b> 35.5rem is the table's width at a 600 window, exact, so no window gets the other form. The card follows the table, not the screen, so a table in a narrow column of a wide screen takes the row form.</p>
+<div class="cp-wpair"><figure class="cp-wfig" style="--w:320px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--data-table"><article class="drop-card drop-card--r3 drop-card--fit" style="--a: 1.79; --b: 3.89"><span class="fig fig--money fig--title drop-card__v"><span class="fig__v"><span class="icon icon--coin"></span>24.60<span class="drop-card__sr">&#160;coins</span></span></span><span class="media media--skin drop-card__art"><span class="drop-card__plate" aria-hidden="true"></span><svg class="drop-card__ring" viewBox="0 0 136 118" aria-hidden="true" focusable="false"><defs><linearGradient id="dc11-w1" x1="0" y1="0" x2="1" y2="1"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient></defs><path d="M128 59L98 110.96L38 110.96L8 59L38 7.04L98 7.04Z" stroke="url(#dc11-w1)"/></svg><img src="../concept/assets/skins/m4a1-s-hyper-beast.png" alt="" loading="lazy"></span><h4 class="drop-card__name"><span class="drop-card__w">M4A1-S</span><span class="drop-card__s">Hyper Beast</span><span class="drop-card__ax">Factory New · Classified</span><a class="link link--quiet drop-card__mkt" href="https://steamcommunity.com/market/" rel="external nofollow">Steam 28.10&#160;coins, 18&#160;Aug 14:02</a></h4><p class="kv kv--fact drop-card__ch"><span class="kv__k">Chance</span><span class="kv__v">2.100&#160;%</span></p><p class="kv kv--fact drop-card__t"><span class="kv__k">Tickets</span><span class="kv__v">1&#160;791 to 3&#160;890</span></p></article></div></div><figcaption>A 320px place, <code>container: data-table</code>, the card's columns: <b data-wprobe=".drop-card--fit|grid-template-columns"></b></figcaption></figure><figure class="cp-wfig" style="--w:640px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--data-table"><article class="drop-card drop-card--r3 drop-card--fit" style="--a: 1.79; --b: 3.89"><span class="fig fig--money fig--title drop-card__v"><span class="fig__v"><span class="icon icon--coin"></span>24.60<span class="drop-card__sr">&#160;coins</span></span></span><span class="media media--skin drop-card__art"><span class="drop-card__plate" aria-hidden="true"></span><svg class="drop-card__ring" viewBox="0 0 136 118" aria-hidden="true" focusable="false"><defs><linearGradient id="dc11-w2" x1="0" y1="0" x2="1" y2="1"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient></defs><path d="M128 59L98 110.96L38 110.96L8 59L38 7.04L98 7.04Z" stroke="url(#dc11-w2)"/></svg><img src="../concept/assets/skins/m4a1-s-hyper-beast.png" alt="" loading="lazy"></span><h4 class="drop-card__name"><span class="drop-card__w">M4A1-S</span><span class="drop-card__s">Hyper Beast</span><span class="drop-card__ax">Factory New · Classified</span><a class="link link--quiet drop-card__mkt" href="https://steamcommunity.com/market/" rel="external nofollow">Steam 28.10&#160;coins, 18&#160;Aug 14:02</a></h4><p class="kv kv--fact drop-card__ch"><span class="kv__k">Chance</span><span class="kv__v">2.100&#160;%</span></p><p class="kv kv--fact drop-card__t"><span class="kv__k">Tickets</span><span class="kv__v">1&#160;791 to 3&#160;890</span></p></article></div></div><figcaption>A 640px place, <code>container: data-table</code>, the card's columns: <b data-wprobe=".drop-card--fit|grid-template-columns"></b></figcaption></figure></div>
+  </div>
+</section>
 
 <section class="kt-sec" id="variants">
   <h2>Variants and sizes</h2>
   <p>One axis of data and one of form. The tier is the item's, not the screen's: it colours the ring, the bars, the edge and the light under the pointer, and a screen never chooses it. Widths and heights are read from the rendered cards, not from the stylesheet.</p>
   <ul class="kt-list">
     <li><b>Tier = the item's own.</b> <code>--r1</code> the rarest to <code>--r7</code> the commonest; v4 lights tier 4 and 5 a step brighter on the dark card, so they read <code>--bg-rarity-4-lit</code> and <code>--bg-rarity-5-lit</code>.</li>
-    <li><b>Form = the container's width.</b> The card (the default) where there is room for a column; the fit form (<code>--fit</code>) is laid as a row under 600px, the value over the skin on the left and the words on the right, where the data table gives it the whole width and the markup cannot change with the viewport. The Figure is <code>--title</code> on the card, and the fit form switches it to 18px by its own rule. The explicit row form (<code>--row</code>), which no page or script set, was deleted at step 6 (D-269, Q4).</li>
+    <li><b>Form = the container's width.</b> The card (the default) where there is room for a column; the fit form (<code>--fit</code>) is laid as a row in a data table under 35.5rem (568px), the value over the skin on the left and the words on the right, where the table gives it the whole width and the markup cannot change with the window. The Figure is <code>--title</code> on the card, and the fit form switches it to 18px by its own rule. The explicit row form (<code>--row</code>), which no page or script set, was deleted at step 6 (D-269, Q4).</li>
     <li><b>Width = the grid's.</b> The card fills its cell; it asks only for room for the skin column and the words.</li>
   </ul>
   <div class="kt-scene"><div class="cp-grid">
@@ -143,6 +164,13 @@ KitTokens.load().then(function () {
 });
 </script>
 
+<script>
+/* Behaviour at width: each caption reads the property its rule changes from the computed style, once the fonts are in, so the pair proves itself */
+document.fonts.ready.then(function () { document.querySelectorAll('[data-wprobe]').forEach(function (o) {
+  var p = o.getAttribute('data-wprobe').split('|'), el = o.closest('.cp-wfig').querySelector(p[0]), r = el.getBoundingClientRect();
+  o.textContent = p[1] === 'size' ? Math.round(r.width) + ' x ' + Math.round(r.height) : p[1] + ': ' + getComputedStyle(el).getPropertyValue(p[1]).trim();
+}); });
+</script>
 </div></main>
 </body>
 </html>

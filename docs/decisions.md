@@ -8519,3 +8519,72 @@ These are listed in `responsive.md`, "Container thresholds".
 - Style queries for the Button's modes, which Firefox lacks.
 - Custom-property knobs for a folding label.
 - Keeping `@media` in `button.css`.
+## D-291. Stage 10 step 4, round 2: the molecules measure their place, the page column becomes a container
+
+**Date:** 2026-12-15. **Stage:** 10, step 4, round 2 of 4. **Founder:** "да" (yes) to the molecules' roll call and its five questions; "да" (yes) to recording and committing the round.
+
+**The count.** 22 molecules: 19 adapt and 3 do not, so 19 + 3 = 22. Of the 19:
+- 2 fluid: Case tile, Item card;
+- 15 container;
+- 2 point: Account menu, a layer, and Filter chip, whose floor its holder sets.
+
+Table C had the Filter chip as a container.
+
+**A correction to D-290.** D-290 said the page column could not be a container because `container-type` makes it the containing block of fixed children, and the column holds the dialogs. Both halves were wrong:
+- Measured in Chromium 151 and WebKit 26.5, a size container traps neither a fixed nor an absolute child. Firefox is not installed here, so it is unchecked.
+- The dialog layers stand outside `.shell__main`.
+
+The atoms keep their places for their own reason: a component measures its nearest place.
+
+**The five answers.**
+1. **`.shell__main` is the container `page`.** Five molecules style their own box at a width, so their container is the column above them: Category bar, Event banner, Section head, Withdraw item and Account head. `.dialog` names itself `page` too, since a dialog is the page of what it holds.
+2. **The Section head reads `page`, not its own box.** Heads on one page agree. Measured on its own box, the narrow heads at 1440 would lose the wide form beside heads that keep it: 518 in the fair algorithm, 599 in "involves", 682 in "how this case works".
+3. **The sticky offset is a shell token, `--shell-sticky-top`.** It is 0, and `var(--size-header)` from `56.25rem`, set in `layout.css` and read by the Category bar.
+4. **The Filter chip's 44px floor is set by its holder,** `layout.css`, at the point, as for the Button in D-290.
+5. **900 is 51.875rem (830).** The column is 867 at an 899 window and 830 at 900, so windows 862 to 899 take the desktop form early.
+
+**Two numbers the proof changed.**
+- **1200 is 70rem (1120), not the column's 1130.** The stand's pipeline panel leaves a 1440 stand window a 1122 column, and 1130 would have changed every stand screen at 1440. In the product, windows 1190 to 1199 take the wide form early.
+- **The `data-table` container is on the grid form only, `.data-table--drops .data-table__t`.** A real table under size containment lost its rows' height: Withdraw's ledgers grew 8px at 360.
+
+**Placers.** Each placer below declares its container:
+
+| Container | Declared on | Read by |
+|---|---|---|
+| `pay-panel` | `.pay-panel` | Chosen method |
+| `pay-form` | `.pay-panel__form` | Copyable value |
+| `data-table` | `.data-table--drops .data-table__t` | Drop card `--fit` |
+| `ticker` | `.ticker` | Feed tile |
+| `stage-row` | `.case-stage__row` | Outcome card |
+| `recent-strip` | `.recent-drops__strip` | Recent drop card |
+
+**Also changed.**
+- The Event banner's frame moved to `layout.css`, beside the bleed it ends.
+- `--size-drop-v4` switches at `(width < 37.5rem)`.
+- The four existing molecule containers' px thresholds are now in rem, exactly.
+- The D-290 queries got their names, so a new container above them can never capture them.
+
+**The stand.** The stand column, `.kt-main` and `kit.html`'s `main`, declares every placer name, so an example shown alone has a place.
+- **Brought back:** the priced Button, the fitting Breadcrumb and the plate Tabs stopped answering the width on their stand pages at D-290, unseen because the proof read screens only.
+- **Named:**
+  - a stand page's column at 1440 is 1096, so a head shown there takes that place's form;
+  - the Filter chip alone has no floor at 360;
+  - three size containers fill their previews on `overview.html`;
+  - the stand Dialog's crypto form at 1440 stacks the address.
+
+**Proof.**
+- **All 120 coloured loads at 360 and 1440** match the committed record, apart from the server's port inside `url()` values.
+- **Rules compared at 16 windows:** only the named bands moved.
+  - 862 to 899: the banner, the heads.
+  - 1190 to 1199.
+  - About 900 to 1085: the address stacks.
+  - The deposit dialog: the phone tile to about 650, and the wide one at a 599 sheet.
+- **Pairs:** `design/kit/screens/s10-r2-*`.
+- **"Behaviour at width"** on the 17 adapting molecules' pages, with live pairs on 11, and level 2 on `responsive.html`.
+
+**Rejected.**
+- The Section head measuring its own box.
+- 1130 as the 1200 threshold.
+- A container on every `.data-table__t`.
+- Keeping `@media` in the molecules.
+- A threshold of 867 for 900, which would show the phone form beside a standing rail at 900 to 937.

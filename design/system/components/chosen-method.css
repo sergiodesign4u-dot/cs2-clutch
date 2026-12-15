@@ -24,4 +24,4 @@
 .chosen__t { display: grid; gap: var(--space-1); min-width: 0; margin: 0; }
 .chosen__k { color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.2; text-transform: uppercase; }
 .chosen__v { margin: 0; color: var(--text-hi); font-size: var(--size-head-l); font-weight: 900; line-height: 1.1; text-transform: uppercase; overflow-wrap: anywhere; } /* the large Section head's title, .sec-head--l */
-@media (max-width: 599px) { .chosen { --chosen-mark: var(--space-6); } .chosen__v { font-size: var(--size-title); } } /* on a phone the mark steps down to 32px so the name keeps its room */
+@container pay-panel (width < 35.5rem) { .chosen { --chosen-mark: var(--space-6); } .chosen__v { font-size: var(--size-title); } } /* on a phone the mark steps down to 32px so the name keeps its room */

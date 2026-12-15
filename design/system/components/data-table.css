@@ -30,7 +30,7 @@
 
 /* the drop table: a grid of Drop cards, one a row under 600px in its fit form; the tier heads stay in the markup and name each group for a
    screen reader */
-.data-table--drops .data-table__t { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--data-table-card), 1fr)); gap: var(--space-3); }
+.data-table--drops .data-table__t { container: data-table / inline-size; /* the place a fitted Drop card measures (D-291); on the grid form only, a real table under size containment loses its rows' height */ display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--data-table-card), 1fr)); gap: var(--space-3); }
 .data-table--drops .data-table__group { display: contents; }
 .data-table--drops .data-table__tier { display: none; }
 @media (max-width: 599px) { .data-table--drops .data-table__t { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); } }

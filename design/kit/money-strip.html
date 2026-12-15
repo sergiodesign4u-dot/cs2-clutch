@@ -53,6 +53,17 @@
     <tr><td><b>The note</b></td><td><a href="note-line.html">Note line</a> <code>.note.note--l.money-strip__note</code></td><td>the line under the case's block at the page's text size; the molecule only sets its measure and the 16px above it</td></tr>
   </tbody></table></div>
   <p class="kt-note">It holds three atoms: <a href="button.html">Button</a>, <a href="icon.html">Icon</a> and <a href="note-line.html">Note line</a>, and restyles none. What is the molecule's own is the plate, the panels, the figures and the round cards. The figures are not the <a href="figure.html">Figure</a> atom: their size is read off the strip's width (<code>--money-strip-fig</code>), which the Figure does not draw (see the page's questions in the round's report).</p>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The strip is a container already: <code>.money-strip { container: money-strip / inline-size }</code>. Round 2 rewrote its thresholds from px to rem, exactly: <code>max-width: 819px</code> became <code>width &lt;= 51.1875rem</code>, 575px <code>35.9375rem</code>, 479px <code>29.9375rem</code>, 979px <code>61.1875rem</code>. Behaviour is unchanged, no band moved.</p>
+    <ul class="kt-list">
+      <li><b>Up to 61.1875rem (979px):</b> the "What this case pays" strip lays its figures in two columns, the stub over them.</li>
+      <li><b>Up to 51.1875rem (819px):</b> the stub goes and the figure steps to 38px.</li>
+      <li><b>Up to 35.9375rem (575px) and 29.9375rem (479px):</b> the rate fills the strip and the case steps down to 112px.</li>
+    </ul>
+    <p><b>Why this way:</b> the same block fills a column on Home and a narrower one in a dialog, so it reads its own width.</p>
+
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">

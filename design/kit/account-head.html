@@ -31,6 +31,17 @@
   .cp-w { min-width: 0; max-width: 100%; }
   @media (max-width: 599px) { .cp-stage { padding-inline: 0; } .cp-wide { margin-inline: -18px; padding-inline: 0; } } /* a sample at a phone stands in the 328px a screen gives it, the scene's own 18px given back */
   .cp-w--scroll { overflow-x: auto; }
+
+  /* Behaviour at width (stage 10 step 4, round 2): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; }
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+  .cp-wbox { box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
+  .cp-wplace--page { container: page / inline-size; } /* as the page column, layout.css */
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Molecules &middot; Heads and ways &middot; level 2</span>
@@ -45,8 +56,8 @@
   <div class="kt-tbl"><table style="min-width:760px"><thead><tr><th>Part</th><th>Class or element</th><th>What to change there</th></tr></thead><tbody>
     <tr><td><b>The head</b></td><td><code>.account-head</code>, <code>--stage</code> (a region labelled My account)</td><td>the stack of breadcrumb, band and tabs; its own geometry, <code>--account-head-*</code></td></tr>
     <tr><td><b>Breadcrumb</b></td><td><code>.crumb</code> (<a href="breadcrumb.html">Breadcrumb</a>)</td><td>the head only sets the 12px under it</td></tr>
-    <tr><td><b>Band</b></td><td><code>.account-head__row</code></td><td>the Cases pink under the stripes with its lit top edge; on the stage the item's grade (<code>--item-tier</code>) from the card's dark; the operators over its right end from 1200px (<code>::after</code>, <code>--art-footer-agents</code>)</td></tr>
-    <tr><td><b>Who</b></td><td><code>.account-head__who</code>, <code>__names</code>, <code>__name</code>; <code>.avatar--xl</code></td><td>the picture (64, 88 from 600px on the plain form), the name in heavy type, in italic capitals on the stage</td></tr>
+    <tr><td><b>Band</b></td><td><code>.account-head__row</code></td><td>the Cases pink under the stripes with its lit top edge; on the stage the item's grade (<code>--item-tier</code>) from the card's dark; the operators over its right end from a page column of 70rem (<code>::after</code>, <code>--art-footer-agents</code>)</td></tr>
+    <tr><td><b>Who</b></td><td><code>.account-head__who</code>, <code>__names</code>, <code>__name</code>; <code>.avatar--xl</code></td><td>the picture (64, 88 from a column of 35.5rem on the plain form), the name in heavy type, in italic capitals on the stage</td></tr>
     <tr><td><b>Chips</b></td><td><code>.account-head__id</code>, <code>--steam</code>; <code>.account-head__steam</code> (a link)</td><td>the ID and the Steam account on a dark plate over the art; with none linked, the chip is the missing figure and the way to Settings</td></tr>
     <tr><td><b>Money plate</b></td><td><code>.account-head__money</code>, <code>__figs</code>, <code>__add</code></td><td>the pair and Add funds on one dark plate; the balance lit in gold, the captions in spaced capitals, a hairline between the two</td></tr>
     <tr><td><b>Skin</b></td><td><code>.account-head__show</code>, <code>__skin</code>, <code>__foil</code></td><td>the most valuable item breaking out over the band's top, turned <code>--account-head-tilt</code>, breathing, its contact shadow and the foil across its own shape</td></tr>
@@ -55,6 +66,18 @@
     <tr><td><b>Tabs</b></td><td><code>.tabs.tabs--plate</code> (<a href="tabs.html">Tabs</a>)</td><td>the bar plate under the band; the current tab is not a link (D-58)</td></tr>
     <tr><td><b>Spoken heading</b></td><td><code>.account-head__sr</code></td><td>the screen's H1 for a screen reader, where the head is the screen's own head (My items)</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The head measures the page column, <code>@container page</code>, in <code>account-head.css</code>; <code>.shell__main</code> declares it. The head is itself a container, <code>account-head</code>, which its <a href="tabs.html">Tabs</a> measure.</p>
+    <ul class="kt-list">
+      <li><b>Under 35.5rem (568px):</b> the name at <code>--size-title</code>, the money plate the band's width in two columns, Add funds on its own line; on the stage the skin is 260px and the name <code>--size-head-l</code>.</li>
+      <li><b>From 35.5rem:</b> the plain form's avatar is 88px.</li>
+      <li><b>From 51.875rem (830px):</b> the padding steps from <code>--space-4</code> to <code>--space-5</code>; under it the stage stacks, skin first.</li>
+      <li><b>From 70rem (1120px):</b> the operators stand over the right end of the band; under it the stage name is 34px, so a long name does not break.</li>
+    </ul>
+    <p><b>Why this way:</b> 35.5rem is exact against a 600 window; 51.875rem is the column at a 900 window to the nearest, so the windows 862 to 899 get the desktop padding and the stage side by side early; 70rem puts the windows 1190 to 1199 on the operators early.</p>
+<div class="cp-wpair"><figure class="cp-wfig" style="--w:320px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--page"><div class="account-head account-head--stage" role="region" aria-label="My account"><nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="#anatomy">Home</a></li><li><a href="#anatomy">My account</a></li><li><span aria-current="page">My items</span></li></ol></nav><div class="account-head__row" style="--item-tier: var(--bg-rarity-2)"><span class="account-head__word" aria-hidden="true">Asiimov</span><div class="account-head__who"><img class="avatar avatar--xl" src="../visuals/avatars/a5.webp" alt=""><div class="account-head__names"><p class="account-head__id">ID acc-7f3a91c4</p><p class="account-head__id account-head__id--steam"><span class="icon icon--steam" aria-hidden="true"></span><a class="link link--quiet link--hi" href="#anatomy">Steam nightjar_cs</a></p></div><p class="account-head__name">nightjar_cs</p></div><div class="account-head__money"><div class="account-head__figs"><span class="fig fig--money fig--title"><span class="fig__v"><span class="icon icon--coin" aria-hidden="true"></span>74.20</span><span class="fig__c">Balance</span></span><span class="fig fig--soft fig--title"><span class="fig__v"><span class="icon icon--pistol" aria-hidden="true"></span>140.95</span><span class="fig__c">Value of items held</span></span></div><a class="button button--primary button--m account-head__add" href="#anatomy" aria-label="Add funds. We add 5.00% in coins on top, up to 100 coins per 24 hours"><span class="button__label">Add funds</span><span class="badge button__pin" aria-hidden="true">5%</span></a></div><figure class="account-head__show" data-show><span class="account-head__skin" aria-hidden="true" data-skin><img src="../concept/assets/skins/awp-asiimov.png" alt=""><span class="account-head__foil"></span></span><figcaption class="account-head__cap"><span class="account-head__k">Highest value</span><span>AWP Asiimov</span><span class="fig fig--money"><span class="fig__v"><span class="icon icon--coin" role="img" aria-label="coins"></span><span>66.05</span></span></span></figcaption></figure></div><nav class="tabs tabs--plate" aria-label="Account"><span class="tabs__t" aria-current="page"><span class="icon icon--box" aria-hidden="true"></span>My items</span><a class="tabs__t" href="#anatomy"><span class="icon icon--history" aria-hidden="true"></span>History</a><a class="tabs__t" href="#anatomy"><span class="icon icon--user" aria-hidden="true"></span>Profile</a><a class="tabs__t" href="#anatomy"><span class="icon icon--settings" aria-hidden="true"></span>Settings</a></nav></div></div></div><figcaption>A 320px place, <code>container: page</code>, the name's size: <b data-wprobe=".account-head__name|font-size"></b></figcaption></figure><figure class="cp-wfig" style="--w:640px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--page"><div class="account-head account-head--stage" role="region" aria-label="My account"><nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="#anatomy">Home</a></li><li><a href="#anatomy">My account</a></li><li><span aria-current="page">My items</span></li></ol></nav><div class="account-head__row" style="--item-tier: var(--bg-rarity-2)"><span class="account-head__word" aria-hidden="true">Asiimov</span><div class="account-head__who"><img class="avatar avatar--xl" src="../visuals/avatars/a5.webp" alt=""><div class="account-head__names"><p class="account-head__id">ID acc-7f3a91c4</p><p class="account-head__id account-head__id--steam"><span class="icon icon--steam" aria-hidden="true"></span><a class="link link--quiet link--hi" href="#anatomy">Steam nightjar_cs</a></p></div><p class="account-head__name">nightjar_cs</p></div><div class="account-head__money"><div class="account-head__figs"><span class="fig fig--money fig--title"><span class="fig__v"><span class="icon icon--coin" aria-hidden="true"></span>74.20</span><span class="fig__c">Balance</span></span><span class="fig fig--soft fig--title"><span class="fig__v"><span class="icon icon--pistol" aria-hidden="true"></span>140.95</span><span class="fig__c">Value of items held</span></span></div><a class="button button--primary button--m account-head__add" href="#anatomy" aria-label="Add funds. We add 5.00% in coins on top, up to 100 coins per 24 hours"><span class="button__label">Add funds</span><span class="badge button__pin" aria-hidden="true">5%</span></a></div><figure class="account-head__show" data-show><span class="account-head__skin" aria-hidden="true" data-skin><img src="../concept/assets/skins/awp-asiimov.png" alt=""><span class="account-head__foil"></span></span><figcaption class="account-head__cap"><span class="account-head__k">Highest value</span><span>AWP Asiimov</span><span class="fig fig--money"><span class="fig__v"><span class="icon icon--coin" role="img" aria-label="coins"></span><span>66.05</span></span></span></figcaption></figure></div><nav class="tabs tabs--plate" aria-label="Account"><span class="tabs__t" aria-current="page"><span class="icon icon--box" aria-hidden="true"></span>My items</span><a class="tabs__t" href="#anatomy"><span class="icon icon--history" aria-hidden="true"></span>History</a><a class="tabs__t" href="#anatomy"><span class="icon icon--user" aria-hidden="true"></span>Profile</a><a class="tabs__t" href="#anatomy"><span class="icon icon--settings" aria-hidden="true"></span>Settings</a></nav></div></div></div><figcaption>A 640px place, <code>container: page</code>, the name's size: <b data-wprobe=".account-head__name|font-size"></b></figcaption></figure></div>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">
@@ -63,7 +86,7 @@
   <ul class="kt-list">
     <li><b>Form = the page.</b> Plain on the account pages (History, Profile, Settings; grey so far); stage on My items, where the band shows what the account holds at its best (D-242).</li>
     <li><b>Content = what is linked and held.</b> A Steam account linked shows its name as a quiet white link; none linked, the chip says so and leads to Settings (D-150). On the stage, nothing readable held hides the skin: the band is the Cases pink again and the operators stand where the skin stood.</li>
-    <li><b>Width = the head's own breakpoints.</b> The picture is 64 on a phone and 88 from 600px on the plain form, 64 on the stage; the padding 16, then 24 from 900px; the operators from 1200px. The stage stacks under 900px, skin first; under 600px the money plate takes the band's width and Add funds its own line.</li>
+    <li><b>Width = the head's own breakpoints.</b> The picture is 64 on a phone and 88 from a page column of 35.5rem on the plain form, 64 on the stage; the padding 16, then 24 from 51.875rem; the operators from 70rem. The stage stacks under 51.875rem, skin first; under 35.5rem the money plate takes the band's width and Add funds its own line.</li>
   </ul>
   <h3>Plain</h3>
   <p>At a phone the plain form is wider than the screen: 369px at its narrowest with a Steam account linked, 432px with none, as <code>kit.css</code> draws it, against the 328px a 360 screen gives. No coloured screen wears it yet, so the frame scrolls it here and the step that colours the account pages fixes it (reported, not redrawn).</p>
@@ -146,6 +169,13 @@ KitTokens.load().then(function () {
 });
 </script>
 
+<script>
+/* Behaviour at width: each caption reads the property its rule changes from the computed style, once the fonts are in, so the pair proves itself */
+document.fonts.ready.then(function () { document.querySelectorAll('[data-wprobe]').forEach(function (o) {
+  var p = o.getAttribute('data-wprobe').split('|'), el = o.closest('.cp-wfig').querySelector(p[0]), r = el.getBoundingClientRect();
+  o.textContent = p[1] === 'size' ? Math.round(r.width) + ' x ' + Math.round(r.height) : p[1] + ': ' + getComputedStyle(el).getPropertyValue(p[1]).trim();
+}); });
+</script>
 </div></main>
 </body>
 </html>

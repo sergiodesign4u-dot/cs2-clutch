@@ -34,6 +34,17 @@
   .cp-plate { box-sizing: border-box; width: min(100%, 560px); padding: 22px; border-radius: var(--radius-card); background: var(--bg-act-stripes), var(--bg-fair); box-shadow: var(--line-lit-top), var(--depth-fair); color: var(--text-on-plate); }
   @media (max-width: 599px) { .cp-plate { padding: var(--space-3-5); } }
   .cp-well { display: grid; gap: var(--space-3); padding: 9px var(--space-3); border-radius: var(--radius-s); background: var(--bg-hash-well-on-plate); box-shadow: var(--line-edge-lit-on-plate); }
+
+  /* Behaviour at width (stage 10 step 4, round 2): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; }
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+  .cp-wbox { box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
+  .cp-wplace--pay-form { container: pay-form / inline-size; } /* as payment-panel.css, on .pay-panel__form */
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Molecules &middot; Inputs and menus &middot; level 2</span>
@@ -56,6 +67,16 @@
     <tr><td><b>Ground</b></td><td><code>.copy-value--on-plate</code></td><td>on a plate that keeps its colour in both themes, the Proof block's dark well on the fair blue: the key reads <code>--text-body-on-plate</code> and the answer <code>--text-match-on-plate</code> (D-266); the value's chip keeps its dark veil (<code>--copy-value-bg-on-plate</code>), edge (<code>--line-edge-on-plate</code>) and white ink (<code>--text-on-plate</code>). <i>The molecule's own.</i></td></tr>
     <tr><td><b>Key-value line</b></td><td><a href="key-value-line.html">the atom</a></td><td>the step-2 inventory listed it as held (corrected at D-265), but no coloured state wears <code>.kv</code> inside this block: the molecule draws its own key and value. See the questions in the round's report</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The address form measures the pay form it stands in: <code>@container pay-form (width &gt;= 35.5rem)</code> in <code>copyable-value.css</code>. The <a href="payment-panel.html">Payment panel</a> declares it on its form (<code>.pay-panel__form { container: pay-form / inline-size }</code>).</p>
+    <ul class="kt-list">
+      <li><b>From 35.5rem:</b> <code>--address</code> is two columns, the QR at <code>calc(4 * var(--size-tap))</code>, 176px, and the address beside it.</li>
+      <li><b>Under 35.5rem:</b> one column, the QR over the address.</li>
+    </ul>
+    <p><b>Why this way:</b> the QR needs room beside the address, and the room is the form's, not the window's. The form is narrower than the page column (it sits in the panel, inside the column's padding), so at windows 900 to about 1085 the form is under 35.5rem and the address stacks, where the old window point put it beside the QR.</p>
+<div class="cp-wpair"><figure class="cp-wfig" style="--w:320px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--pay-form"><div class="copy-value copy-value--address"><span class="copy-value__qr" role="img" aria-label="QR code of the deposit address">QR code</span><div class="copy-value__body"><span class="copy-value__k">Your deposit address</span><code class="copy-value__v">bc1q9h7x4k2m8d0v3s6n5r7t2w4y8z0p3a5c7e9x4k2</code><div class="copy-value__row"><button class="button button--ghost button--m" type="button">Copy</button><span class="copy-value__said" role="status" aria-live="polite"></span></div></div></div></div></div><figcaption>A 320px place, <code>container: pay-form</code>, the address columns: <b data-wprobe=".copy-value--address|grid-template-columns"></b></figcaption></figure><figure class="cp-wfig" style="--w:640px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--pay-form"><div class="copy-value copy-value--address"><span class="copy-value__qr" role="img" aria-label="QR code of the deposit address">QR code</span><div class="copy-value__body"><span class="copy-value__k">Your deposit address</span><code class="copy-value__v">bc1q9h7x4k2m8d0v3s6n5r7t2w4y8z0p3a5c7e9x4k2</code><div class="copy-value__row"><button class="button button--ghost button--m" type="button">Copy</button><span class="copy-value__said" role="status" aria-live="polite"></span></div></div></div></div></div><figcaption>A 640px place, <code>container: pay-form</code>, the address columns: <b data-wprobe=".copy-value--address|grid-template-columns"></b></figcaption></figure></div>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">
@@ -64,7 +85,7 @@
   <ul class="kt-list">
     <li><b>Block.</b> Key, value and Copy stacked: a ticket or reference id, a seed or hash the person reads whole.</li>
     <li><b>Inline (<code>--inline</code>).</b> The one-line strip under the open act: key and value on one centred line, no Copy. It stands under the case screen's open act as the server seed hash.</li>
-    <li><b>Address (<code>--address</code>).</b> A wallet address with its QR: the QR beside the address from 600px up, over it under 600px. Narrow the window to see it stack.</li>
+    <li><b>Address (<code>--address</code>).</b> A wallet address with its QR: the QR beside the address in a pay form of 35.5rem (568px) and more, over it under that. The two live places under Anatomy, Behaviour at width, show it.</li>
     <li><b>Ground, on a plate (<code>--on-plate</code>).</b> The theme's ground is the default: in the light theme the key turns to dark ink. A plate that keeps its colour in both themes (the Proof block's dark hash well on the fair blue, round 3b) wears <code>.copy-value--on-plate</code>: the key, the value's chip and the answer keep the dark theme's look in light (D-266). The Copy Button beside it keeps the Button's own look, which turns light in the light theme: read again at step 7.</li>
   </ul>
   <div class="kt-scene"><div class="cp-state-row" style="padding:18px">
@@ -137,6 +158,13 @@ KitTokens.load().then(function () {
 });
 </script>
 
+<script>
+/* Behaviour at width: each caption reads the property its rule changes from the computed style, once the fonts are in, so the pair proves itself */
+document.fonts.ready.then(function () { document.querySelectorAll('[data-wprobe]').forEach(function (o) {
+  var p = o.getAttribute('data-wprobe').split('|'), el = o.closest('.cp-wfig').querySelector(p[0]), r = el.getBoundingClientRect();
+  o.textContent = p[1] === 'size' ? Math.round(r.width) + ' x ' + Math.round(r.height) : p[1] + ': ' + getComputedStyle(el).getPropertyValue(p[1]).trim();
+}); });
+</script>
 </div></main>
 </body>
 </html>

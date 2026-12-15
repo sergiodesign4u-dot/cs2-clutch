@@ -56,7 +56,7 @@
 .mode-card__act, .mode-card__later { position: relative; z-index: 3; align-self: flex-start; display: flex; justify-content: center; align-items: center; box-sizing: border-box; width: max-content; min-width: 56cqw; max-width: 100%; min-height: var(--size-button-m); margin: auto 0 0; padding: 0 var(--size-button-s-pad); border-radius: var(--radius-button); }
 .mode-card__act { line-height: 1.4; text-align: center; }
 .mode-card__later { background: var(--color-mode-later); box-shadow: var(--shadow-mode-later); -webkit-backdrop-filter: blur(var(--blur-mode-later)); backdrop-filter: blur(var(--blur-mode-later)); color: var(--text-on-plate); font-size: max(var(--size-unit), min(var(--size-xs), 4.6cqw)); font-weight: 700; letter-spacing: var(--tracking-tight); line-height: 1.3; text-shadow: var(--shadow-mode-line); text-transform: uppercase; white-space: nowrap; }
-@container (max-width: 159px) { .mode-card__later { padding: 0 var(--space-2); letter-spacing: 0; } } /* a stacked card under 160px: the plate spans it, so its sides come from the padding, not the tracking */
+@container (width <= 9.9375rem) { .mode-card__later { padding: 0 var(--space-2); letter-spacing: 0; } } /* a stacked card under 160px: the plate spans it, so its sides come from the padding, not the tracking */
 
 /* stacked (the art in the top right breaking the top edge, the words under it across the card) is drawn by the row's form, --fit below; the
    explicit .mode-card--stack, which no page or script set, was deleted at stage 08 step 6 (D-269, Q4) */
@@ -84,7 +84,7 @@
 
 /* modifier needed by .mode-row, D-232: the fitted card takes the stacked form wherever the row is narrow, by the row's own width,
    and the side form elsewhere, from design/v4/modes.css @container modes. The container, mode-row, is the row's. */
-@container mode-row (max-width: 515px) or ((min-width: 624px) and (max-width: 991px)) {
+@container mode-row (width <= 32.1875rem) or ((width >= 39rem) and (width <= 61.9375rem)) {
   .mode-card--fit { --dy: -6; aspect-ratio: auto; padding: var(--space-3); }
   .mode-card--fit::before { -webkit-mask: linear-gradient(180deg, black 28%, transparent 62%); mask: linear-gradient(180deg, black 28%, transparent 62%); }
   .mode-card--fit::after { --rx: calc((100 - (100 - var(--ol)) * var(--k) + var(--dx) + var(--ow) * var(--k) / 2) * 1cqw); --ry: calc((var(--ot) * var(--k) + var(--dy) + var(--ow) * var(--k) / 2) * 1cqw);

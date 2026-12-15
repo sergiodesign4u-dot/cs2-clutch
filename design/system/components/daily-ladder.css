@@ -64,7 +64,7 @@
 .daily__box--time .daily__box-v { color: var(--text-time); } /* the reset clock's figure, --text-time since step 7 (D-271, Q3) */
 .daily__box > .icon--coin { font-size: var(--size-title); }
 .daily__clock { flex: 0 0 auto; width: 1em; height: 1em; font-size: var(--size-title); fill: none; stroke: var(--text-time); stroke-width: 2.2; stroke-linecap: round; }
-@container daily (min-width: 1080px) {
+@container daily (width >= 67.5rem) {
   .daily__head--titled { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 var(--space-5); }
   .daily__head--titled .daily__title { display: contents; }
   .daily__head--titled .daily__heading { grid-column: 1; grid-row: 1; }
@@ -72,7 +72,7 @@
   .daily__head--titled :is(.daily__lead, .daily__note) { grid-column: 1 / -1; }
   .daily__head--titled .daily__lead { margin-top: var(--space-3-5); }
 }
-@container daily (min-width: 761px) and (max-width: 1079px) {
+@container daily (width >= 47.5625rem) and (width <= 67.4375rem) {
   .daily__head--titled .daily__title { flex-basis: 100%; }
   .daily__row { flex: 1 1 100%; }
   .daily__boxes, .daily__box, .daily__row > .button { flex: 1 1 auto; }
@@ -114,7 +114,7 @@
 .daily__tier.is-live .daily__skin { animation: daily-lift 2.6s ease-in-out infinite alternate; } /* ready: the skins lift a little and settle */
 @keyframes daily-lift { to { translate: 0 -8%; } }
 .daily--acct .daily__tier.is-locked .daily__art { filter: brightness(.45) saturate(.75); } /* a case not reached is darkened, the card keeps its colour */
-@container daily (min-width: 761px) and (max-width: 1199px) {
+@container daily (width >= 47.5625rem) and (width <= 74.9375rem) {
   .daily__art.media--case { bottom: var(--daily-art-foot-live); }
   .daily__cards { margin-top: max(var(--daily-space-4-5), calc((100cqi - 2 * var(--space-5-5) - 4 * var(--space-3)) / 5 * .825 - var(--daily-reach-mid))); }
 }
@@ -136,7 +136,7 @@
 }
 
 /* a phone, after the still rules as in v4, so a live card on a phone lifts 6px under the pointer either way */
-@container daily (max-width: 760px) {
+@container daily (width <= 47.5rem) {
   .daily__panel { padding: var(--daily-space-4-5) var(--space-4); }
   .daily__panel::before { background: var(--art-daily-ground) 82% 0 / auto var(--daily-ground-s) no-repeat; -webkit-mask: var(--gradient-daily-fade-s); mask: var(--gradient-daily-fade-s); }
   .daily__heading { gap: var(--space-3); font-size: var(--daily-heading-s); }
@@ -159,31 +159,31 @@
   .daily__chip { font-size: var(--size-chip); }
   .daily__tier.is-live { translate: none; align-items: stretch; }
 }
-@media (hover: hover) { @container daily (max-width: 760px) { .daily__tier.is-live:hover { translate: 0 calc(-1 * var(--space-1-5)); } } }
-@container daily (min-width: 440px) and (max-width: 760px) {
+@media (hover: hover) { @container daily (width <= 47.5rem) { .daily__tier.is-live:hover { translate: 0 calc(-1 * var(--space-1-5)); } } }
+@container daily (width >= 27.5rem) and (width <= 47.5rem) {
   .daily__cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .daily__tier:nth-child(4) { grid-column: 2 / span 2; }
   .daily__tier:last-child { grid-column: 4 / span 2; }
   .daily__name { font-size: var(--size-title); }
 }
-@container daily (max-width: 459px) {
+@container daily (width <= 28.6875rem) {
   .daily__box--time { height: var(--size-tap); }
   .daily__box--time > .daily__box-t { display: flex; align-items: baseline; gap: var(--space-2); }
   .daily__box--time .daily__box-c { white-space: nowrap; }
   .daily--guest .daily__boxes { display: flex; width: auto; }
   .daily--acct .daily__boxes { grid-template-columns: minmax(0, 1fr); }
 }
-@container daily (min-width: 761px) and (max-width: 1079px) {
+@container daily (width >= 47.5625rem) and (width <= 67.4375rem) {
   .daily--guest :is(.daily__boxes, .daily__box, .daily__row > .button) { flex: 0 0 auto; }
 }
-@container daily (min-width: 900px) and (max-width: 1079px) {
+@container daily (width >= 56.25rem) and (width <= 67.4375rem) {
   .daily--guest .daily__head--titled { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 var(--space-5); }
   .daily--guest .daily__head--titled .daily__title { display: contents; }
   .daily--guest .daily__head--titled .daily__heading { grid-column: 1; grid-row: 1; }
   .daily--guest .daily__head--titled .daily__row { grid-column: 2; grid-row: 1; justify-self: end; justify-content: flex-end; flex: none; }
   .daily--guest .daily__head--titled .daily__lead { grid-column: 1 / -1; margin-top: var(--space-3-5); }
 }
-@container daily (min-width: 460px) and (max-width: 760px) {
+@container daily (width >= 28.75rem) and (width <= 47.5rem) {
   .daily--guest .daily__row { width: auto; flex-wrap: nowrap; }
   .daily--guest .daily__boxes { display: flex; width: auto; }
   .daily--guest :is(.daily__box, .daily__row > .button) { flex: 0 0 auto; }
@@ -191,9 +191,9 @@
   .daily--acct .daily__boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .daily--acct .daily__box--time:nth-child(odd) { grid-column: auto; }
 }
-@container daily (min-width: 761px) and (max-width: 899px) {
+@container daily (width >= 47.5625rem) and (width <= 56.1875rem) {
   .daily--guest .daily__head--titled { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--space-5); }
   .daily--guest .daily__head--titled .daily__row { grid-column: 2; grid-row: 1; display: grid; gap: var(--space-2-5); width: auto; flex: none; }
   .daily--guest .daily__head--titled :is(.daily__boxes, .daily__box) { display: flex; width: 100%; }
 }
-@container daily (min-width: 761px) { .daily__name { font-size: min(var(--size-l), 2.5cqw); } }
+@container daily (width >= 47.5625rem) { .daily__name { font-size: min(var(--size-l), 2.5cqw); } }

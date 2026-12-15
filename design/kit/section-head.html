@@ -27,6 +27,17 @@
   .cp-shot { margin: 0; display: grid; gap: 6px; padding: 10px; border-radius: 10px; background: var(--bg-card); box-shadow: var(--line-edge); }
   .cp-shot img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
   .cp-shot figcaption { font-size: 12px; color: var(--text-meta); }
+
+  /* Behaviour at width (stage 10 step 4, round 2): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; }
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+  .cp-wbox { box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
+  .cp-wplace--page { container: page / inline-size; } /* as the page column, layout.css */
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Molecules &middot; Heads and ways &middot; level 2</span>
@@ -40,22 +51,33 @@
     <div class="sec-head sec-head--upgrade"><h2 class="sec-head__title"><span class="sec-head__tile" aria-hidden="true"><span class="icon icon--cup"></span></span>Best drops</h2><p class="sec-head__sub">By value. <a class="link link--arrow link--l" href="#anatomy">What usually drops</a></p></div>
   </div></div>
   <div class="kt-tbl"><table style="min-width:620px"><thead><tr><th>Part</th><th>Class or element</th><th>What to change there</th></tr></thead><tbody>
-    <tr><td><b>The head</b> (the molecule's own)</td><td><code>.sec-head</code></td><td>the grid from 900px (title, then the line); the colour as <code>--sec-g</code> (the tile) and <code>--sec-c</code> (the line); 16px under it</td></tr>
+    <tr><td><b>The head</b> (the molecule's own)</td><td><code>.sec-head</code></td><td>the grid from a page column of 51.875rem (title, then the line); the colour as <code>--sec-g</code> (the tile) and <code>--sec-c</code> (the line); 16px under it</td></tr>
     <tr><td><b>The title</b> (the molecule's own)</td><td><code>.sec-head__title</code> (an h1 or h2)</td><td>20px, 900, uppercase, line height 1.1; 14px between the tile and the words</td></tr>
-    <tr><td><b>The tile</b> (the molecule's own)</td><td><code>.sec-head__tile</code></td><td>the stripes over the mode's gradient, the lit top edge, the 42px square (34px under 600px)</td></tr>
-    <tr><td><b>The mark</b></td><td><a href="icon.html">Icon</a> in the tile</td><td>the glyph at 22px (18px under 600px); only its name changes</td></tr>
-    <tr><td><b>The line</b> (the molecule's own)</td><td><code>.sec-head::after</code>, from 900px</td><td>2px in the mode's colour fading to nothing; at least 96px long</td></tr>
-    <tr><td><b>The sub line</b> (the molecule's own)</td><td><code>.sec-head__sub</code></td><td>16px in the quiet ink, at most 68 characters; under the title, and beside it from 1200px</td></tr>
+    <tr><td><b>The tile</b> (the molecule's own)</td><td><code>.sec-head__tile</code></td><td>the stripes over the mode's gradient, the lit top edge, the 42px square (34px in a column under 35.5rem)</td></tr>
+    <tr><td><b>The mark</b></td><td><a href="icon.html">Icon</a> in the tile</td><td>the glyph at 22px (18px in a column under 35.5rem); only its name changes</td></tr>
+    <tr><td><b>The line</b> (the molecule's own)</td><td><code>.sec-head::after</code>, from a column of 51.875rem</td><td>2px in the mode's colour fading to nothing; at least 96px long</td></tr>
+    <tr><td><b>The sub line</b> (the molecule's own)</td><td><code>.sec-head__sub</code></td><td>16px in the quiet ink, at most 68 characters; under the title, and beside it from a column of 70rem</td></tr>
     <tr><td><b>The onward link</b></td><td><a href="text-link.html">Text link</a> <code>.link--arrow .link--l</code> in the sub line</td><td>the arrow link at the sub line's size, 16px; the wording</td></tr>
     <tr><td><b>The count</b></td><td><a href="badge.html">Badge</a> <code>.badge--count .badge--l</code> after the title</td><td>how many things the section holds</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The head measures the page column, <code>@container page</code>, in <code>section-head.css</code>: <code>.shell__main</code> declares it, and so does the <a href="dialog.html">Dialog</a> (<code>.dialog { container: dialog page / inline-size }</code>), because a dialog is the page of what it holds.</p>
+    <ul class="kt-list">
+      <li><b>Under 35.5rem (568px):</b> the tile steps to <code>--sec-head-tile-s</code>, 34px, the glyph to 18px and the large title to 21px.</li>
+      <li><b>From 51.875rem (830px):</b> the head is a grid: the title, then the line beside it, the sub line under.</li>
+      <li><b>From 70rem (1120px):</b> a head with a sub line puts it beside the title, before the line.</li>
+    </ul>
+    <p><b>Why this way:</b> heads on one page agree. Measured on its own box, the narrow heads at 1440 (518px the fair algorithm, 599px "involves", 682px "how this case works") would have lost the wide form beside heads that keep it. 35.5rem is the column at a 600 window, exact; 51.875rem is the column at a 900 window to the nearest, so the windows 862 to 899 get the wide form early; 70rem puts the windows 1190 to 1199 on the wide form early. In the deposit dialog the tile follows the dialog's width: wide at a 599 sheet, the phone form from 600 to about 650.</p>
+<div class="cp-wpair"><figure class="cp-wfig" style="--w:320px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--page"><div class="sec-head sec-head--upgrade"><h2 class="sec-head__title"><span class="sec-head__tile" aria-hidden="true"><span class="icon icon--cup"></span></span>Best drops</h2><p class="sec-head__sub">By value. <a class="link link--arrow link--l" href="#anatomy">What usually drops</a></p></div></div></div><figcaption>A 320px place, <code>container: page</code>, the head's display: <b data-wprobe=".sec-head|display"></b></figcaption></figure><figure class="cp-wfig" style="--w:900px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--page"><div class="sec-head sec-head--upgrade"><h2 class="sec-head__title"><span class="sec-head__tile" aria-hidden="true"><span class="icon icon--cup"></span></span>Best drops</h2><p class="sec-head__sub">By value. <a class="link link--arrow link--l" href="#anatomy">What usually drops</a></p></div></div></div><figcaption>A 900px place, <code>container: page</code>, the head's display: <b data-wprobe=".sec-head|display"></b></figcaption></figure></div>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">
   <h2>Variants and sizes</h2>
   <p>Two axes. Each carries its rule, so the next screen picks by the rule. Sizes are read from the render.</p>
   <ul class="kt-list">
-    <li><b>Size = the head's job.</b> M is a section's head (20px). L is Featured cases' larger title on Home and a screen's H1 where the screen has no head block of its own (Deposit, D-237); 26px, and 21px under 600px (D-234).</li>
+    <li><b>Size = the head's job.</b> M is a section's head (20px). L is Featured cases' larger title on Home and a screen's H1 where the screen has no head block of its own (Deposit, D-237); 26px, and 21px in a column under 35.5rem (D-234).</li>
     <li><b>Data = the mode the section belongs to.</b> Cases is the default, pink to violet. Upgrade is amber, Battles blue, Showdowns red; the colour is a modifier and the mark is an Icon in the tile. The colour names the section's mode and never a state.</li>
     <li><b>Content = optional parts.</b> A sub line, an onward link in it, a count beside the title. A head with none of them is the title and its tile.</li>
   </ul>
@@ -79,7 +101,7 @@
     <div class="sec-head"><h2 class="sec-head__title"><span class="sec-head__tile" aria-hidden="true"><span class="icon icon--box"></span></span>Inventory<span class="badge badge--count badge--l">6</span></h2></div>
     <div class="sec-head sec-head--showdowns"><h2 class="sec-head__title"><span class="sec-head__tile" aria-hidden="true"><span class="icon icon--pulse"></span></span>Published against observed</h2><p class="sec-head__sub">What we publish for each tier, and what actually came out.</p></div>
   </div></div>
-  <p class="kt-note">Under 900px the line is gone and the sub line stands under the title; from 900px the line runs beside the title and the sub line stands under it; from 1200px a head with a sub line puts it beside the title, before the line. Resize the window to see each.</p>
+  <p class="kt-note">In a page column under 51.875rem the line is gone and the sub line stands under the title; from 51.875rem the line runs beside the title and the sub line stands under it; from 70rem a head with a sub line puts it beside the title, before the line. Resize the window to see each.</p>
 </section>
 
 <section class="kt-sec" id="when">
@@ -130,6 +152,13 @@ KitTokens.load().then(function () {
 });
 </script>
 
+<script>
+/* Behaviour at width: each caption reads the property its rule changes from the computed style, once the fonts are in, so the pair proves itself */
+document.fonts.ready.then(function () { document.querySelectorAll('[data-wprobe]').forEach(function (o) {
+  var p = o.getAttribute('data-wprobe').split('|'), el = o.closest('.cp-wfig').querySelector(p[0]), r = el.getBoundingClientRect();
+  o.textContent = p[1] === 'size' ? Math.round(r.width) + ' x ' + Math.round(r.height) : p[1] + ': ' + getComputedStyle(el).getPropertyValue(p[1]).trim();
+}); });
+</script>
 </div></main>
 </body>
 </html>

@@ -199,7 +199,7 @@
   background: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--tier) 45%, transparent), color-mix(in srgb, var(--tier) 12%, transparent) 60%, transparent 75%); }
 .case-stage[data-phase="won"] .case-stage__flood { animation: case-stage-flood .8s var(--stage-ease-flood) .1s forwards; }
 @keyframes case-stage-flood { to { opacity: 1; scale: 1 1; } }
-.case-stage__row { position: relative; display: grid; grid-template-columns: repeat(var(--count, 1), minmax(0, 1fr)); justify-items: stretch; align-items: center; width: 100%; height: 100%; }
+.case-stage__row { container: stage-row / inline-size; /* the place the Outcome card measures (D-291) */ position: relative; display: grid; grid-template-columns: repeat(var(--count, 1), minmax(0, 1fr)); justify-items: stretch; align-items: center; width: 100%; height: 100%; }
 @media (max-width: 599px) {
   .case-stage:not([data-count="1"]) .case-stage__row { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-2-5); align-content: center; }
   .case-stage[data-count="2"] .case-stage__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }

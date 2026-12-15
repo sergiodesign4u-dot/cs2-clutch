@@ -32,7 +32,7 @@
   --pay-prov-wide: 180px; /* the same from 600px, three to the form's row at 1440, near the reference's tile; технічне рішення, D-238 */
   --pay-prov-h: 104px; /* a provider tile's height, the baseline's SELECT PROVIDER tile of the founder's reference of 20 Nov 2026 read at the panel's scale; D-238 */
 }
-.pay-panel { display: grid; gap: var(--space-5); min-width: 0; }
+.pay-panel { container: pay-panel / inline-size; /* the place the Chosen method measures, stage 10 step 4 round 2 (D-291) */ display: grid; gap: var(--space-5); min-width: 0; }
 
 /* step 1: the bonus strip, Before you spend's money strip (.spend__strip) at a strip of a banner's height, D-238 */
 .pay-panel__offer { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; gap: var(--space-4); min-width: 0; min-height: var(--pay-offer); box-sizing: border-box; padding: var(--space-3) var(--pay-offer-art) var(--space-3) var(--space-5);
@@ -60,7 +60,7 @@
 
 /* step 2: the route's form beside the dock */
 .pay-panel__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
-.pay-panel__form { display: grid; align-content: start; gap: var(--space-5); min-width: 0; }
+.pay-panel__form { container: pay-form / inline-size; /* the place a Copyable value measures (D-291) */ display: grid; align-content: start; gap: var(--space-5); min-width: 0; }
 .pay-panel__h { margin: 0; color: var(--text-hi); font-size: var(--size-label); font-weight: 700; line-height: 1.4; }
 .pay-panel__h span { color: var(--text-body); font-weight: 400; }
 .pay-panel__group { display: grid; gap: var(--space-2); min-width: 0; }

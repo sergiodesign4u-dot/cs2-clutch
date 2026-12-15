@@ -42,7 +42,7 @@
    step 6 (D-269, Q4) */
 /* modifier needed by .case-head, D-232: the trail that cuts to its parent with the back mark under 900px, case-page.css
    @media (max-width: 899px) .v4c-nav .wf-crumb */
-@container (width < 37.5rem) { /* by its place since stage 10 step 4 (D-290): the case head is the window's width under 900, so phones fold as before; from 600 the whole trail shows */
+@container case-head (width < 37.5rem) { /* by its place since stage 10 step 4 (D-290): the case head is the window's width under 900, so phones fold as before; from 600 the whole trail shows */
   .crumb--fit li:not(:nth-last-child(2)) { display: none; }
   .crumb--fit li + li::before { content: none; }
   .crumb--fit li:nth-last-child(2) a::before { content: '\2039'; margin-right: var(--space-1-5); font-size: var(--size-text); line-height: 0; }

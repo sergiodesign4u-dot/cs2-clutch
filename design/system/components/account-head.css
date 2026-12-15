@@ -74,13 +74,13 @@
 @media (hover: hover) { .account-head__steam:hover { text-decoration: underline; text-underline-offset: var(--space-thin); } }
 .account-head__steam:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
 
-@media (min-width: 600px) { .account-head__who > .avatar { width: var(--account-head-avatar); height: var(--account-head-avatar); } }
-@media (min-width: 900px) { .account-head { --account-head-pad: var(--space-5); } }
-@media (min-width: 1200px) {
+@container page (width >= 35.5rem) { .account-head__who > .avatar { width: var(--account-head-avatar); height: var(--account-head-avatar); } }
+@container page (width >= 51.875rem) { .account-head { --account-head-pad: var(--space-5); } }
+@container page (width >= 70rem) {
   .account-head__row { padding-right: calc(var(--account-head-art) + var(--space-4)); }
   .account-head__row::after { content: ''; position: absolute; z-index: -1; right: var(--space-3); bottom: 0; width: var(--account-head-art); height: calc(100% + var(--account-head-rise)); background: var(--art-footer-agents) center bottom / contain no-repeat; pointer-events: none; }
 }
-@media (max-width: 599px) {
+@container page (width < 35.5rem) {
   .account-head__name { font-size: var(--size-title); }
   .account-head__money { width: 100%; margin-left: 0; }
   .account-head__figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); flex-basis: 100%; }
@@ -117,8 +117,8 @@
 .account-head--stage > .account-head__row:not(:has(> .account-head__show:not([hidden]))) { background: var(--bg-stripes), var(--bg-mode-cases-card); }
 .account-head--stage > .account-head__row:not(:has(> .account-head__show:not([hidden]))) > .account-head__word { display: none; }
 .account-head--stage > .account-head__row:not(:has(> .account-head__show:not([hidden])))::after { content: ''; grid-area: show; align-self: stretch; min-height: var(--account-head-hero); margin-bottom: calc(-1 * var(--space-6)); background: var(--art-footer-agents) right bottom / min(var(--account-head-agents), 100%) auto no-repeat; pointer-events: none; } /* B1's 300px of operators, standing on the band's foot */
-@media (max-width: 1199px) { .account-head--stage { --account-head-title: 34px; } } /* under 1200px the name's column is too narrow for 56px capitals: NIGHTJAR_CS broke in two at 1024 */
-@media (max-width: 899px) {
+@container page (width < 70rem) { .account-head--stage { --account-head-title: 34px; } } /* under 1200px the name's column is too narrow for 56px capitals: NIGHTJAR_CS broke in two at 1024 */
+@container page (width < 51.875rem) {
   .account-head--stage { --account-head-skin: 380px; --account-head-lift: 48px; --account-head-hero: 210px; --account-head-word: 120px; --account-head-agents: 200px; }
   .account-head--stage > .account-head__row { grid-template: "show" auto "who" auto "money" auto / minmax(0, 1fr); padding: 0 var(--account-head-pad) var(--account-head-pad); }
   .account-head--stage .account-head__show { align-self: auto; }
@@ -126,7 +126,7 @@
   .account-head__word { align-items: flex-start; padding-top: var(--space-6); }
   .account-head--stage > .account-head__row:not(:has(> .account-head__show:not([hidden])))::after { align-self: auto; margin-bottom: 0; }
 }
-@media (max-width: 599px) {
+@container page (width < 35.5rem) {
   .account-head--stage { --account-head-skin: 260px; --account-head-lift: 30px; --account-head-hero: 180px; --account-head-title: var(--size-head-l); }
   .account-head--stage .account-head__money { width: auto; } /* the plate takes the band's width on a phone, as the plain form's does */
   .account-head__cap { left: 0; right: auto; }

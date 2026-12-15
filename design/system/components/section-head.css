@@ -33,18 +33,18 @@
 .sec-head__tile { display: grid; place-items: center; flex: 0 0 var(--size-tile); width: var(--size-tile); height: var(--size-tile); border-radius: var(--radius-tile); background: var(--bg-stripes), var(--sec-g); box-shadow: var(--line-lit-top); color: var(--text-on-plate); }
 .sec-head__tile > .icon { font-size: var(--size-tile-icon); }
 .sec-head__sub { max-width: var(--size-measure); margin: 0; color: var(--text-meta); font-size: var(--size-text); line-height: 1.4; }
-@media (max-width: 599px) {
+@container page (width < 35.5rem) {
   .sec-head__tile { flex-basis: var(--sec-head-tile-s); width: var(--sec-head-tile-s); height: var(--sec-head-tile-s); border-radius: var(--radius-s); } /* v4 drew 10px, the ladder's 8, D-228 */
   .sec-head__tile > .icon { font-size: var(--sec-head-icon-s); }
   .sec-head--l .sec-head__title { font-size: var(--sec-head-l-s); } /* one large head on a phone, D-234: 21px as three of v4's four drew it */
 }
-@media (min-width: 900px) {
+@container page (width >= 51.875rem) {
   .sec-head { display: grid; grid-template-columns: auto minmax(var(--sec-head-line), 1fr); align-items: center; gap: var(--space-1) var(--space-4); }
   .sec-head::after { content: ''; grid-area: 1 / 2; align-self: center; min-width: var(--sec-head-line); height: var(--size-edge); background: linear-gradient(90deg, var(--sec-c), transparent); }
   .sec-head__title { grid-column: 1; min-width: 0; }
   .sec-head__sub { grid-area: 2 / 1 / auto / -1; min-width: 0; }
 }
-@media (min-width: 1200px) {
+@container page (width >= 70rem) {
   .sec-head:has(.sec-head__sub) { grid-template-columns: auto auto minmax(var(--sec-head-line), 1fr); }
   .sec-head:has(.sec-head__sub) .sec-head__sub { grid-area: 1 / 2; }
   .sec-head:has(.sec-head__sub)::after { grid-area: 1 / 3; }

@@ -43,9 +43,9 @@
   --money-strip-hash-pad: 9px; /* the hash's box, padding above and below; Check in the hash's box, founder of 11 Nov 2026 */
   position: relative; color: var(--text-on-plate); font-family: var(--font-family); font-size: var(--size-text); line-height: 1.2; text-align: left; /* the grey body's 16px at 1.2, which v4's block inherited */
 }
-@container money-strip (max-width: 819px) { .money-strip__in { --money-strip-stub: 0px; --money-strip-rtp: calc(100cqw * 1.25 / 3.1); --money-strip-fig: 38px; --money-strip-row-gap: var(--space-3); } } /* .x6 FOLD 1: --fig 38px so "94.2 %" clears the case, founder of 4 Nov 2026 */
-@container money-strip (max-width: 575px) { .money-strip__in { --money-strip-rtp: 100cqw; --money-strip-case-h: clamp(84px, calc(var(--money-strip-rtp) * .3), 170px); } }
-@container money-strip (max-width: 479px) { .money-strip__in { --money-strip-case-h: 112px; } }
+@container money-strip (width <= 51.1875rem) { .money-strip__in { --money-strip-stub: 0px; --money-strip-rtp: calc(100cqw * 1.25 / 3.1); --money-strip-fig: 38px; --money-strip-row-gap: var(--space-3); } } /* .x6 FOLD 1: --fig 38px so "94.2 %" clears the case, founder of 4 Nov 2026 */
+@container money-strip (width <= 35.9375rem) { .money-strip__in { --money-strip-rtp: 100cqw; --money-strip-case-h: clamp(84px, calc(var(--money-strip-rtp) * .3), 170px); } }
+@container money-strip (width <= 29.9375rem) { .money-strip__in { --money-strip-case-h: 112px; } }
 
 /* a link inside the strip keeps the strip's ink and loses its underline; its ring is drawn inside the panel, white on the plate in both themes.
    A Button inside keeps its own states (the atom), so the rule leaves it out. */
@@ -132,7 +132,7 @@
 @media (prefers-reduced-motion: reduce) { .money-strip__case, .money-strip__case-sk, .money-strip__card, .money-strip__skin, .money-strip__nw > svg { transition: none; } }
 
 /* narrower than 820px: the stub is a bar across the top, three panels under it, the Every round plate across the row's top */
-@container money-strip (max-width: 819px) {
+@container money-strip (width <= 51.1875rem) {
   .money-strip__in { --money-strip-shield-w: 22px; --money-strip-shield-h: 25px; --money-strip-col-b: 188px; --money-strip-col-c: 158px; --money-strip-row-fold-gap: clamp(46px, 9cqw, 54px); --money-strip-fig-max: 190px; --money-strip-hash-grow: 170px; } /* proof-home.css .x6 FOLD 1 */
   .money-strip__strip { grid-template-columns: minmax(0, 1.25fr) minmax(var(--money-strip-col-b), 1fr) minmax(var(--money-strip-col-c), .85fr); }
   .money-strip__stub { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; gap: var(--space-2-5); padding: var(--space-3) var(--money-strip-pad); border-radius: var(--radius-card) var(--radius-card) 0 0; }
@@ -145,7 +145,7 @@
   .money-strip__fig { max-width: var(--money-strip-fig-max); }
   .money-strip__hash { flex: 1 1 var(--money-strip-hash-grow); width: auto; margin: 0; }
 }
-@container money-strip (max-width: 575px) {
+@container money-strip (width <= 35.9375rem) {
   .money-strip__strip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .money-strip__p--rtp { grid-column: 1 / -1; border-radius: 0; min-height: 0; }
   .money-strip__p--rtp > .money-strip__say { max-width: 50%; }
@@ -153,7 +153,7 @@
   .money-strip__p--rtp + .money-strip__p::before { left: var(--money-strip-pad); right: var(--money-strip-pad); top: 0; bottom: auto; width: auto; height: var(--size-hairline); }
   .money-strip__p--fee::after { content: ''; position: absolute; left: var(--money-strip-pad); right: var(--money-strip-pad); top: 0; height: var(--size-hairline); background: var(--color-plate-rule); }
 }
-@container money-strip (max-width: 479px) {
+@container money-strip (width <= 29.9375rem) {
   .money-strip__in { --money-strip-case-bottom-s: 34px; --money-strip-row-stack-gap: 48px; --money-strip-skin-rise-s: 44px; } /* the stacked strip: v4's phone cut */
   .money-strip__strip { grid-template-columns: minmax(0, 1fr); }
   .money-strip__p--rtp + .money-strip__p { border-radius: 0; }
@@ -171,7 +171,7 @@
 }
 .money-strip__skin--low { top: calc(-1 * var(--money-strip-skin-rise-low)); } /* the Glock a little lower, founder of 2 Nov 2026 */
 .money-strip__skin--whole { right: 4%; top: calc(-1 * var(--money-strip-skin-rise-whole)); width: 58%; transform: rotate(-8deg); } /* the AK larger and whole inside the card, founder of 2 Nov 2026 */
-@container money-strip (max-width: 479px) { .money-strip__skin--low { right: 3%; } } /* on a phone the Glock stays inside the screen */
+@container money-strip (width <= 29.9375rem) { .money-strip__skin--low { right: 3%; } } /* on a phone the Glock stays inside the screen */
 
 /* WHAT THIS CASE PAYS, --pays: the strip with the stub's dollar and title and four panels, the tested RTP beside the case, the expected value, the
    chance to get the price back, the value against a real copy; two panels a row under 980px of its own width, one under 480px. v4 case-blocks.css
@@ -185,7 +185,7 @@
 .money-strip__v.money-strip__v--missing { color: var(--text-on-plate); font-size: var(--size-m); } /* the missing figure, D-124, on the strip: Not available where a value could not be read; white since stage 07 step 7, D-254: the muted grey measured 2.3:1 on the pink plate, the smaller size and the words still say it is not a figure */
 /* the line under the block is the Note line at size L (rename map row 26); here only its measure and the gap above it */
 .money-strip__note { max-width: var(--size-measure); margin-top: var(--space-4); }
-@container money-strip (max-width: 979px) {
+@container money-strip (width <= 61.1875rem) {
   .money-strip--pays .money-strip__strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .money-strip--pays .money-strip__stub { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; gap: var(--space-2-5); padding: var(--space-3) var(--money-strip-pad); border-radius: var(--radius-card) var(--radius-card) 0 0; }
   .money-strip--pays .money-strip__mark { font-size: var(--size-l); }
@@ -196,7 +196,7 @@
   .money-strip--pays .money-strip__p:nth-child(4) { border-radius: 0 0 0 var(--radius-card); }
   .money-strip--pays .money-strip__p:last-child { border-radius: 0 0 var(--radius-card) 0; }
 }
-@container money-strip (max-width: 479px) {
+@container money-strip (width <= 29.9375rem) {
   .money-strip--pays .money-strip__strip { grid-template-columns: minmax(0, 1fr); }
   .money-strip--pays .money-strip__p + .money-strip__p::before { display: none; }
   .money-strip--pays .money-strip__p + .money-strip__p { border-top: var(--size-hairline) solid var(--color-plate-rule); }

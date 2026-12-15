@@ -56,6 +56,17 @@
     <li>The step-2 inventory also listed a Figure and a Note line (corrected at D-265). The coloured Home draws neither: the figures here are the boxes' own <code>.daily__box-v</code> and the chip's gold wager, and the lead is the molecule's own. Reported at round 2.</li>
     <li>The clock, the lock and the tick are inline SVG as Home draws them today. The Icon set has no clock, lock or tick yet, so they stay the molecule's own.</li>
   </ul>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The ladder is a container already: <code>.daily { container: daily / inline-size }</code>, and every rule of <code>daily-ladder.css</code> reads it. Round 2 rewrote the thresholds from px to rem, exactly: <code>max-width: 760px</code> became <code>width &lt;= 47.5rem</code>, <code>min-width: 761px</code> became <code>width &gt;= 47.5625rem</code>, and so on for the 440, 459, 460, 899, 1079, 1080 and 1199 edges. Behaviour is unchanged, no band moved.</p>
+    <ul class="kt-list">
+      <li><b>Up to 47.5rem (760px):</b> the phone form, tiers in a column.</li>
+      <li><b>47.5625rem to 74.9375rem (761 to 1199px):</b> the middle form, the cards' reach set by <code>--daily-reach-mid</code>.</li>
+      <li><b>From 67.5rem (1080px):</b> the wide form.</li>
+    </ul>
+    <p><b>Why this way:</b> the panel stands in columns of any width (Home, the account), so it reads its own width; rem lets the user's font size reach the points.</p>
+
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">

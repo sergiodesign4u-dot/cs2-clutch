@@ -37,6 +37,17 @@
   .cp-ft > .feed-tile { flex: none; }
   .cp-cell { justify-items: center; }
   .cp-cell > .cp-cap { max-width: 14em; }
+
+  /* Behaviour at width (stage 10 step 4, round 2): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; }
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+  .cp-wbox { box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
+  .cp-wplace--ticker { container: ticker / inline-size; } /* as ticker.css, on .ticker */
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Molecules &middot; Cards &middot; level 2</span>
@@ -57,14 +68,24 @@
 <tr><td><b>Back face</b></td><td><code>.feed-tile__back</code></td><td>navy in both themes; wipes in from the left on a slanted edge under the pointer, and when focus is inside it</td></tr>
 <tr><td><b>Case</b></td><td><code>.feed-tile__case</code> with <code>__case-art</code> and <code>__case-n</code></td><td>the case it came from, a link; the cover is <code>--case-art</code></td></tr>
 <tr><td><b>Winner</b></td><td><code>.feed-tile__who</code> with <code>.avatar.avatar--s</code> (<a href="avatar.html">Avatar</a>), <code>__whon</code> and, for a bot, <code>__bot</code></td><td>a link to the player where the winner has a profile; a bot has no picture, so the Avatar's <code>--bot</code> disc stands and the word bot follows the name</td></tr>
-</tbody></table></div></section>
+</tbody></table></div>  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The tile measures the ticker it stands in: <code>@container ticker (width &lt; 37.5rem)</code> in <code>feed-tile.css</code>, three rules (the custom properties, the line height of the words, the ring of a rare drop). The <a href="ticker.html">Ticker</a> declares the container (<code>.ticker { container: ticker / inline-size }</code>).</p>
+    <ul class="kt-list">
+      <li><b>Under 37.5rem (600px):</b> the tile steps down together: <code>--feed-skin</code> 44px, the ring 78 x 70, the bar 28px, the words' line height 1.2.</li>
+      <li><b>From 37.5rem:</b> the tile keeps its desktop sizes.</li>
+    </ul>
+    <p><b>Why this way:</b> the ticker is the window's width under 900, and 37.5rem is a 600 window exactly, so no window changes. The tile follows its ticker, not the screen, so a narrow ticker on a wide screen steps down too.</p>
+<div class="cp-wpair"><figure class="cp-wfig" style="--w:320px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--ticker"><div class="feed-tile feed-tile--covert"><a class="feed-tile__hit" href="#c-feed-tile" aria-label="drop"><span class="media media--skin feed-tile__art" aria-hidden="true"><img src="../concept/assets/skins/ak-47-redline.png" alt=""></span><span class="feed-tile__w">AK-47</span><span class="feed-tile__s">Redline</span></a><div class="feed-tile__back"><a class="feed-tile__case" href="#c-feed-tile"><span class="feed-tile__case-art" aria-hidden="true" style="--case-art: var(--art-case-ironbound)"></span><span class="feed-tile__case-n">Ironbound</span></a><a class="feed-tile__who" href="#c-feed-tile"><img class="avatar avatar--s" src="../visuals/avatars/a2.webp" alt="" aria-hidden="true"><span class="feed-tile__whon">nightjar_cs</span></a></div><span class="icon icon--box feed-tile__mode" aria-label="Case opening"></span></div></div></div><figcaption>A 320px place, <code>container: ticker</code>, the skin's size: <b data-wprobe=".feed-tile|--feed-skin"></b></figcaption></figure><figure class="cp-wfig" style="--w:640px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--ticker"><div class="feed-tile feed-tile--covert"><a class="feed-tile__hit" href="#c-feed-tile" aria-label="drop"><span class="media media--skin feed-tile__art" aria-hidden="true"><img src="../concept/assets/skins/ak-47-redline.png" alt=""></span><span class="feed-tile__w">AK-47</span><span class="feed-tile__s">Redline</span></a><div class="feed-tile__back"><a class="feed-tile__case" href="#c-feed-tile"><span class="feed-tile__case-art" aria-hidden="true" style="--case-art: var(--art-case-ironbound)"></span><span class="feed-tile__case-n">Ironbound</span></a><a class="feed-tile__who" href="#c-feed-tile"><img class="avatar avatar--s" src="../visuals/avatars/a2.webp" alt="" aria-hidden="true"><span class="feed-tile__whon">nightjar_cs</span></a></div><span class="icon icon--box feed-tile__mode" aria-label="Case opening"></span></div></div></div><figcaption>A 640px place, <code>container: ticker</code>, the skin's size: <b data-wprobe=".feed-tile|--feed-skin"></b></figcaption></figure></div>
+  </div>
+</section>
 
 <section class="kt-sec" id="variants">
   <h2>Variants and sizes</h2>
   <p>One axis of data, one of form and one of size. The rarity is the skin's, not the screen's: it colours the ring, the bar, the plate's light and the back face. Widths and heights are read from the rendered tiles.</p>
   <ul class="kt-list">
     <li><b>Rarity = the skin's own.</b> <code>--gold</code> the rarest, <code>--covert</code>, <code>--classified</code>, <code>--restricted</code>, <code>--milspec</code>, <code>--industrial</code>, <code>--consumer</code> the commonest, each setting <code>--rarity</code> to <code>--bg-rarity-1</code> to <code>--bg-rarity-7</code>. Unlike the cards, the tile does not take the lit steps of 4 and 5.</li>
-    <li><b>Size = the phone's or not.</b> 104px wide above 600px; below it the ring, the skin, the padding and the words step down together (the block's <code>--feed-*</code> custom properties, set once in <code>@media (max-width: 599px)</code>). The tile grows past its width to fit its names.</li>
+    <li><b>Size = the phone's or not.</b> 104px wide in a ticker of 37.5rem (600px) and more; below it the ring, the skin, the padding and the words step down together (the block's <code>--feed-*</code> custom properties, set once in <code>@container ticker (width &lt; 37.5rem)</code>). The tile grows past its width to fit its names.</li>
     <li><b>Form = what the drop is.</b> A drop of its chance's mark (A, B or C) carries a moving layer that a script lays on; a rare drop (<code>--rare</code> with <code>--volt</code>, <code>--orbit</code> or <code>--plasma</code>) carries its chance in its corner, a crown and its own lights. Both are set by the script, shown below as the classes it sets.</li>
   </ul>
   <div class="kt-scene"><div class="cp-grid">
@@ -156,6 +177,13 @@ KitTokens.load().then(function () {
 });
 </script>
 
+<script>
+/* Behaviour at width: each caption reads the property its rule changes from the computed style, once the fonts are in, so the pair proves itself */
+document.fonts.ready.then(function () { document.querySelectorAll('[data-wprobe]').forEach(function (o) {
+  var p = o.getAttribute('data-wprobe').split('|'), el = o.closest('.cp-wfig').querySelector(p[0]), r = el.getBoundingClientRect();
+  o.textContent = p[1] === 'size' ? Math.round(r.width) + ' x ' + Math.round(r.height) : p[1] + ': ' + getComputedStyle(el).getPropertyValue(p[1]).trim();
+}); });
+</script>
 </div></main>
 </body>
 </html>

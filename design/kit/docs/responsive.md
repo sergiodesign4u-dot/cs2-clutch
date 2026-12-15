@@ -108,7 +108,7 @@ The shell's width queries are written with the registry's number since this step
 
 Written at step 4, level by level (`D-290` onwards). A container threshold is the width of a component's place, not of the window, so it is never a token; each one is listed here, so that step 6's grep can tell it from a point. Part A lists the 22 thresholds that stood before this stage; the rows below are those step 4 wrote or rewrote.
 
-**Who declares the container.** The placer, never the component: a place is not a property of the brick. The one exception is the Hero, which is the container of its own row: its only placer, the page column, cannot be a container. `container-type` brings layout containment, which makes the element the containing block of its fixed descendants, and the column holds the Dialog layers and the sheets.
+**Who declares the container.** The placer, never the component: a place is not a property of the brick. Round 1 named the Hero the one exception, the container of its own row. Its reason, that the page column could not be a container, was wrong and is corrected at round 2 (`D-291`): `container-type` is not the containing block of fixed or absolute children in Chromium 151 or WebKit 26.5 (measured; Firefox unchecked), and the dialog layers stand outside `.shell__main` anyway. Since round 2 the column is the container `page`, and a dialog names itself `page` too. The Hero keeps its own row, which still measures the right box.
 
 **When a threshold cannot repeat the old point.** A place's width does not always grow with the window: at 900 the rail takes 70px. Where a container cannot repeat the old viewport point exactly, the threshold keeps 360 and 1440 identical, and the band that moved is named.
 
@@ -123,6 +123,28 @@ Written at step 4, level by level (`D-290` onwards). A container threshold is th
 | Hero | `@container hero (width >= 47.5rem)` | 760 | the Hero itself, `container: hero`, `hero.css`; the named exception | the Hero is 766 at a 900 window and 867 at 899 | the row also reaches windows 792 to 899 |
 
 **What did not become a container, and why.** Two of the Button's phone modes are set by the holder that measures the window: Add funds folding in the Header (`header.css`), and the 44px tap floor in the page column (`layout.css`) and in a layer's head (`dialog.css`). The rule is named "the holder sets its Button's mode at the point". The Popover menu is a layer, so its sheet keeps `@media (width < 56.25rem)` (Q3).
+
+### Level 2, molecules (round 2, `D-291`)
+
+**The page.** Five molecules style their own box at a width (Category bar, Event banner, Section head, Withdraw item, Account head), so their container is the column above them, `page`. Its width repeats 600 and 1100 exactly (568, 1030). For 1200 the threshold is 70rem (1120), not the column's 1130: the stand's pipeline panel takes 248px, so a 1440 stand window gives the column 1122, and 1130 would have changed every stand screen at 1440; in the product only windows 1190 to 1199 take the wide form early. It cannot repeat 900: the column is 867 at an 899 window and 830 at 900, so the threshold is 830 and windows 862 to 899 take the desktop form early, while the rail is still a drawer.
+
+| Component, form | Query | px | Its place, declared by | The band that moved |
+|---|---|---|---|---|
+| Category bar | `@container page`, 35.5rem and 70rem | 568, 1120 | the column, `layout.css` | windows 1190 to 1199 |
+| Chosen method | `@container pay-panel (width < 35.5rem)` | 568 | the Payment panel, `payment-panel.css` | in the deposit dialog, to a window near 650 |
+| Copyable value, `--address` | `@container pay-form (width >= 35.5rem)` | 568 | the panel's form, `payment-panel.css` | windows 900 to about 1085 stack the address |
+| Drop card, `--fit` | `@container data-table (width < 35.5rem)` | 568 | the Data table's grid form, `.data-table--drops .data-table__t`, `data-table.css`; a real table under size containment loses its rows' height, so the ledger form declares nothing | none |
+| Drop card, small | `@container drop-card (width <= 10rem)` | 160 | itself, as before | none |
+| Event banner | `@container page`, under 35.5, 35.5 to 51.875, 51.875 to 64.375, from 70.625 | 568, 830, 1030, 1120 | the column | 862 to 899, 1190 to 1199 |
+| Feed tile | `@container ticker (width < 37.5rem)` | 600 | the Ticker, `ticker.css`; the window's width under 900 | none |
+| Outcome card | `@container stage-row (width < 36.25rem)` | 580 | the stage row, `case-stage.css` | none |
+| Recent drop card | `@container recent-strip (width < 35.5rem)` | 568 | the strip, `recent-drops.css` | none |
+| Section head | `@container page`, 35.5rem, 51.875rem, 70rem | 568, 830, 1120 | the column, or the dialog that holds it | 862 to 899 and 1190 to 1199; in the deposit dialog the tile follows the dialog: wide at a 599 sheet, phone from 600 to about 650 |
+| Withdraw item | `@container page (width >= 35.5rem)` | 568 | the column | none |
+| Account head | `@container page`, 35.5rem, 51.875rem, 70rem | 568, 830, 1120 | the column | 862 to 899, 1190 to 1199 |
+| Daily ladder, Money strip, Mode card, Field | their own containers, thresholds rewritten from px to rem | as before | as before | none |
+
+**Why the Section head reads the page and not its own box.** It stands in 16 places, and at 1440 some are narrow: 518 in the fair algorithm's head, 599 in What opening a case here involves, 682 in How this case works. Measured on its own box, those heads would lose the wide form while the heads above and below keep it, and one page would show two forms of the same head.
 
 ## What moved, and from where
 
@@ -156,6 +178,41 @@ Step 3 moved the shell, recorded in "The shell" above. Step 4 moves the rest, le
 **Also in this round.**
 - **The space scale moved from px to rem,** identical at 16px: `--space-1` to `--space-7` and the half steps. `--space-hair` (2px) and `--space-thin` (3px) stay in px.
 - **`--hero-title` moved to rem:** `clamp(1.5rem, 4.5vw + .5rem, 1.75rem)`.
+
+
+### Level 2, molecules (round 2, `D-291`)
+
+**The count.** 22 molecules: 19 adapt (2 fluid, 15 container, 2 point), 3 do not. 19 + 3 = 22. Table C had the Filter chip as a container; its floor is set by its holder at the point, so it counts as a point.
+
+| From | To |
+|---|---|
+| `category-bar.css` 3 `@media` (600, 1200, under 1200) | the same file, `@container page` |
+| `category-bar.css` `@media (min-width: 900px)` sticky top | `top: var(--shell-sticky-top)`, the shell's token set in `layout.css` at the point |
+| `chosen-method.css` `@media (max-width: 599px)` | `@container pay-panel (width < 35.5rem)` |
+| `copyable-value.css` `@media (min-width: 600px)` | `@container pay-form (width >= 35.5rem)` |
+| `drop-card.css` `@media (max-width: 599px)` | `@container data-table (width < 35.5rem)` |
+| `event-banner.css` `@media (min-width: 900px)`, radius and shadow | `layout.css`, `@media (width >= 56.25rem)`, beside the bleed it ends |
+| `event-banner.css` 4 more `@media` | the same file, `@container page` |
+| `feed-tile.css` 3 `@media (max-width: 599px)` | `@container ticker (width < 37.5rem)` |
+| `filter-chip.css` `@media (max-width: 599px)` | `layout.css`, `@media (width < 37.5rem)`, set by the holder |
+| `outcome-card.css` `@media (max-width: 599px)` | `@container stage-row (width < 36.25rem)` |
+| `recent-drop-card.css` `@media (max-width: 599px)` | `@container recent-strip (width < 35.5rem)` |
+| `section-head.css` 3 `@media` | `@container page` |
+| `withdraw-item.css` `@media (min-width: 600px)` | `@container page (width >= 35.5rem)` |
+| `account-head.css` 7 `@media` | `@container page` |
+| `tokens.css` `@media (max-width: 599px)`, `--size-drop-v4` | the same token, `@media (width < 37.5rem)`: a token may switch at a point |
+| `daily-ladder.css` 12, `money-strip.css` 9, `mode-card.css` 2, `field.css` 1, `drop-card.css` 1 `@container` in px | the same, in rem |
+
+**Also in this round.** The D-290 queries got their names (`commit`, `selbar`, `account-head`, `case-head`), so a new container above them can never capture them.
+
+**The proof.**
+- **360 and 1440, the screens.** `snap-screens.js` compared all 120 coloured loads with the record of the committed copy: no difference at either width, beyond the server's port inside `url()` values. The first pass found two, both fixed before this record: a real `<table>` under size containment lost its rows' height (the ledger tables on Withdraw grew 8px at 360), so the `data-table` container moved to the grid form only; and the stand's pipeline panel leaves a 1440 stand window a 1122px column, under the column's 1130 at a 1200 window, so the 1200 threshold became 70rem.
+- **Each threshold, by narrowing.** Rules compared on the committed copy and this one at windows 360, 599, 600, 649, 650, 861, 862, 899, 900, 1085, 1086, 1189, 1190, 1199, 1200 and 1440: only the bands named above moved.
+- **The band, before and after,** in `design/kit/screens/`: `s10-r2-banner-880-*.png`, `s10-r2-account-head-880-*.png`, `s10-r2-sec-head-880-*.png` (the desktop form at 880) and `s10-r2-address-1000-*.png` (the address stacked in a 414 to 567 form).
+
+**The stand.** A component shown alone on a stand page has none of its placers, so the stand column (`.kt-main` in `_page.css`, `main` in `kit.html`) declares every placer name the system measures; an example that holds its real placer reads that one, the nearest. Comparing every stand page before and after found what this changes and what it brings back:
+- **Brought back.** Round 1 had moved the examples of the priced Button, the fitting Breadcrumb and the plate Tabs onto containers their stand pages did not hold, so on the stand they stopped answering the width, unseen because the proof read the screens only. With the column as their place they answer it again, as before D-290.
+- **Changed, and named.** A stand page's column at a 1440 window is 1096px, under 70rem, so a Section head or an Account head shown there takes the form of a 1096 place. The Filter chip alone has no 44px floor at 360, since its holder sets it. The three previews on `overview.html` that are size containers (Ticker, Payment panel, Recent drops) take the preview's width, since a size container has no width of its own content. In the stand's Dialog example at 1440 the crypto form is narrower than 568, so the address stacks.
 
 ## A. The census: what adapts today, and by what
 

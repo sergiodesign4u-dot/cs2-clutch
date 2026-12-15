@@ -268,6 +268,28 @@ The founder: "да" (yes), to the atoms' roll call and its two questions.
 | `.popover__code` (popover-menu.css) | `@media (max-width: 359px)` hid it | removed | below the 360 base nothing is designed |
 | `.popover--fit` sheet (popover-menu.css) | `@media (max-width: 899px)` | `@media (width < 56.25rem)` | a layer measures the window (Q3); the registry's number |
 
+### Stage 10 step 4, round 2: the molecules (`D-291`)
+
+The founder: "да" (yes), to the molecules' roll call and its five questions.
+
+| Variable or rule | Was | Becomes | Why |
+|---|---|---|---|
+| `.shell__main` (layout.css) | no container | `container: page / inline-size` | the place of what styles its own box at a width; its width repeats 600, 1100 and 1200 exactly |
+| `.dialog` (dialog.css) | `container: dialog` | `container: dialog page` | a dialog is the page of what it holds |
+| `--shell-sticky-top` (layout.css), new | `.catbar--sticky` top 0, `var(--size-header)` from a 900 window | 0 on `.shell`, `var(--size-header)` from `56.25rem` | where a sticky block stops is the shell's fact |
+| `.banner` radius and shadow (event-banner.css) | `@media (min-width: 900px)` | `layout.css` `.shell__main > .banner`, `@media (width >= 56.25rem)` | the frame ends the bleed, which the shell sets |
+| `.chip--tap` floor (filter-chip.css) | `@media (max-width: 599px)` | `layout.css` `.shell__main .chip--tap`, `@media (width < 37.5rem)` | the holder sets a touch floor at the point, as for the Button in D-290 |
+| `--size-drop-v4` 86px (tokens.css) | `@media (max-width: 599px)` | `@media (width < 37.5rem)` | the registry's number; a token may switch at a point |
+| Category bar, Event banner, Section head, Withdraw item, Account head | `@media` at 600, 900, 1100, 1200 | `@container page` at 35.5rem, 51.875rem, 64.375rem, 70rem | measure the column; 900 cannot be repeated, windows 862 to 899 take the desktop form; 1200 is 70rem (1120) so the stand at 1440, whose column is 1122 beside the pipeline panel, stays as it was, and windows 1190 to 1199 take the wide form |
+| Chosen method | `@media (max-width: 599px)` | `@container pay-panel (width < 35.5rem)`, `.pay-panel` declaring it | measures its panel |
+| Copyable value `--address` | `@media (min-width: 600px)` | `@container pay-form (width >= 35.5rem)`, `.pay-panel__form` declaring it | measures its form; stacks at windows 900 to about 1085 |
+| Drop card `--fit` | `@media (max-width: 599px)` | `@container data-table (width < 35.5rem)`, `.data-table--drops .data-table__t` declaring it, the grid form only | measures its table |
+| Feed tile | `@media (max-width: 599px)` | `@container ticker (width < 37.5rem)`, `.ticker` declaring it | measures the ticker, exact |
+| Outcome card | `@media (max-width: 599px)` | `@container stage-row (width < 36.25rem)`, `.case-stage__row` declaring it | measures its row, exact |
+| Recent drop card | `@media (max-width: 599px)` | `@container recent-strip (width < 35.5rem)`, `.recent-drops__strip` declaring it | measures its strip, exact |
+| Daily ladder, Money strip, Mode card, Field, Drop card 160px | `@container` in px, `max-width: Npx` and `min-width: Npx` | `width <= N/16 rem` and `width >= N/16 rem` | the same thresholds in rem |
+| The round 1 queries | unnamed `@container` | named `commit`, `selbar`, `account-head`, `case-head` | a new container above them can never capture them |
+
 ## The pixel proof (step 8)
 
 Carried out on the founder's "го" (go), 30 November 2026, `D-274`. The 44 coloured screens `design/*.html` move from `design/kit/kit.css` onto `design/system/index.css`: the link and the rename map written into their markup in one pass (`.playwright-mcp/s08/apply-rename.js --write --link`, the transform step 6 measured in the browser, `D-269` Q3). With them the product's scripts and the ways to pay move by `git mv` into the system (`D-258`, pick 2): `kit.js`, `stage.js`, `items.js`, `motion.js`, `catalogue.js`, `fair.js`, `pay.js` and `rp.js` to `design/system/js/`, `marks/` to `design/system/marks/`.
