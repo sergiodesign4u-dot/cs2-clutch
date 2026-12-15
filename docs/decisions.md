@@ -8319,3 +8319,46 @@ Dark does not move. The other primitives these two components read directly wait
 **Patterns, the component level of tokens, the candidates.** One pattern taken (the Page head, `D-281`); five compositions wait on `patterns.html` for a third screen; none was rejected at this step. The component level of tokens kept as stage 08 set it (a component token only where no role holds the value, `D-263`): the new value of this step is a role, read by three blocks.
 
 **The close.** README: Design System = Done with a section linking `why.html`. The root `/_nav.js` keeps `done: true` on System guide and `wip` on the group, for stage 11. `CLAUDE.md`, on the founder's go ("давай все важное зафиксируем в документацию а потом коммит и пуш", let's record everything important in the documentation, then commit and push): the contrast sentence generalised to rings (text against the lightest pixel, a ring against the lightest and the darkest of every ground it crosses); a screen enters `design/_nav.js` and the check tools' page lists in the step that builds it; the old "a markup change goes to the component's file" dropped as the shorter copy of "Contribution". 137 lines before and after.
+
+
+## D-287. Stage 10 begins: the input gate, step 1's three tables, and five decisions on width
+
+**Date:** 2026-12-15. **Stage:** 10, the gate and step 1. **Founder:** "да азпускаем" (yes, run it) to the gate; "да далаем как все рекомендуешь" (yes, do it all as you recommend) to the gate's two choices; "все как рекомендуешь" (all as you recommend) to the five questions of step 1's review page.
+
+**The gate.** Every input the pack names in "Вхід і вихід" exists. Two exist at another address than the pack writes:
+- the inventory is `design/kit/inventory.md`, not under `docs/`;
+- the navigation model is `ia/docs/pages/navigation.md` with `ia/docs/sitemap.md`.
+
+The root `/_nav.js` holds the Design System group with `wip: true` and its four children, Responsive and Animation at `done: false`, as the stage expects. Playwright, Codex CLI 0.153.4 and impeccable are available. Taken at the gate:
+- `@container` for components, not the variant class fallback. It already stood in 13 files.
+- The Send to Steam debt of `D-286` closed first.
+
+**`D-286` corrected on verification.** `D-286` said `proof-pairs.js` and `press-areas.js` both keep their own list of pages. That holds for `press-areas.js` alone: `proof-pairs.js` has always read `design/_nav.js`, so it held Send to Steam already. `press-areas.js` now reads each screen's first state from the same registry, and skips a control that lies behind an open modal layer. Run at 360 with touch, it measured 9 screens: 42 rows, Send to Steam among them, no press of 1x1. `design/kit/docs/architecture.md`, "Which pages each tool reads", and its page say so.
+
+**Step 1, three tables, now in `design/kit/docs/responsive.md`.** Its visible place is `design/kit/responsive.html`, built at step 2.
+- **A, the census.** It was taken by a script over every corpus, with comments stripped.
+  - The product's `@media` use seven widths: 600, 900 and 1200 make 115 of the 120 width conditions, and 760, 808, 1100 and 360 are strays.
+  - The `@container` use 22 thresholds.
+  - None of them is in `rem` and none is a token.
+  - 60 type declarations switch inside a width query, in 23 files, and the type scale has no `clamp()`.
+  - The coloured screens hold no width rule but one `<source media>`.
+- **B, the width audit.** The 133 grey pages map onto 42 nodes, each page to exactly one, proved against the disk. The result: 19 SAME, 11 WIDER GRID, 12 WIDER AIR, 0 NEW BEHAVIOUR. The draft was made by a read-only Opus subagent; its counts, its mapping and four of its citations were rechecked here.
+- **C, the component registry.** 72 components and the Page head pattern: 51 adapt (9 fluid, 36 container, 6 point) and 22 do not, each with its reason.
+
+**The five decisions.**
+1. **History (5.9) is WIDER, AIR.** A proof beside the list was refused. The node specifies its desktop ("Desktop from 900": the same rows widen into columns), a split view would be an IA change, and Related Job 3 is secondary for The Opener. Step 5 runs short.
+2. **Four across stays a case grid's maximum,** by `--grid-col-min` and the page container, not by a column count.
+3. **A layer over the page is a third legal home for `@media`, beside the shell.** This covers the Dialog, the Popover menu and the Account menu; what a layer holds adapts by `@container`.
+4. **Home's event video keeps `<source media>` as the one named exception** in a screen's file, because CSS cannot choose a download.
+5. **`design/system/screens/*.css` count as a screen's file.** Their 18 `@media` and 7 `@container` move into each block's own `@container` at step 4.
+
+**Rejected.**
+- A split view on History (1).
+- Plain `auto-fit` with a fifth column at 1440 (2).
+- Forcing the layers onto `@container` with no place to measure (3).
+- Moving the video choice into a script (4).
+- Reading `screens/*.css` as system files exempt from the rule (5).
+
+**Findings carried, not edited.**
+- The registry and `wireframes/docs/screens.md` disagree on the node of `gate-notlaunched.html` (2.2 or 2.1) and `responsible-excluded.html` (6.3 or 6.1). The grey is frozen, and neither changes a category.
+- `design/overview.html` has two `@media` that are both true at 900.
