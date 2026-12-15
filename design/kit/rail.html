@@ -75,6 +75,11 @@
     <tr><td><b>Social</b></td><td><code>.rail__social</code>, <code>__social-h</code>, <code>__social-row</code></td><td>the heading and the seven marks on the marks' left edge; not drawn in the closed rail</td></tr>
     <tr><td><b>Toggle and scrim</b></td><td><code>.rail__toggle</code>, <code>.rail__scrim</code></td><td>the burger tile on the strip from 900px; the dimmed page under the overlay and the drawer</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p><b>Under 900px</b> (<code>--bp-shell-wide</code>) the rail is a modal drawer: the header's Menu opens it over the page, Tab stays inside it while it is open, and Escape closes it and returns focus to Menu (D-164). Closed, it slides out and is then <code>visibility: hidden</code>, so none of its rows takes focus while unseen. <b>From 900px</b> it stands as a column beside the page with its own toggle on the seam. Where the product column is 1440px or less it starts closed to its marks and opens over the dimmed page (D-171): <code>kit.js</code> measures the shell's width for this, not the window's, so it is not a viewport point.</p>
+    <p><b>Why this form:</b> form B of stage 10 (D-289). Nine rows, Cases live and eight Not launched yet (D-197), and the header holds no destination (D-19, D-21), so the items cannot move into the header; and the carrier really changes at 900, so the shell cannot stay the same. Both forms live: <a href="shell.html#forms">Shell</a>.</p>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">

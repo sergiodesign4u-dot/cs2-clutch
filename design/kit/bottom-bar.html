@@ -53,6 +53,11 @@
     <tr><td><b>Mark</b></td><td><code>.bottom-bar__mark</code> with an <a href="icon.html"><code>.icon</code></a></td><td>the glyph's box at <code>--size-nav-mark</code>; pink on the current item</td></tr>
     <tr><td><b>Current</b></td><td><code>[aria-current="page"]</code></td><td>the page you are on, white words and a pink mark; set by the screen's markup</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p><b>Under 900px</b> (<code>--bp-shell-wide</code>) the bar stands at the window's foot with Home and Cases. <b>From 900px</b> it is <code>display: none</code>, gone from the accessibility tree as well as from the eye, and the rail carries Home and Cases.</p>
+    <p><b>Why this form:</b> it is a shortcut subset of the rail, never a second model (D-40). Under 900 there are two carriers, the drawer and this bar, a named divergence from the pack's rule of one carrier (D-289). What that rule protects holds by measurement: no item passed twice by Tab and none focused while hidden, at ten widths from 360 to 1600. Both forms live: <a href="shell.html#forms">Shell</a>.</p>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">

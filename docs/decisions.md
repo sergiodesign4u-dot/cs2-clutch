@@ -8411,3 +8411,57 @@ Also changed:
 - A token for the column count.
 - A cap `minmax(max(var(--grid-col-min), (100% - 3 * gap) / 4), 1fr)`, which holds four but breaks Home's five and gives three over one on the shelf.
 - A pure `vw` middle term.
+
+
+## D-289. Stage 10 step 3: the shell, form B, two focus defects fixed, the gutter fluid
+
+**Date:** 2026-12-15. **Stage:** 10, step 3. **Founder:** "го" (go) to starting step 3; "да как рекомендуешь делай" (yes, do as you recommend) to the form and the two changes; "да" (yes) to recording and publishing.
+
+**The form: B, the vertical rail on the left,** which is what the product already does. Derived from the navigation model, node 0.1:
+- nine rows in the rail, Cases live and eight Not launched yet (`D-197`), and Home in the bottom bar (`D-40`);
+- no second level that must stay visible;
+- no screen that takes side space, since the audit found no new behaviour (`D-287`, Q1).
+
+**Why not the other two forms.**
+- **A** would put destinations in the header, which the locked model forbids (`D-19`, `D-21`), so it would be a change to stage 03a.
+- **C** does not fit, because the carrier changes at 900.
+
+The record is in `design/kit/docs/responsive.md`, "The shell", for stages 12 and 13.
+
+**Named divergence.** The pack wants one top-level carrier at any width. Under 900 there are two, the drawer and the bar, by the founder's model (`D-22`, `D-40`). What the rule protects holds by measurement: nothing is passed twice and nothing is focused while hidden.
+
+**Two focus defects found and fixed.** Both were in the product before stage 10, and both were found by the step's Tab walk on Home.
+- **The closed drawer under 900 held 4 tab stops no one could see:** the logo, Cases, Sound and Language. It had only been moved off the left edge. `rail.css` now makes it `visibility: hidden` once it has slid out, and visible at once on open, so the slide stays: it is visible at 50 and 100ms and hidden at 250ms.
+- **The open drawer let Tab out,** although `D-164` says it keeps focus. The Tab hold in `kit.js` now covers the open drawer as well as an open Dialog.
+
+After the fixes, at ten widths from 360 to 1600, there are 0 invisible stops and 0 duplicates. The open drawer holds 12 Tabs of 12, and Escape closes it and returns focus to Menu.
+
+**The gutter is fluid.** `--shell-gutter: clamp(2rem, 8vw - 2.5rem, 3.5rem)` runs from 32px at 900 to 56px from 1200. It used to jump at 1200, and the `@media (min-width: 1200px)` of `layout.css` is gone. Only the band 900 to 1199 moves, by up to 24px.
+
+**The shell's queries carry the registry's number.** Fifteen queries in `layout.css`, `rail.css`, `bottom-bar.css`, `header.css`, `account-menu.css` and `kit.js` change:
+
+| Was | Becomes |
+|---|---|
+| `(min-width: 900px)` | `(width >= 56.25rem)` |
+| `(max-width: 899px)` | `(width < 56.25rem)` |
+| `(max-width: 599px)` | `(width < 37.5rem)` |
+
+Range syntax leaves no gap between 899 and 900. Measured, the account control's name switches exactly at 600.
+
+**Rows in `tokens-audit.md`,** "Stage 10 step 3".
+
+**Proof.** `snap-screens.js` compared all 120 coloured loads at 360 and 1440, twice:
+- **Before and after the shell changes:** the only difference is `visibility: visible` to `hidden` on the closed drawer's descendants at 360.
+- **Before and after the queries moved to rem:** 0 groups.
+
+**Shown.**
+- `design/kit/shell.html` shows Home in both forms, in two frames of 390 and 1280 that read their computed style live. The pipeline panel is taken out of the frames.
+- The Header, Rail and Bottom bar pages carry "Behaviour at width" in their Anatomy.
+- `design/kit/responsive.html` has its Shell section filled.
+
+**Rejected.**
+- Forms A and C.
+- `display: none` for the closed drawer, which would end its slide.
+- Opacity or `inert` alone.
+- A second point at 1200 for the gutter.
+- The D-171 line (product column 1440 or less) as a viewport point: it is measured on the shell's width by `kit.js`, and stays so.

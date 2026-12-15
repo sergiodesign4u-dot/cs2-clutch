@@ -1,6 +1,6 @@
 # Responsive: what already adapts, what each screen does with width, who carries it
 
-Stage 10 of the pipeline. This file is the stage's source of truth for width. Step 1 wrote parts A, B and C on 15 December 2026, by `D-287`. Step 2 added the ladder of the three ways and the registry of points (`D-288`); steps 3 and 4 add the shell decision, the registry of container thresholds and what moved, and from where.
+Stage 10 of the pipeline. This file is the stage's source of truth for width. Step 1 wrote parts A, B and C on 15 December 2026, by `D-287`. Step 2 added the ladder of the three ways and the registry of points (`D-288`), step 3 the shell decision (`D-289`); step 4 adds the registry of container thresholds and what moved, and from where.
 
 **Who reads it.**
 - Step 2 derives the points from part A's list.
@@ -69,7 +69,40 @@ None of these values has a theme pair: width is geometry, not colour.
 
 ## The shell
 
-Written at step 3: the form of the shell at width, derived from the navigation model of `ia/docs/pages/navigation.md`.
+Written at step 3 (`D-289`). The founder: "да как рекомендуешь делай" (yes, do as you recommend). Stages 12 and 13 read this section.
+
+**The form: B, a vertical rail on the left.** It is what the product already does. The pack's three questions put to the navigation model (`ia/docs/pages/navigation.md`, node 0.1) give it:
+
+| Question | Answer | Source |
+|---|---|---|
+| How many top-level items? | nine rows in the rail, Cases live and eight marked Not launched yet; Home in the bottom bar | `D-197`, `D-40` |
+| A second level that must stay visible? | no; the catalogue's category bar stands in the page, not in the shell | node 3.1 |
+| A screen that takes side space for new behaviour? | no; the audit found no new behaviour | `D-287`, Q1 |
+
+**Why not the other two forms.**
+- **A, the items moved into the header,** is forbidden by the locked model: the header holds no destination at all (`D-19`, `D-21`). Nine rows is also past the pack's five. Wanting A would be a change to stage 03a, not to a layout.
+- **C, a shell that does not change,** does not fit: the carrier really changes at 900. So `--bp-shell-wide` stays, and the shell is its main reader.
+
+**What changes, and where.**
+
+| Width | Rail | Bottom bar | Header |
+|---|---|---|---|
+| under 900 (`--bp-shell-wide`) | a modal drawer, closed by default, opened by the header's Menu; closed, it is `visibility: hidden` once it has slid out; open, it holds Tab (`D-164`) | Home and Cases, at the foot | Menu, the money and the account; under 600 (`--bp-layer-float`) the account control drops its name |
+| from 900 | a column beside the page, with its own toggle on the seam | `display: none` | the money and the account, from the rail's edge |
+| a product column of 1440 or less, from 900 | starts collapsed and opens over the dimmed page (`D-171`); measured by `kit.js` on the shell's width, not the window's, so it is not a viewport point | `display: none` | as above |
+
+The shell's width queries are written with the registry's number since this step, `(width >= 56.25rem)`, `(width < 56.25rem)` and `(width < 37.5rem)`, where they were 900, 899 and 599px; the same width at the default font size, and a reader's larger font now reaches them. Two points remain in the shell's files: 900 in `layout.css`, `rail.css`, `bottom-bar.css`, `header.css`, `account-menu.css` and `kit.js`, and 600 in `header.css` and `account-menu.css`. A height query, `rail.css` `(max-height: 600px)`, shortens the rail's rows in a short window: it measures height, not width, and the registry of points does not cover it.
+
+**The page's side gutter is fluid.**
+- Was: it jumped from 32px to 56px at 1200.
+- Now: `--shell-gutter: clamp(2rem, 8vw - 2.5rem, 3.5rem)`, which gives 32px at 900, 40 at 1000, 48 at 1100 and 56 from 1200.
+- The `@media (min-width: 1200px)` of `layout.css` is gone. Under 900 the gutter is not read; the column keeps its own 16px.
+
+**A divergence from the pack, named.** The pack wants exactly one top-level carrier at any width. Under 900 there are two, the drawer and the bar, by the founder's model: the bar is a shortcut subset of the rail and the rail is always the superset (`CLAUDE.md`, "Baseline"; `D-22`, `D-40`). The pack's rule protects two things, that nothing is passed twice and nothing is focused while hidden, and both hold by measurement.
+
+**Measured on Home, by computed style and a Tab walk.** Widths 360, 600, 899, 900, 1000, 1100, 1199, 1200, 1440 and 1600.
+- **Before step 3,** under 900 the closed drawer had only been moved off the left edge. It held 4 tab stops no one could see: the logo, Cases, Sound and Language. The open drawer let Tab out after its last control, although `D-164` says it keeps focus.
+- **After,** there are 0 invisible stops and 0 duplicates at every width. The open drawer holds 12 Tabs of 12, and Escape closes it and returns focus to Menu. With motion on, the drawer still slides out: it is visible at 50 and 100ms and hidden at 250ms.
 
 ## Container thresholds
 
@@ -265,7 +298,7 @@ Counted on 15 December 2026, by a script reading every file with comments stripp
 | `layout.css:16` | `@media (min-width: 900px)` | 7 rules: --rail-logo-x, --rail-page-x, display, grid-area, grid-column, grid-row, grid-template-areas, grid-template-columns, and more | point | shell | stays, number from the registry in rem |
 | `layout.css:26` | `@media (max-width: 899px)` | 3 rules: padding, padding-bottom, padding-top | point | shell | stays, number from the registry in rem |
 | `layout.css:60` | `@media (min-width: 900px)` | 5 rules: margin-inline, margin-top, padding-inline, width | point | shell | stays, number from the registry in rem |
-| `layout.css:67` | `@media (min-width: 1200px)` | 1 rule: --shell-gutter | point | shell | stays, number from the registry in rem |
+| `layout.css:67` | `@media (min-width: 1200px)` | 1 rule: --shell-gutter | point | shell | moved at step 3: the gutter is fluid and the query is gone (`D-289`) |
 | `layout.css:68` | `@media (max-width: 899px)` | 4 rules: margin-inline, margin-top | point | shell | stays, number from the registry in rem |
 | `patterns/page-head.css:25` | `@media (min-width: 900px)` | 2 rules: margin-inline, margin-top | point | pattern | stays, the pattern's one query |
 | `screens/account.css:37` | `@media (max-width: 599px)` | 4 rules: display, flex-basis, gap, grid-template-columns, margin-left, padding | point | a screen's own blocks | moves (Q5) |

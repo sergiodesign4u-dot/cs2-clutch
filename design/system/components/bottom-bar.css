@@ -23,4 +23,4 @@
 .bottom-bar__i[aria-current="page"] .bottom-bar__mark { color: var(--text-link-on-plate); }
 .bottom-bar__i:focus-visible { outline: var(--size-edge) solid var(--line-focus-on-plate); outline-offset: calc(-1 * var(--size-edge)); border-radius: var(--radius-s); }
 @media (hover: hover) { .bottom-bar__i:not([aria-current="page"]):hover { color: var(--text-on-plate); } }
-@media (min-width: 900px) { .bottom-bar { display: none; } }
+@media (width >= 56.25rem) { .bottom-bar { display: none; } }

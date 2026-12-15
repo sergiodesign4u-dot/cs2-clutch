@@ -226,6 +226,18 @@ The founder: "да" (yes), to step 2 of stage 10. The source is `design/kit/docs
 - **The component tokens of type stay in px until step 4,** which removes their switches. They are `--sec-head-l-s`, `--daily-name-s`, `--daily-heading`, `--daily-heading-s`, `--outcome-name`, `--banner-end-phone` and the other component-level sizes.
 - **`--size-measure: 68ch` stays as it was.** It is the pack's `--container-text` under the name the system already gave it, and 17 blocks read it.
 
+### Stage 10 step 3: the shell (`D-289`)
+
+The founder: "да как рекомендуешь делай" (yes, do as you recommend), to step 3's three questions.
+
+| Variable or rule | Was | Becomes | Why |
+|---|---|---|---|
+| `--shell-gutter` (layout.css) | `var(--space-6)`, and `var(--space-7)` from `@media (min-width: 1200px)` | `clamp(2rem, 8vw - 2.5rem, 3.5rem)`, the 1200 query removed | 32px at 900 to 56px from 1200 with no jump; the band 900 to 1199 moves by up to 24px, nothing else |
+| `.rail` under 900 (rail.css) | `translate: -100% 0; transition: translate .2s` | the same, plus `visibility: hidden` and `transition: translate .2s, visibility 0s .2s` | closed, the drawer held 4 tab stops off the screen; now it leaves the tree once it has slid out |
+| `.rail.is-open` under 900 (rail.css) | `translate: none` | `translate: none; visibility: visible; transition: translate .2s` | open, it is visible at once and slides in as before |
+| the shell's point queries (layout.css, rail.css, bottom-bar.css, header.css, account-menu.css, kit.js) | `(min-width: 900px)`, `(max-width: 899px)`, `(max-width: 599px)`, 15 in all | `(width >= 56.25rem)`, `(width < 56.25rem)`, `(width < 37.5rem)` | the registry's number in the query, as `D-288` says it stands; the same width at 16px, and range syntax leaves no gap between 899 and 900 |
+| the Tab hold (kit.js) | an open Dialog's layer only | an open Dialog's layer, or the open drawer | `D-164`: the drawer keeps focus while open, and it did not |
+
 ## The pixel proof (step 8)
 
 Carried out on the founder's "го" (go), 30 November 2026, `D-274`. The 44 coloured screens `design/*.html` move from `design/kit/kit.css` onto `design/system/index.css`: the link and the rename map written into their markup in one pass (`.playwright-mcp/s08/apply-rename.js --write --link`, the transform step 6 measured in the browser, `D-269` Q3). With them the product's scripts and the ways to pay move by `git mv` into the system (`D-258`, pick 2): `kit.js`, `stage.js`, `items.js`, `motion.js`, `catalogue.js`, `fair.js`, `pay.js` and `rp.js` to `design/system/js/`, `marks/` to `design/system/marks/`.

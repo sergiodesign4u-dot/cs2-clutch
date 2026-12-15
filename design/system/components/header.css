@@ -62,7 +62,7 @@
   background: linear-gradient(var(--bg-mark), var(--bg-mark)) center / 100% var(--space-thin) no-repeat, linear-gradient(var(--bg-mark), var(--bg-mark)) center / var(--space-thin) 100% no-repeat; }
 
 /* under 900px: no light and nothing falls, the burger leads the strip; Add funds and the pill fold to their marks under 600px (their own) */
-@media (max-width: 899px) {
+@media (width < 56.25rem) {
   .header { position: relative; z-index: auto; padding: var(--space-3) var(--space-4) var(--space-1); }
   .header::before { inset: var(--space-2) var(--space-2) 0; background: var(--bg-layer); box-shadow: var(--line-edge); }
   .header::after, .header__fall { display: none; }
@@ -79,10 +79,10 @@
   .header:has(.account-menu__trigger[aria-expanded="true"]) { z-index: 61; }
 }
 .header__menu:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
-@media (hover: hover) and (max-width: 899px) { .header__menu:hover { background: var(--bg-toggle-hover); } }
+@media (hover: hover) and (width < 56.25rem) { .header__menu:hover { background: var(--bg-toggle-hover); } }
 /* under 600px the two figures stand one over the other, 2px apart: each takes a 44px press away from the other, the balance upward and the
    value of items downward, parting at the middle of their gap; nothing drawn moves (stage 08 step 9, D-278, C12; D-144) */
-@media (max-width: 599px) {
+@media (width < 37.5rem) {
   .header { --header-fig-hit: 0px; }
   .header__fig { position: relative; }
   .header__fig::before { content: ''; position: absolute; left: 0; right: 0; height: var(--size-tap); }

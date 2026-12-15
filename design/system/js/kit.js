@@ -22,7 +22,7 @@
 
   var shell = d.querySelector('.shell');
   var rail = shell && shell.querySelector('.rail'), toggle = rail && rail.querySelector('.rail__toggle'), menu = shell && shell.querySelector('.header__menu');
-  var wide = matchMedia('(min-width: 900px)'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wide = matchMedia('(width >= 56.25rem)'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (shell && account) { var tp = d.getElementById('shell-account'), end = shell.querySelector('.header__end'); if (tp && end) end.innerHTML = tp.innerHTML; }
 
   function compact() { return wide.matches && shell.clientWidth <= 1440; }
@@ -133,7 +133,7 @@
      own controls round and round, links and buttons too, which Safari's default Tab passes over; a script that holds its own layer first wins */
   d.addEventListener('keydown', function (e) {
     if (e.key !== 'Tab' || e.defaultPrevented) return;
-    var l = d.querySelector('.dialog__layer:not([hidden])'); if (!l) return;
+    var l = d.querySelector('.dialog__layer:not([hidden])') || (rail && rail.classList.contains('is-open') ? rail : null); if (!l) return; /* the open drawer too, D-164; it had no hold, found by stage 10 step 3's Tab walk (D-289) */
     var f = [].slice.call(l.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')).filter(function (x) { return !x.disabled && x.getClientRects().length; });
     if (!f.length) return;
     e.preventDefault(); var i = f.indexOf(d.activeElement);

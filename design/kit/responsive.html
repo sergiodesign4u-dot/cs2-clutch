@@ -59,6 +59,16 @@
   .rs-census summary:focus-visible { outline: 2px solid var(--text-hi); outline-offset: 2px; }
   .rs-census caption { text-align: left; padding: 0 0 8px; caption-side: top; }
   .rs-census td { vertical-align: top; }
+  .sv-pair { display: flex; flex-wrap: wrap; align-items: start; gap: 16px; }
+  .sv-fig { margin: 0; display: grid; gap: 8px; min-width: 0; }
+  .sv-fig--narrow { flex: 1 1 180px; max-width: 280px; }
+  .sv-fig--wide { flex: 4 1 300px; }
+  .sv-box { position: relative; overflow: hidden; border-radius: 10px; background: var(--bg-page); box-shadow: var(--line-edge); }
+  .sv-box iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+  .sv-fig figcaption { font-size: 12px; line-height: 1.5; color: var(--text-meta); }
+  .sv-fig figcaption b { color: var(--text-hi); }
+  .sv-fig figcaption code { font-size: inherit; } /* the stand's code at .86em would fall under 11px in a 12px caption */
+  .sv-read { display: block; margin-top: 4px; font-variant-numeric: tabular-nums; }
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Foundations &middot; tokens.css</span>
@@ -116,7 +126,7 @@
   </table></div>
   <div class="kt-panel">
     <h3>@media cannot read var()</h3>
-    <p>A media query is evaluated before the cascade of custom properties, so the query carries the same number as a literal: <code>@media (min-width: 56.25rem)</code>. That is not two sources of truth. The token is the registry and the query is its use, and step 6 greps that every <code>@media</code> in <code>design/system/</code> gives exactly these two numbers.</p>
+    <p>A media query is evaluated before the cascade of custom properties, so the query carries the same number as a literal: <code>@media (width &gt;= 56.25rem)</code>. That is not two sources of truth. The token is the registry and the query is its use, and step 6 greps that every <code>@media</code> in <code>design/system/</code> gives exactly these two numbers.</p>
   </div>
   <h3>Not taken</h3>
   <ul class="kt-list">
@@ -178,7 +188,48 @@
 
 <section class="kt-sec" id="shell">
   <h2>Shell</h2>
-  <p>Filled at step 3.</p>
+  <p><b>Form B: the vertical rail on the left</b>, which is what the product already does. Founder decision D-289, in the founder's words "yes, do as you recommend". The form is not picked by taste: it is derived from the navigation model, <code>ia/docs/pages/navigation.md</code>, node 0.1, section 9 "Adaptive behaviour", with its amendments D-171 and D-164.</p>
+  <div class="kt-tbl"><table style="min-width:640px">
+    <thead><tr><th>Question to the model</th><th>Answer</th><th>Derived from</th></tr></thead>
+    <tbody>
+      <tr><td>How many top-level items</td><td>Nine rows in the rail, Cases live and eight marked Not launched yet; plus Home in the bottom bar</td><td>D-197; D-40</td></tr>
+      <tr><td>A second level that must stay visible</td><td>No: the catalogue's category bar lives in the page</td><td>node 0.1, section 9</td></tr>
+      <tr><td>A screen that takes side space for new behaviour</td><td>No: the width audit found none</td><td>D-287, Q1</td></tr>
+    </tbody>
+  </table></div>
+  <div class="kt-pair rs-pair">
+    <div class="kt-panel"><h3>Why not A</h3><p>Items moving into the header is forbidden by the locked model: the header holds no destination at all (D-19, D-21).</p></div>
+    <div class="kt-panel"><h3>Why not C</h3><p>A shell that does not change does not fit: the carrier really changes at 900.</p></div>
+  </div>
+  <h3>What changes at the one point, 900px</h3>
+  <p>The shell's point is <code>--bp-shell-wide</code>, <span data-v="--bp-shell-wide"></span>. Read in <code>layout.css</code>, the Rail, the Header, the Account menu, the Bottom bar and <code>kit.js</code> as the registry's number, <code>(width &gt;= 56.25rem)</code> and <code>(width &lt; 56.25rem)</code>, and the Header and the Account menu read the layer point as <code>(width &lt; 37.5rem)</code>. They were written in px, 900, 899 and 599, until this step (D-289); grep finds no px point left in the shell's files.</p>
+  <div class="kt-tbl"><table style="min-width:560px">
+    <thead><tr><th>Part</th><th>Under 900</th><th>From 900</th></tr></thead>
+    <tbody>
+      <tr><td><b>Rail</b></td><td>a modal drawer, opened by the header's Menu</td><td>a column beside the page, its own toggle on the seam</td></tr>
+      <tr><td><b>Bottom bar</b></td><td>at the window's foot, Home and Cases</td><td><code>display: none</code></td></tr>
+      <tr><td><b>Header's Menu</b></td><td>drawn</td><td>gone; the rail's toggle takes its place</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>A third line, D-171, is not a viewport point.</b> Where the product column is 1440px or less, the rail starts collapsed and opens over the dimmed page. <code>design/system/js/kit.js</code> measures it on the shell's width, not the window's. <b>Under 600</b> (<code>--bp-layer-float</code>) the header's account control drops its name to a compact trigger: that is the layer point, not the shell's.</p>
+  <div class="kt-panel">
+    <h3>Named divergence from the pack</h3>
+    <p>The pack asks for exactly one carrier of top-level navigation at any width. Under 900 there are two, the drawer and the bottom bar, by the founder's model: the bar is a shortcut subset of the rail and the rail is always the superset (CLAUDE.md, "Baseline"). What the one-carrier rule protects, nothing passed twice and nothing focused while hidden, holds by measurement, below.</p>
+  </div>
+  <h3>Two fixes, and what was measured after</h3>
+  <ul class="kt-list">
+    <li><b>The closed drawer held focus no one could see.</b> Under 900 it was only moved off the left edge and kept 4 tab stops: the logo, Cases, Sound and Language. It is now <code>visibility: hidden</code> once it has slid out (<code>transition: translate .2s, visibility 0s .2s</code>) and visible at once on open, in <code>components/rail.css</code>.</li>
+    <li><b>The open drawer did not keep Tab inside it</b>, although D-164 says it does. <code>js/kit.js</code> now holds Tab in it.</li>
+  </ul>
+  <p class="kt-note">Measured after, at 360, 600, 899, 900, 1000, 1100, 1199, 1200, 1440 and 1600: 0 invisible tab stops and 0 duplicates. The open drawer holds 12 of 12 Tabs; Escape closes it and returns focus to Menu.</p>
+  <h3>The gutter is fluid</h3>
+  <p><code>--shell-gutter: clamp(2rem, 8vw - 2.5rem, 3.5rem)</code> in <code>layout.css</code>: 32px at 900, 40 at 1000, 48 at 1100, 56 from 1200. It used to jump from 32 to 56 at 1200; that query is gone. Under 900 the gutter is not read: the column has its own 16px.</p>
+  <h3>The shell, live in both forms</h3>
+  <p>This page cannot change its own window, so Home, signed in, stands here twice in frames of a fixed width, scaled down. Each frame is the real screen measuring its own window; the design pipeline's roadmap panel is taken out of them, as it is the stand's and not the product's. The frames take no input: <a href="../index.html?account">open Home</a> to use it at full size, or see the <a href="shell.html#forms">Shell</a>.</p>
+  <div class="sv-pair" id="sv">
+    <figure class="sv-fig sv-fig--narrow"><div class="sv-box"><iframe src="../index.html?account" width="390" height="844" title="Home, signed in, in a 390px window" inert></iframe></div><figcaption><b>390px, under 900.</b> The rail is a drawer, hidden until the header's Menu opens it; the bottom bar, Home and Cases, stands at the foot. Under 600 the account control drops its name. <span class="sv-read" data-sv-read></span></figcaption></figure>
+    <figure class="sv-fig sv-fig--wide"><div class="sv-box"><iframe src="../index.html?account" width="1280" height="800" title="Home, signed in, in a 1280px window" inert></iframe></div><figcaption><b>1280px, from 900.</b> The rail stands as a column beside the page; the bottom bar is <code>display: none</code>; Menu goes and the rail's own toggle on the seam takes its place. The column is 1440px or less, so the rail starts closed to its marks and opens over the dimmed page (D-171). <span class="sv-read" data-sv-read></span></figcaption></figure>
+  </div>
 </section>
 
 <section class="kt-sec" id="components">
@@ -366,7 +417,7 @@
 <tr><td><code>layout.css:16</code></td><td><code>@media (min-width: 900px)</code></td><td>7 rules: --rail-logo-x, --rail-page-x, display, grid-area, grid-column, grid-row, grid-template-areas, grid-template-columns, and more</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
 <tr><td><code>layout.css:26</code></td><td><code>@media (max-width: 899px)</code></td><td>3 rules: padding, padding-bottom, padding-top</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
 <tr><td><code>layout.css:60</code></td><td><code>@media (min-width: 900px)</code></td><td>5 rules: margin-inline, margin-top, padding-inline, width</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
-<tr><td><code>layout.css:67</code></td><td><code>@media (min-width: 1200px)</code></td><td>1 rule: --shell-gutter</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-move">moves at step 3</span></td></tr>
+<tr><td><code>layout.css:67</code></td><td><code>@media (min-width: 1200px)</code></td><td>1 rule: --shell-gutter</td><td>point</td><td>shell</td><td>moved at step 3: the gutter is fluid and the query is gone (D-289)</td><td><span class="kt-tag rs-move">moved at step 3</span></td></tr>
 <tr><td><code>layout.css:68</code></td><td><code>@media (max-width: 899px)</code></td><td>4 rules: margin-inline, margin-top</td><td>point</td><td>shell</td><td>stays, number from the registry in rem</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
 <tr><td><code>patterns/page-head.css:25</code></td><td><code>@media (min-width: 900px)</code></td><td>2 rules: margin-inline, margin-top</td><td>point</td><td>pattern</td><td>stays, the pattern's one query</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
 <tr><td><code>screens/account.css:37</code></td><td><code>@media (max-width: 599px)</code></td><td>4 rules: display, flex-basis, gap, grid-template-columns, margin-left, padding</td><td>point</td><td>a screen's own blocks</td><td>moves (Q5)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
@@ -609,6 +660,40 @@
     return '<tr><td><code>' + s[0] + '</code><div class="kt-note">' + s[1] + '</div></td><td class="n">' + cs.getPropertyValue(s[0]).trim() + '</td><td class="n"><b>' + r1(px(probe)) + 'px</b></td><td><span style="font-size:var(' + s[0] + ');font-weight:900;line-height:1.2;color:var(--text-hi);text-transform:uppercase">' + s[2] + '</span></td></tr>';
   }).join('');
   probe.remove();
+})();
+</script>
+
+<script>
+(function () {
+  var boxes = [].slice.call(document.querySelectorAll('.sv-box'));
+  function fit(b) { var f = b.querySelector('iframe'), s = b.clientWidth / +f.getAttribute('width'); f.style.transform = 'scale(' + s + ')'; b.style.height = Math.round(+f.getAttribute('height') * s) + 'px'; }
+  function read(b) {
+    var f = b.querySelector('iframe'), out = b.parentNode.querySelector('[data-sv-read]');
+    try {
+      var d = f.contentDocument, cs = f.contentWindow.getComputedStyle, bar = d.querySelector('.bottom-bar'), rail = d.querySelector('.rail'), menu = d.querySelector('.header__menu');
+      if (!bar || !rail || !menu) return;
+      out.textContent = 'Read in the frame now: bottom bar ' + (cs(bar).display === 'none' ? 'display: none' : 'shown') + ', rail ' + (cs(rail).visibility === 'hidden' ? 'hidden' : rail.classList.contains('is-closed') ? 'visible, closed to its marks' : 'visible') + ', Menu ' + (cs(menu).display === 'none' ? 'not drawn' : 'drawn') + '.';
+    } catch (e) {}
+  }
+  // the design pipeline's own roadmap panel is the stand's, not the product's: taken out of the frame, --nav-w to 0 as where the panel is absent (layout.css)
+  function bare(b) {
+    var f = b.querySelector('iframe');
+    try {
+      var d = f.contentDocument; if (!d || !d.querySelector('.shell') || d.getElementById('sv-bare')) return;
+      var st = d.createElement('style'); st.id = 'sv-bare';
+      st.textContent = ':root { --nav-w: 0px !important; } #sidebar, .nav-grip, .nav-toggle, .nav-scrim { display: none !important; }';
+      d.head.appendChild(st); f.contentWindow.dispatchEvent(new Event('resize'));
+      setTimeout(function () { read(b); }, 400);
+    } catch (e) {}
+  }
+  boxes.forEach(function (b) {
+    fit(b);
+    var f = b.querySelector('iframe');
+    f.addEventListener('load', function () { bare(b); });
+    if (f.contentDocument && f.contentDocument.readyState === 'complete') bare(b);
+  });
+  if (window.ResizeObserver) { var ro = new ResizeObserver(function () { boxes.forEach(fit); }); boxes.forEach(function (b) { ro.observe(b); }); }
+  else addEventListener('resize', function () { boxes.forEach(fit); });
 })();
 </script>
 

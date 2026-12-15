@@ -95,7 +95,7 @@
 }
 
 /* under 900px the menu rises from the bottom as a sheet over a dimmed page, with a handle and its own close */
-@media (max-width: 899px) {
+@media (width < 56.25rem) {
   .account-menu { position: static; }
   .account-menu__panel { position: fixed; z-index: 61; inset: auto 0 0 0; width: auto; max-height: 88vh; overflow-y: auto; padding: var(--space-2) var(--space-3) var(--space-4); border-radius: var(--radius-l) var(--radius-l) 0 0; animation: popover-rise .28s cubic-bezier(.2, .7, .2, 1); }
   .account-menu__panel::before { content: ''; display: block; width: var(--account-menu-handle); height: var(--space-1); margin: 0 auto var(--space-2-5); border-radius: var(--radius-xs); background: var(--bg-handle); }
@@ -103,5 +103,5 @@
   .account-menu__trigger[aria-expanded="true"] ~ .account-menu__scrim { display: block; position: fixed; inset: 0; z-index: 60; background: var(--bg-scrim-sheet); }
 }
 /* under 600px the pill is the avatar alone */
-@media (max-width: 599px) { .account-menu__trigger { padding: 0 var(--space-1-75); } .account-menu :is(.account-menu__name, .account-menu__chev) { display: none; } }
+@media (width < 37.5rem) { .account-menu__trigger { padding: 0 var(--space-1-75); } .account-menu :is(.account-menu__name, .account-menu__chev) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .account-menu__panel { animation: none; } .account-menu__trigger, .account-menu__chev, .account-menu__copy, .account-menu__tile, .account-menu__case, .account-menu__out { transition: none; } }

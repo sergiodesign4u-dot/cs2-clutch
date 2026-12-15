@@ -116,7 +116,7 @@
 .rail__scrim { display: none; position: fixed; z-index: -2; inset: 0; background: var(--bg-scrim); }
 
 /* from 900px: the rail stands beside the page from the header's top, its panel drawn from under the strip down, its toggle and logo on the strip */
-@media (min-width: 900px) {
+@media (width >= 56.25rem) {
   .rail { position: sticky; z-index: 35; top: 0; width: var(--size-rail); height: min(100vh, 100%); margin-left: var(--rail-edge); padding: calc(var(--rail-panel-top) + var(--space-3)) 0 var(--space-4); }
   .rail::before { content: ''; position: absolute; z-index: -1; inset: var(--rail-panel-top) 0 var(--space-2); border-radius: var(--radius-m); background: var(--bg-panel); box-shadow: var(--depth-shell); pointer-events: none; }
   .rail__logo { position: absolute; top: var(--rail-strip-mid); left: var(--rail-logo-x, calc(50cqw - var(--rail-edge))); translate: -50% -50%; }
@@ -154,15 +154,17 @@
     .rail.is-closed .rail__item:hover > .rail__label, .rail.is-closed .rail__amb-i:hover::after { opacity: 1; clip-path: var(--rail-chip-show); }
   }
 }
-@media (min-width: 900px) and (max-height: 600px) {
+@media (width >= 56.25rem) and (max-height: 600px) {
   .rail__sec { display: none; }
   .rail__item { min-height: clamp(var(--rail-row-min-short), calc((100dvh - var(--rail-rest-short)) / 9 - var(--space-hair)), var(--rail-row)); }
 }
 /* under 900px: the drawer the header's burger opens (.is-open, set by kit.js), one column that scrolls when a short phone cannot hold it; its logo leads it */
-@media (max-width: 899px) {
-  .rail { position: fixed; z-index: 70; inset: 0 auto 0 0; width: var(--rail-drawer-w); max-width: var(--rail-drawer-max); gap: var(--space-2); padding: 0 0 var(--space-3); overflow-y: auto; translate: -100% 0; transition: translate .2s; }
+@media (width < 56.25rem) {
+  .rail { position: fixed; z-index: 70; inset: 0 auto 0 0; width: var(--rail-drawer-w); max-width: var(--rail-drawer-max); gap: var(--space-2); padding: 0 0 var(--space-3); overflow-y: auto; translate: -100% 0; visibility: hidden; transition: translate .2s, visibility 0s .2s; }
+  /* closed, the drawer leaves the tree and the tab order once it has slid out, not only the screen (stage 10 step 3, D-289): moved off the
+     left edge alone it held 4 tab stops no one could see; open, it is visible at once and slides in */
   .rail::before { content: ''; position: fixed; z-index: -1; inset: 0 auto 0 0; width: var(--rail-drawer-w); max-width: var(--rail-drawer-max); border-radius: 0 var(--radius-m) var(--radius-m) 0; background: var(--bg-panel); box-shadow: var(--shadow-rail-drawer); pointer-events: none; }
-  .rail.is-open { translate: none; }
+  .rail.is-open { translate: none; visibility: visible; transition: translate .2s; }
   .rail.is-open::before { box-shadow: var(--shadow-rail-drawer), var(--rail-drawer-depth-open); }
   .rail.is-open .rail__scrim { display: block; }
   .rail__logo { flex: none; box-sizing: border-box; min-height: var(--size-header); padding: var(--space-2) var(--rail-row-start) 0; }
@@ -185,6 +187,6 @@
   .rail__amb .popover__trigger:is(:hover, :focus-visible) .popover__flag { animation: icon-story-flag var(--motion-rail-icon) var(--motion-ease-rail-icon); }
   .rail__toggle:is(:hover, :focus-visible)::after { animation: icon-story-lines var(--motion-rail-icon) var(--motion-ease-rail-icon); }
 }
-@media (min-width: 900px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (width >= 56.25rem) and (hover: hover) and (prefers-reduced-motion: no-preference) {
   .rail__toggle:is(:hover, :focus-visible)::after { background: linear-gradient(var(--bg-mark), var(--bg-mark)) 0 0 / 100% var(--space-hair) no-repeat, linear-gradient(var(--bg-mark), var(--bg-mark)) 0 var(--space-1-5) / 100% var(--space-hair) no-repeat, linear-gradient(var(--bg-mark), var(--bg-mark)) 0 var(--space-3) / 100% var(--space-hair) no-repeat; }
 }

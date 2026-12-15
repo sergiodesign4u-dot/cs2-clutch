@@ -13,7 +13,7 @@
 .shell { min-height: 100vh; }
 .shell__main { min-width: 0; padding: var(--space-6) var(--space-3) var(--space-6) var(--space-2); }
 .shell > .footer { margin-top: var(--space-7); }
-@media (min-width: 900px) {
+@media (width >= 56.25rem) {
   .shell { --rail-page-x: var(--nav-w, 0px); --rail-logo-x: calc((100vw - var(--nav-w, 0px)) / 2 - var(--space-3));
     display: grid; grid-template-columns: var(--size-rail-collapsed) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; grid-template-areas: "header header" "rail feed" "rail main" "rail footer"; margin-left: var(--nav-w, 0px); }
   .shell.is-wide { grid-template-columns: calc(var(--size-rail) + var(--space-3)) minmax(0, 1fr); }
@@ -23,7 +23,7 @@
   .shell > .shell__main { grid-area: main; }
   .shell > .footer { grid-area: footer; margin-top: calc(var(--space-7) + var(--space-5)); }
 }
-@media (max-width: 899px) {
+@media (width < 56.25rem) {
   .page:has(> #sidebar) .shell { padding-top: var(--space-6); } /* the design pipeline panel's strip, 32px, scrolls away at the page's top */
   .shell { padding-bottom: var(--size-bar); }
   .shell__main { padding: var(--space-4); }
@@ -31,12 +31,12 @@
 
 /* THE SCREEN'S COLUMN AND RHYTHM, D-234: how a screen's blocks stand in the slot, as Home v4 stands them (v4 theme.css "ONE SPACING FOR THE
    FRAME" and the column rule of 1 Nov 2026, banner.css "THE BANNER AS A BLOCK", the .wf-sec padding of kit.css part 2). From 900px the
-   banner is a block with the header strip's 8px and 12px, and every other block stands clear of the column's edges, 32px and from 1200px
-   56px, centred past 1560px; under 900px the banner runs edge to edge. A block stands 32px under the one above; the hero 24px under the
+   banner is a block with the header strip's 8px and 12px, and every other block stands clear of the column's edges, 32px at 900 growing
+   to 56px at 1200 (D-289), centred past 1560px; under 900px the banner runs edge to edge. A block stands 32px under the one above; the hero 24px under the
    banner and the ways to play straight on the hero; a panel with its own title, Daily cases and Before you spend, 48px; the closing
    sections, What opening a case here involves, Questions and answers and About Clutch, 64px. */
 .shell__main { overflow-x: clip; /* a case's art may reach past a tile at the column's edge and never past the page, v4 theme.css .wf-main */
-  --shell-gutter: var(--space-6); /* v4 theme.css --v4-gutter, 32px from 900px */
+  --shell-gutter: clamp(2rem, 8vw - 2.5rem, 3.5rem); /* fluid since stage 10 step 3 (D-289): 32px at 900 (--space-6) to 56px from 1200 (--space-7), the two ends of v4 theme.css --v4-gutter, which jumped at 1200; read from 900 only */
   --shell-column: var(--container-page); } /* v4 theme.css .wf-main > :not(.wf-event), the widest column, centred past it; the case head lines up with it (--case-head-page) */
 .shell__main > * + * { margin-top: var(--space-6); }
 .shell__main > .banner + .hero { margin-top: var(--space-5); }
@@ -57,15 +57,14 @@
 /* My items, D-239: the account head first, standing as the case head stands; the inventory's head 32px under it; the line under the grid
    and the selection bar 16px apart, the bar following the line it qualifies */
 .shell__main > :is(.item-grid, .empty) + .note, .shell__main > .note + .selbar { margin-top: var(--space-4); }
-@media (min-width: 900px) {
+@media (width >= 56.25rem) {
   .shell__main { padding-inline: 0; }
   .shell__main > .commit { width: auto; } /* the commit stands in the slot with the case head's insets, not across its full width */
   .shell__main > * { margin-inline: max(var(--shell-gutter), (100% - var(--shell-column)) / 2); }
   .shell__main > :is(.banner, .commit) { margin-inline: var(--space-2) var(--space-3); } /* the Case head and the Account head stand so as page heads, patterns/page-head.css (D-281) */
   .shell__main > .banner:first-child { margin-top: calc(var(--space-2) - var(--space-6)); } /* 8px under the live drops, as they sit 8px under the header */
 }
-@media (min-width: 1200px) { .shell__main { --shell-gutter: var(--space-7); } } /* 56px, v4 theme.css --v4-gutter from 1200px */
-@media (max-width: 899px) {
+@media (width < 56.25rem) {
   .shell__main > :is(.banner, .case-head) { margin-inline: calc(-1 * var(--space-4)); }
   .shell__main > .commit { margin-inline: 0; } /* the commit on the content edge, the column's own 16px */
   .shell__main > .before { margin-inline: var(--space-3); } /* 12px inside it, v4 .wf-case-info margin-inline max(var(--v4-gutter, 12px), ...) */
