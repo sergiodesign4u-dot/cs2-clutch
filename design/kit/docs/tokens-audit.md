@@ -290,6 +290,21 @@ The founder: "да" (yes), to the molecules' roll call and its five questions.
 | Daily ladder, Money strip, Mode card, Field, Drop card 160px | `@container` in px, `max-width: Npx` and `min-width: Npx` | `width <= N/16 rem` and `width >= N/16 rem` | the same thresholds in rem |
 | The round 1 queries | unnamed `@container` | named `commit`, `selbar`, `account-head`, `case-head` | a new container above them can never capture them |
 
+### Stage 10 step 4, round 3: the organisms (`D-292`)
+
+The founder: "да" (yes), to the organisms' roll call and its three questions.
+
+| Variable or rule | Was | Becomes | Why |
+|---|---|---|---|
+| `.case-head` square, flat corner under 900 (case-head.css) | `@media (max-width: 899px)` | `layout.css`, `@media (width < 56.25rem)` | the frame follows the bleed the shell sets (Q2) |
+| `.commit` width and margins under 900 (commit-block.css) | `@media (max-width: 899px)` | `layout.css`, `@media (width < 56.25rem)` | the same (Q2) |
+| Case stage, Commit block, Case head, Data table, Item grid, Recent drops, How this case works, Proof fields, Proof block, Verify form, Limits panel, Payment panel, Mode row's padding | `@media` at 600, 900, 1200 | `@container page` at 35.5rem, 51.875rem, 70rem | measure the column; windows 862 to 899 and 1190 to 1199 take the wide form early |
+| How this case works, one column | `@media (max-width: 899px)` | `@container page (width < 66.875rem)` | at the 900 point its longest title broke a word to a line in a 190px column; it holds two lines from a 968px block, a 1070px page column |
+| Item grid, Recent drops | table C: fluid | `@container page` | fluid would put two or three cards in a row from a window near 400, where the grey holds one (Q3) |
+| Ticker, Footer | table C: container | `@media` in rem, 37.5rem and 56.25rem | they stand in the shell outside the column, the window's width under 900 (Q1) |
+| Dialog | `@media` 599, 600, 600 to 807 | `@media` 37.5rem, 37.5 to 50.5rem | a layer measures the window, `D-287` Q3; the registry's number |
+| Case grid, Mode row, Footer, Sign-in block, Dialog, Case stage, Popover menu | `@container` in px | the same in rem | no px threshold left in a component |
+
 ## The pixel proof (step 8)
 
 Carried out on the founder's "го" (go), 30 November 2026, `D-274`. The 44 coloured screens `design/*.html` move from `design/kit/kit.css` onto `design/system/index.css`: the link and the rename map written into their markup in one pass (`.playwright-mcp/s08/apply-rename.js --write --link`, the transform step 6 measured in the browser, `D-269` Q3). With them the product's scripts and the ways to pay move by `git mv` into the system (`D-258`, pick 2): `kit.js`, `stage.js`, `items.js`, `motion.js`, `catalogue.js`, `fair.js`, `pay.js` and `rp.js` to `design/system/js/`, `marks/` to `design/system/marks/`.

@@ -62,9 +62,9 @@
   --stage-mark-drop: drop-shadow(0 4px 8px color-mix(in srgb, var(--pointer) 45%, transparent)); /* a filter; v4 case-stage.css: .v4c-ptr:not(.is-gem) .v4c-ptr-a svg, a pointer's soft light in its own pink (--pointer is declared on the stage beside it); рішення користувача, D-209 (v4) carried by D-232 */
   --stage-charge: 0; /* v4 case-stage.css: .v4c-frame --v4o-charge, 0 at rest and through the run, raised to 1 by the page's script as a run slows onto its landing (with .case-stage--rN, the landing tier): how far the pointers' pink has turned to that tier; рішення користувача, D-209 (v4) carried by D-232 */
 }
-@media (max-width: 899px) { .case-stage { --stage-inset: var(--space-2-5); --stage-band-h: 170px; --stage-case: 320px; --stage-card-w: 120px; --stage-card-h: 136px; } } /* v4 case-page.css .v4c-frame margin 0 10px; case-stage.css @media (max-width: 899px) .v4c-band, .v4c-band .v4o-card, .v4c-box; рішення користувача, D-209 (v4) carried by D-232 */
-@media (min-width: 600px) and (max-width: 899px) { .case-stage { --stage-reach: 85px; } } /* v4 case-stage.css @media (max-width: 899px) and (min-width: 600px) .v4c-frame --bh; рішення користувача, D-209 (v4) carried by D-232 */
-@media (max-width: 599px) {
+@container page (width < 51.875rem) { .case-stage { --stage-inset: var(--space-2-5); --stage-band-h: 170px; --stage-case: 320px; --stage-card-w: 120px; --stage-card-h: 136px; } } /* v4 case-page.css .v4c-frame margin 0 10px; case-stage.css @media (max-width: 899px) .v4c-band, .v4c-band .v4o-card, .v4c-box; рішення користувача, D-209 (v4) carried by D-232 */
+@container page (35.5rem <= width < 51.875rem) { .case-stage { --stage-reach: 85px; } } /* v4 case-stage.css @media (max-width: 899px) and (min-width: 600px) .v4c-frame --bh; рішення користувача, D-209 (v4) carried by D-232 */
+@container page (width < 35.5rem) {
   .case-stage { --stage-h: 250px; --stage-reach: 70px; --stage-band-h: 140px; --stage-case: 260px; --stage-card-w: 96px; --stage-card-h: 112px; --stage-mark-w: 28px; --stage-mark-h: 24px;
     --stage-band-fade: linear-gradient(90deg, transparent, black 15%, black 85%, transparent); --stage-col-room: var(--space-2);
     --stage-won-1: 348px; --stage-won-3: 320px; --stage-won-5: 520px; } /* v4 case-stage.css @media (max-width: 599px): the frame 250px and, at the outcome, 348 for one prize (its foot tab ran 10px under), 320 for two or three, 520 for four or five in two rows; the band 140, its fade 15 to 85 %; the pointers 28 by 24; a column's cards 8px narrower; рішення користувача, D-209 (v4) carried by D-232 */
@@ -76,7 +76,7 @@
 .case-stage { --pointer: color-mix(in srgb, var(--tier, var(--bg-act)) calc(var(--stage-charge) * 100%), var(--bg-act)); --hot: color-mix(in srgb, var(--tier, var(--line-lit-on-plate)) calc(var(--stage-charge) * 100%), var(--line-lit-on-plate));
   position: relative; z-index: 3; display: grid; place-items: center; height: var(--stage-h); margin: 0 var(--stage-inset); }
 .case-stage > * { grid-area: 1 / 1; }
-@media (max-width: 599px) {
+@container page (width < 35.5rem) {
   .case-stage[data-phase="won"][data-count="1"] { height: var(--stage-won-1); }
   .case-stage[data-phase="won"]:is([data-count="2"], [data-count="3"]) { height: var(--stage-won-3); }
   .case-stage[data-phase="won"]:is([data-count="4"], [data-count="5"]) { height: var(--stage-won-5); }
@@ -105,7 +105,7 @@
 .case-stage__col-run { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); animation: case-stage-col 46s linear infinite; animation-delay: calc(var(--k, 0) * -9s); }
 @keyframes case-stage-col { to { transform: translateY(calc(-50% - var(--space-1-5))); } }
 .case-stage__col .case-stage__card { flex: none; width: calc(100% - var(--stage-col-room)); height: auto; aspect-ratio: 146 / 170; } /* the band card's own ratio, --stage-card-w to --stage-card-h */
-@media (max-width: 599px) { .case-stage__col .case-stage__card-name { display: none; } }
+@container page (width < 35.5rem) { .case-stage__col .case-stage__card-name { display: none; } }
 
 /* the run's card: the stage's own, W7 of card-lab.html: value large on top, the skin in its tier's ring lit from the top left round a gradient
    fill, gun and skin, a short bar of the tier at its foot. The tier is a modifier, --r1 rarest to --r7 */
@@ -121,7 +121,7 @@
   -webkit-mask: var(--shape-hex-fill) center / 100% 100% no-repeat, var(--shape-hex-inner) center / 100% 100% no-repeat; mask: var(--shape-hex-fill) center / 100% 100% no-repeat, var(--shape-hex-inner) center / 100% 100% no-repeat; }
 /* the ring's light, both glows already blurred inside one mask, case-stage.css .v4o-glow (the performance pass of 10 Nov 2026) */
 .case-stage__card-glow { position: absolute; left: 50%; top: 13.03%; height: 66.95%; aspect-ratio: 176 / 158; translate: -50% 0; pointer-events: none; background: var(--tier); -webkit-mask: var(--shape-hex-glow) center / 100% 100% no-repeat; mask: var(--shape-hex-glow) center / 100% 100% no-repeat; }
-@container (max-width: 110px) { .case-stage__card-glow { top: 10.88%; height: 56.24%; } }
+@container (width <= 6.875rem) { .case-stage__card-glow { top: 10.88%; height: 56.24%; } }
 .case-stage__card-ring { position: absolute; left: 50%; top: 21.5%; display: block; height: 50%; width: auto; aspect-ratio: 136 / 118; translate: -50% 0; overflow: visible; pointer-events: none; }
 .case-stage__card-ring path { fill: none; stroke-width: var(--size-ring-stroke); stroke-linejoin: round; stroke-linecap: round; }
 .case-stage__card-ring stop:nth-of-type(1) { stop-color: color-mix(in srgb, var(--tier) 62%, var(--bg-mark-on-plate)); }
@@ -151,7 +151,7 @@
 @keyframes case-stage-bob { 50% { transform: translateY(var(--space-1)); } }
 .case-stage:not([data-count="1"]) .case-stage__mark--a { left: var(--space-3); top: 50%; rotate: -90deg; }
 .case-stage:not([data-count="1"]) .case-stage__mark--b { left: calc(100% - var(--space-3)); top: 50%; rotate: 90deg; }
-@media (max-width: 599px) { .case-stage:not([data-count="1"]) .case-stage__mark--a { left: 0; } .case-stage:not([data-count="1"]) .case-stage__mark--b { left: 100%; } }
+@container page (width < 35.5rem) { .case-stage:not([data-count="1"]) .case-stage__mark--a { left: 0; } .case-stage:not([data-count="1"]) .case-stage__mark--b { left: 100%; } }
 /* the line the run stops on: upright through the band for one, across the columns for two to five, case.md 7.2b; only while it runs */
 .case-stage__line { position: absolute; left: 50%; top: calc(50% - var(--stage-reach)); bottom: calc(50% - var(--stage-reach)); width: var(--size-edge); translate: -50% 0; opacity: 0;
   background: linear-gradient(180deg, transparent, var(--hot) 22%, var(--hot) 78%, transparent); transition: opacity .3s; }
@@ -174,7 +174,7 @@
 .case-stage__case.is-leaving { position: absolute; margin: 0; } /* a case the count takes away leaves from where it stood, its measured box set by stage.js (stage 07 step 7, D-254, Codex SH-04) */
 .case-stage[data-count="2"] .case-stage__case { width: var(--stage-case-2); } .case-stage[data-count="3"] .case-stage__case { width: var(--stage-case-3); }
 .case-stage[data-count="4"] .case-stage__case { width: var(--stage-case-4); } .case-stage[data-count="5"] .case-stage__case { width: var(--stage-case-5); }
-@media (max-width: 899px) { .case-stage:not([data-count="1"]) .case-stage__rest { column-gap: var(--space-1); } } /* v4 case-page.css @media (max-width: 899px) .v4c-frame[data-count]:not([data-count="1"]) .v4c-rest gap */
+@container page (width < 51.875rem) { .case-stage:not([data-count="1"]) .case-stage__rest { column-gap: var(--space-1); } } /* v4 case-page.css @media (max-width: 899px) .v4c-frame[data-count]:not([data-count="1"]) .v4c-rest gap */
 .case-stage[data-phase] .case-stage__rest { opacity: 0; pointer-events: none; } /* the open sends the cases off (the page's script lunges each to the middle and bursts it); they stay in the frame unseen */
 
 /* the open: every card at full strength while the runs move, the band opened wider, its edges and the pointers lit, the pointers closed in */
@@ -200,7 +200,7 @@
 .case-stage[data-phase="won"] .case-stage__flood { animation: case-stage-flood .8s var(--stage-ease-flood) .1s forwards; }
 @keyframes case-stage-flood { to { opacity: 1; scale: 1 1; } }
 .case-stage__row { container: stage-row / inline-size; /* the place the Outcome card measures (D-291) */ position: relative; display: grid; grid-template-columns: repeat(var(--count, 1), minmax(0, 1fr)); justify-items: stretch; align-items: center; width: 100%; height: 100%; }
-@media (max-width: 599px) {
+@container page (width < 35.5rem) {
   .case-stage:not([data-count="1"]) .case-stage__row { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-2-5); align-content: center; }
   .case-stage[data-count="2"] .case-stage__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -232,7 +232,7 @@
 }
 .case-stage__bam { width: var(--stage-bam); height: var(--stage-bam); mix-blend-mode: screen; background: var(--gradient-stage-bam); }
 .case-stage__wave { width: var(--stage-wave); height: var(--stage-wave); box-shadow: var(--shadow-stage-wave); }
-@media (max-width: 899px) { .case-stage__bam { --stage-bam: 260px; } }
+@container page (width < 51.875rem) { .case-stage__bam { --stage-bam: 260px; } }
 .case-stage__card > img.is-baked { filter: none; } /* the skin's shadow drawn into its picture once, stage.js, the performance pass of 10 Nov 2026 */
 /* the prize lands (.is-landed, set by stage.js as an open ends; the Outcome card's odds and Sell rise in here, the stage's own choreography of what it holds): a ring in the best tier's colour runs out from the stage's middle once, and each prize's chance and Sell rise in after it,
    one prize after another (v4 case-page.css .v4c-ring, case-stage.css .v4c-won-odds, .v4c-sell1 and v4c-m-in) */
@@ -258,4 +258,4 @@
 .case-stage__card > .rare-mark--bolt { inset: calc(-1 * var(--space-3)); }
 .case-stage__card > .rare-mark--fire { inset: 0; width: auto; height: auto; z-index: 0; border-radius: inherit; opacity: .9; background-image: var(--art-fx-plasma); }
 .case-stage__card:is(.is-mark-a, .is-mark-b, .is-mark-c) { overflow: visible; }
-@container (max-width: 110px) { .case-stage__card > .rare-mark--ring { top: 18%; height: 42%; } .case-stage__card > .rare-mark--bolt { inset: calc(-1 * var(--space-2)); } }
+@container (width <= 6.875rem) { .case-stage__card > .rare-mark--ring { top: 18%; height: 42%; } .case-stage__card > .rare-mark--bolt { inset: calc(-1 * var(--space-2)); } }

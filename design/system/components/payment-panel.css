@@ -47,7 +47,7 @@
 .pay-panel__offer-art > i:nth-child(2) { width: 34%; top: 8%; right: 10%; rotate: 18deg; animation-delay: -2s; opacity: .9; }
 .pay-panel__offer-art > i:nth-child(3) { width: 24%; bottom: 8%; right: 12%; rotate: 32deg; animation-delay: -4s; opacity: .75; }
 @keyframes offer-coin { from { translate: 0 var(--space-1); } to { translate: 0 calc(-1 * var(--space-1-5)); } }
-@media (max-width: 599px) {
+@container page (width < 35.5rem) {
   .pay-panel__offer { align-items: flex-start; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--pay-offer-art-phone) var(--space-4) var(--space-4); }
   .pay-panel__offer-art { width: var(--pay-offer-art-phone); }
 }
@@ -87,8 +87,8 @@
 .pay-panel__facts { display: grid; gap: var(--space-1-5); margin: 0; padding: 0; list-style: none; color: var(--text-body); font-size: var(--size-label); line-height: 1.45; }
 .pay-panel__facts :is(b, strong) { color: var(--text-hi); font-weight: 700; font-variant-numeric: tabular-nums; }
 .pay-panel__side { min-width: 0; }
-@media (min-width: 600px) { .pay-panel__provs { grid-template-columns: repeat(auto-fill, minmax(var(--pay-prov-wide), 1fr)); } }
-@media (min-width: 900px) {
+@container page (width >= 35.5rem) { .pay-panel__provs { grid-template-columns: repeat(auto-fill, minmax(var(--pay-prov-wide), 1fr)); } }
+@container page (width >= 51.875rem) {
   .pay-panel__body { grid-template-columns: minmax(0, 1fr) var(--pay-dock); gap: var(--space-6); }
   .pay-panel__side { position: sticky; top: var(--space-4); }
 }

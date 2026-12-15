@@ -84,7 +84,7 @@
 .popover--fit { display: flex; }
 .popover--fit .popover__trigger { flex: 1 1 auto; justify-content: center; }
 .popover--fit .popover__panel { left: 0; right: auto; }
-@container (max-width: 59px) {
+@container (width <= 3.6875rem) {
   .popover--fit .popover__trigger { width: var(--size-tile); padding: 0; gap: 0; }
   .popover--fit .popover__trigger > :not(.popover__flag), .popover--fit .popover__trigger::after { display: none; }
   .popover--fit .popover__trigger > .popover__flag { flex-basis: var(--size-tile-icon); width: var(--size-tile-icon); height: var(--size-tile-icon); }

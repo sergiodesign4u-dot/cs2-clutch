@@ -21,7 +21,7 @@
   list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-1); scrollbar-width: none; }
 .recent-drops__strip::-webkit-scrollbar { display: none; }
 .recent-drops__cell { display: grid; min-width: 0; scroll-snap-align: start; } /* one cell per card; the card is its one grid item and fills it */
-@media (max-width: 599px) { .recent-drops__strip { grid-auto-columns: var(--recent-drops-col-s); gap: var(--space-2-5); } }
+@container page (width < 35.5rem) { .recent-drops__strip { grid-auto-columns: var(--recent-drops-col-s); gap: var(--space-2-5); } }
 
 /* STATES. The strip's ring on :focus-visible, where a browser hands a scroller the focus; its cards are links and Tab reaches them first, so on
    the screens the ring a person sees is the card's (the Recent drop card's states). */

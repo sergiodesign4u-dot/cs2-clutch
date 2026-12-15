@@ -37,7 +37,7 @@
 
 /* what a limit closes and what it never closes: two cards in the well, side by side from 600px */
 .limits__closes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
-@media (min-width: 600px) { .limits__closes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container page (width >= 35.5rem) { .limits__closes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .limits__close { display: grid; align-content: start; gap: var(--space-1); padding: var(--space-4); border-radius: var(--radius-card); background: var(--bg-well); box-shadow: var(--line-edge); color: var(--text-body); font-size: var(--size-label); line-height: 1.5; }
 .limits__close :is(b, strong) { color: var(--text-hi); font-weight: 700; }
 .limits__k { color: var(--text-meta); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.3; text-transform: uppercase; } /* the key of a key-value line at the label's size */
@@ -50,14 +50,14 @@
 .limits__period { flex: 1 1 var(--limits-period); min-width: 0; max-width: var(--limits-period); }
 .limits__sr { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* the period's name, the select's aria-label in the grey, heard before its value (D-248) */
 .limits__answer { flex: 1 1 100%; } /* the answer to a press, under its row's words and control: wireframes/_nav.js mountRp answer(), D-137 (D-248); its tone is the Note line's, .note--hi saved and .note--refuse refused */
-@media (min-width: 600px) { /* the amount, the period and the act on one line, ending on the row's right edge, each in a column of its own width, so the four rows' periods and acts stand under each other (D-248) */
+@container page (width >= 35.5rem) { /* the amount, the period and the act on one line, ending on the row's right edge, each in a column of its own width, so the four rows' periods and acts stand under each other (D-248) */
   .limits__ctl { flex-wrap: nowrap; justify-content: flex-end; }
   .limits__amount { flex: 0 0 var(--limits-amount); width: var(--limits-amount); }
   .limits__period { flex: 0 0 var(--limits-period); width: var(--limits-period); }
   .limits__ctl > .button { flex: 0 0 auto; min-width: var(--limits-act); }
   .limits__rows .field__t { flex-basis: calc(4 * var(--size-tap)); } /* the words give 44px so the deposit limit's three controls stay beside them in the 720px measure */
 }
-@media (max-width: 599px) { /* node 6.1 section 7: the amount full width under its label, the period beside the act, never squeezed */
+@container page (width < 35.5rem) { /* node 6.1 section 7: the amount full width under its label, the period beside the act, never squeezed */
   .limits .field__c { flex: 1 1 100%; }
   .limits__ctl { flex: 1 1 auto; }
   .limits__amount { flex-basis: 100%; max-width: none; }

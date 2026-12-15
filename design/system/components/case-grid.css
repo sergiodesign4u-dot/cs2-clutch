@@ -18,13 +18,13 @@
 /* how it places the tiles: one cell per case; the tile is the cell's one grid item and fills it both ways, so a row's tiles stand one height */
 .case-grid__list { container: case-grid / inline-size; display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
 .case-grid__cell { display: grid; flex: 0 0 calc((100% - var(--space-4)) / 2); min-width: 0; }
-@container case-grid (min-width: 480px) { .case-grid__cell { flex-basis: calc((100% - 2 * var(--space-4)) / 3); } }
-@container case-grid (min-width: 720px) { .case-grid__cell { flex-basis: calc((100% - 4 * var(--space-4)) / 5); } }
+@container case-grid (width >= 30rem) { .case-grid__cell { flex-basis: calc((100% - 2 * var(--space-4)) / 3); } }
+@container case-grid (width >= 45rem) { .case-grid__cell { flex-basis: calc((100% - 4 * var(--space-4)) / 5); } }
 .case-grid[hidden], .case-grid__cell[hidden] { display: none; }
 /* the whole shelf, node 3.1: a section of four stands four to a row and two under that, never three over one; what a filter leaves starts
    where the section's head starts, D-246 */
 .case-grid--shelf > .case-grid__list { justify-content: flex-start; row-gap: var(--space-5); }
-@container case-grid (min-width: 0) { .case-grid--shelf .case-grid__cell { flex-basis: calc((100% - var(--space-4)) / 2); } }
-@container case-grid (min-width: 640px) { .case-grid--shelf .case-grid__cell { flex-basis: calc((100% - 3 * var(--space-4)) / 4); } }
+@container case-grid (width >= 0) { .case-grid--shelf .case-grid__cell { flex-basis: calc((100% - var(--space-4)) / 2); } }
+@container case-grid (width >= 40rem) { .case-grid--shelf .case-grid__cell { flex-basis: calc((100% - 3 * var(--space-4)) / 4); } }
 .case-grid__foot { display: flex; justify-content: center; margin-top: var(--space-5); }
 .case-grid__all { min-width: var(--case-grid-all-w); }

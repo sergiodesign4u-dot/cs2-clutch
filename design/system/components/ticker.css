@@ -67,8 +67,8 @@
   45% { opacity: .7; transform: perspective(700px) translateX(0) rotateY(28deg); }
   78% { opacity: 1; transform: perspective(700px) rotateY(-6deg); }
   100% { opacity: 1; transform: none; } }
-@media (max-width: 899px) { .ticker { --ticker-start: var(--space-4); padding-block: var(--space-2); } }
-@media (max-width: 599px) { .ticker { --ticker-chip-inset: 10px; min-height: 0; padding-block: var(--space-1-5); } }
+@media (width < 56.25rem) { .ticker { --ticker-start: var(--space-4); padding-block: var(--space-2); } }
+@media (width < 37.5rem) { .ticker { --ticker-chip-inset: 10px; min-height: 0; padding-block: var(--space-1-5); } }
 @media (prefers-reduced-motion: reduce) { .ticker__lbl::after { animation: none; opacity: 0; } .ticker__i.is-new { animation: none; } }
 /* shared: the Steam state's dot (design/system/screens/account.css from step 6) names it too; declared once here, its first reader */
 @keyframes ticker-live { from { transform: scale(1); opacity: 1; } to { transform: scale(2); opacity: 0; } }

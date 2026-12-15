@@ -24,6 +24,18 @@
   .cp-cap { font-size: 12px; color: var(--text-meta); }
   .cp-cell { display: grid; align-content: start; gap: 8px; min-width: 0; width: 100%; max-width: 600px; }
 </style>
+<style>
+  /* Behaviour at width (stage 10 step 4, round 3): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; }
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+    .cp-wbox { position: relative; box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
+  .cp-wplace--page { container: page / inline-size; } /* as the page column, layout.css */
+</style>
 <header class="kt-head">
   <span class="kt-eyebrow">Organisms &middot; Forms and notices &middot; level 3</span>
   <h1>Verify form</h1>
@@ -43,6 +55,16 @@
     <tr><td><b>Result</b></td><td><code>.verify__out</code> (<code>role="status"</code>), <code>.verify__say</code></td><td>Home's hash well with its lit edge, gone while empty; the sentence that says what the recomputation found, in white</td></tr>
     <tr><td><b>Two values</b></td><td><code>.verify__vs</code>, <code>.verify__v</code> with <code>__k</code> and <code>__n</code></td><td>ours and the recomputed one side by side from 600px, stacked on a phone, each in the hash's chip, the figure in the mono face at 18px</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The Verify form measures the page column, <code>@container page</code>, in <code>verify-form.css</code>: <code>.shell__main</code> declares it, and the <a href="dialog.html">Dialog</a> declares it too (<code>.dialog { container: dialog page / inline-size }</code>), because a dialog is the page of what it holds.</p>
+    <ul class="kt-list">
+      <li><b>Under 35.5rem (568px):</b> the form's padding is 16px (<code>--space-4</code>).</li>
+      <li><b>From 35.5rem:</b> the padding is 24px (<code>--space-5</code>), and a result's two values (<code>.verify__vs</code>, drawn once a check has run) stand side by side in two columns instead of one under the other.</li>
+    </ul>
+    <p><b>Why this way:</b> the form is read in the width it has, so on a phone the fields keep their room and on a wide page the two values are read against each other. 35.5rem is the page column at a 600 window, exact, so no window changed form.</p>
+<div class="cp-wpair"><figure class="cp-wfig" style="--w:320px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--page"><form class="verify" onsubmit="return false" novalidate><div class="field"><label class="field__l" for="a-v-hash-w1">Server seed hash, published before the round</label><textarea class="textarea" id="a-v-hash-w1" rows="2" spellcheck="false">4f2a91c7e0b83d5619ac7f20d8e4b1663c9a05f7d21e8b4409c6fa3d7e15b208</textarea></div><div class="field"><label class="field__l" for="a-v-seed-w1">Server seed, revealed on rotation</label><textarea class="textarea" id="a-v-seed-w1" rows="2" spellcheck="false">a71c0e4b93f6d2857e0c1a4f68b95d3027ef8c61b4a09d75e3f26c8017ab54d9</textarea></div><div class="field"><label class="field__l" for="a-v-client-w1">Client seed</label><input class="input" id="a-v-client-w1" type="text" spellcheck="false" value="7d19f4a2"></div><div class="field"><label class="field__l" for="a-v-nonce-w1">Nonce</label><input class="input" id="a-v-nonce-w1" type="text" spellcheck="false" value="41 207"></div><div class="verify__acts"><button class="button button--primary button--m" type="submit">Recompute it yourself</button></div><p class="note note--refuse" aria-live="polite" hidden></p><div class="verify__out" role="status"><p class="verify__say">Your recomputation and ours agree.</p><div class="kv"><span class="kv__k">Settled result, ours</span><span class="kv__v" data-round="ticket">417</span></div><div class="kv"><span class="kv__k">Recomputed here</span><span class="kv__v" data-round="ticket">417</span></div><div class="kv"><span class="kv__k">Ticket range it landed in</span><span class="kv__v" data-round="range">1 to 640, AK-47 Redline</span></div></div></form></div></div><figcaption>A 320px place, <code>container: page</code>, the form's side padding: <b data-wprobe=".verify|padding-left"></b></figcaption></figure><figure class="cp-wfig" style="--w:600px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--page"><form class="verify" onsubmit="return false" novalidate><div class="field"><label class="field__l" for="a-v-hash-w2">Server seed hash, published before the round</label><textarea class="textarea" id="a-v-hash-w2" rows="2" spellcheck="false">4f2a91c7e0b83d5619ac7f20d8e4b1663c9a05f7d21e8b4409c6fa3d7e15b208</textarea></div><div class="field"><label class="field__l" for="a-v-seed-w2">Server seed, revealed on rotation</label><textarea class="textarea" id="a-v-seed-w2" rows="2" spellcheck="false">a71c0e4b93f6d2857e0c1a4f68b95d3027ef8c61b4a09d75e3f26c8017ab54d9</textarea></div><div class="field"><label class="field__l" for="a-v-client-w2">Client seed</label><input class="input" id="a-v-client-w2" type="text" spellcheck="false" value="7d19f4a2"></div><div class="field"><label class="field__l" for="a-v-nonce-w2">Nonce</label><input class="input" id="a-v-nonce-w2" type="text" spellcheck="false" value="41 207"></div><div class="verify__acts"><button class="button button--primary button--m" type="submit">Recompute it yourself</button></div><p class="note note--refuse" aria-live="polite" hidden></p><div class="verify__out" role="status"><p class="verify__say">Your recomputation and ours agree.</p><div class="kv"><span class="kv__k">Settled result, ours</span><span class="kv__v" data-round="ticket">417</span></div><div class="kv"><span class="kv__k">Recomputed here</span><span class="kv__v" data-round="ticket">417</span></div><div class="kv"><span class="kv__k">Ticket range it landed in</span><span class="kv__v" data-round="range">1 to 640, AK-47 Redline</span></div></div></form></div></div><figcaption>A 600px place, <code>container: page</code>, the form's side padding: <b data-wprobe=".verify|padding-left"></b></figcaption></figure></div>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">
@@ -105,5 +127,14 @@ KitTokens.load().then(function () {
 </script>
 
 </div></main>
+<script>
+/* Behaviour at width: each caption reads the property its rule changes from the computed style, once the fonts are in, so the pair proves itself */
+document.fonts.ready.then(function () { document.querySelectorAll('[data-wprobe]').forEach(function (o) {
+  var p = o.getAttribute('data-wprobe').split('|'), fig = o.closest('.cp-wfig'), el = fig.querySelector(p[0]);
+  if (p[1] === 'row') { var cs = fig.querySelectorAll(p[0]), top = cs[0].getBoundingClientRect().top; o.textContent = Array.prototype.filter.call(cs, function (c) { return Math.abs(c.getBoundingClientRect().top - top) < 1; }).length + ' of ' + cs.length; return; }
+  var r = el.getBoundingClientRect();
+  o.textContent = p[1] === 'size' ? Math.round(r.width) + ' x ' + Math.round(r.height) : getComputedStyle(el).getPropertyValue(p[1]).trim();
+}); });
+</script>
 </body>
 </html>

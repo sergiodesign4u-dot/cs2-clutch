@@ -31,6 +31,18 @@
   .cp-cap:first-child { margin-top: 0; }
   .cp-replay { font: inherit; font-size: 12px; color: var(--text-hi); background: var(--bg-tile); border: 0; border-radius: 8px; box-shadow: var(--line-edge); padding: 6px 12px; cursor: pointer; }
 </style>
+<style>
+  /* Behaviour at width (stage 10 step 4, round 3): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; }
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+    .cp-wbox { position: relative; box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
+  .cp-wplace--page { container: page / inline-size; } /* as the page column, layout.css */
+</style>
 <header class="kt-head">
   <span class="kt-eyebrow">Organisms &middot; Shelves and strips &middot; level 3</span>
   <h1>Ticker</h1>
@@ -51,6 +63,15 @@
     <tr><td><b>Run</b></td><td><code>.ticker__clip</code>, <code>.ticker__run</code>, <code>.ticker__i</code></td><td>the drops in one row, 6px apart, clipped at the strip's ends; each item holds a <a href="feed-tile.html">Feed tile</a></td></tr>
     <tr><td><b>Rare drops</b></td><td><code>template.ticker__rare</code></td><td>three rare drops the script lays in turn; inert markup until then</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The Ticker stands on the window, not on the page column: it sits in the shell outside the column, and under 900px it is as wide as the window. So its two rules stay <code>@media</code>, in rem, in <code>ticker.css</code>. It declares its own container, <code>container: ticker</code>, for the <a href="feed-tile.html">Feed tile</a>.</p>
+    <ul class="kt-list">
+      <li><b>Under 56.25rem (900px, the window):</b> the strip's start is 16px (<code>--ticker-start</code>) and its block padding 8px (<code>--space-2</code>).</li>
+      <li><b>Under 37.5rem (600px, the window):</b> the chip inset is 10px, the minimum height is released and the block padding is 6px (<code>--space-1-5</code>).</li>
+    </ul>
+    <p><b>Why this way:</b> the point is the window's because the strip is the window's. Nothing moved: the same windows, written in rem. <b>No live pair:</b> a box inside the stand column is not the window, so it could not stand in the Ticker's place honestly.</p>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">

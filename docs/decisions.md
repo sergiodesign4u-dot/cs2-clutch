@@ -8588,3 +8588,40 @@ The atoms keep their places for their own reason: a component measures its neare
 - A container on every `.data-table__t`.
 - Keeping `@media` in the molecules.
 - A threshold of 867 for 900, which would show the phone form beside a standing rail at 900 to 937.
+## D-292. Stage 10 step 4, round 3: the organisms measure the column, the shell and the layers keep the point
+
+**Date:** 2026-12-16. **Stage:** 10, step 4, round 3 of 4. **Founder:** "да" (yes) to the organisms' roll call and its three questions; "да" (yes) to fixing How this case works in this round and to recording and committing it.
+
+**The count.** 23 organisms: 21 adapt and 2 do not (Status notice, Deposit dock), so 21 + 2 = 23. Of the 21:
+- 15 container: Case stage, Commit block, Case head, Data table, Item grid, Recent drops, How this case works, Proof fields, Proof block, Verify form, Limits panel, Payment panel and Mode row read `page`; Case grid and Sign-in block keep their own containers;
+- 6 point: Header, Rail and Bottom bar (the shell, D-289), Ticker and Footer (the shell), Dialog (a layer).
+
+**The three answers.**
+1. **The Ticker and the Footer keep the point,** in rem. They stand in the shell outside the page column, and under 900 they are the window's width, so `page` cannot hold them. Table C had both as containers.
+2. **The frame against the column's edge is the shell's.** Under 900 the Case head's square, flat corner and the Commit block's automatic width with 16px margins moved to `layout.css`, beside the bleed they follow, as the banner's frame did in D-291.
+3. **The Item grid and Recent drops measure `page`,** not fluid. Fluid, My items would put two or three cards in a row from a window near 400, where the grey holds one (D-239). Table C had both as fluid.
+
+**How this case works takes its own number.** At the old 900 point its text column was 190 to 390px beside the ruler, and the longest title, How a round is fixed before you click on Provably fair, broke over three to seven lines, a word to a line. That was so before this stage. Swept from 860 to 1440 in steps of 10 on all twelve screens that hold the block, the title holds two lines from a 968px block, which is a 1070px page column on every one of them. So the block stands in one column under `@container page (width < 66.875rem)`: windows 862 to 1139 show the ruler under the text, and with the stand's panel open, to about 1388.
+
+**Also changed.**
+- Every organism `@media` that measured the column became `@container page` at round 2's numbers: 35.5rem (600, exact), 51.875rem (900, windows 862 to 899 early), 70rem (1200, windows 1190 to 1199 early).
+- The Ticker's, Footer's and Dialog's `@media` and every `@container` threshold in px are in rem. No px threshold is left in a component.
+- `case-head.html`'s phone frame, an inline document, declares itself the page column, so it keeps its phone form.
+
+**A finding for rounds 2 and 3.** The roadmap's panel takes 248px beside the column from a 900 window. With it open, what measures `page` takes its wide forms later than the window points it replaced: the 830 forms from 1148, the 1030 forms from 1348, the 1120 forms from 1438. The column really is that narrow and the panel is the stand's; with it closed every screen answers as the product does. Round 2 did not name it.
+
+**Proof.**
+- **All 120 coloured loads at 360 and 1440** match the committed record, before and after the How this case works threshold.
+- **Rules compared at 16 windows:** only the named bands moved.
+  - 862 to 899: the stage's case size and reach, the Commit's plate and act, the Case head's columns, the deposit providers' grid.
+  - 1190 to 1199: the Case head's columns.
+  - 862 to 1139: How this case works in one column.
+- **Pairs:** `design/kit/screens/s10-r3-*`.
+- **"Behaviour at width"** on 18 organism pages, with live pairs on 13, and level 3 on `responsive.html`. On the stand, the Case head at a 1440 window takes the padding of a 1096 column, named as round 2's heads were.
+
+**Rejected.**
+- A container for the Ticker and the Footer.
+- Fluid Item grid and Recent drops.
+- The frames staying in the components.
+- Leaving How this case works at the 900 point for step 6.
+- 60.5rem for How this case works: it measured the block, but the query reads the column, 102px wider there.

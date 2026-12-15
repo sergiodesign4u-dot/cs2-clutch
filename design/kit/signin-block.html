@@ -34,6 +34,18 @@
   .cp-dlg-cell { display: grid; gap: 8px; width: 100%; max-width: 800px; }
   @media (max-width: 599px) { .cp-dlg__in { padding: 20px 16px 16px; min-height: 0; } }
 </style>
+<style>
+  /* Behaviour at width (stage 10 step 4, round 3): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; }
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+    .cp-wbox { position: relative; box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
+  .cp-wplace--page { container: page / inline-size; } /* as the page column, layout.css */
+</style>
 <header class="kt-head">
   <span class="kt-eyebrow">Organisms &middot; Forms and notices &middot; level 3</span>
   <h1>Sign-in block</h1>
@@ -57,6 +69,15 @@
     <tr><td><b>Failure's place</b></td><td><code>.signin__fail</code> with a <a href="status-notice.html">Status notice</a></td><td>where the act and the providers were, 16px above the declarations it keeps in view</td></tr>
     <tr><td><b>Page form</b></td><td><code>.signin__away</code>, <code>.signin__away-h</code> with two <a href="text-link.html">Text link</a>s</td><td>on /signin only, after the block: keep looking around without an account; the heading balanced over two lines</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The Sign in block has no query on the page column and none on the window. It reads the Dialog's container, <code>@container dialog</code>, in <code>signin-block.css</code>, written in px and now in rem, the same width.</p>
+    <ul class="kt-list">
+      <li><b>Under 47.5rem (760px, the dialog):</b> the block is one column; its margins above the Steam act and above the divider are the block's own values (<code>--signin-go-above</code>, <code>--signin-or-above</code>).</li>
+      <li><b>From 47.5rem:</b> the dialog has two columns and the block takes the wide values: the Steam act 22px from above (<code>--signin-go-above-wide</code>), the consent 10px apart (<code>--space-2-5</code>), 24px under the providers (<code>--space-5</code>), the note pushed to the foot.</li>
+    </ul>
+    <p><b>Why this way:</b> the block is placed only by the Dialog, so it follows the Dialog's room and nothing else. <b>No live pair:</b> its place is the Dialog at 760px, which only the <a href="dialog.html">Dialog</a> page and the sign in screen can honestly draw.</p>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">

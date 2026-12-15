@@ -24,7 +24,7 @@
    fields in the dark well, each a key in capitals over what it means. Its sides 16px on a phone */
 .proof-fields { display: grid; gap: var(--space-3); min-width: 0; box-sizing: border-box; color: var(--text-on-plate); }
 .proof-fields:not(.proof-fields--values) { padding: var(--space-5); border-radius: var(--radius-m); background: var(--bg-act-stripes), var(--bg-fair); box-shadow: var(--line-lit-top), var(--depth-fair); }
-@media (max-width: 599px) { .proof-fields:not(.proof-fields--values) { padding: var(--space-4); } }
+@container page (width < 35.5rem) { .proof-fields:not(.proof-fields--values) { padding: var(--space-4); } }
 .proof-fields__h { margin: 0; color: var(--text-on-plate); font-size: var(--size-unit); font-weight: 900; letter-spacing: var(--tracking-caps); line-height: 1.25; text-transform: uppercase; } /* .proof__h */
 .proof-fields__list { display: grid; gap: var(--space-3); min-width: 0; margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-s); background: var(--bg-hash-well-on-plate); box-shadow: var(--line-edge-lit-on-plate); }
 .proof-fields__list > div:has(> dt) { display: grid; gap: var(--space-1); } /* a field of the default form, its key over its meaning; a held Copyable value or Key-value line in --values keeps its own layout */

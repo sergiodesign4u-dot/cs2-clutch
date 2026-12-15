@@ -32,6 +32,18 @@
   .cp-run > .case-stage__card { flex: 1; }
   .cp-run--s { width: 96px; height: 112px; }
 </style>
+<style>
+  /* Behaviour at width (stage 10 step 4, round 3): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; }
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+    .cp-wbox { position: relative; box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
+  .cp-wplace--page { container: page / inline-size; } /* as the page column, layout.css */
+</style>
 <header class="kt-head">
   <span class="kt-eyebrow">Organisms &middot; Case and proof &middot; level 3</span>
   <h1>Case stage</h1>
@@ -55,6 +67,15 @@
     <tr><td><b>Hit</b></td><td><code>.case-stage__bam</code>, <code>.case-stage__wave</code></td><td>the flash and the wave where a case hits the middle, added and removed by the script</td></tr>
     <tr><td><b>Words for a screen reader</b></td><td><code>.case-stage__sr</code> (<code>aria-live="polite"</code>)</td><td>what landed, said once; never seen</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The Case stage measures the page column, <code>@container page</code>, in <code>case-stage.css</code>: <code>.shell__main</code> declares it, and the <a href="dialog.html">Dialog</a> declares it too (<code>.dialog { container: dialog page / inline-size }</code>), because a dialog is the page of what it holds. Each prize card declares its own container, <code>container-type: inline-size</code>, for the card's details, and the row <code>container: stage-row</code> for the <a href="outcome-card.html">Outcome card</a>.</p>
+    <ul class="kt-list">
+      <li><b>Under 51.875rem (830px):</b> the stage's inset 10px (was 22px), the band 170px high (was 206px), the case at rest 320px wide (was 420px), the band's cards 120px by 136px (was 146px by 170px), the reach 85px (was 103px), the burst 260px, the rest row's columns 4px apart.</li>
+      <li><b>Under 35.5rem (568px):</b> the stage 250px high (was 340px), the reach 70px, the band 140px with its ends faded, the case 260px, the cards 96px by 112px, the pointers 28px by 24px; at the outcome the frame is 348px for one prize, 320px for two or three and 520px for four or five in two rows; a batch of prizes is a row of three, or two for two; the card's name is hidden in a column.</li>
+    </ul>
+    <p><b>Why this way:</b> the stage is the reveal, so a phone at 360 must not move a pixel: every value above is the value the stage had under the old windows, now read from its column. 35.5rem is the page column at a 600 window, exact, so no window changed form. 51.875rem is the column at a 900 window to the nearest, so the windows 862 to 899 get the wide form early. <b>No live pair:</b> the reveal runs on script (the spin, the landing, the outcome), which a box on this page cannot reproduce honestly; its phases are on the page above and the Home and case screens show it in its real column.</p>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">

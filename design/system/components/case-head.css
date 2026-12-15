@@ -31,12 +31,12 @@
 
 /* One form. The block: the stage's navy with its inner hairline and its fall, a 24px corner, 18px under the stage; edge to edge under 900px */
 .case-head { container: case-head / inline-size; /* the place its Breadcrumb measures, stage 10 step 4 (D-290) */ position: relative; isolation: isolate; overflow: hidden; padding-bottom: var(--space-4-25); border-radius: var(--radius-l); background: var(--color-stage); box-shadow: var(--line-edge-on-plate), var(--case-head-depth); color: var(--text-base-on-plate); font-size: var(--size-text); line-height: 1.2; } /* v4 drew 20px corners, the ladder's 24, D-228 */
-@media (max-width: 899px) { .case-head { border-radius: 0; box-shadow: none; } }
+/* edge to edge under 900, square and flat: the shell's, beside the bleed, layout.css since stage 10 step 4 round 3 (D-292) */
 
 /* The head: three columns over the stage, the crumb and How it works at the left, the name and its line in the middle, the favourite at the right;
    from 1200px the crumb stands on the page's content edge below */
 .case-head__head { position: relative; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: var(--space-3); padding: var(--space-4) var(--space-5) 0; }
-@media (min-width: 1200px) { .case-head__head { padding-left: max(var(--case-head-inset-l), (100% - var(--case-head-page)) / 2); } }
+@container page (width >= 70rem) { .case-head__head { padding-left: max(var(--case-head-inset-l), (100% - var(--case-head-page)) / 2); } }
 .case-head__nav { display: flex; flex-direction: column; gap: var(--space-1-5); }
 .case-head__how { margin: 0; }
 .case-head__title { min-width: 0; text-align: center; }
@@ -47,10 +47,10 @@
 .case-head__flank { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-3); }
 
 /* under 900px: the crumb (cut to its parent by .crumb--fit) and How it works share the first row, the name and the favourite the second */
-@media (max-width: 899px) {
+@container page (width < 51.875rem) {
   .case-head__head { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'nav nav' 'title fav'; align-items: center; row-gap: var(--space-2-5); padding: var(--space-3-5) var(--space-3-5) var(--space-2-5); text-align: left; }
   .case-head__nav { grid-area: nav; flex-direction: row; justify-content: space-between; align-items: center; }
   .case-head__title { grid-area: title; text-align: left; }
   .case-head__flank { grid-area: fav; }
 }
-@media (max-width: 599px) { .case-head__line { margin-top: var(--space-1); } }
+@container page (width < 35.5rem) { .case-head__line { margin-top: var(--space-1); } }

@@ -146,6 +146,35 @@ Written at step 4, level by level (`D-290` onwards). A container threshold is th
 
 **Why the Section head reads the page and not its own box.** It stands in 16 places, and at 1440 some are narrow: 518 in the fair algorithm's head, 599 in What opening a case here involves, 682 in How this case works. Measured on its own box, those heads would lose the wide form while the heads above and below keep it, and one page would show two forms of the same head.
 
+### Level 3, organisms (round 3, `D-292`)
+
+**The shell and the layers keep the point.** The Header, the Rail and the Bottom bar since `D-289`; the Ticker and the Footer stand in the shell outside the page column and are the window's width under 900, so `page` cannot hold them and table C's container is withdrawn for both (Q1); the Dialog is a layer (`D-287` Q3). Their queries are in rem now.
+
+| Organism | Query | px | Its place, declared by | The band that moved |
+|---|---|---|---|---|
+| Case stage | `@container page`, under 35.5, 35.5 to 51.875, under 51.875 | 568, 830 | the column, `layout.css` | windows 862 to 899 |
+| Case stage, a card | `@container (width <= 6.875rem)` | 110 | the nearest, the card | none |
+| Commit block | `@container page`, under 35.5, under and from 51.875 | 568, 830 | the column | 862 to 899 |
+| Case head | `@container page`, under 35.5, under 51.875, from 70 | 568, 830, 1120 | the column | 862 to 899, 1190 to 1199 |
+| Data table | `@container page (width < 35.5rem)` | 568 | the column | none |
+| Item grid | `@container page (width >= 35.5rem)` | 568 | the column; table C drafted it fluid, withdrawn (Q3) | none |
+| Recent drops | `@container page (width < 35.5rem)` | 568 | the column; table C drafted it fluid, withdrawn (Q3) | none |
+| How this case works | `@container page`, under 35.5 and 66.875 | 568, 1070 | the column | one column at windows 862 to about 1140 |
+| Proof fields, Proof block | `@container page (width < 35.5rem)` | 568 | the column | none |
+| Verify form, Limits panel | `@container page`, under and from 35.5rem | 568 | the column | none |
+| Payment panel | `@container page`, under 35.5, from 35.5, from 51.875 | 568, 830 | the column, or the deposit dialog that holds it | 862 to 899; in the deposit dialog the phone form lasts to a window near 650 |
+| Mode row | `@container page (width >= 51.875rem)` for its top padding; its own `mode-row` thresholds in rem | 830; as before | the column; itself | none: under 900 a rule of the Home screen sets the padding, and it moves out at the end of step 4 |
+| Case grid | `@container case-grid`, 30, 40, 45rem | 480, 640, 720 | itself; the counts stay the founder's, five on Home (`D-198`), four on the shelf (`D-246`) | none |
+| Sign-in block | `@container dialog (width <= 47.5rem)` | 760 | the Dialog | none |
+| Footer | `@media` 37.5 and 56.25rem for its frame; `@container footer` and `footer-brand` in rem | 600, 900; as before | the window; itself | none |
+| Ticker | `@media (width < 37.5rem)`, `(width < 56.25rem)` | 600, 900 | the window | none |
+| Dialog | `@media`, 37.5rem, 37.5 to 50.5rem | 600, 808 | the window | none |
+| Header, Rail, Bottom bar | `@media` 56.25rem, since `D-289` | 900 | the window | none |
+
+**How this case works takes its own number, not a window point (D-292).** At the old 900 point its text column was 190 to 390px beside the ruler, and the longest title, How a round is fixed before you click on Provably fair, broke over three to seven lines, a word to a line. Measured window by window, the title holds two lines from a 968px block, which is a 1070px page column on all twelve screens that hold it, so the block stays in one column under 66.875rem; swept from 860 to 1440 in steps of 10 on all twelve, it never shows more than two lines in two columns. A window from 862 to about 1140 now shows the ruler under the text; with the stand's panel open, to about 1388.
+
+**The frame against the column's edge is the shell's (Q2).** Under 900 the Case head runs edge to edge with a square, flat corner, and the Commit block takes the column's width less 16px a side. Both follow the bleed `layout.css` sets, so both moved there, beside it, as the banner's frame did in round 2.
+
 ## What moved, and from where
 
 Step 3 moved the shell, recorded in "The shell" above. Step 4 moves the rest, level by level.
@@ -213,6 +242,34 @@ Step 3 moved the shell, recorded in "The shell" above. Step 4 moves the rest, le
 **The stand.** A component shown alone on a stand page has none of its placers, so the stand column (`.kt-main` in `_page.css`, `main` in `kit.html`) declares every placer name the system measures; an example that holds its real placer reads that one, the nearest. Comparing every stand page before and after found what this changes and what it brings back:
 - **Brought back.** Round 1 had moved the examples of the priced Button, the fitting Breadcrumb and the plate Tabs onto containers their stand pages did not hold, so on the stand they stopped answering the width, unseen because the proof read the screens only. With the column as their place they answer it again, as before D-290.
 - **Changed, and named.** A stand page's column at a 1440 window is 1096px, under 70rem, so a Section head or an Account head shown there takes the form of a 1096 place. The Filter chip alone has no 44px floor at 360, since its holder sets it. The three previews on `overview.html` that are size containers (Ticker, Payment panel, Recent drops) take the preview's width, since a size container has no width of its own content. In the stand's Dialog example at 1440 the crypto form is narrower than 568, so the address stacks.
+
+### Level 3, organisms (round 3, `D-292`)
+
+**The count.** 23 organisms: 21 adapt (0 fluid, 15 container, 6 point), 2 do not (Status notice, Deposit dock). 21 + 2 = 23. Table C had the Ticker and the Footer as containers and the Item grid and Recent drops as fluid; the founder took the point for the first two and the container for the other two ("да", Q1 and Q3).
+
+| From | To |
+|---|---|
+| `case-stage.css` 9 `@media` (599, 600 to 899, 899) | `@container page` |
+| `case-stage.css` 2 `@container (max-width: 110px)` | the same, `(width <= 6.875rem)` |
+| `commit-block.css` `@media (max-width: 899px)`, width and margins | `layout.css`, `@media (width < 56.25rem)`, beside the bleed |
+| `commit-block.css` 5 more `@media` | `@container page` |
+| `case-head.css` `@media (max-width: 899px)`, square and flat corner | `layout.css`, `@media (width < 56.25rem)`, beside the bleed |
+| `case-head.css` 3 more `@media` (1200, 899, 599) | `@container page` |
+| `data-table.css` 2, `item-grid.css` 1, `recent-drops.css` 1, `case-how.css` 2, `proof-fields.css` 1, `proof-block.css` 1, `verify-form.css` 2, `limits-panel.css` 3, `payment-panel.css` 3 `@media` | `@container page` |
+| `mode-row.css` `@media (min-width: 900px)` | `@container page (width >= 51.875rem)` |
+| `ticker.css` 2, `footer.css` 1, `dialog.css` 4 `@media` in px | the same, in rem: the shell and a layer keep the point |
+| `case-grid.css` 4, `mode-row.css` 3, `footer.css` 4, `signin-block.css` 1, `dialog.css` 1 `@container` in px | the same, in rem; `case-grid`'s `(min-width: 0)` became `(width >= 0)` |
+| `popover-menu.css` `@container (max-width: 59px)` | `(width <= 3.6875rem)`, the last px threshold in a component |
+
+**The proof.**
+- **360 and 1440, the screens.** `snap-screens.js` compared all 120 coloured loads with the record of the committed copy: no difference at either width.
+- **Each threshold, by narrowing.** Rules compared on the committed copy and this one at windows 360, 599, 600, 649, 650, 861, 862, 899, 900, 1085, 1086, 1189, 1190, 1199, 1200 and 1440: on the case screen the stage's case size and reach, the Commit's plate and act, the Case head's columns, and on Deposit the providers' grid moved at 862 to 899, How this case works went to one column at 862 to 1139, and the Case head's columns at 1190 to 1199. Nothing else moved: the Data table, Item grid, Recent drops, Mode row, Ticker, Footer, Verify form, Proof fields, Limits panel and both dialogs kept every value at every window.
+- **The band, before and after,** in `design/kit/screens/`: `s10-r3-case-880-*.png` (the case screen's desktop form at 880) and `s10-r3-how-880-*.png`.
+
+**The stand.** Comparing every stand page before and after found two differences, both named:
+- **The phone frame on `case-head.html`** is an inline document with no column, so the Case head inside it lost its phone form and the frame grew 80px. Its body now declares `container: page / inline-size`, as the column it plays, and it matches the committed copy again.
+- **The pipeline panel on the coloured screens.** The panel of the roadmap takes 248px beside the column from a 900 window, so with the panel open the column is the window less 318px, and what measures `page` takes its wide forms later than the window points it replaced: the 830 forms from a 1148 window, the 1030 forms from 1348, the 1120 forms from 1438. That is the container doing its job, the column really is that narrow, and the panel is the stand's, not the product's. It holds for round 2's molecules as well, which did not name it. With the panel closed every screen answers as the product does, and every threshold check above ran that way.
+- **At a 1440 window** the stand column is 1096px, under 70rem, so the Case head on its own page and on `overview.html` takes the padding of a column under 1120 (24px, not 48px). The same note as round 2's for the Section head and the Account head.
 
 ## A. The census: what adapts today, and by what
 

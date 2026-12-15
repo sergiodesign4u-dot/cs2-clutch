@@ -24,4 +24,4 @@
    row's height, so a row of cards ends on one line whatever its facts wrap to (D-239) */
 .item-grid__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
 .item-grid__list > li { display: grid; }
-@media (min-width: 600px) { .item-grid__list { grid-template-columns: repeat(auto-fill, minmax(var(--igrid-min), 1fr)); gap: var(--space-3); } }
+@container page (width >= 35.5rem) { .item-grid__list { grid-template-columns: repeat(auto-fill, minmax(var(--igrid-min), 1fr)); gap: var(--space-3); } }

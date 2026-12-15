@@ -55,8 +55,8 @@
 .dialog[hidden] { display: none; }
 .dialog--plain { max-width: var(--dialog-w-card); }
 .dialog--pay { max-width: var(--dialog-w-pay); }
-@media (min-width: 600px) { .dialog { border-radius: var(--radius-m); box-shadow: var(--line-edge), var(--shadow-dialog); } } /* a card from 600px, its 18px corner on the ladder's 16 */
-@media (min-width: 600px) and (max-width: 807px) { .dialog--signin { max-width: var(--dialog-w-card); } } /* signin-home.css: one column as a 520px card until its host holds 760px, a window of 808px */
+@media (width >= 37.5rem) { .dialog { border-radius: var(--radius-m); box-shadow: var(--line-edge), var(--shadow-dialog); } } /* a card from 600px, its 18px corner on the ladder's 16 */
+@media (37.5rem <= width < 50.5rem) { .dialog--signin { max-width: var(--dialog-w-card); } } /* signin-home.css: one column as a 520px card until its host holds 760px, a window of 808px */
 
 /* the close: the kit's close button, placed */
 .dialog__close { position: absolute; z-index: 5; top: var(--dialog-close-top); right: var(--dialog-close-side); }
@@ -83,7 +83,7 @@
 .dialog__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-1); }
 
 /* the sign in dialog in two columns, where it has 760px: signin-home.css @container dlg (min-width: 760px) .sd--e */
-@container dialog (min-width: 760px) {
+@container dialog (width >= 47.5rem) {
   .dialog--signin .dialog__art { position: absolute; top: 0; bottom: 0; left: 0; width: var(--dialog-art-w); min-height: 0; }
   .dialog--signin .dialog__art-h { --dialog-art-title: var(--dialog-art-title-wide); --dialog-art-pad-top: var(--dialog-art-pad-top-wide); --dialog-art-pad-side: var(--dialog-art-side-wide); padding-bottom: 0; font-size: var(--size-stat); }
   .dialog--signin .dialog__agents { right: auto; left: var(--dialog-agents-wide); width: calc(100% - 2 * var(--dialog-agents-wide)); height: auto; }
@@ -99,13 +99,13 @@
 }
 .dialog__layer { position: fixed; inset: 0; z-index: var(--dialog-layer-z); display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: var(--space-5); overflow-y: auto; background: var(--bg-scrim); } /* .wf-dlg-scrim and .wf-dlg-wrap in one: the ground at 72 % */
 .dialog__layer[hidden] { display: none; } /* a layer waits hidden until a data-layer opens it, kit.js, D-234 */
-@media (max-width: 599px) { .dialog__layer { align-items: stretch; padding: 0; } .dialog__layer > .dialog { min-height: 100%; } }
+@media (width < 37.5rem) { .dialog__layer { align-items: stretch; padding: 0; } .dialog__layer > .dialog { min-height: 100%; } }
 
 /* the drawer: the Dialog at the right edge, the whole window on a phone (the catalogue's filters, D-246); what it holds, its head, its body
    that scrolls and its foot, is the catalogue's own (.filter-drawer, kit.css part 4.4, design/system/screens/catalogue.css at step 6) */
 .dialog__layer:has(> .dialog--drawer) { justify-content: flex-end; align-items: stretch; padding: 0; overflow: hidden; }
 .dialog.dialog--drawer { display: flex; flex-direction: column; max-width: var(--dialog-w-drawer); height: 100%; min-height: 0; margin: 0; border-radius: 0; }
-@media (max-width: 599px) { .dialog__layer > .dialog--drawer { max-width: none; min-height: 0; } }
+@media (width < 37.5rem) { .dialog__layer > .dialog--drawer { max-width: none; min-height: 0; } }
 /* a small button at the 44px floor on a phone, in a layer (the filter drawer's head, D-246): the layer measures the window (D-287, Q3), so the
    Dialog sets its Button's mode here, moved from button.css at stage 10 step 4 (D-290); layout.css does the same for the page column */
 @media (width < 37.5rem) { .dialog .button--s-tap { min-height: var(--size-tap); } }

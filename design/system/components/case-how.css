@@ -44,7 +44,8 @@
 }
 
 /* the block: the prose plate of kit.css part 3 (.wf-prose, D-197) that v4 drew it on, a violet light at its right edge; the Section head and the
-   prose in the first column, the ruler beside them over both rows; one column under 900px */
+   prose in the first column, the ruler beside them over both rows; one column under a 1070px page column, the block 968px
+   there, where the longest title, How a round is fixed before you click, still holds two lines beside the ruler (stage 10 step 4 round 3, D-292) */
 .case-how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(var(--case-how-side-min), var(--case-how-side-max)); column-gap: var(--case-how-gap); align-items: center; padding: var(--space-6) var(--space-5); border-radius: var(--radius-m); overflow: hidden;
   background: radial-gradient(60% 120% at 100% 50%, color-mix(in srgb, var(--bg-prose-light) 45%, transparent), transparent 70%), var(--bg-card); }
 .case-how__prose { margin-top: var(--space-4); color: var(--text-base); font-size: var(--size-text); line-height: 1.5; }
@@ -53,7 +54,7 @@
 .case-how > .case-how__side { margin-top: var(--space-4); } /* v4 .v4h-side, 16px off its rows' centre line */
 .case-how > .sec-head, .case-how > .case-how__prose { grid-column: 1; }
 .case-how > .case-how__side { grid-area: 1 / 2 / span 2; }
-@media (max-width: 899px) { .case-how { grid-template-columns: minmax(0, 1fr); } .case-how > .case-how__side { grid-area: auto / 1; margin-top: var(--space-4-25); } }
+@container page (width < 66.875rem) { .case-how { grid-template-columns: minmax(0, 1fr); } .case-how > .case-how__side { grid-area: auto / 1; margin-top: var(--space-4-25); } }
 
 /* the ruler: its own dark plate in the landed item's tier light (--tier, set by --r2 for a Covert round; the default is a Mil-Spec) */
 .case-how__ruler { --tier: var(--bg-rarity-5-lit); position: relative; padding: var(--case-how-ruler-top) var(--space-5) var(--case-how-ruler-foot); border-radius: var(--case-how-ruler-radius); overflow: hidden;
@@ -107,7 +108,7 @@
 
 /* for less motion: motion.js sets .is-still with .is-on, and the ruler stands at its end at once */
 .case-how__ruler.is-still, .case-how__ruler.is-still * { transition: none !important; animation: none !important; }
-@media (max-width: 599px) {
+@container page (width < 35.5rem) {
   .case-how__ruler { padding: var(--case-how-ruler-top) var(--space-4) var(--space-4-25); } .case-how__cut { margin-inline: calc(-1 * var(--space-4)); }
   .case-how__qs span:nth-child(2), .case-how__qs span:nth-child(4) { display: none; }
   .case-how__art { width: var(--case-how-art-w-s); height: var(--case-how-art-h-s); }

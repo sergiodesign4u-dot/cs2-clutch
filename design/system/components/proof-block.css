@@ -25,7 +25,7 @@
 .proof {
   --proof-pad: 22px; /* v4 proof-home.css .x6: --pad at its widest, clamp(14px, 1.86cqw, 22px); 14px on a phone */
 }
-@media (max-width: 599px) { .proof { --proof-pad: var(--space-3-5); } }
+@container page (width < 35.5rem) { .proof { --proof-pad: var(--space-3-5); } }
 
 /* One form: the provably fair blue under the act's stripes, its lit top edge and its drop, its words white; a column of four parts 12px apart:
    the head (the title and the state's badge, apart on one line, the badge wrapping under the title where the line is short), the well (the held

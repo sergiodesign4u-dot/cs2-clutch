@@ -33,6 +33,18 @@
   .cp-plate { display: grid; gap: var(--space-3); padding: 22px; border-radius: var(--radius-card); background: var(--bg-act-stripes), var(--bg-fair); box-shadow: var(--line-lit-top), var(--depth-fair); color: var(--text-on-plate); }
   @media (max-width: 599px) { .cp-plate { padding: var(--space-3-5); } }
 </style>
+<style>
+  /* Behaviour at width (stage 10 step 4, round 3): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; }
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+    .cp-wbox { position: relative; box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
+  .cp-wplace--page { container: page / inline-size; } /* as the page column, layout.css */
+</style>
 <header class="kt-head">
   <span class="kt-eyebrow">Organisms &middot; Case and proof &middot; level 3</span>
   <h1>Proof fields</h1>
@@ -52,6 +64,16 @@
     <tr><td><b>The round's values</b></td><td><code>.proof-fields--values</code> with <a href="copyable-value.html">Copyable value</a> (level 2) and <a href="key-value-line.html">Key-value line</a> (level 1)</td><td>no plate of its own: the well at the Proof block's paddings (9px over and under, 12px at the sides), a seed with its Copy act, a short value as a line</td></tr>
   </tbody></table></div>
   <p class="kt-note">The default form holds no component: its keys and meanings are the block's own definition list. The <code>--values</code> form holds <a href="copyable-value.html">Copyable value</a> (level 2) and <a href="key-value-line.html">Key-value line</a> (level 1), and restyles neither: the field rule of the default form is written for a row of <code>dt</code> and <code>dd</code> only, so a held component keeps its own layout. What is the organism's own: the plate, the title, the well and its fields.</p>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The Proof fields measures the page column, <code>@container page</code>, in <code>proof-fields.css</code>: <code>.shell__main</code> declares it, and the <a href="dialog.html">Dialog</a> declares it too (<code>.dialog { container: dialog page / inline-size }</code>), because a dialog is the page of what it holds.</p>
+    <ul class="kt-list">
+      <li><b>Under 35.5rem (568px):</b> the plate's padding is 16px (<code>--space-4</code>). The values form (<code>.proof-fields--values</code>) has no plate and no query.</li>
+      <li><b>From 35.5rem:</b> the padding is 24px (<code>--space-5</code>).</li>
+    </ul>
+    <p><b>Why this way:</b> one change, one threshold: the padding follows the column, as the Proof block's does. 35.5rem is the page column at a 600 window, exact, so no window changed form.</p>
+<div class="cp-wpair"><figure class="cp-wfig" style="--w:320px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--page"><section class="proof-fields" aria-labelledby="h2-made-a-w1"><h2 class="proof-fields__h" id="h2-made-a-w1">What a round proof is made of</h2><dl class="proof-fields__list"><div><dt>Server seed hash</dt><dd>Published before the round runs</dd></div><div><dt>Server seed</dt><dd>Revealed on rotation</dd></div><div><dt>Client seed</dt><dd>Shown with every round</dd></div><div><dt>Nonce</dt><dd>A whole number that advances</dd></div><div><dt>Settled result</dt><dd>The number the round produced</dd></div><div><dt>Ticket range</dt><dd>The interval the result falls in, and the item holding it</dd></div><div><dt>The drop table in force at that round, versioned</dt><dd>Its version, printed with the round</dd></div></dl></section></div></div><figcaption>A 320px place, <code>container: page</code>, the plate's side padding: <b data-wprobe=".proof-fields|padding-left"></b></figcaption></figure><figure class="cp-wfig" style="--w:600px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--page"><section class="proof-fields" aria-labelledby="h2-made-a-w2"><h2 class="proof-fields__h" id="h2-made-a-w2">What a round proof is made of</h2><dl class="proof-fields__list"><div><dt>Server seed hash</dt><dd>Published before the round runs</dd></div><div><dt>Server seed</dt><dd>Revealed on rotation</dd></div><div><dt>Client seed</dt><dd>Shown with every round</dd></div><div><dt>Nonce</dt><dd>A whole number that advances</dd></div><div><dt>Settled result</dt><dd>The number the round produced</dd></div><div><dt>Ticket range</dt><dd>The interval the result falls in, and the item holding it</dd></div><div><dt>The drop table in force at that round, versioned</dt><dd>Its version, printed with the round</dd></div></dl></section></div></div><figcaption>A 600px place, <code>container: page</code>, the plate's side padding: <b data-wprobe=".proof-fields|padding-left"></b></figcaption></figure></div>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">
@@ -117,5 +139,14 @@ KitTokens.load().then(function () {
 </script>
 
 </div></main>
+<script>
+/* Behaviour at width: each caption reads the property its rule changes from the computed style, once the fonts are in, so the pair proves itself */
+document.fonts.ready.then(function () { document.querySelectorAll('[data-wprobe]').forEach(function (o) {
+  var p = o.getAttribute('data-wprobe').split('|'), fig = o.closest('.cp-wfig'), el = fig.querySelector(p[0]);
+  if (p[1] === 'row') { var cs = fig.querySelectorAll(p[0]), top = cs[0].getBoundingClientRect().top; o.textContent = Array.prototype.filter.call(cs, function (c) { return Math.abs(c.getBoundingClientRect().top - top) < 1; }).length + ' of ' + cs.length; return; }
+  var r = el.getBoundingClientRect();
+  o.textContent = p[1] === 'size' ? Math.round(r.width) + ' x ' + Math.round(r.height) : getComputedStyle(el).getPropertyValue(p[1]).trim();
+}); });
+</script>
 </body>
 </html>

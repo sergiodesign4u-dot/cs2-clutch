@@ -66,6 +66,8 @@
   .shell__main > .banner:first-child { margin-top: calc(var(--space-2) - var(--space-6)); } /* 8px under the live drops, as they sit 8px under the header */
 }
 @media (width < 56.25rem) {
+  .commit { width: auto; margin-inline: var(--space-4); } /* moved from commit-block.css (D-292); v4 case-stage.css @media (max-width: 899px) .v4c-commit, .v4c-after */
+  .case-head { border-radius: 0; box-shadow: none; } /* edge to edge, square and flat, moved from case-head.css (D-292) */
   .shell__main > :is(.banner, .case-head) { margin-inline: calc(-1 * var(--space-4)); }
   .shell__main > .commit { margin-inline: 0; } /* the commit on the content edge, the column's own 16px */
   .shell__main > .before { margin-inline: var(--space-3); } /* 12px inside it, v4 .wf-case-info margin-inline max(var(--v4-gutter, 12px), ...) */

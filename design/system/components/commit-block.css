@@ -36,15 +36,15 @@
 .commit { container: commit / inline-size; /* the place the act's Button measures, stage 10 step 4 (D-290) */ position: relative; z-index: 2; display: flex; flex-direction: column; align-items: stretch; gap: var(--space-2-5); box-sizing: border-box; width: 100%; margin: var(--space-3-5) 0 0; padding: 0; color: var(--text-base); font-size: var(--size-text); line-height: 1.2; text-align: center; }
 .commit > :not(.commit__plate) { align-self: center; }
 .commit[data-state="outcome"], .commit[data-state="interrupted"] { gap: var(--space-3); padding: 0 var(--space-4); }
-@media (max-width: 899px) { .commit { width: auto; margin-inline: var(--space-4); } } /* v4 case-stage.css @media (max-width: 899px) .v4c-commit, .v4c-after */
+/* its width and margins under 900 are the shell's: layout.css since stage 10 step 4 round 3 (D-292) */
 .commit__plate { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-3-5); border-radius: var(--radius-m); background: var(--bg-plate); box-shadow: var(--line-plate-edge); } /* v4 drew 18px corners, the ladder's 16, D-228 */
-@media (min-width: 900px) {
+@container page (width >= 51.875rem) {
   .commit__plate { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: var(--commit-col-gap); }
   .commit__count { grid-column: 1; justify-self: start; }
   .commit__act { grid-column: 2; }
   .commit__risk { grid-column: 3; justify-self: end; } /* v4 asked 10px off the right in .v4c-plate > .v4c-risk and its margin: 0 won; the bolts stand on the padding */
 }
-@media (max-width: 599px) { .commit__plate { padding: var(--space-3); } }
+@container page (width < 35.5rem) { .commit__plate { padding: var(--space-3); } }
 .commit__sr { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* the act: the open, or for a guest Sign in with the price as a Figure beside it. The act sets the Figure's alignment (rename map row 14): to its
@@ -52,11 +52,11 @@
 .commit__act { display: flex; align-items: center; gap: var(--space-4); }
 .commit__act > .fig { align-items: flex-end; text-align: right; }
 .commit__go { min-width: var(--commit-act-w); }
-@media (max-width: 899px) {
+@container page (width < 51.875rem) {
   .commit__act { flex-direction: column; gap: var(--space-2); }
   .commit__act > .fig { align-items: center; text-align: center; }
 }
-@media (max-width: 599px) {
+@container page (width < 35.5rem) {
   .commit__act { flex-direction: row; width: 100%; gap: var(--space-3); }
   .commit__act > .fig { align-items: flex-start; text-align: left; }
   .commit__act > .fig .fig__v { font-size: var(--size-m); }
@@ -82,7 +82,7 @@
 .commit__inst b { color: var(--text-hi); font-variant-numeric: tabular-nums; }
 .commit__saved strong { font-weight: 700; }
 .commit__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2-5); }
-@media (max-width: 599px) { .commit__acts { flex-direction: column; width: 100%; } .commit__wide { width: 100%; } }
+@container page (width < 35.5rem) { .commit__acts { flex-direction: column; width: 100%; } .commit__wide { width: 100%; } }
 .commit__links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1-5) var(--space-4-25); margin: 0; }
 .commit__rounds { max-width: var(--commit-rounds-w); color: var(--text-body); font-size: var(--size-xs); text-align: left; }
 .commit__rounds > summary { color: var(--text-hi); font-weight: 700; text-align: center; cursor: pointer; }
