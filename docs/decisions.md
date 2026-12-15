@@ -8465,3 +8465,57 @@ Range syntax leaves no gap between 899 and 900. Measured, the account control's 
 - Opacity or `inert` alone.
 - A second point at 1200 for the gutter.
 - The D-171 line (product column 1440 or less) as a viewport point: it is measured on the shell's width by `kit.js`, and stays so.
+
+
+## D-290. Stage 10 step 4, round 1: the atoms measure their place, the space scale into rem
+
+**Date:** 2026-12-15. **Stage:** 10, step 4, round 1 of 4. **Founder:** "го" (go) to step 4; "да" (yes) to the atoms' roll call and its two questions; "да" (yes) to committing the round.
+
+**The count.** 27 atoms: 10 adapt and 17 do not, so 10 + 17 = 27. Of the 10, 4 are fluid (Media slot, Range, Status steps, Rare mark), 5 use a container (Button, Tabs, Breadcrumb, Hero, Prose by its measure) and 1 uses a point (Popover menu, a layer).
+
+**Why the page column is not a container.** `container-type` brings layout containment, which makes the element the containing block of its fixed descendants, and the column holds the Dialog layers and sheets. So each component measures its nearest placer with a definite width, and the placer declares the container:
+- the Commit, `container: commit`;
+- the selection bar, `selbar`;
+- the Account head;
+- the Case head.
+
+The Hero is the container of its own new row, a named exception: its one placer is the page column.
+
+**Thresholds.** Each is the width of the place at the window where the old point stood. Where the place's width jumps at 900 because the rail takes 70px, the threshold keeps 360 and 1440 identical and the band that moved is named:
+
+| Component | Threshold | The band that moved |
+|---|---|---|
+| Button `--priced` | 35.5rem | exact |
+| Button `--stack` | 35rem | to a 628 window |
+| Tabs `--plate` | 50rem | 832 to 899 |
+| Breadcrumb `--fit` | 37.5rem | the whole trail from 600 to 899 |
+| Hero | 47.5rem | the row from 792 to 899 |
+
+These are listed in `responsive.md`, "Container thresholds".
+
+**The holder sets its Button's mode at the point,** where the holder measures the window. Two such modes moved out of `button.css`:
+- the 44px tap floor, to `layout.css` for the page column and to `dialog.css` for a layer's head;
+- Add funds folding, to `header.css`.
+
+**Also moved.**
+- **The Popover menu's sheet** keeps `@media (width < 56.25rem)`, a layer.
+- **Its rule under 360 is removed:** below the base width nothing is designed, and no threshold could hold it.
+- **The space scale** moves from px to rem, identical at 16px, as decided at step 2. `--space-hair` and `--space-thin` stay px.
+- **`--hero-title`** moves to rem.
+
+**Proof.**
+- **All 120 loads at 360 and 1440** match the step 3 record except Home's `.hero`, whose layout moved onto `.hero__row`. Home's elements compared one by one keep every box, colour and size at both widths.
+- **Each threshold was checked by narrowing:** windows 360, 599, 600, 629, 700, 833, 899, 900 and 1440.
+- **Before and after pairs of the band that moved** are in `design/kit/screens/s10-r1-*`.
+
+**Shown.**
+- "Behaviour at width" on the pages of the 10 adapting atoms, with live container pairs on nine of them.
+- The atoms' part of "Component behaviour" on `responsive.html`.
+- The column "Behaviour at width" in `design/kit/inventory.md`, filled from table C for every component.
+- Rows in `tokens-audit.md`.
+
+**Rejected.**
+- The page column as a container.
+- Style queries for the Button's modes, which Firefox lacks.
+- Custom-property knobs for a folding label.
+- Keeping `@media` in `button.css`.

@@ -17,14 +17,15 @@
  *   trust-badge.css and trust-badge.js on theme.css .wf-hero--short. The rules a screen writes on it (.shell__main > .banner + .hero) stay in kit.css. */
 /* its own geometry, read inside .hero only, D-231 */
 .hero {
-  --hero-title: clamp(24px, 4.5vw + 8px, 28px); /* heading-home.css .wf-hero--short h1, Home's H1 from 24px at 360 to 28px by 444 */
+  --hero-title: clamp(1.5rem, 4.5vw + .5rem, 1.75rem); /* in rem since stage 10 step 4 (D-290), the same at 16px, so zoom reaches the middle term */ /* heading-home.css .wf-hero--short h1, Home's H1 from 24px at 360 to 28px by 444 */
   --hero-trust-tile: 24px; /* trust-badge.css .v4-trust-tiles i, one star tile */
 }
-.hero { display: block; padding: var(--space-3) 0 0; color: var(--text-hi); text-align: center; }
+.hero { container: hero / inline-size; color: var(--text-hi); } /* the Hero is the place of its own row: its one placer, the page column, cannot be a container, since it holds the Dialog layers (stage 10 step 4, D-290, a named exception to "the placer declares") */
+.hero__row { display: block; padding: var(--space-3) 0 0; color: var(--text-hi); text-align: center; }
 .hero__title { max-width: none; margin: 0; color: var(--text-hi); font-size: var(--hero-title); font-weight: 900; letter-spacing: var(--tracking-title); line-height: 1.3; text-transform: uppercase; text-wrap: balance; }
 .hero__line { display: flex; justify-content: center; max-width: none; margin: var(--space-3) 0 0; color: var(--text-meta); font-size: var(--size-xs); line-height: 1.2; }
-@media (min-width: 900px) {
-  .hero { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3) var(--space-4); padding: var(--space-5) 0 var(--space-3); text-align: left; }
+@container hero (width >= 47.5rem) { /* 760px: the Hero is 766px at a 900 window and 867 at 899, so the row holds every window from 900 and reaches 792 to 899 too */
+  .hero__row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3) var(--space-4); padding: var(--space-5) 0 var(--space-3); text-align: left; }
   .hero__line { justify-content: normal; margin: 0; white-space: nowrap; }
 }
 .hero__trust { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: var(--space-2-5); padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2-5); border-radius: var(--radius-card); background: var(--gradient-trust), var(--color-trust-plate); box-shadow: var(--shadow-trust); color: var(--text-on-plate); font-size: var(--size-text); line-height: 1.2; text-decoration: none; transition: translate .3s var(--motion-ease-settle), box-shadow .3s; } /* v4 drew 14px corners, the ladder's 12, D-228 */

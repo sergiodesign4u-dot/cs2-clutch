@@ -33,7 +33,7 @@
 
 /* One anatomy by state: the plate (the count, the act, the risk) with the lines under it before the open; the net, the facts, the two acts, where
    it is saved and the routes on after it (outcome, interrupted). Under 900px the stage runs edge to edge and the block keeps the content edge. */
-.commit { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: stretch; gap: var(--space-2-5); box-sizing: border-box; width: 100%; margin: var(--space-3-5) 0 0; padding: 0; color: var(--text-base); font-size: var(--size-text); line-height: 1.2; text-align: center; }
+.commit { container: commit / inline-size; /* the place the act's Button measures, stage 10 step 4 (D-290) */ position: relative; z-index: 2; display: flex; flex-direction: column; align-items: stretch; gap: var(--space-2-5); box-sizing: border-box; width: 100%; margin: var(--space-3-5) 0 0; padding: 0; color: var(--text-base); font-size: var(--size-text); line-height: 1.2; text-align: center; }
 .commit > :not(.commit__plate) { align-self: center; }
 .commit[data-state="outcome"], .commit[data-state="interrupted"] { gap: var(--space-3); padding: 0 var(--space-4); }
 @media (max-width: 899px) { .commit { width: auto; margin-inline: var(--space-4); } } /* v4 case-stage.css @media (max-width: 899px) .v4c-commit, .v4c-after */

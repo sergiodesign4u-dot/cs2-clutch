@@ -30,6 +30,16 @@
   .cp-shot { margin: 0; display: grid; gap: 6px; padding: 10px; border-radius: 10px; background: var(--bg-card); box-shadow: var(--line-edge); }
   .cp-shot img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
   .cp-shot figcaption { font-size: 12px; color: var(--text-meta); }
+
+  /* Behaviour at width (stage 10 step 4): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; } /* as wide as its place and the box's padding, the caption wraps under it */
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+  .cp-wbox { box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Atoms &middot; Figures and words &middot; level 1</span>
@@ -50,6 +60,12 @@
     <tr><td><b>Who</b></td><td><code>.steps__who</code></td><td>whom the step waits on, under the name, in the small size</td></tr>
     <tr><td><b>Time</b></td><td><code>.steps__t</code></td><td>the time gone and the limit, at the end, digits one width</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p><b>No query.</b> <code>.steps</code> is one column, and each step three: the mark (<code>--size-check</code>), the words (<code>1fr</code>) and the time (<code>auto</code>). In a narrow place the words give way and wrap; in a wide one they take the rest.</p>
+    <p><b>Why this way:</b> the steps share the width they are given; the block that places them decides it.</p>
+<div class="cp-wpair"><figure class="cp-wfig" style="--w:280px"><div class="cp-wbox"><div class="cp-wplace"><ol class="steps"><li class="steps__i is-done"><span class="steps__n">Payment sent</span><span class="steps__t">done</span><span class="steps__who">you</span></li><li class="steps__i is-now"><span class="steps__n">Crediting</span><span class="steps__t">1 min &middot; usually within 2 minutes</span><span class="steps__who">waiting on the payment provider</span></li><li class="steps__i"><span class="steps__n">In your balance</span><span class="steps__who">us</span></li></ol></div></div><figcaption>A 280px place, the second step's columns: <b data-wprobe=".steps__i:nth-child(2)|grid-template-columns"></b></figcaption></figure><figure class="cp-wfig" style="--w:480px"><div class="cp-wbox"><div class="cp-wplace"><ol class="steps"><li class="steps__i is-done"><span class="steps__n">Payment sent</span><span class="steps__t">done</span><span class="steps__who">you</span></li><li class="steps__i is-now"><span class="steps__n">Crediting</span><span class="steps__t">1 min &middot; usually within 2 minutes</span><span class="steps__who">waiting on the payment provider</span></li><li class="steps__i"><span class="steps__n">In your balance</span><span class="steps__who">us</span></li></ol></div></div><figcaption>A 480px place, the second step's columns: <b data-wprobe=".steps__i:nth-child(2)|grid-template-columns"></b></figcaption></figure></div>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">
@@ -103,6 +119,13 @@
 &lt;/ol&gt;</pre>
   <p>Stands on: <a href="../deposit.html">Deposit</a>. Since step 8 (<code>D-274</code>) Deposit reads this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>. It stands inside the Status notice (an organism), whose own rule stretches it to the notice's width.</p>
 </section>
+<script>
+/* Behaviour at width: each caption reads the property its rule changes from the computed style, once the fonts are in, so the pair proves itself */
+document.fonts.ready.then(function () { document.querySelectorAll('[data-wprobe]').forEach(function (o) {
+  var p = o.getAttribute('data-wprobe').split('|'), el = o.closest('.cp-wfig').querySelector(p[0]), r = el.getBoundingClientRect();
+  o.textContent = p[1] === 'size' ? Math.round(r.width) + ' x ' + Math.round(r.height) : p[1] + ': ' + getComputedStyle(el).getPropertyValue(p[1]);
+}); });
+</script>
 <script src="_tokens.js"></script>
 <script>
 KitTokens.load().then(function () {

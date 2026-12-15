@@ -30,6 +30,18 @@
   .cp-shot img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
   .cp-shot figcaption { font-size: 12px; color: var(--text-meta); }
   .cp-parts { counter-reset: part; }
+
+  /* Behaviour at width (stage 10 step 4): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; } /* as wide as its place and the box's padding, the caption wraps under it */
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+  .cp-wbox { box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
+  .cp-wplace--commit { container: commit / inline-size; } /* as commit-block.css declares it on .commit */
+  .cp-wplace--selbar { container: selbar / inline-size; display: flex; flex-wrap: wrap; } /* as screens/account.css declares it on .selbar */
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Atoms &middot; Acts &middot; level 1 &middot; the reference of step 5</span>
@@ -49,12 +61,24 @@
     <tr><td><b>The act itself</b></td><td><code>.button</code></td><td>shape (one 12px corner), the label's type: 900, uppercase, <code>--tracking-caps</code></td></tr>
     <tr><td><b>Emphasis</b></td><td><code>.button--primary</code>, <code>--ghost</code>, <code>--icon</code>, <code>--close</code></td><td>the fill, the edge, the glow; the faint stripes and the band of light on the primary</td></tr>
     <tr><td><b>Size</b></td><td><code>.button--s</code>, <code>--m</code>, <code>--l</code>; <code>--tap</code>, <code>--s-tap</code></td><td>height and sides; the 44px press an S carries without drawing it</td></tr>
-    <tr><td><b>Label</b></td><td><code>.button__label</code> (only where it folds)</td><td>the words; under 600px <code>--fold</code> hides them for the eye and keeps them for a screen reader</td></tr>
+    <tr><td><b>Label</b></td><td><code>.button__label</code> (only where it folds)</td><td>the words; under a 600 window the Header sets <code>--fold</code>, which hides them for the eye and keeps them for a screen reader</td></tr>
     <tr><td><b>Glyph</b></td><td><code>.button__icon</code>, or an <code>.icon</code> in <code>--icon</code></td><td>the mark before the label, 1em (D-267); the tile's glyph at <code>--size-tile-icon</code></td></tr>
     <tr><td><b>Price</b></td><td><code>.button__price</code> with <code>.icon--coin</code></td><td>the chip at the act's end on <code>--priced</code>: the coins in gold on a dark chip</td></tr>
     <tr><td><b>Busy</b></td><td><code>[aria-busy="true"]</code>, <code>.button__dots</code></td><td>Rolling with three dots and a light running through; set by the product's script, never by a class</td></tr>
     <tr><td><b>Pin</b></td><td><code>.button__pin</code></td><td>a figure pinned to the corner (a count)</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>Two of the Button's modes measure their place, not the window; the other two are set by the holder that measures the window.</p>
+    <ul class="kt-list">
+      <li><b><code>--priced</code>, in a place under 35.5rem (568px):</b> the label stands at the start and the price at the end (<code>justify-content: space-between</code>, 18px at the start); from 35.5rem the two sit together in the middle. Its place is the <a href="commit-block.html">Commit</a>, which declares <code>container: commit</code> (<code>commit-block.css</code>). 35.5rem is the Commit's width at a 600 window, so the act changes at the same window as before.</li>
+      <li><b><code>--stack</code>, in a place under 35rem (560px):</b> the glyph stands over the label, in the unit size (<code>--size-unit</code>). Its place is the Selection bar of My items, <code>container: selbar</code> (<code>screens/account.css</code>). The bar is 543px at a 599 window and 532px at 600, where its padding changes, so the stack now lasts to a 628 window.</li>
+      <li><b><code>--s-tap</code>, under a 600 window (37.5rem, the layer point):</b> the small button stands at the 44px press (<code>--size-tap</code>). There is no query in <code>button.css</code>: the holder sets it, the page column in <code>layout.css</code>, <code>@media (width &lt; 37.5rem) { .shell__main .button--s-tap }</code>, and a layer's head in <code>dialog.css</code>, the same rule under <code>.dialog</code>.</li>
+      <li><b><code>--fold</code>, under a 600 window:</b> Add funds folds to a square of its height, its words kept for a screen reader. The holder sets it: <code>header.css</code>, <code>@media (width &lt; 37.5rem) { .header .button--fold }</code>.</li>
+    </ul>
+    <p><b>Why this way:</b> a component measures its place, not the screen, so a Commit or a Selection bar standing narrow on a wide screen gets the narrow answer; each threshold is the place's width at the window where the act used to change, so a phone sees what it saw. <code>--s-tap</code> and <code>--fold</code> stay on the window because their holders, the shell and a layer, measure the window themselves (D-287, Q3): the holder sets its Button's mode at the point (D-290).</p>
+<div class="cp-wpair"><figure class="cp-wfig" style="--w:320px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--commit"><a class="button button--primary button--l button--priced" href="#width"><span class="button__label">Open</span><span class="button__price"><i class="icon icon--coin" aria-hidden="true"></i>1 250</span></a></div></div><figcaption>A 320px place, <code>container: commit</code>: <b data-wprobe=".button--priced|justify-content"></b></figcaption></figure><figure class="cp-wfig" style="--w:640px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--commit"><a class="button button--primary button--l button--priced" href="#width"><span class="button__label">Open</span><span class="button__price"><i class="icon icon--coin" aria-hidden="true"></i>1 250</span></a></div></div><figcaption>A 640px place, <code>container: commit</code>: <b data-wprobe=".button--priced|justify-content"></b></figcaption></figure></div><div class="cp-wpair"><figure class="cp-wfig" style="--w:320px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--selbar"><span class="button button--ghost button--s button--stack"><i class="icon icon--swap" aria-hidden="true"></i>Exchange</span></div></div><figcaption>A 320px place, <code>container: selbar</code>: <b data-wprobe=".button--stack|flex-direction"></b></figcaption></figure><figure class="cp-wfig" style="--w:640px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--selbar"><span class="button button--ghost button--s button--stack"><i class="icon icon--swap" aria-hidden="true"></i>Exchange</span></div></div><figcaption>A 640px place, <code>container: selbar</code>: <b data-wprobe=".button--stack|flex-direction"></b></figcaption></figure></div>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">
@@ -97,7 +121,7 @@
   <ul class="kt-list">
     <li><code>--priced</code>: the price rides in the act, only on the commit's open and Sell all (D-232).</li>
     <li><code>--name</code>: a provider's proper name in its own case, only in sign in.</li>
-    <li><code>--stack</code> (new at D-260): a glyph over its label under 600px, the four acts of the selection bar. <code>--fold</code>: the label folds to the glyph under 600px, Add funds. Narrow the window to see both.</li>
+    <li><code>--stack</code> (new at D-260): a glyph over its label in a place under 35rem, the four acts of the selection bar. <code>--fold</code>: the label folds to the glyph under a 600 window, Add funds, set by the Header. Both are described under Anatomy, Behaviour at width; this page holds no container, so neither fires here.</li>
   </ul>
   <div class="kt-scene"><div class="cp-stage">
     <span class="button button--ghost button--s button--stack"><i class="icon icon--swap" aria-hidden="true"></i>Exchange</span>
@@ -158,6 +182,13 @@ window.KIT_SHOTS = [
   { id: 'close', sel: '#s-close', states: ['hover'] }
 ];
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.getBoundingClientRect(); b.nextElementSibling.textContent = Math.round(r.width) + ' x ' + Math.round(r.height); });
+</script>
+<script>
+/* Behaviour at width: each caption reads the property its rule changes from the computed style, once the fonts are in, so the pair proves itself */
+document.fonts.ready.then(function () { document.querySelectorAll('[data-wprobe]').forEach(function (o) {
+  var p = o.getAttribute('data-wprobe').split('|'), el = o.closest('.cp-wfig').querySelector(p[0]), r = el.getBoundingClientRect();
+  o.textContent = p[1] === 'size' ? Math.round(r.width) + ' x ' + Math.round(r.height) : p[1] + ': ' + getComputedStyle(el).getPropertyValue(p[1]);
+}); });
 </script>
 <script src="_tokens.js"></script>
 <script>

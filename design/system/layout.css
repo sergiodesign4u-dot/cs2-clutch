@@ -71,3 +71,7 @@
   .shell__main > :is(.banner, .case-head):first-child { margin-top: calc(-1 * var(--space-4)); }
 }
 [data-when][hidden] { display: none; } /* a block of one state only, guest or account, shown by kit.js on ?account, D-234 */
+/* a small button at the 44px floor on a phone, in the page column (the shelf state's chips, Withdraw's Remove, D-246; a layer's head is
+   dialog.css's): the column is the shell's and measures the window, so its holder sets the Button's mode here, moved from
+   button.css at stage 10 step 4 (D-290) */
+@media (width < 37.5rem) { .shell__main .button--s-tap { min-height: var(--size-tap); } }

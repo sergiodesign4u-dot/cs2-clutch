@@ -30,7 +30,7 @@
 }
 
 /* One form. The block: the stage's navy with its inner hairline and its fall, a 24px corner, 18px under the stage; edge to edge under 900px */
-.case-head { position: relative; isolation: isolate; overflow: hidden; padding-bottom: var(--space-4-25); border-radius: var(--radius-l); background: var(--color-stage); box-shadow: var(--line-edge-on-plate), var(--case-head-depth); color: var(--text-base-on-plate); font-size: var(--size-text); line-height: 1.2; } /* v4 drew 20px corners, the ladder's 24, D-228 */
+.case-head { container: case-head / inline-size; /* the place its Breadcrumb measures, stage 10 step 4 (D-290) */ position: relative; isolation: isolate; overflow: hidden; padding-bottom: var(--space-4-25); border-radius: var(--radius-l); background: var(--color-stage); box-shadow: var(--line-edge-on-plate), var(--case-head-depth); color: var(--text-base-on-plate); font-size: var(--size-text); line-height: 1.2; } /* v4 drew 20px corners, the ladder's 24, D-228 */
 @media (max-width: 899px) { .case-head { border-radius: 0; box-shadow: none; } }
 
 /* The head: three columns over the stage, the crumb and How it works at the left, the name and its line in the middle, the favourite at the right;

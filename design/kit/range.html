@@ -31,6 +31,16 @@
   .cp-shot { margin: 0; display: grid; gap: 6px; padding: 10px; border-radius: 10px; background: var(--bg-card); box-shadow: var(--line-edge); }
   .cp-shot img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
   .cp-shot figcaption { font-size: 12px; color: var(--text-meta); }
+
+  /* Behaviour at width (stage 10 step 4): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; } /* as wide as its place and the box's padding, the caption wraps under it */
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+  .cp-wbox { box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Atoms &middot; Inputs &middot; level 1</span>
@@ -50,6 +60,12 @@
     <tr><td><b>The thumb</b></td><td><code>::-webkit-slider-thumb</code>, <code>::-moz-range-thumb</code></td><td>a 20px round, the act's pink with its stripes, a white rim and the act's glow</td></tr>
     <tr><td><b>The press</b></td><td><code>.range--tap</code></td><td>the control's height at the 44px floor, so a thumb is easy to catch; the track keeps its 8px</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p><b>No query.</b> <code>.range</code> is <code>width: 100%</code> of its field: the track and its lit run (<code>--fill</code>, a share of the track) stretch with it, the thumb keeps its 20px and the press its 44px.</p>
+    <p><b>Why this way:</b> the track fills the field it stands in; the field decides the width.</p>
+<div class="cp-wpair"><figure class="cp-wfig" style="--w:200px"><div class="cp-wbox"><div class="cp-wplace"><div><span class="cp-label">Maximum price</span><input class="range range--tap" type="range" min="0" max="55" step="0.05" value="40" style="--fill:72.7%" aria-label="Maximum price, a 200px place"></div></div></div><figcaption>A 200px place, the control: <b data-wprobe=".range|width"></b></figcaption></figure><figure class="cp-wfig" style="--w:400px"><div class="cp-wbox"><div class="cp-wplace"><div><span class="cp-label">Maximum price</span><input class="range range--tap" type="range" min="0" max="55" step="0.05" value="40" style="--fill:72.7%" aria-label="Maximum price, a 400px place"></div></div></div><figcaption>A 400px place, the control: <b data-wprobe=".range|width"></b></figcaption></figure></div>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">
@@ -117,6 +133,13 @@ window.KIT_SHOTS = [
 ];
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.getBoundingClientRect(); (b.closest('.cell') || b.parentNode).querySelector('.cp-dim').textContent = Math.round(r.height) + ' high'; });
 [['a-range', 'a-out'], ['s-range', 's-out']].forEach(function (p) { var r = document.getElementById(p[0]), o = document.getElementById(p[1]); r.addEventListener('input', function () { r.style.setProperty('--fill', (r.value / r.max * 100) + '%'); o.textContent = Math.round(r.value * 100) / 100; }); });
+</script>
+<script>
+/* Behaviour at width: each caption reads the property its rule changes from the computed style, once the fonts are in, so the pair proves itself */
+document.fonts.ready.then(function () { document.querySelectorAll('[data-wprobe]').forEach(function (o) {
+  var p = o.getAttribute('data-wprobe').split('|'), el = o.closest('.cp-wfig').querySelector(p[0]), r = el.getBoundingClientRect();
+  o.textContent = p[1] === 'size' ? Math.round(r.width) + ' x ' + Math.round(r.height) : p[1] + ': ' + getComputedStyle(el).getPropertyValue(p[1]);
+}); });
 </script>
 <script src="_tokens.js"></script>
 <script>

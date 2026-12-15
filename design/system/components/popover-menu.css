@@ -53,7 +53,7 @@
 .popover__opt:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: calc(-1 * var(--size-edge)); } /* inside the row, as kit.css draws it: the rows touch */
 @media (hover: hover) { .popover__opt:hover { background: var(--bg-hover); color: var(--text-hi); } .popover__opt[aria-current="true"]:hover { background: color-mix(in srgb, var(--bg-lit) 16%, transparent); } }
 .popover__note { margin: var(--space-2) var(--space-3) var(--space-1); color: var(--text-meta); font-size: var(--size-chip); line-height: 1.2; }
-@media (max-width: 359px) { .popover__code { display: none; } }
+/* the language code hid under a 360 window until stage 10 step 4 (D-290): below the product's base width nothing is designed, and its place is 128px at 359 and at 360, so no threshold could hold it */
 @media (prefers-reduced-motion: reduce) { .popover__trigger { transition: none; } }
 
 /* --select, the Select menu, D-238. A field's choice from a short list drawn by the kit in place of the browser's own list, the founder's
@@ -92,7 +92,7 @@
 }
 /* under 900px, in the drawer: the list rises from the bottom as a sheet, as the Account menu's does on a phone, its handle on top and the page
    and the drawer dimmed by the popover's own scrim, so the drawer's edge never clips it; a press on the scrim or Escape closes it, D-232 */
-@media (max-width: 899px) {
+@media (width < 56.25rem) { /* a layer measures the window (D-287, Q3) */
   .popover--fit { position: static; }
   .popover--fit .popover__panel { position: fixed; z-index: 61; inset: auto 0 0 0; width: auto; max-width: none; max-height: 88vh; overflow-y: auto; padding: var(--space-2) var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-l) var(--radius-l) 0 0; background: var(--bg-layer); box-shadow: var(--line-edge), var(--depth-menu); animation: popover-rise .28s cubic-bezier(.2, .7, .2, 1); }
   .popover--fit .popover__panel::before { content: ''; display: block; flex: none; width: var(--popover-handle); height: var(--space-1); margin: 0 auto var(--space-2-5); border-radius: var(--radius-xs); background: var(--bg-handle); }

@@ -20,7 +20,8 @@
 .button--s { min-height: var(--size-button-s); padding: 0 var(--size-button-s-pad); font-size: var(--size-chip); }
 .button--s:not(.button--close)::after { content: ''; position: absolute; inset: calc((var(--size-button-s) - var(--size-tap)) / 2); } /* технічне рішення, D-232: press area 44px as v4 gave Add funds (account-home.css .ac2-dep::after, inset -6px); transparent, nothing is drawn; the close keeps its own ::after */
 .button--tap { min-height: var(--size-tap); } /* the 44px press at every width, for a row of acts a thumb works as a toolbar (the catalogue's bar, D-246) */
-@media (max-width: 599px) { .button--s-tap { min-height: var(--size-tap); } } /* the small button at the 44px floor on a phone, in a row of chips or a drawer's head (D-246) */
+/* .button--s-tap: the small button at the 44px floor on a phone, in a row of chips or a drawer's head (D-246). Its holder sets it, since stage 10
+   step 4 (D-290): the page column and its layers measure the window, so the rule stands in layout.css under the layer point */
 
 /* emphasis */
 .button--primary { background-color: var(--bg-act); background-image: var(--gradient-button-sheen), var(--bg-act-stripes); background-size: 300% 100%, auto; background-position: 100% 0, 0 0; background-repeat: no-repeat, repeat; color: var(--text-on-plate); transition: background-color .2s, box-shadow .2s; }
@@ -52,13 +53,9 @@
 .button__icon { flex: none; width: 1em; height: 1em; } /* 1em, what every coloured screen draws (kit.css's later .icon rule won over its 1.25em), D-267 Q1 */
 .button__pin { position: absolute; top: calc(-1 * var(--space-2)); right: calc(-1 * var(--space-2)); }
 /* a glyph over its label under 600px, four short acts in a quarter of 328px each (the selection bar's acts, D-239); since step 2, D-260 */
-@media (max-width: 599px) { .button--stack { flex-direction: column; gap: var(--space-1); padding: var(--space-2) var(--space-1); font-size: var(--size-unit); letter-spacing: normal; } }
-/* under 600px the label folds away and the button is a square of its height, its words kept for a screen reader; Add funds on a phone, D-232 */
-@media (max-width: 599px) {
-  .button--fold { width: var(--size-button-s); padding: 0; }
-  .button--fold.button--m { width: var(--size-button-m); } .button--fold.button--l { width: var(--size-button-l); }
-  .button--fold .button__label { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
+@container (width < 35rem) { .button--stack { flex-direction: column; gap: var(--space-1); padding: var(--space-2) var(--space-1); font-size: var(--size-unit); letter-spacing: normal; } }
+/* .button--fold: under 600 the label folds away and the button is a square of its height (Add funds on a phone, D-232). Its holder sets
+   it, since stage 10 step 4 (D-290): the Header is the shell and measures the window, so the rule stands in header.css under the layer point */
 /* a proper name in its own case, the provider's mark before it (sign in, D-232) */
 .button--name { padding-inline: var(--space-2); font-size: var(--size-label); letter-spacing: var(--tracking-link); text-transform: none; }
 /* the price rides in the act, the coins in a chip at its end (the commit, D-232); busy, the act says Rolling with three dots */
@@ -68,7 +65,7 @@
   --button-dot: 5px; /* v4 case-page.css: .v4c-roll i, a dot after Rolling; рішення користувача, D-209 (v4) carried by D-232 */
 }
 .button--priced { gap: var(--space-3-5); padding-right: var(--space-2); }
-@media (max-width: 599px) { .button--priced:not([aria-busy="true"]) { justify-content: space-between; padding-left: var(--space-4-25); } } /* the label at the start, the price at the end on a phone, as v4 .v4c-go; moved in from the commit block at step 2, D-260; 18px, kit.css --commit-act-pad-s */
+@container (width < 35.5rem) { .button--priced:not([aria-busy="true"]) { justify-content: space-between; padding-left: var(--space-4-25); } } /* the label at the start, the price at the end on a phone, as v4 .v4c-go; moved in from the commit block at step 2, D-260; by its place since stage 10 step 4 (D-290): 35.5rem is the Commit's width at a 600 window; 18px, kit.css --commit-act-pad-s */
 .button__price { display: inline-flex; align-items: center; gap: var(--space-1-5); box-sizing: border-box; min-height: var(--button-price-h); padding: 0 var(--space-3) 0 var(--space-2); border-radius: var(--radius-button); background: var(--color-price-chip); color: var(--text-money-on-plate); font-size: var(--size-lead); font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-link); }
 .button__price > .icon--coin { width: var(--button-price-coin); height: var(--button-price-coin); }
 .button--priced[aria-busy="true"] { justify-content: center; padding-right: var(--space-4-25); }

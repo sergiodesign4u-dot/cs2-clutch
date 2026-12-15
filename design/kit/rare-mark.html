@@ -36,6 +36,16 @@
   .cp-run > .case-stage__card { flex: 1; }
   .cp-run--s { width: 96px; height: 112px; }
   .kt-scene { overflow: hidden; }
+
+  /* Behaviour at width (stage 10 step 4): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; } /* as wide as its place and the box's padding, the caption wraps under it */
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+  .cp-wbox { box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Atoms &middot; Marks and pictures &middot; level 1</span>
@@ -58,6 +68,12 @@
     <tr><td><b>C, plasma</b></td><td><code>.rare-mark--fire</code></td><td>24 frames of <code>--art-fx-plasma-tall</code> stepped in 1.2s, behind the host's ground (<code>z-index: -2</code>), rising <code>--mark-fire-rise</code> over it</td></tr>
     <tr><td><b>Host geometry</b></td><td><code>--mark-ring-top</code>, <code>-w</code>, <code>-h</code>, <code>--mark-bolt-out</code>, <code>--mark-fire-rise</code>, <code>--mark-fire-side</code></td><td>set by the host, not here: the Feed tile sets them (and smaller under 600px); the Drop card and the Case stage's card place the layer with their own rules</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p><b>No query of its own.</b> The host places the mark in percentages and insets, so it grows and shrinks with the card it marks: on a run's card A is 50% of the card's height, B stands 12px past its edge and C covers the card (<code>inset: 0</code>); the Drop card's C reaches 8% past each side; the Feed tile sets its own sizes, smaller under 600px. The run card's own step under a 110px card is the Case stage's rule, not the mark's.</p>
+    <p><b>Why this way:</b> where the mark stands and how large it is are the host's (see Anatomy); the mark only fills the box it is given.</p>
+<div class="cp-wpair"><figure class="cp-wfig" style="--w:130px"><div class="cp-wbox"><div class="cp-wplace"><div class="cp-host"><div class="cp-run" style="width:130px;height:152px"><div data-chance="0.64" class="case-stage__card case-stage__card--r2 is-mark-c"><span aria-hidden="true" class="rare-mark rare-mark--fire" style="animation-delay: -0.2s"></span><span class="case-stage__card-plate"></span><img src="../concept/assets/skins/ak-47-redline.png" alt=""><span class="case-stage__card-name"><b class="case-stage__card-w">AK-47</b><span class="case-stage__card-s">Redline</span></span><span class="case-stage__card-v"><span class="icon icon--coin"></span>47.30</span><span class="case-stage__card-glow"></span><svg class="case-stage__card-ring" viewBox="0 0 136 118" focusable="false"><defs><linearGradient id="rmw1" x1="0" y1="0" x2="1" y2="1"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient></defs><path d="M128 59L98 110.96L38 110.96L8 59L38 7.04L98 7.04Z" stroke="url(#rmw1)"/></svg></div></div></div></div></div><figcaption>A 130px run card, C: <b data-wprobe=".rare-mark|size"></b></figcaption></figure><figure class="cp-wfig" style="--w:200px"><div class="cp-wbox"><div class="cp-wplace"><div class="cp-host"><div class="cp-run" style="width:200px;height:234px"><div data-chance="0.64" class="case-stage__card case-stage__card--r2 is-mark-c"><span aria-hidden="true" class="rare-mark rare-mark--fire" style="animation-delay: -0.2s"></span><span class="case-stage__card-plate"></span><img src="../concept/assets/skins/ak-47-redline.png" alt=""><span class="case-stage__card-name"><b class="case-stage__card-w">AK-47</b><span class="case-stage__card-s">Redline</span></span><span class="case-stage__card-v"><span class="icon icon--coin"></span>47.30</span><span class="case-stage__card-glow"></span><svg class="case-stage__card-ring" viewBox="0 0 136 118" focusable="false"><defs><linearGradient id="rmw2" x1="0" y1="0" x2="1" y2="1"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient></defs><path d="M128 59L98 110.96L38 110.96L8 59L38 7.04L98 7.04Z" stroke="url(#rmw2)"/></svg></div></div></div></div></div><figcaption>A 200px run card, C: <b data-wprobe=".rare-mark|size"></b></figcaption></figure></div>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">
@@ -123,6 +139,13 @@
 <script>
 window.KIT_SHOTS = [];
 document.querySelectorAll('[data-dim]').forEach(function (b) { var m = b.querySelector('.rare-mark'), c = b.closest('.cp-cell'), t = c && c.querySelector('.cp-dim'); if (m && t) { var r = m.getBoundingClientRect(); t.textContent = 'the mark ' + Math.round(r.width) + ' x ' + Math.round(r.height); } });
+</script>
+<script>
+/* Behaviour at width: each caption reads the property its rule changes from the computed style, once the fonts are in, so the pair proves itself */
+document.fonts.ready.then(function () { document.querySelectorAll('[data-wprobe]').forEach(function (o) {
+  var p = o.getAttribute('data-wprobe').split('|'), el = o.closest('.cp-wfig').querySelector(p[0]), r = el.getBoundingClientRect();
+  o.textContent = p[1] === 'size' ? Math.round(r.width) + ' x ' + Math.round(r.height) : p[1] + ': ' + getComputedStyle(el).getPropertyValue(p[1]);
+}); });
 </script>
 <script src="_tokens.js"></script>
 <script>

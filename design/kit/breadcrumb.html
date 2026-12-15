@@ -30,11 +30,22 @@
   .cp-shot { margin: 0; display: grid; gap: 6px; padding: 10px; border-radius: 10px; background: var(--bg-card); box-shadow: var(--line-edge); }
   .cp-shot img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
   .cp-shot figcaption { font-size: 12px; color: var(--text-meta); }
+
+  /* Behaviour at width (stage 10 step 4): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; } /* as wide as its place and the box's padding, the caption wraps under it */
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+  .cp-wbox { box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
+  .cp-wplace--head { container: case-head / inline-size; } /* as case-head.css declares it on .case-head */
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Atoms &middot; Acts &middot; level 1</span>
   <h1>Breadcrumb</h1>
-  <p class="kt-lead">Where this page sits: the steps above it as soft links, the page itself in white, a slash between them. Cut to its parent it reads as one step back, as the case screen draws it under 900px. Everything on this page is drawn by <code>design/system/components/breadcrumb.css</code> through <code>index.css</code>, the same file a screen will load.</p>
+  <p class="kt-lead">Where this page sits: the steps above it as soft links, the page itself in white, a slash between them. Cut to its parent it reads as one step back, as the case head draws it in a place under 600px. Everything on this page is drawn by <code>design/system/components/breadcrumb.css</code> through <code>index.css</code>, the same file a screen will load.</p>
 </header>
 
 <section class="kt-sec" id="anatomy">
@@ -50,9 +61,15 @@
     <tr><td><b>The separator</b> (the atom's own)</td><td><code>li + li::before</code></td><td>the slash, at 60% of its ink, 6px before the next step</td></tr>
     <tr><td><b>The page</b> (the atom's own)</td><td><code>[aria-current]</code></td><td>white, not a link: a page is never its own way out</td></tr>
     <tr><td><b>Ground</b></td><td><code>.crumb--lit</code>, <code>.crumb--fit</code></td><td>the ink on a coloured band or on the case head's stage; none for the page's ground</td></tr>
-    <tr><td><b>The way back</b></td><td><code>.crumb--fit</code> under 900px</td><td>every step but the one above the page is hidden from sight, never from the markup, and a back mark <code>&lsaquo;</code> stands before it</td></tr>
+    <tr><td><b>The way back</b></td><td><code>.crumb--fit</code> in a place under 600px</td><td>every step but the one above the page is hidden from sight, never from the markup, and a back mark <code>&lsaquo;</code> stands before it</td></tr>
   </tbody></table></div>
   <p><b>Holds no component</b>, so it is an atom (D-265, Q5). The step-2 inventory listed the <a href="text-link.html">Text link</a>, and a step is a link, but no step wears <code>.link</code>: the atom is pink at 13px and the step is soft grey in small capitals, so the screens draw the step as a plain anchor and the Breadcrumb styles it. This page keeps what the screens draw.</p>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p><b>In a place under 37.5rem (600px)</b> <code>--fit</code> folds to the way back: every step but the parent is hidden from sight, never from the markup, the slash goes and the back mark &lsaquo; stands before the parent. From 37.5rem the whole trail shows. Its place is the <a href="case-head.html">Case head</a>, which declares <code>container: case-head</code> (<code>case-head.css</code>). Under a 900 window the head is the window's width, so a phone folds as before; from a 600 window the whole trail shows, where it used to fold up to 899. The page's trail and <code>--lit</code> have no threshold: they wrap.</p>
+    <p><b>Why this way:</b> a trail is cut when its place cannot hold it, not when the window is under the shell's point (D-290).</p>
+<div class="cp-wpair"><figure class="cp-wfig" style="--w:360px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--head"><div class="cp-fit"><nav class="crumb crumb--fit" aria-label="Breadcrumb, a 360px place"><ol><li><a href="#width">Home</a></li><li><a href="#width">Cases</a></li><li><span aria-current="page">Ironbound</span></li></ol></nav></div></div></div><figcaption>A 360px place, <code>container: case-head</code>, the first step: <b data-wprobe="li:first-child|display"></b></figcaption></figure><figure class="cp-wfig" style="--w:640px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--head"><div class="cp-fit"><nav class="crumb crumb--fit" aria-label="Breadcrumb, a 640px place"><ol><li><a href="#width">Home</a></li><li><a href="#width">Cases</a></li><li><span aria-current="page">Ironbound</span></li></ol></nav></div></div></div><figcaption>A 640px place, <code>container: case-head</code>, the first step: <b data-wprobe="li:first-child|display"></b></figcaption></figure></div>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">
@@ -60,7 +77,7 @@
   <p>Two axes and one size. Each carries its rule, so the next screen picks by the rule. The height and the type below are read from the rendered trails.</p>
   <ul class="kt-list">
     <li><b>Emphasis = the ground it stands on.</b> Plain on the page's ground (My items). Lit on a coloured band (the catalogue's, Provably fair's and Responsible play's heads): the steps turn white, because on the blue's lightest stripe the soft grey falls to 3.4:1 and white holds 4.9:1, measured at D-245. Fit in the case head, on the stage: the soft grey stays, the stage is dark in both themes.</li>
-    <li><b>Content = the full trail or the way back.</b> The full trail is the default. <code>--back</code> cuts the trail to its parent with the back mark. The fit form does it by itself under 900px (D-232); <code>--back</code> is declared and no coloured state wears it yet, so step 6 verifies it on a phone.</li>
+    <li><b>Content = the full trail or the way back.</b> The full trail is the default. <code>--back</code> cuts the trail to its parent with the back mark. The fit form does it by itself in a place under 600px (D-232; by its place since D-290); <code>--back</code> is declared and no coloured state wears it yet, so step 6 verifies it on a phone.</li>
     <li><b>Size = one.</b> The crumb is a line of orientation, never a heading, so it has no size axis.</li>
   </ul>
   <div class="kt-scene"><div class="kt-tbl"><table class="cp-matrix" style="min-width:760px">
@@ -75,7 +92,7 @@
         <td class="kt-note">the same</td>
         <td class="kt-note">the catalogue's, Provably fair's and Responsible play's heads</td></tr>
       <tr><td><b>Fit</b></td>
-        <td colspan="2"><div class="cell"><div class="cp-fit"><nav class="crumb crumb--fit" aria-label="Breadcrumb" data-dim><ol><li><a href="#variants">Home</a></li><li><a href="#variants">Cases</a></li><li><span aria-current="page">Ironbound</span></li></ol></nav></div><span class="cp-dim"></span><span class="kt-note">The full trail from 900px, the way back under it: narrow the window to see it cut.</span></div></td>
+        <td colspan="2"><div class="cell"><div class="cp-fit"><nav class="crumb crumb--fit" aria-label="Breadcrumb" data-dim><ol><li><a href="#variants">Home</a></li><li><a href="#variants">Cases</a></li><li><span aria-current="page">Ironbound</span></li></ol></nav></div><span class="cp-dim"></span><span class="kt-note">The full trail here, where no container holds it; the way back in a place under 600px, live under Anatomy, Behaviour at width.</span></div></td>
         <td class="kt-note">the case head</td></tr>
     </tbody>
   </table></div></div>
@@ -124,7 +141,7 @@ node design/kit/tools/shoot-states.js http://localhost:8765/ breadcrumb --check 
   &lt;li&gt;&lt;span aria-current="page"&gt;Ironbound&lt;/span&gt;&lt;/li&gt;
 &lt;/ol&gt;&lt;/nav&gt;
 &lt;nav class="crumb crumb--lit" ...&gt;   &lt;!-- on a coloured band --&gt;
-&lt;nav class="crumb crumb--fit" ...&gt;   &lt;!-- the case head: cuts to its parent under 900px --&gt;</pre>
+&lt;nav class="crumb crumb--fit" ...&gt;   &lt;!-- the case head: cuts to its parent in a place under 600px --&gt;</pre>
   <p>Stands on: <a href="../case.html">the case screen</a>, <a href="../catalogue.html">the catalogue</a>, <a href="../account.html">My items</a>, <a href="../fair.html">Provably fair</a>, <a href="../responsible.html">Responsible play</a>; Deposit and Sign in also draw it, the case screen's crumb behind their layers. Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>.</p>
 </section>
 <script>
@@ -134,6 +151,13 @@ window.KIT_SHOTS = [
   { id: 'fit', sel: '#s-fit', states: ['hover'] }
 ];
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.getBoundingClientRect(), fs = getComputedStyle(b).fontSize; b.closest('.cell').querySelector('.cp-dim').textContent = parseFloat(fs) + 'px, ' + Math.round(r.height) + ' high'; });
+</script>
+<script>
+/* Behaviour at width: each caption reads the property its rule changes from the computed style, once the fonts are in, so the pair proves itself */
+document.fonts.ready.then(function () { document.querySelectorAll('[data-wprobe]').forEach(function (o) {
+  var p = o.getAttribute('data-wprobe').split('|'), el = o.closest('.cp-wfig').querySelector(p[0]), r = el.getBoundingClientRect();
+  o.textContent = p[1] === 'size' ? Math.round(r.width) + ' x ' + Math.round(r.height) : p[1] + ': ' + getComputedStyle(el).getPropertyValue(p[1]);
+}); });
 </script>
 <script src="_tokens.js"></script>
 <script>

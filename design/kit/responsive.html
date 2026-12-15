@@ -234,7 +234,39 @@
 
 <section class="kt-sec" id="components">
   <h2>Component behaviour</h2>
-  <p>Filled at step 4.</p>
+  <p>Step 4 goes up the levels one round at a time, as stages 08 and 11 do, so a molecule never gets its own threshold where its atom already answers. A component measures its place, not the window; the one who places it declares the container. Each row links to the component's own Behaviour at width, where the container-driven ones are live in two places side by side.</p>
+  <h3>Level 1, atoms: round 1</h3>
+  <p><b>Level 1: 27 atoms, 10 adapt (4 fluid, 5 container, 1 point), 17 do not; 10 + 17 = 27.</b></p>
+  <div class="kt-tbl"><table style="min-width:900px"><caption class="kt-note" style="text-align:left;padding-bottom:8px">The ten atoms that adapt. A threshold in a place is its container's width; a window threshold is a point. "Band moved" names the windows that now get the other form.</caption><thead><tr>
+<th>Component</th>
+<th>Way</th>
+<th>Threshold</th>
+<th>Its place</th>
+<th>What changes</th>
+<th>Band moved</th>
+</tr></thead><tbody>
+<tr><td rowspan="4"><a href="button.html#width"><b>Button</b></a></td><td>container</td><td class="n">&lt; 35.5rem, 568px</td><td><code>--priced</code> in the Commit, <code>container: commit</code></td><td>the label at the start, the price at the end</td><td>none: 568px is the Commit at a 600 window</td></tr>
+<tr><td>container</td><td class="n">&lt; 35rem, 560px</td><td><code>--stack</code> in the Selection bar, <code>container: selbar</code></td><td>the glyph over the label</td><td>to a 628 window, was 599: the bar is 543px at 599 and 532px at 600</td></tr>
+<tr><td>point, set by the holder</td><td class="n">&lt; 37.5rem, a 600 window</td><td><code>--s-tap</code>: the page column (<code>layout.css</code>), a layer's head (<code>dialog.css</code>)</td><td>the small button at the 44px press</td><td>none</td></tr>
+<tr><td>point, set by the holder</td><td class="n">&lt; 37.5rem, a 600 window</td><td><code>--fold</code>: the Header (<code>header.css</code>)</td><td>Add funds folds to a square of its height</td><td>none</td></tr>
+<tr><td><a href="tabs.html#width"><b>Tabs</b></a></td><td>container</td><td><span class="n">&gt;= 50rem, 800px</span></td><td><code>--plate</code> in the Account head, <code>container: account-head</code></td><td>the plate's sides 16px to 24px</td><td>24px also at windows 832 to 899, was from 900</td></tr>
+<tr><td><a href="breadcrumb.html#width"><b>Breadcrumb</b></a></td><td>container</td><td><span class="n">&lt; 37.5rem, 600px</span></td><td><code>--fit</code> in the Case head, <code>container: case-head</code></td><td>folds to the way back to the parent</td><td>the whole trail at windows 600 to 899, folded before</td></tr>
+<tr><td><a href="hero.html#width"><b>Hero</b></a></td><td>container, its own</td><td><span class="n">&gt;= 47.5rem, 760px</span></td><td>the Hero itself, <code>container: hero</code>, a named exception: the page column holds the Dialog layers</td><td>the H1 and the trust line in a row, left; the H1 fluid, <code>clamp(1.5rem, 4.5vw + .5rem, 1.75rem)</code></td><td>the row also at windows 792 to 899, was from 900</td></tr>
+<tr><td><a href="prose.html#width"><b>Prose</b></a></td><td>container, the measure</td><td>no query</td><td>its column</td><td>its width is the place's, up to 68ch (<code>--size-measure</code>)</td><td>none</td></tr>
+<tr><td><a href="popover-menu.html#width"><b>Popover menu</b></a></td><td>point, a layer</td><td><span class="n">&lt; 56.25rem, a 900 window</span></td><td>the window (D-287, Q3)</td><td><code>--fit</code> rises from the bottom as a sheet; in a cell under 60px (<code>@container</code>, the closed rail) the flag alone, D-232</td><td>none; the rule under a 360 window removed, below the base</td></tr>
+<tr><td><a href="media-slot.html#width"><b>Media slot</b></a></td><td>fluid</td><td>no query</td><td>its slot</td><td>the height by <code>aspect-ratio</code>, the skin in percentages</td><td>none</td></tr>
+<tr><td><a href="range.html#width"><b>Range</b></a></td><td>fluid</td><td>no query</td><td>its field</td><td>the track fills the field</td><td>none</td></tr>
+<tr><td><a href="status-steps.html#width"><b>Status steps</b></a></td><td>fluid</td><td>no query</td><td>its block</td><td>the words column takes what is left</td><td>none</td></tr>
+<tr><td><a href="rare-mark.html#width"><b>Rare mark</b></a></td><td>fluid</td><td>no query</td><td>its host</td><td>percentages and insets of the card it marks</td><td>none</td></tr>
+</tbody></table></div>
+  <p><b>The holder sets its Button's mode at the point</b> (D-290): <code>--s-tap</code> and <code>--fold</code> carry no query in <code>button.css</code>; the two holders that measure the window set them, the shell (its page column in <code>layout.css</code>, its Header in <code>header.css</code>) and a layer (<code>dialog.css</code>).</p>
+  <p class="kt-note">Do not adapt (17): Avatar, Badge, Checkbox, Disclosure, Favourite toggle, Figure, Icon, Key-value line, Logo, Note line, Radio, Segmented control, Switch, Text area, Text field, Text link, File picker. Their pages carry no Behaviour at width; the reason for each is in the registry under Census and audit, Part C.</p>
+  <h3>Level 2, molecules</h3>
+  <p>Round 2.</p>
+  <h3>Level 3, organisms</h3>
+  <p>Round 3.</p>
+  <h3>Patterns</h3>
+  <p>Round 4.</p>
 </section>
 
 <section class="kt-sec" id="patterns">

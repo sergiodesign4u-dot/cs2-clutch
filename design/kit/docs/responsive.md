@@ -106,11 +106,56 @@ The shell's width queries are written with the registry's number since this step
 
 ## Container thresholds
 
-Written at step 4: every `@container` of the system with its threshold in rem and the reason for it. Part A lists the 22 thresholds of today.
+Written at step 4, level by level (`D-290` onwards). A container threshold is the width of a component's place, not of the window, so it is never a token; each one is listed here, so that step 6's grep can tell it from a point. Part A lists the 22 thresholds that stood before this stage; the rows below are those step 4 wrote or rewrote.
+
+**Who declares the container.** The placer, never the component: a place is not a property of the brick. The one exception is the Hero, which is the container of its own row: its only placer, the page column, cannot be a container. `container-type` brings layout containment, which makes the element the containing block of its fixed descendants, and the column holds the Dialog layers and the sheets.
+
+**When a threshold cannot repeat the old point.** A place's width does not always grow with the window: at 900 the rail takes 70px. Where a container cannot repeat the old viewport point exactly, the threshold keeps 360 and 1440 identical, and the band that moved is named.
+
+### Level 1, atoms (round 1, `D-290`)
+
+| Component, form | Query | px | Its place, declared by | Why this number | The band that moved |
+|---|---|---|---|---|---|
+| Button, `--priced` | `@container (width < 35.5rem)` | 568 | the Commit, `container: commit`, `commit-block.css` | the Commit's width at a 600 window | none: exact at every window |
+| Button, `--stack` | `@container (width < 35rem)` | 560 | the selection bar, `container: selbar`, `screens/account.css` | the bar is 543 at a 599 window and 532 at 600, its padding changing there, so no number repeats 600 | the stack lasts to a 628 window |
+| Tabs, `--plate` | `@container (width >= 50rem)` | 800 | the Account head, `container: account-head`, `account-head.css` | the head is 810 at a 900 window and 867 at 899 | the 24px padding also reaches windows 832 to 899 |
+| Breadcrumb, `--fit` | `@container (width < 37.5rem)` | 600 | the Case head, `container: case-head`, `case-head.css` | the head is the window's width under 900, so phones fold as before | from 600 to 899 the whole trail shows; it used to fold there |
+| Hero | `@container hero (width >= 47.5rem)` | 760 | the Hero itself, `container: hero`, `hero.css`; the named exception | the Hero is 766 at a 900 window and 867 at 899 | the row also reaches windows 792 to 899 |
+
+**What did not become a container, and why.** Two of the Button's phone modes are set by the holder that measures the window: Add funds folding in the Header (`header.css`), and the 44px tap floor in the page column (`layout.css`) and in a layer's head (`dialog.css`). The rule is named "the holder sets its Button's mode at the point". The Popover menu is a layer, so its sheet keeps `@media (width < 56.25rem)` (Q3).
 
 ## What moved, and from where
 
-Written at steps 3 and 4.
+Step 3 moved the shell, recorded in "The shell" above. Step 4 moves the rest, level by level.
+
+### Level 1, atoms (round 1, `D-290`)
+
+**The count.** 27 atoms: 10 adapt (4 fluid, 5 container, 1 point), 17 do not. 10 + 17 = 27.
+
+| From | To |
+|---|---|
+| `button.css` `@media (max-width: 599px)` `.button--priced` | the same file, `@container (width < 35.5rem)` |
+| `button.css` `@media (max-width: 599px)` `.button--stack` | the same file, `@container (width < 35rem)` |
+| `button.css` `@media (max-width: 599px)` `.button--s-tap` | `layout.css` and `dialog.css`, `@media (width < 37.5rem)`, set by the holder |
+| `button.css` `@media (max-width: 599px)` `.button--fold` | `header.css`, `@media (width < 37.5rem)`, set by the holder |
+| `tabs.css` `@media (min-width: 900px)` | the same file, `@container (width >= 50rem)` |
+| `breadcrumb.css` `@media (max-width: 899px)` | the same file, `@container (width < 37.5rem)` |
+| `hero.css` `@media (min-width: 900px)` on `.hero` | the same file, `@container hero (width >= 47.5rem)` on the new `.hero__row`; Home's markup carries the row |
+| `popover-menu.css` `@media (max-width: 359px)` | removed: below the 360 base nothing is designed, and its place is 128px at both 359 and 360 |
+| `popover-menu.css` `@media (max-width: 899px)` | the same file, `@media (width < 56.25rem)`, a layer |
+
+**The proof.**
+- **360 and 1440.** `snap-screens.js` compared all 120 coloured loads against the record of step 3. The only differences are on Home's `.hero` itself, whose layout moved onto the new `.hero__row`, and the wrapper's place in the tree. Home's every element box, colour and size, compared one by one before and after, is the same at 360 and 1440.
+- **The band that moved, before and after,** in `design/kit/screens/`. Each is predicted by part B, where the screen is WIDER:
+  - `s10-r1-stack-620-before.png` and `-after.png`: My items, the stacked acts at a 620 window;
+  - `s10-r1-crumb-700-*.png`: the case head's whole trail at 700;
+  - `s10-r1-tabs-850-*.png`: the account head's 24px tabs at 850;
+  - `s10-r1-hero-850-*.png`: Home's hero laid as the wide row at 850, which wraps there, left aligned.
+- **Each threshold, checked by narrowing.** Measured at windows 360, 599, 600, 629, 700, 833, 899, 900 and 1440: every container rule fires on its side of the threshold and not on the other.
+
+**Also in this round.**
+- **The space scale moved from px to rem,** identical at 16px: `--space-1` to `--space-7` and the half steps. `--space-hair` (2px) and `--space-thin` (3px) stay in px.
+- **`--hero-title` moved to rem:** `clamp(1.5rem, 4.5vw + .5rem, 1.75rem)`.
 
 ## A. The census: what adapts today, and by what
 

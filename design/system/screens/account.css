@@ -19,7 +19,7 @@
   --selbar-gap: var(--space-2); /* the bar's offset from the window's foot and from the bottom bar, the header strip's 8px; технічне рішення */
 }
 html:has(.selbar) { scroll-padding-bottom: calc(var(--selbar-room, 0px) + var(--size-bar) + var(--space-2) + var(--space-3)); } /* a card focused under the sticky Selection bar is scrolled clear of it: its height (items.js) plus its offset and a gap; stage 07 step 7, D-254, audit N2 */
-.selbar { position: sticky; z-index: 20; bottom: calc(var(--size-bar) + var(--selbar-gap)); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); box-sizing: border-box; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5); border-radius: var(--radius-m); background: var(--bg-layer); box-shadow: var(--depth-shell); transition: box-shadow .2s; }
+.selbar { container: selbar / inline-size; /* the place its stacked acts measure, stage 10 step 4 (D-290) */ position: sticky; z-index: 20; bottom: calc(var(--size-bar) + var(--selbar-gap)); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); box-sizing: border-box; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5); border-radius: var(--radius-m); background: var(--bg-layer); box-shadow: var(--depth-shell); transition: box-shadow .2s; }
 .selbar__sum { display: grid; gap: var(--space-1); min-width: 0; }
 .selbar__n { color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
 .selbar__sum > .fig .fig__v { transition: text-shadow .2s; }

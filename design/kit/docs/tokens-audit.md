@@ -238,6 +238,36 @@ The founder: "да как рекомендуешь делай" (yes, do as you r
 | the shell's point queries (layout.css, rail.css, bottom-bar.css, header.css, account-menu.css, kit.js) | `(min-width: 900px)`, `(max-width: 899px)`, `(max-width: 599px)`, 15 in all | `(width >= 56.25rem)`, `(width < 56.25rem)`, `(width < 37.5rem)` | the registry's number in the query, as `D-288` says it stands; the same width at 16px, and range syntax leaves no gap between 899 and 900 |
 | the Tab hold (kit.js) | an open Dialog's layer only | an open Dialog's layer, or the open drawer | `D-164`: the drawer keeps focus while open, and it did not |
 
+### Stage 10 step 4, round 1: the atoms and the space scale (`D-290`)
+
+The founder: "да" (yes), to the atoms' roll call and its two questions.
+
+| Variable or rule | Was | Becomes | Why |
+|---|---|---|---|
+| `--space-1` | `4px` | `.25rem` | the same at 16px; the space scale follows the reader's font size, decided at step 2 (`D-288`) |
+| `--space-2` | `8px` | `.5rem` | the same at 16px; the space scale follows the reader's font size, decided at step 2 (`D-288`) |
+| `--space-3` | `12px` | `.75rem` | the same at 16px; the space scale follows the reader's font size, decided at step 2 (`D-288`) |
+| `--space-4` | `16px` | `1rem` | the same at 16px; the space scale follows the reader's font size, decided at step 2 (`D-288`) |
+| `--space-5` | `24px` | `1.5rem` | the same at 16px; the space scale follows the reader's font size, decided at step 2 (`D-288`) |
+| `--space-6` | `32px` | `2rem` | the same at 16px; the space scale follows the reader's font size, decided at step 2 (`D-288`) |
+| `--space-7` | `56px` | `3.5rem` | the same at 16px; the space scale follows the reader's font size, decided at step 2 (`D-288`) |
+| `--space-1-5` | `6px` | `.375rem` | the same at 16px; the space scale follows the reader's font size, decided at step 2 (`D-288`) |
+| `--space-1-75` | `7px` | `.4375rem` | the same at 16px; the space scale follows the reader's font size, decided at step 2 (`D-288`) |
+| `--space-2-5` | `10px` | `.625rem` | the same at 16px; the space scale follows the reader's font size, decided at step 2 (`D-288`) |
+| `--space-3-5` | `14px` | `.875rem` | the same at 16px; the space scale follows the reader's font size, decided at step 2 (`D-288`) |
+| `--space-4-25` | `18px` | `1.125rem` | the same at 16px; the space scale follows the reader's font size, decided at step 2 (`D-288`) |
+| `--space-5-5` | `28px` | `1.75rem` | the same at 16px; the space scale follows the reader's font size, decided at step 2 (`D-288`) |
+| `--hero-title` (hero.css) | `clamp(24px, 4.5vw + 8px, 28px)` | `clamp(1.5rem, 4.5vw + .5rem, 1.75rem)` | the same at 16px; the ends and the addend in rem, so zoom reaches it |
+| `.button--priced` (button.css) | `@media (max-width: 599px)` | `@container (width < 35.5rem)`, the Commit declaring `container: commit` | measures its place; exact at every window |
+| `.button--stack` (button.css) | `@media (max-width: 599px)` | `@container (width < 35rem)`, the selection bar declaring `container: selbar` | measures its place; the stack lasts to a 628 window |
+| `.button--s-tap` (button.css) | `@media (max-width: 599px)` | `layout.css` `.shell__main .button--s-tap` and `dialog.css` `.dialog .button--s-tap` under `@media (width < 37.5rem)` | the holder that measures the window sets the mode |
+| `.button--fold` (button.css) | `@media (max-width: 599px)` | `header.css` `.header .button--fold` under `@media (width < 37.5rem)` | the same: the Header is the shell |
+| `--tabs-plate-pad` 24px (tabs.css) | `@media (min-width: 900px)` | `@container (width >= 50rem)`, the Account head declaring the container | measures its place; also reaches windows 832 to 899 |
+| `.crumb--fit` (breadcrumb.css) | `@media (max-width: 899px)` | `@container (width < 37.5rem)`, the Case head declaring the container | measures its place; from 600 to 899 the whole trail shows |
+| `.hero` row (hero.css) | `@media (min-width: 900px)` on `.hero` | `@container hero (width >= 47.5rem)` on `.hero__row`, `.hero` the container | measures itself, the named exception; also reaches windows 792 to 899 |
+| `.popover__code` (popover-menu.css) | `@media (max-width: 359px)` hid it | removed | below the 360 base nothing is designed |
+| `.popover--fit` sheet (popover-menu.css) | `@media (max-width: 899px)` | `@media (width < 56.25rem)` | a layer measures the window (Q3); the registry's number |
+
 ## The pixel proof (step 8)
 
 Carried out on the founder's "го" (go), 30 November 2026, `D-274`. The 44 coloured screens `design/*.html` move from `design/kit/kit.css` onto `design/system/index.css`: the link and the rename map written into their markup in one pass (`.playwright-mcp/s08/apply-rename.js --write --link`, the transform step 6 measured in the browser, `D-269` Q3). With them the product's scripts and the ways to pay move by `git mv` into the system (`D-258`, pick 2): `kit.js`, `stage.js`, `items.js`, `motion.js`, `catalogue.js`, `fair.js`, `pay.js` and `rp.js` to `design/system/js/`, `marks/` to `design/system/marks/`.

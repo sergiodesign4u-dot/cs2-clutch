@@ -29,6 +29,16 @@
   .cp-shot { margin: 0; display: grid; gap: 6px; padding: 10px; border-radius: 10px; background: var(--bg-card); box-shadow: var(--line-edge); }
   .cp-shot img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
   .cp-shot figcaption { font-size: 12px; color: var(--text-meta); }
+
+  /* Behaviour at width (stage 10 step 4): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; } /* as wide as its place and the box's padding, the caption wraps under it */
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+  .cp-wbox { box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Atoms &middot; Figures and words &middot; level 1</span>
@@ -48,6 +58,12 @@
     <tr><td><b>Links</b></td><td><code>a</code></td><td>the brand pink; a link in a sentence stays in the sentence</td></tr>
     <tr><td><b>Size</b></td><td><code>.prose--text</code></td><td>16 instead of 17</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p><b>No query.</b> <code>.prose</code> holds <code>max-width: var(--size-measure)</code>, 68ch: in a place narrower than that it takes the place's width, and in a wider one it stops at 68 characters. The same at every window.</p>
+    <p><b>Why this way:</b> the measure keeps a line readable at any width, so no threshold is needed; the registry counts it among the five that measure their place (<a href="responsive.html#census">Responsive, Census and audit</a>, Part C).</p>
+<div class="cp-wpair"><figure class="cp-wfig" style="--w:320px"><div class="cp-wbox"><div class="cp-wplace"><div class="prose"><h2>What the odds mean</h2><p>Every case shows its chances before you spend. They are published, and <a href="#width">checked in your own browser</a>.</p><h3>How a round is made</h3><p>A server seed, your client seed and a counter go into one hash. The same three values give the same drop every time.</p></div></div></div><figcaption>A 320px place, the column: <b data-wprobe=".prose|width"></b></figcaption></figure><figure class="cp-wfig" style="--w:900px"><div class="cp-wbox"><div class="cp-wplace"><div class="prose"><h2>What the odds mean</h2><p>Every case shows its chances before you spend. They are published, and <a href="#width">checked in your own browser</a>.</p><h3>How a round is made</h3><p>A server seed, your client seed and a counter go into one hash. The same three values give the same drop every time.</p></div></div></div><figcaption>A 900px place, the column: <b data-wprobe=".prose|width"></b></figcaption></figure></div>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">
@@ -94,6 +110,13 @@
 </section>
 <script>
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.getBoundingClientRect(), v = b.querySelector('.fig__v') || b, c = getComputedStyle(v), t = b.nextElementSibling; if (t) t.textContent = (b.dataset.dim === 'font' ? Math.round(parseFloat(c.fontSize)) + 'px value, ' : '') + Math.round(r.width) + ' x ' + Math.round(r.height); });
+</script>
+<script>
+/* Behaviour at width: each caption reads the property its rule changes from the computed style, once the fonts are in, so the pair proves itself */
+document.fonts.ready.then(function () { document.querySelectorAll('[data-wprobe]').forEach(function (o) {
+  var p = o.getAttribute('data-wprobe').split('|'), el = o.closest('.cp-wfig').querySelector(p[0]), r = el.getBoundingClientRect();
+  o.textContent = p[1] === 'size' ? Math.round(r.width) + ' x ' + Math.round(r.height) : p[1] + ': ' + getComputedStyle(el).getPropertyValue(p[1]);
+}); });
 </script>
 <script src="_tokens.js"></script>
 <script>

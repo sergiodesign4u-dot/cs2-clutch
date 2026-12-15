@@ -106,3 +106,6 @@
 .dialog__layer:has(> .dialog--drawer) { justify-content: flex-end; align-items: stretch; padding: 0; overflow: hidden; }
 .dialog.dialog--drawer { display: flex; flex-direction: column; max-width: var(--dialog-w-drawer); height: 100%; min-height: 0; margin: 0; border-radius: 0; }
 @media (max-width: 599px) { .dialog__layer > .dialog--drawer { max-width: none; min-height: 0; } }
+/* a small button at the 44px floor on a phone, in a layer (the filter drawer's head, D-246): the layer measures the window (D-287, Q3), so the
+   Dialog sets its Button's mode here, moved from button.css at stage 10 step 4 (D-290); layout.css does the same for the page column */
+@media (width < 37.5rem) { .dialog .button--s-tap { min-height: var(--size-tap); } }

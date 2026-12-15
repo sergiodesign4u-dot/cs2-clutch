@@ -60,6 +60,13 @@
     <tr><td><b>Note</b></td><td><code>.popover__note</code></td><td>the line under the list that says what is missing: "Only English is available for now." (G10, D-42)</td></tr>
     <tr><td><b>Sheet</b></td><td><code>.popover__scrim</code>, the panel's <code>::before</code></td><td>under 900px, <code>--fit</code> rises from the bottom with a handle over a dimmed page</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p><b>Under a 900 window</b>, <code>@media (width &lt; 56.25rem)</code>, the <code>--fit</code> list rises from the bottom as a sheet with a handle, the page and the drawer dimmed by its own scrim. It keeps a window query because it is a layer: it is drawn over the page, and a layer measures the window (D-287, Q3). The holder is the Popover itself; no place it stands in can answer for it.</p>
+    <p><b>In a cell under 60px</b>, <code>@container (max-width: 59px)</code>, <code>--fit</code> is the flag alone on a square tile and its list opens beside it (D-232): the closed rail's cell is that container, and Variants and sizes shows it in a 44px cell.</p>
+    <p><b>Removed at D-290:</b> the rule that hid the language code under a 360 window. Below the 360 base nothing is designed, and the control's place is 128px at 359 and at 360, so no threshold could hold it.</p>
+    <p><b>Why this way:</b> a layer answers the window, a part of the rail answers its cell, and nothing is drawn for a width the product does not design.</p>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">
@@ -91,7 +98,7 @@
         <td class="kt-note">the closed rail, a 44px cell</td></tr>
     </tbody>
   </table></div></div>
-  <p class="kt-note">Under 900px the <code>--fit</code> list rises from the bottom as a sheet, with a handle and a dimmed page, as the Account menu does on a phone; under 360px the codes fold away and the names stay.</p>
+  <p class="kt-note">Under 900px the <code>--fit</code> list rises from the bottom as a sheet, with a handle and a dimmed page, as the Account menu does on a phone.</p>
 </section>
 
 <section class="kt-sec" id="when">

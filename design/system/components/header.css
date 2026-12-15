@@ -90,3 +90,10 @@
   .header__fig:last-child::before { top: calc(-1 * var(--space-hair) / 2); }
 }
 @media (prefers-reduced-motion: reduce) { .header__fall > i { animation: none; } .header__menu { transition: none; } }
+/* Add funds folds to a square of its height under 600, its words kept for a screen reader (D-232). The Header sets its Button's mode: the
+   header is the shell and measures the window, so the rule moved here from button.css at stage 10 step 4 (D-290) */
+@media (width < 37.5rem) {
+  .header .button--fold { width: var(--size-button-s); padding: 0; }
+  .header .button--fold.button--m { width: var(--size-button-m); } .header .button--fold.button--l { width: var(--size-button-l); }
+  .header .button--fold .button__label { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

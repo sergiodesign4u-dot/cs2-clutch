@@ -31,6 +31,17 @@
   .cp-shot img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
   .cp-shot figcaption { font-size: 12px; color: var(--text-meta); }
   .cp-plate-ground { background: var(--bg-page); padding: 18px 0 0; }
+
+  /* Behaviour at width (stage 10 step 4): the live pair. Each place has a fixed width and declares the container its real placer declares, so the
+     component's own rule fires in one place and not in the other at any window; the box round it scrolls where the window is narrower */
+  .cp-wpair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+  .cp-wfig { margin: 0; display: grid; gap: 8px; width: calc(var(--w) + 28px); min-width: 0; max-width: 100%; } /* as wide as its place and the box's padding, the caption wraps under it */
+  .cp-wfig figcaption { font-size: 12px; color: var(--text-meta); }
+  .cp-wfig figcaption code { font-size: inherit; }
+  .cp-wfig figcaption b { color: var(--text-hi); }
+  .cp-wbox { box-sizing: border-box; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: 10px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); }
+  .cp-wplace { display: grid; width: var(--w); }
+  .cp-wplace--head { container: account-head / inline-size; } /* as account-head.css declares it on .account-head */
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Atoms &middot; Acts &middot; level 1</span>
@@ -52,6 +63,12 @@
     <tr><td><b>Count</b></td><td><code>.tabs__n</code> on a Badge</td><td>the floor of the badge's width (<code>--size-badge</code>) so a one digit count does not squeeze</td></tr>
     <tr><td><b>Plate</b></td><td><code>.tabs--plate</code></td><td>the bar under the account's band: its ground, its edge, its rounded foot and the pink glow from the current tab's foot</td></tr>
   </tbody></table></div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p><b>In a place from 50rem (800px)</b> the plate's sides grow from 16px (<code>--space-4</code>) to 24px (<code>--space-5</code>); under 50rem they stay 16px. Its place is the <a href="account-head.html">Account head</a>, which declares <code>container: account-head</code> (<code>account-head.css</code>). The head is 810px at a 900 window and 867px at 899, so 24px holds every window from 900, as before, and now also reaches windows 832 to 899. The plain row has no threshold: it scrolls sideways rather than wrapping.</p>
+    <p><b>Why this way:</b> the plate closes the band above it, so its sides answer that band's width, not the window's; 800 keeps every window from 900 as it was (D-290).</p>
+<div class="cp-wpair"><figure class="cp-wfig" style="--w:560px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--head"><nav class="tabs tabs--plate" aria-label="Account, a 560px place"><span class="tabs__t" aria-current="page"><i class="icon icon--box" aria-hidden="true"></i>My items</span><a class="tabs__t" href="#width"><i class="icon icon--history" aria-hidden="true"></i>History</a><a class="tabs__t" href="#width"><i class="icon icon--user" aria-hidden="true"></i>Profile</a><a class="tabs__t" href="#width"><i class="icon icon--settings" aria-hidden="true"></i>Settings</a></nav></div></div><figcaption>A 560px place, <code>container: account-head</code>: <b data-wprobe=".tabs--plate|padding-left"></b></figcaption></figure><figure class="cp-wfig" style="--w:840px"><div class="cp-wbox"><div class="cp-wplace cp-wplace--head"><nav class="tabs tabs--plate" aria-label="Account, a 840px place"><span class="tabs__t" aria-current="page"><i class="icon icon--box" aria-hidden="true"></i>My items</span><a class="tabs__t" href="#width"><i class="icon icon--history" aria-hidden="true"></i>History</a><a class="tabs__t" href="#width"><i class="icon icon--user" aria-hidden="true"></i>Profile</a><a class="tabs__t" href="#width"><i class="icon icon--settings" aria-hidden="true"></i>Settings</a></nav></div></div><figcaption>An 840px place, <code>container: account-head</code>: <b data-wprobe=".tabs--plate|padding-left"></b></figcaption></figure></div>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">
@@ -134,6 +151,13 @@ window.KIT_SHOTS = [
   { id: 'plate-link', sel: '#s-plate-link', states: ['hover', 'focus'] }
 ];
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.getBoundingClientRect(); b.closest('.cell').querySelector('.cp-dim').textContent = Math.round(r.width) + ' x ' + Math.round(r.height); });
+</script>
+<script>
+/* Behaviour at width: each caption reads the property its rule changes from the computed style, once the fonts are in, so the pair proves itself */
+document.fonts.ready.then(function () { document.querySelectorAll('[data-wprobe]').forEach(function (o) {
+  var p = o.getAttribute('data-wprobe').split('|'), el = o.closest('.cp-wfig').querySelector(p[0]), r = el.getBoundingClientRect();
+  o.textContent = p[1] === 'size' ? Math.round(r.width) + ' x ' + Math.round(r.height) : p[1] + ': ' + getComputedStyle(el).getPropertyValue(p[1]);
+}); });
 </script>
 <script src="_tokens.js"></script>
 <script>
