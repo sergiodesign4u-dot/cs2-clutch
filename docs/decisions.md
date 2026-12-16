@@ -8625,3 +8625,38 @@ The atoms keep their places for their own reason: a component measures its neare
 - The frames staying in the components.
 - Leaving How this case works at the 900 point for step 6.
 - 60.5rem for How this case works: it measured the block, but the query reads the column, 102px wider there.
+## D-293. Stage 10 step 4, round 4: the pattern and the screens' own blocks; step 4 closed, the rule for stage 12 written
+
+**Date:** 2026-12-16. **Stage:** 10, step 4, round 4 of 4, and the close of step 4. **Founder:** "да" (yes) to the round's roll call and its four questions; then "давай все важное зафиксируем" (let us record everything important), taken as the go to record and commit the round.
+
+**The count.** The pattern: N = 1, the Page head adapts, K = 0. The screen files: 25 queries in 6 files, 18 `@media` and 7 `@container` in px; after the round, no `@media` in a screen file and no px threshold in one.
+
+**The four answers.**
+1. **The Page head's band is the shell's.** Its margins and its 8px under the live drops from a 900 window moved to `layout.css`, `@media (width >= 56.25rem)`, into the Event banner's own rules. Measured on the column it would stand as a band at windows 862 to 899 beside a banner that still bleeds. `patterns/page-head.css` holds no query.
+2. **The screens' own blocks measure `page`** at the registry's numbers, in their own files (D-259): 35.5rem, 45.5rem (the column at a 760 window, exact), 51.875rem, 70rem.
+3. **Two shell facts became shell tokens.** `--shell-sticky-bottom`, new, beside `--shell-sticky-top`: the bar's height under 900, 0 from 900, read by the Selection bar's foot. The catalogue's scroll margin reads `--shell-sticky-top` instead of naming the header.
+4. **The filter drawer's sides follow its layer.** The drawer is the whole window under 600 and 420px from 600, so no container width tells the two apart. The Dialog sets `--dialog-drawer-pad`, 20px and 16px under 600; the drawer's head, body and foot read it.
+
+**The rule for stage 12.** `architecture.md`, "Contribution to the system", item 6, with its row on `architecture.html`: a width rule goes into a token, a component's file through `@container`, a pattern's file, or through `@media` into the shell's and the layers' files; in a screen's file `@media` is forbidden; a new point is the founder's decision with an audit row. `design/system/CLAUDE.md` carries it as rule 8 and stays at ten lines: "two jobs are two roles" joined rule 1.
+
+**Proof.**
+- **All 120 coloured loads at 360 and 1440** match the committed record.
+- **Rules compared at 18 windows:** at 862 to 899 Provably fair's head, check and algorithm, My items' Steam state head, the catalogue's scroll margin (8px more air) and Responsible play's panel, now centred; at 1190 to 1199 the Steam state head. Nothing else. The drawer's sides match at 360, 599, 600 and 1440.
+- **Every stand page** compared before and after: no difference.
+- **Pairs:** `design/kit/screens/s10-r4-*`.
+
+**Corrected in passing.**
+- `inventory.md`: How this case works and Proof fields still read "table C; round 3" in the line of the seven; now "done at round 3".
+- `responsive.md`, the Mode row's row of round 3: under 900 its 28px comes from its own later `mode-row` rule, not from a Home screen rule as written; withdrawn on verification.
+
+**Rejected.** The Page head's band on `page`; containers for the drawer's sides; `--size-header` named in a screen file; leaving `@media` in the screen files.
+
+**Where stage 10 stands.** Steps 1 to 4 are done. Next is step 5, new behaviour: the audit found none, so it runs in its short form. Then step 6, the critique on two instruments with the width sweep, then the stage's close.
+
+**Open, for the founder.**
+1. **Step 5 in its short form.** Recommended: one line in `responsive.md`, "the product needs no new behaviour at width", with what was weighed (History's proof beside its list, refused at D-287 Q1) and its section on `responsive.html`.
+2. **The roadmap panel narrows the column by 318px on the coloured screens,** so with it open the wide forms arrive later than the window points (830 forms from 1148, 1030 from 1348, 1120 from 1438). Recommended: keep it, it is the stand's, and the product answers with the panel closed; named at D-292.
+3. **The Case head's name is fluid on the window (`clamp(30px, 4vw, 46px)`), not on its place.** Harmless in the product; on the stand a narrow box shows the name at 46px. Recommended: weigh `cqi` at step 6.
+4. **`kit.html` scrolls sideways at 360 (469px),** older than this stage. Recommended: fix at step 6.
+5. **Firefox is not installed,** so the claim that a size container traps no fixed child is checked in Chromium and WebKit only. Recommended: check it at step 6 if a Firefox build is to hand, or keep it named.
+6. **`ov.png`,** untracked in the root since 24 November. Recommended: the founder says whether it goes to `_archive/` or away.

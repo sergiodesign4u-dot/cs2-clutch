@@ -18,7 +18,7 @@
 .shelf-head__h-1 { font-size: var(--size-xl); letter-spacing: var(--tracking-score); line-height: 1.02; }
 .shelf-head__h-2 { font-size: var(--size-title); line-height: 1.15; text-wrap: balance; }
 .shelf-head__art { position: absolute; z-index: -1; top: 50%; right: var(--space-4); width: var(--shelf-head-art); height: var(--shelf-head-art); margin-top: calc(var(--shelf-head-art) / -2); background: var(--art-mode-cases) center / contain no-repeat; filter: var(--depth-mode-art); animation: mode-card-float var(--motion-mode-float) ease-in-out infinite; pointer-events: none; }
-@media (max-width: 599px) {
+@container page (width < 35.5rem) {
   .shelf-head { min-height: 0; gap: var(--space-3); padding: var(--space-4) calc(var(--shelf-head-art-s) - var(--space-2)) var(--space-4) var(--space-4); }
   .shelf-head__h { gap: var(--space-1-5); }
   .shelf-head__h-1 { font-size: var(--size-head-l); }
@@ -33,8 +33,8 @@
 .shell__main > .catbar ~ .shelf-sec--daily { margin-top: var(--space-5); }
 .shell__main > .shelf-state:not([hidden]) ~ .shelf-sec { margin-top: var(--space-6); }
 .shell__main > .shelf-about { margin-top: calc(2 * var(--space-6)); }
-@media (min-width: 900px) {
-  .shelf-sec, .shelf-state { scroll-margin-top: calc(var(--size-header) + var(--size-tap) + 2 * var(--space-3) + var(--space-5)); }
+@container page (width >= 51.875rem) {
+  .shelf-sec, .shelf-state { scroll-margin-top: calc(var(--shell-sticky-top) + var(--size-tap) + 2 * var(--space-3) + var(--space-5)); }
   /* the head stands as a band by the Page head pattern, patterns/page-head.css (D-281) */
 }
 
@@ -49,21 +49,17 @@
 .filter-drawer {
   --filter-drawer-w: 420px; /* wireframes/_wf.css .wf-drawer drew 360px; two steppers with a 44px press each side want 420; технічне рішення */
 }
-.filter-drawer__head { display: flex; flex: none; align-items: center; gap: var(--space-3); padding: var(--space-3-5) var(--space-4) var(--space-3-5) var(--space-5); border-bottom: var(--size-hairline) solid var(--line-soft); }
+.filter-drawer__head { display: flex; flex: none; align-items: center; gap: var(--space-3); padding: var(--space-3-5) var(--space-4) var(--space-3-5) var(--dialog-drawer-pad); border-bottom: var(--size-hairline) solid var(--line-soft); }
 .filter-drawer__h { flex: 1; min-width: 0; margin: 0; color: var(--text-hi); font-size: var(--size-title); font-weight: 900; line-height: 1.1; text-transform: uppercase; }
 .filter-drawer__head > .dialog__close { position: relative; top: auto; right: auto; }
-.filter-drawer__body { display: grid; flex: 1 1 auto; align-content: start; gap: var(--space-5); min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-5); }
+.filter-drawer__body { display: grid; flex: 1 1 auto; align-content: start; gap: var(--space-5); min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--dialog-drawer-pad); }
 .filter-drawer__set { display: grid; gap: var(--space-2); min-width: 0; margin: 0; padding: 0; border: 0; }
 .filter-drawer__steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 .filter-drawer .check { align-items: center; min-height: var(--size-tap); }
 .filter-drawer .popover--select .popover__panel { top: auto; bottom: calc(100% + var(--space-1-5)); } /* the two lists stand at the drawer's foot, so they open upward */
-.filter-drawer__foot { flex: none; padding: var(--space-3) var(--space-5) var(--space-4); border-top: var(--size-hairline) solid var(--line-soft); }
+.filter-drawer__foot { flex: none; padding: var(--space-3) var(--dialog-drawer-pad) var(--space-4); border-top: var(--size-hairline) solid var(--line-soft); }
 .filter-drawer__foot > .button { width: 100%; }
-@media (max-width: 599px) {
-  .filter-drawer__head { padding-left: var(--space-4); }
-  .filter-drawer__body { padding: var(--space-4); }
-  .filter-drawer__foot { padding-inline: var(--space-4); }
-}
+/* the drawer's sides follow its layer: 20px, 16px when it is the whole window under 600; the Dialog sets --dialog-drawer-pad at its point (D-293) */
 
 /* NUMBER STEPPER, inside the drawer alone: a figure that can be typed, a step either side of it */
 .stepper { display: grid; grid-template-columns: var(--size-tap) minmax(0, 1fr) var(--size-tap); border-radius: var(--radius-button); background: var(--bg-tile); box-shadow: var(--line-edge); }

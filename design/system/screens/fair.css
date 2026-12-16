@@ -21,8 +21,8 @@
 .fair-scope__k--then { margin-top: var(--space-2); }
 .fair-scope p { margin: 0; color: var(--text-on-plate); font-size: var(--size-text); font-weight: 700; line-height: 1.4; }
 .fair-scope ul { display: grid; gap: var(--space-1-5); margin: 0; padding-left: var(--space-4); color: var(--text-lead-on-plate); font-size: var(--size-label); line-height: 1.4; }
-@media (max-width: 899px) { .fair-head__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); } }
-@media (max-width: 599px) {
+@container page (width < 51.875rem) { .fair-head__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); } }
+@container page (width < 35.5rem) {
   .fair-head { gap: var(--space-4); padding: var(--space-4) var(--space-4) var(--space-5); }
   .fair-head__h { font-size: var(--size-head-l); }
   .fair-head__acts > .button { flex: 1 1 auto; }
@@ -46,8 +46,8 @@
 .fair-miss { display: grid; gap: var(--space-2); min-width: 0; box-sizing: border-box; padding: var(--space-4) var(--space-5); border-radius: var(--radius-m); background: var(--bg-card); box-shadow: var(--line-edge); }
 .fair-miss__h { margin: 0; color: var(--text-hi); font-size: var(--size-text); font-weight: 900; line-height: 1.3; }
 .fair-miss > p { margin: 0; color: var(--text-body); font-size: var(--size-label); line-height: 1.5; }
-@media (max-width: 899px) { .fair-check { grid-template: "made" auto "check" auto "miss" auto / minmax(0, 1fr); } }
-@media (max-width: 599px) { .fair-miss { padding: var(--space-4); } }
+@container page (width < 51.875rem) { .fair-check { grid-template: "made" auto "check" auto "miss" auto / minmax(0, 1fr); } }
+@container page (width < 35.5rem) { .fair-miss { padding: var(--space-4); } }
 
 /* THE ALGORITHM, PUBLISHED IN FULL: on the prose plate of How this case works, its version on a status Badge beside the head; the computation
    and its version history beside the worked example, one column under 900px. A seed, a hash or a ticket in the hash well's dark chip */
@@ -61,8 +61,8 @@
 .fair-algo__body b { color: var(--text-hi); }
 .fair-algo code { padding: 0 var(--space-1-5); border-radius: var(--radius-xs); background: var(--bg-hash-well); box-shadow: var(--line-edge-lit); color: var(--text-hi); font-family: var(--font-mono); font-size: var(--size-label); overflow-wrap: anywhere; }
 .fair-algo__go { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); }
-@media (max-width: 899px) { .fair-algo__body { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 599px) { .fair-algo { padding: var(--space-5) var(--space-4); } }
+@container page (width < 51.875rem) { .fair-algo__body { grid-template-columns: minmax(0, 1fr); } }
+@container page (width < 35.5rem) { .fair-algo { padding: var(--space-5) var(--space-4); } }
 
 /* QUESTIONS: the kit's Disclosure, one open at a time by their shared name */
 .fair-q__list { display: grid; gap: var(--space-2-5); }

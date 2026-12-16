@@ -55,6 +55,11 @@
     <div class="ph-shot ph-phone kf" id="ph-phone" data-src="../fair.html" data-w="360" data-h="560" data-title="Provably fair at 360"></div>
     <div class="kt-panel"><h3>Under 900px the pattern does nothing</h3><p>The head takes the column's own edges, <span data-m="pleft">16px</span> from the screen's left here, measured, and stays in the column's flow under the live drops. Nothing else changes: the band is a desktop placing, as the Event banner's is. The Case head's edge to edge run on a phone is not this pattern's: it stays in <code>layout.css</code> with the banner's (<a class="link" href="shell.html">Shell</a>).</p></div>
   </div>
+  <div class="kt-panel" id="width">
+    <h3>Behaviour at width</h3>
+    <p>The pattern holds no query of its own. From a 900 window the head stands as a band: 8px in from the column's left and 12px from its right, and 8px under the live drops when it is first, as the <a href="event-banner.html">Event banner</a> stands. That rule is in <code>layout.css</code>, <code>@media (width &gt;= 56.25rem)</code>, in the banner's own rules: <code>.shell__main &gt; :is(.banner, .commit, .page-head)</code>.</p>
+    <p><b>Why this way:</b> the band is the shell's relation to the column's edge and to the ticker, not a look of the head. It must switch with the bleed at the window's 900: measured on the column, a head would stand as a band at windows 862 to 899 beside a banner that still runs edge to edge (D-293). What each head does inside, its own columns and type, belongs to the head that wears the pattern: the Account head, the Case head, and the screens' own heads on <code>page</code>.</p>
+  </div>
 </section>
 
 <section class="kt-sec" id="variants">

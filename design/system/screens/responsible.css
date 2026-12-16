@@ -13,11 +13,11 @@
 .rp-head__h > .icon { flex: none; font-size: .8em; } /* the menu tile's shield at the title's cap height */
 .rp-head > .limits__say { max-width: var(--size-measure); color: var(--text-on-plate); font-size: var(--size-text); } /* the Limits panel's status line, said under the H1 as the grey says it, white on the blue */
 .rp-head > .limits__say .link { color: var(--text-on-plate); text-decoration: underline; } /* Sign in on the blue: the pink would not hold 4.5:1 there */
-@media (max-width: 599px) {
+@container page (width < 35.5rem) {
   .rp-head { padding: var(--space-4) var(--space-4) var(--space-5); }
   .rp-head__h { font-size: var(--size-head-l); }
 }
-@media (min-width: 900px) {
+@container page (width >= 51.875rem) {
   /* the head stands as a band by the Page head pattern, patterns/page-head.css (D-281) */
   .shell__main > .rp-head + .limits { margin-inline: auto; } /* the panel in the middle of the column, the founder at D-249: "I would centre the blocks"; the head's words stay at the band's left, D-250 */
 }

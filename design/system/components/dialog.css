@@ -104,8 +104,8 @@
 /* the drawer: the Dialog at the right edge, the whole window on a phone (the catalogue's filters, D-246); what it holds, its head, its body
    that scrolls and its foot, is the catalogue's own (.filter-drawer, kit.css part 4.4, design/system/screens/catalogue.css at step 6) */
 .dialog__layer:has(> .dialog--drawer) { justify-content: flex-end; align-items: stretch; padding: 0; overflow: hidden; }
-.dialog.dialog--drawer { display: flex; flex-direction: column; max-width: var(--dialog-w-drawer); height: 100%; min-height: 0; margin: 0; border-radius: 0; }
-@media (width < 37.5rem) { .dialog__layer > .dialog--drawer { max-width: none; min-height: 0; } }
+.dialog.dialog--drawer { --dialog-drawer-pad: var(--space-5); /* the sides of what the drawer holds, read by the catalogue's .filter-drawer (D-293) */ display: flex; flex-direction: column; max-width: var(--dialog-w-drawer); height: 100%; min-height: 0; margin: 0; border-radius: 0; }
+@media (width < 37.5rem) { .dialog__layer > .dialog--drawer { --dialog-drawer-pad: var(--space-4); max-width: none; min-height: 0; } }
 /* a small button at the 44px floor on a phone, in a layer (the filter drawer's head, D-246): the layer measures the window (D-287, Q3), so the
    Dialog sets its Button's mode here, moved from button.css at stage 10 step 4 (D-290); layout.css does the same for the page column */
 @media (width < 37.5rem) { .dialog .button--s-tap { min-height: var(--size-tap); } }

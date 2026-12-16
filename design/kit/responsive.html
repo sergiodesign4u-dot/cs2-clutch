@@ -314,13 +314,25 @@
   <p><b>The shell frame moved (D-292):</b> under a 900 window the Case head's square, flat corner and the Commit's automatic width with 16px margins now live in <code>layout.css</code>, beside the bleed they follow. They are the shell's relation to the column edge, not the components'. The same holds for the Footer and the Ticker, which stand on the window under 900 and keep their <code>@media</code> in rem; the Dialog, a layer over the page, does too.</p>
   <p><b>Bands that moved:</b> Case stage, Commit, Case head and Payment panel take the wide form at windows 862 to 899; How this case works stands in one column at windows 862 to about 1140; the Case head's wide padding arrives at windows 1190 to 1199; in the deposit dialog the Payment panel keeps its phone form to a window of about 650, because the dialog is its page. Everything else moved nowhere. At 360 and at 1440 nothing moved on any screen (proved on 120 loads).</p>
   <p><b>On the stand:</b> the stand column is 1096px at a 1440 window, under 70rem, so the Case head on its own page and on <a href="overview.html">overview.html</a> shows the padding of a column under 1120, 24px at the left; the 1200px place on its page shows the wide one. Thirteen of these pages carry live pairs; Case stage (the reveal runs on script), Ticker, Footer, Dialog and Sign-in block are text, with the reason on each page.</p>
-  <h3>Patterns</h3>
-  <p>Round 4.</p>
+  <h3>Level 4, the pattern and the screens' own blocks: round 4</h3>
+  <p><b>The pattern:</b> N = 1, the Page head adapts; its band is the shell's (<code>layout.css</code>, <code>@media (width &gt;= 56.25rem)</code>, beside the Event banner's frame), see <a href="#patterns">Pattern behaviour</a>.</p>
+  <p><b>The screens' own blocks</b> stay in their files (D-259) and measure the column <code>page</code> at the registry's numbers; no screen file holds <code>@media</code> any more.</p>
+  <div class="kt-tbl"><table style="min-width:720px"><thead><tr><th>Block</th><th>Way, threshold</th><th>Band that moved</th></tr></thead><tbody>
+    <tr><td>Selection bar (My items)</td><td><code>page</code> &lt; 35.5rem; its foot <code>--shell-sticky-bottom</code>, the shell's</td><td>none</td></tr>
+    <tr><td>Steam state in the inventory's head</td><td><code>page</code> 51.875rem, 70rem, as the Section head</td><td>862 to 899, 1190 to 1199</td></tr>
+    <tr><td>Before you open, Published against observed</td><td><code>page</code> &lt; 45.5rem (the column at 760, exact), &lt; 35.5rem</td><td>none</td></tr>
+    <tr><td>The shelf head; a section's stop under the sticky bar</td><td><code>page</code> &lt; 35.5rem; from 51.875rem reading <code>--shell-sticky-top</code></td><td>862 to 899: 8px more air</td></tr>
+    <tr><td>The filter drawer's sides</td><td><code>--dialog-drawer-pad</code>, set by the Dialog at 37.5rem</td><td>none</td></tr>
+    <tr><td>Provably fair's head, check and algorithm</td><td><code>page</code> 51.875rem, 35.5rem</td><td>862 to 899</td></tr>
+    <tr><td>Responsible play's head, its panel centred</td><td><code>page</code> 35.5rem, 51.875rem</td><td>862 to 899</td></tr>
+    <tr><td>Involves, FAQ, About (Home)</td><td>their own containers, in rem</td><td>none</td></tr>
+  </tbody></table></div>
+  <p><b>The rule for stage 12:</b> adaptation lives in a token, a component, a pattern or the shell; <code>@media</code> in a screen file is forbidden. Written in <a href="architecture.html#width-rule">Contribution to the system</a> and in <code>design/system/CLAUDE.md</code>.</p>
 </section>
 
 <section class="kt-sec" id="patterns">
   <h2>Pattern behaviour</h2>
-  <p>Filled at step 4.</p>
+  <p>One pattern, the <a href="page-head.html#width">Page head</a>. Under a 900 window it does nothing: the head takes the column's edges and the heads that wear it adapt by their own rules. From 900 it stands as a band, 8px and 12px in from the column's edges and 8px under the live drops when it is first, as the Event banner stands. That rule is the shell's, in <code>layout.css</code>, because it must switch with the bleed at the window's point, not at the column's 830 (D-293).</p>
 </section>
 
 <section class="kt-sec" id="new">

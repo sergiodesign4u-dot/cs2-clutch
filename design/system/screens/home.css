@@ -39,19 +39,19 @@
 .involves__pin--1 { left: var(--space-4); top: var(--space-4-25); }
 .involves__pin--2 { right: var(--space-4); top: var(--space-4-25); }
 .involves__pin--3 { left: var(--space-4); bottom: var(--space-4-25); }
-@container involves (max-width: 1000px) {
+@container involves (width <= 62.5rem) {
   .involves__in { --involves-stage-h: 340px; column-gap: var(--space-5); }
   .involves__p { font-size: var(--size-text); }
 }
-@container involves (min-width: 721px) and (max-width: 1000px) {
+@container involves (width >= 45.0625rem) and (width <= 62.5rem) {
   .involves__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .involves__pin--2 { left: var(--space-4); right: auto; top: 54px; }
 }
-@container involves (max-width: 720px) {
+@container involves (width <= 45rem) {
   .involves__in { --involves-stage-h: 300px; --involves-art: min(96%, 380px); grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "h" "t" "s"; row-gap: calc(var(--space-5) - var(--space-hair)); }
   .involves__p { margin-top: 0; }
 }
-@container involves (max-width: 560px) {
+@container involves (width <= 35rem) {
   .involves__in { --involves-pad: var(--space-4-25); --involves-stage-h: 0px; --involves-art: min(100%, 380px); }
   .involves__p { font-size: var(--size-text); }
   .involves__stage { display: flex; flex-direction: column; padding-bottom: var(--space-3-5); }
@@ -68,13 +68,13 @@
 .faq__lead p { margin: 0; max-width: 40ch; color: var(--text-body); font-size: var(--size-text); line-height: 1.55; }
 .faq__lead .button { margin-top: calc(var(--space-4) + var(--space-1)); }
 .faq__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2-5); }
-@container faq (max-width: 900px) {
+@container faq (width <= 56.25rem) {
   .faq__in { grid-template-columns: minmax(0, 1fr); gap: calc(var(--space-4) + var(--space-1)); }
   .faq__lead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3-5) var(--space-5); }
   .faq__lead p { max-width: 60ch; }
   .faq__lead .button { margin-top: 0; }
 }
-@container faq (max-width: 600px) { .faq__lead p { font-size: var(--size-s); } }
+@container faq (width <= 37.5rem) { .faq__lead p { font-size: var(--size-s); } }
 
 /* ABOUT CLUTCH, Home: a lead, then four short parts under H3s in two columns, parted by hairlines; one column under 600px of its own width.
    Carried from v4 faq-home.css (.ab). Contains Section head, Icon. */
@@ -85,7 +85,7 @@
 .about__h { display: flex; align-items: center; gap: var(--space-2-5); margin: 0; font-size: var(--size-m); font-weight: 900; line-height: 1.25; }
 .about__h > .icon { font-size: calc(var(--space-4) + var(--space-1)); color: var(--text-link); }
 .about__i p { margin: var(--space-2) 0 0; max-width: 60ch; color: var(--text-body); font-size: var(--size-s); line-height: 1.6; }
-@container about (max-width: 600px) {
+@container about (width <= 37.5rem) {
   .about__lead { font-size: var(--size-s); }
   .about__grid { grid-template-columns: minmax(0, 1fr); }
   .about__i { padding: var(--space-4) 0; }

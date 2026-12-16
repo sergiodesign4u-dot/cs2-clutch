@@ -163,7 +163,7 @@ Written at step 4, level by level (`D-290` onwards). A container threshold is th
 | Proof fields, Proof block | `@container page (width < 35.5rem)` | 568 | the column | none |
 | Verify form, Limits panel | `@container page`, under and from 35.5rem | 568 | the column | none |
 | Payment panel | `@container page`, under 35.5, from 35.5, from 51.875 | 568, 830 | the column, or the deposit dialog that holds it | 862 to 899; in the deposit dialog the phone form lasts to a window near 650 |
-| Mode row | `@container page (width >= 51.875rem)` for its top padding; its own `mode-row` thresholds in rem | 830; as before | the column; itself | none: under 900 a rule of the Home screen sets the padding, and it moves out at the end of step 4 |
+| Mode row | `@container page (width >= 51.875rem)` for its top padding; its own `mode-row` thresholds in rem | 830; as before | the column; itself | none: at windows 862 to 899 the row is 624 to 991px wide, and its own later rule, `mode-row` 39 to 61.9375rem, sets 28px over it; withdrawn on verification at round 4: no screen rule was involved |
 | Case grid | `@container case-grid`, 30, 40, 45rem | 480, 640, 720 | itself; the counts stay the founder's, five on Home (`D-198`), four on the shelf (`D-246`) | none |
 | Sign-in block | `@container dialog (width <= 47.5rem)` | 760 | the Dialog | none |
 | Footer | `@media` 37.5 and 56.25rem for its frame; `@container footer` and `footer-brand` in rem | 600, 900; as before | the window; itself | none |
@@ -174,6 +174,27 @@ Written at step 4, level by level (`D-290` onwards). A container threshold is th
 **How this case works takes its own number, not a window point (D-292).** At the old 900 point its text column was 190 to 390px beside the ruler, and the longest title, How a round is fixed before you click on Provably fair, broke over three to seven lines, a word to a line. Measured window by window, the title holds two lines from a 968px block, which is a 1070px page column on all twelve screens that hold it, so the block stays in one column under 66.875rem; swept from 860 to 1440 in steps of 10 on all twelve, it never shows more than two lines in two columns. A window from 862 to about 1140 now shows the ruler under the text; with the stand's panel open, to about 1388.
 
 **The frame against the column's edge is the shell's (Q2).** Under 900 the Case head runs edge to edge with a square, flat corner, and the Commit block takes the column's width less 16px a side. Both follow the bleed `layout.css` sets, so both moved there, beside it, as the banner's frame did in round 2.
+
+### Level 4, the pattern and the screens' own blocks (round 4, `D-293`)
+
+**The Page head's band is the shell's (Q1).** Its one rule at a width, the band's margins and its 8px under the live drops from a 900 window, is the relation of the column's edge and the ticker, as the Event banner's frame is. It must switch with the bleed at the window's 900, or a head would stand as a band at windows 862 to 899 beside a banner that bleeds. It moved to `layout.css`, `@media (width >= 56.25rem)`, into the banner's own rules; `patterns/page-head.css` holds no query.
+
+**The screens' own blocks measure `page` (Q2).** They stay in their screen files (`D-259`: one IA node each, not components), and Q5 of `D-287` gave them `@container`, never `@media`.
+
+| Block, screen file | Query | px | Its place | The band that moved |
+|---|---|---|---|---|
+| Selection bar, `account.css` | `@container page (width < 35.5rem)` | 568 | the column | none |
+| Selection bar's foot | `bottom: calc(var(--shell-sticky-bottom) + var(--selbar-gap))` | the bar's height under 900, 0 from 900 | the shell's token (Q3) | none |
+| Steam state in the inventory's head, `account.css` | `@container page`, 51.875rem and 70rem | 830, 1120 | the column, as the Section head it stands in (`D-291`) | 862 to 899, 1190 to 1199 |
+| Before you open and Published against observed, `case.css` | `@container page`, 45.5rem and 35.5rem | 728, 568 | the column; 45.5rem is the column at a 760 window, exact | none |
+| The shelf head, `catalogue.css` | `@container page (width < 35.5rem)` | 568 | the column | none |
+| A section's stop under the sticky bar, `catalogue.css` | `@container page (width >= 51.875rem)`, reading `--shell-sticky-top` | 830 | the column, the shell's token (Q3) | 862 to 899: 92px, 8px more air |
+| The filter drawer's sides, `catalogue.css` | `var(--dialog-drawer-pad)`, set by the Dialog at `@media (width < 37.5rem)` | 600 | the layer (Q4) | none |
+| Provably fair's head, check and algorithm, `fair.css` | `@container page`, 51.875rem and 35.5rem | 830, 568 | the column | 862 to 899 |
+| Responsible play's head and its panel in the middle, `responsible.css` | `@container page`, 35.5rem and 51.875rem | 568, 830 | the column | 862 to 899: the panel centred |
+| Involves, FAQ, About, `home.css` | their own containers, thresholds rewritten from px to rem | as before | themselves | none |
+
+**Q4, why the drawer reads a variable.** The drawer is the whole window under 600 and 420px from 600, so no container width tells the two forms apart: a 420 drawer and a 420 window are the same box. The Dialog sets `--dialog-drawer-pad` at its own point, 20px and 16px under 600, and the drawer's head, body and foot read it.
 
 ## What moved, and from where
 
@@ -270,6 +291,27 @@ Step 3 moved the shell, recorded in "The shell" above. Step 4 moves the rest, le
 - **The phone frame on `case-head.html`** is an inline document with no column, so the Case head inside it lost its phone form and the frame grew 80px. Its body now declares `container: page / inline-size`, as the column it plays, and it matches the committed copy again.
 - **The pipeline panel on the coloured screens.** The panel of the roadmap takes 248px beside the column from a 900 window, so with the panel open the column is the window less 318px, and what measures `page` takes its wide forms later than the window points it replaced: the 830 forms from a 1148 window, the 1030 forms from 1348, the 1120 forms from 1438. That is the container doing its job, the column really is that narrow, and the panel is the stand's, not the product's. It holds for round 2's molecules as well, which did not name it. With the panel closed every screen answers as the product does, and every threshold check above ran that way.
 - **At a 1440 window** the stand column is 1096px, under 70rem, so the Case head on its own page and on `overview.html` takes the padding of a column under 1120 (24px, not 48px). The same note as round 2's for the Section head and the Account head.
+
+### Level 4, the pattern and the screens' own blocks (round 4, `D-293`)
+
+**The count.** The pattern: N = 1, the Page head adapts, K = 0; table C had it as a container, it is the shell's band. The screen files: 25 queries in 6 files, 18 `@media` and 7 `@container` in px; after the round, no `@media` in a screen file and no px threshold in one.
+
+| From | To |
+|---|---|
+| `patterns/page-head.css` `@media (min-width: 900px)`, the band | `layout.css`, `@media (width >= 56.25rem)`, `.shell__main > :is(.banner, .commit, .page-head)` and `:is(.banner, .page-head):first-child` |
+| `account.css` `@media (min-width: 900px)`, the Selection bar's foot | `--shell-sticky-bottom`, new in `layout.css` beside `--shell-sticky-top` |
+| `account.css` 3, `case.css` 3, `catalogue.css` 2, `fair.css` 6, `responsible.css` 2 `@media` | `@container page` |
+| `catalogue.css` `var(--size-header)` in the scroll margin | `var(--shell-sticky-top)` |
+| `catalogue.css` `@media (max-width: 599px)`, the drawer's sides | `--dialog-drawer-pad`, set in `dialog.css` |
+| `home.css` 7 `@container` in px | the same in rem |
+
+**The proof.**
+- **360 and 1440, the screens.** All 120 coloured loads match the record of the committed copy.
+- **Each threshold, by narrowing,** at windows 360, 599, 600, 649, 650, 759, 760, 861, 862, 899, 900, 1085, 1086, 1189, 1190, 1199, 1200 and 1440: on Provably fair the head's row, the check and the algorithm, on My items the Steam state's head, on the catalogue a section's scroll margin and on Responsible play the panel's centring moved at 862 to 899, and the Steam state's head at 1190 to 1199. Nothing else moved; the drawer's sides were compared at 360, 599, 600 and 1440 and match.
+- **The band, before and after,** in `design/kit/screens/`: `s10-r4-fair-head-880-*.png` and `s10-r4-fair-check-880-*.png`, Provably fair's head and check in two columns at 880.
+- **The stand.** Every stand page compared before and after: no difference.
+
+**The rule for stage 12** is written where the next screens will read it: `architecture.md`, "Contribution to the system", item 6, and one line in `design/system/CLAUDE.md`.
 
 ## A. The census: what adapts today, and by what
 

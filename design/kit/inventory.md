@@ -103,7 +103,7 @@ Order: first the organisms that hold no other organism, then Payment panel (hold
 | Sign-in block | 3 | one form | 3: 2.4, 2.5, 2.6 | consent not given, one of two given, given, Steam refused, Steam unavailable; on 7 pages | no | Field, Button, Status notice | `wf-auth-blk` | container, done at round 3 (D-292) |
 | Dialog | 3 | geo gate (2.1, 2.2), sign in (2.4), deposit (4.1), cash out (5.1), confirm a limit (6.2) | 6: 2.1, 2.2, 2.4, 4.1, 5.1, 6.2 | one page per state of its layer: gate blocked, staged, not launched, unavailable; sign in; deposit; cash out; confirm; on 9 pages | art slot on two | Button, Sign-in block, Payment panel, Field, Copyable value | `wf-dlg` | point, done at round 3 (D-292) |
 
-**Behaviour at width of the seven in table C that this table does not row** (stage 10, `D-290`): they entered the system after this census, at stage 08 and 09. Account menu, point, done at round 2 (D-291); How this case works, container, table C; round 3; Money strip, container, done at round 2 (D-291); Page head, container, table C; round 4; Payment record, not adapting, done at round 2 (D-291); Proof fields, container, table C; round 3; Rare mark, fluid, done at round 1 (D-290).
+**Behaviour at width of the seven in table C that this table does not row** (stage 10, `D-290`): they entered the system after this census, at stage 08 and 09. Account menu, point, done at round 2 (D-291); How this case works, container, done at round 3 (D-292); Money strip, container, done at round 2 (D-291); Page head, the shell's band, done at round 4 (D-293) (table C had container); Payment record, not adapting, done at round 2 (D-291); Proof fields, container, done at round 3 (D-292); Rare mark, fluid, done at round 1 (D-290).
 
 ## One-off, kept out of the kit
 

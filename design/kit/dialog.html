@@ -75,7 +75,7 @@
     <h3>Behaviour at width</h3>
     <p>The Dialog is a layer over the page, so it is placed by the window: its rules stay <code>@media</code>, in rem, in <code>dialog.css</code>. Inside, it declares <code>container: dialog page / inline-size</code>: a dialog is the page of what it holds, and the sign in block and the Section head read it.</p>
     <ul class="kt-list">
-      <li><b>Under 37.5rem (600px, the window):</b> the layer stretches the dialog to the whole window, the layer's padding 0 and the dialog's minimum height the window's; a drawer drops its maximum width; a small Button takes the 44px press.</li>
+      <li><b>Under 37.5rem (600px, the window):</b> the layer stretches the dialog to the whole window, the layer's padding 0 and the dialog's minimum height the window's; a drawer drops its maximum width and sets <code>--dialog-drawer-pad</code> to 16px, the sides of what it holds (20px above; read by the catalogue's filter drawer, D-293); a small Button takes the 44px press.</li>
       <li><b>From 37.5rem:</b> the dialog is a card with a 16px corner (<code>--radius-m</code>) and its shadow.</li>
       <li><b>From 37.5rem to under 50.5rem (808px):</b> the sign in dialog is one column, a card of 520px (<code>--dialog-w-card</code>); wider, the dialog keeps its 900px (<code>--dialog-w</code>).</li>
       <li><b>From 47.5rem (760px, the dialog):</b> the sign in dialog goes to two columns, the art at the left (<code>@container dialog</code>).</li>

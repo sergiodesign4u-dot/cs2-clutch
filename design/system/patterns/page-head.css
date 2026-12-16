@@ -22,7 +22,5 @@
  *
  * Its page: design/kit/page-head.html (stage 09 step 2). */
 
-@media (min-width: 900px) {
-  .shell__main > .page-head { margin-inline: var(--space-2) var(--space-3); } /* a band, as the Event banner stands */
-  .shell__main > .page-head:first-child { margin-top: calc(var(--space-2) - var(--space-6)); } /* 8px under the live drops, as they sit 8px under the header */
-}
+/* Its one rule at a width, the band from a 900 window (its margins, 8px under the live drops), is the shell's relation to the column edge and
+   the ticker, so it stands in layout.css beside the Event banner's frame it repeats, stage 10 step 4 round 4 (D-293). This file holds no query. */

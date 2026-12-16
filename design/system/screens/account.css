@@ -19,7 +19,7 @@
   --selbar-gap: var(--space-2); /* the bar's offset from the window's foot and from the bottom bar, the header strip's 8px; технічне рішення */
 }
 html:has(.selbar) { scroll-padding-bottom: calc(var(--selbar-room, 0px) + var(--size-bar) + var(--space-2) + var(--space-3)); } /* a card focused under the sticky Selection bar is scrolled clear of it: its height (items.js) plus its offset and a gap; stage 07 step 7, D-254, audit N2 */
-.selbar { container: selbar / inline-size; /* the place its stacked acts measure, stage 10 step 4 (D-290) */ position: sticky; z-index: 20; bottom: calc(var(--size-bar) + var(--selbar-gap)); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); box-sizing: border-box; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5); border-radius: var(--radius-m); background: var(--bg-layer); box-shadow: var(--depth-shell); transition: box-shadow .2s; }
+.selbar { container: selbar / inline-size; /* the place its stacked acts measure, stage 10 step 4 (D-290) */ position: sticky; z-index: 20; bottom: calc(var(--shell-sticky-bottom) + var(--selbar-gap)); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); box-sizing: border-box; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5); border-radius: var(--radius-m); background: var(--bg-layer); box-shadow: var(--depth-shell); transition: box-shadow .2s; }
 .selbar__sum { display: grid; gap: var(--space-1); min-width: 0; }
 .selbar__n { color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
 .selbar__sum > .fig .fig__v { transition: text-shadow .2s; }
@@ -34,13 +34,13 @@ html:has(.selbar) { scroll-padding-bottom: calc(var(--selbar-room, 0px) + var(--
 .selbar__s { display: none; }
 .selbar__say { flex-basis: 100%; }
 .selbar__say[hidden] { display: none; }
-@media (max-width: 599px) {
+@container page (width < 35.5rem) {
   .selbar { gap: var(--space-2) var(--space-3); padding: var(--space-3); }
   .selbar__acts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); flex-basis: 100%; margin-left: 0; }
   .selbar__s { display: block; }
   .selbar__f { display: none; }
 }
-@media (min-width: 900px) { .selbar { bottom: var(--selbar-gap); } }
+/* from 900 the bottom bar is gone and the bar stops 8px off the window's foot: --shell-sticky-bottom, layout.css (D-293) */
 @media (prefers-reduced-motion: reduce) { .selbar, .selbar__sum > .fig .fig__v { transition: none; } }
 
 /* THE CASH OUT FORM: inside the Dialog, what goes out read from what is ticked on the grid and never typed (the grey's coPicked), the fee
@@ -66,11 +66,11 @@ html:has(.selbar) { scroll-padding-bottom: calc(var(--selbar-room, 0px) + var(--
 .steam-state__on { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text-match-on-plate); font-size: var(--size-chip); font-weight: 900; letter-spacing: var(--tracking-label); line-height: 1.2; text-transform: uppercase; }
 .steam-state__on::before { content: ''; flex: none; width: var(--space-2); height: var(--space-2); border-radius: 50%; background: var(--text-match-on-plate); }
 .steam-state__on::after { content: ''; position: absolute; z-index: -1; left: 0; top: 50%; width: var(--space-2); height: var(--space-2); margin-top: calc(var(--space-2) / -2); border-radius: 50%; background: color-mix(in srgb, var(--text-match-on-plate) 60%, transparent); animation: ticker-live var(--steam-state-pulse) ease-out infinite; pointer-events: none; } /* the drops ticker's live dot, .ticker__lbl::after, in the gain's green */
-@media (min-width: 900px) {
+@container page (width >= 51.875rem) {
   .sec-head:has(> .steam-state) { grid-template-columns: auto minmax(var(--sec-head-line), 1fr) auto; }
   .sec-head > .steam-state { grid-area: 1 / 3; margin-top: 0; }
 }
-@media (min-width: 1200px) {
+@container page (width >= 70rem) {
   .sec-head:has(> .steam-state):has(.sec-head__sub) { grid-template-columns: auto auto minmax(var(--sec-head-line), 1fr) auto; }
   .sec-head:has(.sec-head__sub) > .steam-state { grid-area: 1 / 4; }
 }

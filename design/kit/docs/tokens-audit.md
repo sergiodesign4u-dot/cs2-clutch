@@ -305,6 +305,19 @@ The founder: "да" (yes), to the organisms' roll call and its three questions.
 | Dialog | `@media` 599, 600, 600 to 807 | `@media` 37.5rem, 37.5 to 50.5rem | a layer measures the window, `D-287` Q3; the registry's number |
 | Case grid, Mode row, Footer, Sign-in block, Dialog, Case stage, Popover menu | `@container` in px | the same in rem | no px threshold left in a component |
 
+### Stage 10 step 4, round 4: the pattern and the screens' own blocks (`D-293`)
+
+The founder: "да" (yes), to the round's roll call and its four questions.
+
+| Variable or rule | Was | Becomes | Why |
+|---|---|---|---|
+| Page head's band (patterns/page-head.css) | `@media (min-width: 900px)` | `layout.css`, `@media (width >= 56.25rem)`, with the banner's | the band is the shell's relation to the column edge (Q1) |
+| `--shell-sticky-bottom` (layout.css), new | the Selection bar's `bottom` named `--size-bar`, and `@media (min-width: 900px)` dropped it | `var(--size-bar)` on `.shell`, `0px` from `56.25rem` | where a sticky block stops at the foot is the shell's fact (Q3) |
+| the catalogue's scroll margin | `var(--size-header)` | `var(--shell-sticky-top)` | the same fact named once (Q3) |
+| `--dialog-drawer-pad` (dialog.css), new | `.filter-drawer__*` sides 20px, `@media (max-width: 599px)` 16px in catalogue.css | 20px on `.dialog--drawer`, 16px in the Dialog's `@media (width < 37.5rem)` | no container width tells a 420 drawer from a 420 window (Q4) |
+| the screens' own blocks, `account.css`, `case.css`, `catalogue.css`, `fair.css`, `responsible.css` | 16 `@media` at 599, 759, 899, 900, 1200 | `@container page` at 35.5rem, 45.5rem, 51.875rem, 70rem | a screen file holds no `@media` (Q2, and Q5 of D-287) |
+| `home.css` involves, FAQ, About | `@container` in px | the same in rem | no px threshold in a block |
+
 ## The pixel proof (step 8)
 
 Carried out on the founder's "го" (go), 30 November 2026, `D-274`. The 44 coloured screens `design/*.html` move from `design/kit/kit.css` onto `design/system/index.css`: the link and the rename map written into their markup in one pass (`.playwright-mcp/s08/apply-rename.js --write --link`, the transform step 6 measured in the browser, `D-269` Q3). With them the product's scripts and the ways to pay move by `git mv` into the system (`D-258`, pick 2): `kit.js`, `stage.js`, `items.js`, `motion.js`, `catalogue.js`, `fair.js`, `pay.js` and `rp.js` to `design/system/js/`, `marks/` to `design/system/marks/`.
