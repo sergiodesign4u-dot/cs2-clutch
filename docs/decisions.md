@@ -8774,3 +8774,17 @@ The atoms keep their places for their own reason: a component measures its neare
 **Proof.** The 120 loads of `design/_nav.js` before and after: 0 differences in 4 619 175 computed cells. The stand walk: 84 pages, no error, no sideways scroll, nothing under 11px but the named Badge. The page at 360 and 1440, with and without reduced motion: no sideways scroll, every demo plays, the switch turns the five tokens to 1ms and 0px.
 
 **Next.** Step 3: the components' motion onto the tokens, round by level.
+
+## D-300. Stage 11 step 3, opened: the response duration is 200ms; the roll call of the atoms
+
+**Date.** 22 December 2026. **Founder.** "200", to the question whether a hover or a press answers in 150ms (recommended) or in 200ms (what the product writes most today).
+
+**What changes.** `--dur-fast` goes from 150ms to 200ms in `design/system/tokens.css`; the row is in `design/kit/docs/tokens-audit.md`, "Stage 11 step 3". No component reads the token yet, so no screen changes. It holds for the press too, which the Button runs in 80ms today.
+
+**The exit curve.** Asked in the same message and not answered. `--ease-exit` stays as built at step 2, the founder's fold; this is a default, not a founder pick, and it is open to change until a layer reads it.
+
+**The roll call.** 27 atoms, 17 move, 10 do not, each with its reason: `design/kit/docs/motion.md`, "Step 3: the components", and the Components section of `design/kit/motion.html`. The Rare mark counts as moving, where part B listed it among those that do not: it has no state of its own, but it runs the emotion job's loop. Four atoms get a state ordered at step 1 (`D-298`, Q2): the Disclosure's question, the Popover's trigger, the Range's thumb, the press of the Button's tile and close.
+
+**Open, before the css.** Q1, the Button's sheen, `.6s`: recommended `--dur-slow`, playing out as well as in. Q2, `--dur-base`: recommended 300ms instead of 250, because 250 beside 200 reads as one speed.
+
+**Next.** The founder's answers, then the atoms' css.

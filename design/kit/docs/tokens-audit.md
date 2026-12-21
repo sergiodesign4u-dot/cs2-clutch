@@ -387,6 +387,12 @@ The founder: "да" (yes), to step 2 as proposed after step 1 (`D-298`). Eight n
 
 No theme pair: time is not colour. The 28 `--motion-*` tokens of v4 are unchanged; step 3 sorts each.
 
+### Stage 11 step 3: the response duration (`D-300`)
+
+| Variable | Was | Becomes | Why |
+|---|---|---|---|
+| `--dur-fast` | `150ms` | `200ms` | the founder's pick on the Motion page, "200": the value the product already writes most, 72 times in part A. No component read it yet, so no screen changes |
+
 ## The pixel proof (step 8)
 
 Carried out on the founder's "го" (go), 30 November 2026, `D-274`. The 44 coloured screens `design/*.html` move from `design/kit/kit.css` onto `design/system/index.css`: the link and the rename map written into their markup in one pass (`.playwright-mcp/s08/apply-rename.js --write --link`, the transform step 6 measured in the browser, `D-269` Q3). With them the product's scripts and the ways to pay move by `git mv` into the system (`D-258`, pick 2): `kit.js`, `stage.js`, `items.js`, `motion.js`, `catalogue.js`, `fair.js`, `pay.js` and `rp.js` to `design/system/js/`, `marks/` to `design/system/marks/`.

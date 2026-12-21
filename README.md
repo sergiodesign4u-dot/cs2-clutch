@@ -8,9 +8,11 @@ A platform for opening CS2 skin cases, designed stage by stage against its close
 
 **Stage 11, Animation, is in progress: steps 1 and 2 of 6 are done.** The product's motion is counted and its tokens exist (three durations, three curves, two distances), shown live on the [Motion page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html).
 
-**Waiting on the founder:** a look at the Motion page before any component uses it. The main question: a hover or a press answers in 150 ms (recommended) or in 200 ms (what the product uses today).
+**Step 3 is open:** a hover or a press answers in 200 ms, the founder's pick. Every atom has its verdict, 17 move and 10 do not, on the [Motion page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#components).
 
-**Next:** step 3 moves every component's motion onto these tokens.
+**Waiting on the founder:** two numbers before the code: the light crossing a button (400 ms recommended, 600 today) and a change inside a component (300 ms recommended, 250 now).
+
+**Next:** the atoms' motion onto the tokens, then the molecules and the organisms.
 
 ## Status
 
@@ -33,7 +35,7 @@ This table and `_nav.js` are the only places where status is kept.
 | 12 | Rollout | Not started | the rest of the product in colour | |
 | 13 | Handoff | Not started | | |
 
-The rest of the product (all but eight sample screens and Send to Steam) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 299 records so far.
+The rest of the product (all but eight sample screens and Send to Steam) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 300 records so far.
 
 ## How the work runs
 

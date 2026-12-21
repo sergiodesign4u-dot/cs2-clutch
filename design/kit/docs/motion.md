@@ -27,7 +27,7 @@ The tokens of motion are primitives in `design/system/tokens.css`, at the end of
 
 | Token | Value | Job | Why this number |
 |---|---|---|---|
-| `--dur-fast` | `150ms` | response: hover, press, focus | Part A: one job written at six values, 80 to 250ms; 150 is the most written at or under the ~150ms a press still reads as an answer to (Checkbox, Radio, the Item card's share, the close button, the Case tile's tip). The 72 writes of 200ms are mostly colour fades on hover and come to this at step 3. |
+| `--dur-fast` | `200ms` | response: hover, press, focus | The founder's pick on the Motion page (`D-300`), over 150: the value the product already writes most, 72 times in part A, so the answer keeps the pace people see today. Part A: one job written at six values, 80 to 250ms; all six come to this at step 3. |
 | `--dur-base` | `250ms` | a change inside a component | Part A, the middle band 220 to 350ms; 250 is what the Account menu's panel, the Case tile's cost and the Footer's tile already run, the Popover's rise .28s beside them. |
 | `--dur-slow` | `400ms` | a large element appearing | The founder's `--motion-disclosure` .4s (`D-209` carried by `D-235`), the one appearance the product already draws; part A, 400 and 450 written ten times each. Needed: the layers and the rail's drawer appear. |
 
@@ -72,6 +72,49 @@ Written in the same pass as the tokens, directly under the primitive block:
 - **Components** (step 3): each component's transitions onto these tokens, the 28 `--motion-*` tokens of v4 sorted, the 9 declarations moved out of the screen files, the eight missing states of Q2.
 - **Patterns, screen states and the move between screens** (step 4): the fork A, B or C between screens; the one pattern, Page head, moves nothing.
 - **What the override does not reach** (step 5): the cost of a frame, the reduced motion audit by emulation, and every motion that does not read the tokens.
+
+## Step 3: the components (`D-300`)
+
+### Round 1, the atoms: the roll call
+
+The roll call of the atoms, written before any css, as the stage requires: every one of the 27 rows of level 1 has a verdict, so a component no moment names cannot be passed over in silence. **27 atoms: 17 move, 10 do not.** Nothing below is in the css yet; the molecules and the organisms follow in their own rounds.
+
+| # | Component | States declared | Moment rows | Verdict | Today | At step 3, or why not |
+|---|---|---|---|---|---|---|
+| 1 | Button | hover, focus, press, disabled, busy | 1 to 9 | moves | colours `.2s`, the tile and close `.15s` to `.2s`, the press `.08s`, the sheen `.6s`, the busy loops 1.2s and 1.6s | colours, glow, cross and press on `--dur-fast`; the sheen on `--dur-slow` (question 1); a press state for the tile and the close (S7); the busy loops stay loops |
+| 2 | Text link | hover, focus | 10 to 12 | moves | colour `.2s` | colour on `--dur-fast` |
+| 3 | Disclosure | focus, open; hover ordered (S1) | 13, 14 | moves | the plus `.35s`, its colour and the edge lines `.3s`; the answer slides at `.4s` by script | the plus, colour and lines on `--dur-base`; the slide on `--dur-slow`; a hover on the question, `--dur-fast` |
+| 4 | Favourite toggle | hover, focus, pressed | 15 to 17 | moves | the glyph grows in `.2s`; the ring and colour jump | glyph, ring and colour on `--dur-fast` |
+| 5 | Tabs | hover, press, focus, current | 18 to 21 | moves | nothing, the states jump | ground and colour on `--dur-fast` |
+| 6 | Segmented control | hover, press, focus, chosen | 22 to 25 | moves | nothing, the states jump | ground, ring and colour on `--dur-fast` |
+| 7 | Popover menu | trigger focus, open, option hover and focus, chosen; trigger hover ordered (S4) | 26 to 31 | moves | the caret `.2s`, the list drops in `.18s`, the phone sheet rises in `.28s`; options jump | caret, list and sheet on `--dur-base`; options and the trigger's new hover on `--dur-fast`; the caret's `margin` move rewritten as `translate` |
+| 8 | Breadcrumb | link hover, focus | 32, 33 | moves | nothing, the colour jumps | colour on `--dur-fast` |
+| 9 | Text field | focus, refused | 34, 35 | moves | nothing, the ring jumps | the ring on `--dur-fast`; no hover, by design (S8) |
+| 10 | Text area | focus, refused | 36, 37 | moves | nothing, the ring jumps | as the Text field |
+| 11 | Checkbox | hover, checked, focus | 38 to 40 | moves | fill and ring `.15s` | fill and ring on `--dur-fast` |
+| 12 | Radio | hover, checked, focus | 41 to 43 | moves | fill and ring `.15s` | fill and ring on `--dur-fast` |
+| 13 | Switch | on, focus | 44, 45 | moves | track and thumb `.2s` | track and thumb on `--dur-fast`; no hover, by design (S9) |
+| 14 | Range | focus; hover and press ordered (S5) | 46 | moves | nothing | the thumb's new hover and press on `--dur-fast` |
+| 15 | Icon | its story, under its host's hover or focus | 48 | moves | the stories, `.95s` | stays: the emotion job, on its own token `--motion-rail-icon` |
+| 16 | Hero | trust badge hover, focus | 49, 50 | moves | badge and stars `.3s`, the sweep 7s | badge and stars on `--dur-base`; the stagger and the sweep stay emotion's own, the sweep's tone checked at step 4 |
+| 17 | Rare mark | none of its own; loops by the drop's chance | emotion table | moves | the ring 1.4s, the bolt and fire loops | stays: the emotion job; the ring's `1.4s` gets a token of its own |
+| 18 | Figure | focus, the link form only | 47 | does not move | nothing | motion would harm: a focus ring must be there at once |
+| 19 | Avatar | none | none | does not move | nothing | no interactive state |
+| 20 | Badge | none | none | does not move | nothing | no interactive state |
+| 21 | File picker | none, not built (backlog row 1) | none | does not move | nothing | no css and no page yet; the stage that builds it decides |
+| 22 | Key-value line | none | none | does not move | nothing | no interactive state |
+| 23 | Logo | none; the link around it owns hover and focus | none | does not move | nothing | no interactive state of its own; the Rail's logo link is the Rail's round |
+| 24 | Media slot | none | none | does not move | nothing | no interactive state |
+| 25 | Note line | none | none | does not move | nothing | no interactive state |
+| 26 | Prose | none | none | does not move | nothing | no interactive state |
+| 27 | Status steps | none; done and now are written by a script | none | does not move | nothing | no interactive state; a step advancing is a screen's moment, step 4 |
+
+The press follows the founder's 200 as well: today the Button's press runs in 80ms, so it becomes slower than it is.
+
+### Two questions before the css
+
+1. **The Button's sheen, `.6s`.** It fits none of the three durations, and it is written on the hover rule, so it plays in and snaps back. Recommended: `--dur-slow`, 400ms, on `--ease-enter`, written on the base rule so it also plays out. The alternative: a token of its own at 600ms, a fourth duration.
+2. **`--dur-base`, now 250ms.** With `--dur-fast` at 200 the two stand 50ms apart and read as one speed. Recommended: 300ms, which the product writes 19 times, second only to 200. The alternative: 250 as it is.
 
 ## A. The census: how it is
 
