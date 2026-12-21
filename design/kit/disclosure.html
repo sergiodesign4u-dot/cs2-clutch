@@ -93,11 +93,15 @@
     <details class="disclosure" id="s-open" open><summary>Where can I see the chance of each item?</summary><div class="disclosure__body"><p>On the case itself, before you open it: every item with its chance and its value, and the case's tested return.</p><a class="link link--arrow link--tap" href="#states">What this case pays</a></div></details>
   </div></div>
   <p>Snapshots of the same instances, dark on the left and light on the right, taken with reduced motion so each shows the face the state settles on.</p>
-<div class="cp-shots"><figure class="cp-shot"><div class="kt-pair"><div><img src="screens/states/disclosure-row-focus-dark.png" alt="Focus-visible: the ring inside the row's corner, dark theme" loading="lazy"></div><div><img src="screens/states/disclosure-row-focus-light.png" alt="Focus-visible: the ring inside the row's corner, light theme" loading="lazy"></div></div><figcaption><b>Focus-visible: the ring inside the row's corner</b> <code>--line-focus</code></figcaption></figure><figure class="cp-shot"><div class="kt-pair"><div><img src="screens/states/disclosure-row-open-dark.png" alt="Open, the product's own ([open]): the pink edges, the minus, the answer in its well, dark theme" loading="lazy"></div><div><img src="screens/states/disclosure-row-open-light.png" alt="Open, the product's own ([open]): the pink edges, the minus, the answer in its well, light theme" loading="lazy"></div></div><figcaption><b>Open, the product's own ([open]): the pink edges, the minus, the answer in its well</b> <code>--line-pink-fade, --text-link, --bg-well, --text-body</code></figcaption></figure></div>
+<div class="cp-shots"><figure class="cp-shot"><div class="kt-pair"><div><img src="screens/states/disclosure-row-focus-dark.png" alt="Focus-visible: the ring inside the row's corner, dark theme" loading="lazy"></div><div><img src="screens/states/disclosure-row-focus-light.png" alt="Focus-visible: the ring inside the row's corner, light theme" loading="lazy"></div></div><figcaption><b>Focus-visible: the ring inside the row's corner</b> <code>--line-focus</code></figcaption></figure><figure class="cp-shot"><div class="kt-pair"><div><img src="screens/states/disclosure-row-open-dark.png" alt="Open, the product's own ([open]): the pink edges, the minus, the answer in its well, dark theme" loading="lazy"></div><div><img src="screens/states/disclosure-row-open-light.png" alt="Open, the product's own ([open]): the pink edges, the minus, the answer in its well, light theme" loading="lazy"></div></div><figcaption><b>Open, the product's own ([open]): the pink edges, the minus, the answer in its well</b> <code>--line-pink-fade, --text-link, --bg-well, --text-body</code></figcaption></figure><figure class="cp-shot"><div class="kt-pair"><div><img src="screens/states/disclosure-q-hover-dark.png" alt="Hover: the edge brightens, the plus turns pink, dark theme" loading="lazy"></div><div><img src="screens/states/disclosure-q-hover-light.png" alt="Hover: the edge brightens, the plus turns pink, light theme" loading="lazy"></div></div><figcaption><b>Hover: the edge brightens, the plus turns pink</b> <code>--line-edge-lit, --text-link</code></figcaption></figure></div>
   <ul class="kt-list">
-    <li><b>No hover and no press.</b> kit.css draws neither on the row, so none is shot: the row answers the pointer with the cursor alone, and the 64px row is the target. Whether a row should light under the pointer is a question for the founder (<code>--bg-hover</code> exists); until it is answered the stand shows what the product draws.</li>
+    <li><b>Under the pointer the edge brightens and the plus turns the pink it has when open</b>, since stage 11 step 3 (D-301). The ground stays: <code>--bg-hover</code> is darker than the row in the dark theme, so the row would sink. <b>No press:</b> opening is the answer.</li>
     <li><b>No disabled look.</b> A question that cannot open is not drawn; the page leaves it out (D-58).</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: connection, and response under the pointer. Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The row's edge</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The plus turning to a minus</td><td>open, shut</td><td><code>--dur-base</code></td><td><code>--ease-enter</code></td></tr><tr><td>Its colour and the pink edges</td><td>hover (the colour), open, shut</td><td><code>--dur-base</code></td><td><code>--ease-standard</code></td></tr><tr><td>The answer sliding, by <code>motion.js</code></td><td>open, shut</td><td><code>--dur-slow</code></td><td><code>--ease-enter</code></td></tr><tr><td>The answer's words, a third of <code>--dur-base</code> later when it opens</td><td>open, shut</td><td><code>--dur-base</code></td><td><code>--ease-enter</code></td></tr></tbody></table></div>
+  <p class="kt-note">This page does not run the script, so the answer opens at once here; the slide is live on <a href="../index.html">Home</a>. With less motion it opens at once there too.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ disclosure           # re-shoot after a change to disclosure.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ disclosure --check   # step 9: fails if a snapshot drifted</pre>
 </section>
@@ -105,7 +109,7 @@ node design/kit/tools/shoot-states.js http://localhost:8765/ disclosure --check 
 <section class="kt-sec" id="tech">
   <h2>In the code</h2>
   <div class="kt-tbl"><table style="min-width:640px"><thead><tr><th>Token</th><th>Kind</th><th>Dark</th><th>Light</th></tr></thead><tbody id="tok-body"></tbody></table></div>
-  <p class="kt-note">Read live from <code>tokens.css</code>. Every part found a semantic role, so no colour primitive is read and no component token was needed. Geometry and type come from the primitives (<code>--size-row</code>, <code>--size-mark</code>, <code>--size-lead</code>, <code>--radius-card</code>, <code>--space-*</code>), the motion from <code>--motion-ease-disclosure</code>. The slide of the answer is the product's script (<code>motion.js</code>); without it the row opens at once.</p>
+  <p class="kt-note">Read live from <code>tokens.css</code>. Every part found a semantic role, so no colour primitive is read and no component token was needed. Geometry and type come from the primitives (<code>--size-row</code>, <code>--size-mark</code>, <code>--size-lead</code>, <code>--radius-card</code>, <code>--space-*</code>), the motion from <code>--dur-*</code> and <code>--ease-*</code>. The slide of the answer is the product's script (<code>motion.js</code>); without it the row opens at once.</p>
   <p>File: <code>design/system/components/disclosure.css</code>, loaded by <code>design/system/index.css</code> in the atoms' group.</p>
   <pre>&lt;details class="disclosure" name="faq" open&gt;
   &lt;summary&gt;Where can I see the chance of each item?&lt;/summary&gt;
@@ -118,14 +122,15 @@ node design/kit/tools/shoot-states.js http://localhost:8765/ disclosure --check 
 </section>
 <script>
 window.KIT_SHOTS = [
-  { id: 'row', sel: '#s-closed', tab: '#s-closed > summary', open: '#s-open', states: ['focus', 'open'] }
+  { id: 'row', sel: '#s-closed', tab: '#s-closed > summary', open: '#s-open', states: ['focus', 'open'] },
+  { id: 'q', sel: '#s-closed > summary', states: ['hover'] }
 ];
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.getBoundingClientRect(); b.closest('.cell').querySelector('.cp-dim').textContent = Math.round(r.width) + ' x ' + Math.round(r.height); });
 </script>
 <script src="_tokens.js"></script>
 <script>
 KitTokens.load().then(function () {
-  var T = ["--bg-row", "--line-edge", "--line-pink-fade", "--line-focus", "--text-hi", "--text-link", "--text-body", "--bg-well"];
+  var T = ["--bg-row", "--line-edge", "--line-pink-fade", "--line-focus", "--text-hi", "--text-link", "--text-body", "--bg-well", "--line-edge-lit"];
   var d = document.createElement('div'), l = document.createElement('div'); d.setAttribute('data-theme', 'dark'); l.setAttribute('data-theme', 'light'); document.body.append(d, l);
   document.getElementById('tok-body').innerHTML = T.map(function (n) {
     var kind = /^--(fav|button)-/.test(n) ? 'component' : /^--(line-focus|bg-hover|bg-active)/.test(n) ? 'state' : 'semantic';

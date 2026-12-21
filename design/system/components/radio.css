@@ -9,7 +9,7 @@
 /* One form. As the Checkbox, but round and for one choice of a set: the group is the same name on every input. A radio sits inside the tile
    that is its label, so it draws only the mark; with a label of its own it takes the Checkbox's line. */
 .radio { display: inline-flex; align-items: flex-start; gap: var(--space-3); color: var(--text-body); font-size: var(--size-label); line-height: 1.45; cursor: pointer; }
-.radio > input { appearance: none; flex: none; display: grid; place-items: center; width: var(--size-check); height: var(--size-check); margin: 0; border-radius: 50%; background: var(--bg-tile); box-shadow: inset 0 0 0 var(--size-hairline) var(--line-control); cursor: pointer; transition: background .15s, box-shadow .15s; }
+.radio > input { appearance: none; flex: none; display: grid; place-items: center; width: var(--size-check); height: var(--size-check); margin: 0; border-radius: 50%; background: var(--bg-tile); box-shadow: inset 0 0 0 var(--size-hairline) var(--line-control); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
 
 /* STATES. Hover lights the ring of an unchosen radio in the act's pink; chosen, the ring is 2px in the act and a dot of the act stands in the
    middle. Focus ring on :focus-visible only. No disabled look: a control stays live and refuses, D-58. */

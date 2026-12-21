@@ -106,6 +106,10 @@
     <li>Under the pointer the badge lifts 2px, its edge brightens with a green glow (<code>--hero-trust-depth-hover</code>) and the five tiles hop in turn, 45ms apart. This is motion on a picture, carried as kit.css draws it (D-235), and not a control's state. Under reduced motion the badge does not lift, the tiles do not hop and the light does not cross.</li>
     <li>A light crosses the badge every seven seconds. <code>kit.css</code> also writes a focus ring on the badge, <code>--line-focus</code> here; the badge cannot take focus today, so the rule is carried and does nothing until the badge becomes a link.</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response of a picture, and emotion. Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The badge lifts, its edge lights</td><td>hover</td><td><code>--dur-base</code></td><td><code>--ease-enter</code>, <code>--ease-standard</code></td></tr><tr><td>The five tiles hop in turn, <code>--motion-stagger</code> apart</td><td>hover</td><td><code>--dur-base</code></td><td><code>--ease-enter</code></td></tr><tr><td>A light crosses the badge, a loop</td><td>always</td><td><code>--motion-trust-sweep</code></td><td><code>ease-in-out</code></td></tr></tbody></table></div>
+  <p class="kt-note">With less motion nothing lifts, hops or crosses. The live badge is above, in Anatomy and in Variants.</p>
 </section>
 
 <section class="kt-sec" id="tech">

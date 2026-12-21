@@ -113,6 +113,9 @@
     <li><b>Inside a unit</b> the wrapper's edge takes the ring, the field inside draws none. A refused field keeps its red ring while it is focused.</li>
     <li><b>No disabled look:</b> a field stays live and refuses with its reason (D-58); only the Button draws disabled (D-239, D-263).</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response. Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The ring inside the field</td><td>focus, refused</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr></tbody></table></div>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ text-field           # re-shoot after a change to text-field.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ text-field --check   # step 9: fails if a snapshot drifted</pre>
 </section>

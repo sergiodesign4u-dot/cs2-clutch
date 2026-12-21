@@ -125,6 +125,9 @@
     <li><b>New at this step.</b> <code>kit.css</code> drew no hover or press on tabs; the two states here are the state tokens of D-263 applied to a peer in a row, a ground and a white ink. Nothing else moves, no border is added and the pink under the current tab stays where it is.</li>
     <li><b>No disabled look.</b> A tab that cannot open stays live and refuses with its reason beside it (D-58).</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response. Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The ground, the words and the line under them</td><td>hover, press, chosen</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr></tbody></table></div>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ tabs           # re-shoot after a change to tabs.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ tabs --check   # step 9: fails if a snapshot drifted</pre>
 </section>

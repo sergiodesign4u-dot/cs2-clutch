@@ -104,6 +104,10 @@
     <li><b>The same answer, said once:</b> the box alone has the same states as the box with its label, and the press is the same ring on the same input. A ticked box under the pointer keeps its fill: hover lights only an unticked ring.</li>
     <li><b>No active state and no disabled look.</b> <code>kit.css</code> draws no press on a checkbox and none is added. A checkbox stays live and refuses with its reason in the line beside it (D-58), so it draws no refusal ring of its own: the refusal ring (<code>--line-error</code>, D-260) belongs to the Field's declaration row.</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response. Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The fill and the ring</td><td>hover, ticked</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr></tbody></table></div>
+  <p class="kt-note">The tick is there at once.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ checkbox           # re-shoot after a change to checkbox.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ checkbox --check   # step 9: fails if a snapshot drifted</pre>
 </section>

@@ -109,6 +109,10 @@
     <li><b>New at this step.</b> <code>kit.css</code> drew no hover or press on an option; the two states here are the state tokens of D-263 applied to a key: a ground and a brighter edge, the face does not move and no border appears.</li>
     <li><b>No disabled look.</b> An option that cannot be chosen stays live and refuses with its reason beside it (D-58).</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response. Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The ground, the edge and the figure</td><td>hover, press, chosen</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr></tbody></table></div>
+  <p class="kt-note">The chosen option's stripes are a picture, so they stand at once.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ segmented-control           # re-shoot after a change to segmented-control.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ segmented-control --check   # step 9: fails if a snapshot drifted</pre>
 </section>

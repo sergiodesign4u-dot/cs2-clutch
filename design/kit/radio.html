@@ -98,6 +98,10 @@
     <li><b>The same answer, said once:</b> a radio with words of its own has the states of the Checkbox on the same rules, and a chosen radio under the pointer keeps its ring: hover lights only an unchosen one.</li>
     <li><b>No active state and no disabled look.</b> <code>kit.css</code> draws no press on a radio and none is added. A radio stays live and refuses with its reason beside it (D-58), so it draws no refusal ring.</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response. Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The ring</td><td>hover, chosen</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr></tbody></table></div>
+  <p class="kt-note">The dot is there at once.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ radio           # re-shoot after a change to radio.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ radio --check   # step 9: fails if a snapshot drifted</pre>
 </section>

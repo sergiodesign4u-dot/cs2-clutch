@@ -161,8 +161,8 @@
   /* 4. THE DISCLOSURE. With motion, the group is kept by this script (the name moves to data-group, so the browser does not shut the other at
      once) and the answer slides; without, details and summary stay the browser's, which opens and shuts at once */
   var rootStyle = getComputedStyle(d.documentElement);
-  function dur() { return (parseFloat(rootStyle.getPropertyValue('--motion-disclosure')) || .4) * 1000; }
-  function ease() { return rootStyle.getPropertyValue('--motion-ease-disclosure').trim() || 'ease'; }
+  function dur(name) { var v = rootStyle.getPropertyValue(name).trim(), n = parseFloat(v); return isNaN(n) ? 0 : /ms$/.test(v) ? n : n * 1000; } /* a token's time in ms: the tokens are written in ms, a browser may hand back s */
+  function ease() { return rootStyle.getPropertyValue('--ease-enter').trim() || 'ease'; }
   function groups(r) { if (still) return; r.querySelectorAll('details.disclosure[name]').forEach(function (x) { x.setAttribute('data-group', x.getAttribute('name')); x.removeAttribute('name'); }); }
   function stop(det) { (det._run || []).forEach(function (a) { a.onfinish = null; a.cancel(); }); det._run = []; }
   function slide(det, opening) {
@@ -172,11 +172,11 @@
     else det.classList.add('is-closing');
     var cs = getComputedStyle(b), full = { height: cs.height, paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, marginBottom: cs.marginBottom };
     var none = { height: '0px', paddingTop: '0px', paddingBottom: '0px', marginBottom: '0px' };
-    var a = b.animate(opening ? [none, full] : [full, none], { duration: dur(), easing: ease() });
+    var a = b.animate(opening ? [none, full] : [full, none], { duration: dur('--dur-slow'), easing: ease() });
     det._run = [a];
     [].forEach.call(b.children, function (c) {
       det._run.push(c.animate(opening ? [{ opacity: 0, translate: '0 -6px' }, { opacity: 1, translate: '0 0' }] : [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 -6px' }],
-        { duration: opening ? 350 : 300, delay: opening ? 100 : 0, easing: ease(), fill: opening ? 'backwards' : 'forwards' }));
+        { duration: dur('--dur-base'), delay: opening ? dur('--dur-base') / 3 : 0, easing: ease(), fill: opening ? 'backwards' : 'forwards' }));
     });
     a.onfinish = function () { stop(det); det.classList.remove('is-sliding'); if (!opening) { det.open = false; det.classList.remove('is-closing'); } };
   }

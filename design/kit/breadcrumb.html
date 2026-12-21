@@ -126,6 +126,9 @@
     <li><b>The same answer, said once:</b> the lit step is white at rest, so its hover changes nothing and is not shot. The ring is the same on all three grounds. There is no press state: kit.css drew none and a step is a plain link.</li>
     <li><b>The ring on a band</b> is <code>--line-focus</code>, which the light theme sets to the dark ground: it reads against the blue band in both themes.</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response. Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The colour</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr></tbody></table></div>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ breadcrumb           # re-shoot after a change to breadcrumb.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ breadcrumb --check   # step 9: fails if a snapshot drifted</pre>
 </section>

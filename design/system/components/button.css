@@ -24,27 +24,28 @@
    step 4 (D-290): the page column and its layers measure the window, so the rule stands in layout.css under the layer point */
 
 /* emphasis */
-.button--primary { background-color: var(--bg-act); background-image: var(--gradient-button-sheen), var(--bg-act-stripes); background-size: 300% 100%, auto; background-position: 100% 0, 0 0; background-repeat: no-repeat, repeat; color: var(--text-on-plate); transition: background-color .2s, box-shadow .2s; }
-.button--ghost { background-color: var(--button-ghost-bg); background-image: var(--gradient-button-sheen); background-size: 300% 100%; background-position: 100% 0; background-repeat: no-repeat; box-shadow: inset 0 0 0 var(--size-edge) var(--line-act); transition: background-color .2s, box-shadow .2s; }
-.button--icon { width: var(--size-tile); min-height: var(--size-tile); padding: 0; border-radius: var(--radius-tile); background: var(--bg-tile); box-shadow: var(--line-edge); color: var(--text-body); transition: background .2s, color .2s; }
+.button--primary { background-color: var(--bg-act); background-image: var(--gradient-button-sheen), var(--bg-act-stripes); background-size: 300% 100%, auto; background-position: 100% 0, 0 0; background-repeat: no-repeat, repeat; color: var(--text-on-plate); transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard), background-position var(--dur-slow) var(--ease-enter); }
+.button--ghost { background-color: var(--button-ghost-bg); background-image: var(--gradient-button-sheen); background-size: 300% 100%; background-position: 100% 0; background-repeat: no-repeat; box-shadow: inset 0 0 0 var(--size-edge) var(--line-act); transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard), background-position var(--dur-slow) var(--ease-enter); }
+.button--icon { width: var(--size-tile); min-height: var(--size-tile); padding: 0; border-radius: var(--radius-tile); background: var(--bg-tile); box-shadow: var(--line-edge); color: var(--text-body); transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
 .button--icon .icon { font-size: var(--size-tile-icon); }
 .button--icon.button--tap { width: var(--size-tap); min-height: var(--size-tap); } /* the tile at the 44px press: .button--icon comes after .button--tap and would set 42px (found in round 2) */
-.button--close { width: var(--size-close); min-height: var(--size-close); padding: 0; border-radius: var(--radius-s); background: var(--button-close-bg); transition: color .15s; }
-.button--close::before, .button--close::after { content: ''; position: absolute; left: 50%; top: 50%; width: 50%; height: var(--size-edge); translate: -50% -50%; border-radius: var(--radius-xs); background: currentColor; rotate: 45deg; transition: rotate .2s; }
+.button--close { width: var(--size-close); min-height: var(--size-close); padding: 0; border-radius: var(--radius-s); background: var(--button-close-bg); transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard); }
+.button--close::before, .button--close::after { content: ''; position: absolute; left: 50%; top: 50%; width: 50%; height: var(--size-edge); translate: -50% -50%; border-radius: var(--radius-xs); background: currentColor; rotate: 45deg; transition: rotate var(--dur-fast) var(--ease-standard); }
 .button--close::after { rotate: -45deg; }
 
 /* STATES. Hover and focus-visible show the same lit face, so a keyboard sees what a pointer sees; the focus ring on top, never on :focus.
    Active draws the glow in. Disabled is the one disabled look of the product (D-239); busy shares its wash and keeps its words readable. */
 @media (hover: hover) {
-  .button--primary:hover { background-color: var(--button-primary-bg-hover); background-position: 0 0, 0 0; box-shadow: var(--depth-act-glow); transition: background-position .6s cubic-bezier(.3, .6, .2, 1), background-color .2s, box-shadow .2s; }
-  .button--ghost:hover { background-color: var(--button-ghost-bg-hover); background-position: 0 0; box-shadow: inset 0 0 0 var(--size-edge) var(--line-act), var(--button-ghost-depth-hover); transition: background-position .6s cubic-bezier(.3, .6, .2, 1), background-color .2s, box-shadow .2s; }
+  .button--primary:hover { background-color: var(--button-primary-bg-hover); background-position: 0 0, 0 0; box-shadow: var(--depth-act-glow); }
+  .button--ghost:hover { background-color: var(--button-ghost-bg-hover); background-position: 0 0; box-shadow: inset 0 0 0 var(--size-edge) var(--line-act), var(--button-ghost-depth-hover); }
   .button--icon:hover { background: var(--bg-act-stripes), var(--button-primary-bg-hover); color: var(--text-on-plate); }
   .button--close:hover { color: var(--text-error); }
   .button--close:hover::before { rotate: 135deg; } .button--close:hover::after { rotate: 45deg; }
 }
 .button--primary:focus-visible { background-color: var(--button-primary-bg-hover); background-position: 0 0, 0 0; box-shadow: var(--depth-act-glow); }
 .button--ghost:focus-visible { background-color: var(--button-ghost-bg-hover); background-position: 0 0; box-shadow: inset 0 0 0 var(--size-edge) var(--line-act), var(--button-ghost-depth-hover); }
-.button--primary:active, .button--ghost:active { box-shadow: var(--button-depth-active); transition-duration: .08s; }
+.button--primary:active, .button--ghost:active, .button--icon:active { box-shadow: var(--button-depth-active); } /* the tile presses as the act does since stage 11 step 3 (D-301, S7) */
+.button--close:active { background: var(--bg-active); } /* the close has no glow to draw in, so its ground takes the pressed step (D-301, S7) */
 .button:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
 .button[aria-busy="true"] { background: var(--button-bg-disabled); box-shadow: var(--line-edge); color: var(--text-body); cursor: progress; }
 .button:disabled { background: var(--button-bg-disabled); box-shadow: var(--line-edge); color: var(--text-meta); cursor: not-allowed; pointer-events: none; } /* drawn disabled only where a founder decision keeps a way out that is not here yet and its reason stands beside it: Exchange on My items, node 5.1, D-239; everywhere else a control stays live and refuses, D-58 */
@@ -62,6 +63,7 @@
 .button--priced {
   --button-price-h: 36px; /* v4 case-stage.css: .v4c-go-price min-height, the chip inside a large button; рішення користувача, D-209 (v4) carried by D-232 */
   --button-price-coin: 20px; /* v4 case-stage.css: .v4c-go-price img, the coin in the chip; рішення користувача, D-209 (v4) carried by D-232 */
+  --button-dots-loop: 1.2s; /* the three dots after Rolling, one round; v4 case-page.css .v4c-roll i; a loop's length, not a duration of a job (D-301) */
   --button-dot: 5px; /* v4 case-page.css: .v4c-roll i, a dot after Rolling; рішення користувача, D-209 (v4) carried by D-232 */
 }
 .button--priced { gap: var(--space-3-5); padding-right: var(--space-2); }
@@ -70,17 +72,16 @@
 .button__price > .icon--coin { width: var(--button-price-coin); height: var(--button-price-coin); }
 .button--priced[aria-busy="true"] { justify-content: center; padding-right: var(--space-4-25); }
 .button__dots { display: inline-flex; align-items: baseline; }
-.button__dots > i { width: var(--button-dot); height: var(--button-dot); margin-left: var(--space-1); border-radius: 50%; background: currentColor; animation: button-dot 1.2s ease-in-out infinite; }
+.button__dots > i { width: var(--button-dot); height: var(--button-dot); margin-left: var(--space-1); border-radius: 50%; background: currentColor; animation: button-dot var(--button-dots-loop) ease-in-out infinite; }
 .button__dots > i:first-child { margin-left: var(--space-1-5); }
-.button__dots > i:nth-child(2) { animation-delay: .2s; } .button__dots > i:nth-child(3) { animation-delay: .4s; }
+.button__dots > i:nth-child(2) { animation-delay: calc(var(--button-dots-loop) / 6); } .button__dots > i:nth-child(3) { animation-delay: calc(var(--button-dots-loop) / 3); }
 @keyframes button-dot { 0%, 70%, 100% { opacity: .25; } 35% { opacity: 1; } }
 /* busy, D-236: a light runs through the act while it rolls, founder of 11 Nov 2026 */
 .button[aria-busy="true"] { position: relative; overflow: hidden; }
-.button[aria-busy="true"]::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: var(--gradient-button-sweep); translate: -100% 0; animation: button-sweep 1.6s cubic-bezier(.45, 0, .25, 1) infinite; }
+.button[aria-busy="true"]::after { --button-sweep-loop: 1.6s; /* one pass of the light while busy; a loop's length (D-301) */ content: ''; position: absolute; inset: 0; pointer-events: none; background: var(--gradient-button-sweep); translate: -100% 0; animation: button-sweep var(--button-sweep-loop) cubic-bezier(.45, 0, .25, 1) infinite; }
 @keyframes button-sweep { to { translate: 100% 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .button, .button::before, .button::after { transition: none !important; }
   .button--primary:hover, .button--primary:focus-visible { background-position: 100% 0, 0 0; }
   .button--ghost:hover, .button--ghost:focus-visible { background-position: 100% 0; }
   .button__dots > i { animation: none; opacity: .7; }

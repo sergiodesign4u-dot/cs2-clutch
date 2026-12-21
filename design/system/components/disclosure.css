@@ -1,7 +1,7 @@
 /* DISCLOSURE, level 1 (atom). A row that opens its answer, the plus turning to a minus; open, its edge takes the pink.
  * Page: design/kit/disclosure.html. Stands on Home, Deposit and Provably fair, and in the footer's own questions
  * (design/kit/inventory.md, Disclosure).
- * Reads: --bg-row, --line-edge, --line-pink-fade, --line-focus, --text-hi, --text-link, --text-body, --bg-well; geometry, type and motion from
+ * Reads: --bg-row, --line-edge, --line-edge-lit, --line-pink-fade, --line-focus, --text-hi, --text-link, --text-body, --bg-well; geometry, type and motion from
  *   the primitives. No colour primitive and no component token: every part found its role.
  * Carried from design/kit/kit.css part 4.1 (DISCLOSURE, lines 2369 to 2389) at stage 08 step 5, round 1, unchanged in look. D-235 for its
  *   motion, the FAQ's in v4 (faq-home.css). Markup is details and summary, so it opens without a script; open is [open], the product's own,
@@ -9,7 +9,7 @@
  *   writes them. */
 
 /* One form: the question row that opens its answer. */
-.disclosure { position: relative; border-radius: var(--radius-card); background: var(--bg-row); box-shadow: var(--line-edge); }
+.disclosure { position: relative; border-radius: var(--radius-card); background: var(--bg-row); box-shadow: var(--line-edge); transition: box-shadow var(--dur-fast) var(--ease-standard); }
 .disclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--size-row); padding: var(--space-3) var(--space-4) var(--space-3) var(--space-5); color: var(--text-hi); font-size: var(--size-lead); font-weight: 700; line-height: 1.3; list-style: none; cursor: pointer; }
 .disclosure > summary::-webkit-details-marker { display: none; }
 .disclosure > summary::after { --bar: calc(var(--size-edge) + var(--size-hairline)); --len: calc(var(--size-check) - var(--size-edge)); content: ''; flex: none; width: var(--size-mark); height: var(--size-mark); background: linear-gradient(currentColor, currentColor) center / var(--len) var(--bar) no-repeat, linear-gradient(currentColor, currentColor) center / var(--bar) var(--len) no-repeat; }
@@ -18,16 +18,19 @@
 .disclosure__body > .link { display: inline-block; margin-top: var(--space-3); }
 .disclosure__body > .link--tap { margin-top: 0; } /* a link with the 40px press already carries its 12px above it as padding, as the FAQ's answer link did (.faq__list .link, margin 0 0 -12px) */
 
-/* STATES. The row draws no hover and no press (kit.css draws none); keyboard focus is the ring inside the row's own corner, never on :focus. */
+/* STATES. Under the pointer the row's edge brightens and the plus turns the pink it has when open, since stage 11 step 3 (D-301, S1). The ground stays: --bg-hover is darker than --bg-row in the dark theme, so the row would sink, not lift. No press, opening is the answer. Keyboard focus is the ring inside the row's own corner, never on :focus. */
+@media (hover: hover) {
+  .disclosure:has(> summary:hover) { box-shadow: var(--line-edge-lit); }
+  .disclosure > summary:hover::after { color: var(--text-link); }
+}
 .disclosure > summary:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: calc(-1 * var(--size-edge)); border-radius: var(--radius-card); }
 
 /* its motion, D-235, the FAQ's in v4 (faq-home.css .fq-a, .fq-in, .fq-x, .fq-i::before): the pink edges fade in, the plus turns half round
-   as its upright bar shrinks to a minus, and motion.js slides the answer open and shut in --motion-disclosure, its words rising in after it.
+   as its upright bar shrinks to a minus, and motion.js slides the answer open and shut in --dur-slow, its words rising in after it.
    In a group (name) one is open at a time: opening one slides the other shut. While one slides shut it is .is-closing and already looks shut */
-.disclosure::before, .disclosure::after { content: ''; position: absolute; left: 0; right: 0; height: var(--size-edge); background: var(--line-pink-fade); pointer-events: none; opacity: 0; transition: opacity .3s; }
+.disclosure::before, .disclosure::after { content: ''; position: absolute; left: 0; right: 0; height: var(--size-edge); background: var(--line-pink-fade); pointer-events: none; opacity: 0; transition: opacity var(--dur-base) var(--ease-standard); }
 .disclosure::before { top: 0; } .disclosure::after { bottom: 0; }
 .disclosure[open]:not(.is-closing)::before, .disclosure[open]:not(.is-closing)::after { opacity: 1; }
-.disclosure > summary::after { transition: rotate .35s var(--motion-ease-disclosure), background-size .35s var(--motion-ease-disclosure), color .3s; }
+.disclosure > summary::after { transition: rotate var(--dur-base) var(--ease-enter), background-size var(--dur-base) var(--ease-enter), color var(--dur-base) var(--ease-standard); }
 .disclosure[open]:not(.is-closing) > summary::after { rotate: 180deg; color: var(--text-link); background: linear-gradient(currentColor, currentColor) center / var(--len) var(--bar) no-repeat, linear-gradient(currentColor, currentColor) center / var(--bar) 0 no-repeat; }
 .disclosure.is-sliding > .disclosure__body { overflow: hidden; }
-@media (prefers-reduced-motion: reduce) { .disclosure::before, .disclosure::after, .disclosure > summary::after { transition: none; } }

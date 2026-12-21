@@ -108,12 +108,16 @@
     <div><span class="cp-label">Maximum price <output id="s-out">20</output></span><input class="range range--tap" type="range" min="0" max="55" step="0.05" value="20" style="--fill:36.4%" aria-label="Maximum price" id="s-range"></div>
   </div></div>
   <p>Snapshots of the same instance, dark on the left and light on the right, taken with reduced motion.</p>
-<div class="cp-shots"><figure class="cp-shot"><div class="kt-pair"><div><img src="screens/states/range-range-focus-dark.png" alt="Focus-visible: the ring stands off the thumb, dark theme" loading="lazy"></div><div><img src="screens/states/range-range-focus-light.png" alt="Focus-visible: the ring stands off the thumb, light theme" loading="lazy"></div></div><figcaption><b>Focus-visible: the ring stands off the thumb</b> <code>--line-focus</code></figcaption></figure></div>
+<div class="cp-shots"><figure class="cp-shot"><div class="kt-pair"><div><img src="screens/states/range-range-focus-dark.png" alt="Focus-visible: the ring stands off the thumb, dark theme" loading="lazy"></div><div><img src="screens/states/range-range-focus-light.png" alt="Focus-visible: the ring stands off the thumb, light theme" loading="lazy"></div></div><figcaption><b>Focus-visible: the ring stands off the thumb</b> <code>--line-focus</code></figcaption></figure><figure class="cp-shot"><div class="kt-pair"><div><img src="screens/states/range-range-hover-dark.png" alt="Hover: the thumb grows by 12 percent, dark theme" loading="lazy"></div><div><img src="screens/states/range-range-hover-light.png" alt="Hover: the thumb grows by 12 percent, light theme" loading="lazy"></div></div><figcaption><b>Hover: the thumb grows by 12 percent</b> <code>--dur-fast</code></figcaption></figure><figure class="cp-shot"><div class="kt-pair"><div><img src="screens/states/range-range-active-dark.png" alt="Held: the glow is drawn in, dark theme" loading="lazy"></div><div><img src="screens/states/range-range-active-light.png" alt="Held: the glow is drawn in, light theme" loading="lazy"></div></div><figcaption><b>Held: the glow is drawn in</b> <code>--range-thumb-line</code></figcaption></figure></div>
   <ul class="kt-list">
-    <li><b>Focus-visible is the one state <code>kit.css</code> draws</b>: a 2px ring set <code>--space-1</code> off the control, farther than the other controls' so it clears the thumb's glow. Its colour is <code>--line-focus</code>, white on the dark theme and navy on paper.</li>
-    <li><b>No hover face:</b> the thumb already carries the glow at rest, and a pointer's press is the drag itself. A range never draws a refusal: its value is always inside its ends.</li>
+    <li><b>Focus-visible</b> is a 2px ring set <code>--space-1</code> off the control, farther than the other controls' so it clears the thumb's glow. Its colour is <code>--line-focus</code>, white on the dark theme and navy on paper.</li>
+    <li><b>The thumb answers the pointer</b> since stage 11 step 3 (D-301): it grows as the Favourite's heart does, and held it draws its glow in, as the act does. A range never draws a refusal: its value is always inside its ends.</li>
     <li><b>No disabled look:</b> the range stays live (D-58); only the Button draws disabled (D-239, D-263).</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response. Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The thumb grows by 12 percent</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>Its glow is drawn in</td><td>held</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr></tbody></table></div>
+  <p class="kt-note">The thumb's place follows the hand with no motion of its own.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ range           # re-shoot after a change to range.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ range --check   # step 9: fails if a snapshot drifted</pre>
 </section>
@@ -129,7 +133,8 @@ node design/kit/tools/shoot-states.js http://localhost:8765/ range --check   # s
 </section>
 <script>
 window.KIT_SHOTS = [
-  { id: 'range', sel: '#s-range', pad: 5, states: ['focus'] }
+  { id: 'range', sel: '#s-range', pad: 5, states: ['focus'] },
+  { id: 'range', sel: '#s-range', pad: 5, at: { x: Math.round(11 + (document.getElementById('s-range').getBoundingClientRect().width - 22) * .364), y: 22 }, states: ['hover', 'active'] }
 ];
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.getBoundingClientRect(); (b.closest('.cell') || b.parentNode).querySelector('.cp-dim').textContent = Math.round(r.height) + ' high'; });
 [['a-range', 'a-out'], ['s-range', 's-out']].forEach(function (p) { var r = document.getElementById(p[0]), o = document.getElementById(p[1]); r.addEventListener('input', function () { r.style.setProperty('--fill', (r.value / r.max * 100) + '%'); o.textContent = Math.round(r.value * 100) / 100; }); });

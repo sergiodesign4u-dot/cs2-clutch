@@ -15,7 +15,7 @@
    two marks never flicker in step. */
 .rare-mark { position: absolute; pointer-events: none; }
 .rare-mark--ring { z-index: 2; left: 50%; top: var(--mark-ring-top); width: var(--mark-ring-w); height: var(--mark-ring-h); margin-left: calc(var(--mark-ring-w) / -2); overflow: hidden; -webkit-mask: var(--shape-ring-mask) center / 100% 100% no-repeat; mask: var(--shape-ring-mask) center / 100% 100% no-repeat; }
-.rare-mark--ring > i { position: absolute; inset: -40%; animation: rare-mark-turn 1.4s linear infinite;
+.rare-mark--ring > i { --mark-loop: 1.4s; position: absolute; inset: -40%; animation: rare-mark-turn var(--mark-loop) linear infinite;
   background: conic-gradient(from 0deg, transparent 0 62%, color-mix(in srgb, var(--rarity) 60%, var(--bg-mark-on-plate)) 82%, var(--bg-mark-on-plate) 88%, transparent 94%); }
 @keyframes rare-mark-turn { to { transform: rotate(360deg); } }
 .rare-mark--bolt, .rare-mark--fire { overflow: hidden; background-repeat: no-repeat; background-size: 2400% 100%; animation: rare-mark-step var(--mark-loop) steps(24, jump-none) infinite; }

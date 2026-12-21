@@ -582,8 +582,6 @@
   --shadow-rare-orbit: inset 0 0 0 1px rgba(246, 201, 21, .4), 0 0 12px rgba(246, 201, 21, .22); /* the golden orbit's; v4 rare.css .v4-rare-orbit:is(.is-live, .is-calm)::before; рішення користувача, D-209 (v4) carried by D-235 */
   --shadow-rare-plasma-glow: 0 0 12px rgba(210, 43, 206, .45); /* plasma's glow, its edge the tile's own tier; v4 rare.css .v4-rare-plasma:is(.is-live, .is-calm)::before; рішення користувача, D-209 (v4) carried by D-235 */
   --filter-rare-skin: drop-shadow(0 6px 5px rgba(0, 0, 0, .75)); /* a live rare drop's skin lifted off its plate; v4 rare.css .v4-rare.is-live .wf-feed-art; рішення користувача, D-209 (v4) carried by D-235 */
-  --motion-disclosure: .4s; /* an answer sliding open or shut; v4 faq-home.css .fq-a, grid-template-rows .4s; рішення користувача, D-209 (v4) carried by D-235 */
-  --motion-ease-disclosure: cubic-bezier(.2, .7, .2, 1); /* the same, and the plus turning; v4 faq-home.css .fq-a and .fq-x::before; рішення користувача, D-209 (v4) carried by D-235 */
   /* Stage 07 step 5, the case screen in colour assembled from the kit, D-236: the language of its four one-off blocks (part 4.4) and of the open as
      v4 plays it, carried from v4's sheets as they stand; the values are v4's, the names the kit's */
   --gradient-before-plate: linear-gradient(180deg, #14123A, #0E0C2A); /* a Before you open plate; v4 case-blocks.css .wf-case-info[data-v="d"] > p; рішення користувача, D-209 (v4) carried by D-236 */
@@ -662,12 +660,12 @@
      part C. Time, not colour, so none of these has a theme pair. Three durations are the ceiling, not a quota; a fourth is a founder
      decision. The jobs: connection, status, response, and emotion, the fourth kept by the founder at step 1 (D-298) and bounded by design
      principle 2. No spring and no overshoot here: those read as "something went wrong" in exactly the states a person least wants it.
-     The 28 --motion-* tokens above are v4's, carried with the founder's picks; step 3 sorts each into one of these or keeps it as emotion's own. ===== */
+     The 26 --motion-* tokens above (28 until D-301) are v4's, carried with the founder's picks; step 3 sorts each into one of these or keeps it as emotion's own. ===== */
   --dur-fast: 200ms; /* response: hover, press, focus. The founder's pick on the Motion page (D-300), over 150: the value the product already writes most, 72 times in part A, so the answer keeps the pace people see today. Part A: one job written at six values, 80 to 250ms; all six come to this at step 3 */
-  --dur-base: 250ms; /* a change inside a component: a menu opening from its trigger, a chevron turning, a figure moving in its tile. Part A, the middle band 220 to 350ms; 250 is what the Account menu's panel, the Case tile's cost and the Footer's tile already run, the Popover's rise .28s beside them */
-  --dur-slow: 400ms; /* a large element appearing: a layer, the rail's drawer, an answer sliding open. The founder's --motion-disclosure .4s (D-209 carried by D-235), the one appearance the product already draws; part A, 400 and 450 written ten times each */
+  --dur-base: 300ms; /* a change inside a component: a menu opening from its trigger, a chevron turning, a figure moving in its tile. The founder's yes at step 3 (D-301), up from 250: beside --dur-fast at 200 the two read as one speed. Part A, the middle band 220 to 350ms; 300 is what the product writes most after 200, 19 times */
+  --dur-slow: 400ms; /* a large element appearing: a layer, the rail's drawer, an answer sliding open. The founder's answer sliding open, .4s (D-209 carried by D-235; it reads this token since D-301), the one appearance the product already draws; part A, 400 and 450 written ten times each */
   --ease-standard: cubic-bezier(.25, .1, .25, 1); /* most transitions: a state changing in place and back. The keyword ease written out: part A, 93 of the product's written curves; read from here so it changes in one place */
-  --ease-enter: cubic-bezier(.2, .7, .2, 1); /* an element arriving: a sharp start, a long settle, no overshoot. Part C row 1, the founder's disclosure curve, --motion-ease-disclosure (D-209 carried by D-235); tones T3 and T4 refuse a spring on a layer */
+  --ease-enter: cubic-bezier(.2, .7, .2, 1); /* an element arriving: a sharp start, a long settle, no overshoot. Part C row 1, the founder's disclosure curve (D-209 carried by D-235; the Disclosure reads this token since D-301); tones T3 and T4 refuse a spring on a layer */
   --ease-exit: cubic-bezier(.5, 0, .75, 0); /* an element leaving: a slow start that shuts fast. The founder's fold, --motion-ease-fold (D-209 carried by D-232), the one exit the product already draws */
   --move-sm: .25rem; /* 4px at 16px: a small move, a menu dropping from its trigger, a field nudged on a refusal. Part A, --space-1 in popover-menu.css and field.css; the founder's card lift --size-lift 3px is the same order, and step 3 decides whether it reads this */
   --move-md: 1.5rem; /* 24px at 16px: a layer rising into place, part C row 1, "the card rises a short way". Part A, --space-5 in the Popover's rise; past one and a half times an element's height a move reads as travel, not as connection */
@@ -1166,7 +1164,7 @@
   --button-ghost-bg: var(--color-button-ghost); /* the ghost's translucent ground; dark the navy at .55 kit.css draws, light the light tile veil */
   --button-ghost-bg-hover: var(--color-button-ghost-hover); /* the ghost's fill under the pointer and on focus, the act pink at .20 */
   --button-ghost-depth-hover: var(--shadow-button-ghost); /* the ghost's glow under the pointer */
-  --button-depth-active: var(--shadow-button-press); /* the press: the act's glow drawn in, .08s */
+  --button-depth-active: var(--shadow-button-press); /* the press: the act's glow drawn in, on --dur-fast since D-301 */
   --button-close-bg: var(--color-veil-soft); /* the close cross's square, a soft veil over a dialog's art or ground */
   --button-bg-disabled: var(--color-disabled); /* the one disabled look of the product, Exchange on My items (D-239): a lavender wash, the words muted; everywhere else a control stays live and refuses
      (D-58) */

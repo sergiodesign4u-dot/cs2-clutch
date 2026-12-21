@@ -20,7 +20,7 @@
 .crumb { color: var(--text-base); font-size: var(--size-chip); font-weight: 700; letter-spacing: var(--tracking-caps); line-height: 1.2; text-transform: uppercase; }
 .crumb > ol { display: flex; flex-wrap: wrap; gap: var(--space-1-5); margin: 0; padding: 0; list-style: none; }
 .crumb li + li::before { content: '/'; margin-right: var(--space-1-5); color: var(--text-body); opacity: .6; }
-.crumb a { color: var(--text-body); text-decoration: none; }
+.crumb a { color: var(--text-body); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }
 .crumb [aria-current] { color: var(--text-hi); }
 
 /* on a plate: the band and the stage keep their colour in both themes, so the words on them do */

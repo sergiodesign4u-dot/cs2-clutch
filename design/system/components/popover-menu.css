@@ -29,7 +29,8 @@
 .popover { position: relative; display: inline-flex; }
 .popover__panel { display: none; }
 .popover__trigger[aria-expanded="true"] ~ .popover__panel { display: block; }
-.popover__trigger { display: inline-flex; align-items: center; justify-content: center; border: 0; font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.popover__trigger { display: inline-flex; align-items: center; justify-content: center; border: 0; font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
+@media (hover: hover) { .popover__trigger:not([aria-expanded="true"]):hover { background: var(--bg-hover); box-shadow: inset 0 0 0 var(--size-hairline) var(--line-act); } } /* a trigger that is shut answers the pointer since stage 11 step 3 (D-301, S4), with the ring the Checkbox and the Radio light; the ground alone shows nothing in the light theme, where --bg-hover equals --bg-tile. Open, it keeps its own face */
 .popover__trigger:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
 .popover__scrim { display: none; }
 
@@ -43,10 +44,11 @@
 .popover__flag--pt { --flag: var(--art-flag-pt); } .popover__flag--es { --flag: var(--art-flag-es); } .popover__flag--ua { --flag: var(--art-flag-ua); }
 .popover--lang .popover__trigger[aria-expanded="true"] ~ .popover__panel { display: flex; }
 .popover--lang .popover__panel { position: absolute; z-index: 10; bottom: calc(100% + var(--space-2)); right: 0; flex-direction: column; gap: var(--space-2); box-sizing: border-box; width: var(--popover-lang-menu); max-width: calc(100vw - 2 * var(--space-4)); padding: var(--space-4);
-  border: var(--size-hairline) solid var(--color-line); border-radius: var(--radius-m); background: var(--bg-menu); box-shadow: var(--shadow-panel); color: var(--text-base); font-size: var(--size-xs); line-height: 1.2; text-align: left; }
+  border: var(--size-hairline) solid var(--color-line); border-radius: var(--radius-m); background: var(--bg-menu); box-shadow: var(--shadow-panel); color: var(--text-base); font-size: var(--size-xs); line-height: 1.2; text-align: left; animation: popover-lift var(--dur-base) var(--ease-enter); } /* it opens upward, so it lifts from its trigger (D-301) */
+@keyframes popover-lift { from { translate: 0 var(--move-sm); opacity: 0; } }
 .popover__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--size-edge); }
 .popover__opt { display: flex; align-items: center; justify-content: flex-start; gap: var(--space-2); min-height: var(--size-button-m); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-s); background: none; color: var(--text-base);
-  font-family: inherit; font-size: var(--size-label); font-weight: 500; line-height: 1.2; text-align: left; white-space: nowrap; cursor: pointer; }
+  font-family: inherit; font-size: var(--size-label); font-weight: 500; line-height: 1.2; text-align: left; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
 .popover__opt[aria-current="true"] { background: color-mix(in srgb, var(--bg-lit) 16%, transparent); color: var(--text-hi); }
 .popover__code { flex: 0 0 auto; margin-left: auto; color: var(--text-meta); font-size: var(--size-chip); font-weight: 700; }
 .popover__opt[aria-current="true"] .popover__code { color: var(--text-link); }
@@ -54,7 +56,6 @@
 @media (hover: hover) { .popover__opt:hover { background: var(--bg-hover); color: var(--text-hi); } .popover__opt[aria-current="true"]:hover { background: color-mix(in srgb, var(--bg-lit) 16%, transparent); } }
 .popover__note { margin: var(--space-2) var(--space-3) var(--space-1); color: var(--text-meta); font-size: var(--size-chip); line-height: 1.2; }
 /* the language code hid under a 360 window until stage 10 step 4 (D-290): below the product's base width nothing is designed, and its place is 128px at 359 and at 360, so no threshold could hold it */
-@media (prefers-reduced-motion: reduce) { .popover__trigger { transition: none; } }
 
 /* --select, the Select menu, D-238. A field's choice from a short list drawn by the kit in place of the browser's own list, the founder's
    correction of 20 Nov 2026: the trigger is the Select's field with its caret and the value (a flag where the choice is a country), the list
@@ -64,19 +65,18 @@
 .popover--select { display: flex; width: 100%; }
 .popover--select .popover__trigger { position: relative; flex: 1 1 auto; justify-content: flex-start; gap: var(--space-2-5); min-width: 0; min-height: var(--size-button-m); box-sizing: border-box; padding: 0 var(--space-6) 0 var(--space-3);
   border-radius: var(--radius-button); background: var(--bg-tile); box-shadow: var(--line-edge); color: var(--text-hi); font-size: var(--size-label); font-weight: 500; line-height: 1.2; text-align: left; } /* the Select's field */
-.popover--select .popover__trigger::after { content: ''; position: absolute; top: 50%; right: var(--space-4); width: var(--space-2); height: var(--space-2); margin-top: calc(-1 * var(--space-1) - var(--space-hair)); border: solid var(--text-body); border-width: 0 var(--size-edge) var(--size-edge) 0; rotate: 45deg; transition: rotate .2s var(--motion-ease-settle), margin .2s; }
+.popover--select .popover__trigger::after { content: ''; position: absolute; top: 50%; right: var(--space-4); width: var(--space-2); height: var(--space-2); margin-top: calc(-1 * var(--space-1) - var(--space-hair)); border: solid var(--text-body); border-width: 0 var(--size-edge) var(--size-edge) 0; rotate: 45deg; transition: rotate var(--dur-base) var(--ease-standard), translate var(--dur-base) var(--ease-standard); }
 .popover--select .popover__trigger[aria-expanded="true"] { box-shadow: inset 0 0 0 var(--size-edge) var(--line-lit); }
-.popover--select .popover__trigger[aria-expanded="true"]::after { rotate: 225deg; margin-top: 0; }
+.popover--select .popover__trigger[aria-expanded="true"]::after { rotate: 225deg; translate: 0 calc(var(--space-1) + var(--space-hair)); } /* moved by translate, not by its margin, so opening costs no layout (D-301) */
 .popover--select .popover__val { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .popover--select .popover__panel { position: absolute; z-index: 20; top: calc(100% + var(--space-1-5)); left: 0; right: 0; box-sizing: border-box; max-height: calc(6 * var(--size-button-m) + 2 * var(--space-1-5)); overflow-y: auto; padding: var(--space-1-5);
-  border: var(--size-hairline) solid var(--color-line); border-radius: var(--radius-card); background: var(--bg-menu); box-shadow: var(--shadow-panel); animation: popover-drop .18s var(--motion-ease-settle); } /* the language list's panel, dropping under its field */
+  border: var(--size-hairline) solid var(--color-line); border-radius: var(--radius-card); background: var(--bg-menu); box-shadow: var(--shadow-panel); animation: popover-drop var(--dur-base) var(--ease-enter); } /* the language list's panel, dropping under its field */
 .popover--select .popover__list { grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
 .popover--select .popover__opt { width: 100%; padding: 0 var(--space-3); white-space: normal; }
 .popover__opt[aria-selected="true"] { background: color-mix(in srgb, var(--bg-lit) 16%, transparent); color: var(--text-hi); } /* chosen, as the language's current option */
 .popover__opt[aria-selected="true"]::after { content: ''; flex: none; width: var(--space-1-5); height: var(--space-3); margin: 0 var(--space-1) var(--space-hair) auto; border: solid var(--text-link); border-width: 0 var(--size-edge) var(--size-edge) 0; rotate: 45deg; } /* the tick, the current item's pink */
 @media (hover: hover) { .popover__opt[aria-selected="true"]:hover { background: color-mix(in srgb, var(--bg-lit) 16%, transparent); } }
-@keyframes popover-drop { from { translate: 0 calc(-1 * var(--space-1)); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .popover--select .popover__panel { animation: none; } .popover--select .popover__trigger::after { transition: none; } }
+@keyframes popover-drop { from { translate: 0 calc(-1 * var(--move-sm)); opacity: 0; } }
 
 /* --fit, D-232: the language control fills its cell, its content centred, and its list opens up from its start, as the open rail and the
    drawer draw it; in a cell under 60px wide (the closed rail) it is the flag alone on a square tile and its list opens beside it. v4 theme.css
@@ -94,11 +94,10 @@
    and the drawer dimmed by the popover's own scrim, so the drawer's edge never clips it; a press on the scrim or Escape closes it, D-232 */
 @media (width < 56.25rem) { /* a layer measures the window (D-287, Q3) */
   .popover--fit { position: static; }
-  .popover--fit .popover__panel { position: fixed; z-index: 61; inset: auto 0 0 0; width: auto; max-width: none; max-height: 88vh; overflow-y: auto; padding: var(--space-2) var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-l) var(--radius-l) 0 0; background: var(--bg-layer); box-shadow: var(--line-edge), var(--depth-menu); animation: popover-rise .28s cubic-bezier(.2, .7, .2, 1); }
+  .popover--fit .popover__panel { position: fixed; z-index: 61; inset: auto 0 0 0; width: auto; max-width: none; max-height: 88vh; overflow-y: auto; padding: var(--space-2) var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-l) var(--radius-l) 0 0; background: var(--bg-layer); box-shadow: var(--line-edge), var(--depth-menu); animation: popover-rise var(--dur-base) var(--ease-enter); }
   .popover--fit .popover__panel::before { content: ''; display: block; flex: none; width: var(--popover-handle); height: var(--space-1); margin: 0 auto var(--space-2-5); border-radius: var(--radius-xs); background: var(--bg-handle); }
   .popover--fit .popover__trigger[aria-expanded="true"] ~ .popover__scrim { display: block; position: fixed; inset: 0; z-index: 60; background: var(--bg-scrim-sheet); }
 }
-@media (prefers-reduced-motion: reduce) { .popover--fit .popover__panel { animation: none; } }
 
 /* kit.css line 3709; the Popover menu's phone sheet (--fit) and the Account menu's sheet both rise with it; declared once, here, the first of them to load (round 2: a keyframe two blocks name is declared once, by the parent, in the file of its first reader) */
-@keyframes popover-rise { from { translate: 0 var(--space-5); opacity: 0; } }
+@keyframes popover-rise { from { translate: 0 var(--move-md); opacity: 0; } }

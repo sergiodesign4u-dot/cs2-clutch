@@ -118,6 +118,9 @@
     <li><b>The white tone is the same on every state.</b> On a plate it keeps its colour under the pointer and takes the same ring (<code>--line-focus</code>), so it is not shot again.</li>
     <li><b>No disabled look.</b> A link that cannot go anywhere is not drawn as a link; it is text (D-58).</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response. Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The colour</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr></tbody></table></div>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ text-link           # re-shoot after a change to text-link.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ text-link --check   # step 9: fails if a snapshot drifted</pre>
 </section>

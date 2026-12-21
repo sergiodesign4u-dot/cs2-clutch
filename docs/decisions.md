@@ -8788,3 +8788,21 @@ The atoms keep their places for their own reason: a component measures its neare
 **Open, before the css.** Q1, the Button's sheen, `.6s`: recommended `--dur-slow`, playing out as well as in. Q2, `--dur-base`: recommended 300ms instead of 250, because 250 beside 200 reads as one speed.
 
 **Next.** The founder's answers, then the atoms' css.
+
+## D-301. Stage 11 step 3, round 1: the atoms' motion on the tokens
+
+**Date.** 22 December 2026. **Founder.** "да" (yes) to both questions of `D-300`: the Button's light in 400ms, in and back out; `--dur-base` at 300ms.
+
+**What was made.** The 17 atoms that move read `--dur-*` and `--ease-*`, each transition naming its properties, on the base rule; the 10 others stay still, each with its reason. States that jumped now answer in 200ms: Tabs, Segmented control, Breadcrumb, Text field, Text area, the menu's options. Four atoms got the states ordered at `D-298`: under the pointer the Disclosure's edge brightens and its plus turns pink, the menu's trigger lights its edge in the act's pink, the Range's thumb grows and draws its glow in while held, the Button's tile and close press. The language list, which jumped open, lifts from its trigger. The menu's caret moves by `translate` instead of its margin.
+
+**Less motion.** Eight rules written one by one left the atoms' files (`transition: none`, `animation: none`): the token block does their work, at 1ms. The rules that stop a loop or undo a move stay.
+
+**Tokens.** `--dur-base` 250 to 300ms; `--motion-disclosure` and `--motion-ease-disclosure` deleted, their values held by `--dur-slow` and `--ease-enter`; rows in `design/kit/docs/tokens-audit.md`, "Stage 11 step 3".
+
+**Documentation.** A Motion part under States on the 17 pages; a Motion column in `design/kit/inventory.md`; the table with the measured values in `design/kit/docs/motion.md` and on `design/kit/motion.html`, "Components".
+
+**Carried to the next rounds.** The Filter chip's cross draws no press, because the chip's own rule keeps its ground clear: round 2. The Account menu's sheet still runs its own .28s on the shared `popover-rise`: round 2.
+
+**Proof.** The computed style of every element on all 59 screen states and the overview, at 1440 and 360 with less motion, against the commit before: 120 loads, about 13.9 million values, none differs at rest. The transitions of the 17 read on their pages in Chromium and WebKit, the same in both, 1ms with less motion; the Range's thumb is seen in its state shots, since a browser does not report it. Home's Disclosure opens and shuts in both engines. 14 new state shots, both themes; two first tries were rejected on them, a ground that sank in the dark theme and one that showed nothing in the light.
+
+**Next.** The founder tries the atoms; then round 2, the 22 molecules, their roll call first.

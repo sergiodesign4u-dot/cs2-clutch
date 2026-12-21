@@ -123,6 +123,10 @@
   <p>No states: it is not interactive. The mark never takes the pointer or focus. What this page shows is what the product's script sets: <code>motion.js</code> reads the host's <code>data-chance</code>, puts <code>.is-mark-a</code>, <code>-b</code> or <code>-c</code> on the host and lays one <code>span.rare-mark</code> in: A into the host's ring (<code>.feed-tile__hit</code>, <code>.drop-card__art</code>, else the card itself), B at the host's end, C as its first child. The page does not run the script; the samples carry the markup it writes. The Drop card's reveal under the pointer and with focus inside is the Drop card's state, not the mark's.</p>
   <p>For whoever asked for less motion the mark stands still, as <code>rare-mark.css</code> has it: the light at its first turn, the first frame of the lightning and the plasma. Below, the three marks on Feed tiles shot with reduced motion, dark on the left and light on the right.</p>
   <div class="cp-shots"><figure class="cp-shot"><div class="kt-pair"><div><img src="screens/states/rare-mark-still-dark.png" alt="A, B and C standing still, dark theme" loading="lazy"></div><div><img src="screens/states/rare-mark-still-light.png" alt="A, B and C standing still, light theme" loading="lazy"></div></div><figcaption><b>Reduced motion: A, B and C stand still</b> <code>animation: none</code></figcaption></figure></div>
+  <h3>Motion</h3>
+  <p>The job: emotion, "signals outcomes". Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The ring's light turns, a loop</td><td>a rare drop</td><td><code>--mark-loop</code>, 1.4s</td><td><code>linear</code></td></tr><tr><td>The bolt and the plasma, 24 frames, a loop</td><td>a rare drop</td><td><code>--mark-loop</code>, 1s and 1.2s</td><td><code>steps(24)</code></td></tr></tbody></table></div>
+  <p class="kt-note">With less motion each stands at its first frame. The live marks are above.</p>
 </section>
 
 <section class="kt-sec" id="tech">
