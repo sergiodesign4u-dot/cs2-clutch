@@ -369,6 +369,24 @@ The founder: "да" (yes), to Q1 to Q4 of the consistency audit as recommended (
 
 **Proof.** `design/kit/tools/snap-screens.js` over the 120 loads of `design/_nav.js`, twice before and once after the px to rem move, the grid gap and the fill class: 0 differences in 4 619 175 cells. After the raise, every difference is on the elements named above and their boxes (403 groups), no load scrolls sideways, and the re-measure of every state at 375 and 1440 finds no text under 11px or at a half pixel but the ▼ mark.
 
+### Stage 11 step 2: the motion tokens (`D-299`)
+
+The founder: "да" (yes), to step 2 as proposed after step 1 (`D-298`). Eight new primitives at the end of the primitive block of `tokens.css`, and one `@media (prefers-reduced-motion: reduce)` block directly under it; no value changes and no component reads them yet. The registry and the reasons are in `design/kit/docs/motion.md`, "Step 2: the tokens".
+
+| Variable | Was | Becomes | Why |
+|---|---|---|---|
+| `--dur-fast` (new) | none | `150ms` | response: hover, press, focus; part A, one job written at six values, 150 the most written under the ~150ms a press reads as an answer to |
+| `--dur-base` (new) | none | `250ms` | a change inside a component; part A, the middle band 220 to 350ms, the Account menu's and the Case tile's value |
+| `--dur-slow` (new) | none | `400ms` | a large element appearing; the founder's `--motion-disclosure` .4s (`D-235`) |
+| `--ease-standard` (new) | none | `cubic-bezier(.25, .1, .25, 1)` | most transitions; the keyword `ease`, 93 of the product's written curves |
+| `--ease-enter` (new) | none | `cubic-bezier(.2, .7, .2, 1)` | an element arriving; part C row 1, the founder's disclosure curve (`D-235`) |
+| `--ease-exit` (new) | none | `cubic-bezier(.5, 0, .75, 0)` | an element leaving; the founder's fold, `--motion-ease-fold` (`D-232`) |
+| `--move-sm` (new) | none | `.25rem` | a small move; `--space-1` in the Popover's drop and the Field's nudge |
+| `--move-md` (new) | none | `1.5rem` | a layer rising into place; part C row 1, `--space-5` in the Popover's rise |
+| the five above under `prefers-reduced-motion: reduce` | none | `1ms` and `0px` | one block redefines the tokens; every reader obeys by itself; no safety net on `*` until step 5 |
+
+No theme pair: time is not colour. The 28 `--motion-*` tokens of v4 are unchanged; step 3 sorts each.
+
 ## The pixel proof (step 8)
 
 Carried out on the founder's "го" (go), 30 November 2026, `D-274`. The 44 coloured screens `design/*.html` move from `design/kit/kit.css` onto `design/system/index.css`: the link and the rename map written into their markup in one pass (`.playwright-mcp/s08/apply-rename.js --write --link`, the transform step 6 measured in the browser, `D-269` Q3). With them the product's scripts and the ways to pay move by `git mv` into the system (`D-258`, pick 2): `kit.js`, `stage.js`, `items.js`, `motion.js`, `catalogue.js`, `fair.js`, `pay.js` and `rp.js` to `design/system/js/`, `marks/` to `design/system/marks/`.

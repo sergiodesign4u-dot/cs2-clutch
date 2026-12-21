@@ -123,7 +123,7 @@ window.NAV = [
       { label: 'Tokens + Components', page: 'design/kit/overview.html',   done: true }, // the stand's hub exists since stage 08 step 4; the group stays wip until stage 11
       { label: 'System guide',        page: 'design/kit/why.html',        done: true }, // stage 09 step 3, D-283: the page exists; the group stays wip until stage 11
       { label: 'Responsive',          page: 'design/kit/responsive.html', done: true }, // stage 10 step 2, D-288: the page exists; the group stays wip until stage 11
-      { label: 'Animation',           page: 'design/kit/motion.html',     done: false }
+      { label: 'Animation',           page: 'design/kit/motion.html',     done: true }  // stage 11 step 2, D-299: the page exists; stage 11 step 6 takes wip off the group
   ]},
   { label: 'Rollout',            page: null,                       done: false },
   { label: 'Handoff',            page: null,                       done: false }

@@ -1,14 +1,77 @@
 # Motion: the census, the moments, the character (stage 11)
 
-Written at stage 11 step 1, 21 December 2026 (`D-298`). The founder: "давай как рекомендуешь" (let's do as you recommend), to the step's three tables and to Q1 and Q2 below. Its page is `design/kit/motion.html`, registered in `/_nav.js` as the Design System group's fourth child; step 2 builds it, and until then this file is read here only.
+Written at stage 11 step 1, 21 December 2026 (`D-298`). The founder: "давай как рекомендуешь" (let's do as you recommend), to the step's three tables and to Q1 and Q2 below. Its page is `design/kit/motion.html`, registered in `/_nav.js` as the Design System group's fourth child and on the stand's panel in Foundations after Responsive; step 2 built it (`D-299`), and it shows every table of this file.
 
-Three parts in a fixed order: **A**, what moves today and with which numbers, measured; **B**, the moments where motion has a job, from two corpora; **C**, the character of at most three moments, from references. Nothing here is code: the tokens come at step 2, the components' motion at step 3.
+Three parts in a fixed order: **A**, what moves today and with which numbers, measured; **B**, the moments where motion has a job, from two corpora; **C**, the character of at most three moments, from references. Step 2 added the tokens and their reduced motion block (below, before part A); the components' motion comes at step 3.
 
 ## The founder's decisions at step 1
 
 - **Q1, a fourth job.** The course allows three jobs, connection, status and response, and cuts every motion without one. `CLAUDE.md` design principle 2 names a fourth, and it is kept: **emotion**, bounded by principle 2's own three phrases, "amplifies the reveal", "signals outcomes", "keeps the platform alive". The founder's approved motion of v4 (`D-209`, `D-235` and the stage records) stays; it moves onto tokens and obeys reduced motion like the rest. Any motion with none of the four jobs is cut.
 - **Q2, the states that are missing.** The eight component states missing below (part B, "STATE NEEDED, components") are ordered at step 3 by stage 08's five-part rule, never drawn as a class no product wears. The six processes that exist only in the grey screens (part B, "STATE NEEDED, screens") are carried as rows for stage 12, which builds those screens; this stage draws none of them.
 - **Part C's source, option (a), founder of 21 December 2026.** motionsites, the course's language source, could not be used: the free plan's three prompts were spent, 0 left. The character comes from the founder's own approved v4 motion, plus one live look at the benchmark's public page.
+
+## Step 2: the tokens (`D-299`)
+
+The tokens of motion are primitives in `design/system/tokens.css`, at the end of the primitive block, by the same mechanism as the radii, the spaces and the points of width; no new level of tokens. Time is not colour, so none has a theme pair. Each carries its origin in a comment; the page shows those comments as they stand in the file.
+
+### The four jobs
+
+| Job | What it says | Seen by | Reads |
+|---|---|---|---|
+| Connection | where this came from and where it went | the page stays under a layer; a menu drops from its trigger | `--dur-base` or `--dur-slow`, `--ease-enter` and `--ease-exit`, `--move-sm` or `--move-md` |
+| Status | what is happening now | a mark pulses in opacity while a wait runs, the words cross when it ends | a loop of its own; `--dur-base` for the change |
+| Response | the press was heard | the fill changes under the pointer, the control gives under a press | `--dur-fast`, `--ease-standard` |
+| Emotion, the fourth (Q1 of step 1) | the reveal, the outcome, a live platform: principle 2's three phrases | the founder's approved v4 motion, on its own pages | its own tokens, sorted at step 3 |
+
+### The registry of durations
+
+| Token | Value | Job | Why this number |
+|---|---|---|---|
+| `--dur-fast` | `150ms` | response: hover, press, focus | Part A: one job written at six values, 80 to 250ms; 150 is the most written at or under the ~150ms a press still reads as an answer to (Checkbox, Radio, the Item card's share, the close button, the Case tile's tip). The 72 writes of 200ms are mostly colour fades on hover and come to this at step 3. |
+| `--dur-base` | `250ms` | a change inside a component | Part A, the middle band 220 to 350ms; 250 is what the Account menu's panel, the Case tile's cost and the Footer's tile already run, the Popover's rise .28s beside them. |
+| `--dur-slow` | `400ms` | a large element appearing | The founder's `--motion-disclosure` .4s (`D-209` carried by `D-235`), the one appearance the product already draws; part A, 400 and 450 written ten times each. Needed: the layers and the rail's drawer appear. |
+
+No fourth: no row of part B stays open without one. The loops (the live dot's 1.6s, the banner's, the rare marks') are not durations of a job but the length of a loop, and the emotion job's own.
+
+### The registry of curves
+
+| Token | Value | Job | Where it comes from |
+|---|---|---|---|
+| `--ease-standard` | `cubic-bezier(.25, .1, .25, 1)` | most transitions: a state changing in place and back | No row in part C, so derived from its job and from the census: the keyword `ease` written out, 93 of the product's written curves. |
+| `--ease-enter` | `cubic-bezier(.2, .7, .2, 1)` | an element arriving: a sharp start, a long settle | Part C, row 1 (a layer appears): the founder's disclosure curve, `--motion-ease-disclosure` (`D-209` carried by `D-235`). Tones T3 and T4 refuse a spring on a layer, so `--motion-ease-open` was not taken. |
+| `--ease-exit` | `cubic-bezier(.5, 0, .75, 0)` | an element leaving: a slow start that shuts fast | The founder's fold, `--motion-ease-fold` (`D-209` carried by `D-232`), the one exit the product already draws. Part C has no exit row; the fold is the job's own curve, already approved. |
+
+No spring and no overshoot: they read as "something went wrong" in exactly the states a person least wants it. The overshoots v4 drew, `--motion-ease-pop`, `--motion-ease-bounce` and `--motion-ease-open`, are read today on lifts, pops and the case stage's columns; step 3 confirms each as the emotion job's or moves it onto one of the three.
+
+### Distances
+
+| Token | Value | Job | Where it comes from |
+|---|---|---|---|
+| `--move-sm` | `.25rem` (4px at 16px) | a small move: a menu dropping from its trigger, a field nudged on a refusal | `--space-1` in the Popover's drop and the Field's nudge. The founder's card lift `--size-lift` 3px (`D-209`) is the same order; step 3 decides whether it reads this. |
+| `--move-md` | `1.5rem` (24px at 16px) | a layer rising into place | Part C row 1, "the card rises a short way": `--space-5` in the Popover's rise. Past one and a half times an element's height a move reads as travel, not as connection. |
+
+### Reduced motion, and how it works
+
+Written in the same pass as the tokens, directly under the primitive block:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 1ms; --dur-base: 1ms; --dur-slow: 1ms; --move-sm: 0px; --move-md: 0px; }
+}
+```
+
+- **One mechanism.** The tokens are redefined, not thirty rules: every component that reads `var()` obeys by itself, and every component stage 12 adds will obey knowing nothing about it.
+- **Why `@media` works here and did not at stage 10.** There a query was asked about a variable's value, `@media (width < var(--bp))`, and a media condition is computed before any variable exists. Here nothing is asked of a variable: inside the query a variable is redefined, which is the ordinary cascade.
+- **1ms, not 0.** A transition of 0 fires no `transitionend`, and a script waiting for one would wait for ever. A move becomes 0px; what still changes is opacity and colour, which reduced motion allows.
+- **Not in the block: the emotion job's loops.** A loop at 1ms flickers, so a loop stops by `animation: none` in its own component, as the 43 rules of part A do today.
+- **No safety net on `*` yet.** A rule putting every transition at 1ms `!important` would turn step 5's check green on nothing, hiding every component that does not read these tokens. The audit runs without it first; then the net is decided.
+- **On the page** a switch puts a class on the page's root that redefines the same five tokens, to show what such a reader sees. It is not the check: step 5 emulates the setting in the browser on every screen.
+
+### Not yet: what later steps fill
+
+- **Components** (step 3): each component's transitions onto these tokens, the 28 `--motion-*` tokens of v4 sorted, the 9 declarations moved out of the screen files, the eight missing states of Q2.
+- **Patterns, screen states and the move between screens** (step 4): the fork A, B or C between screens; the one pattern, Page head, moves nothing.
+- **What the override does not reach** (step 5): the cost of a frame, the reduced motion audit by emulation, and every motion that does not read the tokens.
 
 ## A. The census: how it is
 

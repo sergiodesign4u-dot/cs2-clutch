@@ -658,6 +658,35 @@
   --shadow-stage-paper: 0 24px 60px rgba(2, 4, 16, .17); /* the Case head's fall onto a light page: --shadow-stage at a third of its .50; technical, the light pair of D-273 Q10 */
   --shadow-before-plate-paper: inset 0 0 0 1px rgba(6, 10, 30, .1), 0 10px 24px rgba(3, 3, 16, .12); /* the Before you open plate on a light ground: its white .06 edge as the navy .10 of --shadow-edge-ink, its drop at a third of .35; technical, the light pair of D-276 Q13 */
   --shadow-observed-row-paper: inset 0 0 0 1px rgba(6, 10, 30, .1), 0 10px 22px rgba(3, 3, 16, .12); /* a tier row of Published against observed on a light ground: the edge as --shadow-edge-ink, the drop at a third of .35; technical, the light pair of D-276 Q13 */
+  /* ===== Motion, stage 11 step 2 (D-299), from design/kit/docs/motion.md: the census of part A, the moments of part B, the character of
+     part C. Time, not colour, so none of these has a theme pair. Three durations are the ceiling, not a quota; a fourth is a founder
+     decision. The jobs: connection, status, response, and emotion, the fourth kept by the founder at step 1 (D-298) and bounded by design
+     principle 2. No spring and no overshoot here: those read as "something went wrong" in exactly the states a person least wants it.
+     The 28 --motion-* tokens above are v4's, carried with the founder's picks; step 3 sorts each into one of these or keeps it as emotion's own. ===== */
+  --dur-fast: 150ms; /* response: hover, press, focus. Part A: one job written at six values, 80 to 250ms; 150 is the most written at or under the ~150ms a press still reads as an answer to (Checkbox, Radio, the Item card's share, the close button, the Case tile's tip); the 72 writes of 200ms are mostly colour fades on hover and come to this at step 3 */
+  --dur-base: 250ms; /* a change inside a component: a menu opening from its trigger, a chevron turning, a figure moving in its tile. Part A, the middle band 220 to 350ms; 250 is what the Account menu's panel, the Case tile's cost and the Footer's tile already run, the Popover's rise .28s beside them */
+  --dur-slow: 400ms; /* a large element appearing: a layer, the rail's drawer, an answer sliding open. The founder's --motion-disclosure .4s (D-209 carried by D-235), the one appearance the product already draws; part A, 400 and 450 written ten times each */
+  --ease-standard: cubic-bezier(.25, .1, .25, 1); /* most transitions: a state changing in place and back. The keyword ease written out: part A, 93 of the product's written curves; read from here so it changes in one place */
+  --ease-enter: cubic-bezier(.2, .7, .2, 1); /* an element arriving: a sharp start, a long settle, no overshoot. Part C row 1, the founder's disclosure curve, --motion-ease-disclosure (D-209 carried by D-235); tones T3 and T4 refuse a spring on a layer */
+  --ease-exit: cubic-bezier(.5, 0, .75, 0); /* an element leaving: a slow start that shuts fast. The founder's fold, --motion-ease-fold (D-209 carried by D-232), the one exit the product already draws */
+  --move-sm: .25rem; /* 4px at 16px: a small move, a menu dropping from its trigger, a field nudged on a refusal. Part A, --space-1 in popover-menu.css and field.css; the founder's card lift --size-lift 3px is the same order, and step 3 decides whether it reads this */
+  --move-md: 1.5rem; /* 24px at 16px: a layer rising into place, part C row 1, "the card rises a short way". Part A, --space-5 in the Popover's rise; past one and a half times an element's height a move reads as travel, not as connection */
+}
+
+/* Reduced motion, stage 11 step 2 (D-299), written in the same pass as the tokens it overrides.
+   ONE MECHANISM: the tokens are redefined, not thirty rules. Every component that reads var() obeys by itself, and so will every component
+   stage 12 adds, knowing nothing about it.
+   WHY @media WORKS HERE AND DID NOT AT STAGE 10: there a query was asked about a variable's value, @media (width < var(--bp)), and a media
+   condition is computed before any variable exists. Here nothing is asked of a variable: inside the query a variable is redefined, which is
+   the ordinary cascade. The two are different things, and mixing them up is expensive.
+   1ms and not 0: a transition of 0 fires no transitionend, and a script waiting for one would wait for ever. A move becomes 0px: what still
+   changes is opacity and colour, which reduced motion allows.
+   NOT HERE: the loops of the emotion job. A loop at 1ms flickers, so a loop stops by animation: none in its own component (43 such rules
+   today, design/kit/docs/motion.md part A); step 5 proves the lot.
+   NO SAFETY NET on * yet: a rule putting every transition at 1ms !important would turn step 5's check green on nothing, hiding every
+   component that does not read these tokens. The audit runs without it first, then the net is decided. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 1ms; --dur-base: 1ms; --dur-slow: 1ms; --move-sm: 0px; --move-md: 0px; }
 }
 
 /* the live drop tile on a phone, founder of 4 Nov 2026: "лайв фид в раза два меньше по высоте"; D-209; from design/v4/theme.css */

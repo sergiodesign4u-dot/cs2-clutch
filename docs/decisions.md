@@ -8758,3 +8758,19 @@ The atoms keep their places for their own reason: a component measures its neare
 **Rejected.** Cutting the approved decorative motion under the three-job rule; a duration taken from the benchmark; drawing a state class no product wears.
 
 **Next.** Step 2: the motion tokens, the reduced-motion block in `tokens.css`, and `design/kit/motion.html`.
+
+## D-299. Stage 11 step 2: the motion tokens, the reduced motion block, the motion page
+
+**Date.** 21 December 2026. **Founder.** "да" (yes), to step 2 as proposed after step 1 (`D-298`): the motion tokens and the foundations page, the founder to look at the numbers on the page before any component reads them.
+
+**What was made.** Eight primitives at the end of the primitive block of `design/system/tokens.css`, each with its origin: `--dur-fast` 150ms, `--dur-base` 250ms, `--dur-slow` 400ms; `--ease-standard` (the keyword `ease`, 93 writes in part A), `--ease-enter` (part C row 1, the founder's disclosure curve, `D-235`), `--ease-exit` (the founder's fold, `D-232`); `--move-sm` .25rem and `--move-md` 1.5rem. Under it, in the same pass, one `@media (prefers-reduced-motion: reduce)` block redefining the five durations and distances to 1ms and 0px. No theme pair. The registry and its reasons: `design/kit/docs/motion.md`, "Step 2: the tokens"; the rows: `design/kit/docs/tokens-audit.md`, "Stage 11 step 2".
+
+**The page.** `design/kit/motion.html`: the four jobs live (a layer, a wait, a press, and the emotion job's pages), the three durations, three curves and two distances each run side by side on one press, a switch that slows every demo four times, a switch that previews reduced motion by redefining the same tokens on the page's root, stubs for screen states, patterns, the move between screens (step 4) and the cost of a frame (step 5), and every table of step 1: the moments with a "done / deferred" column, the character references, the census. Registered: `/_nav.js` Animation `done: true` (the group keeps `wip` until step 6); the stand's panel, Foundations, after Responsive; cross-links from Responsive (a change at a point is a candidate moment) and from Geometry and motion (v4's 28 tokens until step 3 sorts them).
+
+**Choices the founder reviews on the page.** `--dur-fast` at 150 and not the 200 the product writes 72 times: the pack's ceiling for a press that reads as an answer; the alternative is 200. `--ease-exit` from the founder's fold rather than a mirror of the enter curve: an exit the product already draws and the founder already approved. No fourth duration: the loops are the emotion job's own. No spring among the three curves; the overshoots of v4 wait for step 3.
+
+**Not done here, on purpose.** No component reads the new tokens yet (step 3); no safety net on `*` (step 5 decides after an audit without it); `DESIGN.md`'s count of primitives is brought up to date at the stage's close.
+
+**Proof.** The 120 loads of `design/_nav.js` before and after: 0 differences in 4 619 175 computed cells. The stand walk: 84 pages, no error, no sideways scroll, nothing under 11px but the named Badge. The page at 360 and 1440, with and without reduced motion: no sideways scroll, every demo plays, the switch turns the five tokens to 1ms and 0px.
+
+**Next.** Step 3: the components' motion onto the tokens, round by level.
