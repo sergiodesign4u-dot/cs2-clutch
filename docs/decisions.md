@@ -8720,3 +8720,5 @@ The atoms keep their places for their own reason: a component measures its neare
 **Rejected.** Converting the 45 to `clamp()`; renaming the frozen v4 video file.
 
 **Next.** The close ritual for `CLAUDE.md`, after the founder's "go"; then README Done and stage 11, Animation.
+
+**The close ritual, done on the founder's "го" (go).** Candidates classified: one rule to `CLAUDE.md`, "Contribution to the system", one sentence on where width lives, added inside the existing paragraph; one sentence deleted from "Files and structure", why `docs/decisions.html` is the only root page, a reason that this record already holds. Budget: 137 lines before, 137 after. The panel-closed habit stays in `responsive.md`, "For stage 12"; the 45 exceptions stay in this record and in `responsive.md`. Status: README row 10 Done; `/_nav.js` keeps `done: true` on Responsive and the group's `wip` for stage 11.
