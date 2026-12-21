@@ -1,6 +1,6 @@
 # Responsive: what already adapts, what each screen does with width, who carries it
 
-Stage 10 of the pipeline. This file is the stage's source of truth for width. Step 1 wrote parts A, B and C on 15 December 2026, by `D-287`. Step 2 added the ladder of the three ways and the registry of points (`D-288`), step 3 the shell decision (`D-289`); step 4 adds the registry of container thresholds and what moved, and from where.
+Stage 10 of the pipeline. This file is the stage's source of truth for width. Step 1 wrote parts A, B and C on 15 December 2026, by `D-287`. Step 2 added the ladder of the three ways and the registry of points (`D-288`), step 3 the shell decision (`D-289`); step 4 adds the registry of container thresholds and what moved, and from where; step 5 the answer on new behaviour (`D-294`).
 
 **Who reads it.**
 - Step 2 derives the points from part A's list.
@@ -312,6 +312,23 @@ Step 3 moved the shell, recorded in "The shell" above. Step 4 moves the rest, le
 - **The stand.** Every stand page compared before and after: no difference.
 
 **The rule for stage 12** is written where the next screens will read it: `architecture.md`, "Contribution to the system", item 6, and one line in `design/system/CLAUDE.md`.
+
+## New behaviour (step 5, `D-294`)
+
+**The product needs no new behaviour at width.** The width audit holds no NEW BEHAVIOUR row (part B, "The estimate"), so step 5 runs in its short form: no split view, no new pattern, no new state, no new string.
+
+**The threshold it was weighed against.** The stage pack opens a split view on two list and detail pairs or more, or on one pair of the main flow, because a split view brings a new state, managed focus and work with history. Six pairs were weighed in part B, "List and detail pairs considered and refused", and none passes:
+
+| Pair | In the main flow | Why it does not pass |
+|---|---|---|
+| `5.9` History to the selected roll's proof | no, Related Job 3 | Q1: the node already widens the rows into columns; a split view is an IA change; the job is secondary for The Opener |
+| `3.1` Cases to `3.3` the case screen | yes | the case screen is the stage of the main job, a long page with its own SEO (`ia/docs/pages/case.md`); beside a list it does not read |
+| `3.3` the item table beside the open control | yes | it rebuilds the composition `D-30` took from the baseline: an IA and baseline decision, not this stage's |
+| `5.1` My items to `5.3` Send to Steam | no | the strip of copies takes the whole width on purpose (`D-111`); beside the inventory it loses the comparison it exists for |
+| `7.3` Public profile to `7.1` the public result | no | `7.3` has no parent in the three legal classes (`ia/docs/sitemap.md`, "Cluster 7") |
+| `0.10` the ticket list to one ticket | no | `B8-3` and `G4` are removed by the deadline and the written ground, not by two tickets side by side |
+
+**What follows.** The points stay two, `--bp-layer-float` and `--bp-shell-wide`, and the shell's question "a screen that takes side space for new behaviour" stays no (`D-289`). At stage 12 a screen that seems to want a split view is an IA change and goes back to the founder; it is not a layout call (stage pack, step 5, item 3).
 
 ## A. The census: what adapts today, and by what
 

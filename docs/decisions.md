@@ -8660,3 +8660,23 @@ The atoms keep their places for their own reason: a component measures its neare
 4. **`kit.html` scrolls sideways at 360 (469px),** older than this stage. Recommended: fix at step 6.
 5. **Firefox is not installed,** so the claim that a size container traps no fixed child is checked in Chromium and WebKit only. Recommended: check it at step 6 if a Firefox build is to hand, or keep it named.
 6. **`ov.png`,** untracked in the root since 24 November. Recommended: the founder says whether it goes to `_archive/` or away.
+
+## D-294. Stage 10 step 5 in its short form: the product needs no new behaviour at width
+
+**Date:** 2026-12-21. **Stage:** 10, step 5. **Founder:** "да" (yes) to the status report that proposed step 5 in its short form and the recommendations on items 2 to 5 of `D-293`.
+
+**The answer.** The width audit holds no NEW BEHAVIOUR row (`responsive.md`, part B, "The estimate"), so step 5 runs in its short form: no split view, no new pattern, no new state, no new string. The line stands in `design/kit/docs/responsive.md`, "New behaviour (step 5, `D-294`)", and in the section New behaviour on `design/kit/responsive.html`, with the six list and detail pairs weighed against the pack's threshold (two pairs or more, or one pair of the main flow) and why each does not pass. Two pairs sit in the main flow, `3.1` to `3.3` and the item table beside the open control on `3.3`; the first does not read beside a list, the second is an IA and baseline decision (`D-30`).
+
+**What follows.** The points stay two; the shell's answer on side space stays no (`D-289`). At stage 12 a screen that seems to want a split view is an IA change and goes back to the founder.
+
+**The open items of `D-293`, as recommended.**
+1. Step 5 in its short form: done by this record.
+2. The roadmap panel's 318px: kept, it is the stand's; the product is judged with the panel closed.
+3. The Case head's name, fluid on the window: weighed for `cqi` at step 6.
+4. `kit.html` sideways at 360: fixed at step 6.
+5. Firefox: checked at step 6 if a build is to hand, otherwise kept named.
+6. `ov.png`: the founder's "yes" did not choose between the two answers, so it went to the ignored `_archive/`, the reversible one; nothing was deleted.
+
+**Rejected.** A split view on any of the six pairs; an empty New behaviour section on the page.
+
+**Next.** Step 6, the critique on two instruments with the width sweep, then the stage's close.
