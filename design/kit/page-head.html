@@ -25,7 +25,7 @@
   .ph-pin { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; font-size: 12px; font-weight: 900; line-height: 1; color: var(--text-on-plate); background: var(--bg-act); box-shadow: 0 0 0 2px var(--bg-page); }
   .ph-gap { position: absolute; font-size: 11px; font-weight: 700; line-height: 1; color: var(--text-on-plate); background: var(--bg-act); padding: 4px 6px; border-radius: 4px; white-space: nowrap; }
   .ph-row { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 18px; align-items: start; }
-  @media (max-width: 899px) { .ph-row { grid-template-columns: minmax(0, 1fr); } }
+  @media (width < 56.25rem) { .ph-row { grid-template-columns: minmax(0, 1fr); } }
   .ph-phone { max-width: 360px; }
   .ph-n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; font-weight: 900; color: var(--text-on-plate); background: var(--bg-act); }
   .ph-vars { display: grid; gap: 14px; }

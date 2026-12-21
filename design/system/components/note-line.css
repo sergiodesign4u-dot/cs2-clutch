@@ -9,7 +9,7 @@
  *   .observed > .note). The refusal is the one that carries the "!" mark, D-231. */
 
 /* Tone: muted (the line), soft (a quieter grey), hi (a saved answer in white), refusal (the line that says what is missing). */
-.note { margin: 0; color: var(--text-meta); font-size: var(--size-chip); line-height: 1.5; }
+.note { max-inline-size: var(--size-measure); margin: 0; color: var(--text-meta); font-size: var(--size-chip); line-height: 1.5; } /* the measure since D-295: on Send to Steam a line ran to 116ch */
 .note--stamp { font-variant-numeric: tabular-nums; } /* an as-of stamp: the figures stand in columns */
 .note--soft { color: var(--text-body); } /* the case's one line, the drop table's stamp */
 

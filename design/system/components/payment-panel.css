@@ -27,7 +27,7 @@
   --pay-head: 260px; /* wireframes/_wf.css .wf-pay-head > *: the code and the country each take at least this, so the pair stacks on a phone */
   --pay-offer: 96px; /* the bonus strip's height, a banner cut to a strip, the founder's correction of 20 Nov 2026 (D-238); технічне рішення */
   --pay-offer-art: 168px; /* the coins' room at the strip's right, three of the brand's coin 6; технічне рішення, D-238 */
-  --pay-offer-art-phone: 96px; /* the same on a phone, so the words keep 232px at 360; технічне рішення, D-238 */
+  --pay-offer-art-narrow: 96px; /* the same on a phone, so the words keep 232px at 360; технічне рішення, D-238 */
   --pay-prov: 136px; /* a provider tile's least width, two to a row at 360 (2 by 136 and the 12px gap in 296); технічне рішення, D-238 */
   --pay-prov-wide: 180px; /* the same from 600px, three to the form's row at 1440, near the reference's tile; технічне рішення, D-238 */
   --pay-prov-h: 104px; /* a provider tile's height, the baseline's SELECT PROVIDER tile of the founder's reference of 20 Nov 2026 read at the panel's scale; D-238 */
@@ -48,8 +48,8 @@
 .pay-panel__offer-art > i:nth-child(3) { width: 24%; bottom: 8%; right: 12%; rotate: 32deg; animation-delay: -4s; opacity: .75; }
 @keyframes offer-coin { from { translate: 0 var(--space-1); } to { translate: 0 calc(-1 * var(--space-1-5)); } }
 @container page (width < 35.5rem) {
-  .pay-panel__offer { align-items: flex-start; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--pay-offer-art-phone) var(--space-4) var(--space-4); }
-  .pay-panel__offer-art { width: var(--pay-offer-art-phone); }
+  .pay-panel__offer { align-items: flex-start; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--pay-offer-art-narrow) var(--space-4) var(--space-4); }
+  .pay-panel__offer-art { width: var(--pay-offer-art-narrow); }
 }
 
 /* step 1: the code and the country, each a Field, side by side where both fit */

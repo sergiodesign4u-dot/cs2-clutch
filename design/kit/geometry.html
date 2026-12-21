@@ -20,7 +20,7 @@
 
 <style>
   .ge-row { display: grid; grid-template-columns: 180px 64px minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line-soft); font-size: 12px; }
-  @media (max-width: 599px) { .ge-row { grid-template-columns: minmax(0, 1fr) 56px; } .ge-row > :last-child { grid-column: 1 / -1; } }
+  @media (width < 37.5rem) { .ge-row { grid-template-columns: minmax(0, 1fr) 56px; } .ge-row > :last-child { grid-column: 1 / -1; } }
   .ge-row > * { min-width: 0; }
   .ge-row > div { overflow: hidden; }
   .ge-bar { height: 16px; border-radius: 3px; background: var(--bg-lit); max-width: 100%; }
@@ -36,7 +36,7 @@
   .ge-bp { display: grid; gap: 6px; }
   .ge-bp div { display: grid; grid-template-columns: 120px 1fr; gap: 10px; font-size: 13px; }
   .mo-row { display: grid; grid-template-columns: 220px 80px minmax(0, 1fr) 64px; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line-soft); font-size: 12px; }
-  @media (max-width: 699px) { .mo-row { grid-template-columns: minmax(0, 1fr) 64px; } .mo-row > :nth-child(3) { grid-column: 1 / -1; } }
+  @media (width < 43.75rem) { .mo-row { grid-template-columns: minmax(0, 1fr) 64px; } .mo-row > :nth-child(3) { grid-column: 1 / -1; } }
   .mo-track { position: relative; height: 22px; border-radius: 11px; background: var(--bg-track); overflow: hidden; }
   .mo-dot { position: absolute; left: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg-lit); }
   .mo-track.is-run .mo-dot { left: calc(100% - 20px); }

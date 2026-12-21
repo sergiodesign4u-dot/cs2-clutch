@@ -8680,3 +8680,29 @@ The atoms keep their places for their own reason: a component measures its neare
 **Rejected.** A split view on any of the six pairs; an empty New behaviour section on the page.
 
 **Next.** Step 6, the critique on two instruments with the width sweep, then the stage's close.
+
+## D-295. Stage 10 step 6, first pass fixed: the critique's six answers and its nineteen rows
+
+**Date:** 2026-12-21. **Stage:** 10, step 6. **Founder:** "как рекомендуешь" (as you recommend), to the six questions of the first pass (`design/kit/docs/critique.md`, "Stage 10, step 6").
+
+**The six answers.**
+1. **Q1, Sign in on a wide window.** The form drawn on the page stands centred in the column inside the gutters, as Responsible play's panel (`D-250`): `layout.css`, from `56.25rem`, `width: auto` and `margin-inline: max(var(--shell-gutter), (100% - var(--dialog-w)) / 2)`. It was 100% wide plus the gutters, cut by up to 38px at windows 900 to 1010 and at the column's left above.
+2. **Q2, the point at 808.** Gone. Sign in's one-column card measures its host, `@container layer` (the layer's frame, new) or `page`, under `47.5rem`, inside the Dialog's `@media (width >= 37.5rem)`. The layer gives the 808 window of before exactly; on Sign in's own page two columns arrive at a 792 window, 16px sooner, named.
+3. **Q3, type at a threshold.** The headings and leads that switched are fluid on their place: the two tokens of step 2, rewritten on `cqi` and read since this step, and seven `clamp()` in the components and Home's blocks. 32 small sizes in compact components still switch; they are the founder's next question, not converted quietly.
+4. **Q4, rule 8.** It says a width `@media` now; the six queries on reduced motion and hover in screen files stay. `D-293`'s count is corrected in `responsive.md`.
+5. **Q5, the roadmap panel's Tab stops.** Hidden, it is `visibility: hidden` once its slide ends, in the root `_nav.css`: every page of the project loses about 70 invisible stops.
+6. **Q6, 22 px art and stage sizes in container queries.** Backlog row 24, with the reason: the art is drawn to its frame.
+
+**The other rows.** The Case head's name on `cqi` with rem ends (row 5, `D-293` item 3); device names to `-narrow` and `-mid` (row 6); the story video's source on `(width < 37.5rem)` (row 7); the hub's styles into `design/overview.css` with rem points (row 8); the Note line and the case's price note at `--size-measure` (row 12); `responsive.md` parts B and C corrected and a section "For stage 12" written for the reader's six questions (rows 10, 11, 18). Every value change has its row in `tokens-audit.md`, "Stage 10 step 6".
+
+**Proof.** Computed style of the 120 loads at 1440 and 360, two records before and one after: at 360 nothing differs but the roadmap panel's `visibility`; at 1440 the differences are the rows named (the measure wraps eleven notes, Sign in centred, its heading's line height 1.12 to 1.1).
+
+**Rejected.** A third point for Sign in; converting the 32 compact sizes without the founder; rem for the art sizes in one pass; leaving the device names.
+
+**The stand.** Rows 13, 14 and 16: the scene frames scroll inside themselves, so no stand page scrolls sideways; captions at the measure; every point in a stand page's `<style>` and in `_page.css` written in rem, two folds kept as rem points (`43.75rem`, `68.75rem`) because a fluid track would change the look on 55 pages; `cp-phone` and `sc-phone` renamed. Row 19 withdrawn: the art's offset is v4's (`D-209`).
+
+**Second pass.** Codex read only and Claude; one row reopened (`kit.html` read six old token names) and closed. `design/kit/docs/critique.md`, "Second pass".
+
+**Open for the founder.** 32 small sizes in compact components still switch at a container threshold: convert them to `clamp()` too, or keep them as named exceptions.
+
+**Next.** The founder's answer on the 32; then the stage's close: the stage 10 section on `pixel-proof.html`, the living docs, the contract checklist, the close ritual for `CLAUDE.md`.

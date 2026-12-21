@@ -32,7 +32,7 @@
      inside the frame rather than over the page, so a narrow window shows the sheet as a phone draws it */
   .cp-frame { position: relative; transform: translateZ(0); overflow: hidden; display: flex; justify-content: flex-end; align-items: flex-start; box-sizing: border-box; width: 380px; max-width: 100%; height: 640px; padding: 16px 16px 0; border-radius: 12px; }
   .cp-frame--closed { height: auto; padding: 16px; }
-  @media (max-width: 599px) { .cp-stage { padding-inline: 0; } .cp-frame { width: 100%; } }
+  @media (width < 37.5rem) { .cp-stage { padding-inline: 0; } .cp-frame { width: 100%; } }
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Molecules &middot; Inputs and menus &middot; level 2</span>

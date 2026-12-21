@@ -6,5 +6,5 @@
 5. A state is a token, not a style in a class: hover, press and focus read --bg-hover, --bg-active, --line-focus and their kin, never a colour written in a :hover.
 6. Every role, state token and component token has its value in [data-theme="light"] too (D-258); one without it is a defect.
 7. A pattern lives in patterns/: from three grey screens, built from components, no style of its own (D-281).
-8. Adaptation lives in a token, a component, a pattern or the shell; @media in a screen file is forbidden (D-293).
+8. Adaptation lives in a token, a component, a pattern or the shell; a width @media in a screen file is forbidden (D-293). A query on the person's settings, reduced motion or hover, is not adaptation and may stand there (D-295). A heading's or a lead's size never switches at a width: it is a clamp() on its place (D-295); 32 small sizes in compact components still switch and wait for the founder (critique, stage 10 step 6, row 3).
 Details: design/kit/docs/architecture.md.

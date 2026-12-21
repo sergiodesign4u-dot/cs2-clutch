@@ -23,16 +23,16 @@
   .wy-plate img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: var(--line-edge); }
   .wy-plate figcaption { font-size: 13px; color: var(--text-meta); max-width: 100ch; }
   .wy-line { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  @media (max-width: 899px) { .wy-line { grid-template-columns: minmax(0, 1fr); } }
+  @media (width < 56.25rem) { .wy-line { grid-template-columns: minmax(0, 1fr); } }
   .wy-step { display: grid; gap: 6px; align-content: start; padding: 14px 16px; border-top: 2px solid var(--text-link); }
   .wy-step + .wy-step { border-left: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
-  @media (max-width: 899px) { .wy-step + .wy-step { border-left: 0; } }
+  @media (width < 56.25rem) { .wy-step + .wy-step { border-left: 0; } }
   .wy-step b { color: var(--text-hi); font-size: 14px; }
   .wy-step span { font-size: 13px; }
   .wy-step code { overflow-wrap: anywhere; }
   .wy-doors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  @media (max-width: 1099px) { .wy-doors { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 599px) { .wy-doors { grid-template-columns: minmax(0, 1fr); } }
+  @media (width < 68.75rem) { .wy-doors { grid-template-columns: 1fr 1fr; } }
+  @media (width < 37.5rem) { .wy-doors { grid-template-columns: minmax(0, 1fr); } }
   .wy-door { display: grid; gap: 8px; align-content: start; padding: 16px 18px; border-radius: 12px; background: var(--bg-card); box-shadow: var(--line-edge); color: inherit; text-decoration: none; }
   .wy-door:hover { box-shadow: var(--line-edge), 0 0 0 2px var(--text-link); }
   .wy-door:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 2px; }
@@ -127,6 +127,7 @@
     <tr><td class="n">21</td><td><b>A summary bar that keeps the act in reach at 360</b></td><td>at 360 Send stands about 3 000px down <code>withdraw.html</code>, under the copy picker; the Commit block's sticky bar does this for the case screen only</td><td>component variant (the Commit block's bar for a settlement) or a pattern</td><td>medium</td></tr>
     <tr><td class="n">22</td><td><b>The copy picker closed on its chosen copy</b></td><td>the cheapest copy is chosen already, and five open pickers make <code>withdraw-many.html</code> 11 821px at 360; a closed row with the chosen copy and "Change" would ask nothing of the person who takes the default</td><td>component (with row 11), a Disclosure holding the picker</td><td>high</td></tr>
     <tr><td class="n">23</td><td><b>Two more ledger states</b>: an item lost that keeps its place in the list, and a round whose proof cannot be read this minute</td><td>History, node 5.9: the grey draws both rows (<code>wireframes/history-mismatch.html</code> and its kin); the Data table's ledger documents one state, <code>data-state="mismatch"</code></td><td>component state (Data table, ledger), each with its reason beside it in the row, never in a tooltip</td><td>medium</td></tr>
+    <tr><td class="n">24</td><td><b>Art and stage sizes in rem inside container queries</b> (stage 10 step 6, D-295)</td><td>22 declarations in <code>@container</code> blocks of the Account head, Case stage, Feed tile, Footer, Money strip and the case and Home screens set an art's or a stage's size in px, so they do not follow a reader's larger text; the art is drawn to its frame, so each wants its own look, not a find and replace</td><td>component, a pass per block at stage 12, measured at 200% text</td><td>low</td></tr>
   </tbody></table></div>
   <h3>Left by the reconcile of stage 08</h3>
   <p>A form a grey page needs and no coloured screen draws yet, kept with who closes it (<code>D-269</code>, Q5).</p>

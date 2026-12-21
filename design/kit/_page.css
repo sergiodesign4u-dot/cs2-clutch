@@ -53,7 +53,7 @@ body.kt { margin: 0; background: var(--bg-page); color: var(--text-body); font-f
   border-bottom: 1px solid var(--nav-rule); font: inherit; font-size: 12px; color: var(--nav-fg); background: var(--nav-bg); cursor: pointer; text-align: left; }
 .kp-scrim { position: fixed; inset: 0; z-index: 199; display: none; background: rgba(0, 0, 0, .6); }
 .kp-scrim.is-open { display: block; }
-@media (max-width: 899px) {
+@media (width < 56.25rem) {
   .kp { transform: translateX(-100%); transition: transform .22s cubic-bezier(.4, 0, .2, 1); }
   .kp.is-open { transform: none; }
   .kp-toggle { display: flex; }
@@ -62,8 +62,8 @@ body.kt { margin: 0; background: var(--bg-page); color: var(--text-body); font-f
 
 /* ---------- a page's frame ---------- */
 .kt-main { container: page ticker pay-panel pay-form data-table stage-row recent-strip commit selbar account-head case-head / inline-size; /* stage 10 step 4 (D-291): on the stand an example stands in the column as its place, under every placer name the system measures; an example that holds its real placer reads that one, the nearest */ min-width: 0; padding-block: 44px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-@media (min-width: 900px) { .kt-main { margin-left: var(--kp-w); padding-left: 48px; padding-right: 48px; } }
-@media (max-width: 899px) { .kt-main { padding-top: 64px; } }
+@media (width >= 56.25rem) { .kt-main { margin-left: var(--kp-w); padding-left: 48px; padding-right: 48px; } }
+@media (width < 56.25rem) { .kt-main { padding-top: 64px; } }
 .kt-wrap { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
 .kt-head { display: grid; gap: 12px; }
 .kt-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--text-link); }
@@ -88,9 +88,9 @@ body.kt { margin: 0; background: var(--bg-page); color: var(--text-body); font-f
 .kt-ok { color: var(--text-match); font-weight: 700; } .kt-bad { color: var(--text-error); font-weight: 700; } .kt-na { color: var(--text-meta); }
 
 /* a scene: a piece of the product shown inside the stand, on the product's own ground; theme columns keep their own theme */
-.kt-scene { border-radius: 12px; padding: 18px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); min-width: 0; }
+.kt-scene { overflow-x: auto; border-radius: 12px; padding: 18px; background: var(--bg-page); color: var(--text-body); box-shadow: var(--line-edge); min-width: 0; }
 .kt-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-@media (max-width: 699px) { .kt-pair { grid-template-columns: 1fr; } }
+@media (width < 43.75rem) { .kt-pair { grid-template-columns: 1fr; } } /* 699px written in rem: a pair also stands in a 300px figure cell, where a fluid track would fold it at every window and change the 1440 look */
 .kt-pair > div { display: grid; gap: 8px; min-width: 0; }
 .kt-theme-lbl { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-meta); }
 

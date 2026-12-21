@@ -32,7 +32,7 @@
   /* the stand's frame for --on-plate: the Proof block's plate (kit.css .proof, the fair blue under the act's stripes) and its dark hash well
      (.proof__fields), which the Proof block draws in round 3b; drawn here only so the line stands on the ground it is made for */
   .cp-plate { box-sizing: border-box; width: min(100%, 420px); padding: 22px; border-radius: var(--radius-card); background: var(--bg-act-stripes), var(--bg-fair); box-shadow: var(--line-lit-top), var(--depth-fair); color: var(--text-on-plate); }
-  @media (max-width: 599px) { .cp-plate { padding: var(--space-3-5); } }
+  @media (width < 37.5rem) { .cp-plate { padding: var(--space-3-5); } }
   .cp-well { display: grid; gap: var(--space-3); padding: 9px var(--space-3); border-radius: var(--radius-s); background: var(--bg-hash-well-on-plate); box-shadow: var(--line-edge-lit-on-plate); }
 </style>
 <header class="kt-head">

@@ -22,7 +22,7 @@
 .before__p--steam { --before-g: var(--bg-mode-battles); --before-c: var(--color-head-steam); }
 .before__tile { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border-radius: var(--radius-tile); background: var(--bg-stripes), var(--before-g);
   box-shadow: var(--line-lit-top), 0 6px 16px color-mix(in srgb, var(--before-c) 30%, transparent); color: var(--text-on-plate); font-size: var(--size-tile-icon); } /* 44px: v4 .v4i-ic */
-.before__body { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.before__body { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; max-inline-size: var(--size-measure); } /* the measure since D-295: 79ch at windows 680 to 720 */
 .before__h { color: var(--text-hi); font-size: var(--size-text); font-weight: 900; line-height: 1.3; }
 .before__go { align-self: flex-start; margin-top: var(--space-2); }
 @container page (width < 45.5rem) { .before { grid-template-columns: minmax(0, 1fr); } }

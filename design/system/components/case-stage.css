@@ -55,7 +55,7 @@
   --stage-line-in: 26px; /* v4 case-stage.css: .v4c-frame:not([data-count="1"]) .v4c-ptr-line left and right, the line across the columns stopping short of the edges; рішення користувача, D-209 (v4) carried by D-232 */
   --stage-flood-h: 220px; /* v4 case-stage.css: .v4c-top[data-v="m"] .v4c-flood height, the light the prizes land on; рішення користувача, D-209 (v4) carried by D-232 */
   --stage-card-bar: 36px; /* v4 case-stage.css: .v4o-card::after width (cards N to W7), the tier's bar at a run card's foot; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-card-price: clamp(12px, 13cqw, 20px); /* v4 case-stage.css: .v4o-price font-size, a run card's value by the card's own width; рішення користувача, D-209 (v4) carried by D-232 */
+  --stage-card-price: clamp(.75rem, 13cqi, 1.25rem); /* its ends in rem since D-295 */ /* v4 case-stage.css: .v4o-price font-size, a run card's value by the card's own width; рішення користувача, D-209 (v4) carried by D-232 */
   --stage-mark-tip: 13px; /* v4 case-stage.css: .v4c-ptr-a::after top calc(100% - 13px), where the pointer's tip stands in its own drawing, so the light sits at the tip; рішення користувача, D-209 (v4) carried by D-232 */
   --stage-won-glow: 34px; /* v4 case-stage.css: :is(.v4c-band, .v4c-col)[data-spin="land"] .v4o-card.is-won box-shadow, the light round the card a run lands on; рішення користувача, D-209 (v4) carried by D-232 */
   --stage-ease-flood: cubic-bezier(.2, .8, .3, 1); /* v4 case-stage.css: .v4c-win.is-on .v4c-flood animation, the prizes' light running out along the band's axis; рішення користувача, D-209 (v4) carried by D-232 */

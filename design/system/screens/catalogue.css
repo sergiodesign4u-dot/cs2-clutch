@@ -15,14 +15,12 @@
 }
 .shelf-head { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: center; gap: var(--space-4); box-sizing: border-box; min-width: 0; min-height: calc(var(--shelf-head-art) * .72); padding: var(--space-5) calc(var(--shelf-head-art) + var(--space-4)) var(--space-5) var(--space-6); border-radius: var(--radius-m); background: var(--bg-act-stripes), var(--bg-mode-cases-card); box-shadow: var(--depth-mode-card); color: var(--text-on-plate); }
 .shelf-head__h { display: grid; gap: var(--space-2); margin: 0; color: var(--text-on-plate); font-weight: 900; text-transform: uppercase; }
-.shelf-head__h-1 { font-size: var(--size-xl); letter-spacing: var(--tracking-score); line-height: 1.02; }
-.shelf-head__h-2 { font-size: var(--size-title); line-height: 1.15; text-wrap: balance; }
+.shelf-head__h-1 { font-size: var(--size-page-title); letter-spacing: var(--tracking-score); line-height: 1.02; }
+.shelf-head__h-2 { font-size: clamp(var(--size-chip), .066rem + 3.3333cqi, var(--size-title)); line-height: 1.15; text-wrap: balance; }
 .shelf-head__art { position: absolute; z-index: -1; top: 50%; right: var(--space-4); width: var(--shelf-head-art); height: var(--shelf-head-art); margin-top: calc(var(--shelf-head-art) / -2); background: var(--art-mode-cases) center / contain no-repeat; filter: var(--depth-mode-art); animation: mode-card-float var(--motion-mode-float) ease-in-out infinite; pointer-events: none; }
 @container page (width < 35.5rem) {
   .shelf-head { min-height: 0; gap: var(--space-3); padding: var(--space-4) calc(var(--shelf-head-art-s) - var(--space-2)) var(--space-4) var(--space-4); }
   .shelf-head__h { gap: var(--space-1-5); }
-  .shelf-head__h-1 { font-size: var(--size-head-l); }
-  .shelf-head__h-2 { font-size: var(--size-chip); }
   .shelf-head__art { right: calc(-1 * var(--space-2)); width: var(--shelf-head-art-s); height: var(--shelf-head-art-s); margin-top: calc(var(--shelf-head-art-s) / -2); }
 }
 @media (prefers-reduced-motion: reduce) { .shelf-head__art { animation: none; } }

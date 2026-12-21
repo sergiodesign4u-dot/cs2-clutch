@@ -318,6 +318,36 @@ The founder: "да" (yes), to the round's roll call and its four questions.
 | the screens' own blocks, `account.css`, `case.css`, `catalogue.css`, `fair.css`, `responsible.css` | 16 `@media` at 599, 759, 899, 900, 1200 | `@container page` at 35.5rem, 45.5rem, 51.875rem, 70rem | a screen file holds no `@media` (Q2, and Q5 of D-287) |
 | `home.css` involves, FAQ, About | `@container` in px | the same in rem | no px threshold in a block |
 
+### Stage 10 step 6: the check's fixes (`D-295`)
+
+The founder: "как рекомендуешь" (as you recommend), to the six questions of the critique's first pass (`design/kit/docs/critique.md`, "Stage 10, step 6"). At 360 and at 1440 no value of a screen moves except where a row below says so; the bands between are fluid and named.
+
+| Variable or rule | Was | Becomes | Why |
+|---|---|---|---|
+| `--size-page-title` (tokens.css) | `clamp(1.625rem, 1.0413rem + 2.5935vw, 2.5rem)`, read by nothing | `clamp(1.625rem, .429rem + 5.8333cqi, 2.5rem)`, read by the Catalogue's, Provably fair's and Responsible play's heads | a head measures its place, not the window; 26px in a column of 328px, 40px from 568px (Q3) |
+| `--size-block-title` (tokens.css) | `clamp(1.25rem, .9997rem + 1.112vw, 1.625rem)`, read by nothing | `clamp(1.25rem, .737rem + 2.5cqi, 1.625rem)`, read by the Account head's name and the Chosen method's figure | the same; 20px in 328px, 26px from 568px (Q3) |
+| `.shelf-head__h-1`, `.rp-head__h`, `.fair-head__h` | `--size-xl`, `--size-head-l` under `35.5rem` | `--size-page-title` | the type switch at a threshold goes (Q3) |
+| `.shelf-head__h-2` | `--size-title`, `--size-chip` under `35.5rem` | `clamp(var(--size-chip), .066rem + 3.3333cqi, var(--size-title))` | the same, 12px at 328px to 20px at 568px |
+| `.account-head__name`, `.chosen__v` | `--size-head-l`, `--size-title` under `35.5rem` | `--size-block-title` | the same |
+| `.dialog--signin .dialog__h` | `--size-l` at line height 1.1, `--size-stat` at 1.12 from a 760px dialog | `clamp(var(--size-l), .6875rem + 2.5cqi, var(--size-stat))` at 1.1 | the switch goes; one line height, the heading 0.6px shorter at the wide end, a named change of look |
+| `.dialog--signin .dialog__art-h` | `--size-title`, `--size-stat` from a 760px dialog | `clamp(var(--size-title), -.1042rem + 4.1667cqi, var(--size-stat))` | the same band |
+| `.money-strip--pays .money-strip__mark` | `--money-strip-pays-mark` (32px), `--size-l` at a strip of `61.1875rem` or less | `clamp(var(--size-l), -1.0625rem + 5cqi, var(--money-strip-pays-mark))` | the same; 24px to 820px, 32px from 980px |
+| `.money-strip__title`'s switch | `--size-title` at a strip of 820px or less | removed | its own `clamp(var(--size-title), 2.2cqw, ...)` already gives 20px there: a rule that changed nothing |
+| `.involves__p` | `--size-lead`, `--size-text` at `62.5rem` and `35rem` | `clamp(var(--size-text), .6719rem + .625cqi, var(--size-lead))` | 16px to a block of 840px, 17px from 1000px |
+| `.faq__lead p` | `--size-text`, `--size-s` at `37.5rem` | `clamp(var(--size-s), .7656rem + .625cqi, var(--size-text))` | 15px to 440px, 16px from 600px |
+| `.about__lead` | `--size-lead`, `--size-s` at `37.5rem` | `clamp(var(--size-s), .5938rem + 1.25cqi, var(--size-lead))` | 15px to 440px, 17px from 600px |
+| `.involves__pin > .icon` | `font-size: 15px` | `var(--size-s)` | a size in px does not follow the reader's text size |
+| `--case-head-name` (case-head.css) | `clamp(30px, 4vw, 46px)`, the window | `clamp(1.875rem, .225rem + 4cqi, 2.875rem)`, the head | the case's name measures its place and follows zoom; 30px to a head of 660px, 46px from 1060px |
+| `--stage-card-price` (case-stage.css) | `clamp(12px, 13cqw, 20px)` | `clamp(.75rem, 13cqi, 1.25rem)` | its ends in rem |
+| Sign in's card width (dialog.css) | `@media (37.5rem <= width < 50.5rem)`, a third point at 808px | `@container layer` or `page (width < 47.5rem)` inside `@media (width >= 37.5rem)`; `.dialog__layer` becomes the container `layer` | the card measures its host; the layer gives exactly 808px as before (Q2); on the page, Sign in's own screen, the column is the host and two columns arrive at a 792px window, 16px sooner, the band that moved |
+| a dialog on the page (layout.css, from `56.25rem`) | `width: 100%` plus the column's gutters: cut by up to 38px at windows 900 to 1010, at the column's left above | `width: auto`, `margin-inline: max(var(--shell-gutter), (100% - var(--dialog-w)) / 2)` | centred in the column as Responsible play's panel, `D-250` (Q1) |
+| `.note` (note-line.css) | no measure: 116ch on Send to Steam at 1200 | `max-inline-size: var(--size-measure)` | prose stops at the measure; at 1440 eleven lines of notes wrap to two |
+| `.before__body` (screens/case.css) | no measure: 79ch at windows 680 to 720 | `max-inline-size: var(--size-measure)` | the same |
+| the roadmap panel, hidden (`_nav.css`) | slid out of sight, its 70 links still in the Tab order | `visibility: hidden` once the slide ends, both under 900 and from 900 | a link out of sight takes no focus |
+| device names | `--banner-*-phone`, `--banner-title-tablet`, `--banner-title-room-tablet`, `--banner-phone-max`, `--color-banner-clock-phone`, `--gradient-banner-*-phone`, `--tracking-banner-unit-phone`, `--footer-*-phone*`, `--pay-offer-art-phone` | the same with `-narrow` for `-phone` and `-mid` for `-tablet` | a width is named by what changes, not by a device (the pack's rule) |
+| `design/index.html` story video | `media="(max-width: 599px)"` | `media="(width < 37.5rem)"` | the point's own number |
+| `design/overview.html`, the hub | a `<style>` with `@media (min-width: 900px)` and `(max-width: 900px)`, `h1 clamp(30px, 5vw, 48px)` | `design/overview.css`, the points at `56.25rem`, `h1 clamp(1.875rem, 5vw, 3rem)` | no width query in a page's markup |
+
 ## The pixel proof (step 8)
 
 Carried out on the founder's "го" (go), 30 November 2026, `D-274`. The 44 coloured screens `design/*.html` move from `design/kit/kit.css` onto `design/system/index.css`: the link and the rename map written into their markup in one pass (`.playwright-mcp/s08/apply-rename.js --write --link`, the transform step 6 measured in the browser, `D-269` Q3). With them the product's scripts and the ways to pay move by `git mv` into the system (`D-258`, pick 2): `kit.js`, `stage.js`, `items.js`, `motion.js`, `catalogue.js`, `fair.js`, `pay.js` and `rp.js` to `design/system/js/`, `marks/` to `design/system/marks/`.

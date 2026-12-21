@@ -136,7 +136,6 @@
   .money-strip__in { --money-strip-shield-w: 22px; --money-strip-shield-h: 25px; --money-strip-col-b: 188px; --money-strip-col-c: 158px; --money-strip-row-fold-gap: clamp(46px, 9cqw, 54px); --money-strip-fig-max: 190px; --money-strip-hash-grow: 170px; } /* proof-home.css .x6 FOLD 1 */
   .money-strip__strip { grid-template-columns: minmax(0, 1.25fr) minmax(var(--money-strip-col-b), 1fr) minmax(var(--money-strip-col-c), .85fr); }
   .money-strip__stub { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; gap: var(--space-2-5); padding: var(--space-3) var(--money-strip-pad); border-radius: var(--radius-card) var(--radius-card) 0 0; }
-  .money-strip__title { font-size: var(--size-title); }
   .money-strip__p--rtp { border-radius: 0 0 0 var(--radius-card); }
   .money-strip__p:last-child { border-radius: 0 0 var(--radius-card) 0; }
   .money-strip__case { bottom: calc(var(--money-strip-pad) + var(--space-5)); } /* a narrow RTP panel: the case stands on the link's line */
@@ -179,7 +178,7 @@
 .money-strip--pays .money-strip__in { --money-strip-case-h: clamp(80px, 11cqw, 150px); --money-strip-pays-title: clamp(19px, 2cqw, 24px); --money-strip-pays-mark: 32px; --money-strip-pays-min: 150px; } /* v4 .v4p-ic 32px; the 150px floor of a two-a-row panel */
 .money-strip--pays .money-strip__strip { grid-template-columns: var(--money-strip-stub) minmax(0, 1.7fr) repeat(3, minmax(0, 1fr)); }
 .money-strip--pays .money-strip__stub { gap: var(--space-3); }
-.money-strip--pays .money-strip__mark { font-size: var(--money-strip-pays-mark); color: var(--text-on-plate); }
+.money-strip--pays .money-strip__mark { font-size: clamp(var(--size-l), -1.0625rem + 5cqi, var(--money-strip-pays-mark)); color: var(--text-on-plate); } /* 24px in a strip of 820px or less, the mark's own size from 980px (61.25rem), fluid between; switched at 61.1875rem until D-295 */
 .money-strip--pays .money-strip__title { font-size: var(--money-strip-pays-title); line-height: 1.05; }
 .money-strip--pays .money-strip__money { font-weight: 900; }
 .money-strip__v.money-strip__v--missing { color: var(--text-on-plate); font-size: var(--size-m); } /* the missing figure, D-124, on the strip: Not available where a value could not be read; white since stage 07 step 7, D-254: the muted grey measured 2.3:1 on the pink plate, the smaller size and the words still say it is not a figure */
@@ -188,7 +187,6 @@
 @container money-strip (width <= 61.1875rem) {
   .money-strip--pays .money-strip__strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .money-strip--pays .money-strip__stub { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; gap: var(--space-2-5); padding: var(--space-3) var(--money-strip-pad); border-radius: var(--radius-card) var(--radius-card) 0 0; }
-  .money-strip--pays .money-strip__mark { font-size: var(--size-l); }
   .money-strip--pays .money-strip__p { min-height: var(--money-strip-pays-min); }
   .money-strip--pays .money-strip__p--rtp { grid-column: auto; border-radius: 0; }
   .money-strip--pays .money-strip__p:nth-child(4)::before { display: none; }

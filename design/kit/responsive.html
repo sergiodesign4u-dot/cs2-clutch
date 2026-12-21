@@ -12,7 +12,7 @@
 <!-- the stand: the project's panel palette, then the stand's own styles -->
 <link rel="stylesheet" href="../../_nav.css">
 <link rel="stylesheet" href="_page.css">
-<script>window.KIT_SECTIONS = [{ id: 'ways', label: 'Three ways' }, { id: 'points', label: 'Points' }, { id: 'measure', label: 'Container and measure' }, { id: 'grid', label: 'Grid' }, { id: 'type', label: 'Type' }, { id: 'shell', label: 'Shell' }, { id: 'components', label: 'Component behaviour' }, { id: 'patterns', label: 'Pattern behaviour' }, { id: 'new', label: 'New behaviour' }, { id: 'census', label: 'Census and audit' }];</script>
+<script>window.KIT_SECTIONS = [{ id: 'ways', label: 'Three ways' }, { id: 'points', label: 'Points' }, { id: 'measure', label: 'Container and measure' }, { id: 'grid', label: 'Grid' }, { id: 'type', label: 'Type' }, { id: 'shell', label: 'Shell' }, { id: 'components', label: 'Component behaviour' }, { id: 'patterns', label: 'Pattern behaviour' }, { id: 'new', label: 'New behaviour' }, { id: 'stage12', label: 'For stage 12' }, { id: 'census', label: 'Census and audit' }];</script>
 <script src="_nav.js"></script>
 </head>
 <body class="kt">
@@ -44,7 +44,7 @@
   .rs-cmp { display: grid; gap: 18px; }
   .rs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-col-min)), 1fr)); gap: var(--grid-gap); }
   .rs-type { display: grid; gap: 14px; }
-  .rs-type > div { display: grid; gap: 6px; padding: 16px; border-radius: 12px; background: var(--bg-page); box-shadow: var(--line-edge); min-width: 0; }
+  .rs-type > div { container-type: inline-size; display: grid; gap: 6px; padding: 16px; border-radius: 12px; background: var(--bg-page); box-shadow: var(--line-edge); min-width: 0; }
   .rs-h { margin: 0; font-weight: 900; line-height: 1.15; text-transform: uppercase; color: var(--text-hi); overflow-wrap: anywhere; }
   .rs-h--page { font-size: var(--size-page-title); }
   .rs-h--block { font-size: var(--size-block-title); }
@@ -158,28 +158,29 @@
 
 <section class="kt-sec" id="type">
   <h2>Type</h2>
-  <p>Two steps of the scale are fluid. Each runs from what the product already sets at 360 to what it sets from 900, and grows between them as the window is dragged. The middle term carries a <code>rem</code> addend, never a pure <code>vw</code>: a pure <code>vw</code> ignores the person's font size, and the page would stop scaling with zoom (WCAG 1.4.4).</p>
+  <p>Two steps of the scale are fluid. Each runs from what the product sets in a 360 window to what it sets wide, and grows between them with its place, not the window: <code>cqi</code>, the width of the nearest container, so a head in a narrow block is smaller than the same head in the column. The middle term carries a <code>rem</code> addend, never a pure <code>vw</code> or <code>cqi</code>: a pure one ignores the person's font size, and the page would stop scaling with zoom (WCAG 1.4.4). Each box below is a container, so drag the window and its sample grows with the box.</p>
+  <p class="kt-note"><b>Updated at step 6 (D-295).</b> Step 2 wrote both on <code>vw</code> and nothing read them; the check found it. Since step 6 they are on <code>cqi</code> and read by the five heads they were made for.</p>
   <div class="rs-type">
     <div>
       <span class="rs-lbl"><code>--size-page-title</code>, a screen's H1: <b data-px-of="rs-t1"></b> now</span>
       <p class="rs-h rs-h--page" id="rs-t1">Published against observed</p>
       <div class="rs-track" aria-hidden="true"><u data-fill="rs-t1" data-lo="26" data-hi="40"></u></div>
-      <div class="rs-ends"><span>26px, 1.625rem at 360</span><span>40px, 2.5rem from 900</span></div>
-      <code>clamp(1.625rem, 1.0413rem + 2.5935vw, 2.5rem)</code>
-      <p class="kt-note">The pair Catalogue, Provably fair and Responsible play already set on their H1s, 26 on a phone and 40 wide. Sample line: microcopy G120.</p>
+      <div class="rs-ends"><span>26px, 1.625rem in a place of 328px</span><span>40px, 2.5rem from 568px</span></div>
+      <code>clamp(1.625rem, .429rem + 5.8333cqi, 2.5rem)</code>
+      <p class="kt-note">Read by the H1s of Catalogue, Provably fair and Responsible play, which switched 26 to 40 at a 568px column until step 6. Sample line: microcopy G120.</p>
     </div>
     <div>
       <span class="rs-lbl"><code>--size-block-title</code>, a block's title: <b data-px-of="rs-t2"></b> now</span>
       <p class="rs-h rs-h--block" id="rs-t2">Before you spend</p>
       <div class="rs-track" aria-hidden="true"><u data-fill="rs-t2" data-lo="20" data-hi="26"></u></div>
-      <div class="rs-ends"><span>20px, 1.25rem at 360</span><span>26px, 1.625rem from 900</span></div>
-      <code>clamp(1.25rem, .9997rem + 1.112vw, 1.625rem)</code>
-      <p class="kt-note">The pair on the Account head's name and the Chosen method's figure. Sample line: microcopy 0.4-25.</p>
+      <div class="rs-ends"><span>20px, 1.25rem in a place of 328px</span><span>26px, 1.625rem from 568px</span></div>
+      <code>clamp(1.25rem, .737rem + 2.5cqi, 1.625rem)</code>
+      <p class="kt-note">Read by the Account head's name and the Chosen method's figure, which switched 20 to 26 until step 6. Sample line: microcopy 0.4-25.</p>
     </div>
   </div>
   <div class="kt-panel">
     <h3>font-size never switches at a point</h3>
-    <p>A size switched at a point jumps while a person drags the window and leaves widths between the points where it is too large or too small. Type grows by <code>clamp()</code> and nothing else. Body text stays constant: its readability is the measure, not the size. These tokens have no theme pair: geometry is not colour.</p>
+    <p>A size switched at a point jumps while a person drags the window and leaves widths between the points where it is too large or too small. Type grows by <code>clamp()</code> and nothing else. Since step 6 the headings and leads keep this; 32 small sizes in compact components still switch at a container threshold and wait for the founder's answer (critique, row 3). Body text stays constant: its readability is the measure, not the size. These tokens have no theme pair: geometry is not colour.</p>
   </div>
   <h3>The shared scale, now in rem</h3>
   <p>Identical to the old pixels at the browser's default 16px; a larger default font now reaches every step. The px column is measured on this page, so it moves when the font size does.</p>
@@ -293,7 +294,7 @@
 <tr><td><a href="bottom-bar.html#width"><b>Bottom bar</b></a></td><td>point</td><td class="n">&lt; 56.25rem, a 900 window</td><td>the window (the shell)</td><td>Home and Cases at the foot under 900, not drawn from 900</td><td>none, moved at step 3</td></tr>
 <tr><td><a href="ticker.html#width"><b>Ticker</b></a></td><td>point</td><td class="n">&lt; 56.25rem and &lt; 37.5rem, windows 900 and 600</td><td>the window: it stands in the shell outside the page column; <code>container: ticker</code> for its Feed tile</td><td>the start inset and the block padding; under 600 the chip inset and the minimum height</td><td>none: the same windows, in rem</td></tr>
 <tr><td><a href="footer.html#width"><b>Footer</b></a></td><td>point, own containers too</td><td class="n">&lt; 56.25rem, a 900 window; own &lt;= 62.5rem, &lt;= 35rem; brand &lt;= 21.3125rem</td><td>the window under 900; itself, <code>container: footer</code> and <code>footer-brand</code></td><td>edge to edge under 900; the counters, the middle and the payment strip fold; the social marks four to a row</td><td>none: px to rem, same edges</td></tr>
-<tr><td><a href="dialog.html#width"><b>Dialog</b></a></td><td>point, a layer</td><td class="n">&lt; 37.5rem, 37.5rem to 50.5rem, windows 600 and 808; own &gt;= 47.5rem</td><td>the window; <code>container: dialog page</code> for what it holds</td><td>a sheet under 600, a card from 600; the sign in card 520px; two columns from 760px of dialog</td><td>none: the layer stays on the window; the page of its contents, see Payment panel</td></tr>
+<tr><td><a href="dialog.html#width"><b>Dialog</b></a></td><td>point, a layer</td><td class="n">&lt; 37.5rem, window 600; Sign in's card under 47.5rem of its host; own &gt;= 47.5rem</td><td>the window; the layer's frame, <code>container: layer</code>, or the page column for Sign in's card (D-295); <code>container: dialog page</code> for what it holds</td><td>a sheet under 600, a card from 600; the sign in card 520px until its host holds 760px; two columns from 760px of dialog</td><td>the layer gives the old 808 window exactly; on Sign in's own page two columns arrive at a 792 window, 16px sooner (D-295)</td></tr>
 <tr><td><a href="case-stage.html#width"><b>Case stage</b></a></td><td>container</td><td class="n">&lt; 51.875rem, 35.5rem &lt;= w &lt; 51.875rem, &lt; 35.5rem</td><td>the page column, <code>container: page</code> (<code>layout.css</code>); <code>stage-row</code> for the Outcome card</td><td>the inset, band, case and card sizes step down; at a phone the frame 250px, the pointers, the outcome heights and the prize rows</td><td>windows 862 to 899 get the wide form early</td></tr>
 <tr><td><a href="commit-block.html#width"><b>Commit block</b></a></td><td>container</td><td class="n">&lt; 35.5rem, &lt; 51.875rem, 51.875rem</td><td>the page column, <code>container: page</code> (<code>layout.css</code>); <code>container: commit</code> for its Button</td><td>the plate: a grid of three from 830; a centred column under; the act a full row on a phone</td><td>windows 862 to 899 get the wide form early</td></tr>
 <tr><td><a href="case-head.html#width"><b>Case head</b></a></td><td>container</td><td class="n">&lt; 35.5rem, &lt; 51.875rem, 70rem</td><td>the page column, <code>container: page</code> (<code>layout.css</code>); <code>container: case-head</code> for its Breadcrumb</td><td>three columns from 830, two under; the left padding on the content edge from 1120</td><td>windows 862 to 899 the wide form early; windows 1190 to 1199 the wide padding</td></tr>
@@ -308,7 +309,7 @@
 <tr><td><a href="verify-form.html#width"><b>Verify form</b></a></td><td>container</td><td class="n">&lt; 35.5rem, &gt;= 35.5rem</td><td>the page column, <code>container: page</code> (<code>layout.css</code>)</td><td>the padding 24px to 16px; the two result values side by side from 568</td><td>none</td></tr>
 <tr><td><a href="proof-block.html#width"><b>Proof block</b></a></td><td>container</td><td class="n">&lt; 35.5rem, 568px</td><td>the page column, <code>container: page</code> (<code>layout.css</code>)</td><td><code>--proof-pad</code> 22px to 14px</td><td>none</td></tr>
 <tr><td><a href="payment-panel.html#width"><b>Payment panel</b></a></td><td>container</td><td class="n">&lt; 35.5rem, &gt;= 35.5rem, &gt;= 51.875rem</td><td>the page column, <code>container: page</code> (<code>layout.css</code>); <code>pay-panel</code> and <code>pay-form</code> inside</td><td>the offer stacks on a phone; the method tiles at 180px; the form and the dock side by side from 830</td><td>windows 862 to 899 get the dock beside the form early; in the deposit dialog the phone form lasts to a window near 650, was 599</td></tr>
-<tr><td><a href="signin-block.html#width"><b>Sign-in block</b></a></td><td>container</td><td class="n">&gt;= 47.5rem, 760px</td><td>the Dialog, <code>container: dialog</code></td><td>the wide margins and the note at the foot when the dialog has two columns</td><td>none: px to rem, same edge</td></tr>
+<tr><td><a href="signin-block.html#width"><b>Sign-in block</b></a></td><td>container</td><td class="n">&gt;= 47.5rem, 760px</td><td>the Dialog, <code>container: dialog</code></td><td>the wide margins and the note at the foot when the dialog has two columns; its two headings fluid between a 520 and a 760 dialog since D-295</td><td>the headings' sizes between 520 and 760</td></tr>
 </tbody></table></div>
   <p class="kt-note">Do not adapt (2): Status notice (it takes its parent's width) and Deposit dock (placed by the Payment panel; nothing of its own switches). These two carry no Behaviour at width. Part C above is the estimate made before the round and is left as it was; the counts of this line are the result.</p>
   <p><b>The shell frame moved (D-292):</b> under a 900 window the Case head's square, flat corner and the Commit's automatic width with 16px margins now live in <code>layout.css</code>, beside the bleed they follow. They are the shell's relation to the column edge, not the components'. The same holds for the Footer and the Ticker, which stand on the window under 900 and keep their <code>@media</code> in rem; the Dialog, a layer over the page, does too.</p>
@@ -351,6 +352,19 @@
     </tbody>
   </table></div>
   <p>The points stay two and the shell's answer stays no. At stage 12 a screen that seems to want a split view is an IA change and goes back to the founder, not a layout call.</p>
+</section>
+
+<section class="kt-sec" id="stage12">
+  <h2>For stage 12</h2>
+  <p>Six questions the check's reader could not answer from this page (step 6, D-295). The answers, so a builder does not guess.</p>
+  <div class="kt-tbl"><table style="min-width:640px"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
+    <tr><td>Which file is a screen's own?</td><td><code>design/system/screens/&lt;screen&gt;.css</code>: the blocks one screen alone wears. No width <code>@media</code> there; such a block measures the column <code>page</code> or its own container, at the numbers of <a class="link" href="#measure">Container and measure</a>. A query on reduced motion or hover may stand there: it is not a width rule.</td></tr>
+    <tr><td>How is a container threshold added?</td><td>In the component's own file, in rem, with a row in <code>responsive.md</code>, "Container thresholds": the query, the px at 16px, the place it measures, the band that moved. Never a token. A new window point is the founder's decision; the two are enough.</td></tr>
+    <tr><td>A font size at a width?</td><td>A heading or a lead never switches: a <code>clamp()</code> on its place, <code>cqi</code> with a rem addend, the 360 size as the floor. 32 small sizes in compact components still switch and wait for the founder.</td></tr>
+    <tr><td>Build with the roadmap panel open or closed?</td><td>Closed. The panel is the stand's; open, it takes 318px from the column and the wide layouts arrive later than in the product (D-293). Set <code>localStorage</code> <code>nav-hidden</code> to <code>1</code>.</td></tr>
+    <tr><td>68ch beside the Limits panel's 720px?</td><td>Different things. <code>--size-measure</code> is a line of prose; <code>--limits-measure</code> is the panel's width for its controls and rows. Prose in the panel stops at 68ch by its own rule.</td></tr>
+    <tr><td>The Breadcrumb on a Page head screen, the Daily ladder at a 1018px place?</td><td>The Breadcrumb folds only inside the Case head; elsewhere it shows the whole trail and wraps. The Daily ladder at 1018px is in its middle form, 761 to 1079px; the wide form from 1080px.</td></tr>
+  </tbody></table></div>
 </section>
 
 <section class="kt-sec rs-census" id="census">
@@ -591,10 +605,10 @@
 <tr><td><code>1.4</code></td><td>Verifier, our own proof failed</td><td>1</td><td>Reads that our proof failed and takes the report route</td><td>WIDER, AIR</td><td>container, as <code>1.2</code></td><td>n/a</td><td>The node is the verifier block with a report route and a deadline; read, not arranged</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
 <tr><td><code>2.1</code></td><td>Geo gate</td><td>3</td><td>Waits for the market check, reads the verdict, continues or stops</td><td>SAME</td><td>none, the dialog keeps its width (520px at 1440, measured)</td><td>n/a</td><td>A dialog with one verdict and one route; "dialog" in <code>sitemap.md</code> "Cluster 2"</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
 <tr><td><code>2.2</code></td><td>Geo blocked</td><td>2</td><td>Reads why this market is not served</td><td>SAME</td><td>none, as <code>2.1</code></td><td>n/a</td><td>A dead end by design with its legal ground; a few lines in the same dialog</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
-<tr><td><code>2.4</code></td><td>Sign in with Steam</td><td>5</td><td>Ticks the two declarations and signs in with Steam</td><td>SAME</td><td>none for the form; the art panel beside it, if kept, is the dialog's own <code>@container</code></td><td>n/a</td><td>A consent gate and four buttons; at 1440 the dialog widens to 700px only to add an image panel, which no job asks for (see section 4)</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
+<tr><td><code>2.4</code></td><td>Sign in with Steam</td><td>5</td><td>Ticks the two declarations and signs in with Steam</td><td>SAME</td><td>none for the form; the art panel beside it, if kept, is the dialog's own <code>@container</code></td><td>n/a</td><td>A consent gate and four buttons; at 1440 the dialog widens to 900px (<code>--dialog-w</code>; the grey's 700, corrected at step 6, D-295) to add an image panel, which no job asks for (see section 4)</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
 <tr><td><code>2.5</code></td><td>Steam refused</td><td>1</td><td>Reads a readable failure and tries again</td><td>SAME</td><td>none</td><td>n/a</td><td>One message, route back into <code>2.4</code> (<code>sitemap.md</code> "Cluster 2", <code>B5</code>)</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
 <tr><td><code>2.6</code></td><td>Steam unavailable</td><td>1</td><td>Reads that Steam is down and keeps reading the product</td><td>SAME</td><td>none</td><td>n/a</td><td>One message, route into <code>3.3</code></td><td><span class="kt-tag rs-stay">stays</span></td></tr>
-<tr><td><code>3.1</code></td><td>Case catalogue</td><td>6</td><td>Browses sections of case tiles, filters, picks one</td><td>WIDER, GRID</td><td>fluid, <code>auto-fit</code> on the tile grid; the filter drawer stays a drawer</td><td>n/a</td><td>Cards in columns is the screen (<code>flows.md</code> "Flow 1a"); 2 across at 360, 4 at 1440 today</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
+<tr><td><code>3.1</code></td><td>Case catalogue</td><td>6</td><td>Browses sections of case tiles, filters, picks one</td><td>WIDER, GRID</td><td>container steps on the tile grid, the Case grid's 30, 40 and 45rem, four across at the widest by the founder (D-246), which <code>auto-fit</code> cannot hold (corrected at step 6, D-295; drafted fluid, <code>auto-fit</code>); the filter drawer stays a drawer</td><td>n/a</td><td>Cards in columns is the screen (<code>flows.md</code> "Flow 1a"); 2 across at 360, 4 at 1440 today</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
 <tr><td><code>3.2</code></td><td>Catalogue, nothing matches</td><td>1</td><td>Learns nothing matches and which facet to relax</td><td>SAME</td><td>none</td><td>n/a</td><td>The node is the empty message with its route out (<code>flows.md</code> "Flow 1a", "States"); the grid it replaces is gone</td><td><span class="kt-tag rs-stay">stays</span></td></tr>
 <tr><td><code>3.3</code></td><td>Case screen, phase 1 choosing</td><td>6</td><td>Reads chance, value, RTP and EV for every item and presses open</td><td>WIDER, GRID</td><td>fluid, <code>auto-fit</code> on the item grid, best drops and the figures; the tier table in its own container</td><td>n/a</td><td>Nine item cards, six best drops and four figures read across; item grid 4 across at 1440 today; the stage stays one capped block</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
 <tr><td><code>3.5</code></td><td>Case screen, phase 2, the open</td><td>3</td><td>Watches the reveal land on the settled roll, 1, 2 or 5 reels</td><td>WIDER, GRID</td><td>fluid, the reel is a strip of cells that shows more of the run as it widens; the stage frame is capped</td><td>n/a</td><td>The reel is a one-row grid of item cells; width shows more of the run, it does not change what the reveal does (see section 4)</td><td><span class="kt-tag rs-move">moves at step 4</span></td></tr>
@@ -640,6 +654,15 @@
 <tr><td>pattern</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
 <tr><td><b>all</b></td><td><b>73</b></td><td><b>51</b></td><td><b>8</b></td><td><b>37</b></td><td><b>6</b></td><td><b>22</b></td></tr>
 </tbody></table></div>
+  <p class="kt-note"><b>Updated at step 6 (D-295).</b> The table above is step 1's estimate. What step 4 measured, round by round, and what stands now:</p>
+<div class="kt-tbl"><table style="min-width:640px"><thead><tr><th>Level</th><th>In the registry</th><th>Adapts</th><th>Fluid</th><th>Container</th><th>Point</th><th>Not adapting, with a reason</th></tr></thead><tbody>
+<tr><td>level 1</td><td>27</td><td>10</td><td>4</td><td>5</td><td>1</td><td>17</td></tr>
+<tr><td>level 2</td><td>22</td><td>19</td><td>2</td><td>15</td><td>2</td><td>3</td></tr>
+<tr><td>level 3</td><td>23</td><td>21</td><td>0</td><td>15</td><td>6</td><td>2</td></tr>
+<tr><td>pattern</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td><b>all</b></td><td><b>73</b></td><td><b>51</b></td><td><b>6</b></td><td><b>35</b></td><td><b>10</b></td><td><b>22</b></td></tr>
+</tbody></table></div>
+  <p class="kt-note">Rows of the registry below that still carry step 1's verdict: the Footer and the Ticker, drafted CONTAINER, are points by the founder's answer (D-292); the Item grid and Recent drops, drafted FLUID, measure the column as containers (D-292); the Filter chip counts as a point (D-291); the Page head is the shell's band (D-293).</p>
   <details open>
     <summary>The registry (73 rows)</summary>
 <div class="kt-tbl"><table style="min-width:900px"><caption class="kt-note">Part C, the component registry.</caption><thead><tr>

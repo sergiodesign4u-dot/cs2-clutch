@@ -49,7 +49,7 @@
 .account-head__row:last-child { border-radius: var(--radius-l); }
 .account-head__who { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
 .account-head__names { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; }
-.account-head__name { flex-basis: 100%; margin: 0 0 var(--space-1); overflow: hidden; font-size: var(--size-head-l); font-weight: 900; line-height: 1.1; text-overflow: ellipsis; text-shadow: var(--depth-figure-text); white-space: nowrap; }
+.account-head__name { flex-basis: 100%; margin: 0 0 var(--space-1); overflow: hidden; font-size: var(--size-block-title); font-weight: 900; line-height: 1.1; text-overflow: ellipsis; text-shadow: var(--depth-figure-text); white-space: nowrap; }
 /* the chips: the ID and the Steam account on a dark plate over the art (light: the paper veil, its words the theme's) */
 .account-head__id { display: inline-flex; align-items: center; gap: var(--space-1-5); max-width: 100%; box-sizing: border-box; min-height: var(--size-button-s); margin: 0; padding: 0 var(--space-2-5); overflow: hidden; border-radius: var(--radius-s); background: var(--bg-veil); color: var(--text-body); font-size: var(--size-chip); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-link); white-space: nowrap; }
 .account-head__id > .icon { flex: none; color: var(--text-hi); font-size: var(--size-text); }
@@ -81,7 +81,6 @@
   .account-head__row::after { content: ''; position: absolute; z-index: -1; right: var(--space-3); bottom: 0; width: var(--account-head-art); height: calc(100% + var(--account-head-rise)); background: var(--art-footer-agents) center bottom / contain no-repeat; pointer-events: none; }
 }
 @container page (width < 35.5rem) {
-  .account-head__name { font-size: var(--size-title); }
   .account-head__money { width: 100%; margin-left: 0; }
   .account-head__figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); flex-basis: 100%; }
   .account-head__money { padding: var(--space-3); }

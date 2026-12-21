@@ -32,8 +32,8 @@
   /* a page frame for the strip: the header is sticky from 900px and holds a phone sheet under it, so the frame contains it; the transform
      makes anything fixed inside resolve to the frame, not the window. On the page's ground, as a screen stands it */
   .cp-frame { position: relative; transform: translateZ(0); overflow: hidden; box-sizing: border-box; width: 100%; height: 96px; border-radius: 12px; background: var(--bg-page); }
-  @media (max-width: 899px) { .cp-frame { height: 72px; } }
-  @media (max-width: 599px) { .cp-stage { padding-inline: 0; } }
+  @media (width < 56.25rem) { .cp-frame { height: 72px; } }
+  @media (width < 37.5rem) { .cp-stage { padding-inline: 0; } }
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Organisms &middot; Shell &middot; level 3</span>

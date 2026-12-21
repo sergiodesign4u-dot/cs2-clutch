@@ -24,7 +24,7 @@
  *   .v4c-flanks, .v4c-fav) and case-stage.css (row M), D-232; the 24px corner of the ladder, D-228. */
 
 .case-head {
-  --case-head-name: clamp(30px, 4vw, 46px); /* v4 case-page.css: .v4c-title h1 font-size, the case's name, the page's H1; рішення користувача, D-209 (v4) carried by D-232 */
+  --case-head-name: clamp(1.875rem, .225rem + 4cqi, 2.875rem); /* v4 case-page.css: .v4c-title h1 font-size, the case's name, the page's H1; рішення користувача, D-209 (v4) carried by D-232. 30px in a head of 660px or less, 46px from 1060px: on its place since stage 10 step 6 (D-295), it was clamp(30px, 4vw, 46px) on the window */
   --case-head-inset-l: 48px; /* v4 case-stage.css: @media (min-width: 1200px) .v4c-head padding-left max(48px, ...), the crumb on the content edge below; рішення користувача, D-209 (v4) carried by D-232 */
   --case-head-page: 1560px; /* v4 theme.css: .wf-main > :not(.wf-event) margin-inline max(gutter, (100% - 1560px) / 2), the page's widest column, which the crumb lines up with; рішення користувача, D-209 (v4) carried by D-232 */
 }

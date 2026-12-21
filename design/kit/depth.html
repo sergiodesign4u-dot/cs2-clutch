@@ -27,6 +27,7 @@
   .de-shape { width: 72px; height: 72px; background: var(--bg-lit); }
   .de-txt { font-weight: 900; font-size: 24px; color: var(--text-on-plate); }
   .de-tag { justify-self: start; }
+  .kt-tile { grid-template-columns: minmax(0, 1fr); overflow-x: clip; } /* a tile holds its content at the tile's width: a long unbreakable tag no longer sets the column, and what is still wider is cut at the tile, not left to scroll the page */
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Foundations &middot; tokens.css</span>

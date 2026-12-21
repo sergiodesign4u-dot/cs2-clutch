@@ -33,7 +33,7 @@
   /* a stand frame named as the Dialog's container, so the roomy declaration resolves its @container dialog query outside a dialog */
   .cp-dialog { container: dialog / inline-size; width: 100%; max-width: 800px; margin: 0 auto; padding: 32px 0; }
   .cp-dialog__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  @media (max-width: 599px) { .cp-dialog__grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (width < 37.5rem) { .cp-dialog__grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <header class="kt-head">
   <span class="kt-eyebrow">Molecules &middot; Inputs and menus &middot; level 2</span>

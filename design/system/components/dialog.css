@@ -56,7 +56,13 @@
 .dialog--plain { max-width: var(--dialog-w-card); }
 .dialog--pay { max-width: var(--dialog-w-pay); }
 @media (width >= 37.5rem) { .dialog { border-radius: var(--radius-m); box-shadow: var(--line-edge), var(--shadow-dialog); } } /* a card from 600px, its 18px corner on the ladder's 16 */
-@media (37.5rem <= width < 50.5rem) { .dialog--signin { max-width: var(--dialog-w-card); } } /* signin-home.css: one column as a 520px card until its host holds 760px, a window of 808px */
+/* signin-home.css: one column as a 520px card until its host holds 760px (47.5rem, the two columns' own threshold). The host is the layer's
+   frame or the page column, measured as a container since stage 10 step 6 (D-295); it was the window, a third point at 808px. Under 600 the
+   sheet takes the window and no card is drawn. */
+@media (width >= 37.5rem) {
+  @container layer (width < 47.5rem) { .dialog--signin { max-width: var(--dialog-w-card); } }
+  @container page (width < 47.5rem) { .shell__main > .dialog--signin { max-width: var(--dialog-w-card); } }
+}
 
 /* the close: the kit's close button, placed */
 .dialog__close { position: absolute; z-index: 5; top: var(--dialog-close-top); right: var(--dialog-close-side); }
@@ -76,7 +82,8 @@
 .dialog__body { position: relative; z-index: 1; display: grid; align-content: start; gap: var(--space-4); min-width: 0; box-sizing: border-box; padding: var(--dialog-pad-top) var(--dialog-pad-side) var(--dialog-pad-foot); }
 .dialog--signin .dialog__body { display: block; }
 .dialog__h { margin: 0; color: var(--text-hi); font-size: var(--size-l); font-weight: 900; line-height: 1.1; text-transform: uppercase; } /* .sd-h */
-.dialog--signin .dialog__h { margin-bottom: var(--space-4); }
+.dialog--signin .dialog__h { margin-bottom: var(--space-4); font-size: clamp(var(--size-l), .6875rem + 2.5cqi, var(--size-stat)); } /* 24px in a dialog of 520px or less, 30px from 760px, fluid between; switched at 47.5rem until D-295 */
+.dialog--signin .dialog__art-h { font-size: clamp(var(--size-title), -.1042rem + 4.1667cqi, var(--size-stat)); } /* 20px to 30px over the same band */
 .dialog:not(.dialog--signin):has(> .dialog__close) .dialog__h { padding-right: var(--dialog-head-clear); } /* the heading clears the close at the end of its line */
 .dialog__p { margin: 0; max-width: var(--size-measure); color: var(--text-body); font-size: var(--size-label); line-height: 1.5; } /* wireframes/_wf.css .wf-dlg-sub and .wf-gate-p, the dialog's own sentences */
 .dialog__p :is(b, strong) { color: var(--text-hi); font-weight: 700; }
@@ -85,11 +92,11 @@
 /* the sign in dialog in two columns, where it has 760px: signin-home.css @container dlg (min-width: 760px) .sd--e */
 @container dialog (width >= 47.5rem) {
   .dialog--signin .dialog__art { position: absolute; top: 0; bottom: 0; left: 0; width: var(--dialog-art-w); min-height: 0; }
-  .dialog--signin .dialog__art-h { --dialog-art-title: var(--dialog-art-title-wide); --dialog-art-pad-top: var(--dialog-art-pad-top-wide); --dialog-art-pad-side: var(--dialog-art-side-wide); padding-bottom: 0; font-size: var(--size-stat); }
+  .dialog--signin .dialog__art-h { --dialog-art-title: var(--dialog-art-title-wide); --dialog-art-pad-top: var(--dialog-art-pad-top-wide); --dialog-art-pad-side: var(--dialog-art-side-wide); padding-bottom: 0; }
   .dialog--signin .dialog__agents { right: auto; left: var(--dialog-agents-wide); width: calc(100% - 2 * var(--dialog-agents-wide)); height: auto; }
   .dialog--signin .dialog__proofs { position: absolute; z-index: 2; top: var(--dialog-proofs-top); left: 0; display: grid; width: var(--dialog-art-w); box-sizing: border-box; padding: 0 var(--dialog-art-side-wide); }
   .dialog--signin .dialog__body { --dialog-pad-top: var(--dialog-art-pad-top-wide); --dialog-pad-side: var(--dialog-pad-side-wide); --dialog-pad-foot: var(--space-5-5); display: flex; flex-direction: column; gap: 0; min-height: var(--dialog-min-h); margin-left: var(--dialog-art-w); }
-  .dialog--signin .dialog__h { margin-bottom: var(--space-5-5); padding-right: var(--dialog-head-clear); font-size: var(--size-stat); line-height: 1.12; }
+  .dialog--signin .dialog__h { margin-bottom: var(--space-5-5); padding-right: var(--dialog-head-clear); }
   .dialog--signin .dialog__close { --dialog-close-top: var(--space-6); --dialog-close-side: var(--dialog-close-side-wide); }
 }
 
@@ -97,7 +104,7 @@
 .dialog__layer {
   --dialog-layer-z: 81; /* kit.css part 2 .wf-dlg-wrap z-index, the scrim at 80 under it in the grey; технічне рішення */
 }
-.dialog__layer { position: fixed; inset: 0; z-index: var(--dialog-layer-z); display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: var(--space-5); overflow-y: auto; background: var(--bg-scrim); } /* .wf-dlg-scrim and .wf-dlg-wrap in one: the ground at 72 % */
+.dialog__layer { container: layer / inline-size; /* the frame a sign-in card measures, D-295 */ position: fixed; inset: 0; z-index: var(--dialog-layer-z); display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: var(--space-5); overflow-y: auto; background: var(--bg-scrim); } /* .wf-dlg-scrim and .wf-dlg-wrap in one: the ground at 72 % */
 .dialog__layer[hidden] { display: none; } /* a layer waits hidden until a data-layer opens it, kit.js, D-234 */
 @media (width < 37.5rem) { .dialog__layer { align-items: stretch; padding: 0; } .dialog__layer > .dialog { min-height: 100%; } }
 

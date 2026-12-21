@@ -62,6 +62,7 @@
   .shell__main > .banner { border-radius: var(--radius-m); box-shadow: var(--banner-edge), var(--shadow-banner); } /* a block, inset in the column with the header strip's corner; it runs edge to edge under 900 (moved from event-banner.css, D-291) */
   .shell__main > .commit { width: auto; } /* the commit stands in the slot with the case head's insets, not across its full width */
   .shell__main > * { margin-inline: max(var(--shell-gutter), (100% - var(--shell-column)) / 2); }
+  .shell__main > .dialog { width: auto; margin-inline: max(var(--shell-gutter), (100% - var(--dialog-w)) / 2); } /* a dialog drawn on the page (Sign in, 2.4) stands inside the gutters and centred in the column, as Responsible play's panel (D-250); it was 100% wide plus the gutters, cut by the column's clip at 900 to 1010 (D-295) */
   .shell__main > :is(.banner, .commit, .page-head) { margin-inline: var(--space-2) var(--space-3); } /* the Case head and the Account head stand so as page heads, patterns/page-head.css (D-281) */
   .shell__main > :is(.banner, .page-head):first-child { margin-top: calc(var(--space-2) - var(--space-6)); } /* 8px under the live drops, as they sit 8px under the header; the Page head pattern's band since D-293 */
 }

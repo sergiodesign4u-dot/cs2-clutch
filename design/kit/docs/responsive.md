@@ -59,11 +59,11 @@ A third point would be a founder decision named out loud, not a side effect.
 - `--container-page: 97.5rem` (1560px): the widest product column, read by `layout.css` as `--shell-column`.
 - `--size-measure: 68ch`: the measure of prose, the pack's `--container-text`. It was already read by 17 blocks before this stage.
 - `--grid-gap: var(--space-4)` and `--grid-col-min: 11rem`: a grid counts its own columns by `repeat(auto-fit, minmax(var(--grid-col-min), 1fr))`, and the column count is never a token. The Item grid reads `--grid-col-min` today.
-- **Fluid type.** The shared scale is in rem since step 2, the same at 16px. Two fluid steps are added and read from step 4:
-  - `--size-page-title`: 26px at 360 to 40px from 900;
-  - `--size-block-title`: 20px at 360 to 26px from 900.
+- **Fluid type.** The shared scale is in rem since step 2, the same at 16px. Two fluid steps were added at step 2 and are read since step 6 (`D-295`), measured on the place, not the window:
+  - `--size-page-title`: `clamp(1.625rem, .429rem + 5.8333cqi, 2.5rem)`, 26px where the column is 328px (a 360 window) or less, 40px from a 568px column, fluid between; read by the Catalogue's, Provably fair's and Responsible play's heads;
+  - `--size-block-title`: `clamp(1.25rem, .737rem + 2.5cqi, 1.625rem)`, 20px in a place of 328px, 26px from 568px; read by the Account head's name and the Chosen method's figure.
 
-  The low end is the 360 size, so a phone does not move. The middle term has a rem addend, so zoom still scales it. font-size never switches at a point.
+  The low end is the 360 size, so a phone does not move. The middle term has a rem addend, so zoom still scales it. `cqi` in a custom property resolves where the property is used, so the same token gives each head its own place's size. Step 2 wrote them on `vw` and nothing read them; the check found that and the switches they were made to replace (`D-295`). **A heading's or a lead's size never switches at a width:** the switches step 6 converted are listed in `tokens-audit.md`, "Stage 10 step 6". 32 small sizes in compact components (the Daily ladder, the Outcome and Drop cards, the closed rail's chips, a ledger's labels) still switch at a threshold and wait for the founder's answer.
 
 None of these values has a theme pair: width is geometry, not colour.
 
@@ -165,10 +165,10 @@ Written at step 4, level by level (`D-290` onwards). A container threshold is th
 | Payment panel | `@container page`, under 35.5, from 35.5, from 51.875 | 568, 830 | the column, or the deposit dialog that holds it | 862 to 899; in the deposit dialog the phone form lasts to a window near 650 |
 | Mode row | `@container page (width >= 51.875rem)` for its top padding; its own `mode-row` thresholds in rem | 830; as before | the column; itself | none: at windows 862 to 899 the row is 624 to 991px wide, and its own later rule, `mode-row` 39 to 61.9375rem, sets 28px over it; withdrawn on verification at round 4: no screen rule was involved |
 | Case grid | `@container case-grid`, 30, 40, 45rem | 480, 640, 720 | itself; the counts stay the founder's, five on Home (`D-198`), four on the shelf (`D-246`) | none |
-| Sign-in block | `@container dialog (width <= 47.5rem)` | 760 | the Dialog | none |
+| Sign-in block | `@container dialog (width <= 47.5rem)`; its two headings fluid between 520 and 760 since `D-295` | 760 | the Dialog | the headings' sizes between a 520 and a 760 dialog |
 | Footer | `@media` 37.5 and 56.25rem for its frame; `@container footer` and `footer-brand` in rem | 600, 900; as before | the window; itself | none |
 | Ticker | `@media (width < 37.5rem)`, `(width < 56.25rem)` | 600, 900 | the window | none |
-| Dialog | `@media`, 37.5rem, 37.5 to 50.5rem | 600, 808 | the window | none |
+| Dialog | `@media` 37.5rem for the sheet and the card; Sign in's one-column card by `@container layer` or `page (width < 47.5rem)` inside it, since `D-295` | 600; 760 of its host | the window; the layer's frame (`container: layer`) or the page column | the layer gives the 808 window of before exactly; on Sign in's own page two columns arrive at a 792 window, 16px sooner |
 | Header, Rail, Bottom bar | `@media` 56.25rem, since `D-289` | 900 | the window | none |
 
 **How this case works takes its own number, not a window point (D-292).** At the old 900 point its text column was 190 to 390px beside the ruler, and the longest title, How a round is fixed before you click on Provably fair, broke over three to seven lines, a word to a line. Measured window by window, the title holds two lines from a 968px block, which is a 1070px page column on all twelve screens that hold it, so the block stays in one column under 66.875rem; swept from 860 to 1440 in steps of 10 on all twelve, it never shows more than two lines in two columns. A window from 862 to about 1140 now shows the ruler under the text; with the stand's panel open, to about 1388.
@@ -294,7 +294,7 @@ Step 3 moved the shell, recorded in "The shell" above. Step 4 moves the rest, le
 
 ### Level 4, the pattern and the screens' own blocks (round 4, `D-293`)
 
-**The count.** The pattern: N = 1, the Page head adapts, K = 0; table C had it as a container, it is the shell's band. The screen files: 25 queries in 6 files, 18 `@media` and 7 `@container` in px; after the round, no `@media` in a screen file and no px threshold in one.
+**The count.** The pattern: N = 1, the Page head adapts, K = 0; table C had it as a container, it is the shell's band. The screen files: 25 queries in 6 files, 18 `@media` and 7 `@container` in px; after the round, no width `@media` in a screen file and no px threshold in one. *Corrected at step 6 (`D-295`):* six `@media` remain in `account.css`, `catalogue.css` and `deposit.css`, all on reduced motion or hover; they are not width rules, and rule 8 of `design/system/CLAUDE.md` now says width.
 
 | From | To |
 |---|---|
@@ -329,6 +329,17 @@ Step 3 moved the shell, recorded in "The shell" above. Step 4 moves the rest, le
 | `0.10` the ticket list to one ticket | no | `B8-3` and `G4` are removed by the deadline and the written ground, not by two tickets side by side |
 
 **What follows.** The points stay two, `--bp-layer-float` and `--bp-shell-wide`, and the shell's question "a screen that takes side space for new behaviour" stays no (`D-289`). At stage 12 a screen that seems to want a split view is an IA change and goes back to the founder; it is not a layout call (stage pack, step 5, item 3).
+
+## For stage 12 (step 6, `D-295`)
+
+Six questions a reader of this file could not answer from it, asked by the check's reader (`design/kit/docs/critique.md`, "Stage 10, step 6"). The answers, so a builder does not guess:
+
+1. **Which file is a screen's own.** `design/system/screens/<screen>.css`: the blocks that one screen alone wears. It holds no width `@media`; such a block measures the column `page` or its own container with `@container`, at the numbers of "Container thresholds". A query on the person's settings, reduced motion or hover, may stand there: it is not a width rule.
+2. **How a new container threshold is added.** In the component's own file, in rem, with a row in "Container thresholds" above: the component, the query, the px at 16px, the place it measures, the band that moved. It is never a token. A new window point is the founder's decision with its row in `tokens-audit.md`; the two points are enough.
+3. **A heading's or a lead's size at a width.** It never switches. It is a `clamp()` on its place: `cqi` with a rem addend, the 360 size as the floor, the wide size as the ceiling. The two fluid tokens above are the shared ones.
+4. **Build with the roadmap panel closed.** The panel is the stand's, not the product's. Open, it takes 318px from the column, so the product's wide layouts arrive later on the stand than in the product (`D-293`, item 2). Measure and compare with it closed: `localStorage` `nav-hidden` set to `1`.
+5. **68ch and the Limits panel's 720px.** Different things. `--size-measure` (68ch) is the measure of a line of prose; `--limits-measure` (720px) is the width of the panel that holds the limit's controls and rows. Prose inside the panel stops at 68ch by its own rule; the Note line carries the measure since `D-295`.
+6. **The Breadcrumb on a Page head screen, and the Daily ladder at a 1018px place.** The Breadcrumb folds only inside the Case head (`@container case-head (width < 37.5rem)`); on a Page head screen it shows the whole trail and wraps, and the sweep found no screen scrolling sideways. The Daily ladder reads its own container `daily`: at 1018px it is in its middle form, 761 to 1079px (`47.5625rem` to `67.4375rem`), the wide form from 1080px.
 
 ## A. The census: what adapts today, and by what
 
@@ -571,10 +582,10 @@ The corpus is the grey, where the whole product stands: 133 pages over 42 IA nod
 | `1.4` | Verifier, our own proof failed | 1 | Reads that our proof failed and takes the report route | WIDER, AIR | container, as `1.2` | n/a | The node is the verifier block with a report route and a deadline; read, not arranged |
 | `2.1` | Geo gate | 3 | Waits for the market check, reads the verdict, continues or stops | SAME | none, the dialog keeps its width (520px at 1440, measured) | n/a | A dialog with one verdict and one route; "dialog" in `sitemap.md` "Cluster 2" |
 | `2.2` | Geo blocked | 2 | Reads why this market is not served | SAME | none, as `2.1` | n/a | A dead end by design with its legal ground; a few lines in the same dialog |
-| `2.4` | Sign in with Steam | 5 | Ticks the two declarations and signs in with Steam | SAME | none for the form; the art panel beside it, if kept, is the dialog's own `@container` | n/a | A consent gate and four buttons; at 1440 the dialog widens to 700px only to add an image panel, which no job asks for (see section 4) |
+| `2.4` | Sign in with Steam | 5 | Ticks the two declarations and signs in with Steam | SAME | none for the form; the art panel beside it, if kept, is the dialog's own `@container` | n/a | A consent gate and four buttons; at 1440 the dialog widens to 900px (`--dialog-w`; the grey's 700, corrected at step 6, `D-295`) to add an image panel, which no job asks for (see section 4) |
 | `2.5` | Steam refused | 1 | Reads a readable failure and tries again | SAME | none | n/a | One message, route back into `2.4` (`sitemap.md` "Cluster 2", `B5`) |
 | `2.6` | Steam unavailable | 1 | Reads that Steam is down and keeps reading the product | SAME | none | n/a | One message, route into `3.3` |
-| `3.1` | Case catalogue | 6 | Browses sections of case tiles, filters, picks one | WIDER, GRID | fluid, `auto-fit` on the tile grid; the filter drawer stays a drawer | n/a | Cards in columns is the screen (`flows.md` "Flow 1a"); 2 across at 360, 4 at 1440 today |
+| `3.1` | Case catalogue | 6 | Browses sections of case tiles, filters, picks one | WIDER, GRID | container steps on the tile grid, the Case grid's 30, 40 and 45rem, four across at the widest by the founder (`D-246`), which `auto-fit` cannot hold (corrected at step 6, `D-295`; drafted fluid, `auto-fit`); the filter drawer stays a drawer | n/a | Cards in columns is the screen (`flows.md` "Flow 1a"); 2 across at 360, 4 at 1440 today |
 | `3.2` | Catalogue, nothing matches | 1 | Learns nothing matches and which facet to relax | SAME | none | n/a | The node is the empty message with its route out (`flows.md` "Flow 1a", "States"); the grid it replaces is gone |
 | `3.3` | Case screen, phase 1 choosing | 6 | Reads chance, value, RTP and EV for every item and presses open | WIDER, GRID | fluid, `auto-fit` on the item grid, best drops and the figures; the tier table in its own container | n/a | Nine item cards, six best drops and four figures read across; item grid 4 across at 1440 today; the stage stays one capped block |
 | `3.5` | Case screen, phase 2, the open | 3 | Watches the reveal land on the settled roll, 1, 2 or 5 reels | WIDER, GRID | fluid, the reel is a strip of cells that shows more of the run as it widens; the stage frame is capped | n/a | The reel is a one-row grid of item cells; width shows more of the run, it does not change what the reveal does (see section 4) |
@@ -667,6 +678,18 @@ The audit is per screen and adaptation lives in the component, so this list cann
 | level 3 | 23 | 21 | 2 | 15 | 4 | 2 |
 | pattern | 1 | 1 | 0 | 1 | 0 | 0 |
 | **all** | **73** | **51** | **8** | **37** | **6** | **22** |
+
+*Updated at step 6 (`D-295`).* The table above is step 1's estimate. What step 4 measured, round by round, and what stands now:
+
+| Level | In the registry | Adapts | Fluid | Container | Point | Not adapting, with a reason |
+|---|---|---|---|---|---|---|
+| level 1 | 27 | 10 | 4 | 5 | 1 | 17 |
+| level 2 | 22 | 19 | 2 | 15 | 2 | 3 |
+| level 3 | 23 | 21 | 0 | 15 | 6 | 2 |
+| pattern | 1 | 1 | 0 | 0 | 1 | 0 |
+| **all** | **73** | **51** | **6** | **35** | **10** | **22** |
+
+Four rows of the registry below still carry step 1's verdict: the Footer and the Ticker, drafted CONTAINER, are points by the founder's answer (`D-292`); the Item grid and Recent drops, drafted FLUID, measure the column as containers (`D-292`, Q3). The Filter chip, drafted a container, counts as a point (`D-291`); the Page head, drafted a container, is the shell's band (`D-293`).
 
 ### The registry
 

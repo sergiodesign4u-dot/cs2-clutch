@@ -27,12 +27,12 @@
   .cp-shot { margin: 0; display: grid; gap: 6px; padding: 10px; border-radius: 10px; background: var(--bg-card); box-shadow: var(--line-edge); }
   .cp-shot img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
   .cp-shot figcaption { font-size: 12px; color: var(--text-meta); }
-  @media (max-width: 599px) { .cp-stage { padding-inline: 0; } }
+  @media (width < 37.5rem) { .cp-stage { padding-inline: 0; } }
   .cp-cell { max-width: 440px; }
   .cp-dlg { container: dialog / inline-size; box-sizing: border-box; width: 100%; max-width: 800px; border-radius: 16px; background: var(--bg-layer); box-shadow: var(--line-edge); }
   .cp-dlg__in { display: flex; flex-direction: column; min-height: 520px; box-sizing: border-box; padding: 34px 36px 28px; }
   .cp-dlg-cell { display: grid; gap: 8px; width: 100%; max-width: 800px; }
-  @media (max-width: 599px) { .cp-dlg__in { padding: 20px 16px 16px; min-height: 0; } }
+  @media (width < 37.5rem) { .cp-dlg__in { padding: 20px 16px 16px; min-height: 0; } }
 </style>
 <style>
   /* Behaviour at width (stage 10 step 4, round 3): the live pair. Each place has a fixed width and declares the container its real placer declares, so the

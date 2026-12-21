@@ -23,7 +23,7 @@
   padding: var(--involves-pad); border-radius: var(--radius-m); background: var(--bg-daily-panel); box-shadow: var(--line-edge); } /* the same dark ground as the Daily panel */
 .involves__head { grid-area: h; margin: 0; }
 .involves__text { grid-area: t; min-width: 0; }
-.involves__p { max-width: 60ch; text-wrap: pretty; margin: var(--space-4-25) 0 0; color: var(--text-lead); font-size: var(--size-lead); line-height: 1.65; }
+.involves__p { max-width: 60ch; text-wrap: pretty; margin: var(--space-4-25) 0 0; color: var(--text-lead); font-size: clamp(var(--size-text), .6719rem + .625cqi, var(--size-lead)); /* 16px in a block of 840px or less, 17px from 1000px, fluid between; switched at 62.5rem and 35rem until D-295 */ line-height: 1.65; }
 .involves__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3-5) var(--space-5-5); margin-top: calc(var(--space-5) + var(--space-hair)); }
 .involves__stage { grid-area: s; position: relative; isolation: isolate; min-width: 0; min-height: var(--involves-stage-h); border-radius: var(--radius-card);
   background: var(--bg-act-stripes), var(--gradient-involves-stage); box-shadow: var(--line-lit-top-soft); overflow: hidden; }
@@ -34,14 +34,13 @@
 .involves__case-sk { position: absolute; z-index: 1; left: 46%; top: 26%; width: 70%; height: auto; transform: translate(-50%, -50%) rotate(-8deg); filter: var(--depth-skin-lift); }
 .involves__pin { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: var(--space-1-75); box-sizing: border-box; min-height: 30px; padding: 0 var(--space-3); border-radius: var(--radius-button);
   background: var(--bg-plate-veil); box-shadow: var(--shadow-edge-bright); color: var(--text-hi); font-size: var(--size-chip); font-weight: 700; white-space: nowrap; }
-.involves__pin > .icon { font-size: 15px; color: var(--text-link); }
+.involves__pin > .icon { font-size: var(--size-s); color: var(--text-link); }
 .involves__pin--ok > .icon { color: var(--text-match); }
 .involves__pin--1 { left: var(--space-4); top: var(--space-4-25); }
 .involves__pin--2 { right: var(--space-4); top: var(--space-4-25); }
 .involves__pin--3 { left: var(--space-4); bottom: var(--space-4-25); }
 @container involves (width <= 62.5rem) {
   .involves__in { --involves-stage-h: 340px; column-gap: var(--space-5); }
-  .involves__p { font-size: var(--size-text); }
 }
 @container involves (width >= 45.0625rem) and (width <= 62.5rem) {
   .involves__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -53,7 +52,6 @@
 }
 @container involves (width <= 35rem) {
   .involves__in { --involves-pad: var(--space-4-25); --involves-stage-h: 0px; --involves-art: min(100%, 380px); }
-  .involves__p { font-size: var(--size-text); }
   .involves__stage { display: flex; flex-direction: column; padding-bottom: var(--space-3-5); }
   .involves__case { position: relative; left: auto; bottom: auto; align-self: center; width: var(--involves-art); translate: 6.8% 0; margin: var(--space-1-5) 0; }
   .involves__pins { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1-5); padding: 0 var(--space-3-5); }
@@ -65,7 +63,7 @@
    Disclosure, Button, Text link. */
 .faq { container: faq / inline-size; color: var(--text-hi); font-size: var(--size-text); line-height: 1.2; } /* the grey body's 16px at 1.2, inherited in v4 */
 .faq__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-6); align-items: start; }
-.faq__lead p { margin: 0; max-width: 40ch; color: var(--text-body); font-size: var(--size-text); line-height: 1.55; }
+.faq__lead p { margin: 0; max-width: 40ch; color: var(--text-body); font-size: clamp(var(--size-s), .7656rem + .625cqi, var(--size-text)); /* 15px in a block of 440px or less, 16px from 600px, fluid between; switched at 37.5rem until D-295 */ line-height: 1.55; }
 .faq__lead .button { margin-top: calc(var(--space-4) + var(--space-1)); }
 .faq__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2-5); }
 @container faq (width <= 56.25rem) {
@@ -74,19 +72,17 @@
   .faq__lead p { max-width: 60ch; }
   .faq__lead .button { margin-top: 0; }
 }
-@container faq (width <= 37.5rem) { .faq__lead p { font-size: var(--size-s); } }
 
 /* ABOUT CLUTCH, Home: a lead, then four short parts under H3s in two columns, parted by hairlines; one column under 600px of its own width.
    Carried from v4 faq-home.css (.ab). Contains Section head, Icon. */
 .about { container: about / inline-size; color: var(--text-hi); font-size: var(--size-text); line-height: 1.2; } /* the grey body's 16px at 1.2, inherited in v4 */
-.about__lead { margin: 0; max-width: 65ch; text-wrap: pretty; color: var(--text-lead); font-size: var(--size-lead); line-height: 1.65; }
+.about__lead { margin: 0; max-width: 65ch; text-wrap: pretty; color: var(--text-lead); font-size: clamp(var(--size-s), .5938rem + 1.25cqi, var(--size-lead)); /* 15px in a block of 440px or less, 17px from 600px, fluid between; switched at 37.5rem until D-295 */ line-height: 1.65; }
 .about__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 calc(var(--space-6) + var(--space-2)); margin-top: var(--space-5); }
 .about__i { padding: calc(var(--space-4) + var(--space-1)) 0; border-top: var(--size-hairline) solid var(--line-faint); }
 .about__h { display: flex; align-items: center; gap: var(--space-2-5); margin: 0; font-size: var(--size-m); font-weight: 900; line-height: 1.25; }
 .about__h > .icon { font-size: calc(var(--space-4) + var(--space-1)); color: var(--text-link); }
 .about__i p { margin: var(--space-2) 0 0; max-width: 60ch; color: var(--text-body); font-size: var(--size-s); line-height: 1.6; }
 @container about (width <= 37.5rem) {
-  .about__lead { font-size: var(--size-s); }
   .about__grid { grid-template-columns: minmax(0, 1fr); }
   .about__i { padding: var(--space-4) 0; }
 }

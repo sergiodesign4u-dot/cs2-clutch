@@ -125,7 +125,9 @@ a.nav-sibling:hover { opacity: 1; background: rgba(255, 255, 255, 0.05); }
 
 /* From 900px the panel can be put away with a grip on its seam, founder of 1 November 2026. Hidden, it slides out and --nav-w
    drops to 0, so every page that keeps clear of the panel by var(--nav-w) takes the width; the grip stays at the edge as a tab. */
-#sidebar { transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1); }
+#sidebar { transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s; }
+/* a panel out of sight leaves the Tab order too: visibility goes hidden once the slide has ended (stage 10 step 6, D-295: about 70 Tab
+   stops ran off the window's left edge before a page's first) */
 .nav-grip {
   position: fixed; z-index: 201; top: 120px; left: calc(var(--nav-w) - 7px);
   width: 14px; height: 64px; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;
@@ -141,7 +143,7 @@ a.nav-sibling:hover { opacity: 1; background: rgba(255, 255, 255, 0.05); }
 .nav-grip:hover .nav-grip-dots, .nav-grip:hover .nav-grip-dots::before, .nav-grip:hover .nav-grip-dots::after { background: var(--nav-active); }
 @media (min-width: 900px) {
   :root.nav-is-hidden { --nav-w: 0px; }
-  :root.nav-is-hidden #sidebar { transform: translateX(-100%); }
+  :root.nav-is-hidden #sidebar { transform: translateX(-100%); visibility: hidden; transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0.22s; }
   :root.nav-is-hidden .nav-grip { left: 0; border-left: 0; border-radius: 0 7px 7px 0; }
 }
 
@@ -164,8 +166,8 @@ a.nav-sibling:hover { opacity: 1; background: rgba(255, 255, 255, 0.05); }
 
 @media (max-width: 899px) {
   /* the open panel covers the strip, so its brand plate starts at the top */
-  #sidebar { padding-top: 16px; transform: translateX(-100%); transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1); }
-  #sidebar.is-open { transform: translateX(0); }
+  #sidebar { padding-top: 16px; transform: translateX(-100%); visibility: hidden; transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0.22s; }
+  #sidebar.is-open { transform: translateX(0); visibility: visible; transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s; }
   .nav-toggle { display: flex; }
   .nav-grip { display: none; }
 }

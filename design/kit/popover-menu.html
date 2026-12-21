@@ -32,7 +32,7 @@
   .cp-frame { position: relative; transform: translateZ(0); box-sizing: border-box; max-width: 100%; }
   .cp-up { display: flex; align-items: flex-end; justify-content: flex-end; width: 340px; height: 350px; padding: 4px; }
   .cp-down { width: 320px; height: 220px; padding: 4px; }
-  @media (max-width: 599px) { .cp-stage { padding-inline: 0; } .cp-up, .cp-down { width: 100%; } }
+  @media (width < 37.5rem) { .cp-stage { padding-inline: 0; } .cp-up, .cp-down { width: 100%; } }
   .cp-cell { container-type: inline-size; display: flex; }
   .cp-cell--open { width: 200px; } .cp-cell--closed { width: 44px; }
 </style>

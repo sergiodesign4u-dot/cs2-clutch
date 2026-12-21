@@ -35,7 +35,7 @@
   --footer-stat-v: min(38px, 2.6cqw); /* .ff-stat b: a counter's figure; 30px under 1000px, 21px under 560px */
   --footer-stat-c: 12px; /* .ff-stat b + span: its caption; 11px under 560px */
   --footer-stat-gap: var(--space-1-5); /* .ff-stat > span:last-child: gap 6px between figure and caption; 4px under 560px */
-  --footer-stats-row-phone: 20px; /* .ff-stats under 560px: gap 20px 8px, the counters two by two */
+  --footer-stats-row-narrow: 20px; /* .ff-stats under 560px: gap 20px 8px, the counters two by two */
   --footer-live: 7px; /* .ff-stat.is-live b + span::before: the green dot of Online now */
   --footer-mid-min: 300px; /* .fe-mid: min-height 300px, room for the operators */
   --footer-mid-pad-top: 34px; /* .fe-mid: padding-top */
@@ -61,9 +61,9 @@
   --footer-foot-pad: 26px 28px 24px; /* .ff-foot: padding; 20px 14px under 560px */
   --footer-legal: 12.5px; /* .ff-legal p: the age and market lines */
   --footer-legal-basis: 420px; /* .ft-i .ff-legal: flex-basis */
-  --footer-agents-phone-w: 46%; /* .ft-h .fe-agents under 560px: beside Company, their feet on the strip */
-  --footer-agents-phone-h: 280px; /* the same */
-  --footer-agents-phone-drop: -34px; /* the same, bottom: their legs behind the strip */
+  --footer-agents-narrow-w: 46%; /* .ft-h .fe-agents under 560px: beside Company, their feet on the strip */
+  --footer-agents-narrow-h: 280px; /* the same */
+  --footer-agents-narrow-drop: -34px; /* the same, bottom: their legs behind the strip */
   container: footer / inline-size;
 }
 .footer { padding: 0 var(--space-3) var(--space-2) var(--space-2); color: var(--text-base-on-plate); font-family: var(--font-family); font-size: var(--size-text); line-height: 1.2; }
@@ -156,14 +156,14 @@
 }
 @container footer (width <= 35rem) {
   .footer__block { --footer-stat-tile: 36px; --footer-stat-v: 21px; --footer-stat-c: 11px; --footer-stat-gap: var(--space-1); --footer-band-pad: 26px 14px 22px; --footer-foot-pad: 20px 14px; }
-  .footer__stats { gap: var(--footer-stats-row-phone) var(--space-2); }
+  .footer__stats { gap: var(--footer-stats-row-narrow) var(--space-2); }
   .footer__stat { flex-direction: column; align-items: center; justify-content: flex-start; gap: var(--space-2); text-align: center; }
   .footer__stat .fig { align-items: center; } /* the footer's placing of the Figure it holds: centred under its tile */
   .footer__tile { border-radius: var(--radius-s); }
   .footer__mid { min-height: 0; padding: var(--space-5) var(--space-4) calc(var(--space-6) + var(--space-1)); }
   .footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer__social { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, var(--size-tile)); gap: var(--space-1-5); }
-  .footer__agents { right: var(--space-1); bottom: var(--footer-agents-phone-drop); width: var(--footer-agents-phone-w); height: var(--footer-agents-phone-h); }
+  .footer__agents { right: var(--space-1); bottom: var(--footer-agents-narrow-drop); width: var(--footer-agents-narrow-w); height: var(--footer-agents-narrow-h); }
   .footer__strip { margin: 0 var(--space-2); padding: var(--space-2-5); }
   .footer__plates { grid-template-columns: minmax(0, 1fr); }
   .footer__pay { grid-template-columns: repeat(3, minmax(0, 1fr)); }

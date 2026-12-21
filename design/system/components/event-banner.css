@@ -8,7 +8,7 @@
  * Reads: --text-base-on-plate, --text-on-plate, --text-body-on-plate, --bg-scrim; one of its own tokens (tokens.css, COMPONENT TOKENS),
  *   --banner-edge; geometry, type and motion from the primitives and its own --banner-* block below. The banner is a dark scene in both
  *   themes, so every ink on it is an on-plate role. Colours read directly and kept as primitives at step 9 as the block's own picture (D-278) (tokens-audit.md "What the semantic level
- *   does not take yet"), all read in this block only: --color-banner, --color-banner-clock-phone, --color-banner-cell, --color-banner-rule,
+ *   does not take yet"), all read in this block only: --color-banner, --color-banner-clock-narrow, --color-banner-cell, --color-banner-rule,
  *   --shadow-banner, --shadow-banner-clock, --shadow-banner-title, --filter-banner-plate, --filter-banner-flare, --filter-banner-flare-still,
  *   --gradient-banner-shade, -shade-phone, -foot, -foot-phone, -hero-mask, -hero-mask-phone, -story-mask-phone, -art-mask, -sweep, -snow-near,
  *   -snow-far.
@@ -21,25 +21,25 @@
 /* its own geometry, read inside .banner only, D-231 */
 .banner {
   --banner-block: 360px; /* the banner's height from 900px, comp A's wide low card; v4 banner.css: .wf-event .wf-banner-art, height */
-  --banner-phone-max: 400px; /* the phone banner is as tall as the window is wide and never over this; v4 banner.css: .wf-event --ph-h */
+  --banner-narrow-max: 400px; /* the phone banner is as tall as the window is wide and never over this; v4 banner.css: .wf-event --ph-h */
   --banner-scene: 480px; /* every layer drawn this high on the wide cut, from 600px; v4 banner.css: .wf-event --scene-size */
   --banner-scene-x: 214px; /* the scene's offset past 45 % from the right, so the case stands near the banner's middle; v4 banner.css: .wf-event --scene-pos */
   --banner-scene-y: -50px; /* the scene's top offset on the wide cut; v4 banner.css: .wf-event --scene-pos and --plate-pos */
   --banner-plate: 1315px; /* the wide plate's least width, its width at 480px high; v4 banner.css: .wf-event --plate-size */
   --banner-plate-x: 86px; /* the wide plate's offset past 45 %, stopped at the right edge; v4 banner.css: .wf-event --plate-pos */
-  --banner-scene-phone: 100vw; /* the scene's height on a phone, the window's width; v4 banner.css: @media (max-width: 599px) .wf-event --scene-size and --ph-h */
-  --banner-scene-phone-x: -24vw; /* the phone scene's right offset; v4 banner.css: @media (max-width: 599px) .wf-event --scene-pos */
-  --banner-scene-phone-y: 44px; /* the phone scene's top offset, under the title; v4 banner.css: @media (max-width: 599px) .wf-event --scene-pos */
+  --banner-scene-narrow: 100vw; /* the scene's height on a phone, the window's width; v4 banner.css: @media (max-width: 599px) .wf-event --scene-size and --ph-h */
+  --banner-scene-narrow-x: -24vw; /* the phone scene's right offset; v4 banner.css: @media (max-width: 599px) .wf-event --scene-pos */
+  --banner-scene-narrow-y: 44px; /* the phone scene's top offset, under the title; v4 banner.css: @media (max-width: 599px) .wf-event --scene-pos */
   --banner-story-foot: 70px; /* the phone story stops this far above the banner's foot and melts there; v4 banner.css: @media (max-width: 599px) .v4-story, height */
   --banner-title: 500px; /* the title art's width from 900px, the title's 1100 by 454; v4 banner.css: .wf-event .wf-event-name, width */
   --banner-title-room: 420px; /* what the title leaves the countdown from 1100px; v4 banner.css: .wf-event .wf-event-name, width */
   --banner-title-room-narrow: 348px; /* the same from 900 to 1099px, where the cells are 60px; v4 banner.css: .wf-event .wf-event-name, width */
-  --banner-title-tablet: 300px; /* the title from 600 to 899px; v4 banner.css: .wf-event .wf-event-name, width */
-  --banner-title-room-tablet: 396px; /* the countdown's 332 and three 16px insets, 600 to 899px; v4 banner.css: .wf-event .wf-event-name, width */
-  --banner-title-phone: 320px; /* the title on a phone, "Coldfront can be bigger"; v4 banner.css: .wf-event .wf-event-name, width */
+  --banner-title-mid: 300px; /* the title from 600 to 899px; v4 banner.css: .wf-event .wf-event-name, width */
+  --banner-title-room-mid: 396px; /* the countdown's 332 and three 16px insets, 600 to 899px; v4 banner.css: .wf-event .wf-event-name, width */
+  --banner-title-narrow: 320px; /* the title on a phone, "Coldfront can be bigger"; v4 banner.css: .wf-event .wf-event-name, width */
   --banner-cell: 72px; /* a countdown cell's width; v4 theme.css: .wf-event-clock, grid-template-columns */
   --banner-cell-narrow: 60px; /* a cell from 900 to 1099px, so the title is no stamp; v4 banner.css: .wf-event-clock, grid-template-columns */
-  --banner-end-phone: 10px; /* the end line on a phone; v4 banner.css: .wf-event-end, font-size; not --size-badge-text, a different job */
+  --banner-end-narrow: 10px; /* the end line on a phone; v4 banner.css: .wf-event-end, font-size; not --size-badge-text, a different job */
   --banner-act: 240px; /* the act's least width from 600px; v4 theme.css: .wf-event-go, min-width */
   --banner-content-v4: 1560px; /* the column v4 is drawn to on a wide screen, the inset of the banner's title and act from 1200px; v4 theme.css: .wf-event .wf-event-name, .wf-event-go */
   --banner-lean: -14px -4px; /* the soldier leaning in under the pointer, a translate; v4 banner.css: .wf-event:hover .wf-banner-art::after */
@@ -114,26 +114,26 @@
 /* a tablet, 600 to 899px: the desktop's form at 340px, the title top left, the countdown top right, the act at the foot */
 @container page (35.5rem <= width < 51.875rem) {
   .banner__art { height: var(--size-banner); }
-  .banner__title { top: var(--space-5); left: var(--space-4); width: min(var(--banner-title-tablet), 100% - var(--banner-title-room-tablet)); }
+  .banner__title { top: var(--space-5); left: var(--space-4); width: min(var(--banner-title-mid), 100% - var(--banner-title-room-mid)); }
   .banner__clock { top: var(--space-5); right: var(--space-4); }
   .banner__act { bottom: var(--space-5); left: var(--space-4); }
 }
 /* a phone: as tall as the window is wide, the title over the sky, the countdown and a full-width act over the snow. The act is the family's
    large 52, D-228, not v4's 44px bar, so the countdown stands 8px over it as v4's did: 12 + 52 + 8 from the foot */
 @container page (width < 35.5rem) {
-  .banner { --ph-h: clamp(var(--size-banner), var(--banner-scene-phone), var(--banner-phone-max)); --scene-size: auto var(--banner-scene-phone); --scene-pos: right var(--banner-scene-phone-x) top var(--banner-scene-phone-y); }
-  .banner::before { background: var(--gradient-banner-shade-phone), var(--gradient-banner-foot-phone), var(--art-banner-plate) var(--scene-pos) / var(--scene-size) no-repeat; }
+  .banner { --ph-h: clamp(var(--size-banner), var(--banner-scene-narrow), var(--banner-narrow-max)); --scene-size: auto var(--banner-scene-narrow); --scene-pos: right var(--banner-scene-narrow-x) top var(--banner-scene-narrow-y); }
+  .banner::before { background: var(--gradient-banner-shade-narrow), var(--gradient-banner-foot-narrow), var(--art-banner-plate) var(--scene-pos) / var(--scene-size) no-repeat; }
   .banner__art { height: var(--ph-h); }
-  .banner__art::after { -webkit-mask: var(--gradient-banner-hero-mask-phone); mask: var(--gradient-banner-hero-mask-phone); }
-  .banner__title { top: var(--space-2-5); left: var(--space-4); width: min(var(--banner-title-phone), 88%); }
+  .banner__art::after { -webkit-mask: var(--gradient-banner-hero-mask-narrow); mask: var(--gradient-banner-hero-mask-narrow); }
+  .banner__title { top: var(--space-2-5); left: var(--space-4); width: min(var(--banner-title-narrow), 88%); }
   .banner__clock { top: auto; left: var(--space-4); right: var(--space-4); bottom: calc(var(--space-3) + var(--size-button-l) + var(--space-2)); grid-template-columns: repeat(4, 1fr); gap: var(--space-1); padding: var(--space-1-5);
-    background: var(--color-banner-clock-phone); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    background: var(--color-banner-clock-narrow); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .banner__cell { padding: var(--space-thin) 0; }
   .banner__cell > b { font-size: var(--size-m); }
-  .banner__cell > span { margin-top: var(--space-hair); letter-spacing: var(--tracking-banner-unit-phone); }
-  .banner__end { padding-bottom: var(--space-1); font-size: var(--banner-end-phone); }
+  .banner__cell > span { margin-top: var(--space-hair); letter-spacing: var(--tracking-banner-unit-narrow); }
+  .banner__end { padding-bottom: var(--space-1); font-size: var(--banner-end-narrow); }
   .banner__act { left: var(--space-4); right: var(--space-4); bottom: var(--space-3); min-width: 0; }
-  .banner__story { inset: 0 0 auto; height: calc(var(--ph-h) - var(--banner-story-foot)); -webkit-mask: var(--gradient-banner-story-mask-phone); mask: var(--gradient-banner-story-mask-phone); }
+  .banner__story { inset: 0 0 auto; height: calc(var(--ph-h) - var(--banner-story-foot)); -webkit-mask: var(--gradient-banner-story-mask-narrow); mask: var(--gradient-banner-story-mask-narrow); }
   .banner__story > video { object-position: 50% 62%; }
   .banner.is-story::after, .banner.is-story .banner__art::after { opacity: 0; transition: opacity var(--motion-banner-fade) ease; }
 }

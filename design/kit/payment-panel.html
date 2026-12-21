@@ -27,7 +27,7 @@
   .cp-shot { margin: 0; display: grid; gap: 6px; padding: 10px; border-radius: 10px; background: var(--bg-card); box-shadow: var(--line-edge); }
   .cp-shot img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
   .cp-shot figcaption { font-size: 12px; color: var(--text-meta); }
-  @media (max-width: 599px) { .cp-stage { padding-inline: 0; } }
+  @media (width < 37.5rem) { .cp-stage { padding-inline: 0; } }
   .cp-stage { justify-items: stretch; }
   .cp-slot { padding: 18px; border-radius: 12px; border: 1px dashed var(--line-soft); color: var(--text-meta); font-size: 13px; line-height: 1.5; }
   .cp-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 180px)); gap: 12px; justify-content: center; }
@@ -74,7 +74,7 @@
     <h3>Behaviour at width</h3>
     <p>The Payment panel measures the page column, <code>@container page</code>, in <code>payment-panel.css</code>: <code>.shell__main</code> declares it, and the <a href="dialog.html">Dialog</a> declares it too (<code>.dialog { container: dialog page / inline-size }</code>), because a dialog is the page of what it holds. The panel declares its own containers too: <code>container: pay-panel</code> for the <a href="chosen-method.html">Chosen method</a> and <code>container: pay-form</code> on its form for the <a href="copyable-value.html">Copyable value</a>.</p>
     <ul class="kt-list">
-      <li><b>Under 35.5rem (568px):</b> the offer stacks its words over its art, the art 96px wide (<code>--pay-offer-art-phone</code>), the padding 16px; the method tiles take the form's whole row.</li>
+      <li><b>Under 35.5rem (568px):</b> the offer stacks its words over its art, the art 96px wide (<code>--pay-offer-art-narrow</code>), the padding 16px; the method tiles take the form's whole row.</li>
       <li><b>From 35.5rem:</b> the method tiles fill the row with columns of at least 180px (<code>--pay-prov-wide</code>).</li>
       <li><b>From 51.875rem (830px):</b> the form and the dock stand side by side, the dock a column of 320px (<code>--pay-dock</code>) that sticks 16px from the top of its scroller; under it the dock stands below the form.</li>
     </ul>
