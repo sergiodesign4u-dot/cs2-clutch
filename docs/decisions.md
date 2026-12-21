@@ -8742,3 +8742,19 @@ The atoms keep their places for their own reason: a component measures its neare
 **Rejected.** A new token per raised size (above); converting the frozen v4 lab's comments.
 
 **Next.** Stage 11, Animation: its input gate first.
+
+## D-298. Stage 11 step 1: the census, the moments, the character; emotion kept as a fourth job
+
+**Date.** 21 December 2026. **Founder.** "да" (yes) to step 1 with option (a) for its part C; then, shown the three tables, "давай как рекомендуешь" (let's do as you recommend) to Q1 and Q2.
+
+**The input gate** (before step 1, reported with `D-297`). Every input of the pack exists; `inventory.md` sits at `design/kit/inventory.md`, and there is no `--opacity-disabled` because disabled is drawn once, on the Button (`D-58`). One hole: motionsites, the course's language source for part C, had 0 of its 3 free prompts left. The founder chose option (a): the character from the founder's own approved v4 motion, plus one live look at the benchmark's public page.
+
+**What step 1 measured.** `design/kit/docs/motion.md`, part A: 323 motion declarations in the product, 48 distinct written durations and 18 computed on the 59 states, 15 curves, six hover durations for one job, 85 transitions of a costly property, none written as `all`, 9 declarations in three screen files, 28 `--motion-*` tokens, 43 reduced-motion rules written one by one; with reduced motion emulated no animation runs, and three product elements still move geometry. Part B: 50 moments from the grey screens and flows, 128 state rows from the components, all 73 inventory rows covered (40 move, 33 do not, each with its reason). Part C: two moments take a character, a layer appearing (the founder's disclosure curve, no overshoot) and a long wait (the founder's live dot); the reveal keeps its own.
+
+**Q1, a fourth job.** The course allows connection, status and response and cuts the rest. `CLAUDE.md` design principle 2 names a fourth, and it is kept: emotion, bounded by principle 2's three phrases, "amplifies the reveal", "signals outcomes", "keeps the platform alive". The founder's approved v4 motion stays, moves onto tokens and obeys reduced motion. Three rows fit weakly (the hero's trust sweep, the bonus offer's coins and sweep, the daily ladder's lift) and step 4 checks their tone. A motion with none of the four jobs is cut. Recommended because this motion was approved on screen (`D-209`, `D-235`) and removing it was refused once already (20 November 2026).
+
+**Q2, missing states.** Eight component states (the header's money figures, the account menu's trigger, the popover triggers, the disclosure's summary, the range, Round details, the icon and close buttons' press) are ordered at step 3 by stage 08's five-part rule. Six processes that exist only in the grey screens (crediting resolving to credited, the country check, a payment in progress, the verifier recomputing, the Steam redirect, the condensed commit bar) are rows for stage 12, which builds those screens.
+
+**Rejected.** Cutting the approved decorative motion under the three-job rule; a duration taken from the benchmark; drawing a state class no product wears.
+
+**Next.** Step 2: the motion tokens, the reduced-motion block in `tokens.css`, and `design/kit/motion.html`.
