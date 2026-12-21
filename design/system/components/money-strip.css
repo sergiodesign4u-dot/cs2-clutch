@@ -24,7 +24,7 @@
 .money-strip { container: money-strip / inline-size; }
 .money-strip__in {
   --money-strip-stub: clamp(132px, 14.4cqw, 170px); /* proof-home.css .x6 --stub, the stub's column */
-  --money-strip-fig: clamp(40px, 4.4cqw, 52px); /* .x6 --fig, a figure's size */
+  --money-strip-fig: clamp(2.5rem, 4.4cqw, 3.25rem); /* .x6 --fig, a figure's size */
   --money-strip-pad: clamp(14px, 1.86cqw, 22px); /* .x6 --pad, a panel's padding */
   --money-strip-rtp: calc((100cqw - var(--money-strip-stub)) * 1.6 / 3.6); /* .x6 --rtp, the RTP panel's width, from the strip's columns */
   --money-strip-case-h: clamp(84px, calc(var(--money-strip-rtp) * .36), 178px); /* .x6 --case-h, Ironbound's height, a share of its panel */
@@ -33,8 +33,8 @@
   --money-strip-row-gap: clamp(30px, 3cqw, 40px); /* .x6-row margin-top beside the strip, founder of 2 Nov 2026 */
   --money-strip-shield-w: 30px; /* proof-home.css .x6-stub svg, the shield */
   --money-strip-shield-h: 34px; /* proof-home.css .x6-stub svg, the shield */
-  --money-strip-word: clamp(26px, 3cqw, 36px); /* .x6-word, Every round */
-  --money-strip-round-s: clamp(18px, 1.9cqw, 22px); /* .x6-s, the skin's name on a round's card */
+  --money-strip-word: clamp(1.625rem, 3cqw, 2.25rem); /* .x6-word, Every round */
+  --money-strip-round-s: clamp(1.125rem, 1.9cqw, 1.375rem); /* .x6-s, the skin's name on a round's card */
   --money-strip-skin-rise: clamp(36px, 4.6cqw, 54px); /* .x6-skin top, a skin rising above a round's card */
   --money-strip-skin-rise-low: clamp(14px, 2cqw, 26px); /* the Glock a little lower, founder of 2 Nov 2026 */
   --money-strip-skin-rise-whole: clamp(24px, 3cqw, 36px); /* the AK larger and whole inside the card, founder of 2 Nov 2026 */
@@ -43,7 +43,7 @@
   --money-strip-hash-pad: 9px; /* the hash's box, padding above and below; Check in the hash's box, founder of 11 Nov 2026 */
   position: relative; color: var(--text-on-plate); font-family: var(--font-family); font-size: var(--size-text); line-height: 1.2; text-align: left; /* the grey body's 16px at 1.2, which v4's block inherited */
 }
-@container money-strip (width <= 51.1875rem) { .money-strip__in { --money-strip-stub: 0px; --money-strip-rtp: calc(100cqw * 1.25 / 3.1); --money-strip-fig: 38px; --money-strip-row-gap: var(--space-3); } } /* .x6 FOLD 1: --fig 38px so "94.2 %" clears the case, founder of 4 Nov 2026 */
+@container money-strip (width <= 51.1875rem) { .money-strip__in { --money-strip-stub: 0px; --money-strip-rtp: calc(100cqw * 1.25 / 3.1); --money-strip-fig: 2.375rem; --money-strip-row-gap: var(--space-3); } } /* .x6 FOLD 1: --fig 38px so "94.2 %" clears the case, founder of 4 Nov 2026 */
 @container money-strip (width <= 35.9375rem) { .money-strip__in { --money-strip-rtp: 100cqw; --money-strip-case-h: clamp(84px, calc(var(--money-strip-rtp) * .3), 170px); } }
 @container money-strip (width <= 29.9375rem) { .money-strip__in { --money-strip-case-h: 112px; } }
 
@@ -175,7 +175,7 @@
 /* WHAT THIS CASE PAYS, --pays: the strip with the stub's dollar and title and four panels, the tested RTP beside the case, the expected value, the
    chance to get the price back, the value against a real copy; two panels a row under 980px of its own width, one under 480px. v4 case-blocks.css
    .v4p-b and .v4p-strip on proof-home.css .x6, the same specificity over the strip's own rules */
-.money-strip--pays .money-strip__in { --money-strip-case-h: clamp(80px, 11cqw, 150px); --money-strip-pays-title: clamp(19px, 2cqw, 24px); --money-strip-pays-mark: 32px; --money-strip-pays-min: 150px; } /* v4 .v4p-ic 32px; the 150px floor of a two-a-row panel */
+.money-strip--pays .money-strip__in { --money-strip-case-h: clamp(80px, 11cqw, 150px); --money-strip-pays-title: clamp(1.1875rem, 2cqw, 1.5rem); --money-strip-pays-mark: 2rem; --money-strip-pays-min: 150px; } /* v4 .v4p-ic 32px; the 150px floor of a two-a-row panel */
 .money-strip--pays .money-strip__strip { grid-template-columns: var(--money-strip-stub) minmax(0, 1.7fr) repeat(3, minmax(0, 1fr)); }
 .money-strip--pays .money-strip__stub { gap: var(--space-3); }
 .money-strip--pays .money-strip__mark { font-size: clamp(var(--size-l), -1.0625rem + 5cqi, var(--money-strip-pays-mark)); color: var(--text-on-plate); } /* 24px in a strip of 820px or less, the mark's own size from 980px (61.25rem), fluid between; switched at 61.1875rem until D-295 */

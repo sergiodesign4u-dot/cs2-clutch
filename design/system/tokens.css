@@ -112,7 +112,7 @@
   --color-skull-off: #272D3F; /* a risk skull not lit; наявний бренд, founder screenshots of 20 Oct 2026, pixel, the dark skulls under a case */
 
   /* The baseline look, third pass, D-194: every block walked element by element, pseudo-elements included */
-  --size-micro: .5625rem; /* 9px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* a skin name under its weapon in the ticker; наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style, cases-live-tape-item h6 */
+  --size-micro: .5625rem; /* 9px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* since D-297 read by one glyph only, the ▼ ▲ delta mark of an observed rate (screens/case.css); no text is set at 9px. Was a skin name under its weapon in the ticker; наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style, cases-live-tape-item h6 */
   --shape-hex-fill: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 136 118%22%3E%3Cpath d=%22M123,58 L96,106 L40,106 L13,58 L40,12 L96,12 Z%22/%3E%3C/svg%3E"); /* the inner hexagon behind a drop, filled with its rarity; наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style, hex-bg path.color-fill, viewBox 136 by 118 */
   --color-mode-light: #7E2DC8; /* the purple light behind a mode card art, blurred 40px at 80 %; наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style, game-preview::before */
   --color-card-hover: #17144B; /* a case card under the pointer; наявний бренд, deep walk of the baseline site on 20 Oct 2026, computed style, case-card:hover */
@@ -279,7 +279,7 @@
   --size-close: 40px; /* 40px, carried from v4 signin-home.css close button; founder pick D-232, was 36; рішення користувача, D-232 */
   --size-row: 64px; /* рішення користувача, D-209; a FAQ row's height on a desktop; faq-home.css */
   --size-mark: 28px; /* рішення користувача, D-209; the plus and minus mark of a FAQ row; faq-home.css */
-  --size-check: 20px; /* підібрано під характер; a checkbox or radio box; the fav glyph's size, case-tiles.css, so a box reads as one size with the icons */
+  --size-check: 1.25rem; /* підібрано під характер; a checkbox or radio box; the fav glyph's size, case-tiles.css, so a box reads as one size with the icons */
   --size-switch-w: 40px; /* a switch's track; підібрано під характер, the medium button's height laid flat */
   --size-lead: 1.0625rem; /* 17px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* рішення користувача, D-209; a lead paragraph and a FAQ question, seo-home.css and faq-home.css */
   --color-text-lead: rgba(255, 255, 255, .9); /* рішення користувача, D-209; a lead paragraph's white at 90 %, seo-home.css */
@@ -292,7 +292,7 @@
   /* ===== The founder's review of the atoms, 19 Nov 2026, D-230: the badge, the sound tile and the case art as Home draws them ===== */
   --size-badge-text: .625rem; /* 10px at the default 16px, in rem since stage 10 step 2 (D-288) so the user's font size reaches it */ /* a badge's words; рішення користувача, D-209, account-home.css, the 5 % bonus badge on Add funds, the one badge v4 draws */
   --size-badge-pad: 5px; /* a badge's sides; рішення користувача, D-209, account-home.css, the same badge */
-  --size-tile-icon: 22px; /* the mark on a square icon tile; рішення користувача, D-209, theme.css, the sound and the flag on the closed rail */
+  --size-tile-icon: 1.375rem; /* the mark on a square icon tile; рішення користувача, D-209, theme.css, the sound and the flag on the closed rail */
   --color-case-violet: #A35CFF; /* Nightfall's light behind its skin; рішення користувача, D-209, theme.css, the case tile's --case */
   --shadow-skin-drop: drop-shadow(0 6px 6px rgba(0, 0, 0, .7)); /* a skin's shadow on the case it lies in, a filter; рішення користувача, D-209, theme.css, the case tile's skin */
   --shape-case-rim: polygon(0 49%, 9.6% 50.5%, 70% 59%, 77% 56%, 100% 47%, 100% 100%, 0 100%); /* the case's front below its rim, cut so the skin lies inside the tray; рішення користувача, D-209, case-tiles.css and proof-home.css */
@@ -490,7 +490,7 @@
   --size-burger-w: 20px; /* v4 theme.css: .wf-rail-toggle::after and .wf-menu::after, the burger's three lines, width. Rail, Header; рішення користувача, D-209 (v4) carried by D-232 */
   --size-burger-h: 14px; /* the same, height: three 2px lines 4px apart. Rail, Header; рішення користувача, D-209 (v4) carried by D-232 */
   --gradient-burger: linear-gradient(var(--color-text-hi) 0 var(--space-hair), transparent var(--space-hair) var(--space-1-5), var(--color-text-hi) var(--space-1-5) var(--space-2), transparent var(--space-2) var(--space-3), var(--color-text-hi) var(--space-3) var(--size-burger-h)); /* v4 theme.css: the same, the three lines. Rail, Header; рішення користувача, D-209 (v4) carried by D-232 */
-  --size-nav-mark: 24px; /* v4 rail-b1.css .wf-rail-item .wf-rail-ico and kit.css part 3 .wf-bar-i: a destination's mark in the rail and in the bottom bar. Rail, Bottom bar; рішення користувача, D-209 (v4) carried by D-232 */
+  --size-nav-mark: 1.5rem; /* v4 rail-b1.css .wf-rail-item .wf-rail-ico and kit.css part 3 .wf-bar-i: a destination's mark in the rail and in the bottom bar. Rail, Bottom bar; рішення користувача, D-209 (v4) carried by D-232 */
   --tracking-wide: .1em; /* v4 footer-home.css: .fl-col h3 and .ff-stat b + span, the footer's column heads and the counters' captions. Footer, Figure (--stat); рішення користувача, D-209 (v4) carried by D-232 */
   --shadow-fig-stat: 0 0 22px rgba(251, 63, 138, .45); /* v4 footer-home.css: .ff-stat b, the pink light round a counter. Figure (--stat), read by Footer; рішення користувача, D-209 (v4) carried by D-232 */
   /* the case screen's and Home's shelves: Case head, Case stage, Commit block */
@@ -670,7 +670,7 @@
    (the stand shows both themes side by side), stage 08 step 4 */
 :root, [data-theme="dark"] {
   /* Ink: words and glyphs */
-  --text-hi: var(--color-text-hi); /* the words on the theme's ground: figures, names, headings, the label of an act on a dark tile. Ink: 114 rules in 57 blocks (Account head, Outcome card, Item card). Parent: атрибут A5. Threshold 4.5:1 (ink). Dark 18.8:1 on the card, light 16.4:1 on the light tile. */
+  --text-hi: var(--color-text-hi); /* the words on the theme's ground: figures, names, headings, the label of an act on a dark tile. Ink: 115 rules in 57 blocks (Account head, Outcome card, Item card). Parent: атрибут A5. Threshold 4.5:1 (ink). Dark 18.8:1 on the card, light 16.4:1 on the light tile. */
   --text-on-plate: var(--color-text-hi); /* white on a coloured plate or a picture (the act's pink, a mode's gradient, the fair blue, a case's art). Value the same as --text-hi, role different:
      a theme moves the ground and leaves the plate. Ink: 92 rules in 36 blocks (Money strip, The page's head, Footer). Parent: атрибут A5. Not a
      theme pair: the plate under it keeps its colour in both themes, so its contrast is measured against each plate in its component's file, step 5. */

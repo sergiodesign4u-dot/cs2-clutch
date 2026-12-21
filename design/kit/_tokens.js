@@ -5,6 +5,41 @@
  *   art:   [{ name, value, comment, section }]   art.css
  * And the measures the colour page needs: rgba(), contrast(), over(). A stand file: no screen of design/ loads it. */
 (function () {
+  /* The comments of tokens.css keep the founder's words as said and the origin labels of stage 06 in Ukrainian; a page shows them in English
+   * (D-297, the founder's rule of 3 Nov 2026: no Russian or Ukrainian in what a page renders). Longest first; a quote that already carries its
+   * English in brackets keeps one copy. */
+  var EN = [
+    ['кнопки везде сделать одинаковые ... большая средняя и маленькая', 'the same buttons everywhere ... large, medium and small'],
+    ['более темний мне больше нравится как в футере давай поставим на главной в боковом меню', 'I like the darker one better, as in the footer; let\'s put it on the home page in the side menu'],
+    ['карточки сделать меньше, сейчас они сильно много места занимают', 'make the cards smaller, they take up far too much space now'],
+    ['на кнопках при ховери фон робити трохи світлишим', 'on the buttons, make the background a little lighter on hover'],
+    ['нам би сделать скелето как сейчас кейси новие', 'we should make the skeleton like the new cases now'],
+    ['черепа нам ни к чему, давай сделаем молнии', 'we have no use for skulls, let\'s make lightning bolts'],
+    ['самый внутренний бордер сделаем градиентом', 'let\'s make the innermost border a gradient'],
+    ['о вот это прикольно смотрится - берем', 'oh, this looks cool, we take it'],
+    ['лайв фид в раза два меньше по высоте', 'the live feed about half as tall'],
+    ['4 штуки: Low, Medium, High и Extreme', '4 of them: Low, Medium, High and Extreme'],
+    ['просто иконку share поставим', 'just put a share icon'],
+    ['одинаковые по закруглениям', 'the same rounding'],
+    ['крестик становится красным', 'the cross turns red'],
+    ['Q1 и Q2 как рекомендуешь', 'Q1 and Q2 as you recommend'],
+    ['как рекомендуешь', 'as you recommend'],
+    ['вот єтот берем', 'we take this one'],
+    ['"1 а"', '"1 a"'],
+    ['"да"', '"yes"'],
+    [/r?[рР]ішення користувача/g, 'founder decision'],
+    [/наявний\s+бренд/g, 'existing brand'],
+    ['підібрано під характер', 'fitted to the character'],
+    ['технічне рішення', 'technical decision'],
+    ['атрибут', 'attribute'],
+    ['структура', 'structure'],
+    ['смак', 'taste']
+  ];
+  function en(t) {
+    if (!t || !/[\u0400-\u04FF]/.test(t)) return t;
+    EN.forEach(function (r) { t = typeof r[0] === 'string' ? t.split(r[0]).join(r[1]) : t.replace(r[0], r[1]); });
+    return t.replace(/"([^"]+)" \(\1\)/g, '"$1"');
+  }
   function scan(block) {
     var out = [], i = 0, n = block.length, section = '';
     while (i < n) {
@@ -22,7 +57,7 @@
       var value = block.slice(colon + 1, j).trim(), k = j + 1, comment = '';
       while (k < n && (block[k] === ' ' || block[k] === '\t')) k++;
       if (block.substr(k, 2) === '/*') { var ce = block.indexOf('*/', k + 2); comment = block.slice(k + 2, ce).replace(/\s+/g, ' ').trim(); k = ce + 2; }
-      out.push({ name: name, value: value, comment: comment, section: section });
+      out.push({ name: name, value: value, comment: en(comment), section: en(section) });
       i = k;
     }
     return out;

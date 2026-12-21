@@ -413,7 +413,7 @@ Rejected: 1200 (its 9 conditions became a fluid gutter and container thresholds)
 
 **The ladder of three ways, in this order.** Fluid first: percentages, `minmax()`, `auto-fit`, `flex-wrap`, `clamp()`, needing no rule. Then a container: a component measures its place with `@container`, at a threshold in rem listed in `responsive.md`, "Container thresholds", never a token. A point last, only for the shell and the layers, which measure the window. A screen's own file holds no width `@media`.
 
-**Type.** The scale is in rem. Two steps are fluid on their place, `--size-page-title` (26 to 40px) and `--size-block-title` (20 to 26px), `clamp()` on `cqi` with a rem addend so zoom reaches them; at 360 the scale is the one of stage 08. Small sizes that switch with a compact component's form are the founder's named exceptions, 45 declarations listed in `responsive.md` (`D-296`).
+**Type.** The scale is in rem, and since `D-297` so is every size a `font-size` reads, the components' own included. No text of ours is under 11px or at a half pixel; the Badge's 10px is the one named exception (`D-209`, `D-278`). Two steps are fluid on their place, `--size-page-title` (26 to 40px) and `--size-block-title` (20 to 26px), `clamp()` on `cqi` with a rem addend so zoom reaches them; at 360 the scale is the one of stage 08. Small sizes that switch with a compact component's form are the founder's named exceptions, 45 declarations listed in `responsive.md` (`D-296`).
 
 **Measure.** `--size-measure: 68ch` holds prose; the Note line and the case's notes carry it since `D-295`. The product column stops at `--container-page`, 97.5rem.
 

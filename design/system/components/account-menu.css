@@ -32,7 +32,7 @@
   --account-menu-tile-rp: 48px; /* v4 account-home.css: .am3-t.is-rp min-height. Account menu (was Popover menu) */
   --account-menu-case-w: 184px; /* v4 account-home.css: .am3-case width, the case rising behind My items. Account menu (was Popover menu) */
   --account-menu-case-h: 120px; /* v4 account-home.css: .am3-case height. Account menu (was Popover menu) */
-  --account-menu-story-icon: 26px; /* v4 account-home.css: .am-ic--story, the box on My items. Account menu (was Popover menu) */
+  --account-menu-story-icon: 1.625rem; /* v4 account-home.css: .am-ic--story, the box on My items. Account menu (was Popover menu) */
   --account-menu-handle: 40px; /* v4 account-home.css: .am3::before width at 899px, the sheet's handle. Account menu on a phone (was Popover menu) */
 }
 

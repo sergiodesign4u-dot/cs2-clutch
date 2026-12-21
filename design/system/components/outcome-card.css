@@ -30,7 +30,7 @@
 .outcome {
   --outcome-foot: 40px; /* v4 case-stage.css: z6/z7 .v4c-won-card padding-bottom, the room the multiple's tab stands in. Outcome card */
   --outcome-dot: .45em; /* v4 case-stage.css: z7 .v4c-won-wear::before margin, the dot between the gun and its wear, in the line's own em. Outcome card */
-  --outcome-name: 22px; /* v4 case-stage.css: x3/y/z .v4c-won-name b, the won skin's name. Outcome card */
+  --outcome-name: 1.375rem; /* v4 case-stage.css: x3/y/z .v4c-won-name b, the won skin's name. Outcome card */
   --outcome-w: 300px; /* v4 case-stage.css: x3/y/z .v4c-won-card width. Outcome card */
   --outcome-h: 330px; /* v4 case-stage.css: x3/y/z .v4c-won-card height. Outcome card */
   --outcome-art-s: 220px; /* v4 case-page.css: .v4c-frame[data-phase="won"][data-count="1"] .v4c-won-art width at 599px. Outcome card */
@@ -66,7 +66,7 @@
 .outcome__sr { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* the chance over the skin, the skin in its ring (a Media slot, the picture a little larger than its frame), the gun with its wear, the skin's name */
-.outcome__odds { grid-area: odds; justify-self: center; align-self: start; display: flex; flex-direction: column; align-items: center; color: var(--text-body); font-size: var(--size-badge-text); font-weight: 700; letter-spacing: var(--tracking-label); text-align: center; text-transform: uppercase; white-space: nowrap; }
+.outcome__odds { grid-area: odds; justify-self: center; align-self: start; display: flex; flex-direction: column; align-items: center; color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); text-align: center; text-transform: uppercase; white-space: nowrap; }
 .outcome__odds > b { order: 2; color: color-mix(in srgb, var(--tier) 70%, var(--text-hi)); font-size: var(--size-s); font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 0; text-transform: none; }
 .outcome__art { grid-area: art; width: 100%; height: 100%; min-height: 0; }
 .outcome__art .outcome__plate { height: 67%; }
@@ -91,7 +91,7 @@
 
 /* two to five in a row: a smaller card, the chance over it, the multiple's tab smaller, its own Sell under it */
 .outcome--batch .outcome__card { width: min(var(--outcome-batch-w), 92%); height: var(--outcome-batch-h); padding: var(--space-3) var(--space-3) var(--outcome-foot); }
-.outcome--batch .outcome__w { font-size: var(--size-badge-text); }
+.outcome--batch .outcome__w { font-size: var(--size-unit); }
 .outcome--batch .outcome__s { font-size: var(--size-text); }
 .outcome--batch .outcome__v .fig__v { gap: var(--space-1-5); font-size: var(--outcome-name); }
 .outcome--batch .outcome__v .icon--coin { font-size: var(--size-text); }

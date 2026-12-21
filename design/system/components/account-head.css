@@ -37,8 +37,8 @@
   --account-head-tilt: -12deg; /* the skin's turn, D-242: B1, the Jetskins showcase's slant (D-241's -14 eased so a long rifle stays inside its cell) */
   --account-head-short: .62; /* a pistol's skin against a rifle's, D-242: a pistol fills its picture as a rifle does, so it is drawn at this to stand the size a pistol is; B1's switch */
   --account-head-hero: 240px; /* the skin's cell at its least, D-242: B1; 210px under 900px, 180px under 600px */
-  --account-head-word: 230px; /* the skin's name behind it, D-242: B1's display capitals, the cs2-promo's huge type behind its one skin; 120px under 900px */
-  --account-head-title: 56px; /* the account's name on the stage, D-242: B1's heavy italic capitals over the money plate; 34px under 1200px (B1's own under 900px), --size-head-l under 600px */
+  --account-head-word: 14.375rem; /* the skin's name behind it, D-242: B1's display capitals, the cs2-promo's huge type behind its one skin; 120px under 900px */
+  --account-head-title: 3.5rem; /* the account's name on the stage, D-242: B1's heavy italic capitals over the money plate; 34px under 1200px (B1's own under 900px), --size-head-l under 600px */
   --account-head-agents: 300px; /* B1's 300px of operators standing on the band's foot where the skin stood, nothing readable held, D-242; 200px under 900px. Written in the rule's min() in kit.css, named here at step 5 so no px stands in a rule; same value */
 }
 /* the root's words are the page's (the breadcrumb's row); the band is a coloured plate, its words white in both themes; the stage band with
@@ -116,9 +116,9 @@
 .account-head--stage > .account-head__row:not(:has(> .account-head__show:not([hidden]))) { background: var(--bg-stripes), var(--bg-mode-cases-card); }
 .account-head--stage > .account-head__row:not(:has(> .account-head__show:not([hidden]))) > .account-head__word { display: none; }
 .account-head--stage > .account-head__row:not(:has(> .account-head__show:not([hidden])))::after { content: ''; grid-area: show; align-self: stretch; min-height: var(--account-head-hero); margin-bottom: calc(-1 * var(--space-6)); background: var(--art-footer-agents) right bottom / min(var(--account-head-agents), 100%) auto no-repeat; pointer-events: none; } /* B1's 300px of operators, standing on the band's foot */
-@container page (width < 70rem) { .account-head--stage { --account-head-title: 34px; } } /* under 1200px the name's column is too narrow for 56px capitals: NIGHTJAR_CS broke in two at 1024 */
+@container page (width < 70rem) { .account-head--stage { --account-head-title: 2.125rem; } } /* under 1200px the name's column is too narrow for 56px capitals: NIGHTJAR_CS broke in two at 1024 */
 @container page (width < 51.875rem) {
-  .account-head--stage { --account-head-skin: 380px; --account-head-lift: 48px; --account-head-hero: 210px; --account-head-word: 120px; --account-head-agents: 200px; }
+  .account-head--stage { --account-head-skin: 380px; --account-head-lift: 48px; --account-head-hero: 210px; --account-head-word: 7.5rem; --account-head-agents: 200px; }
   .account-head--stage > .account-head__row { grid-template: "show" auto "who" auto "money" auto / minmax(0, 1fr); padding: 0 var(--account-head-pad) var(--account-head-pad); }
   .account-head--stage .account-head__show { align-self: auto; }
   .account-head__skin { left: calc(50% - var(--account-head-skin) / 2); }

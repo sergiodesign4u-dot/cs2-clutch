@@ -39,7 +39,7 @@
   --banner-title-narrow: 320px; /* the title on a phone, "Coldfront can be bigger"; v4 banner.css: .wf-event .wf-event-name, width */
   --banner-cell: 72px; /* a countdown cell's width; v4 theme.css: .wf-event-clock, grid-template-columns */
   --banner-cell-narrow: 60px; /* a cell from 900 to 1099px, so the title is no stamp; v4 banner.css: .wf-event-clock, grid-template-columns */
-  --banner-end-narrow: 10px; /* the end line on a phone; v4 banner.css: .wf-event-end, font-size; not --size-badge-text, a different job */
+  --banner-end-narrow: var(--size-unit); /* 10px until D-297, raised to the 11px floor; the end line on a phone; v4 banner.css: .wf-event-end, font-size; not --size-badge-text, a different job */
   --banner-act: 240px; /* the act's least width from 600px; v4 theme.css: .wf-event-go, min-width */
   --banner-content-v4: 1560px; /* the column v4 is drawn to on a wide screen, the inset of the banner's title and act from 1200px; v4 theme.css: .wf-event .wf-event-name, .wf-event-go */
   --banner-lean: -14px -4px; /* the soldier leaning in under the pointer, a translate; v4 banner.css: .wf-event:hover .wf-banner-art::after */

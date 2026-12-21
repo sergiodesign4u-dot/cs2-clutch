@@ -16,7 +16,7 @@
 }
 .case-grid { display: block; min-width: 0; color: var(--text-base); font-size: var(--size-text); line-height: 1.2; }
 /* how it places the tiles: one cell per case; the tile is the cell's one grid item and fills it both ways, so a row's tiles stand one height */
-.case-grid__list { container: case-grid / inline-size; display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.case-grid__list { container: case-grid / inline-size; display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: var(--grid-gap); margin: 0; padding: 0; list-style: none; }
 .case-grid__cell { display: grid; flex: 0 0 calc((100% - var(--space-4)) / 2); min-width: 0; }
 @container case-grid (width >= 30rem) { .case-grid__cell { flex-basis: calc((100% - 2 * var(--space-4)) / 3); } }
 @container case-grid (width >= 45rem) { .case-grid__cell { flex-basis: calc((100% - 4 * var(--space-4)) / 5); } }

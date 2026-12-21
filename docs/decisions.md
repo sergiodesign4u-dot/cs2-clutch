@@ -8722,3 +8722,23 @@ The atoms keep their places for their own reason: a component measures its neare
 **Next.** The close ritual for `CLAUDE.md`, after the founder's "go"; then README Done and stage 11, Animation.
 
 **The close ritual, done on the founder's "го" (go).** Candidates classified: one rule to `CLAUDE.md`, "Contribution to the system", one sentence on where width lives, added inside the existing paragraph; one sentence deleted from "Files and structure", why `docs/decisions.html` is the only root page, a reason that this record already holds. Budget: 137 lines before, 137 after. The panel-closed habit stays in `responsive.md`, "For stage 12"; the 45 exceptions stay in this record and in `responsive.md`. Status: README row 10 Done; `/_nav.js` keeps `done: true` on Responsive and the group's `wip` for stage 11.
+
+## D-297. Before stage 11: the consistency audit's fixes
+
+**Date.** 21 December 2026. **Founder.** "да" (yes) to Q1 to Q4 of the consistency audit, each as recommended. The audit: `design/kit/docs/critique.md`, "Consistency audit before stage 11", two instruments (Codex read only in three classes, Claude with the browser and the tools), 1 P1, 4 P2, 6 P3, 1 deferred, 5 withdrawn on verification.
+
+**Q1, type that does not zoom (K1).** 30 size variables a `font-size` reads stood in px in 11 component files and `tokens.css`; all 40 declarations, their container overrides included, are in rem now, the same number over 16. Proof: `snap-screens.js` over the 120 loads, twice before and once after, 0 differences in 4 619 175 cells. The stage 10 contract's row 9 had said "done" while they stood: corrected in place, with rows 26 and 35 (A-01).
+
+**Q2, small and half-pixel type (K2, K3).** The footer's legal lines read `--size-xs`, 13px, where they were 12.5px. The rail chip's Not launched yet, the banner's end line on a phone, the ledger's keys and head, the case card's weapon line, the batch weapon line, the odds under a won skin, the ruler's figures and the observed table's keys read `--size-unit`, 11px, where they were 9 or 10px. Recommended was a token of its own for each; `--size-unit` already holds the small uppercase label (`.field__l`, `.item-grid__l`, `.withdraw-item__w`), and a component token exists only where no role holds the value (`D-263`), so they read it. The audit's table named four places under 11px; re-measuring every state found four more (the ledger's head, the observed keys, the ruler's figures, the odds), and reading the readers of the same token a fifth with no drawn state (the batch weapon line); all nine raised. Pixels move at 360 and 1440 on those elements only; pairs in `.playwright-mcp/s11/raise/` (local). What stays under 11px: the Badge's 10px (`D-209`, `D-278`) and the ▼ ▲ delta glyph at 9px, `aria-hidden`.
+
+**Q3, the founder's words in pages (C-05).** 66 rendered lines on 7 pages translated into English, quotes kept as quotes with their attribution. Two CSS comments in the frozen `design/v4/buttons-lab.html` keep the original: they do not render. Re-reading every stand page as rendered found more the audit's source read could not see: the Colour, Depth and Typography pages print the comments of `tokens.css` and `art.css` at run time, about 400 Ukrainian origin labels and 14 founder quotes. `design/kit/_tokens.js` now renders them in English (`existing brand`, `founder decision`, `attribute`, `taste` and the rest, each quote translated); `tokens.css` keeps the words as said, a comment. After: no Cyrillic outside `<code>` on any of the 83 stand pages.
+
+**Q4, the stand walk (K4, K5).** `stand-walk.js` counts a half pixel only at exactly .5, so a fluid size is not one; reads the names from text nodes as written, so an uppercase label counts; skips text at 0px, which is not drawn. After: 83 pages, no error, no sideways scroll, 702 names all written, small text only the Badge.
+
+**P3 without a question.** The Case grid reads `--grid-gap` (B-02); `--text-hi` recounted to 115 (K6); the Footer's Bitcoin and Tether glyphs read `fill: var(--footer-pay-bg)` through `class="footer__pay-ink"`, 112 glyphs in 55 pages, the frozen `design/v4/` left alone (B-01); the 24 step 6 pairs cited by full name in `responsive.md` (C-04). The stand's two type specimens now show `--size-micro` as the glyph it is.
+
+**Rows.** `design/kit/docs/tokens-audit.md`, "Before stage 11: the consistency audit's fixes".
+
+**Rejected.** A new token per raised size (above); converting the frozen v4 lab's comments.
+
+**Next.** Stage 11, Animation: its input gate first.

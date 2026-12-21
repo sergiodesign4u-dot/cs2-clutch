@@ -63,7 +63,7 @@
 .observed__dl > span[aria-hidden] { font-size: var(--size-micro); }
 .observed__dl.is-up { color: var(--text-up); }
 .observed__dl.is-dn { color: var(--text-down); }
-.observed__t td[data-l]::before { display: none; content: attr(data-l); color: var(--text-body); font-size: var(--size-badge-text); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.observed__t td[data-l]::before { display: none; content: attr(data-l); color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; }
 .observed__key { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1-5) var(--space-4); max-width: var(--size-measure); margin: var(--space-4) 0 0; color: var(--text-body); font-size: var(--size-xs); line-height: 1.55; }
 .observed__sw { display: inline-flex; align-items: center; gap: var(--space-1-75); color: var(--text-hi); font-weight: 900; white-space: nowrap; }
 .observed__sw::before { content: ''; width: var(--space-2); height: var(--space-2); border-radius: 50%; }

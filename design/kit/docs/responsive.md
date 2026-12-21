@@ -219,10 +219,10 @@ Step 3 moved the shell, recorded in "The shell" above. Step 4 moves the rest, le
 **The proof.**
 - **360 and 1440.** `snap-screens.js` compared all 120 coloured loads against the record of step 3. The only differences are on Home's `.hero` itself, whose layout moved onto the new `.hero__row`, and the wrapper's place in the tree. Home's every element box, colour and size, compared one by one before and after, is the same at 360 and 1440.
 - **The band that moved, before and after,** in `design/kit/screens/`. Each is predicted by part B, where the screen is WIDER:
-  - `s10-r1-stack-620-before.png` and `-after.png`: My items, the stacked acts at a 620 window;
-  - `s10-r1-crumb-700-*.png`: the case head's whole trail at 700;
-  - `s10-r1-tabs-850-*.png`: the account head's 24px tabs at 850;
-  - `s10-r1-hero-850-*.png`: Home's hero laid as the wide row at 850, which wraps there, left aligned.
+  - `s10-r1-stack-620-before.png` and `s10-r1-stack-620-after.png`: My items, the stacked acts at a 620 window;
+  - `s10-r1-crumb-700-before.png` and `s10-r1-crumb-700-after.png`: the case head's whole trail at 700;
+  - `s10-r1-tabs-850-before.png` and `s10-r1-tabs-850-after.png`: the account head's 24px tabs at 850;
+  - `s10-r1-hero-850-before.png` and `s10-r1-hero-850-after.png`: Home's hero laid as the wide row at 850, which wraps there, left aligned.
 - **Each threshold, checked by narrowing.** Measured at windows 360, 599, 600, 629, 700, 833, 899, 900 and 1440: every container rule fires on its side of the threshold and not on the other.
 
 **Also in this round.**
@@ -258,7 +258,7 @@ Step 3 moved the shell, recorded in "The shell" above. Step 4 moves the rest, le
 **The proof.**
 - **360 and 1440, the screens.** `snap-screens.js` compared all 120 coloured loads with the record of the committed copy: no difference at either width, beyond the server's port inside `url()` values. The first pass found two, both fixed before this record: a real `<table>` under size containment lost its rows' height (the ledger tables on Withdraw grew 8px at 360), so the `data-table` container moved to the grid form only; and the stand's pipeline panel leaves a 1440 stand window a 1122px column, under the column's 1130 at a 1200 window, so the 1200 threshold became 70rem.
 - **Each threshold, by narrowing.** Rules compared on the committed copy and this one at windows 360, 599, 600, 649, 650, 861, 862, 899, 900, 1085, 1086, 1189, 1190, 1199, 1200 and 1440: only the bands named above moved.
-- **The band, before and after,** in `design/kit/screens/`: `s10-r2-banner-880-*.png`, `s10-r2-account-head-880-*.png`, `s10-r2-sec-head-880-*.png` (the desktop form at 880) and `s10-r2-address-1000-*.png` (the address stacked in a 414 to 567 form).
+- **The band, before and after,** in `design/kit/screens/`: `s10-r2-banner-880-before.png` and `s10-r2-banner-880-after.png`, `s10-r2-account-head-880-before.png` and `s10-r2-account-head-880-after.png`, `s10-r2-sec-head-880-before.png` and `s10-r2-sec-head-880-after.png` (the desktop form at 880) and `s10-r2-address-1000-before.png` and `s10-r2-address-1000-after.png` (the address stacked in a 414 to 567 form).
 
 **The stand.** A component shown alone on a stand page has none of its placers, so the stand column (`.kt-main` in `_page.css`, `main` in `kit.html`) declares every placer name the system measures; an example that holds its real placer reads that one, the nearest. Comparing every stand page before and after found what this changes and what it brings back:
 - **Brought back.** Round 1 had moved the examples of the priced Button, the fitting Breadcrumb and the plate Tabs onto containers their stand pages did not hold, so on the stand they stopped answering the width, unseen because the proof read the screens only. With the column as their place they answer it again, as before D-290.
@@ -285,7 +285,7 @@ Step 3 moved the shell, recorded in "The shell" above. Step 4 moves the rest, le
 **The proof.**
 - **360 and 1440, the screens.** `snap-screens.js` compared all 120 coloured loads with the record of the committed copy: no difference at either width.
 - **Each threshold, by narrowing.** Rules compared on the committed copy and this one at windows 360, 599, 600, 649, 650, 861, 862, 899, 900, 1085, 1086, 1189, 1190, 1199, 1200 and 1440: on the case screen the stage's case size and reach, the Commit's plate and act, the Case head's columns, and on Deposit the providers' grid moved at 862 to 899, How this case works went to one column at 862 to 1139, and the Case head's columns at 1190 to 1199. Nothing else moved: the Data table, Item grid, Recent drops, Mode row, Ticker, Footer, Verify form, Proof fields, Limits panel and both dialogs kept every value at every window.
-- **The band, before and after,** in `design/kit/screens/`: `s10-r3-case-880-*.png` (the case screen's desktop form at 880) and `s10-r3-how-880-*.png`.
+- **The band, before and after,** in `design/kit/screens/`: `s10-r3-case-880-before.png` and `s10-r3-case-880-after.png` (the case screen's desktop form at 880) and `s10-r3-how-880-before.png` and `s10-r3-how-880-after.png`.
 
 **The stand.** Comparing every stand page before and after found two differences, both named:
 - **The phone frame on `case-head.html`** is an inline document with no column, so the Case head inside it lost its phone form and the frame grew 80px. Its body now declares `container: page / inline-size`, as the column it plays, and it matches the committed copy again.
@@ -308,7 +308,7 @@ Step 3 moved the shell, recorded in "The shell" above. Step 4 moves the rest, le
 **The proof.**
 - **360 and 1440, the screens.** All 120 coloured loads match the record of the committed copy.
 - **Each threshold, by narrowing,** at windows 360, 599, 600, 649, 650, 759, 760, 861, 862, 899, 900, 1085, 1086, 1189, 1190, 1199, 1200 and 1440: on Provably fair the head's row, the check and the algorithm, on My items the Steam state's head, on the catalogue a section's scroll margin and on Responsible play the panel's centring moved at 862 to 899, and the Steam state's head at 1190 to 1199. Nothing else moved; the drawer's sides were compared at 360, 599, 600 and 1440 and match.
-- **The band, before and after,** in `design/kit/screens/`: `s10-r4-fair-head-880-*.png` and `s10-r4-fair-check-880-*.png`, Provably fair's head and check in two columns at 880.
+- **The band, before and after,** in `design/kit/screens/`: `s10-r4-fair-head-880-before.png` and `s10-r4-fair-head-880-after.png` and `s10-r4-fair-check-880-before.png` and `s10-r4-fair-check-880-after.png`, Provably fair's head and check in two columns at 880.
 - **The stand.** Every stand page compared before and after: no difference.
 
 **The rule for stage 12** is written where the next screens will read it: `architecture.md`, "Contribution to the system", item 6, and one line in `design/system/CLAUDE.md`.

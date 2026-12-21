@@ -130,7 +130,7 @@
 .case-stage__card > img { position: absolute; z-index: 1; left: 0; top: 25%; width: 100%; height: 43%; object-fit: contain; transform: scale(1.12); filter: var(--depth-skin-card); }
 /* a name wider than the card runs on centred and is cut by the card, never ended with an ellipsis: v4 case-stage.css .v4o-name span */
 .case-stage__card-name { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; width: 100%; line-height: 1.15; }
-.case-stage__card-w { overflow: hidden; color: var(--text-body-on-plate); font-size: var(--size-badge-text); font-weight: 700; letter-spacing: var(--tracking-label); text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+.case-stage__card-w { overflow: hidden; color: var(--text-body-on-plate); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
 .case-stage__card-s { overflow: hidden; color: var(--text-on-plate); font-size: var(--size-s); font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
 
 /* the pointers: a parted triangle over the band and one under it, in the primary button's pink, bobbing toward the case at rest; for two to

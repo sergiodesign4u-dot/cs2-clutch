@@ -24,7 +24,7 @@
 .commit {
   --commit-col-gap: 20px; /* v4 case-stage.css: .v4c-plate @media (min-width: 900px) column-gap, the count, the act and the risk apart on the plate; рішення користувача, D-209 (v4) carried by D-232 */
   --commit-act-w: 220px; /* v4 case-page.css: html body .v4c-go min-width, the open act never narrower; рішення користувача, D-209 (v4) carried by D-232 */
-  --commit-bolt: 28px; /* v4 case-stage.css: .v4c-plate .v4c-risk .v4-bolts i, a bolt on the plate, larger than the tile's 20; рішення користувача, D-209 (v4) carried by D-232 */
+  --commit-bolt: 1.75rem; /* v4 case-stage.css: .v4c-plate .v4c-risk .v4-bolts i, a bolt on the plate, larger than the tile's 20; рішення користувача, D-209 (v4) carried by D-232 */
   --commit-bolts-w: 128px; /* v4 case-stage.css: .v4c-plate .wf-risk.v4c-risk .v4-bolts width, the four bolts' row; рішення користувача, D-209 (v4) carried by D-232 */
   --commit-bolts-h: 30px; /* v4 case-stage.css: .v4c-plate .wf-risk.v4c-risk height; рішення користувача, D-209 (v4) carried by D-232 */
   --commit-rounds-w: 760px; /* v4 case-page.css: .v4c-rounds max-width, the round details of a batch; рішення користувача, D-209 (v4) carried by D-232 */

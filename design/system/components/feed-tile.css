@@ -41,8 +41,8 @@
   --feed-pad-top: 6px; /* v4 theme.css .wf-feed-hit: the face's padding, top; 4px on a phone */
   --feed-pad-side: 4px; /* the same, sides; 3px on a phone */
   --feed-pad-foot: 8px; /* the same, foot; 6px on a phone */
-  --feed-name: 13px; /* v4 theme.css .wf-feed-hit .wf-feed-w: the weapon's size; 11px on a phone */
-  --feed-sub: 12px; /* v4 theme.css .wf-feed-hit .wf-feed-s: the skin's name; 11px on a phone, critique row 12 */
+  --feed-name: .8125rem; /* v4 theme.css .wf-feed-hit .wf-feed-w: the weapon's size; 11px on a phone */
+  --feed-sub: .75rem; /* v4 theme.css .wf-feed-hit .wf-feed-s: the skin's name; 11px on a phone, critique row 12 */
   --feed-sub-gap: 2px; /* the same, its top margin; 1px on a phone */
   --feed-back-pad-top: 10px; /* v4 theme.css .wf-feed-back: the back face's padding, top; 6px on a phone */
   --feed-back-pad-side: 8px; /* the same, sides; 6px on a phone */
@@ -50,7 +50,7 @@
   --feed-back-gap: 6px; /* the same, between the case and the winner; 4px on a phone */
   --feed-case-w: 76px; /* v4 theme.css .wf-feed-back .wf-feed-art: the case on the back face, width; 60px on a phone */
   --feed-case-h: 46px; /* the same, height; 34px on a phone */
-  --feed-mark: 14px; /* v4 theme.css .wf-feed-mode: the mode mark in the drop's corner */
+  --feed-mark: .875rem; /* v4 theme.css .wf-feed-mode: the mode mark in the drop's corner */
   --feed-back-shift: 14px; /* how far the back face's words slide in from; v4 theme.css .wf-feed-back > *; made a variable at the merge, D-231 */
   --feed-underline: 3px; /* a winner's name underlined as a link; kit.css part 2, the product's link underline, wf-linklike; made a variable at the merge, D-231 */
   --feed-eq-edge: 1.5px; /* kit.css A RARE DROP, .feed-tile__eq padding: the plasma frame's line, a literal in the rule; on the block so the rule holds no px; D-235 */
@@ -58,7 +58,7 @@
 }
 /* the same on a phone, as --size-drop-v4 in :root; v4 theme.css @media (max-width: 599px), founder of 4 Nov 2026 */
 @container ticker (width < 37.5rem) {
-  .feed-tile { --feed-bar: 28px; --feed-hex-w: 45px; --feed-hex-h: 39px; --feed-hex-top: 11.5px; --feed-ring-w: 78px; --feed-ring-h: 70px; --feed-ring-top: -3.8px; --feed-skin: 44px; --feed-skin-above: 2px; --feed-skin-below: 3px; --feed-pad-top: 4px; --feed-pad-side: 3px; --feed-pad-foot: 6px; --feed-name: 11px; --feed-sub: 11px; --feed-sub-gap: 1px; --feed-back-pad-top: 6px; --feed-back-pad-side: 6px; --feed-back-pad-foot: 8px; --feed-back-gap: 4px; --feed-case-w: 60px; --feed-case-h: 34px; }
+  .feed-tile { --feed-bar: 28px; --feed-hex-w: 45px; --feed-hex-h: 39px; --feed-hex-top: 11.5px; --feed-ring-w: 78px; --feed-ring-h: 70px; --feed-ring-top: -3.8px; --feed-skin: 44px; --feed-skin-above: 2px; --feed-skin-below: 3px; --feed-pad-top: 4px; --feed-pad-side: 3px; --feed-pad-foot: 6px; --feed-name: .6875rem; --feed-sub: .6875rem; --feed-sub-gap: 1px; --feed-back-pad-top: 6px; --feed-back-pad-side: 6px; --feed-back-pad-foot: 8px; --feed-back-gap: 4px; --feed-case-w: 60px; --feed-case-h: 34px; }
 }
 .feed-tile { --rarity: var(--bg-rarity-6); position: relative; display: block; box-sizing: border-box; flex: none; width: var(--size-drop-v4); border-radius: var(--radius-s); background: radial-gradient(70% 42% at 50% 100%, color-mix(in srgb, var(--rarity) 38%, transparent), transparent), var(--bg-feed-plate); box-shadow: var(--shadow-feed-tile); color: var(--text-base); font-family: var(--font-family); font-size: var(--size-text); line-height: 1.2; }
 .feed-tile { min-width: min-content; } /* D-232: a drop grows to fit its names as v4's does (theme.css .wf-feed-i: flex-basis --size-drop-v4, flex-shrink 0, the names unbroken), never cut short by the ellipsis; the width above is its least */
@@ -140,7 +140,7 @@ a.feed-tile__who .feed-tile__whon { text-decoration: underline; text-underline-o
    settles (.is-hit): the tile punches up, a flash, a wave in the tier's colour, the next two tiles shoved aside (.is-shoved); then it is the live
    one (.is-live), lit, until the next rare drop calms it (.is-calm). Its mark is its chance's, as any drop's. motion.js plays the landing. */
 .feed-tile {
-  --rare-chance: 24px; /* v4 rare.css .v4-rare-chance: the chance figure */
+  --rare-chance: 1.5rem; /* v4 rare.css .v4-rare-chance: the chance figure */
   --rare-chance-x: 5px; /* the same, from the tile's left */
   --rare-chance-y: 3px; /* the same, from its top */
   --rare-crown-w: 66px; /* v4 rare.css .v4-rare-crown: the crown, width */

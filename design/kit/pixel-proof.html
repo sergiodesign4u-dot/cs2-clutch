@@ -12,7 +12,7 @@
 <!-- the stand: the project's panel palette, then the stand's own styles -->
 <link rel="stylesheet" href="../../_nav.css">
 <link rel="stylesheet" href="_page.css">
-<script>window.KIT_SECTIONS = [{ id: 'pairs', label: 'Before and after' }, { id: 'critique', label: 'Critique by class' }, { id: 'audit', label: 'Token audit in numbers' }, { id: 'consolidation', label: 'Consolidation' }, { id: 'census', label: 'Census of forms' }, { id: 'theme', label: 'The theme' }, { id: 'dryrun', label: 'The dry run' }, { id: 'contract', label: 'The stage contract' }, { id: 'open', label: 'The close' }, { id: 'stage09', label: 'Stage 09, the Page head' }, { id: 'check09', label: 'Stage 09, the check' }, { id: 'stage10', label: 'Stage 10, width' }];</script>
+<script>window.KIT_SECTIONS = [{ id: 'pairs', label: 'Before and after' }, { id: 'critique', label: 'Critique by class' }, { id: 'audit', label: 'Token audit in numbers' }, { id: 'consolidation', label: 'Consolidation' }, { id: 'census', label: 'Census of forms' }, { id: 'theme', label: 'The theme' }, { id: 'dryrun', label: 'The dry run' }, { id: 'contract', label: 'The stage contract' }, { id: 'open', label: 'The close' }, { id: 'stage09', label: 'Stage 09, the Page head' }, { id: 'check09', label: 'Stage 09, the check' }, { id: 'stage10', label: 'Stage 10, width' }, { id: 'audit11', label: 'Audit before stage 11' }];</script>
 <script src="_nav.js"></script>
 </head>
 <body class="kt">
@@ -449,6 +449,40 @@
     <tr><td>Screens by audit category</td><td colspan="2">SAME 19, WIDER GRID 11, WIDER AIR 12, NEW BEHAVIOUR 0; no screen added</td></tr>
     <tr><td>Components that adapt</td><td colspan="2">51 of 73: 6 fluid, 35 container, 10 point; 22 do not, each with its reason</td></tr>
   </tbody></table></div>
+</section>
+<section class="kt-sec" id="audit11">
+  <h2>Before stage 11: the consistency audit</h2>
+  <p>An audit of everything built so far, before stage 11 (D-297). Two instruments: Codex, read only, in three classes (contradictions between documents, code against its own rules, links and visible places), and Claude with the browser and the system's tools. Every finding was verified on the spot before it was counted; the founder answered "yes" (translated) to the four questions as recommended. <b>Before</b> is <code>5f54a26</code>, the close of stage 10; <b>after</b> is <code>main</code>.</p>
+  <h3>The audit by class, before and after</h3>
+  <div class="kt-tbl"><table style="min-width:640px"><thead><tr><th>Class</th><th>Found by</th><th>Before</th><th>After</th></tr></thead><tbody>
+    <tr><td>Type that does not zoom</td><td>Claude</td><td>30 size variables a font-size reads in px; the stage 10 contract said "done"</td><td>0: all in rem, 0 computed differences in 120 loads; the contract corrected</td></tr>
+    <tr><td>Text under 11px or at a half pixel</td><td>Codex, Claude</td><td>10 places: the 12.5px footer lines; nine 9 and 10px keys, labels and figures, four named by the audit and five found after it</td><td>0 but the named ones: the Badge's 10px and a 9px glyph</td></tr>
+    <tr><td>The founder's words in a page</td><td>Codex</td><td>66 lines on 7 pages, and about 400 origin labels and quotes three stand pages print from the token files</td><td>0 outside code; two comments of a frozen lab keep theirs, they do not render</td></tr>
+    <tr><td>A tool's false report</td><td>Claude</td><td>the stand walk took fluid sizes for half pixels and missed uppercase names</td><td>0: 83 pages, 702 names, small text only the Badge</td></tr>
+    <tr><td>Literal or idle token, stale figure, cited by stem</td><td>Codex, Claude</td><td>a colour literal in 55 pages, a gap token with no reader, one role figure off by one, 24 images cited by stem</td><td>0</td></tr>
+    <tr><td>Deferred</td><td>Claude</td><td>two dead anchors inside the concept page's drawn mock</td><td>kept: stage 06's record</td></tr>
+    <tr><td>Withdrawn on verification</td><td>Codex, Claude</td><td>5</td><td>with their reasons in the critique log: a SOON entry, anchors built at run time, a snippet file by design, byte baselines, the wireframes' own panel</td></tr>
+  </tbody></table></div>
+  <h3>What the raise moved</h3>
+  <p>The sizes moved to rem change nothing at the default font size. The raise to 11px moves pixels on its own elements only, checked by computed style on every state: no load scrolls sideways and no weapon line is cut.</p>
+  <div class="pp-pairs">
+    <figure class="pp-pair" id="pp11-ledger">
+      <h3>Send to Steam, the item list at 360</h3>
+      <div class="pp-row"><figure class="pp-shot"><img src="screens/proof/s11a/pp-ledger-360.jpg" alt="Send to Steam's item list at 360, the keys at 9px on the left and at 11px on the right" loading="lazy"><figcaption class="kt-note">The keys, Choose to Market skin price, 9 to 11px; each card grows a few pixels.</figcaption></figure></div>
+    </figure>
+    <figure class="pp-pair" id="pp11-observed">
+      <h3>The case screen, Observed at 360</h3>
+      <div class="pp-row"><figure class="pp-shot"><img src="screens/proof/s11a/pp-observed-360.jpg" alt="The case screen's observed rates at 360, the keys at 10px on the left and at 11px on the right" loading="lazy"><figcaption class="kt-note">Published, Observed and Rounds, 10 to 11px; the delta glyph stays 9px.</figcaption></figure></div>
+    </figure>
+    <figure class="pp-pair" id="pp11-rail">
+      <h3>The rail's chip at 1440</h3>
+      <div class="pp-row"><figure class="pp-shot"><img src="screens/proof/s11a/pp-rail-chip-1440.jpg" alt="The closed rail's chip on Case battles at 1440, Not launched yet at 10px on the left and at 11px on the right" loading="lazy"><figcaption class="kt-note">Not launched yet, 10 to 11px; the chip is 10px wider.</figcaption></figure></div>
+    </figure>
+    <figure class="pp-pair" id="pp11-footer">
+      <h3>The footer's legal lines at 360</h3>
+      <div class="pp-row"><figure class="pp-shot"><img src="screens/proof/s11a/pp-footer-legal-360.jpg" alt="The footer's age and market lines at 360, 12.5px on the left and 13px on the right" loading="lazy"><figcaption class="kt-note">12.5 to 13px, the meta size.</figcaption></figure></div>
+    </figure>
+  </div>
 </section>
 </div></main>
 </body>

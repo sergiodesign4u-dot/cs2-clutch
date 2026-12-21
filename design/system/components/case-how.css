@@ -81,7 +81,7 @@
 .case-how__scale { position: relative; height: var(--space-2-5); margin-top: var(--case-how-tick); }
 .case-how__scale i { position: absolute; top: 0; left: calc(var(--k) * 1%); width: var(--size-hairline); height: var(--case-how-tick); background: var(--color-ruler-step); }
 .case-how__scale i.is-q { height: var(--case-how-tick-q); background: var(--color-ruler-quarter); }
-.case-how__qs { position: relative; height: var(--space-3-5); margin-top: var(--space-thin); color: var(--text-body-on-plate); font-size: var(--size-badge-text); font-weight: 900; font-variant-numeric: tabular-nums; }
+.case-how__qs { position: relative; height: var(--space-3-5); margin-top: var(--space-thin); color: var(--text-body-on-plate); font-size: var(--size-unit); font-weight: 900; font-variant-numeric: tabular-nums; }
 .case-how__qs span { position: absolute; left: calc(var(--k) * 1%); translate: -50%; white-space: nowrap; }
 .case-how__qs span:first-child { translate: 0; } .case-how__qs span:last-child { translate: -100%; }
 /* the tear: a dashed line across the plate with a notch at each end */

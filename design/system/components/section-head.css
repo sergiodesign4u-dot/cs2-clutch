@@ -16,9 +16,9 @@
 /* its own geometry, read inside .sec-head only, D-231 */
 .sec-head {
   --sec-head-tile-s: 34px; /* heading-home.css and case-blocks.css @max-width 599 h2::before, the section tile on a phone */
-  --sec-head-icon-s: 18px; /* heading-home.css and case-blocks.css @max-width 599 h2::after, the section mark on a phone */
+  --sec-head-icon-s: 1.125rem; /* heading-home.css and case-blocks.css @max-width 599 h2::after, the section mark on a phone */
   --sec-head-line: 96px; /* kit.css part 2 .wf-sec-head grid and ::after min-width, the shortest a section's line runs */
-  --sec-head-l-s: 21px; /* faq-home.css .hz-head h2 and seo-home.css .sx-h h2 under 600 and 560px, the large head on a phone; Featured cases drew 26, D-234 takes 21 */
+  --sec-head-l-s: 1.3125rem; /* faq-home.css .hz-head h2 and seo-home.css .sx-h h2 under 600 and 560px, the large head on a phone; Featured cases drew 26, D-234 takes 21 */
 }
 
 /* Size: M (the title at --size-title) and L (--size-head-l, 21px on a phone). Data: the mode's colour, a tile and a line. */

@@ -22,9 +22,9 @@
 .daily {
   --daily-space-4-5: 20px; /* рішення користувача, D-209; the Daily head's column gap, the panel's inset on a phone, the least air over the cards; design/v4/daily-home.css: .dc-head, .dc (phone), .dc-cards */
   --daily-money-gap: 3px; /* рішення користувача, D-209; the coin to its figure inside a line of text; design/v4/daily-home.css: .dc-m gap */
-  --daily-heading: 36px; /* рішення користувача, D-209; the Daily cases title inside its panel; design/v4/daily-home.css: .dc-t font-size */
-  --daily-heading-s: 28px; /* рішення користувача, D-209; the same title on a panel under 761px; design/v4/daily-home.css: @container dc (max-width: 760px) .dc-t */
-  --daily-name-s: 19px; /* the tier name on a phone; design/v4/daily-home.css: @container dc (max-width: 760px) .dc-name, 18 to 19 for large text, stage 06 critique row 7 */
+  --daily-heading: 2.25rem; /* рішення користувача, D-209; the Daily cases title inside its panel; design/v4/daily-home.css: .dc-t font-size */
+  --daily-heading-s: 1.75rem; /* рішення користувача, D-209; the same title on a panel under 761px; design/v4/daily-home.css: @container dc (max-width: 760px) .dc-t */
+  --daily-name-s: 1.1875rem; /* the tier name on a phone; design/v4/daily-home.css: @container dc (max-width: 760px) .dc-name, 18 to 19 for large text, stage 06 critique row 7 */
   --daily-mark: 46px; /* рішення користувача, D-209; the striped calendar tile before the title; design/v4/heading-home.css: .dc-t::before */
   --daily-mark-s: 36px; /* the same tile on a panel under 761px; design/v4/heading-home.css: @container dc (max-width: 760px) .dc-t::before */
   --daily-title: 320px; /* the title column's basis before it wraps; design/v4/daily-home.css: .dc-title flex */

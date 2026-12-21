@@ -350,6 +350,25 @@ The founder: "как рекомендуешь" (as you recommend), to the six qu
 | the rail's short-window rows (rail.css) | `@media (width >= 56.25rem) and (max-height: 600px)` | `(max-height: 37.5rem)` | a height condition, not a width point, in rem like the two points; the same at 16px (stage 10 close, `D-296`) |
 | stand names by device | `.ph-phone` (page-head.html), `.shell-preview--phone` (kit.html), the prose name `-banner-clock-phone` (event-banner.html) | `-narrow` | the last three; `coldfront-story-phone.mp4` keeps its name, a file of the frozen `design/v4/` read by its script (`D-275`) |
 
+### Before stage 11: the consistency audit's fixes (`D-297`)
+
+The founder: "да" (yes), to Q1 to Q4 of the consistency audit as recommended (`design/kit/docs/critique.md`, "Consistency audit before stage 11"). Two kinds of change: sizes written in px move to rem and keep their value at the default 16px (proved below), and text under the 11px floor or at a half pixel is raised, which moves pixels.
+
+| Variable or rule | Was | Becomes | Why |
+|---|---|---|---|
+| 30 size variables a `font-size` reads, in 11 component files and `tokens.css`: `--account-head-title`, `--account-head-word`, `--account-menu-story-icon`, `--commit-bolt`, `--daily-heading`, `--daily-heading-s`, `--daily-name-s`, `--feed-mark`, `--feed-name`, `--feed-sub`, `--fig-l`, `--footer-ident`, `--footer-link`, `--footer-plate-icon`, `--footer-stat-c`, `--footer-stat-tile`, `--footer-stat-v`, `--money-strip-fig`, `--money-strip-pays-mark`, `--money-strip-pays-title`, `--money-strip-round-s`, `--money-strip-word`, `--outcome-name`, `--rail-social`, `--rare-chance`, `--sec-head-icon-s`, `--sec-head-l-s`, `--size-check`, `--size-nav-mark`, `--size-tile-icon` (40 declarations, their container overrides included) | px, as `56px`, `min(58px, 4.4cqw)`, `clamp(40px, 4.4cqw, 52px)` | the same number over 16 in rem, as `3.5rem`, `min(3.625rem, 4.4cqw)`, `clamp(2.5rem, 4.4cqw, 3.25rem)` | stage 10's rule, no font-size in px: step 2 moved the scale and these component sizes stayed behind; the audit's K1 |
+| `--footer-legal` (footer.css) | `12.5px` | `var(--size-xs)`, 13px | a half pixel, against the founder's rule of 1 Dec 2026; the age and market lines are meta, the job of `--size-xs` (K2) |
+| `--rail-chip-sub` (rail.css), `--banner-end-narrow` (event-banner.css) | `10px` | `var(--size-unit)`, 11px | under the 11px floor (K3) |
+| the ledger's keys and head, `.data-table--ledger tbody td::before` and `.data-table__head th` (data-table.css) | `var(--size-micro)` 9px, `var(--size-badge-text)` 10px | `var(--size-unit)` | under the floor; `--size-unit` is the small uppercase label's size, as `.field__l` and `.item-grid__l` read it (K3, and the head found by the re-measure) |
+| `.case-stage__card-w` (case-stage.css), `.outcome--batch .outcome__w` (outcome-card.css) | `var(--size-badge-text)` | `var(--size-unit)` | a weapon's line read a badge's size; the weapon line elsewhere (`.withdraw-item__w`, `.recent-drop__w`) reads `--size-unit` |
+| `.outcome__odds` (outcome-card.css), `.case-how__qs` (case-how.css), `.observed__t td[data-l]::before` (screens/case.css) | `var(--size-badge-text)` | `var(--size-unit)` | under the floor; found by re-measuring every state after the audit, not in its table |
+| `.case-grid__list` gap (case-grid.css) | `var(--space-4)` | `var(--grid-gap)` | the token named for this gap had no reader (B-02); the same 16px |
+| the Bitcoin and Tether glyphs in the Footer, 112 in 55 pages | `fill="#0B0A22"` in the markup | `class="footer__pay-ink"`, `fill: var(--footer-pay-bg)` (footer.css) | a literal beside its variable (B-01); the card's ground shows through, the same in both themes |
+
+`--size-micro` (9px) keeps one reader, the ▼ and ▲ marks of the observed rate's delta on the case screen: a glyph, not text, `aria-hidden`. `--size-badge-text` (10px) keeps one, the Badge, the named exception (`D-209`, `D-278`).
+
+**Proof.** `design/kit/tools/snap-screens.js` over the 120 loads of `design/_nav.js`, twice before and once after the px to rem move, the grid gap and the fill class: 0 differences in 4 619 175 cells. After the raise, every difference is on the elements named above and their boxes (403 groups), no load scrolls sideways, and the re-measure of every state at 375 and 1440 finds no text under 11px or at a half pixel but the ▼ mark.
+
 ## The pixel proof (step 8)
 
 Carried out on the founder's "го" (go), 30 November 2026, `D-274`. The 44 coloured screens `design/*.html` move from `design/kit/kit.css` onto `design/system/index.css`: the link and the rename map written into their markup in one pass (`.playwright-mcp/s08/apply-rename.js --write --link`, the transform step 6 measured in the browser, `D-269` Q3). With them the product's scripts and the ways to pay move by `git mv` into the system (`D-258`, pick 2): `kit.js`, `stage.js`, `items.js`, `motion.js`, `catalogue.js`, `fair.js`, `pay.js` and `rp.js` to `design/system/js/`, `marks/` to `design/system/marks/`.

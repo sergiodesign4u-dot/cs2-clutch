@@ -811,14 +811,14 @@
   }
   type(); addEventListener('resize', type);
   // the shared scale, read from tokens.css on this page
-  var SCALE = [['--size-micro', 'a rail row\'s mark', 'Not launched yet'], ['--size-badge-text', 'a badge\'s word', 'Sign in'], ['--size-unit', 'a unit, a caption', 'Balance'], ['--size-chip', 'a chip, a tab', 'Check a round'],
+  var SCALE = [['--size-micro', 'the delta mark of an observed rate, a glyph', '&#9660; &#9650;'], ['--size-badge-text', 'a badge\'s word, the one text under 11px', 'No fee'], ['--size-unit', 'a unit, a caption', 'Balance'], ['--size-chip', 'a chip, a tab', 'Check a round'],
     ['--size-xs', 'meta, a note', 'Tested RTP'], ['--size-label', 'a row\'s label', 'Best drops'], ['--size-s', 'the page\'s own size', 'Withdrawals go to Steam'], ['--size-text', 'prose', 'Nothing you chose is lost'],
     ['--size-lead', 'a page head\'s lead', 'Commission free'], ['--size-m', 'a small heading', 'What is in this case'], ['--size-title', 'a section heading', 'Ways to play'], ['--size-l', 'a panel\'s heading', 'Before you spend'],
     ['--size-head-l', 'a prose section\'s heading', 'How this case works'], ['--size-stat', 'a published figure', '1 250'], ['--size-xl', 'the screen title', 'Published']];
   var probe = document.createElement('span'); probe.style.cssText = 'position:absolute;visibility:hidden'; document.body.appendChild(probe);
   document.getElementById('rs-scale').innerHTML = SCALE.map(function (s) {
     probe.style.fontSize = 'var(' + s[0] + ')';
-    return '<tr><td><code>' + s[0] + '</code><div class="kt-note">' + s[1] + '</div></td><td class="n">' + cs.getPropertyValue(s[0]).trim() + '</td><td class="n"><b>' + r1(px(probe)) + 'px</b></td><td><span style="font-size:var(' + s[0] + ');font-weight:900;line-height:1.2;color:var(--text-hi);text-transform:uppercase">' + s[2] + '</span></td></tr>';
+    return '<tr><td><code>' + s[0] + '</code><div class="kt-note">' + s[1] + '</div></td><td class="n">' + cs.getPropertyValue(s[0]).trim() + '</td><td class="n"><b>' + r1(px(probe)) + 'px</b></td><td><span data-dim style="font-size:var(' + s[0] + ');font-weight:900;line-height:1.2;color:var(--text-hi);text-transform:uppercase">' + s[2] + '</span></td></tr>';
   }).join('');
   probe.remove();
 })();

@@ -47,9 +47,9 @@
   --rail-chip-room: 72px; /* the same, padding-right 72px where a mode's object stands in the chip */
   --rail-chip-peek: 58px; /* the same ::before: the object in the chip */
   --rail-chip-peek-cases: 76px; /* the same, the case on the Cases chip */
-  --rail-chip-sub: 10px; /* v4 rail-b1.css closed .wf-rail-lbl[data-chip]::after: "Not launched yet" under a chip's name */
+  --rail-chip-sub: var(--size-unit); /* 10px until D-297, raised to the 11px floor; v4 rail-b1.css closed .wf-rail-lbl[data-chip]::after: "Not launched yet" under a chip's name */
   --rail-tile-chip-gap: var(--space-3); /* v4 rail-b1.css: the sound and language chips start 12px from their tile, 4px off the panel's edge */
-  --rail-social: 18px; /* v4 rail-b1.css .wf-rail-soc-row .wf-rail-ico: the social marks */
+  --rail-social: 1.125rem; /* v4 rail-b1.css .wf-rail-soc-row .wf-rail-ico: the social marks */
   --rail-social-start: 20px; /* v4 rail-b1.css .wf-rail-soc-h and -row: the social heading and row on the marks' left edge */
   --rail-social-end: 18px; /* the same, the row's right */
   --rail-drawer-w: 280px; /* v4 kit.css part 2 @media (max-width: 899px) .wf-rail: the drawer's width */
