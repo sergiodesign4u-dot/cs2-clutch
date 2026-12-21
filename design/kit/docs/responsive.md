@@ -63,7 +63,7 @@ A third point would be a founder decision named out loud, not a side effect.
   - `--size-page-title`: `clamp(1.625rem, .429rem + 5.8333cqi, 2.5rem)`, 26px where the column is 328px (a 360 window) or less, 40px from a 568px column, fluid between; read by the Catalogue's, Provably fair's and Responsible play's heads;
   - `--size-block-title`: `clamp(1.25rem, .737rem + 2.5cqi, 1.625rem)`, 20px in a place of 328px, 26px from 568px; read by the Account head's name and the Chosen method's figure.
 
-  The low end is the 360 size, so a phone does not move. The middle term has a rem addend, so zoom still scales it. `cqi` in a custom property resolves where the property is used, so the same token gives each head its own place's size. Step 2 wrote them on `vw` and nothing read them; the check found that and the switches they were made to replace (`D-295`). **A heading's or a lead's size never switches at a width:** the switches step 6 converted are listed in `tokens-audit.md`, "Stage 10 step 6". 32 small sizes in compact components (the Daily ladder, the Outcome and Drop cards, the closed rail's chips, a ledger's labels) still switch at a threshold and wait for the founder's answer.
+  The low end is the 360 size, so a phone does not move. The middle term has a rem addend, so zoom still scales it. `cqi` in a custom property resolves where the property is used, so the same token gives each head its own place's size. Step 2 wrote them on `vw` and nothing read them; the check found that and the switches they were made to replace (`D-295`). **A heading's or a lead's size never switches at a width:** the switches step 6 converted are listed in `tokens-audit.md`, "Stage 10 step 6". Small sizes inside compact components still switch with their component's form: named exceptions by the founder (`D-296`), listed in "Type that still switches" below.
 
 None of these values has a theme pair: width is geometry, not colour.
 
@@ -336,10 +336,51 @@ Six questions a reader of this file could not answer from it, asked by the check
 
 1. **Which file is a screen's own.** `design/system/screens/<screen>.css`: the blocks that one screen alone wears. It holds no width `@media`; such a block measures the column `page` or its own container with `@container`, at the numbers of "Container thresholds". A query on the person's settings, reduced motion or hover, may stand there: it is not a width rule.
 2. **How a new container threshold is added.** In the component's own file, in rem, with a row in "Container thresholds" above: the component, the query, the px at 16px, the place it measures, the band that moved. It is never a token. A new window point is the founder's decision with its row in `tokens-audit.md`; the two points are enough.
-3. **A heading's or a lead's size at a width.** It never switches. It is a `clamp()` on its place: `cqi` with a rem addend, the 360 size as the floor, the wide size as the ceiling. The two fluid tokens above are the shared ones.
+3. **A heading's or a lead's size at a width.** It never switches. It is a `clamp()` on its place: `cqi` with a rem addend, the 360 size as the floor, the wide size as the ceiling. The two fluid tokens above are the shared ones. A small size that moves with a compact component's form is an exception only with its row in "Type that still switches" (`D-296`).
 4. **Build with the roadmap panel closed.** The panel is the stand's, not the product's. Open, it takes 318px from the column, so the product's wide layouts arrive later on the stand than in the product (`D-293`, item 2). Measure and compare with it closed: `localStorage` `nav-hidden` set to `1`.
 5. **68ch and the Limits panel's 720px.** Different things. `--size-measure` (68ch) is the measure of a line of prose; `--limits-measure` (720px) is the width of the panel that holds the limit's controls and rows. Prose inside the panel stops at 68ch by its own rule; the Note line carries the measure since `D-295`.
 6. **The Breadcrumb on a Page head screen, and the Daily ladder at a 1018px place.** The Breadcrumb folds only inside the Case head (`@container case-head (width < 37.5rem)`); on a Page head screen it shows the whole trail and wraps, and the sweep found no screen scrolling sideways. The Daily ladder reads its own container `daily`: at 1018px it is in its middle form, 761 to 1079px (`47.5625rem` to `67.4375rem`), the wide form from 1080px.
+
+## Type that still switches (step 6, `D-296`)
+
+The founder: "да" (yes), to keeping these as named exceptions. The pack forbids any `font-size`, `line-height` or `letter-spacing` inside a width query; this list is the divergence, named. Each one moves with its component's form: the card or the chip changes its layout at the same threshold, so a fluid size inside a layout that jumps would not remove the jump. 45 declarations in 15 files, 32 of them `font-size`; the headings and leads that switched were converted at step 6 (`D-295`).
+
+| File | font-size | line-height | letter-spacing | The form that switches with it |
+|---|---|---|---|---|
+| `components/daily-ladder.css` | 7 | 1 | 0 | the ladder's narrow and middle forms (`daily`) |
+| `components/drop-card.css` | 4 | 0 | 0 | the fitted card in a narrow table (`data-table`) |
+| `components/outcome-card.css` | 4 | 1 | 0 | the batch of five in a narrow row (`stage-row`) |
+| `components/rail.css` | 3 | 2 | 3 | the closed rail's chips, from 900 (`@media`, the shell) |
+| `components/event-banner.css` | 2 | 0 | 1 | the banner's clock under a 568px column |
+| `components/mode-card.css` | 2 | 0 | 1 | the fitted card in a narrow row (`mode-row`), already `min()` on `cqw` |
+| `components/recent-drop-card.css` | 2 | 0 | 0 | the narrow strip (`recent-strip`) |
+| `components/section-head.css` | 2 | 0 | 0 | the stacked head under a 568px column |
+| `components/breadcrumb.css` | 1 | 1 | 0 | the folded trail in the Case head |
+| `components/button.css` | 1 | 0 | 1 | the price button's stacked form |
+| `components/data-table.css` | 1 | 0 | 1 | the ledger's stacked rows and their labels |
+| `components/commit-block.css` | 1 | 0 | 0 | the stacked block |
+| `components/field.css` | 1 | 0 | 0 | the roomy declaration in a two-column dialog |
+| `components/feed-tile.css` | 0 | 1 | 0 | the narrow ticker |
+| `screens/case.css` | 1 | 0 | 0 | the note's smaller tile under a 568px column |
+| **all** | **32** | **7** | **6** | |
+
+A new exception is a row here with its reason, or it is not made. The grep that counts them: every `font-size`, `line-height` and `letter-spacing` inside `@media` or `@container` on width in `design/system/`; it gives 45 today.
+
+## The stage in numbers (step 6, `D-296`)
+
+| What | At the stage's entry (`a67459e`) | Now |
+|---|---|---|
+| viewport widths in the product's width `@media` | 7: 600, 900, 1200, 760, 808, 1100 and 360 (part A) | 2, `37.5rem` and `56.25rem`; one height condition, the rail's `max-height: 600px`, is not a width |
+| width `@media` in `design/system/` | 116 in 45 files | 26, every one at a registry number |
+| width `@media` in a screen's own file | 18 | 0 |
+| width `@media`, `@container` or inline width rule in `design/*.html` | the story video's `<source media>` in px; the hub `overview.html`, two `@media` in px | 0; the video's `<source>` reads the registry's number |
+| `@container` queries | 48 in 13 files | 130, thresholds in rem, 37 distinct, each listed in "Container thresholds" |
+| type inside a width query | 60 declarations in 23 files | 45 in 15, the named exceptions above |
+| fluid type tokens read | 0 | 2, on `cqi` |
+| screens by audit category | SAME 19, WIDER GRID 11, WIDER AIR 12, NEW BEHAVIOUR 0 | the same; no rollout, `design/_nav.js` unchanged |
+| components that adapt | 51 of 73 (estimate) | 51 of 73: 6 fluid, 35 container, 10 point; 22 do not, each with its reason |
+| pixel pairs at 360, nine screens, before the stage and now | | 0 pixels moved on all nine |
+| pixel pairs at 1440 | | 6 of 9 identical; Sign in, Account and Send to Steam differ, each by a row of `tokens-audit.md` |
 
 ## A. The census: what adapts today, and by what
 

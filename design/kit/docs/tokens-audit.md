@@ -347,6 +347,8 @@ The founder: "как рекомендуешь" (as you recommend), to the six qu
 | device names | `--banner-*-phone`, `--banner-title-tablet`, `--banner-title-room-tablet`, `--banner-phone-max`, `--color-banner-clock-phone`, `--gradient-banner-*-phone`, `--tracking-banner-unit-phone`, `--footer-*-phone*`, `--pay-offer-art-phone` | the same with `-narrow` for `-phone` and `-mid` for `-tablet` | a width is named by what changes, not by a device (the pack's rule) |
 | `design/index.html` story video | `media="(max-width: 599px)"` | `media="(width < 37.5rem)"` | the point's own number |
 | `design/overview.html`, the hub | a `<style>` with `@media (min-width: 900px)` and `(max-width: 900px)`, `h1 clamp(30px, 5vw, 48px)` | `design/overview.css`, the points at `56.25rem`, `h1 clamp(1.875rem, 5vw, 3rem)` | no width query in a page's markup |
+| the rail's short-window rows (rail.css) | `@media (width >= 56.25rem) and (max-height: 600px)` | `(max-height: 37.5rem)` | a height condition, not a width point, in rem like the two points; the same at 16px (stage 10 close, `D-296`) |
+| stand names by device | `.ph-phone` (page-head.html), `.shell-preview--phone` (kit.html), the prose name `-banner-clock-phone` (event-banner.html) | `-narrow` | the last three; `coldfront-story-phone.mp4` keeps its name, a file of the frozen `design/v4/` read by its script (`D-275`) |
 
 ## The pixel proof (step 8)
 

@@ -12,7 +12,7 @@
 <!-- the stand: the project's panel palette, then the stand's own styles -->
 <link rel="stylesheet" href="../../_nav.css">
 <link rel="stylesheet" href="_page.css">
-<script>window.KIT_SECTIONS = [{ id: 'pairs', label: 'Before and after' }, { id: 'critique', label: 'Critique by class' }, { id: 'audit', label: 'Token audit in numbers' }, { id: 'consolidation', label: 'Consolidation' }, { id: 'census', label: 'Census of forms' }, { id: 'theme', label: 'The theme' }, { id: 'dryrun', label: 'The dry run' }, { id: 'contract', label: 'The stage contract' }, { id: 'open', label: 'The close' }, { id: 'stage09', label: 'Stage 09, the Page head' }, { id: 'check09', label: 'Stage 09, the check' }];</script>
+<script>window.KIT_SECTIONS = [{ id: 'pairs', label: 'Before and after' }, { id: 'critique', label: 'Critique by class' }, { id: 'audit', label: 'Token audit in numbers' }, { id: 'consolidation', label: 'Consolidation' }, { id: 'census', label: 'Census of forms' }, { id: 'theme', label: 'The theme' }, { id: 'dryrun', label: 'The dry run' }, { id: 'contract', label: 'The stage contract' }, { id: 'open', label: 'The close' }, { id: 'stage09', label: 'Stage 09, the Page head' }, { id: 'check09', label: 'Stage 09, the check' }, { id: 'stage10', label: 'Stage 10, width' }];</script>
 <script src="_nav.js"></script>
 </head>
 <body class="kt">
@@ -23,7 +23,9 @@
   .pp-pair { margin: 0; display: grid; gap: 10px; }
   .pp-pair h3 { margin: 0; }
   .pp-row { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 14px; align-items: start; }
-  @media (width < 56.25rem) { .pp-row { grid-template-columns: minmax(0, 1fr); } }
+  .pp-row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pp-row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (width < 56.25rem) { .pp-row, .pp-row--3, .pp-row--2 { grid-template-columns: minmax(0, 1fr); } }
   .pp-shot { margin: 0; display: grid; gap: 6px; }
   .pp-shot img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: var(--line-edge); }
   .pp-shot--s img { max-width: 480px; }
@@ -354,6 +356,100 @@
   </tbody></table></div>
 </section>
 
+<section class="kt-sec" id="stage10">
+  <h2>Stage 10: one layout that breathes</h2>
+  <p>Stage 10 (D-287 to D-296) put width into the system: two points in rem, components on container queries, the type scale in rem with two fluid steps, the shell's form, no width rule in a screen's file. <b>Before</b> is the commit <code>a67459e</code>, the stage's entry, served from a worktree; <b>after</b> is <code>main</code> at the close. Nine screens in their first state, full page, dark, reduced motion, the clock and the randomness fixed, at 1440 and in a 360 window (measured: clientWidth 360, scrollWidth 360 on every one).</p>
+  <h3>At 360: nothing moved</h3>
+  <p><b>0 bands and 0 faint pixels on all nine screens at 360.</b> The phone was the base and the stage was not allowed to touch it. By computed style, 120 loads of every state, the differences at 360 are a <code>visibility</code> on the closed drawer and the hidden roadmap panel (a hidden element leaving the Tab order, D-289, D-295) and a <code>max-width</code> that no 360 line reaches (the measure, D-295). Three of the nine pairs:</p>
+  <div class="pp-pairs">
+    <figure class="pp-pair" id="pp10-360">
+      <h3>Home, the case screen, Send to Steam at 360</h3>
+      <div class="pp-row pp-row--3">
+        <figure class="pp-shot"><img src="screens/proof/s10/pp-index-360.jpg" alt="Home at 360, before the stage on the left and now on the right" loading="lazy"><figcaption class="kt-note">Home, 360: no band, no faint pixel.</figcaption></figure>
+        <figure class="pp-shot"><img src="screens/proof/s10/pp-case-360.jpg" alt="The case screen at 360, before the stage on the left and now on the right" loading="lazy"><figcaption class="kt-note">The case screen, 360: no band, no faint pixel.</figcaption></figure>
+        <figure class="pp-shot"><img src="screens/proof/s10/pp-withdraw-360.jpg" alt="Send to Steam at 360, before the stage on the left and now on the right" loading="lazy"><figcaption class="kt-note">Send to Steam, 360: no band, no faint pixel.</figcaption></figure>
+      </div>
+    </figure>
+  </div>
+  <h3>At 1440: three screens differ, each by a named row</h3>
+  <p>Home, Provably fair, the catalogue, Responsible play, the case screen and Add funds: 0 bands. The three that differ, each against the row of <code>tokens-audit.md</code>, "Stage 10 step 6", that predicted it:</p>
+  <div class="pp-pairs">
+    <figure class="pp-pair" id="pp10-signin-1440">
+      <h3>Sign in, over the case screen</h3>
+      <div class="pp-row">
+        <figure class="pp-shot"><img src="screens/proof/s10/pp-signin_dialog-1440.jpg" alt="Sign in, over the case screen at 1440, before the stage on the left and now on the right" loading="lazy"><figcaption class="kt-note">1440: three bands in the form column, 398 faint pixels. The heading's line height is 1.1 at every width, it was 1.12 wide (row <code>.dialog--signin .dialog__h</code>), so the form under it rises 0.6px.</figcaption></figure>
+      </div>
+    </figure>
+    <figure class="pp-pair" id="pp10-account-1440">
+      <h3>My items</h3>
+      <div class="pp-row">
+        <figure class="pp-shot"><img src="screens/proof/s10/pp-account-1440.jpg" alt="My items at 1440, before the stage on the left and now on the right" loading="lazy"><figcaption class="kt-note">1440: a note wraps at the measure, 68ch (row <code>.note</code>), and the page under it moves down 18px.</figcaption></figure>
+      </div>
+    </figure>
+    <figure class="pp-pair" id="pp10-withdraw-1440">
+      <h3>Send to Steam</h3>
+      <div class="pp-row">
+        <figure class="pp-shot"><img src="screens/proof/s10/pp-withdraw-1440.jpg" alt="Send to Steam at 1440, before the stage on the left and now on the right" loading="lazy"><figcaption class="kt-note">1440: the notes under the total wrap at the measure (row <code>.note</code>), and the page under them moves down.</figcaption></figure>
+      </div>
+    </figure>
+  </div>
+  <h3>From the sweep: the widths that failed</h3>
+  <p>The sweep ran every coloured state and every stand page at 58 windows, 320 to 1600 by 40 and by 10 within 80 of each point: 8 352 rows before and after. These three were invisible at 360 and 1440, which is where every ordinary shot is taken. Before is the commit <code>0bbd108</code>, the last before the fixes.</p>
+  <div class="pp-pairs">
+    <figure class="pp-pair" id="pp10-sw-signin">
+      <h3>Sign in at a 950 window</h3>
+      <div class="pp-row pp-row--2">
+        <figure class="pp-shot"><img src="screens/proof/s10/sw-signin-950-before.jpg" alt="Sign in at a 950 window, before the fix" loading="lazy"><figcaption class="kt-note">Before: the form is the column plus its gutters, cut on the right by the column's clip; the checkboxes and the X run off.</figcaption></figure>
+        <figure class="pp-shot"><img src="screens/proof/s10/sw-signin-950-after.jpg" alt="Sign in at a 950 window, after the fix" loading="lazy"><figcaption class="kt-note">After: centred in the column inside the gutters, 36px a side (Q1).</figcaption></figure>
+      </div>
+    </figure>
+    <figure class="pp-pair" id="pp10-sw-note">
+      <h3>Send to Steam at a 1200 window</h3>
+      <div class="pp-row pp-row--2">
+        <figure class="pp-shot"><img src="screens/proof/s10/sw-note-1200-before.jpg" alt="Send to Steam at a 1200 window, before the fix" loading="lazy"><figcaption class="kt-note">Before: the notes run 1 018px wide, about 116 characters a line.</figcaption></figure>
+        <figure class="pp-shot"><img src="screens/proof/s10/sw-note-1200-after.jpg" alt="Send to Steam at a 1200 window, after the fix" loading="lazy"><figcaption class="kt-note">After: 68ch, 459px.</figcaption></figure>
+      </div>
+    </figure>
+    <figure class="pp-pair" id="pp10-sw-price">
+      <h3>The case screen at a 700 window</h3>
+      <div class="pp-row pp-row--2">
+        <figure class="pp-shot"><img src="screens/proof/s10/sw-price-700-before.jpg" alt="The case screen at a 700 window, before the fix" loading="lazy"><figcaption class="kt-note">Before: the price note's text ran to 79 characters a line.</figcaption></figure>
+        <figure class="pp-shot"><img src="screens/proof/s10/sw-price-700-after.jpg" alt="The case screen at a 700 window, after the fix" loading="lazy"><figcaption class="kt-note">After: its text stops at 68ch; the plate keeps its width.</figcaption></figure>
+      </div>
+    </figure>
+  </div>
+  <p class="kt-note">Also from the sweep, with no picture: <code>kit.html</code> was 469px wide in a 360 window and six more stand pages scrolled sideways between 320 and 970; after, none of the 85 stand pages and none of the 59 states scrolls sideways at any of the 58 windows.</p>
+  <h3>The critique by class</h3>
+  <p>Step 6, two instruments and the sweep, taken apart and merged after (<code>design/kit/docs/critique.md</code>, "Stage 10, step 6"). Every row was verified before it was fixed.</p>
+  <div class="kt-tbl"><table style="min-width:900px"><thead><tr><th>Class</th><th>Found by</th><th>Found</th><th>Fixed</th><th>Withdrawn on verification</th><th>Deferred</th><th>Status</th></tr></thead><tbody>
+    <tr><td>Breaks between points, the product</td><td>reader, sweep (clip pass)</td><td>2</td><td>1</td><td>1: the Home art's crop is v4's offset, D-209</td><td>0</td><td>closed</td></tr>
+    <tr><td>Point outside the registry</td><td>Codex, reader</td><td>2</td><td>2, and 30 more stand points found and written in rem</td><td>0</td><td>0</td><td>closed</td></tr>
+    <tr><td>Type switches at a threshold</td><td>Codex, reader</td><td>11, then 45 more by a full scan</td><td>11</td><td>0</td><td>45 kept as named exceptions, founder, D-296</td><td>closed</td></tr>
+    <tr><td>Token without a reader</td><td>reader</td><td>1</td><td>1</td><td>0</td><td>0</td><td>closed</td></tr>
+    <tr><td>Type that does not zoom</td><td>Codex</td><td>1</td><td>1</td><td>0</td><td>0</td><td>closed</td></tr>
+    <tr><td>Name by device</td><td>Codex</td><td>1</td><td>1, reopened at the second pass and closed</td><td>0</td><td>0</td><td>closed</td></tr>
+    <tr><td>Point in px</td><td>Codex</td><td>1</td><td>1</td><td>0</td><td>0</td><td>closed</td></tr>
+    <tr><td><code>@media</code> in <code>design/*.html</code></td><td>Codex</td><td>1</td><td>1</td><td>0</td><td>0</td><td>closed</td></tr>
+    <tr><td>Rule wider than its intent</td><td>Codex</td><td>1</td><td>1</td><td>0</td><td>0</td><td>closed</td></tr>
+    <tr><td>Contradiction between files</td><td>Codex, reader</td><td>2</td><td>2</td><td>0</td><td>0</td><td>closed</td></tr>
+    <tr><td>Line past the measure</td><td>sweep</td><td>2</td><td>2</td><td>0</td><td>0</td><td>closed</td></tr>
+    <tr><td>Breaks between points, the stand</td><td>sweep</td><td>1</td><td>1</td><td>0</td><td>0</td><td>closed</td></tr>
+    <tr><td>Focus on a hidden element</td><td>Claude (Tab walk)</td><td>1</td><td>1</td><td>0</td><td>0</td><td>closed</td></tr>
+    <tr><td>px where rem is due</td><td>Codex</td><td>1</td><td>0</td><td>0</td><td>1, backlog row 24, Q6</td><td>closed</td></tr>
+    <tr><td>Could not understand</td><td>reader</td><td>1</td><td>1</td><td>0</td><td>0</td><td>closed</td></tr>
+    <tr><td>Withdrawn before the table</td><td>Codex, sweep, impeccable</td><td>6</td><td>0</td><td>6: seven <code>@container page</code> rows legal by D-293; clipped text that is a visually hidden label; the Ticker's run; the Without it demo; the Favourite toggle's fade; nested cards, not a width class</td><td>0</td><td>closed, each with its reason</td></tr>
+  </tbody></table></div>
+  <h3>The stage in numbers</h3>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What</th><th>At the entry</th><th>Now</th></tr></thead><tbody>
+    <tr><td>Viewport widths in the product's width <code>@media</code></td><td>7</td><td>2, <code>37.5rem</code> and <code>56.25rem</code></td></tr>
+    <tr><td>Width <code>@media</code> in <code>design/system/</code></td><td>116</td><td>26, each at a registry number</td></tr>
+    <tr><td>Width <code>@media</code> in a screen's own file</td><td>18</td><td>0</td></tr>
+    <tr><td><code>@container</code> queries</td><td>48</td><td>130, 37 thresholds in rem, each listed</td></tr>
+    <tr><td>Type inside a width query</td><td>60</td><td>45, named exceptions (D-296)</td></tr>
+    <tr><td>Screens by audit category</td><td colspan="2">SAME 19, WIDER GRID 11, WIDER AIR 12, NEW BEHAVIOUR 0; no screen added</td></tr>
+    <tr><td>Components that adapt</td><td colspan="2">51 of 73: 6 fluid, 35 container, 10 point; 22 do not, each with its reason</td></tr>
+  </tbody></table></div>
+</section>
 </div></main>
 </body>
 </html>

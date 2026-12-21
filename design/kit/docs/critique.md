@@ -459,3 +459,48 @@ Five sets, each taken in full and apart before any merge: **the width sweep** (P
 **Not checked.** Firefox: no build on this machine (D-293 item 5 stays named).
 
 **Second pass, 21 Dec 2026.** Codex (read only, `gpt-5.6-terra`) on the fix batch: rows 1 to 5, 7 to 12 and 15 FIXED with file and line; row 6 NOT FIXED on `kit.html`, which still read six old token names, fixed after and grepped to zero; row 17 deferred as named; no new defect in its classes (a width `@media` outside the registry, a renamed property read under its old name, a container queried and never declared, a doc against the css, a value in `tokens-audit.md` against the css, an em dash), and the 32 remaining small sizes counted exactly. Claude: computed style of the 120 loads before (two records) and after, at 360 nothing differs but the roadmap panel's `visibility`, at 1440 only the rows named in `tokens-audit.md`, "Stage 10 step 6"; Sign in measured at 600 to 1440; the Tab walk with the panel hidden and shown. The stand: a Sonnet subagent, writing to the stand pages only, fixed rows 13, 14, 16 and the stand classes of row 6 in `design/kit/*.html` and `_page.css`, its diff reviewed here.
+
+## Stage 10: the stage contract as a checklist (the third instrument), 21 Dec 2026
+
+The pack's "Вхід і вихід", its gates and every item of "Готово, коли", one row each: done, not done, or skipped on purpose, with the reason. Kept apart from the defect tables above: a step that never happened is in no file and on no page, so neither instrument could have found it.
+
+| # | Item | Answer | Evidence or reason |
+|---|---|---|---|
+| 1 | Input gate run before step 1: every file of "Вхід і вихід" checked, `/_nav.js` group state checked | done | `D-287`; `design/kit/docs/responsive.md`, opening |
+| 2 | Census before the audit, the main number named: widths at entry and now | done | `responsive.md`, part A (7 viewport widths, 22 thresholds) and "The stage in numbers" (2 points, 37 thresholds in rem) |
+| 3 | Audit covers the whole product from the grey, one category a screen, every NEW BEHAVIOUR row traced | done | part B, 42 nodes: SAME 19, WIDER GRID 11, WIDER AIR 12, NEW BEHAVIOUR 0 |
+| 4 | Two points in rem, each with its origin row and what broke there; no third point quietly | done | `tokens.css` "Width"; `responsive.md`, "The registry of points"; the 808 point removed at step 6 (`D-295`) |
+| 5 | Column count not a token; grids count by `auto-fit` and `--grid-col-min` | done, with a named divergence | the Item grid and the stand read `--grid-col-min`; the Case grid keeps container steps because the counts are the founder's (`D-198`, `D-246`), named in part B row 3.1 |
+| 6 | No phone, tablet or desktop version; one layout looks intended at 412, 900 and 1440 | done | sweep at 58 windows; Home and the case screen looked at 412 and 900 at the close, 1440 in the pixel pairs |
+| 7 | No name by device: tokens, classes, files | done, one named exception | the last stand names renamed at the close; `design/v4/art/story/coldfront-story-phone.mp4` keeps its name, a file of the frozen v4 read by its own script (`D-275`) |
+| 8 | Type fluid: `clamp()` in rem with both ends and a rem addend; no type inside a width query; 360 equal to stage 08; every change in `tokens-audit.md`; `typography.html` rebuilt | done, with a named divergence | 45 declarations still switch with their component's form, the founder's named exceptions (`D-296`), listed in `responsive.md` "Type that still switches"; `typography.html` "Fluid type" rebuilt on `cqi` |
+| 9 | Zoom to 200% scales text; no pure `vw`, no `font-size` in px | done | step 6 sweep at 200% text, no sideways scroll; `--case-head-name` and the Home icon fixed (`D-295`) |
+| 10 | No adaptive value in px: points, containers, measure, type, vertical spacing | done, one deferred | 22 art and stage sizes inside container queries stay px, backlog row 24 with the reason (`D-295`, Q6) |
+| 11 | Width tokens have no theme pair, said out loud | done | `responsive.md`, "Other values of width"; `DESIGN.md`, "Adaptive" |
+| 12 | Registry works as an instrument: every `@media` gives a registry number; no `var()` in a query | done | 26 width `@media`, all at `37.5rem` or `56.25rem` (comments stripped); Codex: `var()` in a query 0 |
+| 13 | Every container threshold listed; every `@container` has a `container-type` above it, checked in the browser | done in source, partly in the browser | Codex, two passes: `@container` without a container 0; in the browser the sweep shows every component in its narrow form where expected, but no script walked every query to its container |
+| 14 | No `@media`, `@container` or inline width rule in `design/*.html` | done | grep 0 at the close; the hub's styles moved to `overview.css` (`D-295`) |
+| 15 | Shell form derived from the 03a model, three answers written, the model not revised | done | `responsive.md`, "The shell" (`D-289`) |
+| 16 | One carrier of navigation at any width, by computed style and Tab; the hidden one gone from the accessibility tree | done | sweep: one carrier in 3 422 screen rows, the hidden rail focusable in 0; Tab walk at 360 and 1440 |
+| 17 | Patterns adapt in their own files, one query a pattern; said by number | done, with a named move | one pattern, the Page head; its one width rule is the shell's band in `layout.css` (`D-293`) |
+| 18 | Asymmetric comparison: 360 zero by number, desktop differences each tied to an audit row; pairs in `design/kit/screens/` | done | 9 screens at 360, 0 bands; at 1440 three differ, each by a row of `tokens-audit.md`; `design/kit/screens/proof/s10/` |
+| 19 | Width sweep 320 to 1600, finer near the points, gaps named and closed, no horizontal scroll | done | 8 352 rows before and after; three gaps closed with frames on `pixel-proof.html` |
+| 20 | Measure holds, in `ch` | done | the Note line and the case's note at 68ch (`D-295`); the one stand paragraph past it is the page's "Without it" demo |
+| 21 | `responsive.html` built, registered, ten sections filled, live examples, no placeholder | done | eleven sections since step 6 added "For stage 12"; grep for a placeholder 0 |
+| 22 | "Behaviour at width" subsection only on adapting components | done | 49 component pages carry one; none of them describes a component that does not adapt |
+| 23 | Width column on every row of `inventory.md`, every "does not adapt" with its reason | done | 67 table rows plus the paragraph for the seven added after the census |
+| 24 | Part C covers the whole inventory; the estimate per level | done | 73 rows; the current count beside step 1's (`D-295`) |
+| 25 | Roll call before every round, N = M + K | done | `D-290` to `D-293` |
+| 26 | Idle control both ways: no width token without a reader, no audit row without implementation or a reason, no component without a verdict | done, one named | the two `--bp-*` tokens have no `var()` reader because `@media` cannot read one; the query carries their number, said in the registry |
+| 27 | Wide widths checked in the dark theme; desktop-only surfaces on semantic roles | done | the pixel pairs are dark; this stage added no desktop-only surface |
+| 28 | Rule for stage 12 in two places: `architecture.md` "Contribution to the system" with its page, and `design/system/CLAUDE.md` | done | rule 8 and the "A width rule" row (`D-293`, `D-295`, `D-296`) |
+| 29 | Split view cancels no screen; or no new behaviour written with its reason | done | `D-294`, a line with six pairs weighed |
+| 30 | Critique on two instruments, verified before fixing, second pass after | done | "Stage 10, step 6" above and its second pass |
+| 31 | Stage 10 section on `pixel-proof.html`: pairs, sweep frames, critique by class, numbers | done | `design/kit/pixel-proof.html#stage10` |
+| 32 | No rollout: no new product screen, `design/_nav.js` unchanged | done | `git diff a67459e -- design/_nav.js` empty |
+| 33 | `wireframes/` unchanged | done | `git diff a67459e -- wireframes` empty |
+| 34 | `DESIGN.md` "Adaptive": two points with origin, the ladder, the shell | done | added at the close |
+| 35 | Close ritual for `CLAUDE.md`; README Done; `/_nav.js` `done` on Responsive with the group's `wip` kept | not done yet | the ritual waits for the founder's "go"; README and the decision record follow it |
+| 36 | Firefox | skipped on purpose | no build on this machine; Chromium and WebKit checked |
+
+**Not all green, said out loud:** items 13 and 35 are not done in full, 36 is skipped, and 5, 7, 8, 10, 17 and 26 carry a named divergence. What was compared: each row against the file or the measurement named beside it, read at the close, not from memory.

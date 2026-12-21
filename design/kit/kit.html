@@ -111,10 +111,10 @@ code { font-family: ui-monospace, Menlo, monospace; }
    organisms' phone frames are. */
 .shell-previews { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-5); margin-top: var(--space-4); }
 .shell-preview { display: grid; gap: var(--space-2); flex: 1 1 480px; min-width: 0; margin: 0; }
-.shell-preview--phone { flex: 0 1 360px; }
+.shell-preview--narrow { flex: 0 1 360px; }
 .shell-preview__wide { container-type: inline-size; overflow: hidden; aspect-ratio: 1440 / 900; border-radius: var(--radius-m); box-shadow: var(--line-edge); }
 .shell-preview__wide > iframe { display: block; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; transform: scale(tan(atan2(100cqw, 1440px))); pointer-events: none; }
-.shell-preview--phone > iframe { display: block; width: 360px; max-width: 100%; height: 780px; border: 0; border-radius: var(--radius-m); background: var(--bg-page); box-shadow: var(--line-edge); }
+.shell-preview--narrow > iframe { display: block; width: 360px; max-width: 100%; height: 780px; border: 0; border-radius: var(--radius-m); background: var(--bg-page); box-shadow: var(--line-edge); }
 /* Motion, D-235: the stories in a row of hosts; the drops with room above them for the plasma, which rises 100px over its tile */
 .kit-stories { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .kit-story { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--size-tap); padding: 0 var(--space-3); border-radius: var(--radius-s); background: var(--bg-tile); color: var(--text-hi); font-size: var(--size-label); }
@@ -623,7 +623,7 @@ code { font-family: ui-monospace, Menlo, monospace; }
    <div class="shell-preview__wide"><iframe src="shell.html" title="The shell at 1440px, guest" loading="lazy" tabindex="-1"></iframe></div>
    <figcaption class="st">At 1440px, guest, scaled to the column: the rail closed beside the page, Sign in at the header's end.</figcaption>
   </figure>
-  <figure class="shell-preview shell-preview--phone">
+  <figure class="shell-preview shell-preview--narrow">
    <iframe src="shell.html?account" title="The shell at 360px, signed in" loading="lazy"></iframe>
    <figcaption class="st">At 360px, signed in: the burger opens the drawer, the pill opens the account's sheet. It is live.</figcaption>
   </figure>

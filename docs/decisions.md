@@ -8706,3 +8706,17 @@ The atoms keep their places for their own reason: a component measures its neare
 **Open for the founder.** 32 small sizes in compact components still switch at a container threshold: convert them to `clamp()` too, or keep them as named exceptions.
 
 **Next.** The founder's answer on the 32; then the stage's close: the stage 10 section on `pixel-proof.html`, the living docs, the contract checklist, the close ritual for `CLAUDE.md`.
+
+## D-296. Stage 10 close: the small type sizes kept as named exceptions, the proof, the living docs
+
+**Date:** 2026-12-21. **Stage:** 10, step 6, parts 3 and 4. **Founder:** "да" (yes), to keeping the small sizes that switch with a compact component's form as named exceptions, and to the stage's close.
+
+**The answer.** 45 declarations in 15 files (32 `font-size`, 7 `line-height`, 6 `letter-spacing`) stay inside container queries: each moves with its component's form, so a fluid size inside a layout that jumps would not remove the jump. This is a named divergence from the pack, which forbids any type inside a width query. They are listed in `design/kit/docs/responsive.md`, "Type that still switches", and on `responsive.html`; a new one is a row there with its reason or it is not made. Rule 8 of `design/system/CLAUDE.md` and `architecture.md` say so.
+
+**The proof.** `design/kit/pixel-proof.html`, section "Stage 10, width": nine screens against the stage's entry `a67459e`, 0 bands at 360 on all nine, three that differ at 1440 each by a named row; three sweep frames; the critique by class; the stage in numbers (7 viewport widths to 2, 116 width `@media` to 26, 18 in screen files to 0).
+
+**The living docs.** `responsive.md` and its page carry the numbers and the exceptions; `DESIGN.md` has its "Adaptive" section and its old three-band paragraph is retired; `typography.html` rebuilt on `cqi`; the last three stand names by device renamed; the rail's height condition in rem; the stage contract as a checklist in `critique.md`, two items not done in full and one skipped, said there.
+
+**Rejected.** Converting the 45 to `clamp()`; renaming the frozen v4 video file.
+
+**Next.** The close ritual for `CLAUDE.md`, after the founder's "go"; then README Done and stage 11, Animation.

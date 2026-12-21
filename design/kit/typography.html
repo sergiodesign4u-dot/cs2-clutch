@@ -54,22 +54,22 @@
 
 <section class="kt-sec" id="fluid">
   <h2>Fluid type</h2>
-  <p>Two steps grow with the window instead of switching at a point (D-288). Each runs from what the product sets at 360 to what it sets from 900; drag the edge of the window and both titles below follow. font-size never switches at a point: a switch jumps while the window is dragged and leaves widths where the size is wrong. Body text stays constant, held by the measure.</p>
+  <p>Two steps grow with their place instead of switching at a point (D-288, read since D-295). Each runs from what the product sets in a 360 window to what it sets wide, measured with <code>cqi</code> on the nearest container, so a head in a narrow block is smaller than the same head in the column. Each box below is a container: drag the edge of the window and both titles follow their box. font-size never switches at a point: a switch jumps while the window is dragged and leaves widths where the size is wrong. Body text stays constant, held by the measure.</p>
   <div class="kt-pair">
-    <div class="kt-scene page">
+    <div class="kt-scene page" style="container-type:inline-size">
       <span class="kt-theme-lbl"><code style="font-size:inherit">--size-page-title</code>, now <b data-now="ty-f1"></b></span>
       <p id="ty-f1" style="margin:0;font-size:var(--size-page-title);font-weight:900;line-height:1.15;text-transform:uppercase;color:var(--text-hi);overflow-wrap:anywhere">Published against observed</p>
-      <div class="kt-note">26px, 1.625rem at 360 to 40px, 2.5rem from 900: a screen's H1. Microcopy G120.</div>
-      <code>clamp(1.625rem, 1.0413rem + 2.5935vw, 2.5rem)</code>
+      <div class="kt-note">26px, 1.625rem in a place of 328px to 40px, 2.5rem from 568px: a screen's H1, on Catalogue, Provably fair and Responsible play. Microcopy G120.</div>
+      <code>clamp(1.625rem, .429rem + 5.8333cqi, 2.5rem)</code>
     </div>
-    <div class="kt-scene page">
+    <div class="kt-scene page" style="container-type:inline-size">
       <span class="kt-theme-lbl"><code style="font-size:inherit">--size-block-title</code>, now <b data-now="ty-f2"></b></span>
       <p id="ty-f2" style="margin:0;font-size:var(--size-block-title);font-weight:900;line-height:1.15;text-transform:uppercase;color:var(--text-hi);overflow-wrap:anywhere">Before you spend</p>
-      <div class="kt-note">20px, 1.25rem at 360 to 26px, 1.625rem from 900: a block's title. Microcopy 0.4-25.</div>
-      <code>clamp(1.25rem, .9997rem + 1.112vw, 1.625rem)</code>
+      <div class="kt-note">20px, 1.25rem in a place of 328px to 26px, 1.625rem from 568px: a block's title, the Account head's name and the Chosen method's figure. Microcopy 0.4-25.</div>
+      <code>clamp(1.25rem, .737rem + 2.5cqi, 1.625rem)</code>
     </div>
   </div>
-  <p class="kt-note">Both ends of every <code>clamp()</code> are in rem, and the middle term carries a rem addend beside its vw: a pure vw ignores the person's font size, and the page would stop scaling with zoom (WCAG 1.4.4). The whole ladder of fluid, container and point is on <a href="responsive.html">Responsive</a>.</p>
+  <p class="kt-note">Both ends of every <code>clamp()</code> are in rem, and the middle term carries a rem addend beside its <code>cqi</code>: a pure <code>cqi</code> or <code>vw</code> ignores the person's font size, and the page would stop scaling with zoom (WCAG 1.4.4). Small sizes inside compact components (the Daily ladder, the Outcome and Drop cards, the closed rail's chips and others, 45 declarations) still switch with their component's form at a container threshold: named exceptions by the founder (D-296), listed in <code>responsive.md</code>. The whole ladder of fluid, container and point is on <a href="responsive.html">Responsive</a>.</p>
 </section>
 
 <section class="kt-sec" id="figure">

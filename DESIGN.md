@@ -360,7 +360,7 @@ Measured on the screens at 1440, with the 375 value after the slash where it cha
 
 A full height left rail and a header that starts at its edge, the baseline's two carriers (`CLAUDE.md`, "Information architecture"); a bottom bar on a phone. The rail is 250px open and 70px closed, the header 64px, the content column 1298px at 1440, prose no wider than 68ch, no target smaller than 44px. The event banner stands 440px high from 900px up (`--size-banner-v4`); a live drop tile is 104px wide, 86px under 600px (`--size-drop-v4`). Each of those two jobs also has direction 2's value declared, 340px and 92px, which the v4 rule overrides on screen; one of each pair goes at step 3 (`D-224`).
 
-**Breakpoints, as the sheets write them.** Three carry the layout: under 600px a phone, 600px to 899px a tablet, 900px and up the rail beside the content (69 rules at `min-width: 900px`, 47 at `max-width: 599px`, 42 at `max-width: 899px`). Single rules also stand at 760, 1100, 1200 and 1360px, and seven wide screen steps from 2200px to 3800px, one rule each. Stage 10 names the points; this is the census they start from.
+**Breakpoints.** Two points since stage 10, named by what changes, not by a device; the whole of it is in "Adaptive" below. Before stage 10 the sheets wrote three bands, under 600px, 600 to 899px and 900px up, with single rules at 760, 1100, 1200 and 1360px (the census of `design/kit/docs/responsive.md`, part A).
 
 **Rhythm.** The seven steps of `--space-1` to `--space-7`, 4, 8, 12, 16, 24, 32 and 56px, reach the screens through the carried rules; the v4 block sheets mostly write their padding and gaps as literals.
 
@@ -397,6 +397,31 @@ A full height left rail and a header that starts at its edge, the baseline's two
 | `--size-button-m` | `40px` | смак | рішення користувача, D-209 update of 2 Nov 2026, buttons.css, the medium button (origin read from the sheet header) |
 | `--size-button-s` | `32px` | смак | рішення користувача, D-209 update of 2 Nov 2026, buttons.css, the small button (origin read from the sheet header) |
 
+
+## Adaptive
+
+One layout that breathes, not a phone, a tablet and a desktop version. Stage 10 (`D-287` to `D-296`); the source is `design/kit/docs/responsive.md`, the stand `design/kit/responsive.html`.
+
+**Two points, in rem, each named by what changes there.** `@media` cannot read `var()`, so each query writes the token's number; the token is the registry.
+
+| Point | Value | What changes there | The audit row that gave it |
+|---|---|---|---|
+| `--bp-layer-float` | `37.5rem`, 600px | a layer (the Dialog) stops being a sheet from the bottom edge and floats as a card; the touch floors of the controls lift | part A: 61 of the 120 width conditions stood at 600; part B: the layer screens `2.1`, `2.2`, `2.4`, `6.2` and the layers of `4.1` and `5.1` |
+| `--bp-shell-wide` | `56.25rem`, 900px | the rail stands beside the page instead of a drawer, the bottom bar goes, the header's menus stop being sheets | part A: 45 conditions, the shell switching there already; the navigation model of node `0.1` |
+
+Rejected: 1200 (its 9 conditions became a fluid gutter and container thresholds), 760, 808, 1100 and 360 (strays, now containers). A third point is a founder decision.
+
+**The ladder of three ways, in this order.** Fluid first: percentages, `minmax()`, `auto-fit`, `flex-wrap`, `clamp()`, needing no rule. Then a container: a component measures its place with `@container`, at a threshold in rem listed in `responsive.md`, "Container thresholds", never a token. A point last, only for the shell and the layers, which measure the window. A screen's own file holds no width `@media`.
+
+**Type.** The scale is in rem. Two steps are fluid on their place, `--size-page-title` (26 to 40px) and `--size-block-title` (20 to 26px), `clamp()` on `cqi` with a rem addend so zoom reaches them; at 360 the scale is the one of stage 08. Small sizes that switch with a compact component's form are the founder's named exceptions, 45 declarations listed in `responsive.md` (`D-296`).
+
+**Measure.** `--size-measure: 68ch` holds prose; the Note line and the case's notes carry it since `D-295`. The product column stops at `--container-page`, 97.5rem.
+
+**The shell: form B, a vertical rail on the left,** derived from the navigation model, not chosen for looks: nine rows is past what a header holds, the header carries no destination (`D-19`, `D-21`), and the carrier really changes at 900. Under 900 the rail is a closed drawer and a bottom bar holds Home and Cases; from 900 the rail is a column with its own toggle; the page's side gutter is fluid, 32 to 56px. One carrier of navigation at any width, the hidden one out of the Tab order.
+
+**No new behaviour at width** (`D-294`): no split view; a screen that seems to want one is an IA change.
+
+**Width tokens have no theme pair:** geometry does not change with the theme.
 
 ## Elevation & Depth
 

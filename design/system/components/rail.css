@@ -154,7 +154,7 @@
     .rail.is-closed .rail__item:hover > .rail__label, .rail.is-closed .rail__amb-i:hover::after { opacity: 1; clip-path: var(--rail-chip-show); }
   }
 }
-@media (width >= 56.25rem) and (max-height: 600px) {
+@media (width >= 56.25rem) and (max-height: 37.5rem) {
   .rail__sec { display: none; }
   .rail__item { min-height: clamp(var(--rail-row-min-short), calc((100dvh - var(--rail-rest-short)) / 9 - var(--space-hair)), var(--rail-row)); }
 }

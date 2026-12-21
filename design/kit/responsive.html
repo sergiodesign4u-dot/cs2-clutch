@@ -180,11 +180,31 @@
   </div>
   <div class="kt-panel">
     <h3>font-size never switches at a point</h3>
-    <p>A size switched at a point jumps while a person drags the window and leaves widths between the points where it is too large or too small. Type grows by <code>clamp()</code> and nothing else. Since step 6 the headings and leads keep this; 32 small sizes in compact components still switch at a container threshold and wait for the founder's answer (critique, row 3). Body text stays constant: its readability is the measure, not the size. These tokens have no theme pair: geometry is not colour.</p>
+    <p>A size switched at a point jumps while a person drags the window and leaves widths between the points where it is too large or too small. Type grows by <code>clamp()</code> and nothing else. Since step 6 the headings and leads keep this; small sizes inside compact components still switch with their component's form, the founder's named exceptions (D-296), listed below. Body text stays constant: its readability is the measure, not the size. These tokens have no theme pair: geometry is not colour.</p>
   </div>
   <h3>The shared scale, now in rem</h3>
   <p>Identical to the old pixels at the browser's default 16px; a larger default font now reaches every step. The px column is measured on this page, so it moves when the font size does.</p>
   <div class="kt-tbl"><table style="min-width:520px"><thead><tr><th>Token</th><th>rem</th><th>px here</th><th>Sample</th></tr></thead><tbody id="rs-scale"></tbody></table></div>
+  <h3 id="type-exceptions">Type that still switches, named</h3>
+  <p>The founder kept these as exceptions (D-296). Each moves with its component's form: the card or the chip changes its layout at the same threshold, so a fluid size inside a layout that jumps would not remove the jump. 45 declarations in 15 files, 32 of them <code>font-size</code>. A new one is a row here with its reason, or it is not made.</p>
+  <div class="kt-tbl"><table style="min-width:640px"><thead><tr><th>File</th><th>font-size</th><th>line-height</th><th>letter-spacing</th><th>The form that switches with it</th></tr></thead><tbody>
+<tr><td><code>components/daily-ladder.css</code></td><td class="n">7</td><td class="n">1</td><td class="n">0</td><td>the ladder's narrow and middle forms</td></tr>
+<tr><td><code>components/drop-card.css</code></td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td>the fitted card in a narrow table</td></tr>
+<tr><td><code>components/outcome-card.css</code></td><td class="n">4</td><td class="n">1</td><td class="n">0</td><td>the batch of five in a narrow row</td></tr>
+<tr><td><code>components/rail.css</code></td><td class="n">3</td><td class="n">2</td><td class="n">3</td><td>the closed rail's chips, from 900</td></tr>
+<tr><td><code>components/event-banner.css</code></td><td class="n">2</td><td class="n">0</td><td class="n">1</td><td>the banner's clock under a 568px column</td></tr>
+<tr><td><code>components/mode-card.css</code></td><td class="n">2</td><td class="n">0</td><td class="n">1</td><td>the fitted card in a narrow row</td></tr>
+<tr><td><code>components/recent-drop-card.css</code></td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td>the narrow strip</td></tr>
+<tr><td><code>components/section-head.css</code></td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td>the stacked head under a 568px column</td></tr>
+<tr><td><code>components/breadcrumb.css</code></td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td>the folded trail in the Case head</td></tr>
+<tr><td><code>components/button.css</code></td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td>the price button's stacked form</td></tr>
+<tr><td><code>components/data-table.css</code></td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td>the ledger's stacked rows</td></tr>
+<tr><td><code>components/commit-block.css</code></td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td>the stacked block</td></tr>
+<tr><td><code>components/field.css</code></td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td>the roomy declaration in a two-column dialog</td></tr>
+<tr><td><code>components/feed-tile.css</code></td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td>the narrow ticker</td></tr>
+<tr><td><code>screens/case.css</code></td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td>the note's smaller tile under a 568px column</td></tr>
+<tr><td><b>all</b></td><td class="n"><b>32</b></td><td class="n"><b>7</b></td><td class="n"><b>6</b></td><td></td></tr>
+</tbody></table></div>
 </section>
 
 <section class="kt-sec" id="shell">
@@ -360,7 +380,7 @@
   <div class="kt-tbl"><table style="min-width:640px"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
     <tr><td>Which file is a screen's own?</td><td><code>design/system/screens/&lt;screen&gt;.css</code>: the blocks one screen alone wears. No width <code>@media</code> there; such a block measures the column <code>page</code> or its own container, at the numbers of <a class="link" href="#measure">Container and measure</a>. A query on reduced motion or hover may stand there: it is not a width rule.</td></tr>
     <tr><td>How is a container threshold added?</td><td>In the component's own file, in rem, with a row in <code>responsive.md</code>, "Container thresholds": the query, the px at 16px, the place it measures, the band that moved. Never a token. A new window point is the founder's decision; the two are enough.</td></tr>
-    <tr><td>A font size at a width?</td><td>A heading or a lead never switches: a <code>clamp()</code> on its place, <code>cqi</code> with a rem addend, the 360 size as the floor. 32 small sizes in compact components still switch and wait for the founder.</td></tr>
+    <tr><td>A font size at a width?</td><td>A heading or a lead never switches: a <code>clamp()</code> on its place, <code>cqi</code> with a rem addend, the 360 size as the floor. 32 small sizes in compact components switch with a compact component's form only as a named exception, with its row in the list under Type (D-296).</td></tr>
     <tr><td>Build with the roadmap panel open or closed?</td><td>Closed. The panel is the stand's; open, it takes 318px from the column and the wide layouts arrive later than in the product (D-293). Set <code>localStorage</code> <code>nav-hidden</code> to <code>1</code>.</td></tr>
     <tr><td>68ch beside the Limits panel's 720px?</td><td>Different things. <code>--size-measure</code> is a line of prose; <code>--limits-measure</code> is the panel's width for its controls and rows. Prose in the panel stops at 68ch by its own rule.</td></tr>
     <tr><td>The Breadcrumb on a Page head screen, the Daily ladder at a 1018px place?</td><td>The Breadcrumb folds only inside the Case head; elsewhere it shows the whole trail and wraps. The Daily ladder at 1018px is in its middle form, 761 to 1079px; the wide form from 1080px.</td></tr>
@@ -369,6 +389,18 @@
 
 <section class="kt-sec rs-census" id="census">
   <h2>Census and audit</h2>
+  <h3>The stage in numbers</h3>
+  <div class="kt-tbl"><table style="min-width:640px"><thead><tr><th>What</th><th>At the stage's entry</th><th>Now</th></tr></thead><tbody>
+<tr><td>viewport widths in the product's width <code>@media</code></td><td>7: 600, 900, 1200, 760, 808, 1100, 360</td><td>2: <code>37.5rem</code>, <code>56.25rem</code></td></tr>
+<tr><td>width <code>@media</code> in <code>design/system/</code></td><td>116 in 45 files</td><td>26, each at a registry number</td></tr>
+<tr><td>width <code>@media</code> in a screen's own file</td><td>18</td><td>0</td></tr>
+<tr><td>width rules in <code>design/*.html</code></td><td>the video's source in px; the hub's two <code>@media</code></td><td>0</td></tr>
+<tr><td><code>@container</code> queries</td><td>48 in 13 files</td><td>130, 37 thresholds in rem, each listed</td></tr>
+<tr><td>type inside a width query</td><td>60 in 23 files</td><td>45 in 15, the named exceptions</td></tr>
+<tr><td>screens by category</td><td colspan="2">SAME 19, WIDER GRID 11, WIDER AIR 12, NEW BEHAVIOUR 0; no rollout</td></tr>
+<tr><td>components that adapt</td><td>51 of 73, estimated</td><td>51 of 73: 6 fluid, 35 container, 10 point</td></tr>
+<tr><td>pixels moved at 360, nine screens</td><td></td><td>0 on all nine (<a class="link" href="pixel-proof.html#stage10">pixel proof</a>)</td></tr>
+</tbody></table></div>
   <p>The three tables of step 1, as <code>design/kit/docs/responsive.md</code> holds them. The last column says what happens to each row: <b>stays</b> where it is, or <b>moves</b> at step 3 (the shell) or step 4 (components, containers, the screens' own blocks).</p>
   <ul class="kt-list">
     <li>Part A: a query that stays as a point, a container threshold already in place, the pattern's one query and the video's named exception stay; a point inside a component, a screen's own block and the one token move at step 4; the shell's 1200 moves at step 3.</li>

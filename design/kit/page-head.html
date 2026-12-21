@@ -26,7 +26,7 @@
   .ph-gap { position: absolute; font-size: 11px; font-weight: 700; line-height: 1; color: var(--text-on-plate); background: var(--bg-act); padding: 4px 6px; border-radius: 4px; white-space: nowrap; }
   .ph-row { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 18px; align-items: start; }
   @media (width < 56.25rem) { .ph-row { grid-template-columns: minmax(0, 1fr); } }
-  .ph-phone { max-width: 360px; }
+  .ph-narrow { max-width: 360px; }
   .ph-n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; font-weight: 900; color: var(--text-on-plate); background: var(--bg-act); }
   .ph-vars { display: grid; gap: 14px; }
   .ph-live { padding: 12px; overflow: hidden; }
@@ -52,7 +52,7 @@
     <tr><td><span class="ph-n">5</span></td><td><b>Its acts</b>, sometimes</td><td>Check a round, filled; Read the algorithm, outlined. A second act in the head takes the ghost form (R1).</td><td><a class="link" href="button.html">Button</a></td></tr>
   </tbody></table></div>
   <div class="ph-row">
-    <div class="ph-shot ph-phone kf" id="ph-phone" data-src="../fair.html" data-w="360" data-h="560" data-title="Provably fair at 360"></div>
+    <div class="ph-shot ph-narrow kf" id="ph-narrow" data-src="../fair.html" data-w="360" data-h="560" data-title="Provably fair at 360"></div>
     <div class="kt-panel"><h3>Under 900px the pattern does nothing</h3><p>The head takes the column's own edges, <span data-m="pleft">16px</span> from the screen's left here, measured, and stays in the column's flow under the live drops. Nothing else changes: the band is a desktop placing, as the Event banner's is. The Case head's edge to edge run on a phone is not this pattern's: it stays in <code>layout.css</code> with the banner's (<a class="link" href="shell.html">Shell</a>).</p></div>
   </div>
   <div class="kt-panel" id="width">
@@ -160,7 +160,7 @@
     var m = function (k, v) { var e = document.querySelector('[data-m="' + k + '"]'); if (e) e.textContent = v + 'px'; };
     m('left', L); m('right', R); if (T !== null) m('top', T);
   });
-  KitFrame.on(document.getElementById('ph-phone'), function (doc) {
+  KitFrame.on(document.getElementById('ph-narrow'), function (doc) {
     var head = doc.querySelector('.page-head'); if (!head) return;
     var e = document.querySelector('[data-m="pleft"]'); if (e) e.textContent = Math.round(head.getBoundingClientRect().left) + 'px';
   });
