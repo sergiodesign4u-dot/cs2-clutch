@@ -99,14 +99,14 @@
 .case-stage__band .case-stage__card { flex: none; width: var(--stage-card-w); height: var(--stage-card-h); }
 
 /* the columns: two to five, one behind each case, centred in its cell, the cards upright and drifting up; they open one after another */
-.case-stage__cols { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.case-stage__col { position: absolute; top: calc(-1 * var(--space-2)); bottom: calc(-1 * var(--space-2)); left: calc((var(--k, 0) + .5) / var(--count, 1) * 100%); width: min(var(--stage-col-w), calc(100% / var(--count, 1) * .84)); translate: -50% 0;
+.case-stage__cols { container-type: inline-size; /* a column glides by translate, in cqi, and takes its new width at once: its cards measure themselves, so a width in motion laid out ninety of them on every frame; stage.js scales the run from the old width to the new (D-308) */ position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.case-stage__col { position: absolute; top: calc(-1 * var(--space-2)); bottom: calc(-1 * var(--space-2)); left: 0; width: min(var(--stage-col-w), calc(100% / var(--count, 1) * .84)); translate: calc(round((var(--k, 0) + .5) / var(--count, 1) * 100cqi, 1px) - 50%) 0;
   overflow: hidden; opacity: 0; scale: 1 0; visibility: hidden; -webkit-mask: var(--stage-col-fade); mask: var(--stage-col-fade);
-  transition: opacity .2s, scale .22s var(--motion-ease-fold), left .48s var(--motion-ease-settle), width .48s var(--motion-ease-settle), visibility 0s .24s; }
+  transition: opacity .2s, scale .22s var(--motion-ease-fold), translate .48s var(--motion-ease-settle), visibility 0s .24s; }
 .case-stage__col:nth-child(2) { --k: 1; } .case-stage__col:nth-child(3) { --k: 2; } .case-stage__col:nth-child(4) { --k: 3; } .case-stage__col:nth-child(5) { --k: 4; }
 .case-stage[data-count="2"] .case-stage__col:nth-child(-n+2), .case-stage[data-count="3"] .case-stage__col:nth-child(-n+3),
 .case-stage[data-count="4"] .case-stage__col:nth-child(-n+4), .case-stage[data-count="5"] .case-stage__col:nth-child(-n+5) { opacity: 1; scale: 1 1; visibility: visible;
-  transition: opacity .25s calc(.18s + var(--k, 0) * 60ms), scale .46s var(--motion-ease-open) calc(.18s + var(--k, 0) * 60ms), left .48s var(--motion-ease-settle), width .48s var(--motion-ease-settle), visibility 0s; }
+  transition: opacity .25s calc(.18s + var(--k, 0) * 60ms), scale .46s var(--motion-ease-open) calc(.18s + var(--k, 0) * 60ms), translate .48s var(--motion-ease-settle), visibility 0s; }
 .case-stage__col-run { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); animation: case-stage-col 46s linear infinite; animation-delay: calc(var(--k, 0) * -9s); }
 @keyframes case-stage-col { to { transform: translateY(calc(-50% - var(--space-1-5))); } }
 .case-stage__col .case-stage__card { flex: none; width: calc(100% - var(--stage-col-room)); height: auto; aspect-ratio: 146 / 170; } /* the band card's own ratio, --stage-card-w to --stage-card-h */
@@ -140,10 +140,10 @@
 
 /* the pointers: a parted triangle over the band and one under it, in the primary button's pink, bobbing toward the case at rest; for two to
    five both turn a quarter and stand at the stage's two sides. Markup: two .case-stage__mark, each holding the triangle's svg */
-.case-stage__ptr { position: absolute; inset: 0; z-index: 4; pointer-events: none; transition: opacity .3s; }
-.case-stage__mark { position: absolute; left: 50%; width: var(--stage-mark-w); height: var(--stage-mark-h); translate: -50% -50%; transition: left .5s var(--motion-ease-settle), top .5s var(--motion-ease-settle), rotate .5s var(--motion-ease-settle); }
-.case-stage__mark--a { top: var(--space-4); rotate: 0deg; }
-.case-stage__mark--b { top: calc(100% - var(--space-4)); rotate: 180deg; }
+.case-stage__ptr { container-type: size; /* the pointers move by translate, in cqw and cqh (D-308) */ position: absolute; inset: 0; z-index: 4; pointer-events: none; transition: opacity .3s; }
+.case-stage__mark { --x: 50cqw; --y: 50cqh; position: absolute; left: 0; top: 0; width: var(--stage-mark-w); height: var(--stage-mark-h); translate: calc(var(--x) - 50%) calc(var(--y) - 50%); transition: translate .5s var(--motion-ease-settle), rotate .5s var(--motion-ease-settle); }
+.case-stage__mark--a { --y: var(--space-4); rotate: 0deg; }
+.case-stage__mark--b { --y: calc(100cqh - var(--space-4)); rotate: 180deg; }
 .case-stage__mark svg { display: block; width: 100%; height: 100%; overflow: visible; animation: case-stage-bob 1.8s ease-in-out infinite; filter: var(--stage-mark-drop); }
 .case-stage__mark .is-s1 { stop-color: color-mix(in srgb, var(--pointer) 72%, var(--bg-mark-on-plate)); }
 .case-stage__mark .is-s2 { stop-color: var(--pointer); }
@@ -154,9 +154,9 @@
 .case-stage__mark::after { content: ''; position: absolute; left: 50%; top: calc(100% - var(--stage-mark-tip)); width: var(--stage-mark-glow); height: var(--size-edge); translate: -50% 0; border-radius: var(--radius-xs); opacity: 0;
   background: linear-gradient(90deg, transparent, var(--pointer), transparent); box-shadow: 0 0 var(--space-2) var(--pointer); transition: opacity .3s; } /* v4 drew a 2px corner, the ladder's 4, D-228 */
 @keyframes case-stage-bob { 50% { transform: translateY(var(--space-1)); } }
-.case-stage:not([data-count="1"]) .case-stage__mark--a { left: var(--space-3); top: 50%; rotate: -90deg; }
-.case-stage:not([data-count="1"]) .case-stage__mark--b { left: calc(100% - var(--space-3)); top: 50%; rotate: 90deg; }
-@container page (width < 35.5rem) { .case-stage:not([data-count="1"]) .case-stage__mark--a { left: 0; } .case-stage:not([data-count="1"]) .case-stage__mark--b { left: 100%; } }
+.case-stage:not([data-count="1"]) .case-stage__mark--a { --x: var(--space-3); --y: 50cqh; rotate: -90deg; }
+.case-stage:not([data-count="1"]) .case-stage__mark--b { --x: calc(100cqw - var(--space-3)); --y: 50cqh; rotate: 90deg; }
+@container page (width < 35.5rem) { .case-stage:not([data-count="1"]) .case-stage__mark--a { --x: 0px; } .case-stage:not([data-count="1"]) .case-stage__mark--b { --x: 100cqw; } }
 /* the line the run stops on: upright through the band for one, across the columns for two to five, case.md 7.2b; only while it runs */
 .case-stage__line { position: absolute; left: 50%; top: calc(50% - var(--stage-reach)); bottom: calc(50% - var(--stage-reach)); width: var(--size-edge); translate: -50% 0; opacity: 0;
   background: linear-gradient(180deg, transparent, var(--hot) 22%, var(--hot) 78%, transparent); transition: opacity .3s; }
@@ -164,9 +164,9 @@
   background: linear-gradient(90deg, transparent, var(--hot) 10%, var(--hot) 90%, transparent); }
 
 /* the cells: the lines between two to five cases, drawn out from the band's middle */
-.case-stage__cells { position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .3s; }
-.case-stage__cells > i { position: absolute; top: 6%; bottom: 6%; left: calc(var(--k, 1) / var(--count, 1) * 100%); width: var(--size-hairline); opacity: 0; transform: scaleY(0); background: var(--gradient-stage-cell);
-  transition: left .48s var(--motion-ease-settle), transform .42s var(--motion-ease-settle) .08s, opacity .25s .08s; }
+.case-stage__cells { container-type: inline-size; position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .3s; }
+.case-stage__cells > i { position: absolute; top: 6%; bottom: 6%; left: 0; translate: round(var(--k, 1) / var(--count, 1) * 100cqi, 1px) 0; width: var(--size-hairline); opacity: 0; transform: scaleY(0); background: var(--gradient-stage-cell);
+  transition: translate .48s var(--motion-ease-settle), transform .42s var(--motion-ease-settle) .08s, opacity .25s .08s; }
 .case-stage__cells > i:nth-child(2) { --k: 2; } .case-stage__cells > i:nth-child(3) { --k: 3; } .case-stage__cells > i:nth-child(4) { --k: 4; }
 .case-stage[data-count="2"] .case-stage__cells > i:nth-child(-n+1), .case-stage[data-count="3"] .case-stage__cells > i:nth-child(-n+2),
 .case-stage[data-count="4"] .case-stage__cells > i:nth-child(-n+3), .case-stage[data-count="5"] .case-stage__cells > i:nth-child(-n+4) { opacity: 1; transform: scaleY(1); }
@@ -186,10 +186,10 @@
 .case-stage[data-phase="open"] .case-stage__card { opacity: 1; filter: none; transition: opacity .35s, filter .35s, transform .25s, box-shadow .3s; }
 .case-stage[data-phase="open"] .case-stage__band { -webkit-mask: var(--stage-band-fade-run); mask: var(--stage-band-fade-run); }
 .case-stage[data-phase="open"] .case-stage__band::before, .case-stage[data-phase="open"] .case-stage__band::after { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--hot) 70%, transparent) 30%, var(--hot) 50%, color-mix(in srgb, var(--hot) 70%, transparent) 70%, transparent); }
-.case-stage[data-phase="open"][data-count="1"] .case-stage__mark--a { top: calc(50% - var(--stage-reach) - var(--space-1-5)); }
-.case-stage[data-phase="open"][data-count="1"] .case-stage__mark--b { top: calc(50% + var(--stage-reach) + var(--space-1-5)); }
-.case-stage[data-phase="open"]:not([data-count="1"]) .case-stage__mark--a { left: var(--stage-mark-in); }
-.case-stage[data-phase="open"]:not([data-count="1"]) .case-stage__mark--b { left: calc(100% - var(--stage-mark-in)); }
+.case-stage[data-phase="open"][data-count="1"] .case-stage__mark--a { --y: calc(50cqh - var(--stage-reach) - var(--space-1-5)); }
+.case-stage[data-phase="open"][data-count="1"] .case-stage__mark--b { --y: calc(50cqh + var(--stage-reach) + var(--space-1-5)); }
+.case-stage[data-phase="open"]:not([data-count="1"]) .case-stage__mark--a { --x: var(--stage-mark-in); }
+.case-stage[data-phase="open"]:not([data-count="1"]) .case-stage__mark--b { --x: calc(100cqw - var(--stage-mark-in)); }
 .case-stage[data-phase="open"] .case-stage__mark svg { animation: none; }
 .case-stage[data-phase="open"] .case-stage__mark::after { opacity: .9; }
 .case-stage[data-phase="open"] .case-stage__line { opacity: .8; }
@@ -213,7 +213,7 @@
 @media (prefers-reduced-motion: reduce) {
   .case-stage__run { animation: none; translate: -25% -50%; }
   .case-stage__col-run { animation: none; translate: 0 -20%; }
-  .case-stage__mark, .case-stage__mark svg { transition: none; animation: none; }
+  .case-stage__mark, .case-stage__mark::after, .case-stage__mark svg, .case-stage__ptr, .case-stage__line, .case-stage__cells { transition: none; animation: none; }
   .case-stage[data-count] :is(.case-stage__band, .case-stage__col:nth-child(n), .case-stage__cells > i, .case-stage__rest, .case-stage__card) { transition: none; } /* as strong as the count's own rules, which it lost to until D-305 */
   .case-stage[data-phase="won"] .case-stage__flood { animation: none; opacity: 1; scale: 1 1; }
 }

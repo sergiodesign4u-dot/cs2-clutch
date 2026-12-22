@@ -244,7 +244,13 @@
   function setCount(n) {
     if (busy) return;
     snap = { boxes: boxes(), rects: boxes().map(function (b) { return b.getBoundingClientRect(); }) };
+    var was = count, wide = cols.map(function (c) { return c.offsetWidth; });
     count = n; stage.setAttribute('data-count', n);
+    /* the columns that stay grow or shrink with their cards by scale, not by width (D-308) */
+    if (!still && was > 1) cols.slice(0, Math.min(was, n)).forEach(function (c, i) {
+      var run = c.querySelector('.case-stage__col-run'); if (!run || !run.animate || wide[i] === c.offsetWidth) return;
+      run.style.transformOrigin = '50% 0'; run.animate([{ scale: wide[i] / c.offsetWidth }, { scale: 1 }], { duration: 480, easing: 'cubic-bezier(.22, 1, .36, 1)' }).onfinish = function () { run.style.transformOrigin = ''; };
+    });
     if (line1) line1.textContent = 'Nine items, ' + COUNT[n] + '.';
     deal(); drawCommit();
   }

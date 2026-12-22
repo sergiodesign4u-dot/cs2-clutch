@@ -175,7 +175,7 @@
       liked: account && ticked('[data-f-liked]'), funds: account && ticked('[data-f-funds]'), type: TYPES[chosen('type')], sort: SORTS[chosen('sort')] };
   }
   function tint() { range.style.setProperty('--fill', (range.value / TOP * 100) + '%'); }
-  function count() { var n = found(draft()).length; applyBtn.textContent = 'Show ' + n + (n === 1 ? ' case' : ' cases'); }
+  function count() { var n = found(draft()).length; applyBtn.firstChild.data = 'Show ' + n + (n === 1 ? ' case' : ' cases'); } /* the text is changed, its node stays: a press begins by leaving the name field, which counts again, and Safari drops a press whose text node was replaced under it (D-308) */
   function write(f) {
     all('[data-risk-pick]', layer).forEach(function (i) { i.checked = f.risk.indexOf(i.value) >= 0; });
     name.value = f.q; lo.value = money(f.min); hi.value = money(f.max); range.value = f.max; tint();

@@ -40,7 +40,7 @@
 
 /* the weapons falling in the light, idle.js's still frame: the near and the far tile */
 .header__fall { position: absolute; z-index: -1; inset: var(--space-2) var(--space-3) 0; overflow: hidden; border-radius: var(--radius-m); pointer-events: none; -webkit-mask: var(--header-fall-mask); mask: var(--header-fall-mask); }
-.header__fall > i { position: absolute; top: 0; left: 0; right: 0; filter: var(--shadow-header-fall); will-change: transform; }
+.header__fall > i { position: absolute; top: 0; left: 0; right: 0; filter: var(--shadow-header-fall); }
 .header__fall-near { height: calc(100% + var(--header-fall-near)); background: var(--art-fall-near) 0 0 / var(--header-fall-near-w) var(--header-fall-near); animation: header-fall-near var(--header-fall-loop) linear infinite; }
 .header__fall-far { height: calc(100% + var(--header-fall-far)); background: var(--art-fall-far) var(--header-fall-far-x) var(--header-fall-far-y) / var(--header-fall-far-w) var(--header-fall-far); animation: header-fall-far var(--header-fall-loop) linear infinite; }
 @keyframes header-fall-near { from { transform: translateY(calc(-1 * var(--header-fall-near))); } to { transform: translateY(0); } }

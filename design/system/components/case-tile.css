@@ -45,11 +45,13 @@
 .case-tile__tip::after { content: ''; position: absolute; right: 100%; top: 50%; width: var(--space-1-5); height: var(--space-2-5); translate: 0 -50%; background: color-mix(in srgb, var(--rc) 70%, var(--bg-tile)); clip-path: var(--shape-tip-tail); }
 .case-tile__tip.is-left { translate: var(--space-1) -50%; }
 .case-tile__tip.is-left::after { right: auto; left: 100%; scale: -1 1; }
-.case-tile__price { position: relative; display: flex; align-self: center; align-items: center; justify-content: center; min-height: var(--size-button-m); margin-top: var(--space-1); padding: 0; border-radius: var(--radius-s); transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard), padding var(--dur-fast) var(--ease-standard); }
+.case-tile__price { position: relative; display: flex; align-self: center; align-items: center; justify-content: center; min-height: var(--size-button-m); margin-top: var(--space-1); isolation: isolate; }
+/* the price's dark plate, drawn at its full size and brought by opacity and scale: the price itself takes no room under the pointer (D-308) */
+.case-tile__price::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(-1 * var(--space-3-5)); border-radius: var(--radius-s); background: var(--bg-price-plate); box-shadow: var(--shadow-price-edge); opacity: 0; scale: .8 1; transition: opacity var(--dur-fast) var(--ease-standard), scale var(--dur-fast) var(--ease-standard); }
 .case-tile__cost { color: var(--text-money); font-size: var(--size-title); font-weight: 900; font-variant-numeric: tabular-nums; transition: color var(--dur-fast) var(--ease-standard), opacity var(--dur-fast) var(--ease-standard), translate var(--dur-fast) var(--ease-standard); }
 .case-tile__cost > .icon--coin { width: .8em; height: .8em; margin-right: var(--space-1-5); vertical-align: -.05em; }
 /* under the pointer or keyboard focus the price stands on a dark plate; the money keeps its plate value there, so it holds its contrast in the light theme too (kit.css has no such line: its one theme is dark, where the two values are the same) */
-.case-tile:is(:hover, :focus-within) .case-tile__price { padding: 0 var(--space-3-5); background: var(--bg-price-plate); box-shadow: var(--shadow-price-edge); }
+.case-tile:is(:hover, :focus-within) .case-tile__price::before { opacity: 1; scale: 1; }
 :where(.case-tile:is(:hover, :focus-within)) .case-tile__cost { color: var(--text-money-on-plate); } /* zero extra weight: the missing and the busy forms keep their own colour */
 :where(.case-tile:is(:hover, :focus-within)) .case-tile__name { color: var(--text-on-plate); } /* the name sits on the tile's card under the pointer, a plate in both themes; --text-on-plate is the same white as --text-hi in the dark theme */
 /* the favourite: the Favourite toggle, its plate drawn inside the tap area as a smaller pill; the plate is dark in both themes, so its words and heart wear the plate ink */

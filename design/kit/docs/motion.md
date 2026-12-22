@@ -71,7 +71,7 @@ Written in the same pass as the tokens, directly under the primitive block:
 
 - **Components** (step 3): each component's transitions onto these tokens, the `--motion-*` tokens of v4 sorted, 26 of 28 left, the 9 declarations of the screen files put on the tokens where they stand, the eight missing states of Q2. All three rounds, the atoms, the molecules and the organisms, are done (below).
 - **Patterns, screen states and the move between screens** (step 4): done, below (`D-307`): nothing moves between screens.
-- **What the override does not reach** (step 5): the cost of a frame, the reduced motion audit by emulation, and every motion that does not read the tokens.
+- **What the override does not reach** (step 5): done, below (`D-308`).
 
 ## Step 3: the components (`D-300` to `D-305`)
 
@@ -235,6 +235,230 @@ Written before any css (`D-306`), in the css since `D-307`. A state's motion has
 - **The states move as in the table.**
 - **Between screens: A,** nothing moves.
 - **The 5 % offer plays once,** then stands still.
+
+## Step 5: the cost of a frame and less motion (`D-308`)
+
+### The cost of a frame
+
+**Two properties are cheap: `transform` and `opacity`** (with `translate`, `scale` and `rotate`). The browser moves a finished picture. `left`, `width` or `padding` make it work out the page again on every frame. All seven places that did are changed, and none is left; nothing is written as `transition: all`.
+
+| What moves | Was | Is now | Checked |
+|---|---|---|---|
+| The stage's columns glide to their new places, Case stage | `left` | `translate`, in `cqi` | the same path within half a pixel, Chromium and WebKit, 1440 and 390 |
+| The columns that stay change their width, Case stage | `width` | the width at once, their cards by `scale`, `stage.js` | the same from the first 60ms; at the press the card's edge is cut by the narrower column for a moment |
+| The two pointers move to the sides, Case stage | `left`, `top` | `translate`, in `cqw` and `cqh` | the same path |
+| The lines between the cells, Case stage | `left` | `translate`, in `cqi` | the same path within half a pixel |
+| The pin runs along the ruler, How this case works | `left` | `translate`, in `cqi` | the same path |
+| The dark plate under the price, Case tile | `padding` | a plate drawn at full size, `opacity` and `scale` | under the pointer the tile is the same picture, 0 pixels differ |
+| The weapons falling behind the header | `will-change: transform`, for good | no `will-change`; the running animation asks for its layer itself | the same picture |
+
+On a phone four times slower than this computer, changing the count of cases five times: the work on layout fell from about 390ms to about 90, and the frames drawn in those 3.5 seconds rose from about 40 to about 80, the median of six runs each, before and after in turn. The rest of the cost is drawing the cards, and a press still holds the first frame. At rest Home keeps 60 frames a second at a processor six times slower.
+
+### What is drawn again: shadows and filters
+
+**Shadows and filters do not move the page, but they are drawn again on every frame.** 41 rules hold one. All but the case's opening run on one element, the one under the pointer, even in a list. Each is the founder's to decide; the recommendation is to leave them all.
+
+| Component | Element | Property | How many at once | Recommended |
+|---|---|---|---|---|
+| Account menu | `.account-menu__trigger` | `box-shadow` | one | leave |
+| Account menu | `.account-menu__tile` | `box-shadow`, `filter` | one | leave |
+| Button | `.button--primary` | `box-shadow` | one | leave |
+| Button | `.button--ghost` | `box-shadow` | one | leave |
+| Button | `.button--icon` | `box-shadow` | one | leave |
+| Case stage | `.case-stage[data-phase="open"] .case-stage__card` | `filter`, `box-shadow` | the runs' cards, as the case opens | leave |
+| Case stage | `:is(.case-stage__band, .case-stage__col)[data-spin="land"] .case-stage__card.is-won` | `box-shadow` | the runs' cards, as the case opens | leave |
+| Case tile | `.case-tile__art` | `filter` | one, under the pointer, of a list | leave |
+| Case tile | `.case-tile__bolts > .icon` | `filter` | one, under the pointer, of a list | leave |
+| Case tile | `.case-tile .case-tile__fav:not([aria-pressed="true"])` | `box-shadow` | one, under the pointer, of a list | leave |
+| Checkbox | `.check > input` | `box-shadow` | one | leave |
+| Daily ladder | `.daily__tier` | `box-shadow` | one, under the pointer, of a list | leave |
+| Disclosure | `.disclosure` | `box-shadow` | one | leave |
+| Drop card | `.drop-card` | `box-shadow` | one, under the pointer, of a list | leave |
+| Event banner | `.banner::after` | `filter` | one | leave |
+| Favourite toggle | `.fav` | `box-shadow` | one, under the pointer, of a list | leave |
+| Feed tile | `.feed-tile:is(.is-mark-c, .feed-tile--rare)::before` | `box-shadow` | one, under the pointer, of a list | leave |
+| Field | `.field--declare` | `box-shadow` | one | leave |
+| Footer | `.footer__plate` | `filter` | one | leave |
+| Footer | `.footer__pay a` | `box-shadow` | one | leave |
+| Hero | `.hero__trust` | `box-shadow` | one | leave |
+| Item card | `.item-card` | `box-shadow` | one, under the pointer, of a list | leave |
+| Mode card | `.mode-card` | `filter` | one, under the pointer, of a list | leave |
+| Mode card | `.mode-card::before` | `filter` | one, under the pointer, of a list | leave |
+| Money strip | `.money-strip__card` | `filter` | one, under the pointer, of a list | leave |
+| Payment panel | `.pay-panel__prov` | `box-shadow` | one, under the pointer, of a list | leave |
+| Popover menu | `.popover__trigger` | `box-shadow` | one | leave |
+| Radio | `.radio > input` | `box-shadow` | one | leave |
+| Rail | `.rail__item::before` | `filter` | one | leave |
+| Range | `.range::-webkit-slider-thumb` | `box-shadow` | one | leave |
+| Range | `.range::-moz-range-thumb` | `box-shadow` | one | leave |
+| Recent drop card | `.recent-drop` | `box-shadow` | one, under the pointer, of a list | leave |
+| Segmented control | `.seg__opt` | `box-shadow` | one | leave |
+| Switch | `.switch > input` | `box-shadow` | one | leave |
+| Tabs | `.tabs__t` | `box-shadow` | one | leave |
+| Text area | `.textarea` | `box-shadow` | one | leave |
+| Text field | `.input` | `box-shadow` | one | leave |
+| Text field | `.input-unit` | `box-shadow` | one | leave |
+| Ticker | `.ticker__pause` | `filter` | one | leave |
+| My items, the selection bar | `.selbar` | `box-shadow` | one | leave |
+| Add funds, the methods | `.methods__t` | `box-shadow` | one, under the pointer, of a list | leave |
+
+### What the token override does not reach
+
+| What the tokens do not reach | How many | How it stops |
+|---|---|---|
+| A loop or a story written with its own named length | the falling weapons, the bars in the feed, the snow, the bolts, the icons' stories and the rest | `animation: none` in its own component, or the rule stands only under `prefers-reduced-motion: no-preference` |
+| A scene with its own lengths: the case's opening, How this case works | 2 | one rule in each file takes every transition and animation off; the script skips the run and shows the prize |
+| Movement made by a script, `motion.js`, `stage.js`, `kit.js` | 3 files | each reads the setting once and leaves the movement out |
+| **Found at this step:** four fades of the Case stage at 300ms, its pointers, its line, its cells and the pointers' glow | 4 | joined to the stage's own rule |
+
+### Less motion, checked
+
+The setting was emulated on 145 pages, every screen state and every page of this stand, and the computed style of every element read twice. **133 kinds of element move; with less motion each stands at 1ms or at none.** Then the screens were used with it on, in Chromium and WebKit, at 1440 and 390: the pointer over the page, the questions, the dialogs, the drawer, a count, an opening, a sale, a payment method, a filter, a limit. Nothing ran longer than 1ms, and every state still appeared: movement goes, not the state.
+
+| Element | With motion | With less motion |
+|---|---|---|
+| `.account-head__foil::after` | `outcome-foil` 4200ms, a loop | none |
+| `.account-head__row` | 400ms | 1ms |
+| `.account-head__skin` | `mode-card-float` 4600ms, a loop | none |
+| `.account-menu__case` | 300ms | 1ms |
+| `.account-menu__chev` | 300ms | 1ms |
+| `.account-menu__copy` | 200ms | 1ms |
+| `.account-menu__out` | 200ms | 1ms |
+| `.account-menu__panel` | `popover-drop` 300ms | `popover-drop` 1ms |
+| `.account-menu__tile` | 200ms | 1ms |
+| `.account-menu__trigger` | 200ms | 1ms |
+| `.banner::after` | 600ms, `banner-pulse,` 11000ms, a loop | none |
+| `.banner::before` | 900ms, `banner-plate` 26000ms, a loop | none |
+| `.banner__art::after` | 900ms, `banner-hero` 14000ms, a loop | none |
+| `.banner__art::before` | `banner-aurora,` 22000ms, a loop | none |
+| `.bottom-bar__i` | 200ms | 1ms |
+| `.button` | 400ms, `case-stage-in` 400ms | 1ms |
+| `.button::after` | 200ms, `banner-sweep` 4500ms, a loop | 1ms |
+| `.button::before` | 200ms | 1ms |
+| `.button__dots > i` | `button-dot` 1200ms, a loop | none |
+| `.case-how__got` | 500ms | none |
+| `.case-how__n` | 300ms | none |
+| `.case-how__pin` | `case-how-run` 1200ms | none |
+| `.case-how__seg` | 500ms | none |
+| `.case-stage__band` | 400ms | none |
+| `.case-stage__card` | 450ms | none |
+| `.case-stage__cells` | 300ms | none |
+| `.case-stage__cells > i` | 480ms | none |
+| `.case-stage__col` | 480ms | none |
+| `.case-stage__col-run` | `case-stage-col` 46000ms, a loop | none |
+| `.case-stage__flood` | `case-stage-flood` 800ms | none |
+| `.case-stage__line` | 300ms | none |
+| `.case-stage__mark` | 500ms | none |
+| `.case-stage__mark::after` | 300ms | none |
+| `.case-stage__ptr` | 300ms | none |
+| `.case-stage__rest` | 450ms | none |
+| `.case-stage__run` | `case-stage-band` 60000ms, a loop | none |
+| `.case-stage__win::after` | `case-stage-ring` 1000ms | none |
+| `.case-tile__cost` | 200ms, `case-tile-read` 1600ms, a loop | 1ms |
+| `.case-tile__count` | `case-tile-read` 1600ms, a loop | none |
+| `.case-tile__fx` | 300ms | 1ms |
+| `.case-tile__name` | 200ms, `case-tile-read` 1600ms, a loop | 1ms |
+| `.case-tile__price::before` | 200ms | 1ms |
+| `.case-tile__risk` | `case-tile-read` 1600ms, a loop | none |
+| `.case-tile__tip` | 200ms | 1ms |
+| `.check > input` | 200ms | 1ms |
+| `.commit__rounds > summary` | 200ms | 1ms |
+| `.daily__skin` | `daily-lift` 2600ms, a loop | none |
+| `.daily__tier` | 200ms | 1ms |
+| `.dialog` | 300ms | 1ms |
+| `.dialog__layer` | 300ms | 1ms |
+| `.disclosure` | 200ms | 1ms |
+| `.disclosure > summary::after` | 300ms | 1ms |
+| `.disclosure::after` | 300ms | 1ms |
+| `.disclosure::before` | 300ms | 1ms |
+| `.drop-card` | 200ms | 1ms |
+| `.fav` | 200ms | 1ms |
+| `.feed-tile` | `feed-rare-bump` 500ms | none |
+| `.feed-tile::before` | 400ms | 1ms |
+| `.feed-tile__back` | 400ms | 1ms |
+| `.feed-tile__case` | 300ms | 1ms |
+| `.feed-tile__eq` | 400ms, `feed-eq-l,` 1700ms, a loop | 1ms |
+| `.feed-tile__flash` | `feed-rare-flash` 700ms | none |
+| `.feed-tile__wave` | `feed-rare-wave` 800ms | none |
+| `.feed-tile__who` | 300ms | 1ms |
+| `.field` | 200ms, `field-nudge` 300ms | 1ms |
+| `.field > input` | 200ms | 1ms |
+| `.fig__v` | 200ms | 1ms |
+| `.footer__go` | 200ms | 1ms |
+| `.footer__link` | 200ms | 1ms |
+| `.footer__live` | `footer-live` 2000ms, a loop | none |
+| `.footer__plate` | 200ms | 1ms |
+| `.footer__tile` | 200ms | 1ms |
+| `.header__fall-far` | `header-fall-far` 9000ms, a loop | none |
+| `.header__fall-near` | `header-fall-near` 9000ms, a loop | none |
+| `.hero__stars > i` | 300ms | 1ms |
+| `.hero__trust` | 300ms | 1ms |
+| `.hero__trust::after` | `hero-trust-sweep` 7000ms, a loop | none |
+| `.icon` | 200ms | 1ms |
+| `.input` | 200ms | 1ms |
+| `.input-unit` | 200ms | 1ms |
+| `.item-card` | 200ms | 1ms |
+| `.item-card__share` | 200ms | 1ms |
+| `.link` | 200ms | 1ms |
+| `.logo` | 200ms | 1ms |
+| `.media` | 600ms | 1ms |
+| `.media > img` | 400ms | 1ms |
+| `.methods__t` | 200ms | 1ms |
+| `.mode-card` | 300ms | 1ms |
+| `.mode-card::after` | `mode-card-burst` 5000ms, a loop | none |
+| `.mode-card::before` | 300ms | 1ms |
+| `.mode-card__art` | 400ms, `mode-card-float` 4600ms, a loop | 1ms |
+| `.money-strip__card` | 200ms | 1ms |
+| `.money-strip__case` | 400ms | 1ms |
+| `.money-strip__case-sk` | 400ms | 1ms |
+| `.money-strip__p` | 200ms | 1ms |
+| `.money-strip__skin` | 400ms | 1ms |
+| `.outcome__card::after` | `outcome-foil` 1400ms | none |
+| `.outcome__odds` | `case-stage-in` 400ms | none |
+| `.pay-panel__offer-art > i` | `offer-coin` 800ms | none |
+| `.pay-panel__offer::after` | `offer-sweep` 1100ms | none |
+| `.pay-panel__prov` | 200ms | 1ms |
+| `.popover__opt` | 200ms | 1ms |
+| `.popover__panel` | `popover-lift` 300ms | `popover-lift` 1ms |
+| `.popover__trigger` | 200ms | 1ms |
+| `.popover__trigger::after` | 300ms | 1ms |
+| `.radio > input` | 200ms | 1ms |
+| `.rail__amb-i::after` | 300ms | 1ms |
+| `.rail__item` | 200ms | 1ms |
+| `.rail__item::after` | 300ms | 1ms |
+| `.rail__item::before` | 200ms | 1ms |
+| `.rail__label` | 300ms | 1ms |
+| `.rail__toggle` | 200ms | 1ms |
+| `.rare-mark` | `rare-mark-step` 1200ms, a loop | none |
+| `.rare-mark > i` | `rare-mark-turn` 1400ms, a loop | none |
+| `.recent-drop` | 200ms | 1ms |
+| `.recent-drop__s` | 200ms | 1ms |
+| `.recent-drop__w` | 200ms | 1ms |
+| `.recent-drop__who` | 200ms | 1ms |
+| `.seg__opt` | 200ms | 1ms |
+| `.selbar` | 200ms | 1ms |
+| `.shelf-head__art` | `mode-card-float` 4600ms, a loop | none |
+| `.steam-state__on::after` | `ticker-live` 1600ms, a loop | none |
+| `.steps__i::before` | `steps-breathe` 2000ms, a loop | none |
+| `.svg` | 200ms, `case-stage-bob` 1800ms, a loop | 1ms |
+| `.switch > input` | 200ms | 1ms |
+| `.switch > input::after` | 200ms | 1ms |
+| `.tabs__t` | 200ms | 1ms |
+| `.textarea` | 200ms | 1ms |
+| `.ticker__i` | `ticker-arrive` 900ms | none |
+| `.ticker__lbl::after` | `ticker-live` 1600ms, a loop | none |
+| `.ticker__pause` | 200ms | 1ms |
+| `a` | 200ms | 1ms |
+| `i` | 400ms | 1ms |
+
+The stand's own two controls, `.nav-grip` and `.kp-gh`, are not the product and keep their 200ms.
+
+**Found on the way, in Safari:** after a name was typed in the Catalogue's filters, the first press on Show cases did nothing. Leaving the field counted the cases again and replaced the button's words under the finger, and Safari drops such a press. The words are now changed in place.
+
+### Questions to the founder
+
+- **No safety net on `*`, but a check instead?** The net would hold every length at 1ms by force, so a mistake of stage 12 would be hidden, not found. Recommended: no net; the check of this step becomes a tool in `design/kit/tools/` and runs on every batch of stage 12.
+- **Leave the shadows and the filters as they are?** Recommended: yes, all of them, since one element at a time draws them.
 
 ## A. The census: how it is
 

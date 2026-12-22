@@ -470,6 +470,16 @@ Rounded and soft at the corner, sharp nowhere. Cards, banners, tiles and buttons
 | `--radius-button` | `12px` | смак | рішення користувача, D-209 update of 2 Nov 2026, D-218 (origin read from the sheet header) |
 
 
+## Motion
+
+Every movement has a job: response (a press is heard), connection (where a thing came from), status (a wait runs), or emotion (the reveal). Motion with none is cut.
+
+- **Three durations.** `--dur-fast` 200ms, an answer to the pointer or a press; `--dur-base` 300ms, a change inside a component; `--dur-slow` 400ms, a surface arriving. Their origins are in `design/kit/docs/motion.md`, "The registry of durations".
+- **Named exceptions keep their own lengths:** the case's opening, How this case works, the event banner and the loops.
+- **Move only `transform`, `translate`, `scale`, `rotate` and `opacity`.** Never `width`, `height`, `top`, `left`, `margin` or `padding`: they lay out the page on every frame. A shadow or a filter only on the one element under the pointer. No `transition: all`, no `will-change` left on.
+- **Less motion is a duty.** One block in `tokens.css` puts the durations at 1ms and the distances at 0, so a component that reads the tokens obeys by itself. A loop or a length of its own needs its own rule, `animation: none`. The state still appears.
+- **Between screens nothing moves.** A state a press brings fades in where it stands.
+
 ## Components
 
 ### Buttons
@@ -504,7 +514,6 @@ Icons are masks in the colour of the text around them, Solar Bold plus drawn mar
 | Token | Value | Parent | Origin, as recorded |
 |---|---|---|---|
 | `--motion-drift` | `26s` | смак | підібрано під характер, D-194 |
-| `--motion-float` | `6s` | смак | підібрано під характер, D-194 |
 | `--motion-sway` | `9s` | смак | підібрано під характер, D-194 |
 | `--motion-snow` | `14s` | смак | підібрано під характер, D-194 |
 | `--motion-ease-pop` | `cubic-bezier(.34, 1.56, .64, 1)` | смак | підібрано під характер, design principle 2 |

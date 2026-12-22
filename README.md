@@ -6,15 +6,17 @@ A platform for opening CS2 skin cases, designed stage by stage against its close
 
 ## Where we are
 
-**Stage 11, Animation, is in progress: steps 1 to 4 of 6 are built.** The product's motion is counted and its tokens exist (three durations, three curves, two distances), shown live on the [Motion page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html).
+**Stage 11, Animation, is in progress: steps 1 to 5 of 6 are built.** The product's motion is counted and its tokens exist (three durations, three curves, two distances), shown live on the [Motion page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html).
 
 **Step 3, the components, is done:** 41 of 72 move, each with its verdict on the [Motion page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#components).
 
 **Step 4, the screen states, is built:** what a press brings fades in where it stands, a running wait breathes, nothing moves between screens.
 
-**Waiting on the founder:** a try of the states, [each with its link](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#states).
+**Step 5, the cost of a frame and less motion, is built:** no movement lays out the page, and with less motion nothing moves on any page.
 
-**Next:** step 5, the cost of a frame and less motion, then the final check.
+**Waiting on the founder:** [two questions](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#step-5-questions), and a look with Reduce motion on.
+
+**Next:** step 6, the final check, and the stage closes.
 
 ## Status
 
@@ -33,11 +35,11 @@ This table and `_nav.js` are the only places where status is kept.
 | 08 | Tokens + Components | Done, 2 December 2026 | `design/system/`: tokens in two themes, 71 components | [Stand](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/overview.html) |
 | 09 | Design system | Done, 4 December 2026 | one pattern, the rules of use, the guide to the system | [System guide](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html) |
 | 10 | Responsive | Done, 21 December 2026 | one layout that adapts, two width points, container queries | [Responsive](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/responsive.html) |
-| 11 | Animation | In progress, step 4 of 6 | motion tokens and all the components so far | [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
+| 11 | Animation | In progress, step 5 of 6 | motion tokens and all the components so far | [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
 | 12 | Rollout | Not started | the rest of the product in colour | |
 | 13 | Handoff | Not started | | |
 
-The rest of the product (all but eight sample screens and Send to Steam) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 307 records so far.
+The rest of the product (all but eight sample screens and Send to Steam) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 308 records so far.
 
 ## How the work runs
 

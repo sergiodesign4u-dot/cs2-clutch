@@ -125,7 +125,7 @@
   <h3>Motion</h3>
   <p>The job: emotion, "amplifies the reveal".</p>
   <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The band and the columns fold and part</td><td>the count changes</td><td>.2s to .48s</td><td><code>--motion-ease-fold</code>, <code>-open</code>, <code>-settle</code></td></tr><tr><td>The cases step back</td><td>the opening</td><td>.35s, .45s</td><td><code>ease</code></td></tr><tr><td>The run</td><td>the opening</td><td>4.6s, and .6s more for each next case</td><td><code>stage.js</code></td></tr><tr><td>The card swells, the pointers strike</td><td>the landing</td><td>.45s, .55s</td><td><code>cubic-bezier(.3, 1.6, .5, 1)</code></td></tr><tr><td>The flood of light, the ring round the prize</td><td>the landing</td><td>.8s, 1s</td><td>its own</td></tr><tr><td>The runs drift, the pointers bob, loops</td><td>at rest</td><td>60s and 46s, 1.8s</td><td><code>linear</code>, <code>ease-in-out</code></td></tr></tbody></table></div>
-  <p class="kt-note">One choreography the founder approved, kept whole as a named exception to the three durations (D-305). It plays on <a href="../case-open.html">the case screen</a>. With less motion nothing moves and the prize is there.</p>
+  <p class="kt-note">One choreography the founder approved, kept whole as a named exception to the three durations (D-305). It plays on <a href="../case-open.html">the case screen</a>. With less motion nothing moves and the prize is there. The columns, the lines and the pointers go by <code>translate</code>, and a column takes its new width at once while its cards scale to it, so no frame lays out the page (D-308).</p>
 </section>
 
 <section class="kt-sec" id="tech">

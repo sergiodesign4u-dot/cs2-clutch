@@ -8888,3 +8888,19 @@ The atoms keep their places for their own reason: a component measures its neare
 **Proof.** At rest, 59 screen states and the overview at 1440 and 360 with less motion, against the commit before: 120 loads, no difference. Each state was brought by a press in Chromium and WebKit and its animation read: 200 or 300ms on its curve, both the same; the pages arrive with their states there at once; the two loops run where the wait runs and stand still on the expired offer and the closed appeal; with less motion no loop runs. The offer played on opening, not on Change, and again on the next opening.
 
 **Next.** The founder tries the states; then step 5, the cost of a frame and the audit of less motion.
+
+## D-308. Stage 11 step 5: no frame lays out the page, less motion checked on every page
+
+**Date.** 22 December 2026. **Founder.** "ок" on step 4, so step 5 began.
+
+**What was made.** Seven movements left the properties that cost a layout: the Case stage's columns, their width, its pointers and its lines, the pin of How this case works, the Case tile's price plate, and a `will-change` that stood for good on the header's weapons. On a phone four times slower than this computer, changing the count of cases five times: the work on layout fell from about 390ms to about 90, and the frames drawn in those 3.5 seconds rose from about 40 to about 80, the median of six runs each, before and after in turn. The rest of the cost is drawing the cards, and a press still holds the first frame. At rest Home keeps 60 frames a second at a processor six times slower.
+
+**Less motion.** Four fades of the Case stage kept 300ms with the setting on; they stop now.
+
+**Fixed on the way.** In Safari, after a name was typed in the Catalogue's filters, the first press on Show cases did nothing. Leaving the field counted the cases again and replaced the button's words under the finger, and Safari drops such a press. The words are now changed in place.
+
+**Open, for the founder.** A safety net on `*`, recommended against, with a tool in its place; the 41 rules that move a shadow or a filter, recommended to stay.
+
+**Proof.** Every translated movement was held at fixed moments before and after, in Chromium and WebKit at 1440 and 390: the same path within half a pixel, the width aside. At rest six screens at 1440 and 360 differ by at most 15 pixels, and the stage of three cases by its half-pixel rounding; the tile under the pointer by none. 145 pages read with and without the setting, 133 kinds of element, none over 1ms; 17 acts in each browser with less motion, every state seen.
+
+**Next.** The founder's two answers and a look with the system's setting on; then step 6, the final check and the stage's close.

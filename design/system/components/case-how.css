@@ -63,7 +63,7 @@
   background: radial-gradient(70% 60% at 0% 0%, color-mix(in srgb, var(--tier) 16%, transparent), transparent 70%), linear-gradient(var(--color-ruler-ground), var(--color-ruler-ground)), var(--case-how-ruler-under); box-shadow: var(--shadow-ruler-plate); } /* the plate's navy at .6 as a layer over --case-how-ruler-under, nothing in dark and the card's navy in light, so the plate stays dark in both themes (step 7, D-271 Q4); only a last layer may be a colour */
 .case-how__ruler--r2 { --tier: var(--bg-rarity-2); }
 .case-how__top { position: relative; }
-.case-how__line { position: relative; height: var(--space-3); border-radius: var(--space-1-5); background: var(--color-ruler-track); }
+.case-how__line { container-type: inline-size; position: relative; height: var(--space-3); border-radius: var(--space-1-5); background: var(--color-ruler-track); }
 /* an item: as wide as its chance (--w) from where its range starts (--a), in its tier's colour; the one the round landed in lights up */
 .case-how__seg { --seg: var(--bg-rarity-5-lit); position: absolute; top: 0; bottom: 0; left: calc(var(--a) * 1%); width: calc(var(--w) * 1%); border-right: var(--size-edge) solid var(--color-ruler-gap);
   background: linear-gradient(180deg, color-mix(in srgb, var(--seg) 75%, var(--bg-mark-on-plate)), var(--seg)); transition: opacity .5s .9s; }
@@ -75,7 +75,7 @@
 /* the pin at the round's ticket (--t), and the ticket's number on it */
 .case-how__pin { position: absolute; z-index: 2; top: calc(-1 * var(--case-how-pin-rise)); bottom: calc(-1 * var(--space-1-5)); left: calc(var(--t) * 1%); width: var(--space-hair); margin-left: calc(-1 * var(--size-hairline)); border-radius: var(--space-hair); background: var(--bg-mark-on-plate); box-shadow: var(--shadow-ruler-pin); }
 .case-how__ruler.is-on:not(.is-still) .case-how__pin { animation: case-how-run 1.2s cubic-bezier(.5, 0, .2, 1) both; }
-@keyframes case-how-run { 0% { left: 0; } 55% { left: 88%; } 100% { left: calc(var(--t) * 1%); } }
+@keyframes case-how-run { 0% { translate: calc(var(--t) * -1cqi); } 55% { translate: calc((88 - var(--t)) * 1cqi); } 100% { translate: 0; } } /* from the ruler's start past the end and back, by translate (D-308) */
 .case-how__n { position: absolute; top: 0; left: 0; padding: var(--space-thin) var(--case-how-n-pad); border-radius: 0 var(--space-1-75) var(--space-1-75) 0; background: var(--bg-mark-on-plate); color: var(--color-ruler-gap);
   font-size: var(--size-xs); font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; transition: opacity .3s 1.1s; }
 .case-how__ruler:not(.is-on) .case-how__n { opacity: 0; }
