@@ -1,0 +1,47 @@
+/* design/system/screens/support.css, stage 12, before batch 4 (D-319): Support's own blocks (node 0.10). The head with the deadline (.sup-head), the
+ * two columns (.sup), the questions by topic (.sup-faq), the form (.sup-form), words said by us or already on record (.sup-said) and the ticket (.ticket).
+ * Not components: each stands on one IA node (D-259). Holds: Breadcrumb, Section head, Disclosure, Field, Text field, Text area, Popover menu,
+ * File picker, Button, Badge, Figure, Figure group, Copyable value, Status notice, Key-value line, Empty state, Acts row, Note line, Text link.
+ * Colours only through roles; geometry and type from the primitives. No motion of its own (motion.md, 0.10). */
+.sup-head { display: grid; justify-items: start; gap: var(--space-3); min-width: 0; box-sizing: border-box; padding: var(--space-5) var(--space-6) var(--space-6); border-radius: var(--radius-m); background: var(--bg-stripes-m), var(--bg-mode-battles); box-shadow: var(--line-lit-top-soft); color: var(--text-on-plate); } /* the blue of Responsible play's head: a page that helps, not one that sells */
+.sup-head__h { margin: var(--space-1) 0 0; color: var(--text-on-plate); font-size: var(--size-page-title); font-weight: 900; letter-spacing: var(--tracking-score); line-height: 1.05; overflow-wrap: anywhere; text-transform: uppercase; }
+.sup-head__p { max-width: var(--size-measure); margin: 0; color: var(--text-on-plate); font-size: var(--size-lead); line-height: 1.5; }
+
+.sup { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-6); min-width: 0; }
+.sup__col { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); min-width: 0; }
+.sup__sec { min-width: 0; }
+.sup__sec > :is(p, .acts) { margin: 0; }
+.sup__sec > p:not(.note) { color: var(--text-body); font-size: var(--size-text); line-height: 1.55; }
+.sup__sec > * + :not(.sec-head) { margin-top: var(--space-3); }
+.sup__sec > .sec-head + * { margin-top: 0; }
+@container page (width >= 60rem) { .sup { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sup--one { grid-template-columns: minmax(0, 1fr); } }
+
+/* the questions by topic: a topic opens on what it covers and its questions, each opening its answer */
+.sup-faq { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2-5); }
+.sup-faq__in { display: grid; gap: var(--space-3); }
+.sup-faq__in > .disclosure > summary { min-height: var(--size-tap); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4); font-size: var(--size-text); }
+.sup-faq__in > .disclosure > .disclosure__body { margin: 0; padding: 0 var(--space-4) var(--space-4); background: none; }
+
+/* the form */
+.sup-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-width: 0; box-sizing: border-box; padding: var(--space-5); border-radius: var(--radius-m); background: var(--bg-row); box-shadow: var(--line-edge); }
+.sup-form > .sec-head { margin-bottom: 0; }
+.sup-form__cols { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-4) var(--space-6); min-width: 0; }
+.sup-form__part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-width: 0; }
+@container page (width >= 60rem) { .sup-form__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* words on record: our answer, our reason, what the product filled in. Wraps, never cut and never in a box that scrolls (node 0.10, section 7) */
+.sup-said { box-sizing: border-box; min-width: 0; margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-button); background: var(--bg-well); color: var(--text-hi); font-size: var(--size-label); line-height: 1.55; overflow-wrap: anywhere; }
+.sup-said--l { padding: var(--space-4); font-size: var(--size-text); }
+.sup__sec > .sup-said { background: var(--bg-row); box-shadow: var(--line-edge); } /* on the page's own ground the well has nothing to sink into */
+
+.sup-form > .note:empty { display: none; }
+
+/* the ticket: whose turn it is, its id to copy, how long it has run beside the deadline we publish */
+.ticket { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--space-4); min-width: 0; box-sizing: border-box; padding: var(--space-5); border-radius: var(--radius-m); background: var(--bg-card-deep); box-shadow: var(--line-edge), var(--depth-card); }
+.ticket__state { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--text-hi); font-size: var(--size-title); font-weight: 900; line-height: 1.2; }
+.ticket__mark { display: grid; flex: none; place-items: center; width: var(--size-tile); height: var(--size-tile); border-radius: var(--radius-tile); background: var(--bg-stripes), var(--bg-mode-battles); box-shadow: var(--line-lit-top); color: var(--text-on-plate); font-size: var(--size-tile-icon); }
+.ticket--you .ticket__mark { background: var(--bg-stripes), var(--bg-mode-cases); }
+.ticket--done .ticket__mark { background: var(--bg-match-wash); box-shadow: none; color: var(--text-match); }
+.ticket--late .ticket__mark { background: var(--bg-fail-wash); box-shadow: none; color: var(--text-fail); }
+.ticket > .figs, .ticket > .copy-value { justify-self: stretch; }
+@container page (width < 35.5rem) { .sup-head { padding: var(--space-4) var(--space-4) var(--space-5); } .sup-form, .ticket { padding: var(--space-4); } }

@@ -160,6 +160,13 @@
     catch (x) { said('Not copied, select it by hand'); }
   });
 
+  /* the File picker says what was chosen, D-319: one file by its name, more by their number; the native input announces it itself */
+  d.addEventListener('change', function (e) {
+    var i = e.target; if (!i.classList || !i.classList.contains('file__in')) return;
+    var b = i.closest('.file'), n = i.files.length; b.classList.toggle('has-file', n > 0);
+    b.querySelector('.file__name').textContent = !n ? 'No file chosen' : n === 1 ? i.files[0].name : n + ' files chosen';
+  });
+
   /* the geo gate (node 2.1, D-317): a press that opens it waits for the check, and an open country passes on to the layer the gate names; a
      refusal is a page of its own, drawn open. Closed before the answer, nothing follows */
   function gate(l) { var next = l.getAttribute('data-gate-next'), from = back; if (!next) return;

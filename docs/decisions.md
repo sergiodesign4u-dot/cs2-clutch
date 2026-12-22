@@ -9068,3 +9068,22 @@ The atoms keep their places for their own reason: a component measures its neare
 **Open.** Support and the legal pages these screens link to are grey until batch 4. The node's sample time for the planned 503 is stale, question 22 in `rollout.md`.
 
 **Next.** The founder's look, then the blocks for batch 4: Legal and Support, 16 pages.
+
+## D-319. Stage 12, before batch 4: the blocks of Legal and Support (2026-12-22)
+
+**By.** The founder's "yes" (translated) to accepting batch 3, publishing it and starting the blocks for batch 4. The look below is proposed and waits for the founder's eye on `design/kit/batch-4.html`.
+
+**Drawn.**
+- **Support.** A blue head with the deadline in it; questions by topic; one form. From 960px of column the questions and the form stand side by side, on a phone the questions come first (`D-82`).
+- **The appeal.** What the product knows is filled in and cannot be typed over: the decision, our reason, the version of the terms. A person writes one field and may attach a file.
+- **The ticket.** Whose turn it is comes first, then the time it has run beside the 72 hours we publish, then the id to copy. Late is said in red: it is our failure.
+- **A legal document,** one template for all: version and dates in the head, the short version, the contents beside the text, the version history, who we are. The text is never folded. On a phone the contents and the history start shut.
+- **File picker, a new component.** 75 on paper and 75 built: 27 atoms, 24 molecules, 24 organisms.
+
+**Differs from the grey.** The state of a ticket stands above its figures, not below. An empty message is refused with "this field is empty": the grey's line named another field of the same form. The answer about appeals points to Write to us by name, because on a wide screen the form is beside it. The legal head is neutral: a document carries no colour of a mode.
+
+**Closed.** Backlog rows 1 to 4, so all 15 that had to close during the rollout are closed.
+
+**Open.** The head's title type now repeats on five heads (Provably fair, Responsible play, the catalogue, Legal, Support). The Page head pattern already names it as a component the system lacks; it goes to step 5, the consolidation.
+
+**Next.** The founder's look, then batch 4, 16 pages, the last one.

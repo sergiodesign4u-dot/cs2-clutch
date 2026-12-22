@@ -51,6 +51,7 @@
 @import "components/withdraw-item.css";
 @import "components/amount-field.css";
 @import "components/copyable-value.css";
+@import "components/file-picker.css";
 @import "components/filter-chip.css";
 @import "components/chosen-method.css";
 @import "components/account-menu.css";
@@ -113,3 +114,5 @@
 @import "screens/history.css";
 @import "screens/result.css";
 @import "screens/system.css";
+@import "screens/legal.css";
+@import "screens/support.css";

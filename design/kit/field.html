@@ -91,6 +91,9 @@
     <div class="cp-cell"><span class="cp-cap">Declaration, M</span>
       <label class="field field--declare check" data-dim><input type="checkbox"><span class="field__s">I declare that I am 18 or over.</span></label><span class="cp-dim"></span></div>
   </div></div>
+  <h3>The label of a form that is written</h3>
+  <p>With <code>.field--roomy</code> the stacked Field's label is 12px instead of 11px: Support's questions are read, not scanned (<code>D-319</code>).</p>
+  <div class="kt-scene"><div style="display:grid;gap:20px;padding:24px;max-width:420px"><div class="field"><label class="field__l" for="rm-a">Client seed</label><input class="input" id="rm-a" type="text" value="7d19f4a2"></div><div class="field field--roomy"><label class="field__l" for="rm-b">The round or transaction it is about</label><input class="input" id="rm-b" type="text" value="wd-88b7e1"></div></div></div>
   <h3>Size</h3>
   <p>The same two declarations in a frame named as the Dialog's container. At 760px of frame and more they are roomy; narrow the window under it and they fall back to M, as they do in the sign in dialog. The frame is the stand's own (<code>.cp-dialog</code>): the query reads the Dialog, an organism of its own.</p>
   <div class="kt-scene"><div class="cp-dialog"><div class="cp-dialog__grid">

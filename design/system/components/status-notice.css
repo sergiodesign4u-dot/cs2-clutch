@@ -28,3 +28,4 @@
 .notice__p :is(b, strong) { color: var(--text-hi); font-weight: 700; } /* .sd-note b */
 .notice__body > .steps, .notice__body > .copy-value, .notice__body > .kv { justify-self: stretch; }
 .notice__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-1); }
+.notice__acts > .button { max-width: 100%; padding-block: var(--space-1); text-align: center; white-space: normal; } /* an act that names its place in five words takes a second line on a phone, never past the card (D-319) */

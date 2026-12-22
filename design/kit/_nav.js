@@ -161,6 +161,9 @@
         { file: 'figure-group.html', label: 'Figure group', sub: 'Cards', css: 'components/figure-group.css', states: 'none, not interactive', screens: 'Profile', round: 12,
           about: 'Two or three figures read together and never summed, each over its caption, a hairline between them.',
           miniHtml: '<div class="figs"><span class="fig fig--m"><span class="fig__v">1 h 40 m</span><span class="fig__c">Median</span></span><span class="fig fig--m"><span class="fig__v">6 h 15 m</span><span class="fig__c">Nine in ten</span></span></div>' },
+        { file: 'file-picker.html', label: 'File picker', sub: 'Inputs and menus', css: 'components/file-picker.css', states: 'empty, one file, several, focus-visible, refused (aria-invalid)', screens: 'Support, the appeal (0.10)', round: 12,
+          about: 'A file attached to what a person writes: its name in a field, Choose a file at its end, the browser\'s own input over the whole of it.',
+          miniHtml: '<div class="file" style="width:240px"><span class="file__name">No file chosen</span><span class="button button--ghost button--s">Choose a file</span></div>' },
         { file: 'amount-field.html', label: 'Amount field', sub: 'Inputs and menus', css: 'components/amount-field.css', states: 'none, not interactive (its states are the Text field\'s and the Segmented control\'s)', screens: 'Deposit (the card route)', round: 2,
           about: 'A label, the amount with its unit and the presets that set it: the card route\'s amount in Add funds.',
           miniHtml: '<div class="amount"><span class="amount__l">Amount, in US dollars</span><span class="input-unit"><input class="input" type="text" value="40.00" aria-label="Amount"><span>US dollars</span></span><div class="seg amount__presets"><span class="seg__opt">$20</span><span class="seg__opt" aria-pressed="true">$40</span></div></div>' },
@@ -298,6 +301,7 @@
         { file: 'batch-1.html', label: 'Blocks for batch 1', about: 'What Profile, Settings and Public profile need and the system did not have, live, wide and on a phone, before any screen is built.' },
         { file: 'batch-2.html', label: 'Blocks for batch 2', about: 'What History and Public result need and the system did not have: the round row and its filters, the prize, the case, the winner, the owner\'s acts, live, wide and on a phone, before any screen is built.' },
         { file: 'batch-3.html', label: 'Blocks for batch 3', about: 'What System pages, Cookie consent and Geo gate need and the system did not have: the failure card, figures that cannot be read, the cookie card and its purposes, the check and the cap, live, wide and on a phone, before any screen is built.' },
+        { file: 'batch-4.html', label: 'Blocks for batch 4', about: 'What Support and the legal pages need and the system did not have: questions by topic, the form, the appeal with a file attached, the ticket and its answers, one template for every legal document, live, wide and on a phone, before any screen is built.' },
         { file: 'pixel-proof.html', label: 'The proof', about: 'Every screen of the sample before the move onto the system and after it, each difference with the row that explains it; the critique by class, the audit, the consolidation and the census in numbers.' } ] }
     ]
   };

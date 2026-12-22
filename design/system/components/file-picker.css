@@ -1,0 +1,18 @@
+/* FILE PICKER, level 2 (molecule). The file a person attaches: its name in a field, Choose a file at the field's end.
+ * Page: design/kit/file-picker.html. Stands on Support's appeal (node 0.10); after a Text area it is the area with a file attached.
+ * Reads: --bg-tile, --text-body, --text-hi, --line-edge, --line-lit, --line-error; geometry and type from the primitives.
+ * Holds: Button (ghost, S), drawn as a face: the native file input lies over the whole field, so a press, a drop and the keyboard are the browser's own.
+ * Drawn at stage 12, before batch 4 (D-319), from the anatomy of D-260, backlog row 1: the Text field's plate, a ghost S beside the name.
+ * kit.js writes the name of the file, or how many there are. No limit on type or size is printed: node 0.10 holds both as unknown. */
+.file { position: relative; display: flex; align-items: center; gap: var(--space-2); box-sizing: border-box; min-width: 0; min-height: var(--size-tap); padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3); border-radius: var(--radius-button); background: var(--bg-tile); box-shadow: var(--line-edge); transition: box-shadow var(--dur-fast) var(--ease-standard); }
+.file__in { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.file__in::file-selector-button { cursor: pointer; }
+.file__name { flex: 1 1 auto; min-width: 0; overflow: hidden; color: var(--text-body); font-size: var(--size-label); line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+.file.has-file > .file__name { color: var(--text-hi); }
+.file > .button { flex: none; }
+
+/* STATES, the Text field's: the ring inside the field for the keyboard, the refusal after it so it stays while focused (D-58). Under the pointer the
+   Button's face takes its own hover, since the input over it takes the pointer. */
+@media (hover: hover) { .file:hover > .button { background-color: var(--button-ghost-bg-hover); background-position: 0 0; } }
+.file:has(> .file__in:focus-visible) { box-shadow: inset 0 0 0 var(--size-edge) var(--line-lit); }
+.file:has(> .file__in[aria-invalid="true"]) { box-shadow: inset 0 0 0 var(--size-edge) var(--line-error); }

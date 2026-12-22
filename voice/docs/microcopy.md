@@ -482,7 +482,7 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 0.10-37 | main | When something goes wrong | button | `_nav.js FAQ` | support-answered, support-deadline, support-nodispute, support-notfound, support-refused, support-submitted, support-upheld, support-waiting, support |  | kept |
 | 0.10-38 | main | A restriction, a refused check, and a proof of ours that did not match | text | `_nav.js FAQ` | support-answered, support-deadline, support-nodispute, support-notfound, support-refused, support-submitted, support-upheld, support-waiting, support |  | kept |
 | 0.10-39 | main | How do I appeal a decision? | disclosure | `_nav.js FAQ` | support-answered, support-deadline, support-nodispute, support-notfound, support-refused, support-submitted, support-upheld, support-waiting, support | N4 | kept |
-| 0.10-40 | main | Choose "Appeal a decision we took" in the form below. We answer within {n} hours. Appeal | text | `_nav.js FAQ` | support-answered, support-deadline, support-nodispute, support-notfound, support-refused, support-submitted, support-upheld, support-waiting, support | N4 | kept |
+| 0.10-40 | main | Choose "Appeal a decision we took" in the form below. We answer within {n} hours. Appeal | text | `_nav.js FAQ` | support-answered, support-deadline, support-nodispute, support-notfound, support-refused, support-submitted, support-upheld, support-waiting, support | N4 | Choose "Appeal a decision we took" under Write to us. We answer within {n} hours. Appeal (`D-319`: on a wide screen the form stands beside the question, not below it) |
 | 0.10-41 | main | Appeal | link | page, `_nav.js FAQ/mountSupportSubject` | support-answered, support-deadline, support-nodispute, support-notfound, support-refused, support-submitted, support-upheld, support-waiting, support | N4 | kept |
 | 0.10-42 | main | Appeal a decision | text | page | support-appeal | N4 | kept |
 | 0.10-43 | main | The decision and its ground are filled in for you. | text | page | support-appeal |  | The decision and its reason are filled in for you. (Principle 1, plain words: reason, not the IA's ground) |
@@ -549,6 +549,11 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 0.10-104 | main | Ask a question or appeal a decision. We answer within {n} hours. | text | page | support | N4 | kept |
 | 0.10-105 | main | Your tickets | heading | page | support |  | kept |
 | 0.10-106 | main | None yet. A message you send here gets a ticket, and its answer and its deadline stay on it. | text | page | support |  | No tickets yet. Write to us above and the ticket is listed here, with its answer and its deadline. (Empty state: why it is empty, then what to do next, in the form of 'No rounds yet. Open a case and it is listed here.') |
+| 0.10-107 | main | Choose a file | button | page | support-appeal |  | new, `D-319`: the grey left it to the browser |
+| 0.10-108 | main | No file chosen | text | page, `design/system/js/kit.js` | support-appeal |  | new, `D-319` |
+| 0.10-109 | main | {n} files chosen | text | `design/system/js/kit.js` | support-appeal |  | new, `D-319` |
+| 0.10-110 | main | Nothing was sent: this field is empty. | error | `design/system/js/support.js` | support, support-appeal, support-waiting |  | new, `D-319`: the grey said "write what it is about first", the name of another field on the same form |
+| 0.10-111 | main | Nothing was sent: the answer needs an email address it can reach. | error | `design/system/js/support.js` | support, support-appeal |  | new row, `D-319`: the grey's own words, missing from this file |
 
 ### `1.0` Home
 

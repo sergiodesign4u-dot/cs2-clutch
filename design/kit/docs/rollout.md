@@ -185,6 +185,15 @@ Three builders: the rounds and the items of History (7 pages), its ledgers (9), 
 
 **Cookie consent has no builder.** Its eight pages are Home with one word on the body, `data-cookie`, and `kit.js` draws the rest: the parent makes them. **Geo gate** is the case screen with its layer open: the parent makes the five pages, and puts the check before Sign in on `case.html`, `case-degraded.html` and `case-nocounter.html`, as the grey does. **System pages** go to one builder; `system-500-noshell.html` has no Rail, Header or Bottom bar, and keeps the Footer as the grey does.
 
+### Values for batch 4
+
+| Screen | Node | Pages | Seen by |
+|---|---|---|---|
+| Legal and policy | 0.9, `ia/docs/pages/legal.md` | `legal.html`, `legal-refund.html`, `legal-changed.html`, `legal-superseded.html`, `legal-unpublished.html`; `legal-guest.html` | signed in; the last one a guest |
+| Support and contact | 0.10, `ia/docs/pages/support.md` | `support.html`, `support-appeal.html`, `support-submitted.html`, `support-waiting.html`, `support-answered.html`, `support-deadline.html`, `support-refused.html`, `support-upheld.html`, `support-nodispute.html`; `support-notfound.html` | signed in; the last one a guest |
+
+**What was drawn for these screens** (`D-319`): `design/system/screens/legal.css` and `support.css`, the component File picker, the Field's roomy label. All live on `design/kit/batch-4.html`; a builder copies the markup from there. **Scripts:** `legal.js` reads `data-legal`, which the parent puts on `<main>`; `support.js` reads `data-support` on `.sup`, or on the appeal's `.sup-form`. `support-submitted.html` loads `fair.js` before `support.js`: the round of a reported proof comes from there.
+
 ### Where this contract departs from the course's text, and why
 
 - **The parent makes the shell, not the builder.** The shell stands on 52 pages and already differs between them in small ways; a builder who copies it adds one more version.
@@ -224,6 +233,10 @@ What the system gained during the rollout, and why the inventory of stage 07 did
 | 20 | A figure that cannot be read, in the Header and in the Footer | the failure pages | a form of each | the Figure had the form, the two places that shrink it did not |
 | 21 | The failure card, `.sys` | System pages | one screen | in the inventory as a one-off |
 | 22 | The shell without its carriers, `.shell--bare` | `system-500-noshell.html` | one modifier in `layout.css` | every other page has the shell whole |
+| 23 | File picker | backlog 1 and 2, the appeal | molecule | in the inventory with no form: no coloured screen asked for it |
+| 24 | The roomy label of a stacked Field | backlog 3, Support | a size | the same |
+| 25 | Legal's and Support's own blocks, `legal.css` and `support.css` | backlog 4 and both nodes | one screen each | in the inventory as one-offs |
+| 26 | A notice's act may take two lines on a phone | the refused appeal | one rule of the Status notice | every act before it was short |
 
 ## Questions of the builders
 

@@ -128,10 +128,10 @@ On one screen only: one IA node, with the state nodes drawn on its own pages (3.
 | System page block | 0.3 | `wf-sys` | drawn before batch 3: `.sys`, `screens/system.css`, `D-317` |
 | Toast | 0.3 | `wf-copied` | the Copyable value's own line says Copied; no toast is drawn, `D-317` |
 | Cookie consent | 0.4 | `wf-ck` | a component since `D-317`: the Footer opens it on every page |
-| Legal document | 0.9 | `wf-doc` | table of contents, clauses, version history |
-| Support form | 0.10 | `wf-form` | its fields are kit Fields |
-| Support topics | 0.10 | `wf-faq` | its questions are kit Disclosures |
-| Ticket card | 0.10 | `wf-tick` |   |
+| Legal document | 0.9 | `wf-doc` | drawn before batch 4: `.doc-head`, `.doc-short`, `.doc`, `.doc-toc`, `.doc-clause`, `.doc-ver`, `.doc-who`, `screens/legal.css`, `D-319` |
+| Support form | 0.10 | `wf-form` | drawn before batch 4: `.sup-form`, `.sup-said`, `screens/support.css`, `D-319`; its fields are kit Fields |
+| Support topics | 0.10 | `wf-faq` | drawn before batch 4: `.sup-faq`, Disclosures in a Disclosure, `D-319` |
+| Ticket card | 0.10 | `wf-tick` | drawn before batch 4: `.ticket`, `D-319` |
 | Filter drawer | 3.1 | `wf-drawer` | the Dialog at the right edge, the whole window on a phone, with steppers, risk marks, a range; `.filter-drawer`, kit.css 4.4, D-246; the range and selects are in the kit |
 | Number stepper | 3.1 | `wf-stepper` | inside the filter drawer only; `.stepper`, kit.css 4.4, D-246 |
 | Risk pips | 3.1 | `wf-pips` | inside the filter drawer only; the tile's four bolts, `.risk-marks`, kit.css 4.4, D-246 |
@@ -494,6 +494,8 @@ Written on 26 November 2026 after the founder accepted the three levels one gate
 
 **Totals.** 67 components became **71: 23 atoms, 23 molecules, 25 organisms.** One left: the native Select, merged into the Popover menu as its select form. Five entered: four one-offs that stand on a second screen (Money strip, Payment record, How this case works, Proof fields, by `D-259`) and the Account menu, split from the Popover menu by its head. **One level moved on the recount:** the Field rises from 2 to 3, because the control it holds for a choice is now the Popover menu, a molecule, where it was the Select, an atom; the review pages of the molecules and the organisms counted it at 2 and said 24 and 24. It holds no organism, so it loads first among the organisms, and the five organisms that hold it come after it. The script that writes this table recomputes every level from the Contains column and fails on a mismatch.
 
+**Since `D-319`, 22 December 2026: 75, 27 atoms, 24 molecules, 24 organisms, all 75 built.** The File picker is drawn and holds a Button, so it is a molecule; backlog rows 1 to 4 are closed.
+
 **Since `D-317`, 22 December 2026: 75, 28 atoms, 23 molecules, 24 organisms.** Cookie consent leaves the one-offs, backlog row 31; 74 are built, the File picker waits for 0.10.
 
 **Since `D-313`, 22 December 2026: 74, 28 atoms, 23 molecules, 23 organisms.** The Acts row and the Figure group enter before batch 1 of stage 12, backlog rows 14 and 15; 73 are built, the File picker waits for 0.10.
@@ -515,7 +517,7 @@ Written on 26 November 2026 after the founder accepted the three levels one gate
 | Disclosure | `.disclosure` | 1 | One form: the question row that opens its answer. | 9: Deposit, Home, Provably fair | 133 | nothing from the kit | kept |
 | Favourite toggle | `.fav` | 1 | Emphasis: bare with its count (a tile's corner), on a tile (the case head). | 19: Case, Catalogue, Deposit, Home, Sign in | 21 | nothing from the kit | kept |
 | Figure | `.fig` | 1 | Tone: plain, money, soft, up, down, missing. Size: seven by container, named at step 4 (`D-262`, Q4) by the type step each reads: `--xs` 13, none 14, `--m` 18, `--title` 20, `--l` 22 (the Figure's own value, off the scale), `--head` 26, `--win` 30. As a link: the whole figure (also the grey's large text link on withdraw). | 51: Case, Catalogue, Deposit, Home, My items, Provably fair, Responsible play, Sign in | 133 | nothing from the kit | kept; `--end` moved to its container |
-| File picker | none yet | 1 | No form in colour: to the backlog with its anatomy, a read-only Text field and a ghost S Choose a file. | none | 1 | nothing from the kit | kept, backlog |
+| File picker | `.file` | 2 since `D-319` | One form: the name in a field, a ghost S Choose a file at its end. | none until batch 4 | 1 | Button | drawn, `D-319` |
 | Icon | `.icon` | 1 | One form: a glyph by name at its text's size and colour; a story form played under the pointer. | 51: Case, Catalogue, Deposit, Home, My items, Provably fair, Responsible play, Sign in | 133 | nothing from the kit | kept |
 | Key-value line | `.kv` | 1 | Emphasis: fact (`--fact`, bold white, new), record (plain grey). Content: line, total, rule, money total. Size: S, M (the payment record). | 24: Case, Deposit, My items, Provably fair, Responsible play, Sign in | 39 | nothing from the kit | kept; `--fact` and M new |
 | Logo | `.logo` | 1 | Size: S (rail), L (footer). | 51: Case, Catalogue, Deposit, Home, My items, Provably fair, Responsible play, Sign in | 133 | nothing from the kit | kept |
@@ -757,6 +759,7 @@ One row per component as each is built, in the order of its round: its level, it
 | Payment panel | 3 | 3b, the organisms that hold one | `design/system/components/payment-panel.css` | `design/kit/payment-panel.html` | the provider tile: hover, focus-visible, chosen (:checked, the person's press); the step is pay.js's [hidden] on the panes | Deposit: the ways to pay, card, crypto, crypto with no wallet, gift cards, skins, declined, a raise pending, and the Add funds dialog every signed-in screen holds hidden: 9 coloured pages | response |
 | Dialog | 3 | 3b, the organisms that hold one | `design/system/components/dialog.css` | `design/kit/dialog.html` | open and closed: [hidden] on .dialog__layer, set by kit.js (shown open in a stand frame); no hover, focus or press of its own (the close and the acts are the Button's) | Sign in (the page form and the dialog), Deposit (Add funds), My items (Cash out), Responsible play (a confirm), the catalogue (the filters); the sign in and Add funds layers wait hidden on every screen | connection |
 | Cookie consent | 3 | stage 12, before batch 3 (`D-317`) | `design/system/components/cookie-consent.css` | `design/kit/cookie-consent.html` | asked, the purposes, answered: set by kit.js; its controls keep their own | every screen, from the footer | none: its controls' own states |
+| File picker | 2 | stage 12, before batch 4 (`D-319`) | `design/system/components/file-picker.css` | `design/kit/file-picker.html` | empty, one file, several, focus-visible, refused | Support, the appeal | hover (the Button's), focus-visible, refused |
 
 ## Stage 09 step 2: the patterns
 

@@ -1,0 +1,60 @@
+/* design/system/screens/legal.css, stage 12, before batch 4 (D-319): Legal and policy's own blocks (node 0.9). The document's head with its version and
+ * dates (.doc-head), the short version (.doc-short), the contents beside the text (.doc, .doc-toc), the clauses (.doc-clause), the version history
+ * (.doc-ver) and who we are (.doc-who). One template for all the documents.
+ * Not components: each stands on one IA node (D-259). Holds: Breadcrumb, Section head, Status notice, Disclosure, Badge, Button, Acts row, Note line,
+ * Prose. Colours only through roles; geometry and type from the primitives. No motion of its own (motion.md, 0.9).
+ * The document itself is never folded; only its contents and its history are, and both start shut under 900 (legal.js). */
+.doc-head { display: grid; gap: var(--space-4); min-width: 0; box-sizing: border-box; padding: var(--space-5) var(--space-6) var(--space-6); border-radius: var(--radius-m); background: var(--bg-card-deep); box-shadow: var(--line-edge), var(--depth-card); } /* no colour of a mode or of Steam: a document sells nothing and plays nothing */
+.doc-head__h { margin: 0; color: var(--text-hi); font-size: var(--size-page-title); font-weight: 900; letter-spacing: var(--tracking-score); line-height: 1.05; overflow-wrap: anywhere; text-transform: uppercase; } /* the screen title, as every head of the kit (D-187) */
+.doc-head__id { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); margin: 0; }
+.doc-head__id > div { display: grid; gap: var(--space-1); }
+.doc-head__id dt { color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.2; text-transform: uppercase; }
+.doc-head__id dd { margin: 0; color: var(--text-hi); font-size: var(--size-text); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.2; }
+
+/* the short version: before the text at every width, and it says which of the two governs */
+.doc-short { display: grid; gap: var(--space-3); min-width: 0; box-sizing: border-box; padding: var(--space-5); border-radius: var(--radius-m); background: var(--bg-row); box-shadow: var(--line-edge); color: var(--text-body); font-size: var(--size-text); line-height: 1.55; }
+.doc-short > .sec-head { margin-bottom: var(--space-1); }
+.doc-short > p { max-width: var(--size-measure); margin: 0; }
+.doc-short > ul { display: grid; gap: var(--space-2); max-width: var(--size-measure); margin: 0; padding: 0; color: var(--text-hi); list-style: none; }
+.doc-short > ul > li { position: relative; padding-left: var(--space-5); }
+.doc-short > ul > li::before { content: ''; position: absolute; left: var(--space-1); top: .55em; width: var(--space-2); height: var(--space-2); border-radius: var(--space-hair); background: var(--bg-lit); rotate: 45deg; }
+.doc-short strong { color: var(--text-hi); }
+
+/* the contents and the text */
+.doc { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-5); min-width: 0; }
+.doc-toc h2, .doc-hist h2 { margin: 0; font: inherit; }
+.doc-toc__l { display: grid; margin: calc(-1 * var(--space-2)) 0; padding: 0; list-style: none; }
+.doc-toc__a { display: flex; align-items: center; box-sizing: border-box; min-height: var(--size-tap); padding: var(--space-2) var(--space-1); color: var(--text-body); font-size: var(--size-label); line-height: 1.35; text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }
+.doc-toc__a[aria-current] { color: var(--text-hi); font-weight: 700; }
+.doc-toc__a:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: calc(-1 * var(--size-edge)); border-radius: var(--radius-xs); }
+@media (hover: hover) { .doc-toc__a:hover { color: var(--text-link); } }
+.doc-text { display: grid; gap: var(--space-6); min-width: 0; }
+.doc-clause { max-width: var(--size-measure); color: var(--text-lead); font-size: var(--size-text); line-height: 1.65; scroll-margin-top: calc(var(--shell-sticky-top, 0px) + var(--space-5)); }
+.doc-clause h2 { margin: 0 0 var(--space-3); color: var(--text-hi); font-size: var(--size-title); font-weight: 900; line-height: 1.25; }
+.doc-clause p { margin: 0; }
+.doc-clause p + p { margin-top: var(--space-3); }
+@container page (width >= 51.875rem) {
+  .doc { grid-template-columns: calc(6 * var(--size-tap)) minmax(0, 1fr); gap: var(--space-7); }
+  .doc-toc { position: sticky; top: calc(var(--shell-sticky-top, 0px) + var(--space-4)); }
+}
+
+/* the version history: the newest first, each with what changed in words */
+.doc-ver { display: grid; margin: calc(-1 * var(--space-2)) 0; padding: 0; list-style: none; }
+.doc-ver > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2) var(--space-4); padding: var(--space-4) 0; }
+.doc-ver > li + li { border-top: var(--size-hairline) solid var(--line-soft); }
+.doc-ver__id { display: flex; align-items: center; gap: var(--space-2); color: var(--text-hi); font-size: var(--size-title); font-weight: 900; line-height: 1.2; }
+.doc-ver__t { display: grid; gap: var(--space-1); min-width: 0; color: var(--text-body); font-size: var(--size-label); line-height: 1.5; }
+.doc-ver__t > b { color: var(--text-hi); font-size: var(--size-text); font-weight: 700; line-height: 1.4; }
+.doc-ver__t strong { color: var(--text-hi); }
+.doc-ver__a { justify-self: start; }
+@container page (width >= 45rem) {
+  .doc-ver > li { grid-template-columns: calc(3 * var(--size-tap)) minmax(0, 1fr) auto; align-items: center; }
+  .doc-ver__id { align-self: start; }
+}
+
+/* who we are: text, never a picture (node 0.9, section 2) */
+.doc-who { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-4) var(--space-5); margin: 0; padding: var(--space-5); border-radius: var(--radius-m); background: var(--bg-row); box-shadow: var(--line-edge); }
+.doc-who > div { display: grid; gap: var(--space-1); min-width: 0; }
+.doc-who dt { color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.2; text-transform: uppercase; }
+.doc-who dd { margin: 0; color: var(--text-hi); font-size: var(--size-text); line-height: 1.4; overflow-wrap: anywhere; }
+@container page (width < 35.5rem) { .doc-head { padding: var(--space-4) var(--space-4) var(--space-5); } .doc-short, .doc-who { padding: var(--space-4); } }
