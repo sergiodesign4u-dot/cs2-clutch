@@ -9145,3 +9145,27 @@ The atoms keep their places for their own reason: a component measures its neare
 **Backlog.** Rows 6 with 11, 12, 13, 19, 20, 21, 22, 26 and 29 are drawn and close when the screens wear them.
 
 **Next.** The founder's look, then Send to Steam and Deposit move onto these blocks.
+
+## D-323. Stage 12: Send to Steam and Deposit move onto the money blocks (2026-12-22)
+
+**By.** The founder's "yes" (translated) to the look of the blocks of `D-322`, to publishing them and to moving the two screens onto them.
+
+**Send to Steam, before the press.** Two columns: the items at the left, the sum and Send at the right and in view. `withdraw.html` was 3 332px tall at 1440 and 5 198px at 360 as a whole page; its content is now about 750 and 1 430px.
+
+**After the press.** The clock, the outage, the expired offer and the pause took the same two columns; the item that cannot go yet and the restriction that stays keep one, nothing was settled there. The move came because the loose single column that sent Support back in `D-321` was here too. The clock, the record and the published times stand on plates; what was settled stands at the right.
+
+**Words that went, and why.** The settled table and the line "Based on the market price, N coins were added" said one thing twice more: the panel says it once, "Added to your balance" over the figure. "Which copy" and the step numbers went with the table they named.
+
+**The clock reads what was sent.** The items, their copies, the difference and the header's two figures come from the press; a second send shows what the first had added and only the rest moves. Backlog row 17.
+
+**The Steam listing is back.** The badge "-11% vs Steam" lost the figure it is counted from when the card was drawn (`D-322`); the open shelf names it again.
+
+**A payment is sent and lands.** Pay turns busy, says which provider has the money, and goes on after two seconds. On the crediting page a card's payment lands after five: the notice says how much, the balance before and now, and the header's balance rises with it. `?landed` opens that state at once. Skins, coins and gift cards stay crediting: they wait on someone else for longer than a visit. The times are samples (`D-124`).
+
+**One line, not two.** The dock drew two lines over "Total charged"; it draws one.
+
+**Closed.** Backlog rows 6 with 11, 12, 13, 17, 19, 20, 21, 22, 26 and 29. `design/system/js/withdraw.js` is deleted: `copy-picker.js` took its place and nothing loads it.
+
+**Audit.** Codex, read only: four found. Fixed: the outage sentence lost from the clock, this record's wording on the columns, two stale paths in the backlog. Withdrawn on verification: the header after a second send, 73.70; the 74.20 it starts from already holds the 3.00 added on 18 August.
+
+**Next.** The founder's look, then step 5, the consolidation over the whole product.

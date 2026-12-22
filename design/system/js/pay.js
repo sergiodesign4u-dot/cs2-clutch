@@ -86,6 +86,16 @@
       if (!label) go.textContent = 'Pay $' + money(a);
       presets.forEach(function (o) { o.setAttribute('aria-pressed', String(amt.value !== '' && parseFloat(o.textContent.replace(/[^0-9.]/g, '')) === a)); });
     }
+    /* between Pay and the provider's answer, moment 42 (D-322, D-323): the act is busy, nothing in the pane changes, the line says who has the money */
+    var words = go.textContent, dock = go.closest('.dock'), note = null, locked = [];
+    function send(v) {
+      var p = pane.querySelector('.pay-panel__prov input:checked'), who = p ? p.closest('.pay-panel__prov').querySelector('.pay-panel__prov-n').textContent : 'The provider';
+      unsay(act); words = go.textContent; go.textContent = 'Sending $' + money(v); go.setAttribute('aria-busy', 'true'); if (dock) dock.classList.add('is-sending');
+      locked = [].filter.call(pane.querySelectorAll('input, button'), function (x) { return !x.disabled; }); locked.forEach(function (x) { x.disabled = true; });
+      note = d.createElement('p'); note.className = 'note'; note.setAttribute('role', 'status'); note.textContent = who + ' has your payment. Keep this page open, it takes a few seconds.'; go.after(note); if (window.KitAppear) KitAppear(note);
+      setTimeout(function () { location.href = go.href; }, 2000);
+    }
+    window.addEventListener('pageshow', function (e) { if (!e.persisted || !note) return; note.remove(); note = null; go.removeAttribute('aria-busy'); go.textContent = words; if (dock) dock.classList.remove('is-sending'); locked.forEach(function (x) { x.disabled = false; }); });
     amt.addEventListener('input', function () { var c = clean(amt.value); if (c !== amt.value) amt.value = c; unsay(act); paint(); });
     presets.forEach(function (o) { o.addEventListener('click', function () { amt.value = money(parseFloat(o.textContent.replace(/[^0-9.]/g, ''))); unsay(act); paint(); amt.focus(); }); });
     if (box) box.addEventListener('change', function () { if (box.checked) { terms.classList.remove('is-missing'); unsay(act); } });
@@ -96,7 +106,8 @@
               : ceil !== null && v > ceil ? 'Nothing went through: your deposit limit leaves $' + money(ceil) + ' this period.'
               : mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim()) ? 'Nothing went through: the receipt needs an email address it can reach.' : '';
       var needTerms = box && !box.checked;
-      if (!why && !needTerms) { go.setAttribute('href', 'deposit-crediting.html?a=' + money(v) + '&m=' + encodeURIComponent(method(pane))); return; }
+      if (go.getAttribute('aria-busy')) { e.preventDefault(); return; }
+      if (!why && !needTerms) { go.setAttribute('href', 'deposit-crediting.html?a=' + money(v) + '&m=' + encodeURIComponent(method(pane))); if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); send(v); return; }
       e.preventDefault();
       if (!needTerms) { say(act, why, true, true); amt.focus(); return; }
       say(act, 'Nothing went through: the Terms of use and the Refund and payments policy have not been accepted yet.', true, true);
@@ -257,5 +268,17 @@
     else if (cm === 'Gift Cards') { missing('What the card carries, read on redeeming'); if (who) who.textContent = 'waiting on the reseller to confirm the code'; }
     var nt = d.querySelector('.payment-record > .note'); /* .record is .payment-record since rename map row 4 (D-269), written into the markup at step 8 (D-274) */
     if (nt && (cm === 'CS2 skins' || isCoin)) nt.innerHTML = nt.innerHTML.replace('Not there after 2 minutes?', 'Not there when the ' + (isCoin ? 'network' : 'trade') + ' has finished?');
+    /* it lands, moment 28 (D-323): a card's payment that was just sent, or ?landed to see it at once. The skins, a coin and a gift card wait on someone
+       else for longer than a visit, so they stay crediting. The figures are samples (D-124). */
+    var paid = parseFloat(a), seen = /[?&]landed\b/.test(location.search); if (seen && isNaN(paid)) paid = 40;
+    if (!isNaN(paid) && !isCoin && cm !== 'CS2 skins' && cm !== 'Gift Cards') setTimeout(function () {
+      var bonus = Math.min(paid * .05, 100), sum = paid + bonus, was = 74.20, n = d.querySelector('.notice'), b = n.querySelector('.notice__body'), rec = d.querySelector('.payment-record__acts');
+      var line = function (k, v, more) { return '<div class="kv kv--m' + more + '"><span class="kv__k">' + k + '</span><span class="kv__v">' + v + ' coins</span></div>'; };
+      n.classList.remove('notice--progress'); n.classList.add('notice--landed'); n.querySelector('.notice__mark').innerHTML = '<span class="icon icon--coin"></span>';
+      b.innerHTML = '<h2 class="notice__h" id="h2-crediting">' + money(sum) + ' coins are on your balance</h2><p class="notice__p">' + money(paid) + ' from your payment and a ' + money(bonus) + ' bonus.</p><div class="settle__lines">' + line('Balance before', money(was), '') + line('Balance now', money(was + sum), ' kv--total kv--money') + '</div><ol class="steps"><li class="steps__i is-done"><span class="steps__n">Credited</span><span class="steps__t">in 2 min</span><span class="steps__who">21 Aug 2026, 09:32</span></li></ol><div class="notice__acts"><a class="button button--primary button--m" href="catalogue-account.html">Cases</a><a class="button button--ghost button--m" href="withdraw.html">Send to Steam</a></div>';
+      if (rec) rec.hidden = true; if (nt) nt.hidden = true;
+      var bal = d.querySelector('[data-money="balance"]'); if (bal) { bal.lastChild.textContent = money(was + sum); var l = bal.closest('[aria-label]'); if (l) l.setAttribute('aria-label', 'Balance, ' + money(was + sum) + ' coins'); if (window.KitAppear) KitAppear(bal, 'soft'); }
+      if (window.KitAppear) KitAppear(b);
+    }, seen ? 0 : 5000);
   }
 })();

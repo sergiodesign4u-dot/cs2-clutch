@@ -1,5 +1,5 @@
-/* design/system/js/copy-picker.js, stage 12, D-322: Send to Steam on its own blocks: the Copy picker, the Settlement and its bar. It takes the place of
-   withdraw.js when the screens move onto these blocks; until then the screens of node 5.3 still run withdraw.js.
+/* design/system/js/copy-picker.js, stage 12, D-322: Send to Steam on its own blocks: the Copy picker, the Settlement and its bar. It took the
+   place of withdraw.js when the screens of node 5.3 moved onto these blocks (D-323).
    - Each item starts shut on its cheapest copy. Change opens the shelf, Done shuts it. Choosing a copy moves the item's three figures and the
      Settlement at once. The two float ranges and the stickers choice narrow the shelf; a chosen copy that is filtered out gives way to the cheapest
      still shown, never to nothing.
@@ -74,7 +74,7 @@
       go.setAttribute('aria-expanded', 'false'); go.setAttribute('aria-controls', shelf.id); go.setAttribute('aria-label', 'Change the copy of ' + r.name);
       go.addEventListener('click', function () { var o = shelf.hidden; shelf.hidden = !o; go.setAttribute('aria-expanded', String(o)); go.textContent = o ? 'Done' : 'Change';
         go.setAttribute('aria-label', o ? 'Done choosing the copy of ' + r.name : 'Change the copy of ' + r.name); if (o && window.KitAppear) KitAppear(shelf); });
-      add(shelf, add(el('p', 'picker__top'), el('b', null, 'Copies on sale'), el('span', null, s.total + ' on sale, cheapest first')));
+      add(shelf, add(el('p', 'picker__top'), el('b', null, 'Copies on sale'), el('span', null, s.total + ' on sale, cheapest first'), el('span', null, 'The Steam listing ' + fmt(r.steam) + ' coins')));
       var f = el('div', 'picker__filters'), rg = ['Float from', 'Float to'].map(function (t, i) {
         var l = el('label', 'field field--range'), x = el('input', 'range range--tap'), n = el('span', 'field__n'); x.type = 'range'; x.min = 0; x.max = 1; x.step = .01; x.value = i;
         add(f, add(l, el('span', 'field__l', t), n, x)); x.addEventListener('input', narrow); return { x: x, n: n }; });
@@ -131,8 +131,32 @@
     all('go').concat(all('go-short')).forEach(function (b) { b.addEventListener('click', function () {
       if (!paint()) { all('refuse').forEach(function (n) { n.hidden = false; n.textContent = 'Nothing is going out: every item was removed or has no copy on sale. Change what is selected.'; if (window.KitAppear) KitAppear(n); }); return; }
       if (root.hasAttribute('data-wd-fixed')) return; /* on the stand the act goes nowhere */
-      location.href = 'withdraw-clock.html?items=' + rows.filter(function (r) { return !r.removed && r.pick >= 0; }).map(function (r) { return r.key; }).join(',');
+      strike(rows.filter(function (r) { return !r.removed && r.pick >= 0; }).map(function (r) { var o = r.offers[r.pick]; return { k: r.key, p: o.p, f: o.f }; }));
     }); });
   }
+  /* what the press settled travels to the clock in this tab's own store, the grey's mountClockStruck (D-155): which copies, at what price, and on a
+     second send what the first one had already added. With no store the clock shows its own sample. */
+  var KEY = 'wd-struck';
+  function strike(items, prior, hist) { try { sessionStorage.setItem(KEY, JSON.stringify({ items: items, prior: prior || 0, hist: hist || '' })); } catch (e) {} location.href = 'withdraw-clock.html'; }
+  var again = document.querySelector('[data-wd-again]');
+  if (again) again.addEventListener('click', function (e) { e.preventDefault(); var h = document.querySelector('[data-wd-record]'), k = again.getAttribute('data-wd-again'), o = SHELF[k].offers[0]; strike([{ k: k, p: o[0], f: o[1] }], +again.getAttribute('data-wd-prior'), h ? h.innerHTML : ''); });
+
+  function clock(host) {
+    var st = null; try { st = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
+    if (!st || !st.items || !st.items.length || !st.items.every(function (i) { return SHELF[i.k]; })) return;
+    var tpl = host.querySelector('.withdraw-item'), ours = 0, cost = 0, put = function (a, t) { document.querySelector('[data-struck-' + a + ']').textContent = t; };
+    st.items.forEach(function (i) {
+      var s = SHELF[i.k], c = tpl.cloneNode(true), q = function (x) { return c.querySelector(x); }; ours += s.ours; cost += i.p;
+      c.style.setProperty('--item-tier', 'var(--bg-rarity-' + s.tier + ')'); q('img').src = base + 'concept/assets/skins/' + s.img + '.png';
+      q('.withdraw-item__w').textContent = s.w; q('.withdraw-item__s').textContent = s.s; q('.withdraw-item__wear').textContent = s.wear;
+      q('.fig__v').lastChild.textContent = fmt(s.ours); q('[data-struck-float]').textContent = i.f.toFixed(7); host.insertBefore(c, tpl); });
+    tpl.remove();
+    var d = Math.round((ours - cost - st.prior) * 100) / 100;
+    put('ours', fmt(ours)); put('cost', fmt(cost)); put('sum', fmt(Math.abs(d))); put('way', d >= 0 ? 'Added to your balance' : 'Taken from your balance');
+    if (st.prior) { var p = document.querySelector('[data-struck-prior]'); p.hidden = false; p.querySelector('.kv__v').textContent = fmt(st.prior) + ' coins'; }
+    if (st.hist) { var h = document.querySelector('[data-struck-hist]'); h.hidden = false; h.querySelector('ol').innerHTML = st.hist + '<li class="steps__i is-done"><span class="steps__n">Trade offer sent again</span><span class="steps__t">0:00 &middot; 21 Aug 09:31</span><span class="steps__who">waiting on you</span></li>'; }
+    [['balance', 74.20 + d], ['held', 140.95 - ours]].forEach(function (m) { var n = document.querySelector('[data-money="' + m[0] + '"]'); if (!n) return; var v = fmt(m[1]), a = n.closest('[aria-label]'); n.lastChild.textContent = v; if (a) a.setAttribute('aria-label', a.getAttribute('aria-label').replace(/[\d.]+(?= coins)/, v)); });
+  }
   [].forEach.call(document.querySelectorAll('[data-wd-root]'), mount);
+  [].forEach.call(document.querySelectorAll('[data-wd-clock]'), clock);
 })();

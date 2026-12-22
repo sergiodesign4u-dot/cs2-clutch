@@ -1,8 +1,16 @@
-/* design/system/screens/withdraw.css, stage 12 (D-322): Send to Steam's own block (node 5.3), the two columns .wd: the items on their way at the left, the
- * Settlement at the right, held in view while the items scroll. One column under 60rem, where the Settlement's bar holds the act instead. */
+/* design/system/screens/withdraw.css, stage 12 (D-322): Send to Steam's own blocks (nodes 5.3 to 5.8), the two columns .wd: the items on their way at the left, the
+ * Settlement at the right, held in view while the items scroll. One column under 60rem, where the Settlement's bar holds the act instead.
+ * .wd__card is the plate of what is not an item: the clock, the record, the published times. */
 .wd { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-5); min-width: 0; }
 .wd__items { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-width: 0; }
 @container page (width >= 60rem) {
   .wd { grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--space-6); } /* the Deposit dock's 320px */
   .wd > .settle { position: sticky; top: calc(var(--shell-sticky-top, 0px) + var(--space-4)); }
 }
+.wd__card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-width: 0; padding: var(--space-4); border-radius: var(--radius-m); background: var(--bg-row); box-shadow: var(--line-edge); }
+.wd__card[hidden], .settle__lines > .kv[hidden] { display: none; }
+:is(.wd__card, .wd__items) > .sec-head { margin-bottom: 0; } /* the grid's gap is the space under a head */
+.wd__card > .figs { padding-top: var(--space-4); border-top: var(--size-hairline) solid var(--line-soft); }
+.wd__card > .figs:first-child { padding-top: 0; border-top: 0; }
+@container page (width >= 35.5rem) { .wd__card { padding: var(--space-5); } }
+@container page (width < 35.5rem) { .wd__card .steps__t { grid-column: 2; grid-row: auto; justify-self: start; text-align: left; } } /* a stage's name keeps the line, its time stands under it */

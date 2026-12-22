@@ -7,10 +7,14 @@
  *   the money goes is said in words over the figure, never by a red minus: a cost is stated plainly and does not shout. */
 .settle { display: grid; gap: var(--space-4); min-width: 0; padding: var(--space-5); border-radius: var(--radius-m); background: var(--bg-plate); box-shadow: var(--line-plate-edge); }
 .settle__top { display: grid; justify-items: start; gap: var(--space-3); padding-bottom: var(--space-4); border-bottom: var(--size-hairline) solid var(--line-soft); }
+.settle__h { margin: 0; color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.3; text-transform: uppercase; } /* the block's name over the answer, on a screen */
 .settle__k { margin: 0; color: var(--text-hi); font-size: var(--size-text); font-weight: 700; line-height: 1.2; }
 .settle__lines { display: grid; gap: var(--space-3); }
+.settle__lines .kv__v { white-space: nowrap; }
 .settle__acts { display: grid; gap: var(--space-3); }
 .settle__acts > .button { width: 100%; }
+.settle > .note { margin: 0; }
+html:has(.settle-bar) { scroll-padding-bottom: calc(var(--size-bar) + var(--size-row) + var(--space-6)); } /* a control focused under the bar is scrolled clear of it, as My items' bar does (D-254) */
 .settle-bar { position: sticky; z-index: 20; bottom: calc(var(--shell-sticky-bottom, 0px) + var(--space-2)); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); box-sizing: border-box; min-width: 0; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); border-radius: var(--radius-m); background: var(--bg-plate), var(--bg-page); box-shadow: var(--line-plate-edge), var(--depth-card); }
 .settle-bar > .note { grid-column: 1 / -1; order: -1; } /* the refusal, where the press was */
 .settle-bar__sum { display: grid; gap: var(--space-1); min-width: 0; color: var(--text-body); font-size: var(--size-unit); line-height: 1.3; }

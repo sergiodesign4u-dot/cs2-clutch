@@ -95,7 +95,8 @@ const ACTS = [
   ['an empty message is refused', 'support.html?account', p => click(p, '[data-send]'), '.note--refuse'],
   ['the contents of a document open', 'legal.html', p => click(p, '.doc-toc:not([open]) > summary'), '.doc-toc[open] .doc-toc__a', 'narrow'],
   ['an empty check is refused', 'fair.html', p => click(p, 'form [type=submit]'), 'form .note--refuse'],
-  ['the shelf of copies opens', 'kit/batch-5.html', p => click(p, '.picker__copy .button:visible'), '.picker__shelf:not([hidden]) .copy-card']
+  ['the shelf of copies opens', 'kit/batch-5.html', p => click(p, '.picker__copy .button:visible'), '.picker__shelf:not([hidden]) .copy-card'],
+  ['a payment is sent', 'deposit-card.html', async p => { await p.locator('main .field--declare input').check(); await click(p, 'main .dock__act .button'); }, '.dock.is-sending .note']
 ];
 async function use() {
   let bad = 0;

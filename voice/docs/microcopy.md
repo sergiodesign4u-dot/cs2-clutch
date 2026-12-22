@@ -1178,6 +1178,12 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 5.3-118 | main | Send {n} items | button, the bar on a phone | `design/system/js/copy-picker.js` | withdraw |  | new, `D-322` |
 | 5.3-119 | main | Balance now | label | `design/kit/batch-5.html` | withdraw |  | new, `D-322` |
 | 5.3-120 | main | Balance after | label | `design/kit/batch-5.html` | withdraw |  | new, `D-322` |
+| 5.3-121 | main | Added to your balance | text | page | withdraw-clock, withdraw-offer-expired |  | new, `D-323` |
+| 5.3-122 | main | Added to your balance on 18 Aug | text | page | withdraw-clock, withdraw-offer-expired |  | new, `D-323` |
+| 5.3-123 | main | Added the first time | label | page | withdraw-clock, withdraw-offer-expired |  | new, `D-323` |
+| 5.3-124 | main | Float of the copy bought | label | page | withdraw-clock, withdraw-offer-expired |  | new, `D-323` |
+| 5.3-125 | main | Market skin price, today | label | page | withdraw-clock, withdraw-offer-expired |  | new, `D-323` |
+| 5.3-126 | main | Market skin price, 18 Aug | label | page | withdraw-clock, withdraw-offer-expired |  | new, `D-323` |
 
 ### `5.9` History
 

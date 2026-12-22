@@ -29,6 +29,7 @@
 .dock__bonus-v small { align-self: flex-end; margin-left: var(--space-hair); font-size: var(--size-label); font-weight: 700; }
 .dock__cap { margin: 0; color: var(--text-money); font-size: var(--size-chip); line-height: 1.4; }
 .dock__total { display: grid; gap: var(--space-3); }
+.dock__recv + .dock__total > .kv--total:first-child { padding-top: 0; border-top: 0; } /* the block's own line is over it already: one line, not two (D-323) */
 /* the terms row in the dock: the Field's declaration at the dock's width, its padding as the Field's */
 .dock__declare { padding: var(--space-2-5) var(--space-3); }
 .dock__act > .button { width: 100%; }

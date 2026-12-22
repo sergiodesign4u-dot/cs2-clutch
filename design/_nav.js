@@ -119,7 +119,7 @@ window.DESIGN_NAV = {
         { node: '5.2', label: 'Inventory empty',         file: 'account-empty.html',    grey: 'account-empty.html' }
       ] },
     { node: '5.3', name: 'Withdrawal', page: 'design/withdraw.html',
-      about: 'Send to Steam, the first screen built in colour from the system alone at stage 09 step 5 (D-285): every block a system class, its behaviour design/system/js/withdraw.js, nothing drawn on the screen; what the system lacked is in design/kit/docs/backlog.md.',
+      about: 'Send to Steam, the first screen built in colour from the system alone at stage 09 step 5 (D-285): every block a system class, nothing drawn on the screen. Since D-323 on the Copy picker and the Settlement: one card an item, the sum beside Send, the clock and its states in two columns; played by design/system/js/copy-picker.js.',
       labsOf: [],
       states: [
         { node: '5.3', label: 'Before the request',         file: 'withdraw.html',                    grey: 'withdraw.html' },
