@@ -56,6 +56,7 @@
 /* the two figures, the balance over the value of items held, each the link to its own place and never summed (D-28) */
 .header__figs { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-hair); }
 .header__fig { display: flex; margin-block: calc(-1 * var(--header-fig-hit)); padding-block: var(--header-fig-hit); color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+span.header__fig { padding-block: 0; margin-block: 0; } .header__fig > .fig--missing .fig__v, .header__fig.fig--missing .fig__v { font-size: var(--size-chip); } /* a figure that cannot be read, on a failure's page (node 0.3, D-317): the word in its place, not a link, no plus beside it */
 .header__fig .fig__v { text-decoration: underline transparent; text-underline-offset: var(--space-thin); transition: text-decoration-color var(--dur-fast) var(--ease-standard); }
 @media (hover: hover) { .header__fig:hover .fig__v { text-decoration-color: currentColor; } } /* the figure is a link, so it underlines as one under the pointer (D-305, S2) */
 .header__fig:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); border-radius: var(--radius-xs); }

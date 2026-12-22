@@ -1,0 +1,61 @@
+/* COOKIE CONSENT, level 3 (organism). The question about cookies and its answer: a card at the foot of the window over a page that stays free to read.
+ * Two forms. Ask: what it is about, Accept all and Reject all, and the quieter way to the purposes. Choose (--choose): one row per purpose, the
+ * record of the answer, and the same two decisions held at the foot while the rows scroll. Drawn by design/system/js/kit.js on every page: asked
+ * where the page's body says data-cookie, opened on Choose by Cookie settings in the Footer.
+ * Page: design/kit/cookie-consent.html. Stands on Cookie consent (node 0.4), and on every screen from its footer.
+ * Holds: Button, Checkbox in the Field's declaration row, Key-value line, Note line, Text link.
+ * The rules it may not break (node 0.4): Accept all and Reject all are one form, one size, one line; nothing is ticked before a press; it is a
+ *   region, never a modal: no scrim, no close, no held keyboard, Escape is not an answer; it never covers the Bottom bar.
+ * Colours only through roles; geometry, type and motion from the primitives. No token of its own colour.
+ * A component since D-317 (backlog row 31): it was a one-off of node 0.4, and the Footer opens it on every page. */
+.consent {
+  --consent-w: 1100px; /* asked: the words and the two decisions on one band; технічне рішення, D-317 */
+  --consent-w-choose: 720px; /* the purposes: a line of 14px stays within its measure; технічне рішення, D-317 */
+  --consent-choice: 9.5rem; /* one decision, the same for both */
+  --consent-top: 7rem; /* what stays visible of the page over the purposes */
+}
+.consent { container: consent / inline-size; position: fixed; z-index: 39; /* under the Bottom bar's 40 */ inset: auto var(--space-2) calc(var(--size-bar) + var(--space-2)); max-width: var(--consent-w); max-height: calc(100vh - var(--size-bar) - var(--consent-top)); max-height: calc(100svh - var(--size-bar) - var(--consent-top)); display: flex; box-sizing: border-box; margin-inline: auto; overflow: hidden; border-radius: var(--radius-m); background: var(--bg-layer); box-shadow: var(--line-edge-lit), var(--depth-menu); color: var(--text-body); font-family: var(--font-family); }
+.consent--choose { max-width: var(--consent-w-choose); }
+.consent__in { display: grid; flex: 1; gap: var(--space-3) var(--space-5); min-width: 0; box-sizing: border-box; padding: var(--space-4); }
+.consent__t { display: grid; gap: var(--space-2); min-width: 0; }
+.consent__h { margin: 0; color: var(--text-hi); font-size: var(--size-text); font-weight: 900; line-height: 1.3; }
+.consent__p { margin: 0; font-size: var(--size-label); line-height: 1.5; }
+.consent__acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.consent__more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); font-size: var(--size-label); }
+.consent__more > button.link { padding-inline: 0; border: 0; background: none; font: inherit; font-weight: 700; cursor: pointer; }
+@container consent (width >= 44rem) {
+  .consent:not(.consent--choose) .consent__in { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: var(--space-4) var(--space-5); }
+  .consent:not(.consent--choose) .consent__acts { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: repeat(2, var(--consent-choice)); }
+}
+
+/* CHOOSE: the rows scroll, the decisions stand */
+.consent--choose .consent__in { grid-template-rows: minmax(0, 1fr) auto; gap: 0; padding: 0; }
+.consent__scroll { display: grid; align-content: start; gap: var(--space-3); min-width: 0; padding: var(--space-4) var(--space-4) var(--space-3); overflow-y: auto; }
+.consent__foot { display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); border-top: var(--size-hairline) solid var(--line-soft); }
+.consent__list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.consent__list > li { display: grid; }
+.consent__list .field--declare { align-items: flex-start; }
+.consent__row { display: grid; gap: var(--space-hair); min-width: 0; color: var(--text-body); font-size: var(--size-label); line-height: 1.45; }
+.consent__row > b { color: var(--text-hi); font-weight: 700; }
+/* strictly necessary is stated and is not a control: no box, no tile's ground, its mark a word */
+.consent__fixed { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-2-5) var(--space-3); border-radius: var(--radius-card); box-shadow: var(--line-edge); }
+.consent__fixed strong { color: var(--text-hi); }
+.consent__on { flex: none; width: var(--size-check); color: var(--text-match); font-size: var(--size-unit); font-weight: 900; line-height: calc(var(--size-label) * 1.45); text-align: center; }
+.consent__rec { display: grid; gap: var(--space-1-5); padding-top: var(--space-1); }
+.consent__sr { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* the page keeps its last lines clear of it: kit.js measures the card into --consent-room, and the keyboard's stop is never under it */
+.page:has(> .consent:not([hidden])) > .shell { padding-bottom: calc(var(--consent-room, 0px) + var(--size-bar) + var(--space-4)); }
+html:has(.consent:not([hidden])) { scroll-padding-bottom: calc(var(--consent-room, 0px) + var(--size-bar) + var(--space-4)); }
+
+/* THE SHELL'S WIDE FORM: no Bottom bar, and the card stands in the page's column beside the Rail, closed or open */
+@media (width >= 56.25rem) {
+  .consent { --consent-rail: var(--size-rail-collapsed); inset: auto var(--space-3) var(--space-3) calc(var(--nav-w, 0px) + var(--consent-rail) + var(--space-2)); max-height: calc(100vh - var(--consent-top)); }
+  .page:has(> .shell.is-wide) > .consent { --consent-rail: calc(var(--size-rail) + var(--space-3)); }
+  .page:has(> .consent:not([hidden])) > .shell { padding-bottom: calc(var(--consent-room, 0px) + var(--space-5)); }
+  html:has(.consent:not([hidden])) { scroll-padding-bottom: calc(var(--consent-room, 0px) + var(--space-5)); }
+}
+
+/* MOTION (moments 24 and 25): asked, it is there with the page; answered, it leaves as a dialog leaves; the purposes fade in, base.css's
+   .is-appearing, set by kit.js */
+.consent[hidden] { display: none; opacity: 0; translate: 0 var(--move-md); pointer-events: none; transition: opacity var(--dur-fast) var(--ease-exit), translate var(--dur-fast) var(--ease-exit), display var(--dur-fast) allow-discrete; }

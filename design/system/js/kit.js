@@ -133,7 +133,7 @@
   /* layers */
   var back = null;
   function openLayer(id, from) { var l = d.getElementById(id); if (!l) return; back = from || d.activeElement; l.hidden = false; d.documentElement.classList.add('has-layer');
-    var f = l.querySelector('.dialog__close, button, a[href], input'); if (f) f.focus(); }
+    var f = l.querySelector('.dialog__close, button, a[href], input') || l.querySelector('[tabindex="-1"]'); if (f) f.focus(); if (l.hasAttribute('data-gate-next')) gate(l); }
   function closeLayer(l) { l.hidden = true; d.documentElement.classList.remove('has-layer'); if (back && back.focus) back.focus(); back = null; }
 
   /* a layer drawn open on arrival (deposit-dialog, signin-dialog) is open as a press opens it: the page under it held, the keyboard on its close */
@@ -145,7 +145,7 @@
     if (e.key !== 'Tab' || e.defaultPrevented) return;
     var l = d.querySelector('.dialog__layer:not([hidden])') || (rail && rail.classList.contains('is-open') ? rail : null); if (!l) return; /* the open drawer too, D-164; it had no hold, found by stage 10 step 3's Tab walk (D-289) */
     var f = [].slice.call(l.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')).filter(function (x) { return !x.disabled && x.getClientRects().length; });
-    if (!f.length) return;
+    if (!f.length) { e.preventDefault(); return; } /* the gate's check holds no control, D-317 */
     e.preventDefault(); var i = f.indexOf(d.activeElement);
     f[(i < 0 ? 0 : i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
   });
@@ -159,6 +159,61 @@
     try { navigator.clipboard.writeText(v).then(function () { said('Copied'); }, function () { said('Not copied, select it by hand'); }); }
     catch (x) { said('Not copied, select it by hand'); }
   });
+
+  /* the geo gate (node 2.1, D-317): a press that opens it waits for the check, and an open country passes on to the layer the gate names; a
+     refusal is a page of its own, drawn open. Closed before the answer, nothing follows */
+  function gate(l) { var next = l.getAttribute('data-gate-next'), from = back; if (!next) return;
+    setTimeout(function () { if (l.hidden) return; closeLayer(l); openLayer(next, from); }, 700); }
+
+  /* COOKIE CONSENT (node 0.4, D-317): the region, its two forms and what is remembered, in one place for every page. A page that asks says which
+     state it draws in body[data-cookie]; Cookie settings in the footer opens the purposes on any page. An answer given here is kept for the
+     visit; a page's own state wins over it. It never holds the keyboard and Escape is not an answer */
+  var CK = { pending: { ask: 1 }, expired: { ask: 1, why: ['You answered this before and that answer has run out, so we are asking again. Nothing beyond the strictly necessary set has been stored since it ran out.', 'We ask again after 12 months.'] },
+    nostore: { ask: 1, why: ['We could not save your last answer because this browser does not let the site store it, so we are asking again. Only the strictly necessary set runs meanwhile.'] },
+    manage: {}, accepted: { a: true, m: true, at: '20 Aug 2026 at 14:02' }, rejected: { a: false, m: false, at: '20 Aug 2026 at 14:02' }, partial: { a: true, m: false, at: '20 Aug 2026 at 14:02' },
+    changed: { a: false, m: false, at: '21 Aug 2026 at 09:12', changed: 1 } };
+  var ck = null, ckBox = null, ckLive = null, ckFrom = null;
+  function ckRead() { try { return JSON.parse(sessionStorage.getItem('cs2-cookie')); } catch (e) { return null; } }
+  function ckBody(s, ask) {
+    var policy = d.querySelector('.footer__link[href*="doc=cookie"]'), href = policy ? policy.getAttribute('href') : '#cookie-policy';
+    var acts = '<div class="consent__acts"><button class="button button--ghost button--m button--tap" type="button" data-ck="all">Accept all</button><button class="button button--ghost button--m button--tap" type="button" data-ck="none">Reject all</button></div>';
+    var link = '<a class="link link--tap" href="' + href + '">Cookie policy</a>';
+    if (ask) return '<div class="consent__in"><div class="consent__t"><p class="consent__h" id="consent-h">Before we store anything on your device</p>' +
+      (s.why || ['A few things are stored on your device to keep this site working. Beyond those we store nothing until you say so, and you can change your answer at any time from the foot of any page.']).map(function (t) { return '<p class="consent__p">' + t + '</p>'; }).join('') +
+      '</div>' + acts + '<div class="consent__more"><button class="link link--tap" type="button" data-ck="manage">Manage purposes</button>' + link + '</div></div>';
+    function row(k, n, t) { return '<li><label class="field--declare check"><input type="checkbox" data-ck-p="' + k + '"' + (s[k] === true ? ' checked' : '') + '><span class="consent__row"><b>' + n + '</b><span>' + t + '</span></span></label></li>'; }
+    function kv(k, v) { return '<div class="kv kv--m"><span class="kv__k">' + k + '</span><span class="kv__v">' + v + '</span></div>'; }
+    return '<div class="consent__in"><div class="consent__scroll" tabindex="0" role="group" aria-labelledby="consent-h"><p class="consent__h" id="consent-h">Choose what we may store</p>' +
+      (s.changed ? '<p class="consent__p">Your new answer applies from the moment you save it. It does not undo what was collected while the old answer stood.</p>' : '') +
+      '<ul class="consent__list"><li><div class="consent__fixed"><span class="consent__on">ON</span><span class="consent__row"><b>Strictly necessary</b><span>Signing you in, keeping you signed in, security, and remembering the answer you give here. <strong>Always on.</strong></span></span></div></li>' +
+      row('a', 'Analytics', 'Counting how many people use each part of the site, so we can tell what is working. Nothing here identifies you to anyone outside this company.') + row('m', 'Marketing', 'Measuring whether an advert brought you here.') + '</ul>' +
+      '<div class="consent__rec">' + (s.at ? kv('Your answer, as we have it', 'Analytics ' + (s.a ? 'on' : 'off') + ', marketing ' + (s.m ? 'on' : 'off')) + kv('Saved', s.at) + kv('Under', 'Cookie policy v3') :
+        '<span class="kv kv--m"><span class="kv__k">Your answer, as we have it</span></span><p class="note">Nothing recorded yet. Until you answer, only the strictly necessary set is stored.</p>') + '</div></div>' +
+      '<div class="consent__foot">' + acts + '<div class="consent__more"><button class="button button--ghost button--s" type="button" data-ck="save">Save my choices</button>' + link + '</div></div></div>';
+  }
+  function ckRoom() { d.documentElement.style.setProperty('--consent-room', (ckBox && !ckBox.hidden ? ckBox.offsetHeight : 0) + 'px'); }
+  function ckDraw(ask) {
+    if (!ckBox) { ckBox = d.createElement('section'); ckBox.setAttribute('aria-labelledby', 'consent-h'); d.body.insertBefore(ckBox, shell || d.body.firstChild); if (window.ResizeObserver) new ResizeObserver(ckRoom).observe(ckBox); }
+    ckBox.className = 'consent' + (ask ? '' : ' consent--choose'); ckBox.innerHTML = ckBody(ck, ask); ckBox.hidden = false; ckRoom();
+  }
+  function ckOpen(from) { ckFrom = from; ck = ck || ckRead() || {}; ckDraw(false); KitAppear(ckBox); ckBox.querySelector('input').focus({ preventScroll: true }); }
+  function ckAct(b) {
+    var w = b.getAttribute('data-ck');
+    if (w === 'manage') { ckOpen(null); return; }
+    var on = function (k) { return w === 'all' || (w === 'save' && ckBox.querySelector('[data-ck-p="' + k + '"]').checked); };
+    ck = { a: on('a'), m: on('m'), at: 'just now' };
+    try { sessionStorage.setItem('cs2-cookie', JSON.stringify(ck)); } catch (e) {}
+    ckBox.hidden = true; ckRoom(); ckLive.textContent = 'Your choice is saved. You can change it from Cookie settings at the foot of any page.';
+    if (ckFrom && ckFrom.focus) ckFrom.focus({ preventScroll: true }); ckFrom = null;
+  }
+  window.KitConsent = { html: function (state) { return ckBody(CK[state], CK[state].ask); } }; /* the stand draws every state from here, cookie-consent.html */
+  if (shell) { ckLive = d.createElement('span'); ckLive.className = 'consent__sr'; ckLive.setAttribute('role', 'status'); d.body.appendChild(ckLive);
+    var ckHere = CK[d.body.getAttribute('data-cookie')]; if (ckHere) { ck = ckHere; ckDraw(ck.ask); } }
+
+  /* try again on a page that says the service is down (node 0.3, D-317): a press, never a loop; it says what it found and counts */
+  d.querySelectorAll('[data-retry]').forEach(function (r) { var n = 0, say = r.querySelector('[role="status"]');
+    r.querySelector('button').addEventListener('click', function () { n += 1;
+      say.textContent = 'Asked again just now. Still unavailable, and it is still us. ' + (n === 1 ? '' : n + ' attempts from here so far. ') + 'Nothing is reloading on its own.'; }); });
 
   /* the sign in declarations, D-58 */
   var whyN = 0;
@@ -191,7 +246,10 @@
 
   d.addEventListener('click', function (e) {
     var x = e.target.closest('[data-layer]'), lid = x && (!account && x.hasAttribute('data-account-only') ? 'signin-layer' : x.getAttribute('data-layer')); /* a layer for an account asks a guest to sign in first, D-237 */
-    if (x && d.getElementById(lid)) { e.preventDefault(); openLayer(lid, x); return; }
+    if (x && d.getElementById(lid)) { e.preventDefault(); var under = x.closest('.dialog__layer'); if (under) { var f0 = back; closeLayer(under); openLayer(lid, f0 || x); } else openLayer(lid, x); return; }
+    x = e.target.closest('.dialog [data-close]'); if (x) { closeLayer(x.closest('.dialog__layer')); return; } /* Not now, D-317 */
+    x = e.target.closest('.consent [data-ck]'); if (x && ckBox && ckBox.contains(x)) { ckAct(x); return; }
+    x = shell && e.target.closest('.footer__link--button'); if (x) { ckOpen(x); return; }
     x = e.target.closest('.dialog__layer'); if (x && (e.target === x || e.target.closest('.dialog__close'))) { closeLayer(x); return; }
     x = e.target.closest('.daily__tier.is-live > .button'); if (x) { openTier(x); return; }
     x = e.target.closest('.fav'); if (x) { if (!account) { openLayer('signin-layer', x); return; }

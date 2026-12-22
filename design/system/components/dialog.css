@@ -89,6 +89,16 @@
 .dialog__p :is(b, strong) { color: var(--text-hi); font-weight: 700; }
 .dialog__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-1); }
 
+/* the geo gate's two parts (node 2.1, D-317). The wait: a mark that breathes as a running step's does, one line beside it, while the country is
+   checked. The cap: what is limited here, on its own ground, between the heading and the acts */
+.dialog__wait { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--text-hi); font-size: var(--size-text); font-weight: 700; line-height: 1.4; }
+.dialog__wait::before { --dialog-breath: 2s; /* the length of a running step, status-steps.css */ content: ''; flex: none; width: var(--space-3); height: var(--space-3); margin: var(--space-1); border-radius: 50%; background: var(--bg-lit); box-shadow: 0 0 0 var(--space-1) var(--steps-halo-now); animation: steps-breathe var(--dialog-breath) ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .dialog__wait::before { animation: none; } }
+.dialog__cap { display: grid; gap: var(--space-1-5); padding: var(--space-3) var(--space-4); border-radius: var(--radius-card); background: var(--bg-row); box-shadow: var(--line-edge); }
+.dialog__cap-k { color: var(--text-meta); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.2; text-transform: uppercase; }
+/* two acts of one weight, one over the other on a phone (D-164) */
+@container dialog (width < 30rem) { .dialog__acts--even { display: grid; } }
+
 /* the sign in dialog in two columns, where it has 760px: signin-home.css @container dlg (min-width: 760px) .sd--e */
 @container dialog (width >= 47.5rem) {
   .dialog--signin .dialog__art { position: absolute; top: 0; bottom: 0; left: 0; width: var(--dialog-art-w); min-height: 0; }

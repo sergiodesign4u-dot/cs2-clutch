@@ -1,0 +1,34 @@
+/* design/system/screens/system.css, stage 12, before batch 3 (D-317): System pages' own block (node 0.3), .sys. The code of the failure on a plate, then
+ * what happened, who it waits on, the reference, the retry and the ways out. One card, the same on all seven pages; a page takes the parts its state has.
+ * Not a component: it stands on one IA node (D-259). Holds: Button, Acts row, Copyable value, Note line. Colours only through roles.
+ * No picture and no script is needed to read it: the 500 without the shell is drawn by the css alone (node 0.3, section 4).
+ * No motion of its own (motion.md, 0.3). */
+.sys {
+  --sys-n: clamp(4rem, 17cqi, 11rem); /* the code, fluid on the page's column (D-295) */
+  --sys-plate: 26rem; /* the plate beside the words */
+}
+.sys { display: grid; min-width: 0; overflow: hidden; border-radius: var(--radius-l); background: var(--bg-card-deep); box-shadow: var(--line-edge), var(--depth-card); }
+.sys__code { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); margin: 0; padding: var(--space-4) var(--space-5); background: var(--bg-stripes), var(--bg-mode-battles); color: var(--text-on-plate); font-size: var(--size-label); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.3; text-transform: uppercase; }
+.sys__code > b { font-size: var(--sys-n); font-style: italic; font-weight: 900; letter-spacing: var(--tracking-score); line-height: .9; text-shadow: var(--depth-figure-text); }
+.sys__dot { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); }
+.sys__b { display: grid; align-content: center; justify-items: start; gap: var(--space-5); min-width: 0; padding: var(--space-5); }
+.sys__head { display: grid; gap: var(--space-3); min-width: 0; }
+.sys__h { margin: 0; color: var(--text-hi); font-size: var(--size-page-title); font-style: italic; font-weight: 900; letter-spacing: var(--tracking-score); line-height: 1.05; overflow-wrap: anywhere; text-transform: uppercase; }
+.sys__p { margin: 0; max-width: var(--size-measure); color: var(--text-body); font-size: var(--size-text); line-height: 1.5; }
+.sys__fact { display: grid; gap: var(--space-1); min-width: 0; }
+.sys__k { color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.2; text-transform: uppercase; }
+.sys__v { color: var(--text-hi); font-size: var(--size-l); font-weight: 900; line-height: 1.1; }
+.sys__retry { display: grid; gap: var(--space-2); min-width: 0; }
+.sys__retry > .note:empty { display: none; }
+/* the page without its carriers: the two ways out are rows that say where they lead */
+.sys__ways { display: grid; gap: var(--space-2); justify-self: stretch; min-width: 0; }
+.sys__way { display: grid; gap: var(--space-hair); box-sizing: border-box; min-height: var(--size-tap); padding: var(--space-3) var(--space-4); border-radius: var(--radius-card); background: var(--bg-row); box-shadow: var(--line-edge); color: var(--text-body); font-size: var(--size-label); line-height: 1.4; text-decoration: none; }
+.sys__way > b { color: var(--text-hi); font-size: var(--size-text); font-weight: 900; }
+@media (hover: hover) { .sys__way:hover { background: var(--bg-hover); box-shadow: var(--line-edge-lit); } }
+.sys__way:active { background: var(--bg-active); }
+.sys__way:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
+@container page (width >= 51.875rem) {
+  .sys { grid-template-columns: minmax(0, 1fr) var(--sys-plate); min-height: 26rem; }
+  .sys__code { order: 2; flex-direction: column; align-items: center; justify-content: center; }
+  .sys__b { padding: var(--space-7); }
+}

@@ -89,6 +89,7 @@
 @import "components/signin-block.css";
 @import "components/payment-panel.css";
 @import "components/dialog.css";
+@import "components/cookie-consent.css";
 
 /* ===== The shell's layout and the screen's column, after every component (D-269, Q2): a component's own margin no longer wins over the column ===== */
 @import "layout.css";
@@ -111,3 +112,4 @@
 @import "screens/player.css";
 @import "screens/history.css";
 @import "screens/result.css";
+@import "screens/system.css";

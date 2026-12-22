@@ -173,6 +173,18 @@ One builder takes Profile and Settings, a second takes Public profile. One batch
 
 Three builders: the rounds and the items of History (7 pages), its ledgers (9), Public result (6).
 
+### Values for batch 3
+
+| Screen | Node | Pages | Seen by |
+|---|---|---|---|
+| System pages | 0.3, `ia/docs/pages/system.md` | `system.html`, `system-404-internal.html`, `system-404-retired.html`, `system-500.html`, `system-500-noshell.html`, `system-503-planned.html`, `system-503-unplanned.html` | signed in |
+| Cookie consent | 0.4, `ia/docs/pages/cookie.md` | `cookie.html`, `cookie-manage.html`, `cookie-accepted.html`, `cookie-rejected.html`, `cookie-partial.html`, `cookie-changed.html`, `cookie-expired.html`, `cookie-nostore.html` | a guest |
+| Geo gate | 2.1, `ia/docs/pages/gate.md` | `gate.html`, `gate-staged.html`, `gate-blocked.html`, `gate-notlaunched.html`, `gate-unavailable.html` | a guest |
+
+**What was drawn for these screens** (`D-317`): the failure card `.sys` in `design/system/screens/system.css`; the header's and the footer's figure that cannot be read; the component Cookie consent; the Dialog's wait and cap. All live on `design/kit/batch-3.html`.
+
+**Cookie consent has no builder.** Its eight pages are Home with one word on the body, `data-cookie`, and `kit.js` draws the rest: the parent makes them. **Geo gate** is the case screen with its layer open: the parent makes the five pages, and puts the check before Sign in on `case.html`, `case-degraded.html` and `case-nocounter.html`, as the grey does. **System pages** go to one builder; `system-500-noshell.html` has no Rail, Header or Bottom bar, and keeps the Footer as the grey does.
+
 ### Where this contract departs from the course's text, and why
 
 - **The parent makes the shell, not the builder.** The shell stands on 52 pages and already differs between them in small ways; a builder who copies it adds one more version.
@@ -207,6 +219,10 @@ What the system gained during the rollout, and why the inventory of stage 07 did
 | 15 | Hidden H1 of Public result, `.result__sr` | five result pages, stopped by the builder | one screen | the sample page has no H1 of its own, so nobody saw it was missing |
 | 16 | A page drawn signed in keeps the person signed in on every link | `result-owner.html` | behaviour, `kit.js` | the rule read the address only, and these pages have no query |
 | 17 | Seven more rounds in the verifier | History's Check it | data, `fair.js` | only the case screen's rounds led there |
+| 18 | Cookie consent | backlog 31 | organism | read as a one-off of its node; the Footer's button on every page was never followed to what it opens |
+| 19 | The Dialog's wait and cap | backlog 27, Geo gate | two parts of the Dialog | the gate was counted as a Dialog and its two states of its own were not listed |
+| 20 | A figure that cannot be read, in the Header and in the Footer | the failure pages | a form of each | the Figure had the form, the two places that shrink it did not |
+| 21 | The failure card, `.sys` | System pages | one screen | in the inventory as a one-off |
 
 ## Questions of the builders
 

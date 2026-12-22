@@ -125,9 +125,9 @@ On one screen only: one IA node, with the state nodes drawn on its own pages (3.
 | If your check does not match ours | 1.2 | `wf-sec` | read before it happens, on a card; `.fair-miss`, kit.css 4.4, D-245 |
 | The algorithm, published in full | 1.2 | `wf-algo` | the computation and its history beside the worked example, its version on a status Badge; `.fair-algo`, kit.css 4.4, D-245 |
 | How this case works | 3.3, 1.2 | `wf-prose` (v4 `v4t`, `v4u`, row I) | the prose on its plate beside the ticket ruler; `.how`, `.ruler`, kit.css 4.4, D-236; read by 1.2 as How a round is fixed since D-245, so by this table's rule it is owed to the components; **a component since stage 08 step 2, `D-260`** |
-| System page block | 0.3 | `wf-sys` | code, heading, two ways out, reference |
-| Toast | 0.3 | `wf-copied` | Copied; node 0.5 owns toasts and no other page draws one |
-| Cookie consent | 0.4 | `wf-ck` | its own layer with category rows; its toggles are kit Checkboxes |
+| System page block | 0.3 | `wf-sys` | drawn before batch 3: `.sys`, `screens/system.css`, `D-317` |
+| Toast | 0.3 | `wf-copied` | the Copyable value's own line says Copied; no toast is drawn, `D-317` |
+| Cookie consent | 0.4 | `wf-ck` | a component since `D-317`: the Footer opens it on every page |
 | Legal document | 0.9 | `wf-doc` | table of contents, clauses, version history |
 | Support form | 0.10 | `wf-form` | its fields are kit Fields |
 | Support topics | 0.10 | `wf-faq` | its questions are kit Disclosures |
@@ -494,6 +494,8 @@ Written on 26 November 2026 after the founder accepted the three levels one gate
 
 **Totals.** 67 components became **71: 23 atoms, 23 molecules, 25 organisms.** One left: the native Select, merged into the Popover menu as its select form. Five entered: four one-offs that stand on a second screen (Money strip, Payment record, How this case works, Proof fields, by `D-259`) and the Account menu, split from the Popover menu by its head. **One level moved on the recount:** the Field rises from 2 to 3, because the control it holds for a choice is now the Popover menu, a molecule, where it was the Select, an atom; the review pages of the molecules and the organisms counted it at 2 and said 24 and 24. It holds no organism, so it loads first among the organisms, and the five organisms that hold it come after it. The script that writes this table recomputes every level from the Contains column and fails on a mismatch.
 
+**Since `D-317`, 22 December 2026: 75, 28 atoms, 23 molecules, 24 organisms.** Cookie consent leaves the one-offs, backlog row 31; 74 are built, the File picker waits for 0.10.
+
 **Since `D-313`, 22 December 2026: 74, 28 atoms, 23 molecules, 23 organisms.** The Acts row and the Figure group enter before batch 1 of stage 12, backlog rows 14 and 15; 73 are built, the File picker waits for 0.10.
 
 **Since `D-265`, 26 November 2026, at the molecules' gate: 72, 27 atoms, 22 molecules, 23 organisms.** The Contains column of eighteen rows was read again from the coloured markup the molecules were built on (Q5), and the Rare mark entered as an atom (Q6). Three rows hold no component, so they are atoms: the Breadcrumb, the Hero, the Popover menu. The recount that follows from the column moved two more: the Field holds only atoms once the Popover menu is one, and the Account head holds only atoms once the Breadcrumb is one, so both are molecules; built in round 3 before the organisms. The cells below carry the change with `D-265`.
@@ -754,6 +756,7 @@ One row per component as each is built, in the order of its round: its level, it
 | Sign-in block | 3 | 3b, the organisms that hold one | `design/system/components/signin-block.css` | `design/kit/signin-block.html` | asked, one of two, both made: set by kit.js (.is-missing and aria-invalid on the row, the Note line in .signin__why); no hover, focus or press of its own | Sign in: the page and its five states, and the sign in dialog every guest screen holds hidden: 7 coloured pages | none: a missing tick is the Field's, which nudges |
 | Payment panel | 3 | 3b, the organisms that hold one | `design/system/components/payment-panel.css` | `design/kit/payment-panel.html` | the provider tile: hover, focus-visible, chosen (:checked, the person's press); the step is pay.js's [hidden] on the panes | Deposit: the ways to pay, card, crypto, crypto with no wallet, gift cards, skins, declined, a raise pending, and the Add funds dialog every signed-in screen holds hidden: 9 coloured pages | response |
 | Dialog | 3 | 3b, the organisms that hold one | `design/system/components/dialog.css` | `design/kit/dialog.html` | open and closed: [hidden] on .dialog__layer, set by kit.js (shown open in a stand frame); no hover, focus or press of its own (the close and the acts are the Button's) | Sign in (the page form and the dialog), Deposit (Add funds), My items (Cash out), Responsible play (a confirm), the catalogue (the filters); the sign in and Add funds layers wait hidden on every screen | connection |
+| Cookie consent | 3 | stage 12, before batch 3 (`D-317`) | `design/system/components/cookie-consent.css` | `design/kit/cookie-consent.html` | asked, the purposes, answered: set by kit.js; its controls keep their own | every screen, from the footer | none: its controls' own states |
 
 ## Stage 09 step 2: the patterns
 

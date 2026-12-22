@@ -491,24 +491,24 @@ One row for each of the product's 19 screens, the grey ones too: stage 12 builds
 | Node | Screen | In colour | What moves here, with its components | Moments of part B | What a press brings, and how | Must not move, or has no state yet |
 |---|---|---|---|---|---|---|
 | 0.3 | System pages | no | the shell only | 18 | nothing | **No motion of its own:** a page that says what went wrong is there at once. No ticker. The page for a server that cannot draw the shell moves nothing at all |
-| 0.4 | Cookie consent | no | Button, Checkbox | 24, 25 | layer 1 leaves as a dialog leaves; layer 2 fades in, `--dur-fast`, by likeness with a payment method | the layer is there with the page, no entrance. It is not in the kit yet: needs a state, backlog row 31 |
+| 0.4 | Cookie consent | no | Cookie consent, Button, Checkbox | 24, 25 | layer 1 leaves as a dialog leaves; layer 2 fades in, `--dur-fast`, by likeness with a payment method | there with the page, no entrance. A component since `D-317` |
 | 0.9 | Legal and policy | no | Disclosure (contents, versions), Text link | 36 | an answer opens by the Disclosure | the text itself |
 | 0.10 | Support and contact | no | Text field, Text area, Popover menu, Disclosure, Checkbox | 35, 36 | another subject brings another form: it fades in, `--dur-fast`. A refusal: state 7 | the record after sending is a page of its own, there at once |
 | 1.0 | Home | yes | Hero, Event banner, Mode card, Daily ladder, Case tile, Favourite toggle, Money strip, Disclosure, Rare mark | 9, 17, 36 | nothing of the screen's own | the order of the blocks; numbers do not count up |
 | 1.2 | Provably fair | yes | How this case works, Text field, Text area, Disclosure | 15, 34 | a refusal: state 7 | the answer matched, failed or not ready arrives with its page, at once. The recount: needs a state, backlog row 30 |
-| 2.1 | Geo gate | no | Dialog | 1, 2 | the verdict takes the place of the check: it fades in, `--dur-base`, calm | a verdict that closes the door is not staged. The check: needs a state, backlog row 27 |
+| 2.1 | Geo gate | no | Dialog | 1, 2 | the verdict takes the place of the check: it fades in, `--dur-base`, calm | a verdict that closes the door is not staged: each is a page, there at once. The check: a mark that breathes, 2s as a running step, still with less motion, `D-317` |
 | 2.4 | Sign in | yes | Dialog, Checkbox, Field, Text link | 1, 10, 11, 47 | a missed tick: the Field's nudge | Steam refused or unavailable: state 10, at once. The trip to Steam: needs a state, backlog row 28 |
 | 3.1 | Case catalogue | yes | Case tile, Favourite toggle, Daily ladder, Dialog as the filter drawer, Range, Checkbox, Segmented control, Popover menu | 3, 4, 9, 40 | states 1 and 2 | the count line changes at once; the counts being read: state 3, a loop |
 | 3.3 | Case screen | yes | Case stage, Outcome card, How this case works, Commit block, Drop card, Recent drop card, Favourite toggle, Money strip, Rare mark, Segmented control | 8, 12 to 15, 37, 41, 48 | the reveal, whole; a refused Open: state 7 | the money figures change at once. The bar that rises from the foot: needs a state, backlog row 25 |
 | 4.1 | Deposit | yes | Payment panel, Dialog, Segmented control, Text field, Radio, Field, Popover menu, Status steps | 26, 27, 29, 43, 44 | states 6 and 7; the offer plays once | declined and limit reached: state 10, at once; crediting: state 9, a loop. The payment leaving and landing: needs a state, backlog rows 26 and 29 |
 | 5.1 | My items | yes | Account head on its stage, Item card, Tabs, Segmented control, Checkbox, Dialog; the selection bar | 1, 5, 7, 8, 30 | states 4, 5 and 7 | the money figures change at once |
 | 5.3 | Send to Steam | yes | Range, Radio, Popover menu, Tabs, Status steps | 6, 30 to 33, 46 | the shelf narrowed by a range fades in, `--dur-fast`, as state 1; a refusal: state 7 | expired, restricted, not eligible: state 10, at once; the clock: state 9, a loop |
-| 5.9 | History | no | Tabs, Account head, Item card, Popover menu, Text link | 16 | a filter's answer fades in as state 1; nothing found as state 2 | each ledger is a page of its own, there at once; a proof that does not match is said at once |
-| 5.10 | Profile | no | Account head, Tabs, Text link | 33 | nothing | **No motion of its own:** facts to read. Steam unavailable: state 10, at once |
-| 5.11 | Settings | no | Switch, Text field, Popover menu, Tabs, Account head | 50 | a trade URL refused: state 7; accepted, and a country saved: state 8 | a check that takes time is not drawn in grey; if stage 12 finds one, the Button's busy look |
+| 5.9 | History | yes | Tabs, Account head, Item card, Popover menu, Text link | 16 | a filter's answer fades in as state 1; nothing found as state 2 | each ledger is a page of its own, there at once; a proof that does not match is said at once |
+| 5.10 | Profile | yes | Account head, Tabs, Text link | 33 | nothing | **No motion of its own:** facts to read. Steam unavailable: state 10, at once |
+| 5.11 | Settings | yes | Switch, Text field, Popover menu, Tabs, Account head | 50 | a trade URL refused: state 7; accepted, and a country saved: state 8 | a check that takes time is not drawn in grey; if stage 12 finds one, the Button's busy look |
 | 6.1 | Responsible play | yes | Field, Text field, Popover menu, Dialog, Button | 1, 49 | states 7 and 8 | **no emotion here:** no ticker, no celebration of a limit, no count of days kept |
-| 7.1 | Public result | no | Button, Text link | 15, 17 | a link copied: the word at once | **No motion of its own:** the prize landed before; the foil of the Outcome card does not play here |
-| 7.3 | Public profile | no | Account head, Item card, Tabs | 17 | nothing | **No motion of its own:** another person's page, to look at |
+| 7.1 | Public result | yes | Button, Text link | 15, 17 | a link copied: the word at once | **No motion of its own:** the prize landed before; the foil of the Outcome card does not play here |
+| 7.3 | Public profile | yes | Account head, Item card, Tabs | 17 | nothing | **No motion of its own:** another person's page, to look at |
 
 ### What waits for a state
 
@@ -518,11 +518,11 @@ Seven rows of `backlog.md`, for stage 12. The state is drawn first, by the compo
 |---|---|---|---|
 | 25 | the bar that rises from the foot when Open leaves the view (moment 23) | connection | Commit block |
 | 26 | the payment lands and the balance rises (moment 28) | connection | Status notice |
-| 27 | the geo check runs (moment 38) | status | Dialog |
+| 27 | drawn, `D-317`: the geo check runs (moment 38) | status | Dialog |
 | 28 | the trip to Steam and back (moment 39) | status | Sign-in block |
 | 29 | the payment is being sent (moment 42) | status | Deposit dock |
 | 30 | the verifier recounts a round (moment 45) | status | Verify form |
-| 31 | the cookie layer, not a component yet (moments 24, 25) | connection | a new component |
+| 31 | drawn, `D-317`: the cookie layer (moments 24, 25) | connection | a new component |
 
 ## A. The census: how it is
 

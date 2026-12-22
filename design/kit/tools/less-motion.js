@@ -91,6 +91,7 @@ const ACTS = [
   ['nothing matches', 'catalogue.html?account', async p => { await click(p, '[data-filter-open]:visible'); await p.waitForTimeout(500); await p.fill('#f-name', 'zzzz'); await click(p, '[data-apply]'); }, '[data-empty]'],
   ['a favourite is kept', 'catalogue.html?account', p => click(p, '.fav[aria-pressed="false"]:visible'), '.fav[aria-pressed="true"]'],
   ['a limit is saved', 'responsible.html?account', async p => { const r = p.locator('[data-rp-row="dep"]'); await r.locator('input').first().fill('50'); await r.locator('button:visible').last().click(); }, '.limits__answer'],
+  ['Cookie settings', 'signin.html', p => p.locator('.footer__link--button').evaluate(b => { const d = b.closest('details'); if (d) d.open = true; b.click(); }), '.consent--choose input'],
   ['an empty check is refused', 'fair.html', p => click(p, 'form [type=submit]'), 'form .note--refuse']
 ];
 async function use() {

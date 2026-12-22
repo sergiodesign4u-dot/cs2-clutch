@@ -9032,3 +9032,21 @@ The atoms keep their places for their own reason: a component measures its neare
 **Left named.** In the light stress theme five small texts read under 4.5; the product ships dark. The shared link has no picture yet.
 
 **Next.** The founder's gate, then the blocks of batch 3: System pages, Cookie consent, Geo gate, 20 pages.
+
+## D-317. Stage 12, before batch 3: the blocks of System pages, Cookie consent and Geo gate (2026-12-22)
+
+**By.** The founder's "yes" (translated) to accepting batch 2, publishing it and starting the blocks for batch 3. The look below is proposed and waits for the founder's eye on `design/kit/batch-3.html`.
+
+**Drawn.**
+- **The failure card**, one for all seven pages: the code large on a blue plate, what happened, who it waits on, the reference to copy, Try again that never runs by itself, two ways out. It needs no picture, so the page without its menu and header still reads.
+- **A figure that cannot be read**, in the Header and in the Footer: "Not available" in its place, never a zero, no plus beside it.
+- **Cookie consent, a new component** (75 on paper, 74 built). A card at the foot of the window, above the Bottom bar on a phone. Accept all and Reject all are one form, one size, 44px tall. Nothing is ticked before a press. Cookie settings in the footer opens it on every coloured screen: until now that button did nothing in colour.
+- **The Dialog's wait and cap** for Geo gate.
+
+**Why a component and not a one-off.** The inventory filed the cookie layer under one node. The footer opens it on every page, so its form and its behaviour belong to the system.
+
+**Differs from the grey.** The cookie layer is a floating card, not a band from edge to edge, and the purposes stand in a card of 720px: a band of that height covered the page. Manage purposes is a text link, quieter than the two decisions, as node 0.4 asks. The grey's Copied toast is the Copyable value's own line.
+
+**Closed.** Backlog rows 27 and 31, 11 of 15. Rows 1 to 4 wait for batch 4.
+
+**Next.** The founder's look, then batch 3, 20 pages.

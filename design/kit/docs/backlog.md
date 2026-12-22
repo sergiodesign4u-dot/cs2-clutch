@@ -48,11 +48,11 @@ Moments the census named and stage 11 did not draw: the state does not exist, an
 |---|---|---|---|---|---|
 | 25 | the bar that rises from the foot when Open leaves the view (moment 23) | Case screen, 3.3 | a state of the Commit block | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
 | 26 | the payment lands and the balance rises (moment 28) | Deposit, 4.4 | a state of the Status notice | high | `motion.md`, part B; stage 11 step 6, `D-310` |
-| 27 | the geo check runs (moment 38) | Geo gate, 2.1 | a state of the Dialog | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
+| 27 | **Closed by `D-317`: the wait line of the Dialog, `.dialog__wait`.** the geo check runs (moment 38) | Geo gate, 2.1 | a state of the Dialog | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
 | 28 | the trip to Steam and back (moment 39) | Sign in, 2.4 | a state of the Sign-in block | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
 | 29 | the payment is being sent (moment 42) | Deposit, 4.1 | a state of the Deposit dock | high | `motion.md`, part B; stage 11 step 6, `D-310` |
 | 30 | the verifier recounts a round (moment 45) | Provably fair, 1.2 | a state of the Verify form | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
-| 31 | the cookie layer, not a component yet (moments 24, 25) | Cookie consent, 0.4 | a new component | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
+| 31 | **Closed by `D-317`: the component Cookie consent.** the cookie layer, not a component yet (moments 24, 25) | Cookie consent, 0.4 | a new component | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
 
 ## Stage 12 step 1: what becomes of each row
 
@@ -66,4 +66,4 @@ The founder accepted the split on 22 December 2026 (`D-312`).
 
 Three rows are smaller than they read. **8 and 9:** the node already keeps the Language row and the X account on Settings (`D-41`, `D-86`, `D-89`), so only the strings are missing. **10:** no act stands in the row, the node keeps the status alone (`D-137`). **7** follows `D-286`: the select form of the Popover menu and a pressed face on the Button.
 
-**Closed so far: 9 of the 15** (5, 8, 9, 10, 14, 15, 18 by `D-313`; 7 and 23 by `D-315`). Open before their batches: 1 to 4, 27, 31.
+**Closed so far: 11 of the 15** (5, 8, 9, 10, 14, 15, 18 by `D-313`; 7 and 23 by `D-315`; 27 and 31 by `D-317`). Open before batch 4: 1 to 4.
