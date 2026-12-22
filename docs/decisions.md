@@ -8858,3 +8858,17 @@ The atoms keep their places for their own reason: a component measures its neare
 **Proof.** The computed style of every element on 59 screen states and the overview, at 1440 and 360 with less motion, against the commit before: 120 loads, nothing drawn differs at rest; what differs is where a shut dialog waits and the underline of the header's figures, which is clear until the pointer comes, and the case stage's known one column, its script caught mid step. The transitions read on the 23 pages in Chromium and WebKit, the same in both. In both engines, frame by frame: Sign in, Add funds, Cash out and the filters open and leave, the keyboard goes into the dialog and back to its button, no sideways scroll at 360; the rail's drawer; the ticker's row slides in 400ms. State shots: the old ones unchanged against a fresh shot of the commit before, six new, the logo's two focus shots taken with a wider margin. Not checked: a real iPhone.
 
 **Next.** The founder tries the organisms; then step 4, the moves between states and between screens.
+
+## D-306. Stage 11: the organisms accepted, step 3 closed, step 4's states and fork put to the founder
+
+**Date.** 22 December 2026. **Founder.** "ок" after round 3 (`D-305`): the organisms' motion stands as built, the dialogs and the rail's drawer among it. Step 3 is closed, 40 of 72 components move.
+
+**What was made.** The table of 11 screen states with the four measures of each, set beside its words from `microcopy.md` and its phase from `voice.md`; the three loops marked weak at step 1, checked the same way; the one pattern, which does not move; the fork between screens. In `design/kit/docs/motion.md`, "Step 4", and on `design/kit/motion.html`. No css changed.
+
+**Found.** One mismatch of tone: the endless coins and light of the 5 % offer, beside the field where money is entered (T4, "in control of a decision already made").
+
+**Decided by the course's default.** A change of layout at a breakpoint is not animated.
+
+**Asked.** Three questions: the states as in the table; between screens A (recommended), B or C; the offer playing once instead of without end.
+
+**Next.** The founder's answers, then the css of step 4.

@@ -6,13 +6,13 @@ A platform for opening CS2 skin cases, designed stage by stage against its close
 
 ## Where we are
 
-**Stage 11, Animation, is in progress: steps 1 to 3 of 6 are built.** The product's motion is counted and its tokens exist (three durations, three curves, two distances), shown live on the [Motion page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html).
+**Stage 11, Animation, is in progress: steps 1 to 3 of 6 are done.** The product's motion is counted and its tokens exist (three durations, three curves, two distances), shown live on the [Motion page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html).
 
-**Step 3, the components, is built:** 40 of 72 move, each with its verdict on the [Motion page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#components).
+**Step 3, the components, is done:** 40 of 72 move, each with its verdict on the [Motion page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#components).
 
-**Waiting on the founder:** a try of the organisms, the dialogs first, on [that page's links](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#round-3).
+**Waiting on the founder:** three answers before step 4, the screen states and the move between screens, [on the same page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#step-4-questions).
 
-**Next:** step 4, the moves between states and between screens.
+**Next:** step 4 in code, then the cost of a frame and the final check.
 
 ## Status
 
@@ -35,7 +35,7 @@ This table and `_nav.js` are the only places where status is kept.
 | 12 | Rollout | Not started | the rest of the product in colour | |
 | 13 | Handoff | Not started | | |
 
-The rest of the product (all but eight sample screens and Send to Steam) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 305 records so far.
+The rest of the product (all but eight sample screens and Send to Steam) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 306 records so far.
 
 ## How the work runs
 
