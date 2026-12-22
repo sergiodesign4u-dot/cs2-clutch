@@ -98,6 +98,10 @@
     <li><b>The same in both themes:</b> the bar's ground is the ticker's near black in both, so its words, marks and ring read the on-plate roles, which keep the white, grey and pink kit.css draws. Only the page around the frame changes.</li>
     <li><b>No disabled look:</b> an item is a destination that exists, or it is not in the bar.</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The words and the mark take their colour</td><td>hover, current</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr></tbody></table></div>
+  <p class="kt-note">It is drawn under 900px.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ bottom-bar           # re-shoot after a change to bottom-bar.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ bottom-bar --check   # step 9: fails if a snapshot drifted</pre>
 </section>

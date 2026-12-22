@@ -107,11 +107,15 @@
   <p>Snapshots of the same instance, dark on the left and light on the right, taken at 1440 with reduced motion, so the weapons stand still.</p>
   <div class="cp-shots" id="cp-shots"></div>
   <ul class="kt-list">
-    <li><b>A figure</b> takes the ring on focus-visible, <code>--line-focus</code> at 2px with its 2px offset and a small corner; it has no hover face and no press face in <code>kit.css</code>, and none is added: it goes to Deposit or to My items.</li>
+    <li><b>A figure</b> takes the ring on focus-visible, <code>--line-focus</code> at 2px with its 2px offset and a small corner; under the pointer it underlines, as the link it is (D-305); it has no press face. It goes to Deposit or to My items.</li>
     <li><b>The burger, under 900px only.</b> Under the pointer and while the drawer it opens is open (<code>aria-expanded="true"</code>, set by <code>kit.js</code>) its tile lifts to <code>--bg-toggle-hover</code>; on focus-visible it takes the same ring. The tool shoots at 1440, where the burger is not drawn, so it has no snapshot here: narrow the window to see the second frame above, its burger open. The rail's toggle wears the same face from 900px and is shot on the <a href="rail.html">Rail</a>'s page.</li>
     <li><b>The account's sheet open</b> (under 900px, <code>aria-expanded</code> on the Account menu's pill, set by <code>kit.js</code>) lifts the header's layer to 61, over the page and under the rail's drawer. Nothing on the strip changes.</li>
     <li><b>Not interactive:</b> the strip, the light and the falling weapons. The header has no disabled look (D-58).</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response, and emotion behind it.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The figure's underline</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The burger's ground, under 900px</td><td>hover, open</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The weapons fall in the light, a loop, from 900px</td><td>always</td><td><code>--header-fall-loop</code>, 9s</td><td><code>linear</code></td></tr></tbody></table></div>
+  <p class="kt-note">The figures themselves change at once: money must not be late. With less motion the weapons stand still.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ header           # re-shoot after a change to header.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ header --check   # step 9: fails if a snapshot drifted</pre>
 </section>
@@ -143,10 +147,10 @@ node design/kit/tools/shoot-states.js http://localhost:8765/ header --check   # 
 </section>
 <script>
 window.KIT_SHOTS = [
-  { id: 'fig', sel: '#s-fig', states: ['focus'] }
+  { id: 'fig', sel: '#s-fig', states: ['hover', 'focus'] }
 ];
 (function () {
-  var C = [['fig', 'focus', 'A figure on focus-visible: the ring round the balance, its link to Deposit', '--line-focus']];
+  var C = [['fig', 'hover', 'A figure under the pointer: it underlines', 'currentColor'], ['fig', 'focus', 'A figure on focus-visible: the ring round the balance, its link to Deposit', '--line-focus']];
   document.getElementById('cp-shots').innerHTML = C.map(function (c) { var f = 'screens/states/header-' + c[0] + '-' + c[1] + '-';
     return '<figure class="cp-shot"><div class="kt-pair"><div><img src="' + f + 'dark.png" alt="' + c[2] + ', dark theme" loading="lazy"></div><div><img src="' + f + 'light.png" alt="' + c[2] + ', light theme" loading="lazy"></div></div><figcaption><b>' + c[2] + '</b> <code>' + c[3] + '</code></figcaption></figure>'; }).join('');
 })();

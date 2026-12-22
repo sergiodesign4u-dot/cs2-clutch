@@ -102,11 +102,29 @@
 
 /* the layer: the scrim and the frame that centres the dialog; at 360 the sheet takes the window */
 .dialog__layer {
+  --dialog-rise: var(--move-md); /* how far it rises; its whole height under 600px, where it is a sheet from the foot */
   --dialog-layer-z: 81; /* kit.css part 2 .wf-dlg-wrap z-index, the scrim at 80 under it in the grey; технічне рішення */
 }
 .dialog__layer { container: layer / inline-size; /* the frame a sign-in card measures, D-295 */ position: fixed; inset: 0; z-index: var(--dialog-layer-z); display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: var(--space-5); overflow-y: auto; background: var(--bg-scrim); } /* .wf-dlg-scrim and .wf-dlg-wrap in one: the ground at 72 % */
-.dialog__layer[hidden] { display: none; } /* a layer waits hidden until a data-layer opens it, kit.js, D-234 */
-@media (width < 37.5rem) { .dialog__layer { align-items: stretch; padding: 0; } .dialog__layer > .dialog { min-height: 100%; } }
+.dialog__layer[hidden] { display: none; opacity: 0; pointer-events: none; } /* a layer waits hidden until a data-layer opens it, kit.js, D-234 */
+/* MOTION, stage 11 step 3 (D-305): the page dims and the dialog rises on --dur-base; it leaves on --dur-fast with --ease-exit. [hidden] keeps
+   its meaning at once, for the script and the keyboard: only the picture lingers, and it takes no press. The rise is a translate that ends at
+   none, so a sheet inside the dialog (position: fixed) keeps the window as its frame. A browser without @starting-style opens it at once. */
+.dialog__layer { transition: opacity var(--dur-base) var(--ease-enter), display var(--dur-base) allow-discrete; }
+.dialog__layer > .dialog { transition: translate var(--dur-base) var(--ease-enter); }
+.dialog__layer[hidden] { transition: opacity var(--dur-fast) var(--ease-exit), display var(--dur-fast) allow-discrete; }
+.dialog__layer[hidden] > .dialog { translate: 0 var(--dialog-rise); transition: translate var(--dur-fast) var(--ease-exit); }
+.dialog__layer[hidden] > .dialog--drawer { translate: 100% 0; }
+@starting-style {
+  .dialog__layer:not([hidden]) { opacity: 0; }
+  .dialog__layer:not([hidden]) > .dialog { translate: 0 var(--dialog-rise); }
+  .dialog__layer:not([hidden]) > .dialog--drawer { translate: 100% 0; }
+}
+@media (width < 37.5rem) {
+  .dialog__layer[hidden] > .dialog--drawer { translate: 0 100%; } /* on a phone the drawer is a sheet as the others are */
+  @starting-style { .dialog__layer:not([hidden]) > .dialog--drawer { translate: 0 100%; } }
+}
+@media (width < 37.5rem) { .dialog__layer { --dialog-rise: 100%; align-items: stretch; padding: 0; } .dialog__layer > .dialog { min-height: 100%; } }
 
 /* the drawer: the Dialog at the right edge, the whole window on a phone (the catalogue's filters, D-246); what it holds, its head, its body
    that scrolls and its foot, is the catalogue's own (.filter-drawer, kit.css part 4.4, design/system/screens/catalogue.css at step 6) */

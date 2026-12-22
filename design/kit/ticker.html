@@ -120,6 +120,10 @@
     <li><b>The halo's pulse</b> plays the keyframes <code>ticker-live</code>, which the Steam state names too; they are declared once, at the end of <code>ticker.css</code>, the first file that reads them. Reduced motion hides the halo.</li>
     <li><b>A touch screen</b> (<code>hover: none</code>) shows the pause at all times and no dot. <b>The tiles keep their own states</b>, on the Feed tile's page. <b>No disabled look.</b></li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: status, and response on the pause.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The pause's light</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The row makes room for a new drop, by <code>kit.js</code></td><td>a drop arrives</td><td><code>--dur-slow</code></td><td><code>--ease-enter</code></td></tr><tr><td>The new drop swings in</td><td>a drop arrives</td><td><code>--ticker-arrive</code>, .9s</td><td><code>cubic-bezier(.22, .8, .3, 1)</code></td></tr><tr><td>The dot's halo, a loop</td><td>running</td><td>1.6s</td><td><code>ease-out</code></td></tr></tbody></table></div>
+  <p class="kt-note">The pause takes the dot's place at once: a control must not be late. With less motion the strip starts paused.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ ticker           # re-shoot after a change to ticker.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ ticker --check   # step 9: fails if a snapshot drifted</pre>
 </section>

@@ -14,7 +14,7 @@
  *   draw it. */
 
 .bottom-bar { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-around; box-sizing: border-box; height: var(--size-bar); border-top: var(--size-hairline) solid var(--bottom-bar-edge); background: var(--color-ticker); font-family: var(--font-family); }
-.bottom-bar__i { display: flex; flex-direction: column; align-items: center; gap: var(--space-thin); padding: var(--space-1) var(--space-2); color: var(--text-meta-on-plate); font-size: var(--size-chip); font-weight: 500; line-height: 1.2; text-decoration: none; text-transform: uppercase; -webkit-tap-highlight-color: transparent; }
+.bottom-bar__i { display: flex; flex-direction: column; align-items: center; gap: var(--space-thin); padding: var(--space-1) var(--space-2); color: var(--text-meta-on-plate); font-size: var(--size-chip); font-weight: 500; line-height: 1.2; text-decoration: none; text-transform: uppercase; -webkit-tap-highlight-color: transparent; transition: color var(--dur-fast) var(--ease-standard); }
 /* the Icon it holds, at the bar's mark size */
 .bottom-bar__mark { display: block; width: var(--size-nav-mark); height: var(--size-nav-mark); font-size: var(--size-nav-mark); line-height: 1; }
 .bottom-bar__mark .icon { vertical-align: top; }

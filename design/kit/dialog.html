@@ -127,8 +127,11 @@
   <div class="cp-shots" id="cp-shots"></div>
   <ul class="kt-list">
     <li><b>The same answer, said once:</b> the close turns its cross and takes the red under the pointer, and the ring on focus-visible, as every <a href="button.html">Button</a> <code>--close</code> does; its snapshots are on that page.</li>
-    <li><b>No motion of its own.</b> <code>kit.css</code> draws the layer appearing at once, and none is added here.</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: connection: where the layer came from and where it went.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The page dims</td><td>open</td><td><code>--dur-base</code></td><td><code>--ease-enter</code></td></tr><tr><td>The dialog rises, by <code>--move-md</code>; under 600px from the foot of the screen</td><td>open</td><td><code>--dur-base</code></td><td><code>--ease-enter</code></td></tr><tr><td>The drawer comes in from the right; under 600px from the foot</td><td>open</td><td><code>--dur-base</code></td><td><code>--ease-enter</code></td></tr><tr><td>All of it leaves the way it came</td><td>shut</td><td><code>--dur-fast</code></td><td><code>--ease-exit</code></td></tr></tbody></table></div>
+  <p class="kt-note">Press Sign in on <a href="../index.html">Home</a>, Filters on <a href="../catalogue.html">the catalogue</a>, Add funds on <a href="../account.html">My items</a>. The keyboard is in the dialog, and back on its button, at once. With less motion it opens and shuts at once.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ dialog           # re-shoot after a change to dialog.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ dialog --check   # step 9: fails if a snapshot drifted</pre>
 </section>

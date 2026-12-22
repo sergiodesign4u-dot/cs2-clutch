@@ -56,6 +56,8 @@
 /* the two figures, the balance over the value of items held, each the link to its own place and never summed (D-28) */
 .header__figs { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-hair); }
 .header__fig { display: flex; margin-block: calc(-1 * var(--header-fig-hit)); padding-block: var(--header-fig-hit); color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.header__fig .fig__v { text-decoration: underline transparent; text-underline-offset: var(--space-thin); transition: text-decoration-color var(--dur-fast) var(--ease-standard); }
+@media (hover: hover) { .header__fig:hover .fig__v { text-decoration-color: currentColor; } } /* the figure is a link, so it underlines as one under the pointer (D-305, S2) */
 .header__fig:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); border-radius: var(--radius-xs); }
 /* the plus on Add funds, a glyph of two bars drawn as a fill */
 .header__plus { display: block; flex: none; width: var(--space-3); height: var(--space-3); border-radius: calc(var(--radius-xs) / 4); /* a glyph's corner, v4's 1px */
@@ -66,7 +68,7 @@
   .header { position: relative; z-index: auto; padding: var(--space-3) var(--space-4) var(--space-1); }
   .header::before { inset: var(--space-2) var(--space-2) 0; background: var(--bg-layer); box-shadow: var(--line-edge); }
   .header::after, .header__fall { display: none; }
-  .header__menu { display: flex; flex: none; align-items: center; justify-content: center; width: var(--size-tile); height: var(--size-tile); margin: calc(-1 * var(--size-hairline)) 0; padding: 0; border: 0; border-radius: var(--radius-tile); background: var(--bg-toggle); box-shadow: var(--line-edge); cursor: pointer; transition: background-color .2s; -webkit-tap-highlight-color: transparent; }
+  .header__menu { display: flex; flex: none; align-items: center; justify-content: center; width: var(--size-tile); height: var(--size-tile); margin: calc(-1 * var(--size-hairline)) 0; padding: 0; border: 0; border-radius: var(--radius-tile); background: var(--bg-toggle); box-shadow: var(--line-edge); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard); -webkit-tap-highlight-color: transparent; }
   .header__menu::after { content: ''; display: block; width: var(--size-burger-w); height: var(--size-burger-h); margin: auto; border-radius: calc(var(--radius-xs) / 4); background: var(--bg-burger-bars); }
   /* open: the drawer it opens is open, set by kit.js (aria-expanded) */
   .header__menu[aria-expanded="true"] { background: var(--bg-toggle-hover); }
@@ -89,7 +91,7 @@
   .header__fig:first-child::before { bottom: calc(-1 * var(--space-hair) / 2); }
   .header__fig:last-child::before { top: calc(-1 * var(--space-hair) / 2); }
 }
-@media (prefers-reduced-motion: reduce) { .header__fall > i { animation: none; } .header__menu { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .header__fall > i { animation: none; } }
 /* Add funds folds to a square of its height under 600, its words kept for a screen reader (D-232). The Header sets its Button's mode: the
    header is the shell and measures the window, so the rule moved here from button.css at stage 10 step 4 (D-290) */
 @media (width < 37.5rem) {

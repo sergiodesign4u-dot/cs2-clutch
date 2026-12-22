@@ -19,10 +19,10 @@
   --selbar-gap: var(--space-2); /* the bar's offset from the window's foot and from the bottom bar, the header strip's 8px; технічне рішення */
 }
 html:has(.selbar) { scroll-padding-bottom: calc(var(--selbar-room, 0px) + var(--size-bar) + var(--space-2) + var(--space-3)); } /* a card focused under the sticky Selection bar is scrolled clear of it: its height (items.js) plus its offset and a gap; stage 07 step 7, D-254, audit N2 */
-.selbar { container: selbar / inline-size; /* the place its stacked acts measure, stage 10 step 4 (D-290) */ position: sticky; z-index: 20; bottom: calc(var(--shell-sticky-bottom) + var(--selbar-gap)); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); box-sizing: border-box; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5); border-radius: var(--radius-m); background: var(--bg-layer); box-shadow: var(--depth-shell); transition: box-shadow .2s; }
+.selbar { container: selbar / inline-size; /* the place its stacked acts measure, stage 10 step 4 (D-290) */ position: sticky; z-index: 20; bottom: calc(var(--shell-sticky-bottom) + var(--selbar-gap)); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); box-sizing: border-box; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5); border-radius: var(--radius-m); background: var(--bg-layer); box-shadow: var(--depth-shell); transition: box-shadow var(--dur-fast) var(--ease-standard); }
 .selbar__sum { display: grid; gap: var(--space-1); min-width: 0; }
 .selbar__n { color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
-.selbar__sum > .fig .fig__v { transition: text-shadow .2s; }
+.selbar__sum > .fig .fig__v { transition: text-shadow var(--dur-fast) var(--ease-standard); }
 .selbar.is-picking .selbar__sum > .fig .fig__v { text-shadow: 0 0 var(--space-5) color-mix(in srgb, var(--text-money) 55%, transparent), var(--depth-figure-text); } /* lit as .pay-panel__offer-v */
 .selbar__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-4); }
 .selbar__pk { position: relative; padding: 0; border: 0; background: none; font-family: inherit; font-size: var(--size-chip); cursor: pointer; } /* Select all and Deselect all as Text links beside the count, so the four acts keep one row */
@@ -41,7 +41,6 @@ html:has(.selbar) { scroll-padding-bottom: calc(var(--selbar-room, 0px) + var(--
   .selbar__f { display: none; }
 }
 /* from 900 the bottom bar is gone and the bar stops 8px off the window's foot: --shell-sticky-bottom, layout.css (D-293) */
-@media (prefers-reduced-motion: reduce) { .selbar, .selbar__sum > .fig .fig__v { transition: none; } }
 
 /* THE CASH OUT FORM: inside the Dialog, what goes out read from what is ticked on the grid and never typed (the grey's coPicked), the fee
    and the smallest cash out of the network chosen, what arrives in coins at the peg and in the coin, under its title; on the Deposit dock's

@@ -31,6 +31,11 @@
    tier the same way (.case-stage__card--r1 to --r7); v4 lights Restricted and Mil-Spec a step brighter on the dark stage. State, set by stage.js:
    data-phase (none at rest, open, won), data-spin on a run (run, slow, land), --stage-charge 0 to 1, .case-stage--played, .is-landed, .is-driven,
    .is-at, .is-won, .is-leaving, .is-baked. */
+/* MOTION, a named exception to the three durations (D-305, the founder's yes): the opening is one choreography, approved at D-209 and D-236, so its
+   lengths stay literals here and in stage.js and are never rounded to --dur-*. The band and the columns fold and part by the count: .2s to .48s,
+   each column 60ms after the last. At rest the runs drift, 60s and 46s, and the pointers bob, 1.8s. The open: the cases step back, .3s to .45s; the
+   run, 4.6s and .6s more per case (stage.js). The landing: the card swells .45s, the pointers strike .55s, the flood .8s, the ring 1s, the odds
+   and Sell .4s after .55s, 90ms apart. With less motion nothing moves (the rules at the foot of each part, and stage.js). */
 .case-stage {
   --stage-h: 340px; /* v4 case-stage.css: .v4c-top[data-v="m"] .v4c-stage .v4c-frame[data-count], one height for the stage whatever the count and the phase; рішення користувача, D-209 (v4) carried by D-232 */
   --stage-inset: 22px; /* v4 case-page.css: .v4c-frame margin 0 22px, the stage's inset from the block's edge; the band runs back out through it; рішення користувача, D-209 (v4) carried by D-232 */
@@ -209,7 +214,7 @@
   .case-stage__run { animation: none; translate: -25% -50%; }
   .case-stage__col-run { animation: none; translate: 0 -20%; }
   .case-stage__mark, .case-stage__mark svg { transition: none; animation: none; }
-  .case-stage__band, .case-stage__col, .case-stage__cells > i, .case-stage__rest, .case-stage__card { transition: none; }
+  .case-stage[data-count] :is(.case-stage__band, .case-stage__col:nth-child(n), .case-stage__cells > i, .case-stage__rest, .case-stage__card) { transition: none; } /* as strong as the count's own rules, which it lost to until D-305 */
   .case-stage[data-phase="won"] .case-stage__flood { animation: none; opacity: 1; scale: 1 1; }
 }
 
@@ -248,7 +253,7 @@
 .case-stage.is-landed .outcome:not(.is-on) :is(.outcome__odds, .outcome__sell) { opacity: 0; }
 .case-stage.is-landed .outcome.is-on :is(.outcome__odds, .outcome__sell) { opacity: 0; animation: case-stage-in .4s ease-out calc(.55s + var(--i, 0) * 90ms) forwards; }
 @keyframes case-stage-in { from { opacity: 0; transform: translateY(var(--space-1-5)); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .case-stage__card, .case-stage[data-spin="land"] .case-stage__mark svg { transition: none; animation: none; }
+@media (prefers-reduced-motion: reduce) { .case-stage__card, .case-stage :is(.case-stage__band, .case-stage__col)[data-spin="land"] .case-stage__card.is-won, .case-stage[data-spin="land"] .case-stage__mark svg { transition: none; animation: none; }
   .case-stage.is-landed .case-stage__win::after { animation: none; }
   .case-stage.is-landed .outcome.is-on :is(.outcome__odds, .outcome__sell) { animation: none; opacity: 1; } }
 

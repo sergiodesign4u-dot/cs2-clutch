@@ -19,7 +19,7 @@
 }
 .methods { min-width: 0; }
 .methods__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--methods-tile), 1fr)); gap: var(--space-2); }
-.methods__t { position: relative; display: grid; justify-items: center; align-content: center; gap: var(--space-2-5); min-height: calc(var(--size-row) + var(--size-tap)); box-sizing: border-box; padding: var(--space-4) var(--space-2) var(--space-3); border-radius: var(--radius-card); background: var(--bg-tile-veil); box-shadow: var(--line-edge); color: var(--text-hi); font-size: var(--size-label); font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; transition: box-shadow .2s, translate .2s var(--motion-ease-settle); }
+.methods__t { position: relative; display: grid; justify-items: center; align-content: center; gap: var(--space-2-5); min-height: calc(var(--size-row) + var(--size-tap)); box-sizing: border-box; padding: var(--space-4) var(--space-2) var(--space-3); border-radius: var(--radius-card); background: var(--bg-tile-veil); box-shadow: var(--line-edge); color: var(--text-hi); font-size: var(--size-label); font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; transition: box-shadow var(--dur-fast) var(--ease-standard), translate var(--dur-fast) var(--ease-standard); }
 .methods__mark { display: grid; place-items: center; height: var(--methods-mark); max-width: 100%; }
 .methods__mark > img { display: block; width: auto; height: var(--methods-mark); max-width: 100%; border-radius: var(--radius-xs); object-fit: contain; }
 .methods__mark--skin > img { height: calc(1.5 * var(--methods-mark)); margin: calc(-.25 * var(--methods-mark)) 0; } /* a skin's picture stands in its transparent square: drawn half again as tall so the rifle reads at the plates' size */
@@ -27,7 +27,6 @@
 @media (hover: hover) { .methods__t:hover { translate: 0 calc(-1 * var(--size-lift)); box-shadow: inset 0 0 0 var(--size-hairline) var(--line-act); } }
 .methods__t > .badge { position: absolute; top: calc(-1 * var(--space-2)); left: var(--space-2); } /* the grey's ribbon on the corner, D-129 */
 .methods > .sec-head { margin-bottom: var(--space-5); } /* room for the ribbons of the first row */
-@media (prefers-reduced-motion: reduce) { .methods__t { transition: none; } }
 
 /* WHAT STILL WORKS: what a stop leaves open, each a Text link with its line under it on a row of its own, as many to a row as fit at five
    tap targets; the line under them says what does not lift the stop. One-off of 4.2, wireframes/deposit-ceiling-reached.html .wf-open-list;

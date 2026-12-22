@@ -118,6 +118,10 @@
     <li><b>Held components keep their own states:</b> Support and the social squares are the Button's, the language is the Popover menu's, the marks' stories are the Icon's. The footer writes none of them.</li>
     <li><b>No disabled look</b> and nothing the product's script sets on the footer itself.</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response, and emotion on the disc and the dot.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>A counter's tile rises and turns</td><td>hover, focus</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>A link's colour</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>A plate rises and lights, its arrow steps</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>A payment card rises and lights</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The 18+ disc turns once</td><td>hover on its plate</td><td><code>--footer-age-spin</code>, .7s</td><td><code>cubic-bezier(.2, .7, .2, 1)</code></td></tr><tr><td>The live dot, a loop</td><td>always</td><td><code>--footer-live-loop</code>, 2s</td><td><code>ease-in-out</code></td></tr></tbody></table></div>
+  <p class="kt-note">With less motion the disc does not turn and the dot stands still.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ footer           # re-shoot after a change to footer.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ footer --check   # step 9: fails if a snapshot drifted</pre>
 </section>

@@ -92,7 +92,7 @@
     function slide(li) { /* each card slides on its own translate, added, so two arrivals close together add up; cards past the far edge stay still */
       if (reduce || !li.animate) return;
       var w = li.offsetWidth + (parseFloat(getComputedStyle(run).columnGap) || 0), edge = (run.parentElement || run).getBoundingClientRect().right;
-      var kf = [{ translate: (-w) + 'px 0' }, { translate: '0 0' }], o = { duration: 405, easing: 'cubic-bezier(.22, .8, .3, 1)', composite: 'add' };
+      var kf = [{ translate: (-w) + 'px 0' }, { translate: '0 0' }], rs = getComputedStyle(d.documentElement), ds = rs.getPropertyValue('--dur-slow').trim(), o = { duration: parseFloat(ds) * (/ms$/.test(ds) ? 1 : 1000) || 0, easing: rs.getPropertyValue('--ease-enter').trim() || 'ease', composite: 'add' }; /* the motion tokens, D-305 */
       [].forEach.call(run.children, function (c) { if (c.getBoundingClientRect().left - w > edge) return; try { c.animate(kf, o); } catch (e) { c.animate(kf, { duration: o.duration, easing: o.easing }); } });
     }
     function arrive() {

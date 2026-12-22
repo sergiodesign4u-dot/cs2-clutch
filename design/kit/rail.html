@@ -139,6 +139,10 @@
     <li><b>No press face</b> in <code>kit.css</code>, and none is added: a row goes to its page. The sound tile and the language keep the Button's and the Popover menu's own states. The rail has no disabled look (D-58): a row not launched says so instead.</li>
     <li><b>The stories</b> of the toggle's lines, the speaker and the flag play under the pointer with motion allowed; with reduced motion they do not, so the snapshots show the lines at rest. With motion allowed, the toggle's lines turn to the white mark, <code>--bg-mark</code>, while they run.</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response, and connection of the drawer.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The words, the card, the toggle</td><td>hover, focus, current</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The logo grows a little</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The object rises out of its card</td><td>hover, focus</td><td><code>--dur-base</code></td><td><code>--ease-enter</code></td></tr><tr><td>Closed: the name comes out as a chip</td><td>hover, focus</td><td><code>--dur-fast</code>, <code>--dur-base</code></td><td><code>--ease-standard</code>, <code>--ease-enter</code></td></tr><tr><td>The drawer comes in, under 900px</td><td>open</td><td><code>--dur-base</code></td><td><code>--ease-enter</code></td></tr><tr><td>The drawer leaves</td><td>shut</td><td><code>--dur-fast</code></td><td><code>--ease-exit</code></td></tr><tr><td>The icons' stories</td><td>hover, focus</td><td><code>--motion-rail-icon</code></td><td><code>--motion-ease-rail-icon</code></td></tr></tbody></table></div>
+  <p class="kt-note">Folding the rail is there at once: it moves the whole page. With less motion everything above is there at once.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ rail           # re-shoot after a change to rail.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ rail --check   # step 9: fails if a snapshot drifted</pre>
 </section>
@@ -173,7 +177,7 @@ window.KIT_SHOTS = [
   { id: 'row', sel: '#so-cases', states: ['current'], current: '#an-cases', pad: 30 },
   { id: 'later', sel: '#so-battles', states: ['hover'], pad: 30 },
   { id: 'toggle', sel: '#so-toggle', states: ['hover', 'focus'] },
-  { id: 'logo', sel: '#so-logo', states: ['focus'] },
+  { id: 'logo', sel: '#so-logo', states: ['hover', 'focus'], pad: 12 },
   { id: 'chip', sel: '#sc-cases', states: ['hover', 'focus'], box: '#sc', pad: 0 },
   { id: 'tile', sel: '#sc-snd', states: ['hover', 'focus'], box: '#sc', pad: 0 }
 ];
@@ -181,7 +185,7 @@ window.KIT_SHOTS = [
   var C = [['row', 'hover', 'Cases under the pointer: its card lit, the case rising out of it', '--bg-stripes, --bg-mode-cases, --text-on-plate, --shadow-rail-peek'], ['row', 'focus', 'Cases on focus-visible: the lit card and the blue ring inside its edge', '--color-blue'],
     ['row', 'current', 'Cases the current page (aria-current): the card lit, the case standing on it', '--bg-mode-cases, --text-on-plate'], ['later', 'hover', 'A row not launched under the pointer: white on its card, its object standing', '--bg-mode-battles, --text-on-plate'],
     ['toggle', 'hover', 'The toggle under the pointer: the tile lifts', '--bg-toggle-hover'], ['toggle', 'focus', 'The toggle on focus-visible: the ring', '--line-focus'],
-    ['logo', 'focus', 'The logo on focus-visible: the ring round the link home', '--line-focus'], ['chip', 'hover', 'Closed, a mark under the pointer: its name comes out as a chip in its fill', '--bg-stripes, --bg-mode-cases, --shadow-rail-chip'],
+    ['logo', 'hover', 'The logo under the pointer: it grows a little', 'scale 1.04'], ['logo', 'focus', 'The logo on focus-visible: the ring round the link home', '--line-focus'], ['chip', 'hover', 'Closed, a mark under the pointer: its name comes out as a chip in its fill', '--bg-stripes, --bg-mode-cases, --shadow-rail-chip'],
     ['chip', 'focus', 'Closed, a mark on focus-visible: the chip and the ring', '--color-blue'], ['tile', 'hover', 'Closed, the sound under the pointer: its name as a dark chip', '--color-rail-tile-chip, --line-edge, --shadow-rail-chip'],
     ['tile', 'focus', 'Closed, the sound on focus-visible: the chip and the Button\'s ring', '--line-focus']];
   document.getElementById('cp-shots').innerHTML = C.map(function (c) { var f = 'screens/states/rail-' + c[0] + '-' + c[1] + '-';

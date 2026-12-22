@@ -139,6 +139,10 @@
     <li><b>Focus-visible</b> lands on the radio's input; the whole tile takes the ring, <code>--line-focus</code>, and the radio inside keeps its own.</li>
     <li><b>Hover</b>, on a tile not chosen, lifts it a step (2px, <code>--size-lift</code>) with the act's pink edge, as <code>kit.css</code> draws it; a chosen tile does not move. No press face is drawn, and none is added.</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>A provider's tile rises, its edge lights</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The offer's coins float and a light crosses it, loops</td><td>always</td><td><code>--motion-float</code>, <code>--motion-banner-sweep</code></td><td><code>ease-in-out</code></td></tr></tbody></table></div>
+  <p class="kt-note">The two loops are checked against the calm of a money screen at step 4. With less motion they stand still.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ payment-panel           # re-shoot after a change to payment-panel.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ payment-panel --check   # step 9: fails if a snapshot drifted</pre>
 </section>

@@ -117,11 +117,15 @@
 <section class="commit" data-price="12.40" data-state="outcome" aria-label="What you got"><div class="fig fig--money fig--l commit__net"><span class="fig__c">Spent 62.00&#160;coins &middot; items worth 48.10&#160;coins</span></div><details class="commit__rounds" id="s-rounds"><summary>Round details, 5 rounds</summary><p>Every round, in the order of the row above, which is the order of the reels.</p><ol><li>AK-47 Redline &middot; Float <b>0.1174</b> &middot; Pattern <b>418</b> &middot; <a class="link" href="#states">Check this round</a> &middot; <a class="link" href="#states">Inspect in game</a></li><li>Glock-18 Water Elemental &middot; Float <b>0.2210</b> &middot; Pattern <b>77</b> &middot; <a class="link" href="#states">Check this round</a> &middot; <a class="link" href="#states">Inspect in game</a></li></ol></details><div class="commit__acts"><button class="button button--primary button--l button--priced commit__wide" type="button" aria-label="Sell all 5 for 48.10 coins"><span>Sell all</span><span class="button__price"><i class="icon icon--coin" aria-hidden="true"></i>48.10</span></button><button class="button button--ghost button--l commit__wide" type="button">Open again</button></div><p class="commit__saved">All 5 saved to <a class="link" href="#states">My items</a>, where they can be sent to Steam. <strong>Selling cannot be undone.</strong></p><p class="commit__links"><a class="link link--arrow" href="#states">Check each of the 5 rounds</a><a class="link link--arrow" href="#states">Share a round</a></p></section>
   </div></div>
   <p>A snapshot of the same instance, dark on the left and light on the right, taken with reduced motion.</p>
-  <div class="cp-shots"><figure class="cp-shot"><div class="kt-pair"><div><img src="screens/states/commit-block-rounds-focus-dark.png" alt="Round details focus-visible, dark theme" loading="lazy"></div><div><img src="screens/states/commit-block-rounds-focus-light.png" alt="Round details focus-visible, light theme" loading="lazy"></div></div><figcaption><b>Focus-visible, Round details</b> <code>--line-focus, 4px corners</code></figcaption></figure></div>
+  <div class="cp-shots"><figure class="cp-shot"><div class="kt-pair"><div><img src="screens/states/commit-block-rounds-hover-dark.png" alt="Hover, Round details, dark theme" loading="lazy"></div><div><img src="screens/states/commit-block-rounds-hover-light.png" alt="Hover, Round details, light theme" loading="lazy"></div></div><figcaption><b>Hover, Round details</b> <code>--text-link</code></figcaption></figure><figure class="cp-shot"><div class="kt-pair"><div><img src="screens/states/commit-block-rounds-focus-dark.png" alt="Round details focus-visible, dark theme" loading="lazy"></div><div><img src="screens/states/commit-block-rounds-focus-light.png" alt="Round details focus-visible, light theme" loading="lazy"></div></div><figcaption><b>Focus-visible, Round details</b> <code>--line-focus, 4px corners</code></figcaption></figure></div>
   <ul class="kt-list">
-    <li><b>No hover and no press of its own:</b> kit.css draws none on the summary, and the block never draws one for a control it holds.</li>
+    <li><b>Hover</b> on Round details turns its words the link's pink, as the Disclosure does (D-305). No press face, and the block never draws one for a control it holds.</li>
     <li><b>No disabled look.</b> Short, the act stays live: a press refuses and puts the focus on Add funds beside the reason (D-58). Only the Button's busy face while it rolls.</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>Round details' colour</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr></tbody></table></div>
+  <p class="kt-note">The price, the balance and the outcome change at once: money must not be late.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ commit-block           # re-shoot after a change to commit-block.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ commit-block --check   # step 9: fails if a snapshot drifted</pre>
 </section>
@@ -147,7 +151,7 @@ node design/kit/tools/shoot-states.js http://localhost:8765/ commit-block --chec
 <script>
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.firstElementChild.getBoundingClientRect(), t = b.nextElementSibling; if (t) t.textContent = b.dataset.label + ': ' + Math.round(r.width) + ' x ' + Math.round(r.height); });
 window.KIT_SHOTS = [
-  { id: 'rounds', sel: '#s-rounds > summary', states: ['focus'], pad: 18 }
+  { id: 'rounds', sel: '#s-rounds > summary', states: ['hover', 'focus'], pad: 18 }
 ];
 </script>
 <script src="_tokens.js"></script>

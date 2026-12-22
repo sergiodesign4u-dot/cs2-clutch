@@ -69,7 +69,7 @@
    Radio's label, so the press, the keyboard and a screen reader keep a real radio */
 .pay-panel__provs { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--pay-prov), 1fr)); gap: var(--space-3); }
 .pay-panel__prov { position: relative; display: grid; justify-items: center; align-content: center; gap: var(--space-2); min-height: var(--pay-prov-h); box-sizing: border-box; padding: var(--space-4) var(--space-3) var(--space-3);
-  border-radius: var(--radius-card); background: var(--bg-stripes), var(--bg-tile-veil); box-shadow: var(--line-edge); color: var(--text-body); cursor: pointer; transition: box-shadow .2s, translate .2s var(--motion-ease-settle); }
+  border-radius: var(--radius-card); background: var(--bg-stripes), var(--bg-tile-veil); box-shadow: var(--line-edge); color: var(--text-body); cursor: pointer; transition: box-shadow var(--dur-fast) var(--ease-standard), translate var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
 .pay-panel__prov > .radio { position: absolute; top: var(--space-2-5); right: var(--space-2-5); } /* placing: the Radio pinned to the tile's corner */
 .pay-panel__prov-mark { display: grid; place-items: center; width: var(--size-tile); height: var(--size-tile); border-radius: 50%; background: var(--bg-veil); box-shadow: var(--line-lit-top), var(--line-edge); color: var(--text-hi); font-size: var(--size-title); font-weight: 900; line-height: 1; } /* a sample provider's mark: its letter in a ring, until real providers are named (D-124) */
 .pay-panel__prov-n { color: var(--text-hi); font-size: var(--size-label); font-weight: 700; line-height: 1.2; }
@@ -92,7 +92,7 @@
   .pay-panel__body { grid-template-columns: minmax(0, 1fr) var(--pay-dock); gap: var(--space-6); }
   .pay-panel__side { position: sticky; top: var(--space-4); }
 }
-@media (prefers-reduced-motion: reduce) { .pay-panel__prov { transition: none; } .pay-panel__offer::after, .pay-panel__offer-art > i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pay-panel__offer::after, .pay-panel__offer-art > i { animation: none; } }
 
 /* modifiers needed by Deposit, D-237. A column of a route's rows, the gift card sellers or the skins to pick, 12px apart, as the grey's
    wf-stack and wf-skindep stand them; a seller's denominations in a row that wraps, as the Amount field's presets; a route's pane, its chosen

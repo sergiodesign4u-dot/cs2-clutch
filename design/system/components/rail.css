@@ -70,14 +70,15 @@
 
 .rail { position: relative; display: flex; flex-direction: column; box-sizing: border-box; color: var(--text-base); font-family: var(--font-family); font-size: var(--size-text); line-height: 1.2; }
 /* the logo: the link home, the Logo atom at S; the rail places it */
-.rail__logo { z-index: 2; }
+.rail__logo { z-index: 2; transition: scale var(--dur-fast) var(--ease-standard); }
+@media (hover: hover) { .rail__logo:hover { scale: 1.04; } } /* the way home answers the pointer (D-305, S10) */
 /* a row: its mark, its name; its card the mode's fill under the stripes, lit where it is the current page and under the pointer */
 .rail__item { position: relative; isolation: isolate; display: flex; align-items: center; gap: var(--space-3); box-sizing: border-box; min-height: var(--rail-row); margin: 0 0 var(--space-hair); padding: 0 var(--space-4) 0 var(--rail-row-start);
-  color: var(--text-meta); font-size: var(--size-label); font-weight: 500; letter-spacing: var(--tracking-mode-name); line-height: 1.2; text-decoration: none; text-transform: uppercase; transition: color .16s; }
+  color: var(--text-meta); font-size: var(--size-label); font-weight: 500; letter-spacing: var(--tracking-mode-name); line-height: 1.2; text-decoration: none; text-transform: uppercase; transition: color var(--dur-fast) var(--ease-standard); }
 .rail__item:not(.rail__item--later) { margin-top: var(--space-4); color: var(--text-hi); font-weight: 900; }
-.rail__item::before { content: ''; position: absolute; z-index: -1; inset: var(--space-hair) var(--space-2); border-radius: var(--radius-card); background: var(--bg-stripes), var(--rail-fill); opacity: 0; pointer-events: none; transition: opacity .16s, filter .16s; }
+.rail__item::before { content: ''; position: absolute; z-index: -1; inset: var(--space-hair) var(--space-2); border-radius: var(--radius-card); background: var(--bg-stripes), var(--rail-fill); opacity: 0; pointer-events: none; transition: opacity var(--dur-fast) var(--ease-standard), filter var(--dur-fast) var(--ease-standard); }
 .rail__item::after { content: ''; position: absolute; z-index: 0; right: var(--rail-peek-right); bottom: var(--space-hair); width: var(--rail-peek); height: var(--rail-peek); background: var(--rail-peek-art) center bottom / contain no-repeat;
-  filter: var(--shadow-rail-peek); opacity: 0; transform: translateY(var(--space-2)) scale(.8); transform-origin: 50% 100%; pointer-events: none; transition: opacity .16s, transform .24s var(--motion-ease-settle); }
+  filter: var(--shadow-rail-peek); opacity: 0; transform: translateY(var(--space-2)) scale(.8); transform-origin: 50% 100%; pointer-events: none; transition: opacity var(--dur-fast) var(--ease-standard), transform var(--dur-base) var(--ease-enter); }
 .rail__item--cases::after { right: var(--space-3); bottom: var(--space-1); width: var(--rail-peek-cases); height: var(--rail-peek-cases); }
 .rail__mark { display: grid; place-items: center; flex: 0 0 var(--size-nav-mark); width: var(--size-nav-mark); height: var(--size-nav-mark); font-size: var(--size-nav-mark); }
 .rail__label { position: relative; z-index: 1; flex: 1 1 auto; min-width: 0; }
@@ -122,7 +123,7 @@
   .rail__logo { position: absolute; top: var(--rail-strip-mid); left: var(--rail-logo-x, calc(50cqw - var(--rail-edge))); translate: -50% -50%; }
   .rail__item { min-height: clamp(var(--rail-row-min), calc((100dvh - var(--rail-rest)) / 9 - var(--space-hair)), var(--rail-row)); }
   .rail__toggle { display: block; position: absolute; z-index: 3; top: calc(var(--rail-strip-mid) - var(--size-tile) / 2); left: var(--space-2); width: var(--size-tile); height: var(--size-tile); padding: 0; border: 0; border-radius: var(--radius-tile);
-    background: var(--bg-toggle); box-shadow: var(--line-edge); cursor: pointer; transition: background-color .2s; }
+    background: var(--bg-toggle); box-shadow: var(--line-edge); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard); }
   .rail__toggle::after { content: ''; position: absolute; inset: 0; width: var(--size-burger-w); height: var(--size-burger-h); margin: auto; border-radius: calc(var(--radius-xs) / 4); background: var(--bg-burger-bars); } /* a glyph's corner, v4's 1px, as the popover's copy glyph keeps its 2px */
   .rail__toggle:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
   /* open over the page, set by kit.js where the product column is 1440px or less: fixed at the column's left edge, the page dimmed */
@@ -136,7 +137,7 @@
   .rail.is-closed .rail__sec > span { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .rail.is-closed .rail__label { position: absolute; z-index: 60; left: calc(100% + var(--space-1)); top: 50%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; box-sizing: border-box; min-width: var(--rail-chip-w); min-height: var(--size-tap);
     padding: var(--space-1-75) var(--space-3-5); border-radius: var(--radius-card); background: var(--bg-stripes), var(--rail-fill); box-shadow: var(--shadow-rail-chip); color: var(--text-on-plate); font-size: var(--size-xs); font-weight: 900; letter-spacing: var(--tracking-snug); line-height: 1.2; white-space: nowrap;
-    opacity: 0; translate: 0 -50%; clip-path: var(--rail-chip-hide); pointer-events: none; transition: opacity .12s, clip-path .26s var(--motion-ease-settle); }
+    opacity: 0; translate: 0 -50%; clip-path: var(--rail-chip-hide); pointer-events: none; transition: opacity var(--dur-fast) var(--ease-standard), clip-path var(--dur-base) var(--ease-enter); }
   .rail.is-closed .rail__label > .rail__soon { position: static; display: block; width: auto; height: auto; margin-top: var(--space-hair); overflow: visible; clip-path: none; color: var(--color-rail-chip-sub); font-size: var(--rail-chip-sub); font-weight: 700; letter-spacing: var(--tracking-caps); }
   .rail.is-closed :is(.rail__item--cases, .rail__item--battles, .rail__item--showdowns, .rail__item--upgrade) > .rail__label { padding-right: var(--rail-chip-room); }
   .rail.is-closed :is(.rail__item--cases, .rail__item--battles, .rail__item--showdowns, .rail__item--upgrade) > .rail__label::before { content: ''; position: absolute; right: var(--space-2); bottom: var(--space-hair); width: var(--rail-chip-peek); height: var(--rail-chip-peek); background: var(--rail-peek-art) center bottom / contain no-repeat; filter: var(--shadow-rail-peek); }
@@ -147,7 +148,7 @@
   /* the sound and the language name themselves beside their tile, on the strip's dark */
   .rail.is-closed .rail__amb-i[data-lbl]::after { content: attr(data-lbl); position: absolute; z-index: 60; left: calc(100% + var(--rail-tile-chip-gap)); top: 50%; display: flex; align-items: center; box-sizing: border-box; min-height: var(--size-tap); padding: 0 var(--space-4); border-radius: var(--radius-card);
     background: var(--color-rail-tile-chip); box-shadow: var(--line-edge), var(--shadow-rail-chip); color: var(--text-on-plate); font-size: var(--size-xs); font-weight: 900; letter-spacing: var(--tracking-snug); line-height: 1.2; text-transform: uppercase; white-space: nowrap;
-    opacity: 0; translate: 0 -50%; clip-path: var(--rail-chip-hide); pointer-events: none; transition: opacity .12s, clip-path .26s var(--motion-ease-settle); }
+    opacity: 0; translate: 0 -50%; clip-path: var(--rail-chip-hide); pointer-events: none; transition: opacity var(--dur-fast) var(--ease-standard), clip-path var(--dur-base) var(--ease-enter); }
   .rail.is-closed .rail__amb-i:has(:focus-visible)::after { opacity: 1; clip-path: var(--rail-chip-show); }
   @media (hover: hover) {
     .rail__toggle:hover { background: var(--bg-toggle-hover); }
@@ -160,11 +161,11 @@
 }
 /* under 900px: the drawer the header's burger opens (.is-open, set by kit.js), one column that scrolls when a short phone cannot hold it; its logo leads it */
 @media (width < 56.25rem) {
-  .rail { position: fixed; z-index: 70; inset: 0 auto 0 0; width: var(--rail-drawer-w); max-width: var(--rail-drawer-max); gap: var(--space-2); padding: 0 0 var(--space-3); overflow-y: auto; translate: -100% 0; visibility: hidden; transition: translate .2s, visibility 0s .2s; }
+  .rail { position: fixed; z-index: 70; inset: 0 auto 0 0; width: var(--rail-drawer-w); max-width: var(--rail-drawer-max); gap: var(--space-2); padding: 0 0 var(--space-3); overflow-y: auto; translate: -100% 0; visibility: hidden; transition: translate var(--dur-fast) var(--ease-exit), visibility 0s var(--dur-fast); }
   /* closed, the drawer leaves the tree and the tab order once it has slid out, not only the screen (stage 10 step 3, D-289): moved off the
      left edge alone it held 4 tab stops no one could see; open, it is visible at once and slides in */
   .rail::before { content: ''; position: fixed; z-index: -1; inset: 0 auto 0 0; width: var(--rail-drawer-w); max-width: var(--rail-drawer-max); border-radius: 0 var(--radius-m) var(--radius-m) 0; background: var(--bg-panel); box-shadow: var(--shadow-rail-drawer); pointer-events: none; }
-  .rail.is-open { translate: none; visibility: visible; transition: translate .2s; }
+  .rail.is-open { translate: none; visibility: visible; transition: translate var(--dur-base) var(--ease-enter); }
   .rail.is-open::before { box-shadow: var(--shadow-rail-drawer), var(--rail-drawer-depth-open); }
   .rail.is-open .rail__scrim { display: block; }
   .rail__logo { flex: none; box-sizing: border-box; min-height: var(--size-header); padding: var(--space-2) var(--rail-row-start) 0; }
@@ -172,7 +173,6 @@
 }
 /* the Logo is not interactive by itself (logo.css): the rail's link home draws its ring */
 .rail__logo:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
-@media (prefers-reduced-motion: reduce) { .rail, .rail__item, .rail__item::before, .rail__item::after, .rail__label, .rail__toggle, .rail__amb-i::after { transition: none; } }
 
 /* the rail's own controls play stories too, D-235, v4 rail-icons.css: the sound's speaker kicks and its waves run out, muted it shakes its
    head (its drawing is laid in by motion.js and read off aria-pressed); the language's flag turns over like a card; the burger's three lines,

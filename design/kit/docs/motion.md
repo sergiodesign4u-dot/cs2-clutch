@@ -29,7 +29,7 @@ The tokens of motion are primitives in `design/system/tokens.css`, at the end of
 |---|---|---|---|
 | `--dur-fast` | `200ms` | response: hover, press, focus | The founder's pick on the Motion page (`D-300`), over 150: the value the product already writes most, 72 times in part A, so the answer keeps the pace people see today. Part A: one job written at six values, 80 to 250ms; all six come to this at step 3. |
 | `--dur-base` | `300ms` | a change inside a component | The founder's yes at step 3 (`D-301`), up from 250: beside `--dur-fast` at 200 the two read as one speed. Part A, the middle band 220 to 350ms; 300 is what the product writes most after 200, 19 times. |
-| `--dur-slow` | `400ms` | a large element appearing | The founder's `--motion-disclosure` .4s (`D-209` carried by `D-235`), the one appearance the product already draws; part A, 400 and 450 written ten times each. Needed: the layers and the rail's drawer appear. |
+| `--dur-slow` | `400ms` | a large element appearing | The founder's `--motion-disclosure` .4s (`D-209` carried by `D-235`), the one appearance the product already draws; part A, 400 and 450 written ten times each. Needed: the answer slides open, the ticker's row makes room; the dialogs and the rail's drawer take `--dur-base` (`D-305`). |
 
 No fourth: no row of part B stays open without one. The loops (the live dot's 1.6s, the banner's, the rare marks') are not durations of a job but the length of a loop, and the emotion job's own.
 
@@ -69,11 +69,11 @@ Written in the same pass as the tokens, directly under the primitive block:
 
 ### Not yet: what later steps fill
 
-- **Components** (step 3): each component's transitions onto these tokens, the `--motion-*` tokens of v4 sorted, 26 of 28 left, the 9 declarations moved out of the screen files, the eight missing states of Q2. Rounds 1 and 2, the atoms and the molecules, are done (below); round 3 is the organisms.
+- **Components** (step 3): each component's transitions onto these tokens, the `--motion-*` tokens of v4 sorted, 26 of 28 left, the 9 declarations of the screen files put on the tokens where they stand, the eight missing states of Q2. All three rounds, the atoms, the molecules and the organisms, are done (below).
 - **Patterns, screen states and the move between screens** (step 4): the fork A, B or C between screens; the one pattern, Page head, moves nothing.
 - **What the override does not reach** (step 5): the cost of a frame, the reduced motion audit by emulation, and every motion that does not read the tokens.
 
-## Step 3: the components (`D-300` to `D-303`)
+## Step 3: the components (`D-300` to `D-305`)
 
 ### Round 1, the atoms
 
@@ -155,40 +155,40 @@ Lengths outside the three durations, all the emotion job, each named beside its 
 
 ### Round 3, the organisms
 
-Every one of the 23 organisms has a verdict, written before any css. **23 organisms: 10 move, 13 do not.** Nothing below is in the css yet: it waits for the founder's answers. An atom or a molecule inside keeps the motion of rounds 1 and 2.
+Every one of the 23 organisms has a verdict, written before any css (`D-304`), and since `D-305` the css does what the table says. **23 organisms: 10 move, 13 do not.** With the atoms and the molecules, 40 of 72 components move. The last column is the computed style on each component's page, the same in Chromium and WebKit; with less motion every transition reads 1ms and no loop runs.
 
-| # | Component | States | Moment rows | Verdict | Before | What changes, or why not |
-|---|---|---|---|---|---|---|
-| 1 | Header | focus and hover on the figures (S2), the burger's hover and open | 105 to 108 | moves | the burger's ground `.2s`; the art falling behind, two loops of `9s`; the figures have no hover | the burger on `--dur-fast`; the balance and the value get a hover on `--dur-fast` (S2); the falling art stays, emotion |
-| 2 | Rail | hover, focus, current, closed and its chips, the drawer | 109 to 117 | moves | a row `.16s`, its picture `.24s`; the chips `.12s` and `.26s`; the drawer slides in `.2s`; the icons' stories | rows and the toggle on `--dur-fast`, the row's picture and the chips on `--dur-base`, the drawer on `--dur-base`; the logo gets a hover (S10); the stories stay. Folding the rail stays at once: it moves the whole page, and motion there would cost every frame |
-| 3 | Bottom bar | hover, focus, current | 91 to 93 | moves | nothing, the colour jumps | the colour on `--dur-fast` |
-| 4 | Footer | hover and focus on the counters, links, plates and payment cards | 96 to 104 | moves | the counters `.25s`, plates and cards `.2s`, the links jump; the 18+ disc turns once, `.7s`; the live dot, a loop | all of it on `--dur-fast`; the disc and the dot stay, emotion, their lengths named in the file |
-| 5 | Ticker | running, the pause's hover and focus, held, a drop arriving | 119 to 122 | moves | the arrival `.9s`, the row slides `.4s` by script; the dot, a loop; the pause's light jumps | the pause's light on `--dur-fast`; the row's slide on `--dur-slow`; the arrival and the dot stay, emotion. The pause takes the dot's place at once: a control must not be late |
-| 6 | Case stage | set by the script: open, won, landed | emotion table | moves | the reveal: about thirty lengths, `.2s` to `4.6s` and longer | stays whole, emotion, "amplifies the reveal" (Q2) |
-| 7 | Commit block | focus on Round details; hover ordered (S6) | 94, 95 | moves | nothing | Round details get a hover on `--dur-fast` (S6); the figures change at once, since money must not be late |
-| 8 | How this case works | played once when it comes into view | emotion table | moves | the pin runs `1.2s`, then the words and the prize, after `.9s` to `2.1s` | stays whole, emotion: it shows how a ticket finds its prize (Q2) |
-| 9 | Payment panel | hover, focus and chosen on a way to pay | 125 to 127 | moves | the edge and the lift `.2s`; the offer's coins and light, loops | the edge and the lift on `--dur-fast`; the loops stay until step 4 checks them against the calm of a money screen |
-| 10 | Dialog | open, closed | 128 | moves | nothing, it jumps open and shut | the page dims and the dialog rises on `--dur-base`, on a phone from the foot as a sheet; it leaves on `--dur-fast` with `--ease-exit` (Q1) |
-| 11 | Case grid | none | none | does not move | nothing | no interactive state; the tiles keep their own |
-| 12 | Item grid | none | none | does not move | nothing | no interactive state; the cards keep their own |
-| 13 | Mode row | none | none | does not move | nothing | no interactive state; the cards keep their own |
-| 14 | Recent drops | focus on the strip | 118 | does not move | nothing | motion would harm: a focus ring must be there at once; the cards keep their own |
-| 15 | Data table | none | none | does not move | nothing | no interactive state |
-| 16 | Proof fields | none | none | does not move | nothing | no interactive state; Copy is the Button's |
-| 17 | Deposit dock | none of its own | none | does not move | nothing | the refusal is the Field's, which nudges |
-| 18 | Limits panel | none of its own | none | does not move | nothing | the answer to Save is a sentence, there at once |
-| 19 | Verify form | none of its own | none | does not move | nothing | the refusals are the Text field's |
-| 20 | Status notice | none | none | does not move | nothing | no interactive state |
-| 21 | Proof block | focus on a link | 123 | does not move | nothing | motion would harm: a focus ring must be there at once |
-| 22 | Case head | none of its own | 124 | does not move | nothing | How it works is the Text link's |
-| 23 | Sign-in block | none of its own | none | does not move | nothing | a missing tick is the Field's, which nudges |
+| # | Component | States | Moment rows | Verdict | Before | Now, or why not | Measured |
+|---|---|---|---|---|---|---|---|
+| 1 | Header | focus and hover on the figures (S2), the burger's hover and open | 105 to 108 | moves | the burger's ground `.2s`; the art falling behind, two loops of `9s`; the figures have no hover | the burger on `--dur-fast`; the balance and the value get a hover on `--dur-fast` (S2); the falling art stays, emotion | text-decoration-color, background-color .2s; loops 9s |
+| 2 | Rail | hover, focus, current, closed and its chips, the drawer | 109 to 117 | moves | a row `.16s`, its picture `.24s`; the chips `.12s` and `.26s`; the drawer slides in `.2s`; the icons' stories | rows and the toggle on `--dur-fast`, the row's picture and the chips on `--dur-base`, the drawer on `--dur-base`; the logo gets a hover (S10); the stories stay. Folding the rail stays at once: it moves the whole page, and motion there would cost every frame. The drawer leaves on `--dur-fast` with `--ease-exit` | color, filter, opacity, scale, background-color .2s; transform, clip-path .3s; the drawer .3s in, .2s out |
+| 3 | Bottom bar | hover, focus, current | 91 to 93 | moves | nothing, the colour jumps | the colour on `--dur-fast` | color .2s |
+| 4 | Footer | hover and focus on the counters, links, plates and payment cards | 96 to 104 | moves | the counters `.25s`, plates and cards `.2s`, the links jump; the 18+ disc turns once, `.7s`; the live dot, a loop | all of it on `--dur-fast`; the disc and the dot stay, emotion, their lengths named in the file | color, filter, rotate, translate .2s; the dot 2s; the disc .7s, read in the css |
+| 5 | Ticker | running, the pause's hover and focus, held, a drop arriving | 119 to 122 | moves | the arrival `.9s`, the row slides `.4s` by script; the dot, a loop; the pause's light jumps | the pause's light on `--dur-fast`; the row's slide on `--dur-slow`; the arrival and the dot stay, emotion. The pause takes the dot's place at once: a control must not be late | filter .2s; the slide .4s; ticker-arrive .9s; the halo 1.6s |
+| 6 | Case stage | set by the script: open, won, landed | emotion table | moves | the reveal: about thirty lengths, `.2s` to `4.6s` and longer | stays whole, emotion, "amplifies the reveal", a named exception | .2s to .5s; flood .8s, ring 1s; loops 46s and 60s; the run read in `stage.js` |
+| 7 | Commit block | focus on Round details; hover (S6) | 94, 95 | moves | nothing | Round details get a hover on `--dur-fast` (S6); the figures change at once, since money must not be late | color .2s |
+| 8 | How this case works | played once when it comes into view | emotion table | moves | the pin runs `1.2s`, then the words and the prize, after `.9s` to `2.1s` | stays whole, emotion: it shows how a ticket finds its prize, a named exception | 1.2s; .3s, .4s, .5s |
+| 9 | Payment panel | hover, focus and chosen on a way to pay | 125 to 127 | moves | the edge and the lift `.2s`; the offer's coins and light, loops | the edge and the lift on `--dur-fast`; the loops stay until step 4 checks them against the calm of a money screen | box-shadow, translate, color .2s; loops |
+| 10 | Dialog | open, closed | 128 | moves | nothing, it jumps open and shut | the page dims and the dialog rises on `--dur-base`, on a phone from the foot as a sheet; it leaves on `--dur-fast` with `--ease-exit` | opacity, translate .3s in, .2s out, `display` with them |
+| 11 | Case grid | none | none | does not move | nothing | no interactive state; the tiles keep their own | only the Button's inside it |
+| 12 | Item grid | none | none | does not move | nothing | no interactive state; the cards keep their own | no transition, no animation |
+| 13 | Mode row | none | none | does not move | nothing | no interactive state; the cards keep their own | no transition, no animation |
+| 14 | Recent drops | focus on the strip | 118 | does not move | nothing | motion would harm: a focus ring must be there at once; the cards keep their own | no transition, no animation |
+| 15 | Data table | none | none | does not move | nothing | no interactive state | no transition, no animation |
+| 16 | Proof fields | none | none | does not move | nothing | no interactive state; Copy is the Button's | no transition, no animation |
+| 17 | Deposit dock | none of its own | none | does not move | nothing | the refusal is the Field's, which nudges | no transition, no animation |
+| 18 | Limits panel | none of its own | none | does not move | nothing | the answer to Save is a sentence, there at once | no transition, no animation |
+| 19 | Verify form | none of its own | none | does not move | nothing | the refusals are the Text field's | no transition, no animation |
+| 20 | Status notice | none | none | does not move | nothing | no interactive state | no transition, no animation |
+| 21 | Proof block | focus on a link | 123 | does not move | nothing | motion would harm: a focus ring must be there at once | no transition, no animation |
+| 22 | Case head | none of its own | 124 | does not move | nothing | How it works is the Text link's | no transition, no animation |
+| 23 | Sign-in block | none of its own | none | does not move | nothing | a missing tick is the Field's, which nudges | no transition, no animation |
 
-The nine motion lines in the files of screens belong to four blocks that are no components: the selection bar, the Steam state, the catalogue's head and the ways to pay. They go onto the tokens where they stand, instead of moving to a component's file as part B planned: motion lives beside the block it moves.
+### What the founder decided before round 3
 
-### Questions to the founder before round 3
+- **The dialogs open and shut with motion:** the page dims and the dialog rises in 300ms, under 600px from the foot of the screen, and leaves in 200ms on the founder's fold, `--ease-exit`, its first use in the product.
+- **The case opening keeps its own lengths:** Case stage and How this case works are one choreography each, kept whole as named exceptions, their lengths named at the head of their files.
 
-- **Q1. The dialogs open and shut with motion?** Sign in, Add funds, Cash out and the filters jump today. Recommended: the page dims and the dialog rises on `--dur-base`; it leaves faster, on `--dur-fast`, with the founder's fold as the exit curve, `--ease-exit`, its first use.
-- **Q2. The case opening keeps its own lengths?** The Case stage and How this case works are one choreography each, already approved, and three durations would flatten them. Recommended: keep both whole, as named exceptions, each length named in its file.
+**The blocks of the screens' files** (the selection bar, the Steam state, the catalogue's head, the ways to pay) are no components: their transitions read `--dur-fast` where they stand, and their loops stay. **Found and fixed on the way:** with less motion the case stage's columns and band still folded, and its winning card still swelled; the rule that stops them was weaker than the count's own.
 
 ## A. The census: how it is
 

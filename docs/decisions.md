@@ -8842,3 +8842,19 @@ The atoms keep their places for their own reason: a component measures its neare
 **Asked.** Two questions: the dialogs opening and leaving with motion; the case opening keeping its own lengths as a named exception.
 
 **Next.** The founder's answers, then the organisms' css.
+
+## D-305. Stage 11 step 3, round 3: the organisms' motion on the tokens
+
+**Date.** 22 December 2026. **Founder.** "да" (yes) to both questions of `D-304`: the dialogs open and shut with motion; the case opening keeps its own lengths as a named exception.
+
+**What was made.** The 10 organisms that move read `--dur-*` and `--ease-*`, or a named length where the job is emotion; the 13 others stay still. Every dialog dims the page and rises in 300ms, under 600px from the foot of the screen, and leaves in 200ms on `--ease-exit`, in css alone: `[hidden]` keeps its meaning at once for the script and the keyboard, and a browser without `@starting-style` opens the dialog at once. The header's two figures, the rail's logo and Round details answer the pointer. The rail's drawer comes in in 300ms and leaves in 200. The screens' files read the same tokens.
+
+**Fixed on the way.** With less motion the case stage's columns and band still folded and its winning card still swelled: the rule that stops them lost to the count's own. Now they stand.
+
+**Kept.** Folding the rail and the money figures change at once: one moves the whole page, the other must not be late.
+
+**Documentation.** A Motion part under States on the 10 pages, the Motion column in `design/kit/inventory.md`, the measured table in `design/kit/docs/motion.md` and on `design/kit/motion.html`.
+
+**Proof.** The computed style of every element on 59 screen states and the overview, at 1440 and 360 with less motion, against the commit before: 120 loads, nothing drawn differs at rest; what differs is where a shut dialog waits and the underline of the header's figures, which is clear until the pointer comes, and the case stage's known one column, its script caught mid step. The transitions read on the 23 pages in Chromium and WebKit, the same in both. In both engines, frame by frame: Sign in, Add funds, Cash out and the filters open and leave, the keyboard goes into the dialog and back to its button, no sideways scroll at 360; the rail's drawer; the ticker's row slides in 400ms. State shots: the old ones unchanged against a fresh shot of the commit before, six new, the logo's two focus shots taken with a wider margin. Not checked: a real iPhone.
+
+**Next.** The founder tries the organisms; then step 4, the moves between states and between screens.
