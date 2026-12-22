@@ -455,10 +455,19 @@ The stand's own two controls, `.nav-grip` and `.kp-gh`, are not the product and 
 
 **Found on the way, in Safari:** after a name was typed in the Catalogue's filters, the first press on Show cases did nothing. Leaving the field counted the cases again and replaced the button's words under the finger, and Safari drops such a press. The words are now changed in place.
 
+### What the founder decided after step 5
+
+- **No safety net on `*`.** It would hide a mistake of stage 12. The check of this step is a tool, `design/kit/tools/less-motion.js`, and runs on every batch.
+- **The shadows and the filters stay as they are.**
+
+## Step 6: the final check, first pass (`D-309`)
+
+The table, with who found what, is in `critique.md`, "Stage 11, step 6", and on the Motion page. 8 rows to fix, 3 withdrawn on verification, one for the founder.
+
 ### Questions to the founder
 
-- **No safety net on `*`, but a check instead?** The net would hold every length at 1ms by force, so a mistake of stage 12 would be hidden, not found. Recommended: no net; the check of this step becomes a tool in `design/kit/tools/` and runs on every batch of stage 12.
-- **Leave the shadows and the filters as they are?** Recommended: yes, all of them, since one element at a time draws them.
+- **Keep the small nudge on a missed tick, at Sign in and Add funds?** Recommended: keep. It shows which box to tick, and the words beside it stay calm. It becomes a named exception to "no shake".
+- **Carry out the table as proposed?** Rows 1 to 4 and 6 to 9.
 
 ## A. The census: how it is
 

@@ -530,3 +530,28 @@ Asked by the founder after the close of stage 10: "давай сделаем а�
 | W1 | Page with no sidebar | Claude (crawl) | 133 `wireframes/*.html` | | | withdrawn on verification: the grey carries its own panel, `wireframes/CLAUDE.md` rule 4 |
 
 **Clean, with the count:** 482 loads of the 241 pages outside the stand, 0 failed requests, 0 script errors, 0 sideways scroll; the stand, 83 pages at 375 and 1440, 0 errors and 0 sideways scroll; press areas, 42 controls on the screens at 360, none under 32; width `@media` 26, all at the two points, 0 in screen files and in `design/*.html`; 133 roles with both themes; 71 components with all five things, 284 links; 201 registry entries and 857 section ids; 76 markdown files each with a visible place; 0 em dashes in 613 files.
+
+## Stage 11, step 6: the check, first pass, 22 Dec 2026
+
+Five sets, each taken whole before they were put together. **Computed style:** 580 loads of 145 pages, at a measured 360 and 1440, with and without less motion; no page scrolls sideways. **In use:** 12 acts in Chromium and WebKit; no frame scrolls sideways. **Codex** read the source in two tasks: 353 motion declarations, 72 components, 128 states. **A reader** with no knowledge of the project planned the motion of three grey screens. **Impeccable**, its detector. The reader understood nothing wrongly.
+
+| # | Class | Found by | Where | What | Verified | Proposed |
+|---|---|---|---|---|---|---|
+| 1 | Motion that less motion does not stop | Codex | Favourite toggle, `motion.js` line 133 | the heart swells for 420ms when it is kept, before the script asks for the setting; step 5 missed it, since its check never pressed a heart | yes, in both browsers; the tool now presses one and fails on it | fix |
+| 2 | One role, two lengths: the light under the pointer | computed style | Mode card, `mode-card.css`; the trust badge, `hero.css` | their light takes 300ms, on 35 other elements 200 | yes | fix: `--dur-fast` |
+| 3 | One role, two lengths: the lift under the pointer | computed style | the trust badge, `hero.css` | it rises in 300ms, every other tile that lifts in 200; its five stars rise in turn, a small scene of their own | yes | fix the badge; the stars stay |
+| 4 | One role, two curves: the lift | computed style | Daily ladder, `daily-ladder.css` | the tier lifts on `--ease-enter`, the other tiles that lift on `--ease-standard` | yes | fix: `--ease-standard` |
+| 5 | Tone against the words | Claude | Field, a missed declaration, `field.css` | the row nudges 4px to each side when a tick is missing, while step 4 says a refusal does not shake | yes | **the founder's: question 1** |
+| 6 | A spring with no row | Codex, impeccable | Feed tile, `feed-tile.css` line 182 | the bump of a rare drop overshoots; the founder kept that landing at round 2 (`D-302`), the list of exceptions does not name its curve | yes | write the row, keep the motion |
+| 7 | Could not understand | reader | `motion.md`, `architecture.md` | whether a screen's own file may hold motion: the reader took it that it may, on tokens; the stage wants it only in a token, a component or a pattern | yes | write the rule; the four blocks of `D-304` stay as named exceptions |
+| 8 | Could not understand | reader | Settings, Roll history | no row for a saved Trade URL or country, nor for the filters of the rolls; the reader guessed right from the rows beside them | yes | the table "screen to moments", which this step writes |
+| 9 | Old pictures on the stand | Claude | `design/kit/screens/states/` | 185 of 278 state pictures no longer match by the byte; the eight largest were looked at: the same states moved by a pixel, and the banner's frame. They were shot by 3 December, before stage 10 | yes for the eight | shoot all again after the fixes |
+| 10 | Costly property | Codex | Case tile, `case-tile.css` lines 44 and 81 | `left` and `right` in a transition | no: their length is 0s, the tip changes side at once and no frame is laid out | withdrawn |
+| 11 | Bouncing curves | impeccable | `tokens.css`, `case-tile.css`, `case-stage.css`, `stage.js` | the detector advises against any bounce | no: each is the founder's, `D-302` and `D-305` | withdrawn |
+| 12 | Could not understand | reader | Public result, Roll history, Settings | which component draws the result, the Copy control, the filters and the ledger | no: not motion; stage 12 chooses them from the kit | withdrawn, passed to stage 12 |
+
+**Nothing found in:** motion without a job, a moment without its motion, a length past its token, a state that does not exist, `transition: all`, a `will-change` left on, a token no one reads, a loop that turns into a flicker, a state lost with less motion, a component without a verdict, a focus ring slower than 200ms, motion in `design/*.html`.
+
+**Not checked:** a real iPhone; Firefox, not installed here.
+
+**Status.** Open: the founder's two answers, then the fixes and a second pass.

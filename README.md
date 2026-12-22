@@ -12,11 +12,11 @@ A platform for opening CS2 skin cases, designed stage by stage against its close
 
 **Step 4, the screen states, is built:** what a press brings fades in where it stands, a running wait breathes, nothing moves between screens.
 
-**Step 5, the cost of a frame and less motion, is built:** no movement lays out the page, and with less motion nothing moves on any page.
+**Step 5, the cost of a frame and less motion, is accepted:** no movement lays out the page, and with less motion one thing still moves, the heart of a favourite.
 
-**Waiting on the founder:** [two questions](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#step-5-questions), and a look with Reduce motion on.
+**Waiting on the founder:** the table of the final check and [two questions](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#check).
 
-**Next:** step 6, the final check, and the stage closes.
+**Next:** its fixes, a second pass, and the stage closes.
 
 ## Status
 
@@ -39,7 +39,7 @@ This table and `_nav.js` are the only places where status is kept.
 | 12 | Rollout | Not started | the rest of the product in colour | |
 | 13 | Handoff | Not started | | |
 
-The rest of the product (all but eight sample screens and Send to Steam) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 308 records so far.
+The rest of the product (all but eight sample screens and Send to Steam) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 309 records so far.
 
 ## How the work runs
 

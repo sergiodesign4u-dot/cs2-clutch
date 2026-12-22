@@ -8904,3 +8904,15 @@ The atoms keep their places for their own reason: a component measures its neare
 **Proof.** Every translated movement was held at fixed moments before and after, in Chromium and WebKit at 1440 and 390: the same path within half a pixel, the width aside. At rest six screens at 1440 and 360 differ by at most 15 pixels, and the stage of three cases by its half-pixel rounding; the tile under the pointer by none. 145 pages read with and without the setting, 133 kinds of element, none over 1ms; 17 acts in each browser with less motion, every state seen.
 
 **Next.** The founder's two answers and a look with the system's setting on; then step 6, the final check and the stage's close.
+
+## D-309. Stage 11 step 6, first pass: no safety net but a tool, and the table of the final check
+
+**Date.** 22 December 2026. **Founder.** "да" (yes) to both questions of `D-308`.
+
+**Decided.** No safety net on `*`: it would hide a component that does not read the tokens. The check is a tool, `design/kit/tools/less-motion.js`, for every batch of stage 12. The transitions of shadows and filters stay.
+
+**The first pass.** Five sets, one table of 12 rows in `design/kit/docs/critique.md`: 8 to fix, 3 withdrawn, one for the founder. Nothing in the product is changed yet.
+
+**Corrected.** `D-308` said nothing ran over 1ms in use. The heart of a favourite does, 420ms: no act of that check pressed it. The tool now does, and fails until row 1 is fixed.
+
+**Next.** The founder's two answers; the fixes, a second pass, the table "screen to moments", the documents, the stage's close.
