@@ -26,6 +26,26 @@
  * reaches them.
  */
 window.DESIGN_NAV = {
+  // The nodes round 1 leaves out on purpose, LATER in ia/docs/sitemap.md: no grey page was drawn, so there was nothing to give a colour. The coverage map
+  // shows them in a state of their own and counts them, D-325; an empty place nobody names reads as a place nobody missed.
+  later: [
+    ['2.7', 'Identity verification'],
+    ['2.8', 'Identity pending review'],
+    ['2.9', 'Identity failed, appeal and exit'],
+    ['8.1', 'Battle list'],
+    ['8.2', 'Battle lobby'],
+    ['8.3', 'Upgrade'],
+    ['8.4', 'Exchange'],
+    ['8.5', 'Rakeback and loyalty'],
+    ['8.6', 'Leaderboard'],
+    ['8.7', 'Showdowns'],
+    ['8.8', 'Giveaways'],
+    ['8.9', 'Race and prize pot'],
+    ['8.10', 'Rewards hub'],
+    ['8.11', 'Top wins'],
+    ['8.12', 'Gift cards'],
+    ['8.13', 'Referral and affiliate']
+  ],
   screens: [
     { node: '1.0', name: 'Home', page: 'design/index.html',
       about: 'The first screen and every block under it in colour, assembled from the kit since D-234: the shell, the kit\'s components and Home\'s four one-off blocks, compared beside Home v4, the founder\'s picks of D-209 checked in stage 06 step 8; v4\'s motion carried with it by D-235. Accepted at its gate, 20 Nov 2026.',
@@ -85,6 +105,7 @@ window.DESIGN_NAV = {
       states: [
         { node: '3.3', label: 'Guest',                           file: 'case.html',                    grey: 'case.html' },
         { node: '3.3', label: 'Signed in, funded',               file: 'case.html?account',            grey: 'case-account.html', also: ['case-open.html'] },
+        { node: '3.3', label: 'Another case, Warsteel', file: 'case.html?case=warsteel' }, // every case of the catalogue is this address, samples.js, D-325
         { node: '3.3', label: 'Two at once, press Open',         file: 'case.html?account&count=2',    grey: 'case-account-2.html', also: ['case-open-2.html', 'case-outcome-2.html'] },
         { node: '3.5', label: 'Five at once, press Open',        file: 'case.html?account&count=5',    grey: 'case-account-5.html', also: ['case-open-5.html', 'case-outcome-5.html'] },
         { node: '3.6', label: 'A gain, press Open: the knife',   file: 'case.html?account&land=k',     grey: 'case-outcome.html' },
@@ -153,6 +174,7 @@ window.DESIGN_NAV = {
       labsOf: [],
       states: [
         { node: '7.3', label: 'A stranger looks',         file: 'player.html',        grey: 'player.html' },
+        { node: '7.3', label: 'Another winner', file: 'player.html?u=kestrel' }, // D-325
         { node: '7.3', label: 'Nothing opened yet',       file: 'player-empty.html',  grey: 'player-empty.html' },
         { node: '7.3', label: 'Not available',            file: 'player-gone.html',   grey: 'player-gone.html' },
         { node: '7.3', label: 'The owner looks',          file: 'player-owner.html',  grey: 'player-owner.html' },
@@ -184,6 +206,7 @@ window.DESIGN_NAV = {
       labsOf: [],
       states: [
         { node: '7.1', label: 'A stranger looks', file: 'result.html', grey: 'result.html' },
+        { node: '7.1', label: 'Another round, a winner of the feed', file: 'result.html?round=fawp' }, // every round a link names, D-325
         { node: '7.1', label: 'Recomputed, it matches', file: 'result-checked.html', grey: 'result-checked.html' },
         { node: '7.1', label: 'Recomputed, it does not match', file: 'result-mismatched.html', grey: 'result-mismatched.html' },
         { node: '7.1', label: 'No proof was kept', file: 'result-noproof.html', grey: 'result-noproof.html' },
@@ -416,6 +439,17 @@ window.DESIGN_NAV = {
       g.appendChild(grid);
       host.appendChild(g);
     });
+    var lg = el('div', 'wf-cov-group'), lgrid = el('div', 'wf-cov-grid');
+    lg.appendChild(el('div', 'wf-cov-head', 'Left out of round 1 on purpose, ' + D.later.length));
+    D.later.forEach(function (n) {
+      var t = el('div', 'wf-cov is-spec');
+      t.appendChild(el('span', 'wf-cov-node', n[0]));
+      t.appendChild(el('span', 'wf-cov-name', n[1]));
+      t.appendChild(el('span', 'wf-cov-meta', n[0].charAt(0) === '2' ? 'later, with withdrawal checks (D-26)' : 'later, not launched yet'));
+      lgrid.appendChild(t);
+    });
+    lg.appendChild(lgrid);
+    host.appendChild(lg);
   }
 
   document.addEventListener('DOMContentLoaded', function () {

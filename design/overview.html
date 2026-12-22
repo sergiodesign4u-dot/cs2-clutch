@@ -14,7 +14,7 @@
 <main>
 
 <div class="hero" id="overview">
-  <div class="section-eyebrow">Stage 07, UI + Visual; on the system since stage 08</div>
+  <div class="section-eyebrow">Stages 07 to 12, every screen of round 1</div>
   <h1>All screens in colour</h1>
   <p class="lede">The coloured copies of the grey prototype, one card per screen. Open a state and the side menu becomes this list, with the way back here at its top, as the wireframes work. Each screen is assembled from the system and nothing else: <code>design/system/index.css</code> (its tokens, its components and the screens' own blocks) and its scripts in <code>design/system/js/</code>, since stage 08 step 8 (<code>D-274</code>); at stage 07 it was the kit, <code>design/kit/kit.css</code>. The structure, the words and the states stay the grey screen's. Each screen shows the product's one theme, the dark one (<code>D-276</code>); the light pair is tested on the system's stand.</p>
   <div class="hero-meta" id="dz-stats"></div>
@@ -31,17 +31,23 @@
 <section id="coverage">
   <div class="sec-head">
     <h2>Coverage</h2>
-    <p>Every grey screen of the prototype, from <code>wireframes/_nav.js</code>. A lit tile has a coloured copy and opens it; every coloured copy stands on the system (<code>design/system/</code>) in both themes since stage 08 step 8. The rest are in grey and wait for the rollout at stage 12, built once from the finished system: the sample of eight screens carries stages 08 to 11, so the product is not yet all in colour. That is the plan, not a forgotten tail. The counts above are computed from the same two lists.</p>
+    <p>Every grey screen of the prototype, from <code>wireframes/_nav.js</code>. A lit tile has a coloured copy and opens it, and every coloured copy stands on the system (<code>design/system/</code>). The dashed tiles at the foot are the places round 1 leaves out on purpose: no grey page was drawn for them, so there was nothing to give a colour.</p>
   </div>
-  <div class="wf-legend"><span class="wf-key wf-key-built">in colour, on the system, both themes</span><span class="wf-key wf-key-spec">in grey, waits for stage 12</span></div>
+  <div class="wf-legend"><span class="wf-key wf-key-built">in colour, on the system</span><span class="wf-key wf-key-spec">left out of round 1, no grey page</span></div>
   <div id="dz-coverage"></div>
 </section>
 
 <section id="rollout">
   <div class="sec-head">
     <h2>Rollout</h2>
-    <p>Stage 12: how the ten screens still in grey get their colour. The estimate, the batches, the one contract every builder receives, and the journal the stage keeps. Read live from <code>design/kit/docs/rollout.md</code>.</p>
+    <p>Stage 12: how the last ten screens got their colour. The digest first; under it the whole record, read live from <code>design/kit/docs/rollout.md</code>.</p>
   </div>
+  <div class="ba-wrap"><table class="ba"><thead><tr><th>What was added</th><th>Which</th><th>Why the inventory of stage 07 missed it</th></tr></thead><tbody>
+    <tr><td>10 screens, 70 grey pages</td><td>Profile, Settings, Public profile; History, Public result; System pages, Cookie consent, Geo gate; Legal and policy, Support</td><td>planned: they waited for the finished system</td></tr>
+    <tr><td>Components for them</td><td>Acts row, Figure group, Cookie consent, File picker, Page title</td><td>it counted what a block is, not what stands blocks side by side; the last three were read as one-offs of one screen</td></tr>
+    <tr><td>Components for the money</td><td>Wear scale, Copy card, Copy picker, Settlement</td><td>the grey drew them as tables, so they were counted as a Data table</td></tr>
+    <tr><td>Every case, round and winner</td><td>one page each answers for all of them, by its address</td><td>the coloured screens drew one sample; the others led back to the grey</td></tr>
+  </tbody></table></div>
   <div id="dz-rollout"><p>The text loads from <a href="kit/docs/rollout.md">rollout.md</a>.</p></div>
 </section>
 

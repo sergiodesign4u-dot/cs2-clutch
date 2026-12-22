@@ -9183,3 +9183,19 @@ The atoms keep their places for their own reason: a component measures its neare
 **Left out, with the reason.** Rounds and money do not travel between the coloured pages (backlog 32): the build's data does it.
 
 **Decided by the founder, the same day.** "Yes" (translated) to all three recommendations. Deleted, ten classes no screen wears: `.media--banner`, `.media--square`, `.media--wide`, `.icon--calendar`, `.icon--rail` (with its token `--icon-rail`; `--icon-calendar` stays, the Daily cases head reads it), `.fig--xs`, `.data-table__num.is-money`, `.daily__chip--open`, `.daily-now.is-ready`, `.sup--one`. Kept, two real states without a page: `.daily__note` and `.item-card.is-gone`. The catalogue title's line height: was 1.02, becomes 1.05, because every other page's title is 1.05. Rounds and money stay on their own pages.
+
+## D-325. Stage 12 step 6: every link stays in colour, and the coverage map is whole (2026-12-22)
+
+**By.** The founder's "yes" (translated) to starting this step, given with the three recommendations of `D-324`.
+
+**What was wrong.** The coloured case screen, result and public profile each drew one sample. A link to any other case, round or winner went back to `wireframes/`: eleven other cases, 24 other rounds and seven other winners, on every page through the Ticker.
+
+**Decided.** One page answers for all of them by its address, as the product will and as the grey does: `case.html?case=`, `result.html?round=`, `result-owner.html?round=`, `player.html?u=`. The samples are declared once in `design/system/js/samples.js`, taken from `wireframes/_nav.js` by script and not retyped; `fair.js` reads its rounds from there and keeps no copy. An unknown round or winner is the "not available" page. An item won on the case screen has a round of its own, so Check this round and Share open the item that was won, where before some of them opened another skin's round.
+
+**Rejected.** A file per case, round and winner: 42 more pages to keep equal by hand. Links that lead to the one sample: a person presses Warsteel and gets Ironbound.
+
+**Changed on the way, each a mistake in the samples.** `feed fm4`, M4A1-S Hyper Beast: was Covert, becomes Classified, and `feed fusp`, USP-S Kill Confirmed: was Covert, becomes Restricted, because the case tables give each skin one rarity. Best drops of Ironbound, the Glock-18: was brisk.aim, becomes nightjar_cs, because its round is the account's own on every other page. The grey keeps its old values, it is frozen.
+
+**Coverage.** `design/kit/tools/registry-walk.js` opens every record and every address the pages lead to. The map on `design/overview.html` shows the 16 LATER nodes in a state of their own. No LATER mark left `ia/docs/sitemap.md`: every screen of the rollout was MVP there already. The roadmap's Rollout opens the product's Home; `wip` stays until the stage closes.
+
+**Checked.** 118 addresses in Chromium and WebKit at 1440 and 360, the figures of all 12 cases and the 32 rounds against the grey's data; 132 of 132 records and 193 of 193 further addresses open; less motion on 39 pages and in 17 acts. Codex, read only, found two things and both are withdrawn on verification: three winners differ from the grey (the coloured Best drops already named them so, and every coloured page agrees), and two links written after an open do not name the account (both pages are drawn signed in).

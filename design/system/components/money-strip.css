@@ -82,7 +82,7 @@
 .money-strip__p--rtp > .money-strip__k, .money-strip__p--rtp > .money-strip__v { max-width: 48%; }
 .money-strip__p--rtp > .money-strip__say { max-width: 44%; }
 .money-strip__case { position: absolute; z-index: 0; right: -3%; bottom: calc(-1 * var(--space-2)); height: var(--money-strip-case-h); aspect-ratio: 3 / 2; pointer-events: none; transform-origin: 60% 90%; transition: transform var(--dur-slow) var(--motion-ease-pop); }
-.money-strip__case-b, .money-strip__case-f { position: absolute; inset: 0; background: var(--art-case-ironbound) center / 100% auto no-repeat; }
+.money-strip__case-b, .money-strip__case-f { position: absolute; inset: 0; background: var(--case-art, var(--art-case-ironbound)) center / 100% auto no-repeat; }
 .money-strip__case-b { filter: var(--depth-case-lift); }
 .money-strip__case-f { z-index: 2; clip-path: var(--shape-case-rim); }
 .money-strip__case-sk { position: absolute; z-index: 1; left: 46%; top: 26%; width: 70%; height: auto; transform: translate(-50%, -50%) rotate(-8deg); filter: var(--depth-skin-lift); transition: transform var(--dur-slow) var(--motion-ease-pop); }

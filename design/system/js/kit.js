@@ -21,7 +21,7 @@
   window.KitLink = function (h) { /* a link a script writes goes through here too, D-320 */
     if (!account) return h;
     if (/^(?!player\.html)[\w-]+\.html(#.*)?$/.test(h)) return h.replace(/\.html/, '.html?account');
-    return /^(legal|support)[\w-]*\.html\?(?!.*\baccount\b)/.test(h) ? h.replace('?', '?account&') : h; }; /* these two ask for a document or a ticket in the address */
+    return /^(case|player|result(-owner)?|(fair|legal|support)[\w-]*)\.html\?(?!.*\baccount\b)/.test(h) ? h.replace('?', '?account&') : h; }; /* these name a case, a round, a person, a document or a ticket in the address */
   if (account) d.querySelectorAll('a[href]').forEach(function (a) { var h = a.getAttribute('href'), k = KitLink(h); if (k !== h) a.setAttribute('href', k); });
 
   var shell = d.querySelector('.shell');

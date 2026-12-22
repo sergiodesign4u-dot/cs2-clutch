@@ -45,6 +45,7 @@
 .observed__tier--r2 { --tier: var(--bg-rarity-2); }
 .observed__tier--r3 { --tier: var(--bg-rarity-3); }
 .observed__tier--r4 { --tier: var(--bg-rarity-4-lit); }
+.observed__tier--r7 { --tier: var(--bg-rarity-7); }
 .observed__tier > * { padding: 0; color: var(--text-hi); font-size: var(--size-s); font-weight: 900; font-variant-numeric: tabular-nums; text-align: left; } /* 15px: v4 .wf-table[data-v="d"] .v4b-tier > *; --size-s since step 9 (D-278) */
 .observed__tier > th { display: flex; align-items: center; gap: var(--space-3); font-size: var(--size-text); }
 .observed__tier > :last-child { color: var(--text-body); font-weight: 700; }

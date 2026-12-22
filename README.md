@@ -8,7 +8,7 @@ A platform for opening CS2 skin cases, designed stage by stage against its close
 
 **Stage 12, Rollout, is under way:** the rest of the product in colour, ten screens and 70 grey pages in four batches. All four are built: 19 of 19 screens and 133 of 133 grey pages have their colour. The system was then counted over the whole product, see [The whole product, counted](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/whole-product.html).
 
-**Next:** the last links to grey pages, then the critique.
+**Next:** the critique of the whole product, then the stage closes. No coloured page leads back to the grey any more: one page answers for every case, round and winner.
 
 **Not checked yet:** a real iPhone and Firefox.
 
@@ -33,7 +33,7 @@ This table and `_nav.js` are the only places where status is kept.
 | 12 | Rollout | In progress | the rest of the product in colour | [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout) |
 | 13 | Handoff | Not started | | |
 
-Every grey page now has its coloured copy. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 324 records so far.
+Every grey page now has its coloured copy. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 325 records so far.
 
 ## How the work runs
 

@@ -56,6 +56,7 @@ document.querySelectorAll('.bf--s .doc-toc, .bf--s .doc-hist').forEach(function 
 fit(); addEventListener('resize', fit); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); document.querySelectorAll('.bf--w').forEach(function (f) { ro.observe(f); }); }
 document.querySelectorAll('.bp a[href^="#"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
 </script>
+<script src="../system/js/samples.js"></script>
 <script src="../system/js/kit.js"></script>
 <script src="../system/js/fair.js"></script>
 <script src="../system/js/support.js"></script>

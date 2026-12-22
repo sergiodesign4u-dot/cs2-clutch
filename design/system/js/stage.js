@@ -183,7 +183,7 @@
      the ones no longer wanted slide back under the last one left and go (founder of 5 Nov 2026) ---- */
   var count = 1, busy = false, snap = null;
   function boxes() { return [].filter.call(rest.children, function (b) { return !b.classList.contains('is-leaving'); }); }
-  function newCase() { var c = el('span', 'media media--case case-stage__case'); c.style.setProperty('--case-art', 'var(--art-case-ironbound)'); return c; }
+  function newCase() { var c = el('span', 'media media--case case-stage__case'); c.style.setProperty('--case-art', 'var(--art-case-' + KitCase.key + ')'); return c; }
   function deal() {
     var prev = snap ? snap.boxes : boxes(), first = snap ? snap.rects : []; snap = null;
     var keep = prev.slice(0, count), drop = prev.slice(count);
@@ -251,7 +251,7 @@
       var run = c.querySelector('.case-stage__col-run'); if (!run || !run.animate || wide[i] === c.offsetWidth) return;
       run.style.transformOrigin = '50% 0'; run.animate([{ scale: wide[i] / c.offsetWidth }, { scale: 1 }], { duration: 480, easing: 'cubic-bezier(.22, 1, .36, 1)' }).onfinish = function () { run.style.transformOrigin = ''; };
     });
-    if (line1) line1.textContent = 'Nine items, ' + COUNT[n] + '.';
+    if (line1) line1.textContent = KitCase.items + COUNT[n] + '.';
     deal(); drawCommit();
   }
 
@@ -330,7 +330,7 @@
       '<span class="outcome__x' + (up ? ' is-up' : '') + '">×' + (x.v / PRICE).toFixed(2) + '<span class="outcome__sr"> of the price</span></span></div>' +
       (n > 1 ? '<button class="button button--ghost button--s outcome__sell" type="button">Sell<span class="outcome__sr"> for ' + coins(x.v) + '</span></button>' : '') + '</div>';
   }
-  function round(x) { var k = { 'AK-47': 'ak', 'Glock-18': 'glock', 'M4A1-S': 'm4', 'USP-S': 'usp', 'Nova': 'nova', 'MP9': 'mp9', 'P250': 'p250' }[x.w]; return k ? '?round=' + k : ''; }
+  function round(x) { return '?round=n' + KitCase.key + ITEMS.findIndex(function (y) { return y.w === x.w && y.s === x.s; }); } /* the round just struck, samples.js (D-325) */
   function outcome(rs) {
     var n = rs.length, best = rs.slice().sort(function (a, b) { return RANK[b.r] - RANK[a.r] || b.v - a.v; })[0];
     stage.setAttribute('data-phase', 'won'); stage.className = 'case-stage case-stage--played is-landed case-stage--' + best.r;
@@ -343,14 +343,14 @@
       ? '<p class="commit__inst">As of ' + when() + ' · Float <b>' + rs[0].float + '</b> · Pattern <b>' + rs[0].pattern + '</b> · <a class="link" href="steam://rungame/730">Inspect in game</a></p>' +
         '<p class="commit__inst">Value <b>' + rs[0].v.toFixed(2) + '</b> coins · a copy on sale <b>' + rs[0].copy.toFixed(2) + '</b> coins, read ' + when() + '</p>'
       : '<details class="commit__rounds"><summary>Round details, ' + n + ' rounds</summary><p>Every round, in the order of the row above, which is the order of the reels.</p><ol>' +
-        rs.map(function (x) { return '<li>' + esc(x.w + ' ' + x.s) + ' · Float <b>' + x.float + '</b> · Pattern <b>' + x.pattern + '</b> · <a class="link" href="fair-prefilled.html' + round(x) + '">Check this round</a> · <a class="link" href="steam://rungame/730">Inspect in game</a></li>'; }).join('') + '</ol></details>';
+        rs.map(function (x) { return '<li>' + esc(x.w + ' ' + x.s) + ' · Float <b>' + x.float + '</b> · Pattern <b>' + x.pattern + '</b> · <a class="link" href="' + KitLink('fair-prefilled.html' + round(x)) + '">Check this round</a> · <a class="link" href="steam://rungame/730">Inspect in game</a></li>'; }).join('') + '</ol></details>';
     commit.setAttribute('data-state', 'outcome'); commit.setAttribute('aria-label', 'What you got');
     commit.innerHTML = '<div class="fig fig--money fig--l commit__net">' + (net > 0 ? '<span class="fig__v">+<span class="icon icon--coin" aria-hidden="true"></span>' + net.toFixed(2) + '<span class="commit__sr"> coins</span></span>' : '') +
       '<span class="fig__c">Spent ' + coins(spent) + ' · items worth ' + coins(got) + '</span></div>' + facts +
       '<div class="commit__acts"><button class="button button--primary button--l button--priced commit__wide" type="button" data-sell></button><button class="button button--ghost button--l commit__wide" type="button" data-again>Open again</button></div>' +
       '<p class="commit__saved">' + (n > 1 ? 'All ' + n + ' saved' : 'Saved') + ' to <a class="link" href="account.html">My items</a>, where ' + (n > 1 ? 'they' : 'it') + ' can be sent to Steam. <strong>Selling cannot be undone.</strong></p>' +
-      '<p class="commit__links"><a class="link link--arrow" href="' + (n > 1 ? 'fair.html#check' : 'fair-prefilled.html' + round(rs[0])) + '">' + (n > 1 ? 'Check each of the ' + n + ' rounds' : 'Check this round') + '</a>' +
-      '<a class="link link--arrow" href="../wireframes/result.html' + round(best) + '">' + (n > 1 ? 'Share a round' : 'Share this round') + '</a>' +
+      '<p class="commit__links"><a class="link link--arrow" href="' + KitLink(n > 1 ? 'fair.html#check' : 'fair-prefilled.html' + round(rs[0])) + '">' + (n > 1 ? 'Check each of the ' + n + ' rounds' : 'Check this round') + '</a>' +
+      '<a class="link link--arrow" href="' + KitLink('result.html' + round(best)) + '">' + (n > 1 ? 'Share a round' : 'Share this round') + '</a>' +
       '<a class="link link--arrow" href="https://steamcommunity.com/market/" rel="external nofollow">See it on the Steam Market</a></p>';
     busy = false; wire();
   }
@@ -385,7 +385,7 @@
     count = boxes().length; stage.setAttribute('data-count', count);
     boxes().forEach(function (b) { b.getAnimations().forEach(function (a) { a.cancel(); }); b.style.opacity = '';
       if (!still) b.animate([{ transform: 'scale(.8)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2, 1.3, .4, 1)' }); });
-    if (line1) line1.textContent = 'Nine items, ' + COUNT[count] + '.';
+    if (line1) line1.textContent = KitCase.items + COUNT[count] + '.';
     drawCommit();
   }
 

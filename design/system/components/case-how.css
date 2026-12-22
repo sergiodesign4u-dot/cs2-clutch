@@ -67,7 +67,7 @@
 /* an item: as wide as its chance (--w) from where its range starts (--a), in its tier's colour; the one the round landed in lights up */
 .case-how__seg { --seg: var(--bg-rarity-5-lit); position: absolute; top: 0; bottom: 0; left: calc(var(--a) * 1%); width: calc(var(--w) * 1%); border-right: var(--size-edge) solid var(--color-ruler-gap);
   background: linear-gradient(180deg, color-mix(in srgb, var(--seg) 75%, var(--bg-mark-on-plate)), var(--seg)); transition: opacity .5s .9s; }
-.case-how__seg--r2 { --seg: var(--bg-rarity-2); } .case-how__seg--r3 { --seg: var(--bg-rarity-3); } .case-how__seg--r4 { --seg: var(--bg-rarity-4-lit); }
+.case-how__seg--r2 { --seg: var(--bg-rarity-2); } .case-how__seg--r3 { --seg: var(--bg-rarity-3); } .case-how__seg--r4 { --seg: var(--bg-rarity-4-lit); } .case-how__seg--r7 { --seg: var(--bg-rarity-7); }
 .case-how__seg:first-child { border-radius: var(--space-1-5) 0 0 var(--space-1-5); }
 .case-how__seg:last-of-type { border-right: 0; border-radius: 0 var(--space-1-5) var(--space-1-5) 0; }
 .case-how__seg.is-hit { box-shadow: 0 0 var(--case-how-hit-glow) var(--seg); }

@@ -28,7 +28,7 @@ The whole product, not only what is left. The column "Node" is the one readable 
 | Public result | 7.1 (7.2) | `ia/docs/pages/public-result.md` | `result.html` | 4 | MVP | 6 | in colour since batch 2, `D-316` |
 | Public profile | 7.3 | `ia/docs/pages/public-profile.md` | `player.html` | 5 | MVP | 5 | in colour since batch 1, `D-314` |
 
-- **Screens left:** 5 of 19 (10 before batch 1).
+- **Screens left:** 0 of 19 (10 before batch 1).
 - **Pages left, states included:** 0 of 133 (70 before batch 1).
 - **Of them MVP:** all of them, so there is one round.
 - **Five grey pages of the Case screen** (the open on one, two and five cases, the outcome of two and of five) are one address in colour that plays when Open is pressed. Played and tied to their addresses at this step.
@@ -237,6 +237,10 @@ What the system gained during the rollout, and why the inventory of stage 07 did
 | 24 | The roomy label of a stacked Field | backlog 3, Support | a size | the same |
 | 25 | Legal's and Support's own blocks, `legal.css` and `support.css` | backlog 4 and both nodes | one screen each | in the inventory as one-offs |
 | 26 | A notice's act may take two lines on a phone | the refused appeal | one rule of the Status notice | every act before it was short |
+| 27 | Wear scale, Copy card, Copy picker, Settlement | backlog 6, 11 to 13, 19 to 22, Send to Steam | an atom, two molecules, an organism by `inventory.md` | the grey drew them as tables, so they were counted as a Data table |
+| 28 | Page title | the third census | atom | six heads each wrote their own type, so it was counted six times as a part of something else |
+| 29 | Every case, round and winner by its address, `samples.js` | the links into `wireframes/` | data and behaviour | the coloured screens drew one sample each, and nobody pressed another case |
+| 30 | The Consumer Grade rung on Published against observed and on the ruler | Warsteel | a rung of two ladders | Ironbound holds no item of that rarity |
 
 ## Questions of the builders
 
@@ -253,7 +257,7 @@ Stage 13 takes this section as the first half of its onboarding gaps.
 | 7 | A class in the documented markup with no rule | all account pages | 1 | the contract | allowed |
 | 8 | A visible H1 on the account pages: the grey has one, the head does not | Profile, Settings | 1 | `account-head.html` | hidden, as on My items |
 | 9 | Two cards across at 360 in the node and the width audit, one in the system | Public profile | 1 | `responsive.md`, node 7.3 | one, the founder's pick `D-232` |
-| 10 | Other winners' pages | Public profile | 1 | none | grey until step 6, beside the three cases |
+| 10 | Other winners' pages | Public profile | 1 | none | closed by `D-325`: `player.html?u=` |
 | 11 | The filled act on a page that is not there | `player-gone.html` | 1 | `empty-state.html`, R1 | none filled: a guest's Sign in is already filled |
 | 12 | The deposit layer does not follow a saved country (`D-143`) | Settings | 1 | none | closed by `D-324`: Save country keeps it, Add funds reads it, and the other way round |
 | 13 | A hidden H1 where the page has no head: which class? | Public result | 2 | the contract | the parent draws one before the launch, or names it |
@@ -275,5 +279,5 @@ Stage 13 takes this section as the first half of its onboarding gaps.
 
 ## Known before the start
 
-- **Three cases have no coloured page.** Warsteel, Coldfront and Nightfall are linked from the feed to `wireframes/case.html?case=`, because `design/case.html` draws Ironbound alone. Where those links go is decided at step 6.
+- **Three cases have no coloured page.** Warsteel, Coldfront and Nightfall are linked from the feed to `wireframes/case.html?case=`, because `design/case.html` draws Ironbound alone. Closed at step 6, `D-325`: `design/case.html?case=` answers for every case.
 - **The width audit counts fewer pages than the grey holds** for 2.1 (3 against 5) and 7.1 (5 against 6). Its ruling is per screen, so nothing changes for a builder.

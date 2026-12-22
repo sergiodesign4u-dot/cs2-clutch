@@ -868,6 +868,7 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 3.3-71 | main | You have {n} coins, {n} coins short. Add funds · 1 coin = $1.00 · RTP {n} %, expected value {n} coins for {n} opens | text | `design/v4/case-page.js` commit | `design/v4/case.html`, two to five opens; the shortfall when short | C4 C11 | new, D-219: run 4 rows 29 and 30; the act keeps Open {n} cases and its price when short, and the expected value is for the count chosen |
 | 3.3-72 | main | Open {n} cases for {n} coins, {n} coins short | accessible name | `design/v4/case-page.js` commit | `design/v4/case.html`, when short | C11 | new, D-219: the act's name when it refuses |
 | 3.3-73 | main | All {n} saved to My items, where they can be sent to Steam. · Saved to My items, where it can be sent to Steam. | text | `design/v4/case-page.js` outcome | `design/v4/case.html`, the outcome | C1 | new, D-219: Send to Steam left the outcome; the line names where it is now |
+| 3.3-74 | main | Nothing opened from this case is on record yet. | text | `design/system/js/samples.js` | `design/case.html?case=`, Best drops of a case with no round | C1 | new, D-325: a case nobody has opened yet says so in place of an empty strip |
 
 ### `4.1` Deposit
 
