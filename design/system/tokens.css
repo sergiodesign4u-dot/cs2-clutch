@@ -697,11 +697,11 @@
    (the stand shows both themes side by side), stage 08 step 4 */
 :root, [data-theme="dark"] {
   /* Ink: words and glyphs */
-  --text-hi: var(--color-text-hi); /* the words on the theme's ground: figures, names, headings, the label of an act on a dark tile. Ink: 123 rules in 62 blocks (Account head, Outcome card, Item card). Parent: атрибут A5. Threshold 4.5:1 (ink). Dark 18.8:1 on the card, light 16.4:1 on the light tile. */
+  --text-hi: var(--color-text-hi); /* the words on the theme's ground: figures, names, headings, the label of an act on a dark tile. Ink: 130 rules in 66 blocks (Account head, Outcome card, Item card). Parent: атрибут A5. Threshold 4.5:1 (ink). Dark 18.8:1 on the card, light 16.4:1 on the light tile. */
   --text-on-plate: var(--color-text-hi); /* white on a coloured plate or a picture (the act's pink, a mode's gradient, the fair blue, a case's art). Value the same as --text-hi, role different:
-     a theme moves the ground and leaves the plate. Ink: 97 rules in 38 blocks (Money strip, The page's head, Footer). Parent: атрибут A5. Not a
+     a theme moves the ground and leaves the plate. Ink: 98 rules in 39 blocks (Money strip, The page's head, Footer). Parent: атрибут A5. Not a
      theme pair: the plate under it keeps its colour in both themes, so its contrast is measured against each plate in its component's file, step 5. */
-  --text-body: var(--color-text-soft); /* the body and most secondary lines, Mist, the body colour since D-226. Ink: 89 rules in 50 blocks (Commit block, Data table, Item card).
+  --text-body: var(--color-text-soft); /* the body and most secondary lines, Mist, the body colour since D-226. Ink: 96 rules in 53 blocks (Commit block, Data table, Item card).
      Parent: наявний бренд. Threshold 4.5:1 (ink). Dark 12.0:1 on the card, light 9.2:1 on the light tile. */
   --text-body-on-plate: var(--color-text-soft); /* the body on a coloured plate. Value the same as --text-body, role different. Ink: 14 rules in 11 blocks (Breadcrumb, How this case works, Event banner). Parent: наявний
      бренд. Not a theme pair: the plate under it keeps its colour in both themes, so its contrast is measured against each plate in its component's file,
@@ -709,7 +709,7 @@
   --text-base: var(--color-text); /* the base ink a block sets on its root and its plain lines inherit, the baseline's grey (D-186). Ink: 22 rules in 20 blocks (Data table, Popover menu, Account menu). Parent: атрибут A5. Threshold 4.5:1 (ink). Dark 7.1:1 on the card, light 5.3:1 on the light tile. */
   --text-base-on-plate: var(--color-text); /* the base ink on a coloured plate. Value the same as --text-base, role different. Ink: 7 rules in 7 blocks (Breadcrumb, Case head, Case stage). Parent: атрибут A5.
      Not a theme pair: the plate under it keeps its colour in both themes, so its contrast is measured against each plate in its component's file, step 5. */
-  --text-meta: var(--color-text-muted); /* labels, meta, the quiet half of a pair, Lavender Grey. Ink: 32 rules in 21 blocks (Rail, Figure, Popover menu). Parent: атрибут A3. Threshold 4.5:1 (ink).
+  --text-meta: var(--color-text-muted); /* labels, meta, the quiet half of a pair, Lavender Grey. Ink: 33 rules in 22 blocks (Rail, Figure, Popover menu). Parent: атрибут A3. Threshold 4.5:1 (ink).
      Dark 7.1:1 on the card, light 5.6:1 on the light tile. */
   --text-lead: var(--color-text-lead); /* the lead line of prose and of a page head. Ink: 3 rules in 3 blocks (Prose, What opening a case here involves, About Clutch). Threshold 4.5:1
      (ink). Dark 15.2:1 on the card, light 12.0:1 on the light tile. */
@@ -742,20 +742,20 @@
      threshold: the lit marks carry the count and the unlit ones stay faint on purpose. Dark 1.4:1 on the card, light 1.4:1 on the light tile. */
 
   /* Fill: grounds and surfaces */
-  --bg-page: var(--color-ground); /* the page. Fill: 6 rules in 6 blocks (Category bar, Header, Item card). Parent: атрибут A3. A ground: the ink roles are measured on
+  --bg-page: var(--color-ground); /* the page. Fill: 7 rules in 7 blocks (Category bar, Header, Item card). Parent: атрибут A3. A ground: the ink roles are measured on
      it. */
   --bg-card: var(--color-card); /* a card; light takes the kit's white. Fill: 8 rules in 6 blocks (Item card, Withdraw item, Account head). Parent: атрибут A2. A
      ground: the ink roles are measured on it. */
-  --bg-card-deep: var(--color-card-deep); /* the stage's own card: a drop, an outcome, a recent drop. Value a step off --bg-card, role different (step 2 kept both). Fill: 9 rules in 5 blocks (Data table, Published against observed, Drop card). A ground: the ink roles are measured on it. */
+  --bg-card-deep: var(--color-card-deep); /* the stage's own card: a drop, an outcome, a recent drop. Value a step off --bg-card, role different (step 2 kept both). Fill: 12 rules in 7 blocks (Data table, Published against observed, The round row). A ground: the ink roles are measured on it. */
   --bg-before-plate: var(--gradient-before-plate); /* the Before you open plate, a card on the ground with a light in its corner. Fill: 1 rule in 1 block (Before you open). D-276 (Q13): it had no role and stayed navy in light while the Text link on it turned to the deep pink, 3.1:1; a card that turns since. */
   --bg-menu: var(--color-card-2); /* an open menu's and a media slot's ground. Fill: 4 rules in 3 blocks (Popover menu, Media slot, Text field). Parent: атрибут A2. A ground: the ink roles are
      measured on it. */
-  --bg-tile: var(--color-tile); /* the dark tile under every control. Fill: 18 rules in 14 blocks (Case tile, Popover menu, Range). Parent: смак. A ground: the ink roles are
+  --bg-tile: var(--color-tile); /* the dark tile under every control. Fill: 20 rules in 14 blocks (Button, Case tile, Popover menu). Parent: смак. A ground: the ink roles are
      measured on it. */
   --bg-toggle: var(--color-burger); /* the square of the burger toggle. Fill: 2 rules in 2 blocks (Header, Rail). A ground: the ink roles are measured on it. */
   --bg-veil: var(--color-veil); /* a plate over a picture that words sit on. Fill: 14 rules in 11 blocks (Account head, Account menu, Avatar). A translucent ground
      under words: the ink on it is measured composited, step 5. */
-  --bg-tile-veil: var(--color-tile-veil); /* a translucent tile over art (a chip, a segment, a step button). Fill: 8 rules in 8 blocks (Copyable value, Favourite toggle, Filter chip). A
+  --bg-tile-veil: var(--color-tile-veil); /* a translucent tile over art (a chip, a segment, a step button). Fill: 9 rules in 9 blocks (Copyable value, Favourite toggle, Filter chip). A
      translucent ground under words: the ink on it is measured composited, step 5. */
   --bg-plate-veil: var(--color-plate-veil); /* the veil of a Daily or an involves plate. Value a hair off --bg-tile-veil, role different (step 2 kept both). Fill: 3 rules in 3 blocks (Daily ladder, What opening a case here involves, player.css). A translucent ground under words: the ink on it is measured composited, step 5. */
   --bg-well: var(--color-well); /* a sunken field: a limit, the dock, an open disclosure. Fill: 5 rules in 4 blocks (Limits panel, Deposit dock, Disclosure). A translucent ground under
@@ -776,7 +776,7 @@
      plate under it keeps its colour in both themes, so its contrast is measured against each plate in its component's file, step 5. */
   --bg-panel: var(--gradient-panel); /* the rail's and the footer's panel. Fill: 2 rules in 1 block (Rail). Parent: смак. A ground drawn as a gradient: the ink on it is measured at
      its lightest stop, step 5. */
-  --bg-row: var(--gradient-row); /* a row's fill: a question, a disclosure, a field, a limit. Fill: 9 rules in 9 blocks (Disclosure, Empty state, Field). A ground drawn as a gradient:
+  --bg-row: var(--gradient-row); /* a row's fill: a question, a disclosure, a field, a limit. Fill: 11 rules in 11 blocks (Disclosure, Empty state, Field). A ground drawn as a gradient:
      the ink on it is measured at its lightest stop, step 5. */
   --bg-layer: var(--gradient-menu); /* a raised layer: a menu, a dialog, the selection bar. Fill: 7 rules in 6 blocks (Header, Account menu, Dialog). A ground drawn as a gradient: the
      ink on it is measured at its lightest stop, step 5. */
@@ -788,7 +788,7 @@
 
   /* Fill: marks, plates and lights */
   --bg-act: var(--color-button); /* the one lit act of a zone, Act Pink (D-226); its white label holds 4.5:1 on it in both themes. Fill: 11 rules in 8 blocks (Range, Badge, Button). Parent: технічне рішення. Threshold 3:1 (a fill that carries meaning, WCAG 1.4.11). Dark 4.0:1 on the tile, light 4.1:1 on the light tile. */
-  --bg-lit: var(--color-pink); /* a lit mark in the brand pink: the current step, a live dot, a chosen option's bar. Fill: 15 rules in 10 blocks (Popover menu, Icon, Tabs).
+  --bg-lit: var(--color-pink); /* a lit mark in the brand pink: the current step, a live dot, a chosen option's bar. Fill: 17 rules in 11 blocks (Popover menu, Button, Icon).
      Parent: атрибут A3. Threshold 3:1 (a fill that carries meaning, WCAG 1.4.11). Dark 5.7:1 on the tile, light 4.1:1 on the light tile. */
   --bg-match: var(--color-green); /* a green fill: a done badge, a live dot. Fill: 3 rules in 3 blocks (Badge, Icon, Status steps). Parent: атрибут A5. Threshold 3:1 (a fill that
      carries meaning, WCAG 1.4.11). Dark 9.2:1 on the tile, light 3.2:1 on the light tile. */
@@ -813,7 +813,7 @@
      also said in words on the item; a known cost. */
   --bg-rarity-4-lit: var(--color-rarity-4-lit); /* rarity 4 lit, its glow on the stage. Fill: 7 rules in 6 blocks (Case stage, How this case works, Drop card). Threshold 3:1 (a ring
      or a plate, WCAG 1.4.11). Dark 4.7:1 on the tile, light 3.4:1 on the light tile. */
-  --bg-rarity-5: var(--color-rarity-5); /* rarity 5. Fill: 5 rules in 4 blocks (Feed tile, Account head, Item card). Parent: атрибут A4. Threshold 3:1 (a ring or a plate,
+  --bg-rarity-5: var(--color-rarity-5); /* rarity 5. Fill: 7 rules in 6 blocks (Feed tile, Account head, Item card). Parent: атрибут A4. Threshold 3:1 (a ring or a plate,
      WCAG 1.4.11). Dark 3.4:1 on the tile, light 4.8:1 on the light tile. */
   --bg-rarity-5-lit: var(--color-rarity-5-lit); /* rarity 5 lit, its glow on the stage. Fill: 8 rules in 6 blocks (How this case works, Case stage, Drop card). Threshold 3:1 (a ring or a
      plate, WCAG 1.4.11). Dark 4.5:1 on the tile, light 3.6:1 on the light tile. */
@@ -824,7 +824,7 @@
      plate, WCAG 1.4.11). Dark 14.3:1 on the tile, light 3.5:1 on the light tile. Read by 4 rules in 4 blocks (Drop card, Feed tile, Outcome card). */
 
   /* Fill: coloured plates, the same in both themes */
-  --bg-mode-cases: var(--gradient-mode-cases); /* Cases' own plate, pink to violet: a mode card, a section head's tile, the empty state. Fill: 9 rules in 7 blocks (Account menu, Case tile, Empty state). Parent: смак. A coloured plate, its own ground: the same in both themes, the words on it measured against it in its component's file, step 5. */
+  --bg-mode-cases: var(--gradient-mode-cases); /* Cases' own plate, pink to violet: a mode card, a section head's tile, the empty state. Fill: 10 rules in 8 blocks (Account menu, Case tile, Empty state). Parent: смак. A coloured plate, its own ground: the same in both themes, the words on it measured against it in its component's file, step 5. */
   --bg-mode-cases-card: var(--gradient-mode-cases-card); /* Cases' card, from the act pink: the mode card and the account head. Fill: 4 rules in 3 blocks (Account head, Mode card, The page's head). A
      coloured plate, its own ground: the same in both themes, the words on it measured against it in its component's file, step 5. */
   --bg-mode-battles: var(--gradient-mode-battles); /* Battles' plate, blue. Fill: 16 rules in 13 blocks (Account menu, Rail, player.css). Parent: смак. A coloured plate, its own ground: the same in both
@@ -851,22 +851,22 @@
      ground: the same in both themes, the words on it measured against it in its component's file, step 5. */
   --bg-stripes-m: var(--gradient-stripes-m); /* the stripes, the middle step. Fill: 5 rules in 3 blocks (Account menu, Footer, The page's head). A coloured plate, its own ground: the same in both
      themes, the words on it measured against it in its component's file, step 5. */
-  --bg-stripes-s: var(--gradient-stripes-s); /* the stripes of a small tile. Fill: 3 rules in 3 blocks (Sign-in block, Status notice, player.css). A coloured plate, its own ground: the same in both themes, the
+  --bg-stripes-s: var(--gradient-stripes-s); /* the stripes of a small tile. Fill: 4 rules in 4 blocks (Sign-in block, Status notice, The round row). A coloured plate, its own ground: the same in both themes, the
      words on it measured against it in its component's file, step 5. */
   --bg-sweep: var(--gradient-trust-sweep); /* the light that runs across a trust plate. Fill: 2 rules in 2 blocks (Hero, Payment panel). A coloured plate, its own ground: the same in both themes,
      the words on it measured against it in its component's file, step 5. */
 
   /* Line: rules, edges and rings */
-  --line-soft: var(--color-line-soft); /* the hairline between rows and around plates. Line: 13 rules in 10 blocks (Figure group, Item card, The filter drawer). Parent:
+  --line-soft: var(--color-line-soft); /* the hairline between rows and around plates. Line: 17 rules in 12 blocks (The round row, Figure group, Item card). Parent:
      атрибут A2. A decorative divider, which 1.4.11 does not bind. Drawn at: dark 1.4:1 on the tile, light 1.2:1 on the light tile. */
   --line-faint: var(--color-rule-faint); /* the faintest hairline, between the parts of a prose block on the ground (About Clutch). Line: 1 rule in 1 block (About Clutch). D-276 (Q13): white at .08, which is not seen on a light ground. */
   --line-error: var(--color-error); /* the ring of a control that refuses: the Field's declaration and, by D-260 (Q2), the Text field's and Text area's, which drew it in --color-down. Line:
-     7 rules in 4 blocks (Data table, Field, Text area). Threshold 3:1 (a line that carries meaning, WCAG 1.4.11). Dark 6.0:1 on the
+     8 rules in 5 blocks (Data table, Field, Text area). Threshold 3:1 (a line that carries meaning, WCAG 1.4.11). Dark 6.0:1 on the
      tile, light 5.7:1 on the light tile. */
-  --line-edge: var(--shadow-edge); /* the 1px edge of a dark tile, a plate, a chip, a field; one role with the tile edge since D-260 (Q1). Line: 63 rules in 44 blocks (Account menu, Button, Header). An edge beside a fill that already differs from its ground; no threshold of its own. */
-  --line-edge-lit: var(--shadow-edge-lit); /* the brighter edge of a plate over art. Line: 7 rules in 6 blocks (Segmented control, Case tile, Daily ladder). An edge beside a fill that already differs
+  --line-edge: var(--shadow-edge); /* the 1px edge of a dark tile, a plate, a chip, a field; one role with the tile edge since D-260 (Q1). Line: 69 rules in 48 blocks (Account menu, Button, Header). An edge beside a fill that already differs from its ground; no threshold of its own. */
+  --line-edge-lit: var(--shadow-edge-lit); /* the brighter edge of a plate over art. Line: 9 rules in 8 blocks (Segmented control, Button, Case tile). An edge beside a fill that already differs
      from its ground; no threshold of its own. */
-  --line-lit-top: var(--shadow-tile-lit); /* the lit top edge of a plate, white at .25. Line: 19 rules in 13 blocks (Money strip, Payment panel, Daily ladder). A light or an edge on a
+  --line-lit-top: var(--shadow-tile-lit); /* the lit top edge of a plate, white at .25. Line: 20 rules in 14 blocks (Money strip, Payment panel, Daily ladder). A light or an edge on a
      coloured plate: the same in both themes, no threshold of its own. */
   --line-lit-top-soft: var(--shadow-tile-lit-soft); /* the softer lit top edge, white at .22; declared twice in kit.css (.20 and .22, the second winning everywhere), one declaration since D-262. Line: 5
      rules in 3 blocks (Popover menu, What opening a case here involves, The page's head). A light or an edge on a coloured plate: the same in both themes,
@@ -879,7 +879,7 @@
      threshold of its own. */
 
   /* Depth: lifts, glows and the shadows under art */
-  --depth-card: var(--shadow-card); /* the lift under a card. Depth: 11 rules in 8 blocks (Item card, Data table, Case stage). Depth: a shadow or a glow carries colour but
+  --depth-card: var(--shadow-card); /* the lift under a card. Depth: 14 rules in 10 blocks (Item card, Data table, The round row). Depth: a shadow or a glow carries colour but
      no contrast threshold. Light takes its pair at a third of the alpha since D-272 (Q8). */
   --depth-shell: var(--shadow-shell); /* the edge and lift of the header strip, the rail's panel, the selection bar and the account head. Depth: 4 rules in 4 blocks (Header, Rail, Tabs). Depth: a shadow or a glow carries colour but no contrast threshold. Light takes its pair at a third of
      the alpha since D-272 (Q8). */
@@ -895,11 +895,11 @@
      threshold. Light takes its pair at a third of the alpha since D-272 (Q8). */
   --depth-act-glow: var(--shadow-button); /* the pink glow under the act. Depth: 5 rules in 3 blocks (Button, Range, Segmented control). Parent: смак. Depth: a shadow or a glow carries
      colour but no contrast threshold. The same in both themes, kept by D-272 (Q8): a shadow under art or a glow. */
-  --depth-skin-drop: var(--shadow-skin-drop); /* the shadow under a skin on a case. Depth: 3 rules in 3 blocks (Item card, Media slot, Withdraw item). Depth: a shadow or a glow
+  --depth-skin-drop: var(--shadow-skin-drop); /* the shadow under a skin on a case. Depth: 4 rules in 4 blocks (Item card, Media slot, Withdraw item). Depth: a shadow or a glow
      carries colour but no contrast threshold. The same in both themes, kept by D-272 (Q8): a shadow under art or a glow. */
   --depth-skin-card: var(--shadow-skin-card); /* the shadow under a skin on a card. Depth: 4 rules in 4 blocks (How this case works, Case stage, Drop card). Depth: a shadow or a glow carries colour
      but no contrast threshold. The same in both themes, kept by D-272 (Q8): a shadow under art or a glow. */
-  --depth-skin-prize: var(--shadow-skin-prize); /* the shadow under the won skin. Depth: 2 rules in 2 blocks (Account head, Outcome card). Depth: a shadow or a glow carries colour but no contrast
+  --depth-skin-prize: var(--shadow-skin-prize); /* the shadow under the won skin. Depth: 3 rules in 3 blocks (Account head, Outcome card, The prize). Depth: a shadow or a glow carries colour but no contrast
      threshold. The same in both themes, kept by D-272 (Q8): a shadow under art or a glow. */
   --depth-case-lift: var(--filter-case-lift); /* the lift of a case picture. Depth: 2 rules in 2 blocks (Money strip, What opening a case here involves). Depth: a shadow or a glow carries colour
      but no contrast threshold. The same in both themes, kept by D-272 (Q8): a shadow under art or a glow. */
@@ -913,9 +913,9 @@
   /* States: born at step 5 with the Button, the reference of round 0, each in both themes */
   --bg-hover: var(--color-card); /* the ground a row or a tile takes under the pointer, a step lighter than the menu or plate it stands in, as the popover's options (D-238) and the item
      card's share (D-241) draw it in kit.css; light, a step under the white menu. Fill. A ground: the ink on it is measured on it. Read from round 1 of
-     step 5 by the components that lift under the pointer. Read by 5 rules in 4 blocks (Popover menu, Account menu, Segmented control). */
+     step 5 by the components that lift under the pointer. Read by 7 rules in 6 blocks (Popover menu, Account menu, Button). */
   --bg-active: var(--color-card-hover); /* the ground while pressed, a step past the hover: dark, the baseline's own hover navy (--color-card-hover, deep walk of 20 Oct 2026), until now read by
-     nothing; light, the light tile. Fill. A ground. Read by 3 rules in 3 blocks (Button, Segmented control, Tabs). */
+     nothing; light, the light tile. Fill. A ground. Read by 5 rules in 4 blocks (Button, Segmented control, Tabs). */
   --depth-card-hover: var(--shadow-card-hover); /* the lift under a card the pointer brings, a deep navy shadow, as kit.css draws it on the Drop card and the Recent drop card (stage 08 step 5, round 2:
      kit.css lists it among the state primitives step 5 makes into tokens). Depth: no threshold; light takes its pair at a third of the alpha since D-272 (Q8). Read by 2 rules in 2 blocks (Drop card, Recent drop card). */
   --depth-before-plate: var(--shadow-before-plate); /* the Before you open plate's edge and drop. Depth: 1 rule in 1 block (Before you open). D-276 (Q13), the pair of --bg-before-plate. */
@@ -924,7 +924,7 @@
      burger under 900px and the Rail's toggle from 900px. Two blocks, one job; it took the place of --header-menu-bg-hover and --rail-toggle-bg-hover, no
      value moved (D-266, Q1). Fill. A ground; light a step deeper than the light toggle --color-paper-3. Read by 3 rules in 2 blocks (Header, Rail). */
   --line-focus: var(--color-text-hi); /* the focus ring, drawn on :focus-visible only, never on :focus, at --size-edge with its offset: white as 40 rules of kit.css draw it, navy on paper.
-     Line. Threshold 3:1 (a line that carries meaning, WCAG 1.4.11). Dark 19.4:1 on the tile, light 16.4:1 on the light tile. Read by 34 rules in 28 blocks (Account menu, Header, Popover menu). */
+     Line. Threshold 3:1 (a line that carries meaning, WCAG 1.4.11). Dark 19.4:1 on the tile, light 16.4:1 on the light tile. Read by 35 rules in 29 blocks (Account menu, Header, Popover menu). */
 
   /* Roles the atoms brought at step 5: a job two or three atoms repeat, each in both themes (D-264, Q1) */
   --line-act: var(--color-button); /* the act pink as a line: the Button ghost's 2px edge, the ring of an unticked box or an unchosen radio under the pointer, the 2px ring of a chosen
@@ -932,9 +932,9 @@
      moved. Line. Threshold 3:1 (a line that carries meaning, WCAG 1.4.11). Dark 4.0:1 on the tile, light 4.1:1 on the light tile. Read by 10 rules in 7 blocks (Button, Radio, Account menu). */
   --line-lit: var(--color-pink); /* the brand pink as a line where something is lit: the pressed Favourite's edge, the focus ring inside a Text field and a Text area. Two blocks
      (Favourite toggle, Text field with the Text area); it took the place of --fav-line-pressed and --text-field-line-focus. Light takes the deep pink
-     --text-link takes: the brand pink holds 2.8:1 on the light tile. Line. Threshold 3:1. Dark 5.7:1 on the tile, light 4.9:1 on the light tile. Read by 10 rules in 9 blocks (Text field, Account menu, Case tile). */
+     --text-link takes: the brand pink holds 2.8:1 on the light tile. Line. Threshold 3:1. Dark 5.7:1 on the tile, light 4.9:1 on the light tile. Read by 11 rules in 10 blocks (Text field, Account menu, Button). */
   --line-control: var(--color-text-muted); /* the ring of a choice at rest: an unticked box, an unchosen radio, in the lavender of the quiet ink. Two blocks (Checkbox, Radio); it took the place of
-     --check-line and --radio-line. Line. Threshold 3:1. Dark 7.3:1 on the tile, light 5.6:1 on the light tile. Read by 3 rules in 3 blocks (Checkbox, Radio, Messages). */
+     --check-line and --radio-line. Line. Threshold 3:1. Dark 7.3:1 on the tile, light 5.6:1 on the light tile. Read by 4 rules in 4 blocks (Button, Checkbox, Radio). */
   --bg-error: var(--color-error); /* the refusal red as a fill: the Mismatch badge, the round mark before a refusal line. Two blocks (Badge, Note line); it took the place of
      --badge-bg-bad and --note-refuse-mark. Fill, a mark that carries meaning, threshold 3:1; the plate keeps its red in both themes and its ink is
      measured on it. Dark 6.0:1 on the tile, light 2.7:1 on the light tile: below 3:1 against the light tile, as kit.css's red already was; the word on the
@@ -961,7 +961,7 @@
      and -high. Two blocks; it took the place of --commit-bolt-extreme and the Case tile's direct read, no value moved (D-266, Q1). Ink; no case carries
      the band yet, its threshold not decided, not measured. Read by 2 rules in 2 blocks (Case tile, Commit block). */
   --bg-error-wash: var(--color-error-wash); /* the refusal red as a wash: Sign out under the pointer in the Account menu, a ledger row of the Data table that does not check out. Two blocks; it took
-     the place of --data-table-row-bg-mismatch and the Account menu's direct read, no value moved (D-266, Q1). Fill, a wash. Read by 4 rules in 2 blocks (Account menu, Data table). */
+     the place of --data-table-row-bg-mismatch and the Account menu's direct read, no value moved (D-266, Q1). Fill, a wash. Read by 5 rules in 3 blocks (Account menu, Data table, The round row). */
   --line-edge-lit-on-plate: var(--shadow-edge-lit); /* the 1px lit edge of a dark well on a plate that keeps its colour in both themes: the hash's box on the Money strip's Every round plate, the Proof
      fields' well on the fair blue plate. Two blocks; it took the place of --money-strip-hash-edge and --proof-fields-well-edge, no value moved (D-266,
      Q1). Line, drawn as an inset shadow; --line-edge-lit turns navy for paper, these wells do not. Read by 3 rules in 3 blocks (Money strip, Proof fields, The page's head). */

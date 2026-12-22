@@ -156,6 +156,17 @@ You dress finished grey screens in a finished system. You decide nothing and dra
 
 One builder takes Profile and Settings, a second takes Public profile. One batch, two readers of the contract: what both misread is the contract's fault.
 
+### Values for batch 2
+
+| Screen | Node | Pages | Seen by |
+|---|---|---|---|
+| History, rounds | 5.9, `ia/docs/pages/history.md` | `history.html`, `history-empty.html`, `history-mismatch.html`, `history-no-seed.html`, `history-unfinished.html` | signed in |
+| History, items and ledgers | 5.9 | `history-items.html`, `history-items-empty.html`, `history-deposits.html`, `history-deposits-empty.html`, `history-deposits-blocked.html`, `history-withdrawals.html`, `history-withdrawals-empty.html`, `history-withdrawals-overdue.html`, `history-withdrawals-restricted.html`, `history-cashout.html`, `history-cashout-empty.html` | signed in |
+| Public result | 7.1, `ia/docs/pages/public-result.md` | `result.html`, `result-checked.html`, `result-gone.html`, `result-mismatched.html`, `result-noproof.html` | a guest |
+| Public result | 7.1 | `result-owner.html` | signed in |
+
+**What was drawn for these screens** (`D-315`): the filters and the round row in `design/system/screens/history.css`; the prize, the line of the case and of the winner, the owner's acts in `screens/result.css`; the hooks at the head of `design/system/js/history.js` and `result.js`. All live with their markup on `design/kit/batch-2.html`, a sample of forms: the grey page and `microcopy.md` win on words and figures.
+
 ### Where this contract departs from the course's text, and why
 
 - **The parent makes the shell, not the builder.** The shell stands on 52 pages and already differs between them in small ways; a builder who copies it adds one more version.
@@ -183,6 +194,10 @@ What the system gained during the rollout, and why the inventory of stage 07 did
 | 8 | Avatar, unreadable | `profile-steam-down.html`, stopped by the builder | variant of an atom | the grey drew an empty slot, and the count read it as the picture |
 | 9 | The Account head keeps its money on one line from an 830px column | `player-owner.html` at 1440 | rule of an organism | the plain form had been measured alone, not on a screen |
 | 10 | A language that is not live leaves English chosen | Settings | behaviour, `settings.js` | the rail's list has the same answer and nobody wrote it down |
+| 11 | Button, one key that stays pressed | backlog 7 | variant of an atom | the grey's toggle was counted as a Button, its pressed face was not |
+| 12 | The round row and its filters | History | one screen | seen, and left undrawn as one-offs of grey screens |
+| 13 | The prize, the line of the case and the winner, the owner's acts | Public result | one screen | the last three were seen; the prize was read as the Outcome card, which carries the acts of a player |
+| 14 | A list opens on a page with no rail | the stand's own page | behaviour, `kit.js` | every coloured screen has the rail, so nobody met it |
 
 ## Questions of the builders
 

@@ -33,6 +33,13 @@
 .button--close::before, .button--close::after { content: ''; position: absolute; left: 50%; top: 50%; width: 50%; height: var(--size-edge); translate: -50% -50%; border-radius: var(--radius-xs); background: currentColor; rotate: 45deg; transition: rotate var(--dur-fast) var(--ease-standard); }
 .button--close::after { rotate: -45deg; }
 
+/* a key that stays pressed on its own, outside a group (Still held on History, D-286, D-315): its dot fills and its ground lights while
+   aria-pressed is true, so the state is not said by colour alone. Inside a group the Segmented control does this */
+.button--toggle { background-color: var(--bg-tile); box-shadow: var(--line-edge); }
+.button--toggle::before { content: ''; flex: none; box-sizing: border-box; width: var(--space-2-5); height: var(--space-2-5); border: var(--size-edge) solid var(--line-control); border-radius: 50%; }
+.button--toggle[aria-pressed="true"] { background-color: color-mix(in srgb, var(--bg-lit) 16%, var(--bg-tile)); box-shadow: inset 0 0 0 var(--size-edge) var(--line-lit); }
+.button--toggle[aria-pressed="true"]::before { border-color: var(--bg-lit); background: var(--bg-lit); }
+
 /* STATES. Hover and focus-visible show the same lit face, so a keyboard sees what a pointer sees; the focus ring on top, never on :focus.
    Active draws the glow in. Disabled is the one disabled look of the product (D-239); busy shares its wash and keeps its words readable. */
 @media (hover: hover) {
@@ -42,6 +49,8 @@
   .button--close:hover { color: var(--text-error); }
   .button--close:hover::before { rotate: 135deg; } .button--close:hover::after { rotate: 45deg; }
 }
+@media (hover: hover) { .button--toggle:not([aria-pressed="true"]):hover { background-color: var(--bg-hover); box-shadow: var(--line-edge-lit); } }
+.button--toggle:active { background-color: var(--bg-active); }
 .button--primary:focus-visible { background-color: var(--button-primary-bg-hover); background-position: 0 0, 0 0; box-shadow: var(--depth-act-glow); }
 .button--ghost:focus-visible { background-color: var(--button-ghost-bg-hover); background-position: 0 0; box-shadow: inset 0 0 0 var(--size-edge) var(--line-act), var(--button-ghost-depth-hover); }
 .button--primary:active, .button--ghost:active, .button--icon:active { box-shadow: var(--button-depth-active); } /* the tile presses as the act does since stage 11 step 3 (D-301, S7) */

@@ -1269,6 +1269,10 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 5.9-111 | main | Held while the account is restricted Nothing has been sent to Steam and nothing is lost. It is never taken quietly. | cell | page script | history-withdrawals-restricted | C1 | Held while withdrawals are paused Nothing has been sent to Steam and nothing is lost. It is never taken quietly. (Forbidden: an accusation in a stop; aligned with G164 and 5.9-103 ("paused"); the why kept) |
 | 5.9-112 | main | Us | text | page | system-500-noshell, system-500, system-503-planned, system-503-unplanned; history-withdrawals-restricted |  | kept |
 | 5.9-113 | main | The proof source could not be read just now. This is not the same as never having been kept: the roll still has its material and we cannot reach it this minute. | text | `_nav.js ROLL_PROOF` | history | C9 | The proof source could not be read just now. This is not the same as never having been kept: the round still has its material and we cannot reach it this minute. (C9) |
+| 5.9-114 | main | No rounds match these filters. | empty state | `design/system/js/history.js` | history |  | new, `D-315`: the filters became lists and can leave nothing; the grey had no words for it |
+| 5.9-115 | main | Show all rounds | button | `design/system/js/history.js` | history |  | new, `D-315`: the filters became lists and can leave nothing; the grey had no words for it |
+| 5.9-116 | main | Case | accessible name | `design/system/js/history.js` | history |  | new, `D-315`: the filters became lists and can leave nothing; the grey had no words for it |
+| 5.9-117 | main | Date | accessible name | `design/system/js/history.js` | history |  | new, `D-315`: the filters became lists and can leave nothing; the grey had no words for it |
 
 ### `5.10` Profile
 

@@ -152,12 +152,12 @@ On one screen only: one IA node, with the state nodes drawn on its own pages (3.
 | Steam state | 5.1 | none, the grey's sub line `Steam connected · Settings` | the Steam account's state at the inventory head's end, Steam's dark blue, a live green dot, the way to Settings; `.steam-state`, kit.css 4.4, D-240; on one 44px line, Settings at a chip's size, D-243 |
 | Offer list | 5.3 | `wf-offs` | Steam offers to pick from, with filters |
 | Selected skin | 5.3 | `wf-selskin` |   |
-| History filters | 5.9 | `wf-hfilters` |   |
-| History round row | 5.9 | `wf-roll` | the rounds ledger |
+| History filters | 5.9 | `wf-hfilters` | drawn before batch 2: `.hist-filters`, two Popover menus and a pressed Button, `screens/history.css`, `D-315` |
+| History round row | 5.9 | `wf-roll` | drawn before batch 2: `.round`, `screens/history.css`, a block of its own and not the Data table, `D-315` |
 | Messages | 5.10 | `wf-msg` | drawn before batch 1: `.msgs`, `screens/profile.css`, its tabs the kit's, `D-313` |
-| Case row link | 7.1 | `wf-caserow` |   |
-| Owner block | 7.1 | `wf-owner` |   |
-| Winner line | 7.1 | `wf-who` |   |
+| Case row link | 7.1 | `wf-caserow` | drawn before batch 2: `.result-line`, `screens/result.css`, `D-315` |
+| Owner block | 7.1 | `wf-owner` | drawn before batch 2: `.result-own`, `screens/result.css`, `D-315` |
+| Winner line | 7.1 | `wf-who` | drawn before batch 2: `.result-line`, `screens/result.css`, `D-315` |
 | Profile strip | 7.3 | `wf-strip` | drawn before batch 1: `.player-head` and the owner's line `.owner-strip`, `screens/player.css`, `D-313` |
 | Settings group | 5.11 | `wf-cfg` | missed at stage 07; a Section head over Field rows, `.settings`, `screens/settings.css`, `D-313` |
 | Daily case, now | 5.10 | `wf-pf-daily` | missed at stage 07; the count in its ring, a Figure group, an Acts row, `.daily-now`, `screens/profile.css`, `D-313` |
@@ -508,7 +508,7 @@ Written on 26 November 2026 after the founder accepted the three levels one gate
 |---|---|---|---|---|---|---|---|
 | Avatar | `.avatar` | 1 | Size by container: S 16 (ticker), M 32 (header trigger), L 52 (best drop card), XL 64 (account head, account menu). Data: player, bot. | 44: Case, Catalogue, Deposit, Home, My items, Provably fair, Responsible play, Sign in | 117 | nothing from the kit | kept; L 52 new from the best drop card's own rule, the old L renamed XL |
 | Badge | `.badge` | 1 | Tone: bonus, status, count, good, bad. Size: S 16, L 24. | 30: Case, Catalogue, Deposit, Home, My items, Provably fair | 132 | nothing from the kit | kept |
-| Button | `.button` | 1 | Emphasis: primary, ghost, tile (glyph on a dark tile), close. Content: label, glyph + label, label + price (`--priced`), a proper name (`--name`), glyph over label (`--stack`, new), a label that folds to its glyph under 600 (`--fold`). Size: S 32, M 40, L 52; press floor 44 (`--tap`, `--s-tap`). | 51: Case, Catalogue, Deposit, Home, My items, Provably fair, Responsible play, Sign in | 133 | nothing from the kit | kept; `--stack` new, `--arrow` deleted, `--fill` moved to its container |
+| Button | `.button` | 1 | Emphasis: primary, ghost, tile (glyph on a dark tile), close. Content: label, glyph + label, label + price (`--priced`), a proper name (`--name`), glyph over label (`--stack`, new), a label that folds to its glyph under 600 (`--fold`). Pressed: `--toggle`, one key that stays pressed outside a group (`D-315`). Size: S 32, M 40, L 52; press floor 44 (`--tap`, `--s-tap`). | 51: Case, Catalogue, Deposit, Home, My items, Provably fair, Responsible play, Sign in | 133 | nothing from the kit | kept; `--stack` new, `--arrow` deleted, `--fill` moved to its container |
 | Checkbox | `.check` | 1 | Content: with its label, alone (a card's tick, the cookie layer). | 15: Catalogue, Deposit, My items, Sign in | 19 | nothing from the kit | kept |
 | Disclosure | `.disclosure` | 1 | One form: the question row that opens its answer. | 9: Deposit, Home, Provably fair | 133 | nothing from the kit | kept |
 | Favourite toggle | `.fav` | 1 | Emphasis: bare with its count (a tile's corner), on a tile (the case head). | 19: Case, Catalogue, Deposit, Home, Sign in | 21 | nothing from the kit | kept |

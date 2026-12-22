@@ -1,0 +1,55 @@
+/* design/system/screens/result.css, stage 12, before batch 2 (D-315): Public result's own blocks (node 7.1). The prize as a stranger meets it
+ * (.result-prize), the case it came from and who won it (.result-line), the owner's two acts (.result-own), and the page's two columns (.result).
+ * The round and how to check it is the Proof block.
+ * Not components: each stands on one IA node (D-259). Holds: Media slot, Badge, Figure, Figure group, Icon, Avatar, Text link, Button, Acts row,
+ * Note line, Proof block. Colours only through roles; geometry and type from the primitives.
+ * No multiple, no confetti, no light crossing the card: the prize landed before, this page is a record of it (node 7.1, "does not carry"; motion.md, 7.1). */
+.result { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-5); min-width: 0; }
+.result__col { display: grid; gap: var(--space-4); min-width: 0; }
+@container page (width >= 60rem) { .result { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-6); } }
+
+/* THE PRIZE: the skin large in its grade's ring, its name, its three marks, and its value then and now, never summed */
+.result-prize {
+  --item-tier: var(--bg-rarity-5); /* the grade, set by the page from the ladder */
+  --result-art: 300px; /* the art band, capped (responsive.md, 7.1): the Outcome card's 300 */
+  --result-art-s: 220px; /* the same on a phone, the Outcome card's skin there */
+}
+.result-prize { position: relative; isolation: isolate; overflow: hidden; display: grid; justify-items: center; gap: var(--space-4); min-width: 0; box-sizing: border-box; padding: var(--space-5); border-radius: var(--radius-l); text-align: center;
+  background: radial-gradient(70% 46% at 50% 30%, color-mix(in srgb, var(--item-tier) 26%, transparent), transparent), linear-gradient(180deg, color-mix(in srgb, var(--item-tier) 10%, var(--bg-card-deep)), var(--bg-card-deep) 70%);
+  box-shadow: var(--line-edge), var(--depth-card); }
+.result-prize::before { content: ''; position: absolute; top: 0; left: 50%; width: var(--size-tier-bar-w); height: var(--size-tier-bar); translate: -50% 0; border-radius: 0 0 var(--radius-xs) var(--radius-xs); background: var(--item-tier); }
+.result-prize__art { position: relative; display: block; width: 100%; height: var(--result-art); }
+.result-prize__art::before, .result-prize__art::after { content: ''; position: absolute; left: 50%; top: 50%; height: 96%; aspect-ratio: 136 / 118; translate: -50% -50%; }
+.result-prize__art::before { background: linear-gradient(135deg, transparent 12%, color-mix(in srgb, var(--item-tier) 60%, transparent)); -webkit-mask: var(--shape-hex-fill) center / contain no-repeat; mask: var(--shape-hex-fill) center / contain no-repeat; }
+.result-prize__art::after { background: linear-gradient(135deg, color-mix(in srgb, var(--item-tier) 62%, var(--text-hi)), var(--item-tier) 50%, color-mix(in srgb, var(--item-tier) 72%, var(--bg-page))); -webkit-mask: var(--shape-hex-inner) center / contain no-repeat; mask: var(--shape-hex-inner) center / contain no-repeat; }
+.result-prize__art > .media { position: absolute; inset: 0; z-index: 1; }
+.result-prize__art > .media > img { filter: var(--depth-skin-prize); }
+.result-prize__name { display: grid; gap: var(--space-1); min-width: 0; }
+.result-prize__w { color: var(--text-body); font-size: var(--size-label); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.2; text-transform: uppercase; }
+.result-prize__s { color: var(--text-hi); font-size: var(--size-page-title); font-style: italic; font-weight: 900; letter-spacing: var(--tracking-score); line-height: 1; overflow-wrap: anywhere; text-transform: uppercase; }
+.result-prize__axes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.result-prize__axes > li { display: grid; }
+.result-prize > .figs { justify-self: stretch; padding-top: var(--space-4); border-top: var(--size-hairline) solid var(--line-soft); text-align: left; }
+@container page (width >= 22rem) { .result-prize > .figs { grid-auto-columns: minmax(0, 1fr); justify-content: stretch; } }
+@container page (width < 35.5rem) { .result-prize { padding: var(--space-4); } .result-prize__art { height: var(--result-art-s); } }
+
+/* A LINE OF THE RECORD: a picture, what it is, its name. The case is the page's one way into the product, so its whole line is the link; the winner is
+   a name, and only the name leads to their page */
+.result-line {
+  --result-line-art: 72px; /* the case's picture, 3 to 2 */
+}
+.result-line { display: flex; align-items: center; gap: var(--space-4); min-width: 0; box-sizing: border-box; padding: var(--space-3) var(--space-4); border-radius: var(--radius-card); background: var(--bg-row); box-shadow: var(--line-edge); color: var(--text-body); font-size: var(--size-chip); line-height: 1.35; text-decoration: none; }
+.result-line > .media { flex: none; width: var(--result-line-art); aspect-ratio: 3 / 2; }
+.result-line > .avatar { flex: none; }
+.result-line__t { display: grid; justify-items: start; gap: var(--space-hair); min-width: 0; }
+.result-line__t > b { color: var(--text-hi); font-size: var(--size-text); font-weight: 900; line-height: 1.3; }
+.result-line__t > .link { font-size: var(--size-text); font-weight: 900; line-height: 1.3; }
+.result-line:is(a)::after { content: ''; flex: none; width: var(--space-2); height: var(--space-2); margin: 0 var(--space-1) 0 auto; border: solid var(--text-body); border-width: var(--size-edge) var(--size-edge) 0 0; rotate: 45deg; }
+@media (hover: hover) { .result-line:is(a):hover { background: var(--bg-hover); box-shadow: var(--line-edge-lit); } }
+.result-line:is(a):active { background: var(--bg-active); }
+.result-line:is(a):focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
+
+/* THE OWNER'S TWO ACTS: seen by the account that won it and by nobody else */
+.result-own { display: grid; gap: var(--space-3); min-width: 0; box-sizing: border-box; padding: var(--space-4); border-radius: var(--radius-card); background: var(--bg-row); box-shadow: var(--line-edge); }
+.result-own__h { margin: 0; color: var(--text-hi); font-size: var(--size-text); font-weight: 900; line-height: 1.3; }
+.result-own__say:empty { display: none; }

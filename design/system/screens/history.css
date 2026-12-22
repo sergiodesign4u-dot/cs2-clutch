@@ -1,0 +1,58 @@
+/* design/system/screens/history.css, stage 12, before batch 2 (D-315): History's own blocks (node 5.9). The three filters over the list (.hist-filters)
+ * and the round row (.rounds, .round): the case it came from, the skin it gave, what the skin was worth and how likely it was, and its proof.
+ * Not components: each stands on one IA node (D-259). The ledgers of the other tabs are the Data table's, the Items tab is the Item grid.
+ * States of a row: data-state held, sending, sold (said in words under the skin, held is silence, D-108); .is-bad, our own recomputation does not
+ * match; a proof never kept or not readable this minute says so where the acts would stand (.round__why), never in a tooltip (backlog 7 and 23).
+ * Holds: Media slot, Text link, Figure, Figure group, Button, Acts row, Popover menu (--select), Icon. Colours only through roles; geometry and type
+ * from the primitives. Played by design/system/js/history.js; no motion of its own (motion.md, 5.9: a filter's answer is state 1, nothing found state 2). */
+
+.hist { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-width: 0; } /* the filters, the list and the line under it */
+
+/* THE FILTERS: two lists that show the value in force and one key that stays pressed; two and one on a phone, a row from 600 */
+.hist-filters {
+  --hist-filter-w: 200px; /* a filter's list beside the others: Last 24 hours and Warsteel Case with their arrow, whole */
+}
+.hist-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); justify-items: start; gap: var(--space-2); min-width: 0; }
+@container page (width >= 35.5rem) { .hist-filters { grid-template-columns: var(--hist-filter-w) var(--hist-filter-w) auto; justify-content: start; gap: var(--space-3); } }
+
+/* THE ROUND ROW: a card on the Drop card's ground, washed from its skin's grade. On a phone the case, the skin, the two figures and the proof stand one
+   under another; from the shell's point the same four stand in columns, every one kept (node 5.9, "Desktop from 900") */
+.rounds { display: grid; gap: var(--space-2); min-width: 0; margin: 0; padding: 0; list-style: none; }
+.hist > [hidden], .rounds > [hidden] { display: none; }
+.round {
+  --item-tier: var(--bg-rarity-5); /* the grade, set by the page from the ladder */
+  --round-case: 60px; /* the case's picture beside its name */
+  --round-art: 96px; /* the skin's picture, --size-card-art-s */
+  --round-mode: 22px; /* the mode's mark on the case's corner */
+}
+.round { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); min-width: 0; box-sizing: border-box; padding: var(--space-4); border-radius: var(--radius-m); background: var(--bg-card-deep); box-shadow: var(--line-edge), var(--depth-card); color: var(--text-body); font-size: var(--size-label); line-height: 1.35; }
+.round__from { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.round__case { position: relative; flex: none; width: var(--round-case); }
+.round__case > .media { aspect-ratio: 3 / 2; }
+.round__mode { position: absolute; right: calc(-1 * var(--space-1)); bottom: calc(-1 * var(--space-1)); display: grid; place-items: center; width: var(--round-mode); height: var(--round-mode); border-radius: var(--radius-s); background: var(--bg-stripes-s), var(--bg-mode-cases); box-shadow: var(--line-lit-top); color: var(--text-on-plate); font-size: var(--size-chip); }
+.round__t { display: grid; justify-items: start; gap: var(--space-hair); min-width: 0; }
+.round__kase { font-size: var(--size-s); font-weight: 700; }
+.round__sub { color: var(--text-meta); font-size: var(--size-chip); font-variant-numeric: tabular-nums; }
+.round__item { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.round__art { position: relative; flex: none; width: var(--round-art); aspect-ratio: 4 / 3; }
+.round__art::before { content: ''; position: absolute; z-index: -1; inset: calc(-1 * var(--space-4)); background: radial-gradient(closest-side, color-mix(in srgb, var(--item-tier) 42%, transparent), transparent); pointer-events: none; }
+.round__art > img { filter: var(--depth-skin-drop); }
+.round__w { color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.3; text-transform: uppercase; }
+.round__s { color: var(--text-hi); font-size: var(--size-text); font-weight: 900; line-height: 1.25; }
+.round__wear { color: color-mix(in srgb, var(--item-tier) 35%, var(--text-hi)); font-size: var(--size-chip); }
+.round__st { margin-top: var(--space-1); color: var(--text-body); font-size: var(--size-chip); font-weight: 700; } /* where the skin went, when it is not here */
+/* the two figures stand in halves at every width, so the hairline between them is one line down the list; short captions fit a phone's half */
+.round > .figs { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); gap: var(--space-4); }
+.round > .figs > .fig + .fig { padding-top: 0; padding-left: var(--space-4); border-top: 0; border-left: var(--size-hairline) solid var(--line-soft); }
+.round__proof { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-width: 0; padding-top: var(--space-3); border-top: var(--size-hairline) solid var(--line-soft); }
+.round__proof:has(> .round__why) { display: grid; justify-items: start; align-content: center; }
+.round__id { padding: var(--space-1) var(--space-2); border-radius: var(--radius-s); background: var(--bg-tile-veil); box-shadow: var(--line-edge); color: var(--text-hi); font-family: var(--font-mono); font-size: var(--size-chip); font-weight: 500; line-height: 1.4; } /* the Copyable value's chip, short enough to read by eye */
+.round__why { margin: 0; max-width: var(--size-measure); color: var(--text-body); font-size: var(--size-chip); line-height: 1.5; }
+
+/* our own failure, said so: the row in the refusal's wash with its edge, as a ledger row whose proof does not check out */
+.round.is-bad { background: linear-gradient(var(--bg-error-wash), var(--bg-error-wash)), var(--bg-card-deep); box-shadow: inset 0 0 0 var(--size-hairline) var(--line-error), var(--depth-card); }
+
+@container page (width >= 51.875rem) {
+  .round { grid-template-columns: minmax(0, 10fr) minmax(0, 13fr) minmax(0, 11fr) minmax(0, 13fr); align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-4); }
+  .round__proof { min-height: var(--size-button-l); padding: 0 0 0 var(--space-4); border-top: 0; border-left: var(--size-hairline) solid var(--line-soft); }
+}

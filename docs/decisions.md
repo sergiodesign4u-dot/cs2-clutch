@@ -8996,3 +8996,21 @@ The atoms keep their places for their own reason: a component measures its neare
 **Left named.** In the light stress theme "Sending to Steam" on a card reads 1.39; the product ships dark. A saved country does not reach the deposit layer (`D-143`), step 5.
 
 **Next.** The founder's gate, then the blocks of batch 2 and batch 2: History and Public result, 22 pages.
+
+## D-315. Stage 12, before batch 2: the blocks of History and Public result (2026-12-22)
+
+**By.** The founder's "yes" (translated) to accepting batch 1, publishing it and starting the blocks for batch 2. The look below is proposed and waits for the founder's eye on `design/kit/batch-2.html`.
+
+**Built.** For History: the filters and the round row, with a proof that does not match, one never kept and one that cannot be read this minute, each said in the row. For Public result: the prize, one line form for the case and the winner, the owner's acts. No new component: one variant, the Button's key that stays pressed. Two scripts, `history.js` and `result.js`.
+
+**Closed.** Backlog rows 7 and 23.
+
+**Changed against `D-286`.** Rounds is its own row and not the Data table's ledger: a round carries two pictures, two figures and its proof, and in the table's phone form it would be eight label lines. The ledger stays for Deposits, Withdrawals and Cash out. Its `data-state="mismatch"` has no screen now; step 5 decides on it.
+
+**Changed against the grey.** Copy the link on the owner's page is a ghost: Recompute it yourself is the one filled act in view (R1). The filters are lists instead of buttons that step through values, so nothing can match, and that state has its words, `microcopy.md` 5.9-114 to 117.
+
+**Put right.** A list (`.popover--select`) did not open on a page with no rail, the stand's own among them; `kit.js` no longer asks for the rail first.
+
+**Rejected.** The Outcome card on the public page: it carries a player's acts, and this page has no spend control. A multiple or a rank beside the prize, by the node's own list.
+
+**Next.** The founder's look, then batch 2: 22 pages.

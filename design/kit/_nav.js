@@ -293,6 +293,7 @@
       // The check, stage 08 step 9: evidence about the system, not a part of it, so it stands after the levels (the pack's group of the check)
       { label: 'Check', pages: [
         { file: 'batch-1.html', label: 'Blocks for batch 1', about: 'What Profile, Settings and Public profile need and the system did not have, live, wide and on a phone, before any screen is built.' },
+        { file: 'batch-2.html', label: 'Blocks for batch 2', about: 'What History and Public result need and the system did not have: the round row and its filters, the prize, the case, the winner, the owner\'s acts, live, wide and on a phone, before any screen is built.' },
         { file: 'pixel-proof.html', label: 'The proof', about: 'Every screen of the sample before the move onto the system and after it, each difference with the row that explains it; the critique by class, the audit, the consolidation and the census in numbers.' } ] }
     ]
   };

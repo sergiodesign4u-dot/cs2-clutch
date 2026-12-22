@@ -196,9 +196,9 @@
     x = e.target.closest('.fav'); if (x) { if (!account) { openLayer('signin-layer', x); return; }
       var on = x.getAttribute('aria-pressed') !== 'true', c = x.querySelector('.case-tile__count, .fav__count'); x.setAttribute('aria-pressed', String(on));
       if (c) { var n = parseInt(c.textContent.replace(/\D/g, ''), 10) || 0; c.textContent = String(n + (on ? 1 : -1)); } return; }
-    if (!rail) return;
-    x = e.target.closest('.rail__toggle, .header__menu'); if (x) { setRail(!isOpen()); return; }
-    if (e.target.closest('.rail__scrim')) { shut(); return; }
+    /* a list opens on a page with no rail too, the kit's own pages among them (D-315) */
+    x = rail && e.target.closest('.rail__toggle, .header__menu'); if (x) { setRail(!isOpen()); return; }
+    if (rail && e.target.closest('.rail__scrim')) { shut(); return; }
     x = e.target.closest('.popover--select .popover__opt'); if (x) { pick(x); return; }
     x = e.target.closest('.popover__trigger, .account-menu__trigger'); if (x) { closePops(x); var op = x.getAttribute('aria-expanded') !== 'true'; x.setAttribute('aria-expanded', String(op));
       if (op && x.parentNode.classList.contains('popover--select') && e.detail === 0) chosenOpt(x.parentNode).focus(); return; }
@@ -207,7 +207,7 @@
     x = e.target.closest('.ticker__pause'); if (x) { hold(!ticker.classList.contains('is-held')); return; }
     x = e.target.closest('.rail__amb .button'); if (x) { sound(x, x.getAttribute('aria-pressed') !== 'true'); return; }
     if (!e.target.closest('.popover__panel, .account-menu__panel')) closePops();
-    if (e.target.closest('.rail a[href]') && rail.classList.contains('is-open')) setRail(false);
+    if (rail && e.target.closest('.rail a[href]') && rail.classList.contains('is-open')) setRail(false);
   });
   d.addEventListener('keydown', function (e) {
     var sel = e.target.closest && e.target.closest('.popover--select');
