@@ -153,6 +153,43 @@ Every one of the 22 molecules has a verdict, written before any css (`D-302`), a
 
 Lengths outside the three durations, all the emotion job, each named beside its rule: `--bolt-strike`, `--hit-*`, `--eq-loop-*`, `--foil-pass`, `--foil-loop`, `--daily-breath`, and the `--motion-banner-*` and `--motion-mode-*` tokens of v4.
 
+### Round 3, the organisms
+
+Every one of the 23 organisms has a verdict, written before any css. **23 organisms: 10 move, 13 do not.** Nothing below is in the css yet: it waits for the founder's answers. An atom or a molecule inside keeps the motion of rounds 1 and 2.
+
+| # | Component | States | Moment rows | Verdict | Before | What changes, or why not |
+|---|---|---|---|---|---|---|
+| 1 | Header | focus and hover on the figures (S2), the burger's hover and open | 105 to 108 | moves | the burger's ground `.2s`; the art falling behind, two loops of `9s`; the figures have no hover | the burger on `--dur-fast`; the balance and the value get a hover on `--dur-fast` (S2); the falling art stays, emotion |
+| 2 | Rail | hover, focus, current, closed and its chips, the drawer | 109 to 117 | moves | a row `.16s`, its picture `.24s`; the chips `.12s` and `.26s`; the drawer slides in `.2s`; the icons' stories | rows and the toggle on `--dur-fast`, the row's picture and the chips on `--dur-base`, the drawer on `--dur-base`; the logo gets a hover (S10); the stories stay. Folding the rail stays at once: it moves the whole page, and motion there would cost every frame |
+| 3 | Bottom bar | hover, focus, current | 91 to 93 | moves | nothing, the colour jumps | the colour on `--dur-fast` |
+| 4 | Footer | hover and focus on the counters, links, plates and payment cards | 96 to 104 | moves | the counters `.25s`, plates and cards `.2s`, the links jump; the 18+ disc turns once, `.7s`; the live dot, a loop | all of it on `--dur-fast`; the disc and the dot stay, emotion, their lengths named in the file |
+| 5 | Ticker | running, the pause's hover and focus, held, a drop arriving | 119 to 122 | moves | the arrival `.9s`, the row slides `.4s` by script; the dot, a loop; the pause's light jumps | the pause's light on `--dur-fast`; the row's slide on `--dur-slow`; the arrival and the dot stay, emotion. The pause takes the dot's place at once: a control must not be late |
+| 6 | Case stage | set by the script: open, won, landed | emotion table | moves | the reveal: about thirty lengths, `.2s` to `4.6s` and longer | stays whole, emotion, "amplifies the reveal" (Q2) |
+| 7 | Commit block | focus on Round details; hover ordered (S6) | 94, 95 | moves | nothing | Round details get a hover on `--dur-fast` (S6); the figures change at once, since money must not be late |
+| 8 | How this case works | played once when it comes into view | emotion table | moves | the pin runs `1.2s`, then the words and the prize, after `.9s` to `2.1s` | stays whole, emotion: it shows how a ticket finds its prize (Q2) |
+| 9 | Payment panel | hover, focus and chosen on a way to pay | 125 to 127 | moves | the edge and the lift `.2s`; the offer's coins and light, loops | the edge and the lift on `--dur-fast`; the loops stay until step 4 checks them against the calm of a money screen |
+| 10 | Dialog | open, closed | 128 | moves | nothing, it jumps open and shut | the page dims and the dialog rises on `--dur-base`, on a phone from the foot as a sheet; it leaves on `--dur-fast` with `--ease-exit` (Q1) |
+| 11 | Case grid | none | none | does not move | nothing | no interactive state; the tiles keep their own |
+| 12 | Item grid | none | none | does not move | nothing | no interactive state; the cards keep their own |
+| 13 | Mode row | none | none | does not move | nothing | no interactive state; the cards keep their own |
+| 14 | Recent drops | focus on the strip | 118 | does not move | nothing | motion would harm: a focus ring must be there at once; the cards keep their own |
+| 15 | Data table | none | none | does not move | nothing | no interactive state |
+| 16 | Proof fields | none | none | does not move | nothing | no interactive state; Copy is the Button's |
+| 17 | Deposit dock | none of its own | none | does not move | nothing | the refusal is the Field's, which nudges |
+| 18 | Limits panel | none of its own | none | does not move | nothing | the answer to Save is a sentence, there at once |
+| 19 | Verify form | none of its own | none | does not move | nothing | the refusals are the Text field's |
+| 20 | Status notice | none | none | does not move | nothing | no interactive state |
+| 21 | Proof block | focus on a link | 123 | does not move | nothing | motion would harm: a focus ring must be there at once |
+| 22 | Case head | none of its own | 124 | does not move | nothing | How it works is the Text link's |
+| 23 | Sign-in block | none of its own | none | does not move | nothing | a missing tick is the Field's, which nudges |
+
+The nine motion lines in the files of screens belong to four blocks that are no components: the selection bar, the Steam state, the catalogue's head and the ways to pay. They go onto the tokens where they stand, instead of moving to a component's file as part B planned: motion lives beside the block it moves.
+
+### Questions to the founder before round 3
+
+- **Q1. The dialogs open and shut with motion?** Sign in, Add funds, Cash out and the filters jump today. Recommended: the page dims and the dialog rises on `--dur-base`; it leaves faster, on `--dur-fast`, with the founder's fold as the exit curve, `--ease-exit`, its first use.
+- **Q2. The case opening keeps its own lengths?** The Case stage and How this case works are one choreography each, already approved, and three durations would flatten them. Recommended: keep both whole, as named exceptions, each length named in its file.
+
 ## A. The census: how it is
 
 Two halves. **The source**, by script over every css and html file: 323 declarations in the product (`design/system/`, its screen files and `design/*.html`); outside it, the stand (26), the frozen `design/v4/` (1 083) and `wireframes/` (12), the roadmap and the old concept pages (153), counted and not carried. **The output**, by computed style in Chromium on the 59 states of `design/_nav.js`, at 360 (`clientWidth` measured 360) and 1440, once with no preference and once with `prefers-reduced-motion: reduce` emulated: 236 loads, every element and its `::before` and `::after`, `transitionProperty`, `transitionDuration`, `transitionTimingFunction`, `transitionDelay`, `animationName`, `animationDuration`, `animationIterationCount`, and the running `document.getAnimations()`.
