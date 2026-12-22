@@ -14,6 +14,7 @@
  * A state is a page or an address that forces it: ?account, ?guest, ?count= and ?land=
  * are the switches the pages already read (case-page.js, the WF_SHELL lines). `grey` is the
  * grey page the state is the coloured copy of, so the coverage map counts pages, not hopes.
+ * `also` names the grey pages the same address becomes when Open is pressed: the grey drew the open and the outcome as pages, the colour plays them.
  * Labs are not listed here: they stay in the roadmap under Concept v4, and the hub reads
  * them from window.NAV, the one place they are registered.
  *
@@ -83,9 +84,9 @@ window.DESIGN_NAV = {
       labsOf: ['design/v4/case.html', 'design/v4/open-lab.html', 'design/v4/win-lab.html'],
       states: [
         { node: '3.3', label: 'Guest',                           file: 'case.html',                    grey: 'case.html' },
-        { node: '3.3', label: 'Signed in, funded',               file: 'case.html?account',            grey: 'case-account.html' },
-        { node: '3.3', label: 'Two at once',                     file: 'case.html?account&count=2',    grey: 'case-account-2.html' },
-        { node: '3.5', label: 'Five at once, press Open',        file: 'case.html?account&count=5',    grey: 'case-account-5.html' },
+        { node: '3.3', label: 'Signed in, funded',               file: 'case.html?account',            grey: 'case-account.html', also: ['case-open.html'] },
+        { node: '3.3', label: 'Two at once, press Open',         file: 'case.html?account&count=2',    grey: 'case-account-2.html', also: ['case-open-2.html', 'case-outcome-2.html'] },
+        { node: '3.5', label: 'Five at once, press Open',        file: 'case.html?account&count=5',    grey: 'case-account-5.html', also: ['case-open-5.html', 'case-outcome-5.html'] },
         { node: '3.6', label: 'A gain, press Open: the knife',   file: 'case.html?account&land=k',     grey: 'case-outcome.html' },
         { node: '3.6', label: 'A loss, press Open: the P250',    file: 'case.html?account&land=8',     grey: null },
         { node: '3.3', label: 'Values degraded',                 file: 'case-degraded.html',           grey: 'case-degraded.html' },
@@ -204,7 +205,7 @@ window.DESIGN_NAV = {
 
   function coveredGrey() {
     var set = {};
-    D.screens.forEach(function (sc) { sc.states.forEach(function (st) { if (st.grey) set[st.grey] = true; }); });
+    D.screens.forEach(function (sc) { sc.states.forEach(function (st) { if (st.grey) set[st.grey] = true; (st.also || []).forEach(function (f) { set[f] = true; }); }); });
     return set;
   }
 
@@ -249,7 +250,7 @@ window.DESIGN_NAV = {
         s.href = BASE + 'design/' + st.file;
         s.appendChild(el('span', 'dz-snode', st.node));
         s.appendChild(el('span', 'dz-slabel', st.label));
-        s.appendChild(el('span', 'dz-sgrey', st.grey ? 'copy of grey ' + st.grey : 'no grey page of its own'));
+        s.appendChild(el('span', 'dz-sgrey', st.grey ? 'copy of grey ' + [st.grey].concat(st.also || []).join(', ') : 'no grey page of its own'));
         states.appendChild(s);
       });
       card.appendChild(states);

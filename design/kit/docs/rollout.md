@@ -1,0 +1,180 @@
+# Rollout: the estimate, the batches, the contract, the journal
+
+Stage 12, step 2, 22 December 2026 (`D-312`). One text for every builder, so that twenty builders do not make twenty products. Its visible place is the section "Rollout" on `design/overview.html`, which reads this file and holds no copy of it.
+
+## Estimate
+
+The whole product, not only what is left. The column "Node" is the one readable place that ties a screen to its IA node; stage 13 reads it too. The count comes from `wireframes/_nav.js` and `design/_nav.js`.
+
+| Screen | Node (states with a node of their own) | Its spec | Grey page | Flow | Scope | Pages | State |
+|---|---|---|---|---|---|---|---|
+| System pages | 0.3 | `ia/docs/pages/system.md` | `system.html` | 6 | MVP | 7 | rolled out here, batch 3 |
+| Cookie consent | 0.4 | `ia/docs/pages/cookie.md` | `cookie.html` | 6 | MVP | 8 | rolled out here, batch 3 |
+| Legal and policy | 0.9 | `ia/docs/pages/legal.md` | `legal.html` | 6 | MVP | 6 | rolled out here, batch 4 |
+| Support and contact | 0.10 | `ia/docs/pages/support.md` | `support.html` | 6 | MVP | 10 | rolled out here, batch 4 |
+| Home | 1.0 (1.1) | `ia/docs/pages/home.md` | `index.html` | 1 | MVP | 2 | in colour |
+| Provably fair | 1.2 (1.3, 1.4) | `ia/docs/pages/provably-fair.md` | `fair.html` | 4 | MVP | 6 | in colour |
+| Geo gate | 2.1 (2.2) | `ia/docs/pages/gate.md` | `gate.html` | 1 | MVP | 5 | rolled out here, batch 3 |
+| Sign in with Steam | 2.4 (2.5, 2.6) | `ia/docs/pages/signin.md` | `signin-dialog.html` | 1 | MVP | 7 | in colour |
+| Case catalogue | 3.1 (3.2) | `ia/docs/pages/catalogue.md` | `catalogue.html` | 1a | MVP | 7 | in colour |
+| Case screen | 3.3 (3.5, 3.6, 3.7) | `ia/docs/pages/case.md` | `case.html` | 1 | MVP | 13 | in colour |
+| Deposit | 4.1 (4.2, 4.3, 4.4, 4.5) | `ia/docs/pages/deposit.md` | `deposit-dialog.html` | 2 | MVP | 11 | in colour |
+| Account and inventory | 5.1 (5.2) | `ia/docs/pages/account.md` | `account.html` | 3 | MVP | 4 | in colour |
+| Withdrawal | 5.3 (5.4, 5.5, 5.6, 5.7, 5.8) | `ia/docs/pages/withdrawal.md` | `withdraw.html` | 3 | MVP | 8 | in colour |
+| History | 5.9 | `ia/docs/pages/history.md` | `history.html` | 5 | MVP | 16 | rolled out here, batch 2 |
+| Profile | 5.10 | `ia/docs/pages/profile.md` | `profile.html` | 5 | MVP | 3 | rolled out here, batch 1 |
+| Settings | 5.11 | `ia/docs/pages/settings.md` | `settings.html` | 5 | MVP | 4 | rolled out here, batch 1 |
+| Responsible play | 6.1 (6.2, 6.3) | `ia/docs/pages/responsible.md` | `responsible.html` | 2a | MVP | 5 | in colour |
+| Public result | 7.1 (7.2) | `ia/docs/pages/public-result.md` | `result.html` | 4 | MVP | 6 | rolled out here, batch 2 |
+| Public profile | 7.3 | `ia/docs/pages/public-profile.md` | `player.html` | 5 | MVP | 5 | rolled out here, batch 1 |
+
+- **Screens left:** 10 of 19.
+- **Pages left, states included:** 70 of 133.
+- **Of them MVP:** 70, all of them, so there is one round.
+- **Five grey pages of the Case screen** (the open on one, two and five cases, the outcome of two and of five) are one address in colour that plays when Open is pressed. Played and tied to their addresses at this step.
+
+**Outside the rollout:** 16 `LATER` nodes no wireframe was drawn for: `2.7`, `2.8`, `2.9` (identity) and `8.1` to `8.13`. Stage 13 takes the feature of its exam from this list.
+
+## Batches
+
+| Batch | Screens | Flow | Pages | The pattern it leans on |
+|---|---|---|---|---|
+| 1, tests the contract | Profile 5.10, Settings 5.11, Public profile 7.3 | 5 | 12 | Page head |
+| 2 | History 5.9, Public result 7.1 | 5 and 4 | 22 | Page head; the Data table's ledger and the Proof block meet their first screens |
+| 3 | System pages 0.3, Cookie consent 0.4, Geo gate 2.1 | 6 and 1 | 20 | none shared: a message, a layer, a dialog |
+| 4 | Legal 0.9, Support 0.10 | 6 | 16 | Page head |
+| after the four | Send to Steam and Deposit's money states: backlog rows 6, 11 to 13, 19 to 22, 26, 29 | 3 and 2 | screens already in colour | set when it begins |
+
+A gate stands after every batch. A batch enters `design/_nav.js` right after its gate.
+
+### Before batch 1
+
+A builder may not write css, so whatever has no form stops it. All of this is built first, in `design/system/`, and shown to the founder on one page:
+
+- **15 backlog rows:** 1 to 5, 7 to 10, 14, 15, 18, 23, 27, 31.
+- **14 blocks the inventory names as one-offs and the system does not draw:** System page block, Toast, Cookie consent (row 31), Legal document, Support form, Support topics, Ticket card, History filters (row 7), History round row, Messages, Case row link, Owner block, Winner line, Profile strip.
+- **3 blocks with no row in the inventory:** the settings group (`wf-cfg`), the daily case panel with its ring (`wf-pf-daily`), the result record (`wf-result`).
+- **`design/kit/shell.html`:** its links still point at the grey for screens that are in colour. It is brought level with the screens.
+
+### Canonical data
+
+The only source of figures for a builder. Taken from `wireframes/_nav.js` and checked against the coloured screens.
+
+| What | Value |
+|---|---|
+| Now | 21 Aug 2026 09:31 |
+| The account | `nightjar_cs`, ID `acc-7f3a91c4`, since 12 Jan 2026, `nightjar_cs@example.com` |
+| Money | Balance 74.20, items held 140.95, in coins; never summed |
+| The coin | 1 coin = $1.00 |
+| Deposit bonus | +5.00%, up to 100 coins per 24 hours, no conditions |
+| Withdrawal times, published | median 1 h 40 m, nine in ten 6 h 15 m |
+| Our answer to an appeal | within 72 hours |
+| Cases | Ironbound 12.40, Warsteel 4.90, Coldfront 2.10, Nightfall 31.00 |
+| Ironbound | RTP 94.2 %, expected value 11.68 coins |
+| Held, six items | AWP Asiimov 66.05, M4A1-S Hyper Beast 29.90, AK-47 Redline 21.40, Desert Eagle Blaze 12.05, USP-S Cortex 7.35, Glock-18 Water Elemental 4.20 |
+| The round shared on 7.1 | AK-47 Redline, Field-Tested, StatTrak, Covert, from Ironbound, 18 Aug 2026 14:44, won at 47.30, now 46.85 |
+| Rolls, seeds, hashes, tickets | `WF_ROLLS` and `ROUNDS` in `wireframes/_nav.js`, copied, never retyped |
+
+A figure that belongs to one state (a ticket number, a version of a document) comes from that state's grey page. If a grey page disagrees with this table, the table wins and the builder reports it.
+
+## The builder's contract
+
+*Sent to every builder word for word. The five values at its end are filled in before each launch.*
+
+You dress finished grey screens in a finished system. You decide nothing and draw nothing new. If something is missing, you stop and say so.
+
+**Read first**
+
+- Your grey pages, `wireframes/<page>.html`: the blocks, their order, every state. Also the functions of `wireframes/_nav.js` your page calls: many blocks are rendered there and are not in the html.
+- Your rows in `wireframes/docs/screens.md`, and `wireframes/docs/conventions.md`, sections 1.6, 2 and 4.
+- `voice/docs/microcopy.md`: section 1, Global, and the section of your node. **Take the column "Now". Where it says "kept", take the column "String".**
+- Your node, `ia/docs/pages/<node>.md`: title, description, H1, the text of block C.
+- Your screen's row in `design/kit/docs/responsive.md`, part B, and in `design/kit/docs/motion.md`, "Screens to moments".
+- `design/kit/docs/architecture.md`, "Rules of use", and `design/system/CLAUDE.md`.
+- `design/kit/inventory.md`, "The rename map": which class stands for which grey `wf-*`.
+- The page `design/kit/<name>.html` of every component and pattern on your screen: when to use it, its constraints, its markup.
+- The example screen named below, whole.
+
+**Your file is there before you start.** The parent makes it with the head, the side panel, the rail, header, ticker, footer, bottom bar, the layers and the scripts already in it. You write inside `<main id="screen">` and nowhere else. If the shell looks wrong for your state, report it.
+
+**You write** only the pages named below. **You never write** `design/_nav.js`, `design/system/`, `design/kit/`, `voice/`, `ia/`, `wireframes/`, or another builder's page.
+
+**Forbidden in a screen's file**
+
+- `<style>`, `@media`, `@container`, `transition`, `animation`, `@keyframes`.
+- A hex colour, a `px` value, a font name.
+- A class the system does not have.
+- The attribute `style`, with one exception: a custom property that the component's page names as its data, such as `--item-tier` or `--case-art`, set to a token or an asset.
+- A new script, inline or in a file. Behaviour the system lacks is an order.
+
+**How you build**
+
+- Structure and order from the grey page, look from the system's classes, words from `microcopy.md`, headings and SEO text from the node.
+- A pattern is connected, never rebuilt from its parts.
+- Width and motion are not yours to decide: the component carries them. A component with no motion is not an invitation to add some.
+- A link goes to `design/<page>.html` if that page is in colour or in your batch. Otherwise it goes to `../wireframes/<page>.html`, the same file name, and the parent turns it when the page lands.
+- A state's page keeps the grey file's name, exactly.
+- One filled act in view at most, and every refusal has its reason beside it.
+- Every state, not only the first.
+- No em dash. If a source has one, copy the text as it is and report it.
+
+**When something is missing,** a component, a variant, a state, a token, a string: do not draw it, do not take something similar, do not leave a gap. Put that page back as you found it, finish the pages that do not need it, and hand in an order: *what is missing, on which page, in which zone, what the grey shows there*. When the grey page and `microcopy.md` or the node say different things, that is a question, not a choice.
+
+**Before you hand in,** search your own files for everything under "Forbidden" and for classes that are not in `design/system/`. The browser, 360px, both themes and the critique are the parent's.
+
+**You hand in**
+
+1. The files you made.
+2. The roll call: pages asked, pages done, pages stopped.
+3. Orders on the system.
+4. **Every question you had to ask, or answered yourself by guessing.** A silent guess costs more than a question.
+5. Strings you did not find.
+
+**The five values**
+
+1. The pages and their states, and for each whether it is seen signed in or by a guest.
+2. The node of each screen and its file.
+3. The canonical data: the table above, word for word.
+4. The example screen: `design/fair.html`, one for the whole stage.
+5. The language: `lang="en"`.
+
+### Values for batch 1
+
+| Screen | Node | Pages | Seen by |
+|---|---|---|---|
+| Profile | 5.10, `ia/docs/pages/profile.md` | `profile.html`, `profile-quiet.html`, `profile-steam-down.html` | signed in |
+| Settings | 5.11, `ia/docs/pages/settings.md` | `settings.html`, `settings-no-trade.html`, `settings-refused.html`, `settings-no-steam.html` | signed in |
+| Public profile | 7.3, `ia/docs/pages/public-profile.md` | `player.html`, `player-empty.html`, `player-gone.html` | a guest |
+| Public profile | 7.3 | `player-owner.html`, `player-hidden.html` | signed in |
+
+One builder takes Profile and Settings, a second takes Public profile. One batch, two readers of the contract: what both misread is the contract's fault.
+
+### Where this contract departs from the course's text, and why
+
+- **The parent makes the shell, not the builder.** The shell stands on 52 pages and already differs between them in small ways; a builder who copies it adds one more version.
+- **The font link stays in the head.** `design/system/base.css` leaves loading the font to each page.
+- **The one exception for `style`** is the system's own: nine custom properties carry data on the screens today.
+- **A link to a page not yet in colour goes to the grey.** The batches are published one by one, and a dead link on a live page is worse than a grey one. No such link to a screen of round 1 is left at step 6.
+
+## Acceptance, by the parent
+
+On every page: the searches of "Forbidden"; the words against `microcopy.md`; the rules of use by name; every state in the browser; a measured 360 (`clientWidth` 360, no sideways scroll) and 1440; Chromium and WebKit; the dark theme as the product, the light one as the stress test; `design/kit/tools/less-motion.js`; `/impeccable critique`. Then two roll calls by number: screens, and components that met their first screen in this batch.
+
+## Journal of additions
+
+What the system gained during the rollout, and why the inventory of stage 07 did not see it. The last column is worth more than the component.
+
+| # | What was added | Ordered by | Level | Why the inventory did not see it |
+|---|---|---|---|---|
+
+## Questions of the builders
+
+Stage 13 takes this section as the first half of its onboarding gaps.
+
+| # | Question or guess | Page | Batch | Which document should have answered | Answer |
+|---|---|---|---|---|---|
+
+## Known before the start
+
+- **Three cases have no coloured page.** Warsteel, Coldfront and Nightfall are linked from the feed to `wireframes/case.html?case=`, because `design/case.html` draws Ironbound alone. Where those links go is decided at step 6.
+- **The width audit counts fewer pages than the grey holds** for 2.1 (3 against 5) and 7.1 (5 against 6). Its ruling is per screen, so nothing changes for a builder.

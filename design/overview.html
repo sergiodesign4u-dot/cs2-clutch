@@ -37,6 +37,14 @@
   <div id="dz-coverage"></div>
 </section>
 
+<section id="rollout">
+  <div class="sec-head">
+    <h2>Rollout</h2>
+    <p>Stage 12: how the ten screens still in grey get their colour. The estimate, the batches, the one contract every builder receives, and the journal the stage keeps. Read live from <code>design/kit/docs/rollout.md</code>.</p>
+  </div>
+  <div id="dz-rollout"><p>The text loads from <a href="kit/docs/rollout.md">rollout.md</a>.</p></div>
+</section>
+
 <section id="kit">
   <div class="sec-head">
     <h2>Kit and tokens</h2>
@@ -129,11 +137,41 @@ window.NAV_SECTIONS = [
   { id: 'overview', label: 'Overview' },
   { id: 'screens', label: 'Screens in colour' },
   { id: 'coverage', label: 'Coverage' },
+  { id: 'rollout', label: 'Rollout' },
   { id: 'kit', label: 'Kit and tokens' },
   { id: 'critique', label: 'Before to after' }
 ];
 window.WF_BASE = '../wireframes/';
 window.WF_IA_BASE = '../ia/';
+</script>
+<script>
+/* rollout.md, drawn from the file itself so the page cannot drift from it: headings, tables, lists, paragraphs, bold, italic, code. */
+fetch('kit/docs/rollout.md', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (md) {
+  function inl(t) {
+    return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').split('`').map(function (p, i) {
+      return i % 2 ? '<code>' + p + '</code>' : p.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    }).join('').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(<|[A-Za-z])(.+?)\*/g, '<em>$1$2</em>');
+  }
+  function cells(l) { return l.replace(/^\||\|$/g, '').split('|').map(function (c) { return inl(c.trim()); }); }
+  var out = [], open = false, L = md.split('\n'), i = md.indexOf('\n## ') < 0 ? 0 : md.slice(0, md.indexOf('\n## ')).split('\n').length;
+  while (i < L.length) {
+    var l = L[i], m;
+    if ((m = /^## (.*)/.exec(l))) { out.push((open ? '</details>' : '') + '<details class="ro"' + (m[1] === 'Batches' ? ' open' : '') + '><summary>' + inl(m[1]) + '</summary>'); open = true; i++; }
+    else if ((m = /^### (.*)/.exec(l))) { out.push('<h3>' + inl(m[1]) + '</h3>'); i++; }
+    else if (/^\|/.test(l)) {
+      var t = '<div class="ba-wrap"><table class="ba"><thead><tr>' + cells(l).map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>', n = 0;
+      for (i += 2; /^\|/.test(L[i] || ''); i++, n++) t += '<tr>' + cells(L[i]).map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>';
+      out.push(t + '</tbody></table></div>' + (n ? '' : '<p>Nothing yet.</p>'));
+    }
+    else if ((m = /^(-|\d+\.) /.exec(l))) {
+      var tag = m[1] === '-' ? 'ul' : 'ol', h = '';
+      for (; /^(-|\d+\.) /.test(L[i] || ''); i++) h += '<li>' + inl(L[i].replace(/^(-|\d+\.) /, '')) + '</li>';
+      out.push('<' + tag + '>' + h + '</' + tag + '>');
+    }
+    else { if (l.trim()) out.push('<p>' + inl(l) + '</p>'); i++; }
+  }
+  document.getElementById('dz-rollout').innerHTML = out.join('') + (open ? '</details>' : '');
+}).catch(function () {});
 </script>
 <!-- The registries load before the root renderer, which reads both. -->
 <script src="../wireframes/_nav.js"></script>

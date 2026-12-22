@@ -6,11 +6,11 @@ A platform for opening CS2 skin cases, designed stage by stage against its close
 
 ## Where we are
 
-**Stage 11, Animation, is closed.** Every movement in the product has a job, and ordinary ones share three durations and three curves. With less motion nothing moves. See the [Motion page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) and [the proof](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/pixel-proof.html#stage11).
+**Stage 12, Rollout, is under way:** the rest of the product in colour, ten screens and 70 grey pages in four batches. The estimate and the contract for the builders are ready, see [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout).
 
-**Next: stage 12, Rollout,** the rest of the product in colour: ten screens, 70 grey pages with their states. Step 1 is the estimate and the open debts of the [backlog](design/kit/docs/backlog.md), decided before any screen is built. It starts from [the row of each screen](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#screens).
+**Next:** the forms and blocks these screens need and the system does not have yet, built first and shown on one page. Then batch 1: Profile, Settings, Public profile.
 
-**Waiting on the founder:** the go for that step.
+**Waiting on the founder:** a look at the contract, and the go for that step.
 
 **Not checked yet:** a real iPhone and Firefox.
 
@@ -32,10 +32,10 @@ This table and `_nav.js` are the only places where status is kept.
 | 09 | Design system | Done, 4 December 2026 | one pattern, the rules of use, the guide to the system | [System guide](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html) |
 | 10 | Responsive | Done, 21 December 2026 | one layout that adapts, two width points, container queries | [Responsive](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/responsive.html) |
 | 11 | Animation | Done, 22 December 2026 | three durations, three curves, a row of movement for every screen | [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
-| 12 | Rollout | Not started | the rest of the product in colour | |
+| 12 | Rollout | In progress | the rest of the product in colour | [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout) |
 | 13 | Handoff | Not started | | |
 
-The rest of the product (all but eight sample screens and Send to Steam) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 311 records so far.
+The rest of the product (all but eight sample screens and Send to Steam) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 312 records so far.
 
 ## How the work runs
 

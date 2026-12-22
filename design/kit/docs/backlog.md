@@ -53,3 +53,15 @@ Moments the census named and stage 11 did not draw: the state does not exist, an
 | 29 | the payment is being sent (moment 42) | Deposit, 4.1 | a state of the Deposit dock | high | `motion.md`, part B; stage 11 step 6, `D-310` |
 | 30 | the verifier recounts a round (moment 45) | Provably fair, 1.2 | a state of the Verify form | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
 | 31 | the cookie layer, not a component yet (moments 24, 25) | Cookie consent, 0.4 | a new component | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
+
+## Stage 12 step 1: what becomes of each row
+
+The founder accepted the split on 22 December 2026 (`D-312`).
+
+| Verdict | Rows | Why |
+|---|---|---|
+| **Before batch 1** | 1 to 5, 7 to 10, 14, 15, 18, 23, 27, 31 | a grey screen of the rollout needs the form; a builder may not draw it |
+| **After the four batches** | 6 (the same as 11), 11 to 13, 19 to 22, 26, 29 | Send to Steam and Deposit's money states, on screens already in colour |
+| **Later** | 16, 17, 24, 25, 28, 30 | no screen of the rollout meets them |
+
+Three rows are smaller than they read. **8 and 9:** the node already keeps the Language row and the X account on Settings (`D-41`, `D-86`, `D-89`), so only the strings are missing. **10:** no act stands in the row, the node keeps the status alone (`D-137`). **7** follows `D-286`: the select form of the Popover menu and a pressed face on the Button.

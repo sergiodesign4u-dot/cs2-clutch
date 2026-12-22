@@ -8944,3 +8944,23 @@ The atoms keep their places for their own reason: a component measures its neare
 **Status.** Animation is Done in `README.md`; `wip` is off the Design System group in `/_nav.js`, so Next is Rollout.
 
 **Carried to stage 12.** Backlog rows 25 to 31, the seven moments without a state. A real iPhone and Firefox are still not checked.
+
+## D-312. Stage 12 steps 1 and 2: the estimate, four batches, the debts split, the builder's contract
+
+**Date.** 22 December 2026. **Founder.** "да" (yes) to the batches, to the split of the backlog and to an extra step before batch 1.
+
+**The estimate.** 10 screens and 70 grey pages left of 19 and 133, all MVP, one round. 16 `LATER` nodes without a wireframe stay outside.
+
+**Four batches, by flow.** Profile, Settings, Public profile (12 pages); History, Public result (22); System pages, Cookie consent, Geo gate (20); Legal, Support (16). The smallest goes first: it tests the contract, not the look.
+
+**The backlog, 31 rows.** 15 before batch 1, 10 after the four batches, 6 later (`design/kit/docs/backlog.md`, "Stage 12 step 1").
+
+**An extra step before batch 1.** The course has none. A builder may not write css, and the inventory names 14 one-off blocks of these screens that the system never drew; three more have no row there at all. They are built in the system first and shown to the founder on one page.
+
+**The contract.** `design/kit/docs/rollout.md`, shown live on `design/overview.html`, "Rollout". It departs from the course in four places, each with its reason there; the main one: the parent makes the shell and the builder writes only inside `main`, because the shell already differs between screens in small ways.
+
+**Coverage put right.** Five grey pages of the Case screen, the open and the outcomes, are tied to the addresses that play them (`also` in `design/_nav.js`); played on one, two and five cases.
+
+**Rejected.** Letting builders draw the missing blocks: each would draw its own. Batches of equal size: screens of one flow would part.
+
+**Next.** The extra step: 15 rows, 17 blocks, `shell.html` brought level.
