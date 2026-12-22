@@ -8932,3 +8932,15 @@ The atoms keep their places for their own reason: a component measures its neare
 **Not checked.** A real iPhone; Firefox.
 
 **Next.** The founder's word on the lines for `CLAUDE.md`; then the stage closes and Rollout begins.
+
+## D-311. Stage 11 closed: the rule for motion in CLAUDE.md, Animation done
+
+**Date.** 22 December 2026. **Founder.** "го" (go) to the lines shown.
+
+**Added to `CLAUDE.md`.** Motion lives in a token, a component or a pattern, never on a screen; a new length, curve or exception is the founder's; every batch passes `less-motion.js`.
+
+**Removed.** "Existing design system: None", the system exists; "Product size", it argued for stages 07 to 09, all closed; the order to stage 06 on collecting the colour, `D-18` keeps it. 137 lines before, 137 after.
+
+**Status.** Animation is Done in `README.md`; `wip` is off the Design System group in `/_nav.js`, so Next is Rollout.
+
+**Carried to stage 12.** Backlog rows 25 to 31, the seven moments without a state. A real iPhone and Firefox are still not checked.

@@ -6,19 +6,11 @@ A platform for opening CS2 skin cases, designed stage by stage against its close
 
 ## Where we are
 
-**Stage 11, Animation, is built, all six steps, and waits to be closed.** The product's motion is counted and its tokens exist (three durations, three curves, two distances), shown live on the [Motion page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html).
+**Stage 11, Animation, is closed.** Every movement in the product has a job, and ordinary ones share three durations and three curves. With less motion nothing moves. See the [Motion page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) and [the proof](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/pixel-proof.html#stage11).
 
-**Step 3, the components, is done:** 41 of 72 move, each with its verdict on the [Motion page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#components).
+**Next: stage 12, Rollout,** the rest of the product in colour. It starts from [the row of each screen](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#screens) and the backlog.
 
-**Step 4, the screen states, is built:** what a press brings fades in where it stands, a running wait breathes, nothing moves between screens.
-
-**Step 5, the cost of a frame and less motion, is accepted:** no movement lays out the page, and with less motion nothing moves.
-
-**Step 6 is built:** the check is closed, and [every screen has its row](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#screens) for Rollout. [The proof](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/pixel-proof.html#stage11).
-
-**Waiting on the founder:** the lines for `CLAUDE.md`, then the stage closes.
-
-**Next:** Rollout.
+**Not checked yet:** a real iPhone and Firefox.
 
 ## Status
 
@@ -37,11 +29,11 @@ This table and `_nav.js` are the only places where status is kept.
 | 08 | Tokens + Components | Done, 2 December 2026 | `design/system/`: tokens in two themes, 71 components | [Stand](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/overview.html) |
 | 09 | Design system | Done, 4 December 2026 | one pattern, the rules of use, the guide to the system | [System guide](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html) |
 | 10 | Responsive | Done, 21 December 2026 | one layout that adapts, two width points, container queries | [Responsive](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/responsive.html) |
-| 11 | Animation | Built, not closed yet | motion tokens and all the components so far | [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
+| 11 | Animation | Done, 22 December 2026 | three durations, three curves, a row of movement for every screen | [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
 | 12 | Rollout | Not started | the rest of the product in colour | |
 | 13 | Handoff | Not started | | |
 
-The rest of the product (all but eight sample screens and Send to Steam) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 310 records so far.
+The rest of the product (all but eight sample screens and Send to Steam) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 311 records so far.
 
 ## How the work runs
 

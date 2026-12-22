@@ -602,4 +602,4 @@ A list of what the stage promised, not of defects.
 | Two instruments, a reader, a second pass | done; the reader was not asked again after the fixes |
 | No new screen, `wireframes/` untouched | done, both by `git diff` |
 | A real iPhone, Firefox | **not done:** never opened in this stage |
-| The stage closed by the ritual | waits for the founder's word on `CLAUDE.md` |
+| The stage closed by the ritual | done, `D-311` |

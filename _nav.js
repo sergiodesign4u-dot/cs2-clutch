@@ -118,12 +118,12 @@ window.NAV = [
 
   { label: 'UI + Visual',        pageLabel: 'Overview',  page: 'design/overview.html',     done: true, live: true }, // stage 07 begun 12 Nov 2026 with the fold of v4's values, D-224; its hub exists since D-225; closed 25 Nov 2026, D-254 and D-255: wip off and done, which moves Next to Tokens + Components
   // Stages 08 to 11 lead into one room, the stand design/kit/, so they are one group of four (course CLAUDE.md, "Design System").
-  // wip sits on the group from stage 08 step 1, 26 Nov 2026, D-258, and stage 11 step 6 takes it off; done goes on each child when its page exists.
-  { label: 'Design System', wip: true, children: [
-      { label: 'Tokens + Components', page: 'design/kit/overview.html',   done: true }, // the stand's hub exists since stage 08 step 4; the group stays wip until stage 11
-      { label: 'System guide',        page: 'design/kit/why.html',        done: true }, // stage 09 step 3, D-283: the page exists; the group stays wip until stage 11
-      { label: 'Responsive',          page: 'design/kit/responsive.html', done: true }, // stage 10 step 2, D-288: the page exists; the group stays wip until stage 11
-      { label: 'Animation',           page: 'design/kit/motion.html',     done: true }  // stage 11 step 2, D-299: the page exists; stage 11 step 6 takes wip off the group
+  // wip sits on the group from stage 08 step 1, 26 Nov 2026, D-258, and stage 11 step 6 took it off, 22 Dec 2026, D-311; done goes on each child when its page exists.
+  { label: 'Design System', children: [
+      { label: 'Tokens + Components', page: 'design/kit/overview.html',   done: true }, // the stand's hub exists since stage 08 step 4
+      { label: 'System guide',        page: 'design/kit/why.html',        done: true }, // stage 09 step 3, D-283: the page exists
+      { label: 'Responsive',          page: 'design/kit/responsive.html', done: true }, // stage 10 step 2, D-288: the page exists
+      { label: 'Animation',           page: 'design/kit/motion.html',     done: true }  // stage 11 step 2, D-299: the page exists; stage 11 closed 22 Dec 2026, D-311
   ]},
   { label: 'Rollout',            page: null,                       done: false },
   { label: 'Handoff',            page: null,                       done: false }
