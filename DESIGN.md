@@ -475,7 +475,9 @@ Rounded and soft at the corner, sharp nowhere. Cards, banners, tiles and buttons
 Every movement has a job: response (a press is heard), connection (where a thing came from), status (a wait runs), or emotion (the reveal). Motion with none is cut.
 
 - **Three durations.** `--dur-fast` 200ms, an answer to the pointer or a press; `--dur-base` 300ms, a change inside a component; `--dur-slow` 400ms, a surface arriving. Their origins are in `design/kit/docs/motion.md`, "The registry of durations".
-- **Named exceptions keep their own lengths:** the case's opening, How this case works, the event banner and the loops.
+- **Three curves.** `--ease-standard` for a change in place, `--ease-enter` for what arrives, `--ease-exit` for what leaves. A small bounce, `--motion-ease-pop`, belongs to pictures under the pointer only.
+- **Named exceptions keep their own lengths:** the case's opening, How this case works, the event banner, a rare drop landing and the loops. The whole list: `motion.md`, "Named exceptions".
+- **A refusal does not shake,** save a missed tick, which nudges its row once.
 - **Move only `transform`, `translate`, `scale`, `rotate` and `opacity`.** Never `width`, `height`, `top`, `left`, `margin` or `padding`: they lay out the page on every frame. A shadow or a filter only on the one element under the pointer. No `transition: all`, no `will-change` left on.
 - **Less motion is a duty.** One block in `tokens.css` puts the durations at 1ms and the distances at 0, so a component that reads the tokens obeys by itself. A loop or a length of its own needs its own rule, `animation: none`. The state still appears.
 - **Between screens nothing moves.** A state a press brings fades in where it stands.

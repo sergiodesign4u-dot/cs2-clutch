@@ -129,7 +129,7 @@
 
 <section class="kt-sec" id="contribute">
   <h2>Contribution to the system</h2>
-  <p><b>New appears first in <code>design/system/</code>, then on a screen, never the other way round</b> (<code>D-284</code>). A screen that needs what the system lacks orders it from the system; it does not draw it. Five kinds of new, each with its addresses.</p>
+  <p><b>New appears first in <code>design/system/</code>, then on a screen, never the other way round</b> (<code>D-284</code>). A screen that needs what the system lacks orders it from the system; it does not draw it. Seven kinds, each with its addresses.</p>
   <div class="kt-tbl"><table style="min-width:720px"><thead><tr><th>New</th><th>Goes to</th><th>Not ready without</th></tr></thead><tbody>
     <tr><td><b>A component</b></td><td><ol class="kt-list">
       <li><code>design/system/components/&lt;name&gt;.css</code>, its states in both themes;</li>
@@ -194,6 +194,7 @@
   <p><b>What the instruments taught, so it is not learnt twice.</b></p>
   <ul class="kt-list">
     <li>A snapshot is compared by its bytes: a PNG optimiser over <code>screens/states/</code> makes every one drift.</li>
+    <li><b>A movement.</b> Its length and curve into a token (a value shared), the movement into the component's file (how a brick answers), a pattern's file (how a composition moves). <b>On a screen, <code>transition</code>, <code>animation</code> and <code>@keyframes</code> are forbidden:</b> in <code>design/*.html</code> and in <code>design/system/screens/</code> alike. Four blocks that are no components keep theirs in a screen's file, on tokens, a closed list (<code>D-304</code>, <code>D-310</code>): My items' selection bar and Steam state, the catalogue's shelf head, the ways to pay. A state a press brings asks <code>KitAppear</code> in <code>kit.js</code> for its fade. <b>A fourth duration, a new curve or a new exception is the founder's decision</b> with its row in <code>design/kit/docs/motion.md</code>, "Named exceptions". A new screen starts from its row in "Screens to moments" and passes <code>less-motion.js</code>.</li>
     <li>A change to the stand's own type moves the captions above a snapshot by a fraction of a pixel; look before re-shooting.</li>
     <li>A hover snapshot can drift once and not again; repeat the check before believing it.</li>
     <li>A value equal to a primitive is not the same value unless the job is the same.</li>

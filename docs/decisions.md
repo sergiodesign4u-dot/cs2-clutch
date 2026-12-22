@@ -8916,3 +8916,19 @@ The atoms keep their places for their own reason: a component measures its neare
 **Corrected.** `D-308` said nothing ran over 1ms in use. The heart of a favourite does, 420ms: no act of that check pressed it. The tool now does, and fails until row 1 is fixed.
 
 **Next.** The founder's two answers; the fixes, a second pass, the table "screen to moments", the documents, the stage's close.
+
+## D-310. Stage 11 step 6: the table carried out, the nudge kept, every screen has its row
+
+**Date.** 22 December 2026. **Founder.** "да" (yes) to both questions of `D-309`.
+
+**Fixed.** With less motion a favourite's heart fills and does not swell. The light of the Mode cards and of the trust badge, and the badge's lift, take 200ms like every other answer to the pointer; the Daily ladder's lift takes the curve of the rest. The 278 state pictures of the stand are shot again.
+
+**Kept.** The nudge on a missed tick, the one exception to "a refusal does not shake": it shows which box to tick.
+
+**Written.** One list of the eight named exceptions. "Screens to moments", 19 rows, for stage 12. The rule for a movement in `architecture.md` and `design/system/CLAUDE.md`: never on a screen, bar four blocks named in a closed list; a new length is the founder's. Seven moments without a state, backlog rows 25 to 31. A reason on every "none" of the inventory.
+
+**Checked again.** Computed style on 145 pages at two widths, 12 acts in two browsers, a second pass by Codex: nothing left. The numbers and the contract are on `pixel-proof.html`, "Stage 11".
+
+**Not checked.** A real iPhone; Firefox.
+
+**Next.** The founder's word on the lines for `CLAUDE.md`; then the stage closes and Rollout begins.

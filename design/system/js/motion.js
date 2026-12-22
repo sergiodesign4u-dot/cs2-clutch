@@ -130,8 +130,8 @@
   function rand(a, b) { return a + Math.random() * (b - a); }
   function burst(btn) {
     var icon = btn.querySelector('.icon');
-    if (icon && icon.animate) icon.animate([{ scale: 1 }, { scale: 1.4 }, { scale: .92 }, { scale: 1 }], { duration: 420, easing: 'ease-out' });
-    if (still || !icon) return;
+    if (still || !icon) return; /* less motion: the heart fills, nothing swells or flies (D-310) */
+    if (icon.animate) icon.animate([{ scale: 1 }, { scale: 1.4 }, { scale: .92 }, { scale: 1 }], { duration: 420, easing: 'ease-out' });
     var box = d.createElement('span'); box.className = 'fav__burst'; box.setAttribute('aria-hidden', 'true');
     var r = icon.getBoundingClientRect(), b = btn.getBoundingClientRect();
     box.style.left = (r.left - b.left + r.width / 2) + 'px'; box.style.top = (r.top - b.top + r.height / 2) + 'px';

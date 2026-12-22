@@ -39,3 +39,17 @@ Send to Steam, nodes 5.3 to 5.8, eight pages, was the self-sufficiency test of s
 | 22 | **The copy picker closed on its chosen copy** | the cheapest copy is chosen already, and five open pickers make `withdraw-many.html` 11 821px at 360; a closed row with the chosen copy and "Change" would ask nothing of the person who takes the default | component (with row 11), a Disclosure holding the picker | high | critique A, question 1 |
 | 23 | **Two more ledger states**: an item lost that keeps its place in the list, and a round whose proof cannot be read this minute | History, node 5.9: the grey draws both rows (`wireframes/history-mismatch.html` and its kin); the Data table's ledger documents one state, `data-state="mismatch"` | component state (Data table, ledger), each with its reason beside it in the row, never in a tooltip | medium | the reader of stage 09 step 6, `D-286` |
 | 24 | **Art and stage sizes in rem inside container queries** (stage 10 step 6, `D-295`) | 22 declarations in `@container` blocks of `account-head`, `case-stage`, `feed-tile`, `footer`, `money-strip`, `screens/case.css` and `screens/home.css` set an art's or a stage's size, and a few paddings, in px: they do not follow a reader's larger text. The art is drawn to its frame, so rem would let text grow past a picture that holds still; each wants its own look, not a find and replace | a pass per block at stage 12, measured at 200% text | component | low | `design/kit/docs/critique.md`, "Stage 10, step 6", row 17 |
+
+## Stage 11: movement that waits for a state
+
+Moments the census named and stage 11 did not draw: the state does not exist, and motion never invents one (`D-298`, Q2). The stage that builds the screen draws the state first, then moves it by `motion.md`, "Screens to moments".
+
+| # | What is missing | Where | Level that closes it | Priority | Source |
+|---|---|---|---|---|---|
+| 25 | the bar that rises from the foot when Open leaves the view (moment 23) | Case screen, 3.3 | a state of the Commit block | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
+| 26 | the payment lands and the balance rises (moment 28) | Deposit, 4.4 | a state of the Status notice | high | `motion.md`, part B; stage 11 step 6, `D-310` |
+| 27 | the geo check runs (moment 38) | Geo gate, 2.1 | a state of the Dialog | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
+| 28 | the trip to Steam and back (moment 39) | Sign in, 2.4 | a state of the Sign-in block | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
+| 29 | the payment is being sent (moment 42) | Deposit, 4.1 | a state of the Deposit dock | high | `motion.md`, part B; stage 11 step 6, `D-310` |
+| 30 | the verifier recounts a round (moment 45) | Provably fair, 1.2 | a state of the Verify form | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
+| 31 | the cookie layer, not a component yet (moments 24, 25) | Cookie consent, 0.4 | a new component | medium | `motion.md`, part B; stage 11 step 6, `D-310` |

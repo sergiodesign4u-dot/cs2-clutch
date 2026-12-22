@@ -554,4 +554,52 @@ Five sets, each taken whole before they were put together. **Computed style:** 5
 
 **Not checked:** a real iPhone; Firefox, not installed here.
 
-**Status.** Open: the founder's two answers, then the fixes and a second pass.
+**Status.** Closed, `D-310`. Every row is settled: 8 fixed or written, the nudge kept by the founder, 3 withdrawn. **Added on the second reading:** focus enters a dialog while it still fades in, measured in the first pass and left out of its table; withdrawn, on purpose. **Second pass:** Codex over the changed files and all of the motion, two findings, both withdrawn; computed style over 145 pages at two widths and 12 acts in two browsers, clean.
+
+### By class
+
+| Class | Found by | Found | Fixed | Withdrawn on verification | Status |
+|---|---|---|---|---|---|
+| Motion that less motion does not stop | Codex | 1: the heart of a favourite swelled for 420ms | 1; the tool now presses it | 0 | closed |
+| One role, two lengths or two curves | computed style | 3: the light of the Mode cards and the trust badge, the badge's lift, the Daily ladder's lift | 3 | 0 | closed |
+| Tone against the words | Claude | 1: a missed tick nudges its row | kept by the founder, a named exception | 0 | closed |
+| A spring with no row | Codex, impeccable | 1: a rare drop landing | 1, its row written | 0 | closed |
+| Could not understand | reader | 3 | 2: the rule for a screen's file, "Screens to moments" | 1: which component draws a result or a filter is stage 12's choice, not motion | closed |
+| Old pictures on the stand | Claude | 185 of 278 no longer matched | all 278 shot again | 0 | closed |
+| Costly property | Codex | 1: `left` and `right` of the case tile's tip | 0 | 1: their length is 0s, no frame is laid out | closed |
+| Bouncing curves | impeccable | 4 files | 0 | 4: each is the founder's, `D-303`, `D-305` | closed |
+| Focus behind motion | Claude | 1: focus enters a dialog within 22ms, while it still fades in | 0 | 1: on purpose. A key pressed at once must land in the dialog, not on the page it covers; the dialog is nine tenths there by 0.2s | closed |
+| A literal past the token, second pass | Codex | 1: the favourite's pieces, in `motion.js` | 0 | 1: emotion, on the list of exceptions, and still with less motion | closed |
+| A loop with no stop, second pass | Codex | 1: the banner's countdown | 0 | 1: figures that change once a second, nothing moves | closed |
+
+### The stage's contract
+
+A list of what the stage promised, not of defects.
+
+| Contract of the stage | Answer |
+|---|---|
+| Census before the inventory, from the browser, not the source alone | done, step 1 |
+| Moments of the whole product, one job each | done, with a fourth job, emotion, by the founder (`D-298`) |
+| A moment without a state is ordered or in the backlog | done: eight component states drawn at step 3, seven rows in the backlog |
+| Screens to moments, every screen, the grey ones too | done, 19 of 19 |
+| Three durations, three curves; a spring only where the founder allowed it | done, the exceptions are one list of eight |
+| References for at most three moments, none of them a source of a number | done; the course's own language source was not available, the founder took another (`D-298`) |
+| Tokens of motion have no theme pair | done, said on the page |
+| No literal in a component's file | **not done in full:** the named exceptions keep theirs, by the founder |
+| Only `transform` and `opacity` move | **skipped on purpose:** 43 shadows and filters and the colours stay, by the founder |
+| No motion in `design/*.html` | done, 0 |
+| No motion in a screen's css | **not done in full:** four blocks keep theirs, on tokens (`D-304`), a closed list |
+| One role, one length, by a grouped table | done, after this check's three fixes |
+| Two widths, 360 measured; no scroll sideways in the middle of a movement | done, 12 acts read frame by frame in two browsers |
+| Less motion: tokens redefined, nothing over 1ms, loops stand, no state lost | done, after the heart was fixed |
+| A safety net on `*` last, if at all | skipped on purpose, a tool instead (`D-309`) |
+| Tone checked against the words, state by state | done, step 4 |
+| Patterns move in their own files | no such case: one pattern, and it does not move |
+| Between screens, and at a breakpoint: decided aloud | done: nothing moves (`D-307`) |
+| A roll call before every round, N = M + K | done: 27, 22 and 23; 41 move, 31 do not, each with a reason |
+| The motion column on every row of the inventory | done; its page is Motion, "Components": the hub's table has no such column |
+| The rule for stage 12 in two places | done: `architecture.md` and `design/system/CLAUDE.md`, still ten lines |
+| Two instruments, a reader, a second pass | done; the reader was not asked again after the fixes |
+| No new screen, `wireframes/` untouched | done, both by `git diff` |
+| A real iPhone, Firefox | **not done:** never opened in this stage |
+| The stage closed by the ritual | waits for the founder's word on `CLAUDE.md` |

@@ -127,7 +127,7 @@
   </ul>
   <h3>Motion</h3>
   <p>The job: response, and emotion on the live tier. Try it on the live instances above.</p>
-  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The tier rises</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-enter</code></td></tr><tr><td>Its edge, drop and glow</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The live tier's skins breathe, a loop</td><td>today's tier</td><td><code>--daily-breath</code>, 2.6s</td><td><code>ease-in-out</code></td></tr></tbody></table></div>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The tier rises</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>Its edge, drop and glow</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The live tier's skins breathe, a loop</td><td>today's tier</td><td><code>--daily-breath</code>, 2.6s</td><td><code>ease-in-out</code></td></tr></tbody></table></div>
   <p class="kt-note">With less motion a plain tier does not rise and the skins stand still.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ daily-ladder           # re-shoot after a change to daily-ladder.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ daily-ladder --check   # step 9: fails if a snapshot drifted</pre>

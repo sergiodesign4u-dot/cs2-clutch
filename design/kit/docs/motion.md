@@ -43,6 +43,21 @@ No fourth: no row of part B stays open without one. The loops (the live dot's 1.
 
 No spring and no overshoot: they read as "something went wrong" in exactly the states a person least wants it. The overshoots v4 drew, `--motion-ease-pop`, `--motion-ease-bounce` and `--motion-ease-open`, are read today on lifts, pops and the case stage's columns; step 3 confirms each as the emotion job's or moves it onto one of the three.
 
+### Named exceptions, the whole list
+
+Everything else takes one of the three durations and one of the three curves. A ninth row is the founder's decision.
+
+| What | Its own length or curve | Why it stays | Decided |
+|---|---|---|---|
+| Case stage, How this case works | about thirty lengths, .2s to 4.6s; `--motion-ease-open`, `--motion-ease-settle` | one choreography each: the reveal | `D-305` |
+| Event banner | .9s and .6s | a scene that lives, not an answer to a press | `D-303` |
+| Pictures under the pointer, the figure mark's arrow | `--motion-ease-pop`, a small bounce | one gesture for every skin and case | `D-303` |
+| A rare drop landing in the ticker | .5s to .8s; `cubic-bezier(.2, .9, .3, 1.3)`, one overshoot | it signals an outcome; the founder kept the landing whole | `D-303`, its curve named by `D-310` |
+| The rare marks, the icon stories, a favourite's heart | their own lengths in the file or in `motion.js` | emotion; with less motion none of them plays | `D-301`, `D-310` |
+| The five stars of the trust badge | `--dur-base`, `--ease-enter`, one after another | a small scene, not the badge's answer | `D-310` |
+| A missed tick, at Sign in and Add funds | the row nudges 4px to each side, `--dur-base` | the one exception to "a refusal does not shake": it shows which box to tick, and the words stay calm | `D-310` |
+| Every loop | its own length | a loop is not one of the three durations; each stops with less motion | `D-299` |
+
 ### Distances
 
 | Token | Value | Job | Where it comes from |
@@ -96,7 +111,7 @@ Every one of the 27 atoms has a verdict, written before any css so that none is 
 | 13 | Switch | on, focus | 44, 45 | moves | track and thumb `.2s` | track and thumb on `--dur-fast`; no hover, by design (S9) | background-color, box-shadow, translate .2s |
 | 14 | Range | focus; hover and press (S5) | 46 | moves | nothing | the thumb grows under the pointer and draws its glow in while held, `--dur-fast` (S5) | seen in the state shots: a browser does not report a thumb's computed transition |
 | 15 | Icon | its story, under its host's hover or focus | 48 | moves | the stories, `.95s` | stays: the emotion job, on `--motion-rail-icon` | at rest nothing; the story .95s |
-| 16 | Hero | trust badge hover, focus | 49, 50 | moves | badge and stars `.3s`, the sweep 7s | badge and stars on `--dur-base`; the stagger and the sweep stay emotion's own, the sweep's tone checked at step 4 | translate, box-shadow .3s; hero-trust-sweep 7s |
+| 16 | Hero | trust badge hover, focus | 49, 50 | moves | badge and stars `.3s`, the sweep 7s | the badge on `--dur-fast` since step 6 (`D-310`), the stars on `--dur-base`, a small scene of their own; the stagger and the sweep stay emotion's own, the sweep's tone checked at step 4 | translate, box-shadow .2s, the stars .3s; hero-trust-sweep 7s |
 | 17 | Rare mark | none of its own; loops by the drop's chance | emotion table | moves | the ring 1.4s, the bolt and fire loops | stays: the emotion job; the ring's `1.4s` reads `--mark-loop`, as the bolt and the fire do | loops 1.4s, 1s, 1.2s |
 | 18 | Figure | focus, the link form only | 47 | does not move | nothing | motion would harm: a focus ring must be there at once | no transition, no animation |
 | 19 | Avatar | none | none | does not move | nothing | no interactive state | no transition, no animation |
@@ -128,10 +143,10 @@ Every one of the 22 molecules has a verdict, written before any css (`D-302`), a
 | 3 | Recent drop card | hover, focus | 61, 62 | moves | the lift, edge and the winner's face `.2s`, the skin `.3s` without a bounce | the lift, edge and face on `--dur-fast`; the skin on `--dur-slow` with the bounce | transform, box-shadow, opacity .2s; the skin .4s |
 | 4 | Feed tile | hover, focus; a rare drop lands | 66 to 68 | moves | the skin `.3s` with a bounce; the back face opens in `.42s`, its words `.25s` and `.35s` after `.12s`; the landing `.5s` to `.8s`, the equaliser a loop | the skin on `--dur-slow` with the bounce; the back face on `--dur-slow`, its words on `--dur-base` after a third of it, as the Disclosure's; the landing and the loop stay, emotion, their lengths named in the file | transform, clip-path .4s; the words .3s after .1s; the landing .5s to .8s |
 | 5 | Item card | hover, focus inside, ticked; Share's hover | 69 to 73 | moves | the lift and edge `.2s`, the skin `.25s` without a bounce, Share `.15s`; the ticked ring jumps | the lift, the edge, the ticked ring and Share on `--dur-fast`; the skin on `--dur-slow` with the bounce | translate, box-shadow, background-color, color .2s; the skin .4s |
-| 6 | Mode card | hover | 74, 75 | moves | the light `.35s`, the object `.4s` with a bounce; the knives `.7s`; two loops | the light on `--dur-base`, the object on `--dur-slow` with the bounce; the knives and the loops stay, emotion | filter .3s; the object .4s; loops 4.6s and 5s |
+| 6 | Mode card | hover | 74, 75 | moves | the light `.35s`, the object `.4s` with a bounce; the knives `.7s`; two loops | the light on `--dur-fast` since step 6 (`D-310`), the object on `--dur-slow` with the bounce; the knives and the loops stay, emotion | filter .2s; the object .4s; loops 4.6s and 5s |
 | 7 | Outcome card | none; the prize lands | emotion table | moves | the foil crosses once, `1.4s` after `.7s` | stays: the emotion job, "signals outcomes"; its length named in the file | at rest nothing; the foil 1.4s when the prize lands, read in the css, not seen playing in this round |
 | 8 | Account menu | trigger focus, open; hover on Copy, the tiles, Sign out; trigger hover (S3) | 76 to 82 | moves | colours and the chevron `.2s`, the case `.25s`; the menu jumps open on a computer and rises in `.28s` on a phone | colours on `--dur-fast`; the chevron on `--dur-base`, by `translate`, not by its margin; the menu drops on `--dur-base` on a computer, as the Popover menu's lists, and the phone's sheet rises on `--dur-base`; the case on `--dur-base`; the trigger gets the Popover trigger's hover (S3) | background-color, box-shadow, color, filter .2s; rotate, translate .3s; popover-drop, popover-rise .3s |
-| 9 | Daily ladder | hover on a tier and on the live tier | 56 to 58 | moves | the lift and light `.22s`; the live skins breathe, `2.6s` | the lift and light on `--dur-fast`; the breath stays, emotion, its length named in the file | translate, box-shadow .2s; daily-lift 2.6s |
+| 9 | Daily ladder | hover on a tier and on the live tier | 56 to 58 | moves | the lift and light `.22s`; the live skins breathe, `2.6s` | the lift and light on `--dur-fast`, both on `--ease-standard` since step 6 (`D-310`); the breath stays, emotion, its length named in the file | translate, box-shadow .2s; daily-lift 2.6s |
 | 10 | Event banner | hover, the act's hover and focus, the story | 63 to 65 | moves | the layers lean in `.9s`, the flare and the story `.6s`; the scene's loops | stays: the emotion job, a living scene, on its own `--motion-banner-*` tokens, a named exception | translate .9s; filter, opacity .6s; its loops |
 | 11 | Money strip | hover, focus (links) | 83, 84 | moves | grounds and arrows `.2s`, the pictures `.45s` with a bounce | grounds and arrows on `--dur-fast`, the arrow's bounce kept; the pictures on `--dur-slow`, the bounce kept | background-color, filter .2s; transform .4s |
 | 12 | Field | ticked, missing; the links' hover and focus | 85 to 87 | moves | the row `.2s`; the nudge `.32s` | the row on `--dur-fast`; the nudge on `--dur-base` | box-shadow, background-color, color .2s; field-nudge .3s |
@@ -460,14 +475,54 @@ The stand's own two controls, `.nav-grip` and `.kp-gh`, are not the product and 
 - **No safety net on `*`.** It would hide a mistake of stage 12. The check of this step is a tool, `design/kit/tools/less-motion.js`, and runs on every batch.
 - **The shadows and the filters stay as they are.**
 
-## Step 6: the final check, first pass (`D-309`)
+## Step 6: the final check (`D-309`, `D-310`)
 
-The table, with who found what, is in `critique.md`, "Stage 11, step 6", and on the Motion page. 8 rows to fix, 3 withdrawn on verification, one for the founder.
+The table, with who found what and what became of it, is in `critique.md`, "Stage 11, step 6", and on `pixel-proof.html`, "Stage 11".
 
-### Questions to the founder
+### What the founder decided at step 6
 
-- **Keep the small nudge on a missed tick, at Sign in and Add funds?** Recommended: keep. It shows which box to tick, and the words beside it stay calm. It becomes a named exception to "no shake".
-- **Carry out the table as proposed?** Rows 1 to 4 and 6 to 9.
+- **The nudge on a missed tick stays,** a named exception.
+- **The table is carried out as proposed.**
+
+## Screens to moments
+
+One row for each of the product's 19 screens, the grey ones too: stage 12 builds a screen from its row. Whatever a component brings, it brings by itself; the screen writes nothing. **Every screen with the shell also has:** the Rail, Header, Bottom bar, Footer, Account menu, language menu, Buttons and links, the Ticker with its Feed tiles where it stands, and the two dialogs, Sign in and Add funds (moments 1, 18 to 22). "State" is a row of "Screen states". On the grey screens the last three columns are read from `wireframes/` and `flows.md`; what is "by likeness" is confirmed when the screen is built.
+
+| Node | Screen | In colour | What moves here, with its components | Moments of part B | What a press brings, and how | Must not move, or has no state yet |
+|---|---|---|---|---|---|---|
+| 0.3 | System pages | no | the shell only | 18 | nothing | **No motion of its own:** a page that says what went wrong is there at once. No ticker. The page for a server that cannot draw the shell moves nothing at all |
+| 0.4 | Cookie consent | no | Button, Checkbox | 24, 25 | layer 1 leaves as a dialog leaves; layer 2 fades in, `--dur-fast`, by likeness with a payment method | the layer is there with the page, no entrance. It is not in the kit yet: needs a state, backlog row 31 |
+| 0.9 | Legal and policy | no | Disclosure (contents, versions), Text link | 36 | an answer opens by the Disclosure | the text itself |
+| 0.10 | Support and contact | no | Text field, Text area, Popover menu, Disclosure, Checkbox | 35, 36 | another subject brings another form: it fades in, `--dur-fast`. A refusal: state 7 | the record after sending is a page of its own, there at once |
+| 1.0 | Home | yes | Hero, Event banner, Mode card, Daily ladder, Case tile, Favourite toggle, Money strip, Disclosure, Rare mark | 9, 17, 36 | nothing of the screen's own | the order of the blocks; numbers do not count up |
+| 1.2 | Provably fair | yes | How this case works, Text field, Text area, Disclosure | 15, 34 | a refusal: state 7 | the answer matched, failed or not ready arrives with its page, at once. The recount: needs a state, backlog row 30 |
+| 2.1 | Geo gate | no | Dialog | 1, 2 | the verdict takes the place of the check: it fades in, `--dur-base`, calm | a verdict that closes the door is not staged. The check: needs a state, backlog row 27 |
+| 2.4 | Sign in | yes | Dialog, Checkbox, Field, Text link | 1, 10, 11, 47 | a missed tick: the Field's nudge | Steam refused or unavailable: state 10, at once. The trip to Steam: needs a state, backlog row 28 |
+| 3.1 | Case catalogue | yes | Case tile, Favourite toggle, Daily ladder, Dialog as the filter drawer, Range, Checkbox, Segmented control, Popover menu | 3, 4, 9, 40 | states 1 and 2 | the count line changes at once; the counts being read: state 3, a loop |
+| 3.3 | Case screen | yes | Case stage, Outcome card, How this case works, Commit block, Drop card, Recent drop card, Favourite toggle, Money strip, Rare mark, Segmented control | 8, 12 to 15, 37, 41, 48 | the reveal, whole; a refused Open: state 7 | the money figures change at once. The bar that rises from the foot: needs a state, backlog row 25 |
+| 4.1 | Deposit | yes | Payment panel, Dialog, Segmented control, Text field, Radio, Field, Popover menu, Status steps | 26, 27, 29, 43, 44 | states 6 and 7; the offer plays once | declined and limit reached: state 10, at once; crediting: state 9, a loop. The payment leaving and landing: needs a state, backlog rows 26 and 29 |
+| 5.1 | My items | yes | Account head on its stage, Item card, Tabs, Segmented control, Checkbox, Dialog; the selection bar | 1, 5, 7, 8, 30 | states 4, 5 and 7 | the money figures change at once |
+| 5.3 | Send to Steam | yes | Range, Radio, Popover menu, Tabs, Status steps | 6, 30 to 33, 46 | the shelf narrowed by a range fades in, `--dur-fast`, as state 1; a refusal: state 7 | expired, restricted, not eligible: state 10, at once; the clock: state 9, a loop |
+| 5.9 | History | no | Tabs, Account head, Item card, Popover menu, Text link | 16 | a filter's answer fades in as state 1; nothing found as state 2 | each ledger is a page of its own, there at once; a proof that does not match is said at once |
+| 5.10 | Profile | no | Account head, Tabs, Text link | 33 | nothing | **No motion of its own:** facts to read. Steam unavailable: state 10, at once |
+| 5.11 | Settings | no | Switch, Text field, Popover menu, Tabs, Account head | 50 | a trade URL refused: state 7; accepted, and a country saved: state 8 | a check that takes time is not drawn in grey; if stage 12 finds one, the Button's busy look |
+| 6.1 | Responsible play | yes | Field, Text field, Popover menu, Dialog, Button | 1, 49 | states 7 and 8 | **no emotion here:** no ticker, no celebration of a limit, no count of days kept |
+| 7.1 | Public result | no | Button, Text link | 15, 17 | a link copied: the word at once | **No motion of its own:** the prize landed before; the foil of the Outcome card does not play here |
+| 7.3 | Public profile | no | Account head, Item card, Tabs | 17 | nothing | **No motion of its own:** another person's page, to look at |
+
+### What waits for a state
+
+Seven rows of `backlog.md`, for stage 12. The state is drawn first, by the component's five parts; its motion comes after.
+
+| Backlog row | What waits | Job | Whose |
+|---|---|---|---|
+| 25 | the bar that rises from the foot when Open leaves the view (moment 23) | connection | Commit block |
+| 26 | the payment lands and the balance rises (moment 28) | connection | Status notice |
+| 27 | the geo check runs (moment 38) | status | Dialog |
+| 28 | the trip to Steam and back (moment 39) | status | Sign-in block |
+| 29 | the payment is being sent (moment 42) | status | Deposit dock |
+| 30 | the verifier recounts a round (moment 45) | status | Verify form |
+| 31 | the cookie layer, not a component yet (moments 24, 25) | connection | a new component |
 
 ## A. The census: how it is
 
