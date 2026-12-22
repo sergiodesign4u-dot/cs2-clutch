@@ -8806,3 +8806,13 @@ The atoms keep their places for their own reason: a component measures its neare
 **Proof.** The computed style of every element on all 59 screen states and the overview, at 1440 and 360 with less motion, against the commit before: 120 loads, about 13.9 million values, none differs at rest. The transitions of the 17 read on their pages in Chromium and WebKit, the same in both, 1ms with less motion; the Range's thumb is seen in its state shots, since a browser does not report it. Home's Disclosure opens and shuts in both engines. 14 new state shots, both themes; two first tries were rejected on them, a ground that sank in the dark theme and one that showed nothing in the light.
 
 **Next.** The founder tries the atoms; then round 2, the 22 molecules, their roll call first.
+
+## D-302. Stage 11 step 3: the atoms accepted, the molecules' roll call
+
+**Date.** 22 December 2026. **Founder.** "да" (yes) after round 1 (`D-301`): the atoms' motion stands as built, the press at 200ms among it.
+
+**What was made.** The roll call of the 22 molecules in `design/kit/docs/motion.md` and on `design/kit/motion.html`, "Components": 13 move, 9 do not, each with its reason. No css changed.
+
+**Asked.** Two questions, both on the Motion page: one gesture, 400ms with the bounce, for every picture under the pointer; the Event banner keeping its own `.9s` and `.6s` as a named exception.
+
+**Next.** The founder's answers, then the molecules' css.
