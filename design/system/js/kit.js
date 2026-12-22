@@ -16,9 +16,10 @@
   var d = document, account = /[?&]account\b/.test(location.search) || d.body.hasAttribute('data-account'); /* a page drawn signed in only, case-interrupted.html, D-236 */
   d.querySelectorAll('[data-when]').forEach(function (n) { n.hidden = n.getAttribute('data-when') !== (account ? 'account' : 'guest'); });
   /* signed in travels between the screens in colour, as the grey prototype's session carries it (D-152): with ?account, a link to another
-     screen of design/ keeps it, D-236. Links out of design/ and links that already ask for a state are left as they are */
-  if (/[?&]account\b/.test(location.search)) d.querySelectorAll('a[href]').forEach(function (a) {
-    var h = a.getAttribute('href'); if (/^[\w-]+\.html(#.*)?$/.test(h)) a.setAttribute('href', h.replace(/\.html/, '.html?account')); });
+     screen of design/ keeps it, D-236, and so does a link from a page drawn signed in only, D-316. Links out of design/ and links that already
+     ask for a state are left as they are; player.html is the owner's look at their page as a stranger sees it, so it stays a guest's */
+  if (account) d.querySelectorAll('a[href]').forEach(function (a) {
+    var h = a.getAttribute('href'); if (/^(?!player\.html)[\w-]+\.html(#.*)?$/.test(h)) a.setAttribute('href', h.replace(/\.html/, '.html?account')); });
 
   var shell = d.querySelector('.shell');
   var rail = shell && shell.querySelector('.rail'), toggle = rail && rail.querySelector('.rail__toggle'), menu = shell && shell.querySelector('.header__menu');

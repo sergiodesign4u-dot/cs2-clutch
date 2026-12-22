@@ -15,7 +15,7 @@
 .hist-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); justify-items: start; gap: var(--space-2); min-width: 0; }
 @container page (width >= 35.5rem) { .hist-filters { grid-template-columns: var(--hist-filter-w) var(--hist-filter-w) auto; justify-content: start; gap: var(--space-3); } }
 
-/* THE ROUND ROW: a card on the Drop card's ground, washed from its skin's grade. On a phone the case, the skin, the two figures and the proof stand one
+/* THE ROUND ROW: a card on the Drop card's ground; the grade lights the skin's picture alone and never the row (node 5.9, the tint belongs to the item). On a phone the case, the skin, the two figures and the proof stand one
    under another; from the shell's point the same four stand in columns, every one kept (node 5.9, "Desktop from 900") */
 .rounds { display: grid; gap: var(--space-2); min-width: 0; margin: 0; padding: 0; list-style: none; }
 .hist > [hidden], .rounds > [hidden] { display: none; }

@@ -4,6 +4,8 @@
  * Not components: each stands on one IA node (D-259). Holds: Media slot, Badge, Figure, Figure group, Icon, Avatar, Text link, Button, Acts row,
  * Note line, Proof block. Colours only through roles; geometry and type from the primitives.
  * No multiple, no confetti, no light crossing the card: the prize landed before, this page is a record of it (node 7.1, "does not carry"; motion.md, 7.1). */
+/* the page's H1 for a screen reader, "AK-47 | Redline, won from Ironbound" (node 7.1): the eye reads the prize */
+.result__sr { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .result { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-5); min-width: 0; }
 .result__col { display: grid; gap: var(--space-4); min-width: 0; }
 @container page (width >= 60rem) { .result { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-6); } }

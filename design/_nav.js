@@ -157,6 +157,38 @@ window.DESIGN_NAV = {
         { node: '7.3', label: 'Not available',            file: 'player-gone.html',   grey: 'player-gone.html' },
         { node: '7.3', label: 'The owner looks',          file: 'player-owner.html',  grey: 'player-owner.html' },
         { node: '7.3', label: 'Hidden by the owner',      file: 'player-hidden.html', grey: 'player-hidden.html' }
+      ] },
+    { node: '5.9', name: 'History', page: 'design/history.html',
+      about: 'Every round with its proof, and the ledgers of deposits, withdrawals and cash out. In colour since D-316, batch 2 of the rollout; the filters are played by design/system/js/history.js.',
+      labsOf: [],
+      states: [
+        { node: '5.9', label: 'Rounds', file: 'history.html', grey: 'history.html' },
+        { node: '5.9', label: 'No rounds yet', file: 'history-empty.html', grey: 'history-empty.html' },
+        { node: '5.9', label: 'A proof that does not match', file: 'history-mismatch.html', grey: 'history-mismatch.html' },
+        { node: '5.9', label: 'Nothing to check', file: 'history-no-seed.html', grey: 'history-no-seed.html' },
+        { node: '5.9', label: 'An open that did not finish', file: 'history-unfinished.html', grey: 'history-unfinished.html' },
+        { node: '5.9', label: 'Items', file: 'history-items.html', grey: 'history-items.html' },
+        { node: '5.9', label: 'No items yet', file: 'history-items-empty.html', grey: 'history-items-empty.html' },
+        { node: '5.9', label: 'Deposits', file: 'history-deposits.html', grey: 'history-deposits.html' },
+        { node: '5.9', label: 'No deposits yet', file: 'history-deposits-empty.html', grey: 'history-deposits-empty.html' },
+        { node: '5.9', label: 'Deposits, a limit in force', file: 'history-deposits-blocked.html', grey: 'history-deposits-blocked.html' },
+        { node: '5.9', label: 'Withdrawals', file: 'history-withdrawals.html', grey: 'history-withdrawals.html' },
+        { node: '5.9', label: 'Nothing sent to Steam', file: 'history-withdrawals-empty.html', grey: 'history-withdrawals-empty.html' },
+        { node: '5.9', label: 'Past our published time', file: 'history-withdrawals-overdue.html', grey: 'history-withdrawals-overdue.html' },
+        { node: '5.9', label: 'Withdrawals paused', file: 'history-withdrawals-restricted.html', grey: 'history-withdrawals-restricted.html' },
+        { node: '5.9', label: 'Cash out', file: 'history-cashout.html', grey: 'history-cashout.html' },
+        { node: '5.9', label: 'No cash out yet', file: 'history-cashout-empty.html', grey: 'history-cashout-empty.html' }
+      ] },
+    { node: '7.1', name: 'Public result', page: 'design/result.html',
+      about: 'What a shared link opens: the skin, its value then and now, the case, the round and how to check it. In colour since D-316, batch 2 of the rollout. It draws one round; the others (?round=) stay grey until step 6.',
+      labsOf: [],
+      states: [
+        { node: '7.1', label: 'A stranger looks', file: 'result.html', grey: 'result.html' },
+        { node: '7.1', label: 'Recomputed, it matches', file: 'result-checked.html', grey: 'result-checked.html' },
+        { node: '7.1', label: 'Recomputed, it does not match', file: 'result-mismatched.html', grey: 'result-mismatched.html' },
+        { node: '7.1', label: 'No proof was kept', file: 'result-noproof.html', grey: 'result-noproof.html' },
+        { node: '7.1', label: 'The owner looks', file: 'result-owner.html', grey: 'result-owner.html' },
+        { node: '7.1', label: 'Not available', file: 'result-gone.html', grey: 'result-gone.html' }
       ] }
   ]
 };

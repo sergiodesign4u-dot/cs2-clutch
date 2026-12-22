@@ -21,15 +21,15 @@ The whole product, not only what is left. The column "Node" is the one readable 
 | Deposit | 4.1 (4.2, 4.3, 4.4, 4.5) | `ia/docs/pages/deposit.md` | `deposit-dialog.html` | 2 | MVP | 11 | in colour |
 | Account and inventory | 5.1 (5.2) | `ia/docs/pages/account.md` | `account.html` | 3 | MVP | 4 | in colour |
 | Withdrawal | 5.3 (5.4, 5.5, 5.6, 5.7, 5.8) | `ia/docs/pages/withdrawal.md` | `withdraw.html` | 3 | MVP | 8 | in colour |
-| History | 5.9 | `ia/docs/pages/history.md` | `history.html` | 5 | MVP | 16 | rolled out here, batch 2 |
+| History | 5.9 | `ia/docs/pages/history.md` | `history.html` | 5 | MVP | 16 | in colour since batch 2, `D-316` |
 | Profile | 5.10 | `ia/docs/pages/profile.md` | `profile.html` | 5 | MVP | 3 | in colour since batch 1, `D-314` |
 | Settings | 5.11 | `ia/docs/pages/settings.md` | `settings.html` | 5 | MVP | 4 | in colour since batch 1, `D-314` |
 | Responsible play | 6.1 (6.2, 6.3) | `ia/docs/pages/responsible.md` | `responsible.html` | 2a | MVP | 5 | in colour |
-| Public result | 7.1 (7.2) | `ia/docs/pages/public-result.md` | `result.html` | 4 | MVP | 6 | rolled out here, batch 2 |
+| Public result | 7.1 (7.2) | `ia/docs/pages/public-result.md` | `result.html` | 4 | MVP | 6 | in colour since batch 2, `D-316` |
 | Public profile | 7.3 | `ia/docs/pages/public-profile.md` | `player.html` | 5 | MVP | 5 | in colour since batch 1, `D-314` |
 
-- **Screens left:** 7 of 19 (10 before batch 1).
-- **Pages left, states included:** 58 of 133 (70 before batch 1).
+- **Screens left:** 5 of 19 (10 before batch 1).
+- **Pages left, states included:** 36 of 133 (70 before batch 1).
 - **Of them MVP:** all of them, so there is one round.
 - **Five grey pages of the Case screen** (the open on one, two and five cases, the outcome of two and of five) are one address in colour that plays when Open is pressed. Played and tied to their addresses at this step.
 
@@ -167,6 +167,12 @@ One builder takes Profile and Settings, a second takes Public profile. One batch
 
 **What was drawn for these screens** (`D-315`): the filters and the round row in `design/system/screens/history.css`; the prize, the line of the case and of the winner, the owner's acts in `screens/result.css`; the hooks at the head of `design/system/js/history.js` and `result.js`. All live with their markup on `design/kit/batch-2.html`, a sample of forms: the grey page and `microcopy.md` win on words and figures.
 
+**Links of this batch.** The coloured result page draws one round, AK-47 Redline StatTrak from Ironbound (`4f2a91c7`, the grey's key `ak`): its "Public page" goes to `result.html`. Every other round goes to `../wireframes/result.html?round=<key>`, the grey's own key. "Check it" goes to `fair-prefilled.html?round=<key>` in colour, without the query for `ak`. Ironbound goes to `case.html?account` (a guest: `case.html`), the other three cases to `../wireframes/case.html?case=<name>`. Two rows are Ironbound: only the AK is `ak`.
+
+**Filled acts.** On Public result the proof's own act is the filled one, "Check a round" on the gone page, beside a guest's header Sign in: R1, exception (b). On the owner's page Copy the link is a ghost.
+
+Three builders: the rounds and the items of History (7 pages), its ledgers (9), Public result (6).
+
 ### Where this contract departs from the course's text, and why
 
 - **The parent makes the shell, not the builder.** The shell stands on 52 pages and already differs between them in small ways; a builder who copies it adds one more version.
@@ -198,6 +204,9 @@ What the system gained during the rollout, and why the inventory of stage 07 did
 | 12 | The round row and its filters | History | one screen | seen, and left undrawn as one-offs of grey screens |
 | 13 | The prize, the line of the case and the winner, the owner's acts | Public result | one screen | the last three were seen; the prize was read as the Outcome card, which carries the acts of a player |
 | 14 | A list opens on a page with no rail | the stand's own page | behaviour, `kit.js` | every coloured screen has the rail, so nobody met it |
+| 15 | Hidden H1 of Public result, `.result__sr` | five result pages, stopped by the builder | one screen | the sample page has no H1 of its own, so nobody saw it was missing |
+| 16 | A page drawn signed in keeps the person signed in on every link | `result-owner.html` | behaviour, `kit.js` | the rule read the address only, and these pages have no query |
+| 17 | Seven more rounds in the verifier | History's Check it | data, `fair.js` | only the case screen's rounds led there |
 
 ## Questions of the builders
 
@@ -217,6 +226,15 @@ Stage 13 takes this section as the first half of its onboarding gaps.
 | 10 | Other winners' pages | Public profile | 1 | none | grey until step 6, beside the three cases |
 | 11 | The filled act on a page that is not there | `player-gone.html` | 1 | `empty-state.html`, R1 | none filled: a guest's Sign in is already filled |
 | 12 | The deposit layer does not follow a saved country (`D-143`) | Settings | 1 | none | open, for step 5 |
+| 13 | A hidden H1 where the page has no head: which class? | Public result | 2 | the contract | the parent draws one before the launch, or names it |
+| 14 | An empty state's act beside the head's filled Add funds | History, 5 pages | 2 | R1, `empty-state.html` | a ghost, as the grey's plain button; two builders answered it differently |
+| 15 | A form a coloured screen already gave to the same words | `history-withdrawals-restricted.html` | 2 | the contract | the same form: the text to copy is a Copyable value |
+| 16 | The shell of a state with a boundary | `history-deposits-blocked.html` | 2 | the contract, "report it" | the parent's miss: `boundary: true` of the grey decides the header |
+| 17 | A bare `12.90` in Cash out | `history-cashout.html` | 2 | node 5.9 against glossary C11 | coins, as the node says and the other ledgers show |
+| 18 | "Everything you have already sent to Steam is below" over a row that was never sent | `history-withdrawals-restricted.html` | 2 | `microcopy.md` 5.9-105 | open, for the critique of step 7 |
+| 19 | The same Glock's proof unreadable on one page and checkable on two | History | 2 | the grey | each page as its grey: a proof can be out of reach for a minute |
+| 20 | Rounds opened in this visit are not added to History | History | 2 | none | open, for step 5 |
+| 21 | No unfurl picture for a shared result | Public result | 2 | node 7.1, block A | title, description and type are in; the picture has no artwork yet, for stage 13 |
 
 ## Known before the start
 

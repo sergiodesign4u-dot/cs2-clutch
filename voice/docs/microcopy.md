@@ -1497,6 +1497,7 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 7.1-34 | main | Revoke this page | button (link) | page | result-owner |  | kept |
 | 7.1-35 | main | Revoking takes the page down, and every copy of its link then opens the gone page. It cannot unsend a screenshot or a preview already shown in someone's chat. The round stays checkable by anyone holding its seeds. | note | page | result-owner | C9 | Revoking takes the page down for every copy of its link. It cannot unsend a screenshot or a preview already shown in someone's chat. The round stays checkable by anyone holding its seeds. (Principle 1 and microcopy "Dangerous act": say what will happen in the reader's words; "the gone page" was the node's internal name for state 7.2, not a word the reader has. The limit sentence stays whole) |
 | 7.1-36 | main | Settled | text | `_nav.js mountClockStruck/proofPanel` | result-owner, result |  | kept |
+| 7.1-37 | head | This round has no published proof, and the page says why. | SEO description, SEO / IA ownership | page | result-noproof |  | new, `D-316`: 7.1-2 promised a proof this page does not have |
 
 ### `7.3` Public profile
 

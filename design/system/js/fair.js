@@ -39,6 +39,17 @@
     ROUNDS[r[0]] = { w: r[1], s: r[2], at: r[3], hash: hx(r[0] + 'h', 64), seed: hx(r[0] + 's', 64), client: hx(r[0] + 'c', 8),
       nonce: String(30411 + i * 977).replace(/(\d)(\d{3})$/, '$1 $2'), ticket: r[4], range: r[5] };
   });
+  /* this account's other rounds, D-316: History's Check it carries each one here (the grey's WF_ROLLS, its hashes made the same way) */
+  [['mp9n', 'MP9', 'Rose Iron', '20 Aug 2026 23:02', 'c02b7d19', '41 220', '1 000'],
+   ['awp', 'AWP', 'Asiimov', '20 Aug 2026 18:40', '5d3e8b71', '41 218', '16 838'],
+   ['glockfn', 'Glock-18', 'Water Elemental', '20 Aug 2026 18:36', '46a0f9c3', '41 217', '24 757'],
+   ['wak', 'AK-47', 'Redline', '18 Aug 2026 20:52', 'a91f4c2e', '41 216', '32 676'],
+   ['uspc', 'USP-S', 'Cortex', '16 Aug 2026 19:40', '9e41d7a2', '41 201', '56 433'],
+   ['m4ft', 'M4A1-S', 'Hyper Beast', '14 Aug 2026 08:55', '3b7c0e95', '41 195', '64 352'],
+   ['deagle', 'Desert Eagle', 'Blaze', '13 Aug 2026 20:18', 'd5f21a68', '41 190', '72 271']
+  ].forEach(function (r) {
+    ROUNDS[r[0]] = { w: r[1], s: r[2], at: r[3], hash: r[4] + hx(r[0] + 'h', 56), seed: hx(r[0] + 's', 64), client: '7d19f4a2', nonce: r[5], ticket: r[6], range: 'the range its case publishes' };
+  });
   var asked = /[?&]round=([a-z0-9]+)/.exec(location.search), key = asked && ROUNDS[asked[1]] ? asked[1] : 'ak', R = ROUNDS[key];
 
   /* the round the page stands on: its figures, and with ?round= its fields */

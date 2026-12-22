@@ -9014,3 +9014,21 @@ The atoms keep their places for their own reason: a component measures its neare
 **Rejected.** The Outcome card on the public page: it carries a player's acts, and this page has no spend control. A multiple or a rank beside the prize, by the node's own list.
 
 **Next.** The founder's look, then batch 2: 22 pages.
+
+## D-316. Stage 12, batch 2: History and Public result in colour (2026-12-22)
+
+**By.** The founder's "yes" (translated): the look on `design/kit/batch-2.html` accepted, the blocks published, batch 2 launched. The result waits for the founder's gate.
+
+**Built.** 22 pages by three builders: 17 at the first launch; five result pages stopped on a missing hidden H1 and were finished by their builder's own script once the system had it. Coverage: 97 of 133 pages, 14 of 19 screens.
+
+**Added to the system.** The hidden H1 of Public result. Seven rounds in the verifier: Check it on History opened the AK's round for six of them. A page drawn signed in keeps the person signed in on every link; before, the footer of the account pages led to a guest's catalogue.
+
+**Put right after the builders.** The header of Deposits with a limit in force says that adding funds is closed. The five empty states of History carry a ghost. The restriction's text can be copied, as on Send to Steam. `result-noproof.html` no longer promises a proof in its description, `microcopy.md` 7.1-37.
+
+**R1 widened.** (b) Public result's own act beside a guest's Sign in; (d) History's Appeal this beside Add funds.
+
+**Links.** Every coloured page leads to these screens in colour. Results of other rounds (`result.html?round=`) stay grey: the coloured page draws the AK alone. Decided at step 6, with the winners' pages and the three cases.
+
+**Left named.** In the light stress theme five small texts read under 4.5; the product ships dark. The shared link has no picture yet.
+
+**Next.** The founder's gate, then the blocks of batch 3: System pages, Cookie consent, Geo gate, 20 pages.
