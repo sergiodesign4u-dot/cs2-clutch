@@ -8830,3 +8830,15 @@ The atoms keep their places for their own reason: a component measures its neare
 **Proof.** The computed style of every element on 59 screen states and the overview, at 1440 and 360 with less motion, against the commit before: 120 loads, nothing of the molecules differs at rest; one column of the case stage read `scale` 1 on one side and 1 0 on the other, both ways round, its script caught mid step. The transitions read on the 22 pages in Chromium and WebKit, the same in both. On Home and My items, both engines: the menu, the sheet, a tick, a case, its bolts, a feed tile, each with its length. State shots: the old ones unchanged, four new.
 
 **Next.** The founder tries the molecules; then round 3, the organisms, their roll call first.
+
+## D-304. Stage 11 step 3: the molecules accepted, the organisms' roll call
+
+**Date.** 22 December 2026. **Founder.** "ок" after round 2 (`D-303`): the molecules' motion stands as built.
+
+**What was made.** The roll call of the 23 organisms in `design/kit/docs/motion.md` and on `design/kit/motion.html`, "Components": 10 move, 13 do not, each with its reason. No css changed.
+
+**Changed from the plan.** Part B sent the nine motion lines of the screens' files to component files. They belong to four blocks that are no components, so they go onto the tokens where they stand.
+
+**Asked.** Two questions: the dialogs opening and leaving with motion; the case opening keeping its own lengths as a named exception.
+
+**Next.** The founder's answers, then the organisms' css.
