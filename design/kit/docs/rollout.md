@@ -287,3 +287,36 @@ Stage 13 takes this section as the first half of its onboarding gaps.
 `D-326`. Ten answers and twenty-five corrections, each with its status in `critique.md`, "Stage 12, step 7", and on `design/kit/critique-12.html`. What a builder must know: a page's first element is the skip link of `design/kit/shell.html`; the figures of a case and a round come from `design/system/js/samples.js` alone, and `design/kit/tools/samples-check.js` recounts them; the cookie and gate pages are copies of Home and the case screen and take every change with them.
 
 `D-327`. The audit of everything before the close: eleven answers and twenty-five corrections, statuses in `critique.md`, "Stage 12, before the close", and on `design/kit/audit-12.html`. What a builder must know: a case's risk is counted from its table, never typed; every date carries its year; wear stands without brackets; a price is gold with the coin; the limits are read from `window.KitLimits`.
+
+## The stage contract, line by line
+
+What the stage promised, not its defects. Read against the pack's gates and its "ready when" list on 23 December 2026.
+
+| Contract | Answer | Proof or reason |
+|---|---|---|
+| The estimate in numbers before any building | done | 19 screens, 133 pages, 70 of them left; 16 nodes with no grey page listed apart |
+| Three debts closed before the builders start | not done in full | each batch's rows were closed before that batch, not all before the first: 15 before their batches, 11 after the four |
+| Batches by flow, canonical data named once | done | four batches; one table in this file |
+| The contract in a file, five values put in by the parent | done | sections above |
+| One screen, one builder | skipped on purpose | a builder took two small screens or one; History's 16 pages went to two; the parent built the cookie and gate pages, copies of Home and the case screen |
+| No half built file left behind | done | the two builders that stopped ordered the missing part; the pages were finished once the system had it |
+| The first batch tests the contract | done | eight lines of its wording corrected after batch 1 |
+| No @media, motion, style block in a screen file | done | 0 of 122 files, searched at the close |
+| No style attribute | skipped on purpose | nine custom properties carry data, named in the contract |
+| No class outside the system, no value past a token | done | the only hex is inside one inline icon, the named exception |
+| Every new component by the five steps | done | nine: css, page, record, inventory row, import in its level |
+| The journal says why the inventory missed it | done | 30 rows |
+| Every screen accepted as new work, all states, 360 measured | done | 132 addresses at six widths in Chromium, three in WebKit |
+| Both themes | not done in full | contrast was measured on samples, not every page; the light theme, a test and not a product, keeps one tab at 4.03 |
+| /impeccable critique on every batch | not done in full | it ran once, over the whole product at step 7, and not after each batch |
+| Roll call by number on every round | done | 12, 22, 20 and 16; 19 of 19 screens |
+| The third census, no control without a form | done | census.md |
+| Classes no one wears are decided | done | ten deleted, two kept as states |
+| The coverage map walked by a tool | done | 19 screens, 132 records, 132 opened, 220 more addresses opened |
+| A state page is not indexed | done | three pages of the case screen lacked it, found and corrected at the close |
+| No link into wireframes/, the folder untouched | done | 0 links; git shows no change |
+| The builders' questions collected | done | 28, for stage 13 |
+| Two instruments, checked before a correction | done | Codex and three readers, twice; six and three groups withdrawn |
+| No stage marked done without a page | done | the root registry searched |
+| A real iPhone, Firefox, a screen reader | not done | never opened in this stage |
+| The stage closed by the ritual | done | D-328 |

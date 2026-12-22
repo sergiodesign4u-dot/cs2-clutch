@@ -6,11 +6,9 @@ A platform for opening CS2 skin cases, designed stage by stage against its close
 
 ## Where we are
 
-**Stage 12, Rollout, is under way:** the rest of the product in colour, ten screens and 70 grey pages in four batches. All four are built: 19 of 19 screens and 133 of 133 grey pages have their colour. The system was then counted over the whole product, see [The whole product, counted](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/whole-product.html).
+**Stage 12, Rollout, is closed.** The whole product is in colour: 19 of 19 screens, 133 of 133 grey pages. [The stage in numbers](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/pixel-proof.html#stage12) · [the audit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/audit-12.html)
 
-The critique of the whole product and an audit of everything followed; every row is answered, see [the audit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/audit-12.html).
-
-**Next:** the stage closes, then the handoff. No coloured page leads back to the grey any more: one page answers for every case, round and winner.
+**Next:** stage 13, Handoff. It has not begun.
 
 **Not checked yet:** a real iPhone and Firefox.
 
@@ -32,7 +30,7 @@ This table and `_nav.js` are the only places where status is kept.
 | 09 | Design system | Done, 4 December 2026 | one pattern, the rules of use, the guide to the system | [System guide](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html) |
 | 10 | Responsive | Done, 21 December 2026 | one layout that adapts, two width points, container queries | [Responsive](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/responsive.html) |
 | 11 | Animation | Done, 22 December 2026 | three durations, three curves, a row of movement for every screen | [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
-| 12 | Rollout | In progress | the rest of the product in colour | [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout) |
+| 12 | Rollout | Done, 23 December 2026 | the whole product in colour | [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout) |
 | 13 | Handoff | Not started | | |
 
 Every grey page now has its coloured copy. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 325 records so far.

@@ -9232,3 +9232,18 @@ The atoms keep their places for their own reason: a component measures its neare
 **Rejected.** Asking before every sale on the outcome, a second press the founder took off. Hiding the footer's figures in the prototype. A third size of link.
 
 **Left for the handoff:** the live source of the footer's figures and the Trustpilot score, what becomes of money and items when a restriction is upheld, the social addresses, and the shelf and the live drops at 1920.
+
+
+## D-328. Stage 12 closed: the whole product in colour, and three rules for the next session
+
+23 December 2026. **The founder: "yes, close the stage" (translated)** to the changes of `CLAUDE.md` shown as a list, and with it: no new stage yet; an audit, a critique and a check of consistency come first, then the wrap up.
+
+**Given.** 19 of 19 screens and 133 of 133 grey pages in colour, 80 components. The numbers, the critique by class and the stage's contract: `design/kit/pixel-proof.html`, "Stage 12", and `design/kit/docs/rollout.md`, "The stage contract, line by line".
+
+**Rules added to `CLAUDE.md`.** Acceptance at full size and at six widths: the two ends alone hid cut tables in History, and reduced shots hid the weak spacing of Support. One source for a figure, `samples.js` and `KitLimits`, with two check tools on every batch. The cookie and gate pages are copies, and a change to Home or the case screen goes into them too.
+
+**Taken out of it.** What was still to be collected from the baseline, done at stages 06 and 07; how the number of screens moved, kept in `ia/docs/sitemap.md`; the task of stage 04 on SEO; the history of `personas.md`; the example of 03a. Lines 137 to 137, words 4492 to 4424.
+
+**Not done in the stage.** A real iPhone, Firefox, a screen reader. The critique by impeccable ran once over the whole product, not after each batch; contrast was measured on samples.
+
+**Corrected at the close.** Three state pages of the case screen were open to search engines; they carry `noindex` now, as the grey does.

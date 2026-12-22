@@ -125,7 +125,7 @@ window.NAV = [
       { label: 'Responsive',          page: 'design/kit/responsive.html', done: true }, // stage 10 step 2, D-288: the page exists
       { label: 'Animation',           page: 'design/kit/motion.html',     done: true }  // stage 11 step 2, D-299: the page exists; stage 11 closed 22 Dec 2026, D-311
   ]},
-  { label: 'Rollout',            pageLabel: 'Home',      page: 'design/index.html',        done: true, wip: true }, // stage 12 begun 22 Dec 2026; the product's home is its page since step 6, D-325; wip goes when it closes
+  { label: 'Rollout',            pageLabel: 'Home',      page: 'design/index.html',        done: true }, // stage 12 begun 22 Dec 2026; the product's home is its page since step 6, D-325; closed 23 Dec 2026, D-328
   { label: 'Handoff',            page: null,                       done: false }
 ];
 
