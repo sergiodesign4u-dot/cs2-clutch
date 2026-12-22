@@ -1,0 +1,8 @@
+/* ACTS ROW, level 1 (atom). Two or more acts of one moment side by side, wrapping whole when the place is narrow; a stamp may stand after them.
+ * Page: design/kit/acts.html. Stands on no coloured screen yet: Profile, Settings and Public profile bring it with batch 1 of stage 12.
+ * Closes backlog row 14 (stage 12, D-313): Send to Steam's Cancel and Send stood as inline buttons in one paragraph, a space between them.
+ * Reads: geometry from the primitives, no colour. The buttons and links inside keep their own look; an organism that owns its acts (the Status
+ *   notice, the Empty state, the Verify form) keeps its own row. */
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-width: 0; margin: 0; padding: 0; }
+/* fill: the acts share the row's width, for a narrow panel with one main act */
+.acts--fill > .button { flex: 1 1 calc(3 * var(--size-tap)); }

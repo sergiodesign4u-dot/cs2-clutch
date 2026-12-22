@@ -1,0 +1,29 @@
+/* design/system/screens/settings.css, stage 12, before batch 1 (D-313): Settings' own blocks (node 5.11). The groups' columns (.settings), one group
+ * (.settings__group), the field that is typed and saved (.settings__form) and the mark of a linked account (.settings__mark).
+ * Not components: each stands on one IA node (D-259). A group is a Section head over Field rows, as Responsible play's four limits are; this file
+ * only places them. Holds: Section head, Field, Switch, Popover menu, Text area, Button, Acts row, Note line, Status notice, Text link.
+ * Colours only through roles; geometry and type from the primitives. */
+.settings { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-6); min-width: 0; }
+.settings__col { display: grid; gap: var(--space-6); min-width: 0; }
+@container page (width >= 70rem) { .settings { grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* a form does not stretch: two columns where one would run past its measure (responsive.md, 5.11) */
+.settings__group { display: grid; gap: var(--space-2); min-width: 0; }
+.settings__group > .sec-head { margin-bottom: var(--space-2); }
+.settings__sub { margin: var(--space-2) 0 0; color: var(--text-meta); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.3; text-transform: uppercase; } /* what we send you, about your own account: a key over the rows it names */
+.settings .field__k { margin: 0; }
+.settings .field__t > .note { margin-top: var(--space-1); }
+.settings .field__c > .popover { width: calc(3 * var(--size-tap)); } /* one word and its caret; the list drops at the same width */
+
+/* typed and saved: the Field stacked on the row's own plate, so the group reads as one column of rows */
+.settings__form { display: grid; gap: var(--space-3); min-width: 0; box-sizing: border-box; padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5); border-radius: var(--radius-card); background: var(--bg-row); box-shadow: var(--line-edge); }
+.settings__form .field__l { margin: 0; color: var(--text-hi); font-size: var(--size-label); letter-spacing: 0; line-height: 1.3; text-transform: none; } /* the name of a row, .field__k, not a small caption: it stands in the same column as the rows */
+.settings__form .textarea { overflow-wrap: anywhere; min-height: calc(2 * var(--size-tap)); }
+
+/* a linked account: the provider's mark, its name with the status under it; no act stands in the row (D-137) */
+.settings__mark { display: grid; flex: none; place-items: center; width: var(--size-button-m); height: var(--size-button-m); border-radius: 50%; background: var(--bg-veil); box-shadow: var(--line-edge); color: var(--text-body); font-size: var(--size-m); }
+.settings__acct { justify-content: flex-start; }
+.settings__acct.is-linked .field__v { color: var(--text-match); }
+.settings__acct--steam.is-linked { background: var(--bg-stripes), var(--bg-steam); box-shadow: var(--line-edge-on-plate), var(--line-lit-top); color: var(--text-on-plate); } /* Steam's own dark blue, My items' Steam state's plate */
+.settings__acct--steam.is-linked .field__k { color: var(--text-on-plate); }
+.settings__acct--steam.is-linked .settings__mark { color: var(--text-hi); }
+.settings__acct--steam.is-linked .field__v { color: var(--text-on-plate); } /* white: the green reads 4.17 on the plate's lightest stripe */
+@container page (width < 35.5rem) { .settings__form { padding: var(--space-4); } .settings .field--row { padding-left: var(--space-4); } }

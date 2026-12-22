@@ -222,4 +222,10 @@
     if (l) { closeLayer(l); return; }
     if (rail && (rail.classList.contains('is-open') || rail.classList.contains('is-overlay'))) shut();
   });
+
+  /* a tabs row wider than its place opens on its current tab, not on its first: at 360 Settings, the fourth, stood outside the window (D-313) */
+  d.querySelectorAll('.tabs').forEach(function (r) {
+    var c = r.querySelector('[aria-current="page"], [aria-selected="true"]'); if (!c || r.scrollWidth <= r.clientWidth) return;
+    r.scrollLeft += c.getBoundingClientRect().left - r.getBoundingClientRect().left - (r.clientWidth - c.offsetWidth) / 2;
+  });
 })();

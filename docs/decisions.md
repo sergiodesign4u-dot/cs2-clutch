@@ -8964,3 +8964,17 @@ The atoms keep their places for their own reason: a component measures its neare
 **Rejected.** Letting builders draw the missing blocks: each would draw its own. Batches of equal size: screens of one flow would part.
 
 **Next.** The extra step: 15 rows, 17 blocks, `shell.html` brought level.
+
+## D-313. Stage 12, before batch 1: the blocks of Profile, Settings and Public profile (2026-12-22)
+
+**By.** The founder's "yes" (translated) to committing steps 1 and 2 and starting the extra step with what batch 1 needs. The look below is proposed and waits for the founder's eye on `design/kit/batch-1.html`.
+
+**Built.** Two components, the Acts row (atom) and the Figure group (molecule); 74 on paper, 73 built. Five blocks of one screen each: the settings groups, the daily case now, the messages, the public profile's head, the owner's line. Two scripts, `settings.js` and `profile.js`. One glyph, `mail`.
+
+**Put right.** The Account head at 360 (369px became 328). A tabs row wider than its place opens on its current tab. The links of `design/kit/shell.html` lead to the screens in colour.
+
+**Closed.** Backlog rows 5, 8, 9, 10, 14, 15, 18. Row 18 became the eighth kind of contribution: a behaviour lives in `design/system/js/`.
+
+**Rejected.** The public head in the account's pink: on the owner's view the two would read as one. A plate for every linked account: only Steam has one, since skins go there alone.
+
+**Next.** The founder's look at the page, then batch 1 or the blocks of batches 2 to 4.

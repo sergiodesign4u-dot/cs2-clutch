@@ -22,7 +22,7 @@
    the Feed tile's crown masks it): stage 08 step 6, the reconcile's third list, D-269 (Q4) */
 .icon--box { --i: var(--icon-box); } .icon--battle { --i: var(--icon-battle); } .icon--target { --i: var(--icon-target); } .icon--arrow-up { --i: var(--icon-arrow-up); }
 .icon--users { --i: var(--icon-users); } .icon--pulse { --i: var(--icon-pulse); } .icon--star { --i: var(--icon-star); } .icon--home { --i: var(--icon-home); }
-.icon--user { --i: var(--icon-user); } .icon--history { --i: var(--icon-history); } .icon--send { --i: var(--icon-send); } .icon--settings { --i: var(--icon-settings); }
+.icon--user { --i: var(--icon-user); } .icon--history { --i: var(--icon-history); } .icon--send { --i: var(--icon-send); } .icon--mail { --i: var(--icon-mail); } .icon--settings { --i: var(--icon-settings); }
 .icon--shield { --i: var(--icon-shield); } .icon--out { --i: var(--icon-out); } .icon--like { --i: var(--icon-like); }
 .icon--cup { --i: var(--icon-cup); } .icon--calendar { --i: var(--icon-calendar); } .icon--rail { --i: var(--icon-rail); }
 .icon--sound { --i: var(--icon-sound); } .icon--mute { --i: var(--icon-mute); } .icon--gift { --i: var(--icon-gift); } .icon--dollar { --i: var(--icon-dollar); }

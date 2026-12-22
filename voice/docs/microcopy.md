@@ -1372,6 +1372,8 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 5.11-59 | main | https://steamcommunity.com/profiles/{hash} | text | page | settings-refused |  | kept |
 | 5.11-60 | main | Steam will not accept this one: it does not start with the Steam trade offer address, there is no partner number in it, there is no token in it. Get a fresh link from Steam and paste it whole. | text | page | settings-refused | N5 | Not saved: Steam will not accept this link. It does not start with the Steam trade offer address, and it has no partner number and no token. Get a fresh link from Steam and paste it whole. (A refusal beside a control opens with what did not go through, then the reason, then what to do) |
 | 5.11-61 | main | https://steamcommunity.com/tradeoffer/new/?partner={hash}&token=xJ{n}n-Qf{n} | text | page | settings |  | kept |
+| 5.11-62 | main | Language | text | page | all 4 of `5.11` |  | kept; drawn by the grey, missed by the inventory, added by `D-313` |
+| 5.11-63 | main | X | text | page | all 4 of `5.11` |  | kept; a provider's name, added by `D-313` |
 
 ### `6.1` Responsible play
 

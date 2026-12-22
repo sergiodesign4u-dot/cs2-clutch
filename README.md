@@ -28,14 +28,14 @@ This table and `_nav.js` are the only places where status is kept.
 | 05 | Voice | Done, 19 October 2026 | the voice, the glossary, every product string | [Voice](https://sergiodesign4u-dot.github.io/cs2-clutch/voice/voice.html) |
 | 06 | Concept | Done, 11 November 2026 | the logo, the brand pink, Home and the case screen in colour | [Concept](https://sergiodesign4u-dot.github.io/cs2-clutch/design/concept/concept.html) · [Home v4](https://sergiodesign4u-dot.github.io/cs2-clutch/design/v4/index.html) |
 | 07 | UI + Visual | Done, 25 November 2026 | `DESIGN.md`, eight sample screens in colour | [Screens in colour](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html) |
-| 08 | Tokens + Components | Done, 2 December 2026 | `design/system/`: tokens in two themes, 71 components | [Stand](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/overview.html) |
+| 08 | Tokens + Components | Done, 2 December 2026 | `design/system/`: tokens in two themes, 73 components | [Stand](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/overview.html) |
 | 09 | Design system | Done, 4 December 2026 | one pattern, the rules of use, the guide to the system | [System guide](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html) |
 | 10 | Responsive | Done, 21 December 2026 | one layout that adapts, two width points, container queries | [Responsive](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/responsive.html) |
 | 11 | Animation | Done, 22 December 2026 | three durations, three curves, a row of movement for every screen | [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
 | 12 | Rollout | In progress | the rest of the product in colour | [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout) |
 | 13 | Handoff | Not started | | |
 
-The rest of the product (all but eight sample screens and Send to Steam) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 312 records so far.
+The rest of the product (all but eight sample screens and Send to Steam) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 313 records so far.
 
 ## How the work runs
 

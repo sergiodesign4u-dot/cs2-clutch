@@ -1,0 +1,25 @@
+/* design/system/screens/player.css, stage 12, before batch 1 (D-313): Public profile's own blocks (node 7.3). Whose page this is, seen by its owner
+ * alone (.owner-strip), and the player's band (.player-head), which a stranger meets as the page's head.
+ * Not components: each stands on one IA node (D-259). Holds: Avatar, Button, Icon. Colours only through roles; no motion (motion.md, 7.3). */
+.player-head {
+  --player-head-avatar: 88px; /* the account head's picture on its own band, --account-head-avatar */
+  --player-head-art: 240px; /* the operators at the band's end, --account-head-art */
+}
+.player-head { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; gap: var(--space-4) var(--space-5); min-width: 0; box-sizing: border-box; padding: var(--space-5) var(--space-6); border-radius: var(--radius-l); background: var(--bg-stripes), var(--bg-mode-battles); box-shadow: var(--line-lit-top); color: var(--text-on-plate); } /* blue where the owner's own head is pink: the two stand on one page for the owner and must not read as one */
+.player-head > .avatar { width: var(--player-head-avatar); height: var(--player-head-avatar); }
+.player-head__t { display: grid; justify-items: start; gap: var(--space-2); min-width: 0; }
+.player-head__n { margin: 0; font-size: var(--size-page-title); font-style: italic; font-weight: 900; letter-spacing: var(--tracking-score); line-height: 1; overflow-wrap: anywhere; text-shadow: var(--depth-figure-text); text-transform: uppercase; } /* the name as My items sets it */
+.player-head__id { display: inline-flex; align-items: center; min-height: var(--size-button-s); margin: 0; padding: 0 var(--space-2-5); border-radius: var(--radius-s); background: var(--bg-plate-veil); color: var(--text-hi); font-size: var(--size-chip); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-link); }
+@container page (width >= 51.875rem) {
+  .player-head { padding-right: calc(var(--player-head-art) + var(--space-4)); }
+  .player-head::after { content: ''; position: absolute; z-index: -1; right: var(--space-5); bottom: 0; width: var(--player-head-art); height: 100%; background: var(--art-footer-agents-2) center top / cover no-repeat; pointer-events: none; }
+}
+@container page (width < 35.5rem) { .player-head { --player-head-avatar: 64px; padding: var(--space-4); } }
+
+/* whose page this is: the owner's line over the band, with its one way on; hidden, the line says nobody else can open it */
+.owner-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); min-width: 0; box-sizing: border-box; padding: var(--space-3) var(--space-4); border-radius: var(--radius-card); background: var(--bg-row); box-shadow: var(--line-edge); }
+.owner-strip__mark { display: grid; flex: none; place-items: center; width: var(--size-tile); height: var(--size-tile); border-radius: var(--radius-tile); background: var(--bg-stripes-s), var(--bg-mode-battles); box-shadow: var(--line-lit-top); color: var(--text-on-plate); font-size: var(--size-tile-icon); }
+.owner-strip.is-hidden .owner-strip__mark { background: var(--bg-wash); color: var(--text-body); }
+.owner-strip__t { display: grid; flex: 1 1 calc(5 * var(--size-tap)); gap: var(--space-hair); min-width: 0; color: var(--text-body); font-size: var(--size-label); line-height: 1.45; }
+.owner-strip__t > b { color: var(--text-hi); font-size: var(--size-text); font-weight: 900; line-height: 1.3; }
+@container page (width < 35.5rem) { .owner-strip > .button { flex: 1 1 100%; } }

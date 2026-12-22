@@ -101,6 +101,9 @@
         { file: 'note-line.html', label: 'Note line', sub: 'Figures and words', css: 'components/note-line.css', states: 'none, not interactive', screens: 'Case, Catalogue, Deposit, My items, Provably fair, Responsible play, Sign in', round: 1,
           about: 'One small line that qualifies a block; the refusal beside a control says what is missing, the stamp says as of when.',
           miniHtml: '<p class="note note--refuse">A nonce is a whole number.</p>' },
+        { file: 'acts.html', label: 'Acts row', sub: 'Figures and words', css: 'components/acts.css', states: 'none, it lays out; its buttons answer', screens: 'none yet: Profile, Settings and Public profile, batch 1 of stage 12', round: 12,
+          about: 'Two or more acts of one moment side by side, wrapping whole; a stamp may stand after them.',
+          miniHtml: '<div class="acts"><span class="button button--primary button--s">Send</span><span class="button button--ghost button--s">Cancel</span></div>' },
         { file: 'prose.html', label: 'Prose', sub: 'Figures and words', css: 'components/prose.css', states: 'none, not interactive', screens: 'Catalogue, Responsible play', round: 1,
           about: 'The page\'s own text, the SEO layer among it, set to a measure of 68ch: lead 17 or text 16.',
           miniHtml: '<div class="prose prose--text"><p>Four limits you set yourself.</p></div>' },
@@ -155,6 +158,9 @@
         { file: 'withdraw-item.html', label: 'Withdraw item', sub: 'Cards', css: 'components/withdraw-item.css', states: 'none, not interactive', screens: 'none yet (waits for the rollout of the withdrawal screens, stage 12; 5 grey pages)', round: 2,
           about: 'The item on its way out to Steam: picture, names, value now with when it was read, and the account it goes to.',
           miniHtml: '<article class="withdraw-item" style="--item-tier: var(--bg-rarity-2); max-width:300px"><span class="withdraw-item__art"><span class="media media--skin"></span></span><div class="withdraw-item__b"><span class="withdraw-item__w">AK-47</span><span class="withdraw-item__s">Redline</span><span class="withdraw-item__wear">Field-Tested</span></div></article>' },
+        { file: 'figure-group.html', label: 'Figure group', sub: 'Cards', css: 'components/figure-group.css', states: 'none, not interactive', screens: 'none yet: Profile, batch 1 of stage 12', round: 12,
+          about: 'Two or three figures read together and never summed, each over its caption, a hairline between them.',
+          miniHtml: '<div class="figs"><span class="fig fig--m"><span class="fig__v">1 h 40 m</span><span class="fig__c">Median</span></span><span class="fig fig--m"><span class="fig__v">6 h 15 m</span><span class="fig__c">Nine in ten</span></span></div>' },
         { file: 'amount-field.html', label: 'Amount field', sub: 'Inputs and menus', css: 'components/amount-field.css', states: 'none, not interactive (its states are the Text field\'s and the Segmented control\'s)', screens: 'Deposit (the card route)', round: 2,
           about: 'A label, the amount with its unit and the presets that set it: the card route\'s amount in Add funds.',
           miniHtml: '<div class="amount"><span class="amount__l">Amount, in US dollars</span><span class="input-unit"><input class="input" type="text" value="40.00" aria-label="Amount"><span>US dollars</span></span><div class="seg amount__presets"><span class="seg__opt">$20</span><span class="seg__opt" aria-pressed="true">$40</span></div></div>' },
@@ -286,6 +292,7 @@
           miniHtml: "<header class=\"shelf-head\" style=\"width:300px;padding:14px 16px;min-height:0\"><nav class=\"crumb crumb--lit\" aria-label=\"Breadcrumb\"><ol><li><a href=\"#\">Home</a></li><li><span aria-current=\"page\">Cases</span></li></ol></nav><p class=\"shelf-head__h\" style=\"font-size:16px;margin:6px 0 0\"><span class=\"shelf-head__h-1\" style=\"font-size:18px\">All CS2 cases,</span> <span class=\"shelf-head__h-2\" style=\"font-size:10px\">with published chances and values</span></p></header>" } ] },
       // The check, stage 08 step 9: evidence about the system, not a part of it, so it stands after the levels (the pack's group of the check)
       { label: 'Check', pages: [
+        { file: 'batch-1.html', label: 'Blocks for batch 1', about: 'What Profile, Settings and Public profile need and the system did not have, live, wide and on a phone, before any screen is built.' },
         { file: 'pixel-proof.html', label: 'The proof', about: 'Every screen of the sample before the move onto the system and after it, each difference with the row that explains it; the critique by class, the audit, the consolidation and the census in numbers.' } ] }
     ]
   };

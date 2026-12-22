@@ -166,6 +166,13 @@ What the system gained during the rollout, and why the inventory of stage 07 did
 
 | # | What was added | Ordered by | Level | Why the inventory did not see it |
 |---|---|---|---|---|
+| 1 | Acts row | backlog 14 | atom | it counted what buttons are, not what stands them side by side; every organism carried its own row |
+| 2 | Figure group | backlog 15 | molecule | the grey's `wf-figs` was read as Figures; the rule between two of them was nobody's |
+| 3 | Settings group | Settings | one screen | its rows were counted as Fields, their group and the saved form were not |
+| 4 | Daily case, now | Profile | one screen | read as the Daily ladder, which shows tiers and not what is open now |
+| 5 | Messages, player head, owner's line | Profile, Public profile | one screen | seen, and left undrawn as one-offs of grey screens |
+| 6 | The glyph `mail` | Profile, Settings | icon | the grey draws no icon on these heads |
+| 7 | The tabs open on the current one | Profile, Settings | behaviour, `kit.js` | My items, the first tab, was the only account page in colour |
 
 ## Questions of the builders
 

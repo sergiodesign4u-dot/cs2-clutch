@@ -1,0 +1,47 @@
+/* design/system/screens/profile.css, stage 12, before batch 1 (D-313): Profile's own blocks (node 5.10). The page's columns (.profile), the daily case
+ * panel with its ring (.daily-now), the messages (.msgs) and the way to the public page (.public-entry).
+ * Not components: each stands on one IA node (D-259). Holds: Section head, Figure, Figure group, Button, Acts row, Tabs, Badge, Text link, Note
+ * line, Empty state. Colours only through roles; geometry and type from the primitives. No motion: facts to read (motion.md, 5.10). */
+.profile { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-6); min-width: 0; }
+.profile__col { display: grid; gap: var(--space-6); min-width: 0; }
+@container page (width >= 60rem) { .profile { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } } /* the grey's two columns: the daily case and the public page, the messages beside them */
+.profile__col > section, .profile > section { min-width: 0; }
+
+/* THE DAILY CASE: how many can be opened now in a ring, the case itself at the panel's end, what the next tier takes and when the day turns */
+.daily-now {
+  --daily-now-ring: 72px; /* the ring round the count, the account menu's 64px picture a step up; its stroke is the edge's 2px doubled */
+  --daily-now-art: 190px; /* the daily case at the panel's end, cut by its corner */
+}
+.daily-now { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: var(--space-5); box-sizing: border-box; padding: var(--space-5); border-radius: var(--radius-m); background: var(--bg-daily-panel); box-shadow: var(--line-edge), var(--depth-card); }
+.daily-now::before { content: ''; position: absolute; z-index: -1; top: calc(-1 * var(--space-5)); right: 0; width: var(--daily-now-art); aspect-ratio: 1; background: var(--art-daily-silver) center / contain no-repeat; pointer-events: none; }
+.daily-now__now { display: flex; align-items: center; gap: var(--space-4); min-width: 0; padding-right: calc(var(--daily-now-art) - var(--space-7)); }
+.daily-now__ring { display: grid; flex: none; place-items: center; width: var(--daily-now-ring); height: var(--daily-now-ring); box-sizing: border-box; border: calc(2 * var(--size-edge)) solid var(--line-soft); border-radius: 50%; background: var(--bg-veil); color: var(--text-hi); font-size: var(--size-head-l); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+.daily-now.is-ready .daily-now__ring { border-color: var(--line-lit); }
+.daily-now__now > .fig .fig__v { white-space: normal; }
+@container page (width < 35.5rem) {
+  .daily-now { --daily-now-art: 104px; --daily-now-ring: 60px; padding: var(--space-4); }
+  .daily-now::before { top: auto; bottom: calc(var(--size-button-m) + var(--space-5)); right: var(--space-2); } /* beside the two figures, clear of the count's caption */
+  .daily-now__now { padding-right: 0; }
+}
+
+/* MESSAGES: two kinds as Tabs with their unread counts, the kind's name with its acts, then the rows. An unread one is lit: its dot, its white title,
+   its badge; a read one steps back */
+.msgs { display: grid; gap: var(--space-4); min-width: 0; }
+.msgs__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); min-height: var(--size-button-s); }
+.msgs__h { margin: 0; color: var(--text-hi); font-size: var(--size-text); font-weight: 900; line-height: 1.3; }
+.msgs__list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.msgs__i { position: relative; display: grid; gap: var(--space-1-5); min-width: 0; padding: var(--space-4) var(--space-4) var(--space-4) var(--space-6); border-radius: var(--radius-card); background: var(--bg-well); box-shadow: var(--line-edge); }
+.msgs__i::before { content: ''; position: absolute; top: calc(var(--space-4) + var(--space-1-5)); left: var(--space-3); width: var(--space-2); height: var(--space-2); box-sizing: border-box; border: var(--size-hairline) solid var(--line-control); border-radius: 50%; }
+.msgs__i.is-unread { background: var(--bg-row); }
+.msgs__i.is-unread::before { border: 0; background: var(--bg-lit); }
+.msgs__t { margin: 0; color: var(--text-body); font-size: var(--size-s); font-weight: 700; line-height: 1.35; }
+.msgs__i.is-unread .msgs__t { color: var(--text-hi); }
+.msgs__p { max-width: var(--size-measure); margin: 0; color: var(--text-body); font-size: var(--size-label); line-height: 1.5; }
+.msgs__m { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); margin-top: var(--space-1); color: var(--text-meta); font-size: var(--size-chip); font-variant-numeric: tabular-nums; }
+.msgs__m > .link { margin-left: auto; }
+
+/* THE PUBLIC PAGE'S ENTRY: what a stranger sees, on the public profile's own blue */
+.public-entry { display: grid; justify-items: start; gap: var(--space-4); box-sizing: border-box; padding: var(--space-5); border-radius: var(--radius-m); background: var(--bg-row); box-shadow: var(--line-edge); color: var(--text-body); font-size: var(--size-label); line-height: 1.5; }
+.public-entry > p { margin: 0; }
+@container page (width < 35.5rem) { .public-entry { padding: var(--space-4); } }
+.msgs [hidden] { display: none; } /* a tab's panel, its acts, its list and its empty state are shown and put away by profile.js; each sets its own display */

@@ -43,7 +43,7 @@
 }
 /* the root's words are the page's (the breadcrumb's row); the band is a coloured plate, its words white in both themes; the stage band with
    its skin is dark at the left under the name (--bg-card), so there the words are the theme's again */
-.account-head { container: account-head / inline-size; /* the place its Tabs measure, stage 10 step 4 (D-290) */ position: relative; display: grid; color: var(--text-hi); font-family: var(--font-family); font-size: var(--size-text); line-height: 1.2; }
+.account-head { container: account-head / inline-size; /* the place its Tabs measure, stage 10 step 4 (D-290) */ position: relative; display: grid; grid-template-columns: minmax(0, 1fr); /* the column is the place's, not the widest row's: at 360 the four tabs made it 369px (backlog row 5, D-313); they scroll inside it */ color: var(--text-hi); font-family: var(--font-family); font-size: var(--size-text); line-height: 1.2; }
 .account-head > .crumb { margin-bottom: var(--space-3); }
 .account-head__row { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-5); padding: var(--account-head-pad); border-radius: var(--radius-l) var(--radius-l) 0 0; background: var(--bg-stripes), var(--bg-mode-cases-card); box-shadow: var(--line-lit-top); color: var(--text-on-plate); }
 .account-head__row:last-child { border-radius: var(--radius-l); }

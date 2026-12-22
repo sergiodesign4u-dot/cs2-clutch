@@ -1,0 +1,43 @@
+/* design/system/js/settings.js, stage 12, before batch 1 (D-313): Settings played, what wireframes/_nav.js does for node 5.11 (mountSettings,
+   mountCountry, mountSwitches), on the system's classes.
+   - A switch says what it did: its value line is one of the two sentences the row carries (data-on, data-off), D-130.
+   - Sound is one setting with the rail's: either moves the other (D-136).
+   - Save country answers with the date; Save trade URL checks the link when it is offered, never at the exit: what is missing is named under the field
+     and the field keeps the ring (D-58). Nothing saves without a press. Words: microcopy.md 5.11, R153, R154. */
+(function () {
+  var d = document, root = d.querySelector('[data-settings]');
+  if (!root) return;
+  var TODAY = 'Last changed 21\u00a0Aug\u00a02026';
+  function stamp(b) { var s = b.parentNode.querySelector('[data-stamp]'); if (s) s.textContent = TODAY; }
+  root.querySelectorAll('.switch > input').forEach(function (i) {
+    var v = i.closest('.field').querySelector('[data-on]');
+    function paint() { if (v) v.textContent = v.getAttribute(i.checked ? 'data-on' : 'data-off'); }
+    i.addEventListener('change', paint); paint();
+  });
+  var snd = root.querySelector('[data-sound]'), rail = d.querySelector('.rail__amb .button[aria-pressed]');
+  if (snd && rail) {
+    var isOn = function () { return rail.getAttribute('aria-pressed') === 'true'; };
+    snd.addEventListener('change', function () { if (isOn() !== snd.checked) rail.click(); });
+    new MutationObserver(function () { if (isOn() !== snd.checked) { snd.checked = isOn(); snd.dispatchEvent(new Event('change')); } }).observe(rail, { attributes: true, attributeFilter: ['aria-pressed'] });
+  }
+  var country = root.querySelector('[data-save-country]');
+  if (country) country.addEventListener('click', function () { stamp(country); });
+
+  var save = root.querySelector('[data-save-url]'), url = root.querySelector('[data-url]'), say = root.querySelector('[data-url-say]');
+  if (!save || !url || !say) return;
+  function answer(text, bad) {
+    say.className = 'note ' + (bad ? 'note--refuse' : 'note--hi'); say.textContent = text; say.hidden = false;
+    if (bad) { url.setAttribute('aria-invalid', 'true'); url.focus(); } else url.removeAttribute('aria-invalid');
+    if (window.KitAppear) KitAppear(say, bad ? '' : 'soft');
+  }
+  save.addEventListener('click', function () {
+    var v = url.value.trim(), miss = [];
+    if (!v) { answer('Nothing to save yet. Until this is filled in, nothing can be sent to Steam.', true); return; }
+    var path = v.indexOf('https://steamcommunity.com/tradeoffer/new/') === 0, who = /[?&]partner=\d+/.test(v), key = /[?&]token=[\w-]+/.test(v);
+    if (!path) miss.push('It does not start with the Steam trade offer address');
+    var no = [who ? '' : 'no partner number', key ? '' : 'no token'].filter(Boolean).join(' and ');
+    if (no) miss.push((path ? 'It' : 'it') + ' has ' + no);
+    if (miss.length) { answer('Not saved: Steam will not accept this link. ' + miss.join(', and ') + '. Get a fresh link from Steam and paste it whole.', true); return; }
+    answer('Saved. Withdrawals go to this address.'); stamp(save);
+  });
+})();

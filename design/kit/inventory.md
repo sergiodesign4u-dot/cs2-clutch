@@ -154,11 +154,13 @@ On one screen only: one IA node, with the state nodes drawn on its own pages (3.
 | Selected skin | 5.3 | `wf-selskin` |   |
 | History filters | 5.9 | `wf-hfilters` |   |
 | History round row | 5.9 | `wf-roll` | the rounds ledger |
-| Messages | 5.10 | `wf-msg` | its tabs are kit Tabs |
+| Messages | 5.10 | `wf-msg` | drawn before batch 1: `.msgs`, `screens/profile.css`, its tabs the kit's, `D-313` |
 | Case row link | 7.1 | `wf-caserow` |   |
 | Owner block | 7.1 | `wf-owner` |   |
 | Winner line | 7.1 | `wf-who` |   |
-| Profile strip | 7.3 | `wf-strip` |   |
+| Profile strip | 7.3 | `wf-strip` | drawn before batch 1: `.player-head` and the owner's line `.owner-strip`, `screens/player.css`, `D-313` |
+| Settings group | 5.11 | `wf-cfg` | missed at stage 07; a Section head over Field rows, `.settings`, `screens/settings.css`, `D-313` |
+| Daily case, now | 5.10 | `wf-pf-daily` | missed at stage 07; the count in its ring, a Figure group, an Acts row, `.daily-now`, `screens/profile.css`, `D-313` |
 
 **Added at stage 07 step 5, `D-236`.** The case screen's four blocks under its stage are one-offs of node 3.3 for the reason Home's are: the grey drew them from figures, a table and prose, v4 drew each as one composed block of the case screen alone. What this case pays is Home's money strip with a fourth panel, so `.spend` is now drawn on two nodes, 1.0 and 3.3; by the rule above that makes it a component, and it stays in part 4.4 as a one-off with a form until stage 08 splits the kit, where it is named as the first one-off a second screen needed. What is in this case is the kit's Data table under a Section head and adds nothing. The Case stage and the Commit block gain their play, `design/system/js/stage.js`, and no new component: the open, the outcome, the flash and the wave, the ring and the rare marks on a run's card are forms of the Case stage, Outcome card, Button (its busy light) and Drop card already in the table.
 
@@ -492,6 +494,8 @@ Written on 26 November 2026 after the founder accepted the three levels one gate
 
 **Totals.** 67 components became **71: 23 atoms, 23 molecules, 25 organisms.** One left: the native Select, merged into the Popover menu as its select form. Five entered: four one-offs that stand on a second screen (Money strip, Payment record, How this case works, Proof fields, by `D-259`) and the Account menu, split from the Popover menu by its head. **One level moved on the recount:** the Field rises from 2 to 3, because the control it holds for a choice is now the Popover menu, a molecule, where it was the Select, an atom; the review pages of the molecules and the organisms counted it at 2 and said 24 and 24. It holds no organism, so it loads first among the organisms, and the five organisms that hold it come after it. The script that writes this table recomputes every level from the Contains column and fails on a mismatch.
 
+**Since `D-313`, 22 December 2026: 74, 28 atoms, 23 molecules, 23 organisms.** The Acts row and the Figure group enter before batch 1 of stage 12, backlog rows 14 and 15; 73 are built, the File picker waits for 0.10.
+
 **Since `D-265`, 26 November 2026, at the molecules' gate: 72, 27 atoms, 22 molecules, 23 organisms.** The Contains column of eighteen rows was read again from the coloured markup the molecules were built on (Q5), and the Rare mark entered as an atom (Q6). Three rows hold no component, so they are atoms: the Breadcrumb, the Hero, the Popover menu. The recount that follows from the column moved two more: the Field holds only atoms once the Popover menu is one, and the Account head holds only atoms once the Breadcrumb is one, so both are molecules; built in round 3 before the organisms. The cells below carry the change with `D-265`.
 
 ### The table
@@ -693,6 +697,7 @@ One row per component as each is built, in the order of its round: its level, it
 | Key-value line | 1 | 1, the atoms | `design/system/components/key-value-line.css` | `design/kit/key-value-line.html` | none, not interactive | Case, Deposit, My items, Provably fair, Responsible play, Sign in | none: no interactive state |
 | Note line | 1 | 1, the atoms | `design/system/components/note-line.css` | `design/kit/note-line.html` | none, not interactive | Case, Catalogue, Deposit, My items, Provably fair, Responsible play, Sign in | none: no interactive state |
 | Prose | 1 | 1, the atoms | `design/system/components/prose.css` | `design/kit/prose.html` | none, not interactive | Catalogue, Responsible play | none: no interactive state |
+| Acts row | 1 | stage 12, before batch 1 (`D-313`) | `design/system/components/acts.css` | `design/kit/acts.html` | none: it lays out, its buttons answer | none yet: Profile, Settings, Public profile, batch 1 | none: no state |
 | Badge | 1 | 1, the atoms | `design/system/components/badge.css` | `design/kit/badge.html` | none, not interactive | Home, Case, Catalogue, Deposit, My items, Provably fair (6 of 8 coloured screens) | none: no interactive state |
 | Status steps | 1 | 1, the atoms | `design/system/components/status-steps.css` | `design/kit/status-steps.html` | none, not interactive; done, now and running (.is-running) are data | Deposit, Send to Steam | status |
 | Icon | 1 | 1, the atoms | `design/system/components/icon.css` | `design/kit/icon.html` | story form on the host's hover and focus-visible; the plain glyph is not interactive | all eight coloured screens | emotion |
@@ -700,6 +705,7 @@ One row per component as each is built, in the order of its round: its level, it
 | Avatar | 1 | 1, the atoms | `design/system/components/avatar.css` | `design/kit/avatar.html` | none, not interactive | all eight coloured screens | none: no interactive state |
 | Media slot | 1 | 1, the atoms | `design/system/components/media-slot.css` | `design/kit/media-slot.html` | none, not interactive | Home, Case, Catalogue, Deposit, My items, Provably fair, Sign in (7 of 8 coloured screens) | none: no interactive state |
 | Case tile | 2 | 2, the molecules | `design/system/components/case-tile.css` | `design/kit/case-tile.html` | hover, focus-visible (the face link), the bolts' hover, favourite on (aria-pressed), skeleton (aria-busy) | Home, Catalogue (8 pages) | response, emotion, status |
+| Figure group | 2 | stage 12, before batch 1 (`D-313`) | `design/system/components/figure-group.css` | `design/kit/figure-group.html` | none, not interactive | none yet: Profile, batch 1 | none: no state |
 | Drop card | 2 | 2, the molecules | `design/system/components/drop-card.css` | `design/kit/drop-card.html` | hover | Case, Deposit, Sign in (11 coloured states) | response |
 | Recent drop card | 2 | 2, the molecules | `design/system/components/recent-drop-card.css` | `design/kit/recent-drop-card.html` | hover, focus-visible | Case, Deposit, Sign in (11 coloured states) | response |
 | Feed tile | 2 | 2, the molecules | `design/system/components/feed-tile.css` | `design/kit/feed-tile.html` | hover, focus-visible (face), focus-visible (back face link), rare drop live (class set by the script) | all seven coloured screens that carry the ticker: Home, Case, Catalogue, Deposit, My items, Provably fair, Sign in | connection, emotion |
