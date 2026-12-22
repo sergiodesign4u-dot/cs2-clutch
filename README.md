@@ -8,7 +8,9 @@ A platform for opening CS2 skin cases, designed stage by stage against its close
 
 **Stage 11, Animation, is closed.** Every movement in the product has a job, and ordinary ones share three durations and three curves. With less motion nothing moves. See the [Motion page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) and [the proof](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/pixel-proof.html#stage11).
 
-**Next: stage 12, Rollout,** the rest of the product in colour. It starts from [the row of each screen](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#screens) and the backlog.
+**Next: stage 12, Rollout,** the rest of the product in colour: ten screens, 70 grey pages with their states. Step 1 is the estimate and the open debts of the [backlog](design/kit/docs/backlog.md), decided before any screen is built. It starts from [the row of each screen](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#screens).
+
+**Waiting on the founder:** the go for that step.
 
 **Not checked yet:** a real iPhone and Firefox.
 
