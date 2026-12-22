@@ -32,3 +32,7 @@
 /* the terms row in the dock: the Field's declaration at the dock's width, its padding as the Field's */
 .dock__declare { padding: var(--space-2-5) var(--space-3); }
 .dock__act > .button { width: 100%; }
+/* sending: Pay was pressed and the provider has not answered yet (backlog row 29, D-322). The act is busy (Button), the terms and the figures stay readable
+   and nothing in the dock can be pressed twice; the line under the act says who has it. */
+.dock.is-sending .dock__declare { pointer-events: none; }
+.dock__act { display: grid; gap: var(--space-3); }

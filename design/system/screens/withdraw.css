@@ -1,0 +1,8 @@
+/* design/system/screens/withdraw.css, stage 12 (D-322): Send to Steam's own block (node 5.3), the two columns .wd: the items on their way at the left, the
+ * Settlement at the right, held in view while the items scroll. One column under 60rem, where the Settlement's bar holds the act instead. */
+.wd { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-5); min-width: 0; }
+.wd__items { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-width: 0; }
+@container page (width >= 60rem) {
+  .wd { grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--space-6); } /* the Deposit dock's 320px */
+  .wd > .settle { position: sticky; top: calc(var(--shell-sticky-top, 0px) + var(--space-4)); }
+}

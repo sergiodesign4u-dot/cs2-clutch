@@ -979,6 +979,13 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 4.1-102 | main | Credited at our value for each skin once Steam completes the trade. | note | `_nav.js depSkins` | deposit-skins | C2 C10 | kept |
 | 4.1-103 | main | {n} skins, {n} plus {n} bonus | text | _nav.js, assembled | deposit-skins | C10 | kept |
 | 4.1-104 | main | Deposit {n} skins | button (link) | `_nav.js depSkins` | deposit-skins | C4 C10 | Add {n} skins (C4) |
+| 4.1-105 | main | Sending ${n} | button, busy | `design/kit/batch-5.html` | deposit-card |  | new, `D-322` |
+| 4.1-106 | main | {provider} has your payment. Keep this page open, it takes a few seconds. | announced | `design/kit/batch-5.html` | deposit-card |  | new, `D-322` |
+| 4.1-107 | main | {n} coins are on your balance | heading | `design/kit/batch-5.html` | deposit-crediting |  | new, `D-322` |
+| 4.1-108 | main | {n} from your payment and a {n} bonus. | text | `design/kit/batch-5.html` | deposit-crediting |  | new, `D-322` |
+| 4.1-109 | main | Balance before | label | `design/kit/batch-5.html` | deposit-crediting |  | new, `D-322` |
+| 4.1-110 | main | Balance now | label | `design/kit/batch-5.html` | deposit-crediting |  | new, `D-322` |
+| 4.1-111 | main | Credited | step | `design/kit/batch-5.html` | deposit-crediting |  | new, `D-322` |
 
 ### `5.1` Account and inventory
 
@@ -1157,6 +1164,20 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 5.3-104 | main | What this item is worth here, what the copy you chose costs, and what settles against your balance | text | page | withdraw |  | Your skin price, the market price of the copy you chose, and what settles against your balance (glossary C2 and C3 a) |
 | 5.3-105 | main | Based on the market price, {n} coins goes onto your balance, making it {n}. | text | `_nav.js mountClockStruck/mountWithdrawMany`, `_nav.js mountWithdrawMany` | withdraw | C3 | kept |
 | 5.3-106 | main | Send {n} item to Steam | button | `_nav.js histPanel` | withdraw | C1 | kept |
+| 5.3-107 | main | {n}% vs Steam | badge | `design/system/js/copy-picker.js` | withdraw |  | new, `D-322`: the grey's own words |
+| 5.3-108 | main | Showing {n} of {n}. | announced | `design/system/js/copy-picker.js` | withdraw |  | new, `D-322`: the grey's own words |
+| 5.3-109 | main | No copy matches. The one you chose stays chosen. | announced | `design/system/js/copy-picker.js` | withdraw |  | new, `D-322` |
+| 5.3-110 | main | Nothing is going out: every item was removed or has no copy on sale. Change what is selected. | refusal | `design/system/js/copy-picker.js` | withdraw |  | new, `D-322`: the grey's own words |
+| 5.3-111 | main | Change | button | `design/system/js/copy-picker.js` | withdraw |  | new, `D-322` |
+| 5.3-112 | main | Done | button | `design/system/js/copy-picker.js` | withdraw |  | new, `D-322` |
+| 5.3-113 | main | {n} on sale, cheapest first | text | `design/system/js/copy-picker.js` | withdraw |  | new, `D-322` |
+| 5.3-114 | main | Goes onto your balance | text | `design/system/js/copy-picker.js` | withdraw |  | new, `D-322` |
+| 5.3-115 | main | Taken from your balance | text | `design/system/js/copy-picker.js` | withdraw |  | new, `D-322` |
+| 5.3-116 | main | Nothing settles | text | `design/system/js/copy-picker.js` | withdraw |  | new, `D-322` |
+| 5.3-117 | main | Nothing to send | button | `design/system/js/copy-picker.js` | withdraw |  | new, `D-322` |
+| 5.3-118 | main | Send {n} items | button, the bar on a phone | `design/system/js/copy-picker.js` | withdraw |  | new, `D-322` |
+| 5.3-119 | main | Balance now | label | `design/kit/batch-5.html` | withdraw |  | new, `D-322` |
+| 5.3-120 | main | Balance after | label | `design/kit/batch-5.html` | withdraw |  | new, `D-322` |
 
 ### `5.9` History
 

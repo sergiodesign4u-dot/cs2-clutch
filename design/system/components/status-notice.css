@@ -26,6 +26,8 @@
 .notice__mark { flex: none; display: grid; place-items: center; width: var(--notice-mark); height: var(--notice-mark); border-radius: var(--radius-s); background: var(--bg-wash); color: var(--text-body); font-size: var(--size-text); font-weight: 900; line-height: 1; } /* .sd-note-i: the plain tile, its 9px corner on the ladder's 8; the glyph is an .icon at the tile's text size */
 /* tone: --stopped is the base, the plain tile with its soft glyph */
 .notice--progress .notice__mark { background: var(--bg-stripes-s), var(--bg-mode-battles); color: var(--text-on-plate); } /* .sd-note .is-guard .sd-note-i: the guard line's striped blue tile */
+.notice--landed .notice__mark { background: var(--bg-match-wash); color: var(--text-match); } /* it arrived: the money is on the balance (backlog row 26, D-322) */
+.notice--landed :is(.settle__lines, .steps) { justify-self: stretch; }
 .notice--failed .notice__mark { background: var(--bg-fail-wash); color: var(--text-fail); } /* the one failure pair v4 draws, Not copied, account-home.css .am3-copy.is-fail */
 .notice__body { display: grid; flex: 1 1 auto; justify-items: start; gap: var(--space-2); min-width: 0; }
 .notice__body > * { max-width: 100%; }

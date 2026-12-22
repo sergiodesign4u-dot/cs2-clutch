@@ -9127,3 +9127,21 @@ The atoms keep their places for their own reason: a component measures its neare
 **Scope.** The Disclosure's fix shows on Legal and on the questions inside a topic; Home, Provably fair and Deposit measured the same before and after. `.notice--page` is on Legal and Support only.
 
 **Next.** The founder's look again. Nothing of batch 4 is published yet.
+
+## D-322. Stage 12, the money blocks: Send to Steam and Deposit get what they lacked (2026-12-22)
+
+**By.** The founder's "yes" (translated) to publishing batch 4 and to starting these blocks. The look itself waits for the founder's review; no screen has changed.
+
+**Drawn.** Four components: Wear bar, Copy card, Copy picker, Settlement. Four forms of older ones: a Field with a range and its value, the Withdraw item without its own plate, the Status notice for what arrived, the Deposit dock while a payment is sent. All live on `design/kit/batch-5.html`.
+
+**One item, one card.** The item, its three figures and its copy were three blocks and a table far apart. They are one card now, shut on the cheapest copy. The table of copies is gone: a copy is a card on a shelf that scrolls sideways.
+
+**The sum beside the act.** The balance now, the commission and the balance after stand beside Send, and follow the items on a wide page. On a phone the sum and Send stay at the foot of the window.
+
+**A cost is said in words.** Over the sum it says "Goes onto your balance" or "Taken from your balance"; the figure carries no red and no minus. Principle 3 asks the cost to be legible at the moment of spending, and the founder asks for no negative emotion. What it costs: the direction is read, not seen in colour. Each item keeps its own signed figure, and the balance after is printed. A copy dearer than Steam wears a quiet badge, not a red one.
+
+**The payment lands without a show.** The card says how much arrived and the balance before and now. No counting figure: money is calm.
+
+**Backlog.** Rows 6 with 11, 12, 13, 19, 20, 21, 22, 26 and 29 are drawn and close when the screens wear them.
+
+**Next.** The founder's look, then Send to Steam and Deposit move onto these blocks.

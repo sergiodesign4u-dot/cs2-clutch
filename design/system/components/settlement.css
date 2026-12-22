@@ -1,0 +1,18 @@
+/* SETTLEMENT, level 3 (organism). What sending does to the balance, beside the act that does it: which way the money goes, how much, the balance before and
+ * after, our commission, Send. On a narrow page the sum and Send ride in a bar at the window's foot while the items scroll (.settle-bar).
+ * Page: design/kit/settlement.html. Stands on Send to Steam (node 5.3); copy-picker.js fills it.
+ * Holds: Figure (.fig--money .fig--head), Key-value line, Button, Note line.
+ * Reads: --bg-plate, --line-plate-edge, --text-hi, --text-body, --line-soft, --depth-card; the shell's --shell-sticky-bottom; geometry and type from the primitives.
+ * Drawn at stage 12 for Send to Steam (D-322): backlog rows 20 and 21. The plate is the Deposit dock's, so money in and money out are one family. The way
+ *   the money goes is said in words over the figure, never by a red minus: a cost is stated plainly and does not shout. */
+.settle { display: grid; gap: var(--space-4); min-width: 0; padding: var(--space-5); border-radius: var(--radius-m); background: var(--bg-plate); box-shadow: var(--line-plate-edge); }
+.settle__top { display: grid; justify-items: start; gap: var(--space-3); padding-bottom: var(--space-4); border-bottom: var(--size-hairline) solid var(--line-soft); }
+.settle__k { margin: 0; color: var(--text-hi); font-size: var(--size-text); font-weight: 700; line-height: 1.2; }
+.settle__lines { display: grid; gap: var(--space-3); }
+.settle__acts { display: grid; gap: var(--space-3); }
+.settle__acts > .button { width: 100%; }
+.settle-bar { position: sticky; z-index: 20; bottom: calc(var(--shell-sticky-bottom, 0px) + var(--space-2)); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); box-sizing: border-box; min-width: 0; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); border-radius: var(--radius-m); background: var(--bg-plate), var(--bg-page); box-shadow: var(--line-plate-edge), var(--depth-card); }
+.settle-bar > .note { grid-column: 1 / -1; order: -1; } /* the refusal, where the press was */
+.settle-bar__sum { display: grid; gap: var(--space-1); min-width: 0; color: var(--text-body); font-size: var(--size-unit); line-height: 1.3; }
+@container page (width < 60rem) { .settle { padding: var(--space-4); } .settle__acts > [data-settle-go] { display: none; } } /* the bar carries Send there */
+@container page (width >= 60rem) { .settle-bar { display: none; } }

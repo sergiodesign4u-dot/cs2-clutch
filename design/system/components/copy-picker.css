@@ -1,0 +1,41 @@
+/* COPY PICKER, level 3 (organism). One item on its way to Steam: what it is worth here, the copy bought for it, what that does to the balance; Change opens
+ * the shelf of copies on sale. It starts shut on the cheapest copy, so a person who takes the default is asked nothing (backlog row 22).
+ * Page: design/kit/copy-picker.html. Stands on Send to Steam (node 5.3); copy-picker.js plays it.
+ * Holds: Withdraw item (.withdraw-item--flat), Figure, Badge, Wear bar, Button, Field (.field--range), Segmented control, Copy card, Note line.
+ * Reads: --bg-card, --bg-rarity-5 (the default tier, set by the page), --bg-well, --text-hi, --text-body, --text-meta, --text-up, --line-edge, --line-soft,
+ *   --depth-card; geometry and type from the primitives.
+ * Drawn at stage 12 for Send to Steam (D-322): backlog rows 6, 11, 22, from the grey's .wf-offs and D-110, where the record and its settlement are one block. */
+.picker { --item-tier: var(--bg-rarity-5); --shelf-card: 9.5rem; /* a copy's card on the shelf: two and a part on a phone, so the shelf shows that it goes on */
+  display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; border-radius: var(--radius-m); overflow: clip; background: linear-gradient(100deg, color-mix(in srgb, var(--item-tier) 12%, var(--bg-card)), var(--bg-card) 55%); box-shadow: var(--line-edge), var(--depth-card); }
+.picker__head { display: grid; gap: var(--space-4); padding: var(--space-4); }
+.picker__sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: 0; }
+.picker__sum > div { display: grid; align-content: start; gap: var(--space-1-5); min-width: 0; }
+.picker__sum dt { order: 2; color: var(--text-body); font-size: var(--size-unit); line-height: 1.3; }
+.picker__sum dd { margin: 0; color: var(--text-hi); font-size: var(--size-m); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
+.picker__sum .is-word { font-size: var(--size-label); line-height: 1.3; white-space: normal; }
+.picker__sum .is-up { color: var(--text-up); }
+.picker__copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-3) var(--space-4); padding: var(--space-3) var(--space-4); border-top: var(--size-hairline) solid var(--line-soft); background: var(--bg-well); }
+.picker__chosen { display: grid; gap: var(--space-2); min-width: 0; max-width: calc(8 * var(--size-tap)); color: var(--text-body); font-size: var(--size-label); line-height: 1.3; }
+.picker__line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2-5); }
+.picker__line b { color: var(--text-hi); font-weight: 700; font-variant-numeric: tabular-nums; }
+.picker__shelf { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4) 0; border-top: var(--size-hairline) solid var(--line-soft); background: var(--bg-well); }
+.picker__shelf[hidden] { display: none; }
+.picker__shelf > :not(.picker__run) { margin-inline: var(--space-4); }
+.picker__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); margin: 0; color: var(--text-body); font-size: var(--size-chip); line-height: 1.3; }
+.picker__top b { color: var(--text-hi); font-size: var(--size-text); }
+.picker__filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: var(--space-4); }
+.picker__filters > .seg { grid-column: 1 / -1; }
+.picker__run { display: grid; grid-auto-flow: column; grid-auto-columns: var(--shelf-card); justify-content: start; gap: var(--space-3); min-width: 0; margin: 0; padding: var(--space-1) var(--space-4) var(--space-3); border: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--space-4); scrollbar-width: thin; scrollbar-color: var(--line-control) transparent; }
+.picker__run > .copy-card { scroll-snap-align: start; }
+.picker__none { padding: var(--space-4); border-top: var(--size-hairline) solid var(--line-soft); background: var(--bg-well); }
+.picker__none > .empty { padding: 0; background: none; box-shadow: none; }
+@container page (width >= 45rem) {
+  .picker__head { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; padding: var(--space-4) var(--space-5); }
+  .picker__sum dd { font-size: var(--size-title); }
+  .picker__copy { padding-inline: var(--space-5); }
+  .picker__shelf > :not(.picker__run) { margin-inline: var(--space-5); }
+  .picker__run { padding-inline: var(--space-5); scroll-padding-inline: var(--space-5); }
+  .picker__filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--space-5); }
+  .picker__filters > .seg { grid-column: auto; }
+  .picker__none { padding: var(--space-5); }
+}

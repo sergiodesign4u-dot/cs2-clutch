@@ -6,11 +6,11 @@ A platform for opening CS2 skin cases, designed stage by stage against its close
 
 ## Where we are
 
-**Stage 12, Rollout, is under way:** the rest of the product in colour, ten screens and 70 grey pages in four batches. All four are built: 19 of 19 screens and 133 of 133 grey pages have their colour. Batch 4 (Legal, Support) waits for the review, see [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout).
+**Stage 12, Rollout, is under way:** the rest of the product in colour, ten screens and 70 grey pages in four batches. All four are built: 19 of 19 screens and 133 of 133 grey pages have their colour. The blocks Send to Steam and Deposit lacked are drawn and wait for the review, see [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout).
 
-**Next:** the Send to Steam and Deposit rows of the backlog, then the consolidation over the whole product.
+**Next:** Send to Steam and Deposit move onto these blocks, then the consolidation over the whole product.
 
-**Waiting on the founder:** a look at batch 4, [Support](https://sergiodesign4u-dot.github.io/cs2-clutch/design/support.html) and [Terms of use](https://sergiodesign4u-dot.github.io/cs2-clutch/design/legal.html).
+**Waiting on the founder:** a look at [Blocks for Send to Steam and Deposit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/batch-5.html).
 
 **Not checked yet:** a real iPhone and Firefox.
 
@@ -35,7 +35,7 @@ This table and `_nav.js` are the only places where status is kept.
 | 12 | Rollout | In progress | the rest of the product in colour | [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout) |
 | 13 | Handoff | Not started | | |
 
-Every grey page now has its coloured copy. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 321 records so far.
+Every grey page now has its coloured copy. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 322 records so far.
 
 ## How the work runs
 

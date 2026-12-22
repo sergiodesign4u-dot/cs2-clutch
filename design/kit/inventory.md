@@ -760,6 +760,10 @@ One row per component as each is built, in the order of its round: its level, it
 | Dialog | 3 | 3b, the organisms that hold one | `design/system/components/dialog.css` | `design/kit/dialog.html` | open and closed: [hidden] on .dialog__layer, set by kit.js (shown open in a stand frame); no hover, focus or press of its own (the close and the acts are the Button's) | Sign in (the page form and the dialog), Deposit (Add funds), My items (Cash out), Responsible play (a confirm), the catalogue (the filters); the sign in and Add funds layers wait hidden on every screen | connection |
 | Cookie consent | 3 | stage 12, before batch 3 (`D-317`) | `design/system/components/cookie-consent.css` | `design/kit/cookie-consent.html` | asked, the purposes, answered: set by kit.js; its controls keep their own | every screen, from the footer | none: its controls' own states |
 | File picker | 2 | stage 12, before batch 4 (`D-319`) | `design/system/components/file-picker.css` | `design/kit/file-picker.html` | empty, one file, several, focus-visible, refused | Support, the appeal | hover (the Button's), focus-visible, refused |
+| Wear bar | 1 | stage 12, after the batches (`D-322`) | `design/system/components/wear-bar.css` | `design/kit/wear-bar.html` | none, not interactive | none yet: Send to Steam (5.3) takes it after the review | none |
+| Copy card | 2 | stage 12, after the batches (`D-322`) | `design/system/components/copy-card.css` | `design/kit/copy-card.html` | hover, chosen, focus-visible | none yet: Send to Steam (5.3) takes it after the review | hover, chosen, focus-visible |
+| Copy picker | 3 | stage 12, after the batches (`D-322`) | `design/system/components/copy-picker.css` | `design/kit/copy-picker.html` | shut, open, narrowed, no copy on sale, sold | none yet: Send to Steam (5.3) takes it after the review | none: its controls' own states |
+| Settlement | 3 | stage 12, after the batches (`D-322`) | `design/system/components/settlement.css` | `design/kit/settlement.html` | onto the balance, taken from it, nothing to send | none yet: Send to Steam (5.3) takes it after the review | none: the Button's own |
 
 ## Stage 09 step 2: the patterns
 

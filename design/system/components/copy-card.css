@@ -1,0 +1,22 @@
+/* COPY CARD, level 2 (molecule). One copy of a skin on sale, chosen by pressing it: its price against Steam, the skin, its stickers, its float on the wear
+ * scale and its price. The whole card is the radio's label, so the press is the card and not a 20px box (backlog row 11).
+ * Page: design/kit/copy-card.html. Stands on the Copy picker's shelf (node 5.3).
+ * Holds: Radio (its input), Badge (good under the Steam price, status at or over it: a dearer copy is a fact, not a fault), Media slot (.media--skin), Wear bar, Icon (the coin).
+ * Reads: --bg-card, --bg-rarity-5 (the default tier, set by the page), --text-hi, --text-body, --text-money, --line-edge, --line-edge-lit, --line-lit,
+ *   --line-focus, --depth-skin-drop; geometry and type from the primitives.
+ * Drawn at stage 12 for Send to Steam (D-322) from the grey's .wf-off. */
+.copy-card { --item-tier: var(--bg-rarity-5); position: relative; display: grid; align-content: start; gap: var(--space-2); box-sizing: border-box; min-width: 0; padding: var(--space-3); border-radius: var(--radius-card); background: linear-gradient(to top, color-mix(in srgb, var(--item-tier) 14%, transparent), transparent 70%), var(--bg-card); box-shadow: var(--line-edge); color: var(--text-body); font-size: var(--size-chip); line-height: 1.2; cursor: pointer; transition: box-shadow var(--dur-fast) var(--ease-standard); }
+.copy-card__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.copy-card__top > .radio { gap: 0; }
+.copy-card__art { display: block; height: calc(1.5 * var(--size-tap)); }
+.copy-card__art > .media { width: 100%; height: 100%; }
+.copy-card__art > .media > img { filter: var(--depth-skin-drop); }
+.copy-card__f { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); font-variant-numeric: tabular-nums; }
+.copy-card__f > b { color: var(--text-hi); font-weight: 700; }
+.copy-card > .wear { margin: var(--space-1) 0; }
+.copy-card__p { display: flex; align-items: center; gap: var(--space-1-5); color: var(--text-money); font-size: var(--size-m); font-weight: 900; font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .copy-card:hover { box-shadow: var(--line-edge-lit); } }
+.copy-card:has(input:checked) { box-shadow: inset 0 0 0 var(--size-edge) var(--line-lit); }
+.copy-card:has(input:focus-visible) { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
+.copy-card input:focus-visible { outline: none; } /* the ring is the card's */
+.copy-card[hidden] { display: none; }

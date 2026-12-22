@@ -94,7 +94,8 @@ const ACTS = [
   ['Cookie settings', 'signin.html', p => p.locator('.footer__link--button').evaluate(b => { const d = b.closest('details'); if (d) d.open = true; b.click(); }), '.consent--choose input'],
   ['an empty message is refused', 'support.html?account', p => click(p, '[data-send]'), '.note--refuse'],
   ['the contents of a document open', 'legal.html', p => click(p, '.doc-toc:not([open]) > summary'), '.doc-toc[open] .doc-toc__a', 'narrow'],
-  ['an empty check is refused', 'fair.html', p => click(p, 'form [type=submit]'), 'form .note--refuse']
+  ['an empty check is refused', 'fair.html', p => click(p, 'form [type=submit]'), 'form .note--refuse'],
+  ['the shelf of copies opens', 'kit/batch-5.html', p => click(p, '.picker__copy .button:visible'), '.picker__shelf:not([hidden]) .copy-card']
 ];
 async function use() {
   let bad = 0;

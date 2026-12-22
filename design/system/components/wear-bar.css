@@ -1,0 +1,11 @@
+/* WEAR BAR, level 1 (atom). A copy's float as a mark on the game's wear scale, so 0.2544 is read at a glance.
+ * Page: design/kit/wear-bar.html. Stands in the Copy card and the Copy picker (node 5.3).
+ * Reads: --bg-tile, --line-control, --text-hi, --bg-page; geometry from the primitives.
+ * Drawn at stage 12 for Send to Steam (D-322), backlog row 12, from the grey's .wf-wear. The five lengths are the game's own wear bands: Factory New to
+ *   0.07, Minimal Wear to 0.15, Field-Tested to 0.38, Well-Worn to 0.45, Battle-Scarred to 1. Data: --wear, the float in percent. Not interactive;
+ *   the float is always printed beside it, so the bar is hidden from a screen reader. */
+.wear { --wear: 0%; position: relative; display: block; min-width: 0; height: var(--space-1); }
+.wear::before { content: ''; position: absolute; inset: 0; border-radius: var(--radius-pill); background: var(--line-control); opacity: .45;
+  --cut: var(--space-hair); -webkit-mask: linear-gradient(90deg, #000 calc(7% - var(--cut)), transparent 0 7%, #000 0 calc(15% - var(--cut)), transparent 0 15%, #000 0 calc(38% - var(--cut)), transparent 0 38%, #000 0 calc(45% - var(--cut)), transparent 0 45%, #000 0);
+  mask: linear-gradient(90deg, #000 calc(7% - var(--cut)), transparent 0 7%, #000 0 calc(15% - var(--cut)), transparent 0 15%, #000 0 calc(38% - var(--cut)), transparent 0 38%, #000 0 calc(45% - var(--cut)), transparent 0 45%, #000 0); }
+.wear::after { content: ''; position: absolute; top: 50%; left: clamp(var(--space-hair), var(--wear), 100% - var(--space-hair)); width: var(--space-1); height: var(--space-3); translate: -50% -50%; border-radius: var(--radius-xs); background: var(--text-hi); box-shadow: 0 0 0 var(--size-edge) var(--bg-page); }

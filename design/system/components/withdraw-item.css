@@ -32,3 +32,6 @@
 
 /* from 600px the picture is larger and the card roomier */
 @container page (width >= 35.5rem) { .withdraw-item { --art: calc(var(--size-drop-v4) + var(--space-7)); gap: var(--space-5); padding: var(--space-4) var(--space-5); } .withdraw-item::after { left: calc(var(--space-5) + var(--art) / 2); } }
+/* flat: inside a plate that already carries the tier, the Copy picker (D-322): no face of its own, the picture a step smaller */
+.withdraw-item.withdraw-item--flat { --art: calc(2 * var(--size-tap)); gap: var(--space-4); padding: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.withdraw-item--flat::after { display: none; }

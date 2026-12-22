@@ -33,6 +33,7 @@
 @import "components/hero.css";
 @import "components/badge.css";
 @import "components/status-steps.css";
+@import "components/wear-bar.css";
 @import "components/logo.css";
 @import "components/avatar.css";
 @import "components/media-slot.css";
@@ -49,6 +50,7 @@
 @import "components/mode-card.css";
 @import "components/outcome-card.css";
 @import "components/withdraw-item.css";
+@import "components/copy-card.css";
 @import "components/amount-field.css";
 @import "components/copyable-value.css";
 @import "components/file-picker.css";
@@ -82,9 +84,11 @@
 @import "components/case-how.css";
 @import "components/proof-fields.css";
 @import "components/deposit-dock.css";
+@import "components/settlement.css";
 @import "components/limits-panel.css";
 @import "components/verify-form.css";
 @import "components/status-notice.css";
+@import "components/copy-picker.css";
 @import "components/proof-block.css";
 @import "components/case-head.css";
 @import "components/signin-block.css";
@@ -106,6 +110,7 @@
 @import "screens/fair.css";
 @import "screens/deposit.css";
 @import "screens/account.css";
+@import "screens/withdraw.css";
 @import "screens/catalogue.css";
 @import "screens/responsible.css";
 @import "screens/profile.css";
