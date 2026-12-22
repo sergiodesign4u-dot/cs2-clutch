@@ -22,15 +22,15 @@ The whole product, not only what is left. The column "Node" is the one readable 
 | Account and inventory | 5.1 (5.2) | `ia/docs/pages/account.md` | `account.html` | 3 | MVP | 4 | in colour |
 | Withdrawal | 5.3 (5.4, 5.5, 5.6, 5.7, 5.8) | `ia/docs/pages/withdrawal.md` | `withdraw.html` | 3 | MVP | 8 | in colour |
 | History | 5.9 | `ia/docs/pages/history.md` | `history.html` | 5 | MVP | 16 | rolled out here, batch 2 |
-| Profile | 5.10 | `ia/docs/pages/profile.md` | `profile.html` | 5 | MVP | 3 | rolled out here, batch 1 |
-| Settings | 5.11 | `ia/docs/pages/settings.md` | `settings.html` | 5 | MVP | 4 | rolled out here, batch 1 |
+| Profile | 5.10 | `ia/docs/pages/profile.md` | `profile.html` | 5 | MVP | 3 | in colour since batch 1, `D-314` |
+| Settings | 5.11 | `ia/docs/pages/settings.md` | `settings.html` | 5 | MVP | 4 | in colour since batch 1, `D-314` |
 | Responsible play | 6.1 (6.2, 6.3) | `ia/docs/pages/responsible.md` | `responsible.html` | 2a | MVP | 5 | in colour |
 | Public result | 7.1 (7.2) | `ia/docs/pages/public-result.md` | `result.html` | 4 | MVP | 6 | rolled out here, batch 2 |
-| Public profile | 7.3 | `ia/docs/pages/public-profile.md` | `player.html` | 5 | MVP | 5 | rolled out here, batch 1 |
+| Public profile | 7.3 | `ia/docs/pages/public-profile.md` | `player.html` | 5 | MVP | 5 | in colour since batch 1, `D-314` |
 
-- **Screens left:** 10 of 19.
-- **Pages left, states included:** 70 of 133.
-- **Of them MVP:** 70, all of them, so there is one round.
+- **Screens left:** 7 of 19 (10 before batch 1).
+- **Pages left, states included:** 58 of 133 (70 before batch 1).
+- **Of them MVP:** all of them, so there is one round.
 - **Five grey pages of the Case screen** (the open on one, two and five cases, the outcome of two and of five) are one address in colour that plays when Open is pressed. Played and tied to their addresses at this step.
 
 **Outside the rollout:** 16 `LATER` nodes no wireframe was drawn for: `2.7`, `2.8`, `2.9` (identity) and `8.1` to `8.13`. Stage 13 takes the feature of its exam from this list.
@@ -73,6 +73,7 @@ The only source of figures for a builder. Taken from `wireframes/_nav.js` and ch
 | Ironbound | RTP 94.2 %, expected value 11.68 coins |
 | Held, six items | AWP Asiimov 66.05, M4A1-S Hyper Beast 29.90, AK-47 Redline 21.40, Desert Eagle Blaze 12.05, USP-S Cortex 7.35, Glock-18 Water Elemental 4.20 |
 | The round shared on 7.1 | AK-47 Redline, Field-Tested, StatTrak, Covert, from Ironbound, 18 Aug 2026 14:44, won at 47.30, now 46.85 |
+| Rarity, `--item-tier: var(--bg-rarity-N)` | Covert 2, Classified 3, Restricted 4, Mil-Spec 5, Consumer Grade 7 |
 | Rolls, seeds, hashes, tickets | `WF_ROLLS` and `ROUNDS` in `wireframes/_nav.js`, copied, never retyped |
 
 A figure that belongs to one state (a ticket number, a version of a document) comes from that state's grey page. If a grey page disagrees with this table, the table wins and the builder reports it.
@@ -88,7 +89,7 @@ You dress finished grey screens in a finished system. You decide nothing and dra
 - Your grey pages, `wireframes/<page>.html`: the blocks, their order, every state. Also the functions of `wireframes/_nav.js` your page calls: many blocks are rendered there and are not in the html.
 - Your rows in `wireframes/docs/screens.md`, and `wireframes/docs/conventions.md`, sections 1.6, 2 and 4.
 - `voice/docs/microcopy.md`: section 1, Global, and the section of your node. **Take the column "Now". Where it says "kept", take the column "String".**
-- Your node, `ia/docs/pages/<node>.md`: title, description, H1, the text of block C.
+- Your node, `ia/docs/pages/<node>.md`: title, description, H1, the text of block C. A page that is not indexed has no block C.
 - Your screen's row in `design/kit/docs/responsive.md`, part B, and in `design/kit/docs/motion.md`, "Screens to moments".
 - `design/kit/docs/architecture.md`, "Rules of use", and `design/system/CLAUDE.md`.
 - `design/kit/inventory.md`, "The rename map": which class stands for which grey `wf-*`.
@@ -103,18 +104,22 @@ You dress finished grey screens in a finished system. You decide nothing and dra
 
 - `<style>`, `@media`, `@container`, `transition`, `animation`, `@keyframes`.
 - A hex colour, a `px` value, a font name.
-- A class the system does not have.
+- A class the system does not have. A class the component's page shows in its markup is allowed even if no rule reads it.
 - The attribute `style`, with one exception: a custom property that the component's page names as its data, such as `--item-tier` or `--case-art`, set to a token or an asset.
 - A new script, inline or in a file. Behaviour the system lacks is an order.
 
 **How you build**
 
+- A sample page the founder has accepted (named in the batch's values) wins over the grey page on how blocks are placed. It never wins on words or figures.
 - Structure and order from the grey page, look from the system's classes, words from `microcopy.md`, headings and SEO text from the node.
 - A pattern is connected, never rebuilt from its parts.
 - Width and motion are not yours to decide: the component carries them. A component with no motion is not an invitation to add some.
+- A link keeps the person's state: from a signed-in page it goes to the signed-in address of a screen (`index.html?account`, `catalogue-account.html`, `case.html?account`, `responsible.html?account`). Sign out goes where the shell's own goes.
+- A link to an anchor uses the anchor of the page in colour; if the grey's name is not there, take the section with the same heading and report it (`fair.html#h2-how` is `fair.html#h2-fixed`).
+- A link to another winner's page, `player.html?u=`, stays on the grey.
 - A link goes to `design/<page>.html` if that page is in colour or in your batch. Otherwise it goes to `../wireframes/<page>.html`, the same file name, and the parent turns it when the page lands.
 - A state's page keeps the grey file's name, exactly.
-- One filled act in view at most, and every refusal has its reason beside it.
+- One filled act in view at most, except the pairs R1 names; keep a component's own act as its page draws it, and every refusal has its reason beside it.
 - Every state, not only the first.
 - No em dash. If a source has one, copy the text as it is and report it.
 
@@ -147,6 +152,8 @@ You dress finished grey screens in a finished system. You decide nothing and dra
 | Public profile | 7.3, `ia/docs/pages/public-profile.md` | `player.html`, `player-empty.html`, `player-gone.html` | a guest |
 | Public profile | 7.3 | `player-owner.html`, `player-hidden.html` | signed in |
 
+**What was drawn for these screens** (`D-313`): the settings groups, the daily case, the messages, the public head, the owner's line, each live with its markup on `design/kit/batch-1.html`; their css and the notes at its head in `design/system/screens/profile.css`, `settings.css`, `player.css`; the hooks at the head of `design/system/js/profile.js` and `settings.js`, which the parent has already linked. That page is a sample of forms: where its words or figures differ from the grey page and `microcopy.md`, those two win.
+
 One builder takes Profile and Settings, a second takes Public profile. One batch, two readers of the contract: what both misread is the contract's fault.
 
 ### Where this contract departs from the course's text, and why
@@ -173,6 +180,9 @@ What the system gained during the rollout, and why the inventory of stage 07 did
 | 5 | Messages, player head, owner's line | Profile, Public profile | one screen | seen, and left undrawn as one-offs of grey screens |
 | 6 | The glyph `mail` | Profile, Settings | icon | the grey draws no icon on these heads |
 | 7 | The tabs open on the current one | Profile, Settings | behaviour, `kit.js` | My items, the first tab, was the only account page in colour |
+| 8 | Avatar, unreadable | `profile-steam-down.html`, stopped by the builder | variant of an atom | the grey drew an empty slot, and the count read it as the picture |
+| 9 | The Account head keeps its money on one line from an 830px column | `player-owner.html` at 1440 | rule of an organism | the plain form had been measured alone, not on a screen |
+| 10 | A language that is not live leaves English chosen | Settings | behaviour, `settings.js` | the rail's list has the same answer and nobody wrote it down |
 
 ## Questions of the builders
 
@@ -180,6 +190,18 @@ Stage 13 takes this section as the first half of its onboarding gaps.
 
 | # | Question or guess | Page | Batch | Which document should have answered | Answer |
 |---|---|---|---|---|---|
+| 1 | The sample and the grey place the blocks differently: which wins? | Settings, Profile | 1 | the contract | the accepted sample, on placing only; Profile's order on a phone went back to the grey's |
+| 2 | Two filled acts: Add funds in the head and the page's own | Profile, Settings | 1 | R1 | named as exception (d) |
+| 3 | No block C in the node | Public profile | 1 | the contract | a page that is not indexed has none |
+| 4 | Which address keeps a person signed in? | all | 1 | the contract | written into the contract |
+| 5 | Which rung is which rarity? | Public profile | 1 | canonical data | a row in the table |
+| 6 | An anchor the coloured page does not have | Public profile | 1 | the contract | the same section under its own anchor |
+| 7 | A class in the documented markup with no rule | all account pages | 1 | the contract | allowed |
+| 8 | A visible H1 on the account pages: the grey has one, the head does not | Profile, Settings | 1 | `account-head.html` | hidden, as on My items |
+| 9 | Two cards across at 360 in the node and the width audit, one in the system | Public profile | 1 | `responsive.md`, node 7.3 | one, the founder's pick `D-232` |
+| 10 | Other winners' pages | Public profile | 1 | none | grey until step 6, beside the three cases |
+| 11 | The filled act on a page that is not there | `player-gone.html` | 1 | `empty-state.html`, R1 | none filled: a guest's Sign in is already filled |
+| 12 | The deposit layer does not follow a saved country (`D-143`) | Settings | 1 | none | open, for step 5 |
 
 ## Known before the start
 

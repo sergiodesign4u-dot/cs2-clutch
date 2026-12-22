@@ -697,11 +697,11 @@
    (the stand shows both themes side by side), stage 08 step 4 */
 :root, [data-theme="dark"] {
   /* Ink: words and glyphs */
-  --text-hi: var(--color-text-hi); /* the words on the theme's ground: figures, names, headings, the label of an act on a dark tile. Ink: 122 rules in 61 blocks (Account head, Outcome card, Item card). Parent: атрибут A5. Threshold 4.5:1 (ink). Dark 18.8:1 on the card, light 16.4:1 on the light tile. */
+  --text-hi: var(--color-text-hi); /* the words on the theme's ground: figures, names, headings, the label of an act on a dark tile. Ink: 123 rules in 62 blocks (Account head, Outcome card, Item card). Parent: атрибут A5. Threshold 4.5:1 (ink). Dark 18.8:1 on the card, light 16.4:1 on the light tile. */
   --text-on-plate: var(--color-text-hi); /* white on a coloured plate or a picture (the act's pink, a mode's gradient, the fair blue, a case's art). Value the same as --text-hi, role different:
      a theme moves the ground and leaves the plate. Ink: 97 rules in 38 blocks (Money strip, The page's head, Footer). Parent: атрибут A5. Not a
      theme pair: the plate under it keeps its colour in both themes, so its contrast is measured against each plate in its component's file, step 5. */
-  --text-body: var(--color-text-soft); /* the body and most secondary lines, Mist, the body colour since D-226. Ink: 87 rules in 50 blocks (Commit block, Data table, Published against observed).
+  --text-body: var(--color-text-soft); /* the body and most secondary lines, Mist, the body colour since D-226. Ink: 89 rules in 50 blocks (Commit block, Data table, Item card).
      Parent: наявний бренд. Threshold 4.5:1 (ink). Dark 12.0:1 on the card, light 9.2:1 on the light tile. */
   --text-body-on-plate: var(--color-text-soft); /* the body on a coloured plate. Value the same as --text-body, role different. Ink: 14 rules in 11 blocks (Breadcrumb, How this case works, Event banner). Parent: наявний
      бренд. Not a theme pair: the plate under it keeps its colour in both themes, so its contrast is measured against each plate in its component's file,
@@ -709,7 +709,7 @@
   --text-base: var(--color-text); /* the base ink a block sets on its root and its plain lines inherit, the baseline's grey (D-186). Ink: 22 rules in 20 blocks (Data table, Popover menu, Account menu). Parent: атрибут A5. Threshold 4.5:1 (ink). Dark 7.1:1 on the card, light 5.3:1 on the light tile. */
   --text-base-on-plate: var(--color-text); /* the base ink on a coloured plate. Value the same as --text-base, role different. Ink: 7 rules in 7 blocks (Breadcrumb, Case head, Case stage). Parent: атрибут A5.
      Not a theme pair: the plate under it keeps its colour in both themes, so its contrast is measured against each plate in its component's file, step 5. */
-  --text-meta: var(--color-text-muted); /* labels, meta, the quiet half of a pair, Lavender Grey. Ink: 33 rules in 21 blocks (Rail, Figure, Popover menu). Parent: атрибут A3. Threshold 4.5:1 (ink).
+  --text-meta: var(--color-text-muted); /* labels, meta, the quiet half of a pair, Lavender Grey. Ink: 32 rules in 21 blocks (Rail, Figure, Popover menu). Parent: атрибут A3. Threshold 4.5:1 (ink).
      Dark 7.1:1 on the card, light 5.6:1 on the light tile. */
   --text-lead: var(--color-text-lead); /* the lead line of prose and of a page head. Ink: 3 rules in 3 blocks (Prose, What opening a case here involves, About Clutch). Threshold 4.5:1
      (ink). Dark 15.2:1 on the card, light 12.0:1 on the light tile. */
@@ -753,7 +753,7 @@
   --bg-tile: var(--color-tile); /* the dark tile under every control. Fill: 18 rules in 14 blocks (Case tile, Popover menu, Range). Parent: смак. A ground: the ink roles are
      measured on it. */
   --bg-toggle: var(--color-burger); /* the square of the burger toggle. Fill: 2 rules in 2 blocks (Header, Rail). A ground: the ink roles are measured on it. */
-  --bg-veil: var(--color-veil); /* a plate over a picture that words sit on. Fill: 13 rules in 10 blocks (Account head, Account menu, Favourite toggle). A translucent ground
+  --bg-veil: var(--color-veil); /* a plate over a picture that words sit on. Fill: 14 rules in 11 blocks (Account head, Account menu, Avatar). A translucent ground
      under words: the ink on it is measured composited, step 5. */
   --bg-tile-veil: var(--color-tile-veil); /* a translucent tile over art (a chip, a segment, a step button). Fill: 8 rules in 8 blocks (Copyable value, Favourite toggle, Filter chip). A
      translucent ground under words: the ink on it is measured composited, step 5. */

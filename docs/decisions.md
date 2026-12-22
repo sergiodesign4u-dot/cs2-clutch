@@ -8978,3 +8978,21 @@ The atoms keep their places for their own reason: a component measures its neare
 **Rejected.** The public head in the account's pink: on the owner's view the two would read as one. A plate for every linked account: only Steam has one, since skins go there alone.
 
 **Next.** The founder's look at the page, then batch 1 or the blocks of batches 2 to 4.
+
+## D-314. Stage 12, batch 1: Profile, Settings, Public profile in colour, and the contract corrected (2026-12-22)
+
+**By.** The founder's "yes, go as recommended" (translated): the look on `design/kit/batch-1.html` accepted, batch 1 before the blocks of batches 2 to 4. The result waits for the founder's gate.
+
+**Built.** 12 pages by three builder runs: 11 at the first launch, `profile-steam-down.html` stopped on a missing form and built by a new builder once the system had it. Coverage: 75 of 133 pages, 12 of 19 screens.
+
+**Added to the system.** The Avatar's unreadable form. The Account head keeps its money on one line at 1440. The Item card's labels a step brighter: 2.96 on a Consumer Grade card, now over 4.5. A language that is not live leaves English chosen.
+
+**The contract corrected.** Eight lines in `rollout.md`, each from a builder's question: the accepted sample wins on placing and never on words, links keep the person signed in, anchors of the page in colour, rarities in the canonical data, and four more. Twelve questions are kept there for stage 13.
+
+**R1, exception (d) widened.** Add funds in the Account head beside the page's own act on Profile and Settings, the pair the founder saw and accepted.
+
+**Links.** Every coloured page leads to these screens in colour. Other winners' pages (`player.html?u=`) stay grey: the coloured page draws `nightjar_cs` alone. Decided at step 6, with the three cases.
+
+**Left named.** In the light stress theme "Sending to Steam" on a card reads 1.39; the product ships dark. A saved country does not reach the deposit layer (`D-143`), step 5.
+
+**Next.** The founder's gate, then the blocks of batch 2 and batch 2: History and Public result, 22 pages.

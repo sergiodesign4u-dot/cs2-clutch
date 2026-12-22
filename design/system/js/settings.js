@@ -20,6 +20,12 @@
     snd.addEventListener('change', function () { if (isOn() !== snd.checked) rail.click(); });
     new MutationObserver(function () { if (isOn() !== snd.checked) { snd.checked = isOn(); snd.dispatchEvent(new Event('change')); } }).observe(rail, { attributes: true, attributeFilter: ['aria-pressed'] });
   }
+  /* Language: nine are offered and one is live (D-42), so a press on another leaves English chosen and the line beside it answers why */
+  var lang = root.querySelector('[data-lang]');
+  if (lang) root.addEventListener('click', function (e) {
+    var o = e.target.closest('.popover__opt'); if (!o || !lang.contains(o) || o.getAttribute('aria-selected') === 'true') return;
+    e.stopPropagation(); var n = lang.closest('.field').querySelector('.note'); n.classList.add('note--hi'); if (window.KitAppear) KitAppear(n, '');
+  });
   var country = root.querySelector('[data-save-country]');
   if (country) country.addEventListener('click', function () { stamp(country); });
 

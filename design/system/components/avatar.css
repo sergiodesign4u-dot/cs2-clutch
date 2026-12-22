@@ -24,3 +24,6 @@
 .avatar--xl { width: var(--avatar-xl); height: var(--avatar-xl); box-shadow: var(--depth-avatar); }
 /* a bot has no picture: the avatar's disc, empty; was .feed-tile__av--bot */
 .avatar--bot { background: var(--avatar-bg-bot); box-shadow: var(--line-ring-soft); }
+/* a picture that cannot be read (Steam is down, 5.10): the disc with the person's glyph. Not the bot's empty disc, which says nobody is there (D-314) */
+.avatar--none { display: grid; place-items: center; background: var(--bg-veil); color: var(--text-hi); }
+.avatar--none > .icon { width: 56%; height: 56%; } /* a share of the disc, so it follows every size and the account head's own 88 */

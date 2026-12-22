@@ -1,5 +1,5 @@
 /* FIGURE GROUP, level 2 (molecule). Two or three figures that are read together and never summed, each over its caption, a hairline between them.
- * Page: design/kit/figure-group.html. Stands on no coloured screen yet: Profile's daily case brings it with batch 1 of stage 12.
+ * Page: design/kit/figure-group.html. Stands on Profile, the daily case (batch 1 of stage 12, D-314).
  * Closes backlog row 15 (stage 12, D-313): side by side with no rule between them "1 h 40 m" and "6 h 15 m" read as one figure.
  * Holds: Figure (.fig, any tone and size). Its own part is the hairline and the room around it.
  * Reads: --line-soft; geometry from the primitives. */

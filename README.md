@@ -6,7 +6,7 @@ A platform for opening CS2 skin cases, designed stage by stage against its close
 
 ## Where we are
 
-**Stage 12, Rollout, is under way:** the rest of the product in colour, ten screens and 70 grey pages in four batches. The estimate and the contract for the builders are ready, see [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout).
+**Stage 12, Rollout, is under way:** the rest of the product in colour, ten screens and 70 grey pages in four batches. Batch 1 (Profile, Settings, Public profile) is built and waits for the review; batch 2 is next, see [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout).
 
 **Next:** the forms and blocks these screens need and the system does not have yet, built first and shown on one page. Then batch 1: Profile, Settings, Public profile.
 
@@ -35,7 +35,7 @@ This table and `_nav.js` are the only places where status is kept.
 | 12 | Rollout | In progress | the rest of the product in colour | [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout) |
 | 13 | Handoff | Not started | | |
 
-The rest of the product (all but eight sample screens and Send to Steam) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 313 records so far.
+The rest of the product (7 screens of 19, 58 pages) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 314 records so far.
 
 ## How the work runs
 

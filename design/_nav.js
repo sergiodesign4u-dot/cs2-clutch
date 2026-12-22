@@ -130,6 +130,33 @@ window.DESIGN_NAV = {
         { node: '5.6', label: 'Account restricted, appeal', file: 'withdraw-restricted.html',         grey: 'withdraw-restricted.html' },
         { node: '5.7', label: 'Restriction upheld',         file: 'withdraw-restriction-upheld.html', grey: 'withdraw-restriction-upheld.html' },
         { node: '5.8', label: 'Trade offer expired',        file: 'withdraw-offer-expired.html',      grey: 'withdraw-offer-expired.html' }
+      ] },
+    { node: '5.10', name: 'Profile', page: 'design/profile.html',
+      about: 'What waits for the person: the daily case with what is open now, the messages, the way to the public page. In colour since D-314, batch 1 of the rollout, built by a builder from the system alone; played by design/system/js/profile.js.',
+      labsOf: [],
+      states: [
+        { node: '5.10', label: 'Messages waiting',  file: 'profile.html',            grey: 'profile.html' },
+        { node: '5.10', label: 'No messages',       file: 'profile-quiet.html',      grey: 'profile-quiet.html' },
+        { node: '5.10', label: 'Steam unreadable',  file: 'profile-steam-down.html', grey: 'profile-steam-down.html' }
+      ] },
+    { node: '5.11', name: 'Settings', page: 'design/settings.html',
+      about: 'The account\'s own switches and the one field a withdrawal waits for, the Steam trade URL, checked when it is typed. In colour since D-314, batch 1 of the rollout; played by design/system/js/settings.js.',
+      labsOf: [],
+      states: [
+        { node: '5.11', label: 'Everything set',        file: 'settings.html',          grey: 'settings.html' },
+        { node: '5.11', label: 'No trade URL yet',      file: 'settings-no-trade.html', grey: 'settings-no-trade.html' },
+        { node: '5.11', label: 'Trade URL refused',     file: 'settings-refused.html',  grey: 'settings-refused.html' },
+        { node: '5.11', label: 'No Steam account',      file: 'settings-no-steam.html', grey: 'settings-no-steam.html' }
+      ] },
+    { node: '7.3', name: 'Public profile', page: 'design/player.html',
+      about: 'What a stranger sees of one account: the name, the public ID and every item won with its round. Its head is blue, so the owner never takes it for their own. In colour since D-314, batch 1 of the rollout. Other winners\' pages (?u=) stay grey until step 6.',
+      labsOf: [],
+      states: [
+        { node: '7.3', label: 'A stranger looks',         file: 'player.html',        grey: 'player.html' },
+        { node: '7.3', label: 'Nothing opened yet',       file: 'player-empty.html',  grey: 'player-empty.html' },
+        { node: '7.3', label: 'Not available',            file: 'player-gone.html',   grey: 'player-gone.html' },
+        { node: '7.3', label: 'The owner looks',          file: 'player-owner.html',  grey: 'player-owner.html' },
+        { node: '7.3', label: 'Hidden by the owner',      file: 'player-hidden.html', grey: 'player-hidden.html' }
       ] }
   ]
 };

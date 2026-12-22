@@ -1306,6 +1306,16 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 5.10-30 | main | Your name and picture are unavailable. Your items, rolls, messages and withdrawals are open. | text | page | profile-steam-down | C1 C9 | Your name and picture are unavailable. Your items, rounds, messages and withdrawals still work. (Glossary C9: rounds, not rolls, and 'open' not used for availability; principle 5, a stop says what still works) |
 | 5.10-31 | main | While Steam cannot be read, it shows no name and no picture either. Your wins still list in full. | note | page | profile-steam-down | C10 | While Steam cannot be read, it shows no name and no picture either. Every item you have won is still listed. (Glossary C10: 'wins' never names items; aligned with 5.10-13) |
 | 5.10-32 | main | {n} unread | accessible name | _nav.js, assembled | profile-steam-down, profile |  | kept |
+| 5.10-33 | main | 0 available | text | page script | all 3 of `5.10` |  | kept; drawn by the grey, missed by the inventory, added by `D-314` |
+| 5.10-34 | main | Your withdrawal is still with Steam | text | page script | profile, profile-steam-down |  | kept; drawn by the grey, missed by the inventory, added by `D-314` |
+| 5.10-35 | main | The MP9 Rose Iron you sent this morning has not been accepted yet. The page shows how long it has been. | text | page script | profile, profile-steam-down |  | kept; drawn by the grey, missed by the inventory, added by `D-314` |
+| 5.10-36 | main | Open the withdrawal | link | page script | profile, profile-steam-down |  | kept; drawn by the grey, missed by the inventory, added by `D-314` |
+| 5.10-37 | main | An open did not finish | text | page script | profile, profile-steam-down |  | kept; drawn by the grey, missed by the inventory, added by `D-314` |
+| 5.10-38 | main | Round a3f91c stopped part way. The Glock-18 is in your items and the round is checkable, so the result stands whatever the animation did. | text | page script | profile, profile-steam-down |  | kept; drawn by the grey, missed by the inventory, added by `D-314` |
+| 5.10-39 | main | Check the round | link | page script | profile, profile-steam-down |  | kept; drawn by the grey, missed by the inventory, added by `D-314` |
+| 5.10-40 | main | A payment was declined | text | page script | profile, profile-steam-down |  | kept; drawn by the grey, missed by the inventory, added by `D-314` |
+| 5.10-41 | main | Your bank refused a $20.00 deposit at 08:40. Nothing left your account and nothing was charged. | text | page script | profile, profile-steam-down |  | kept; drawn by the grey, missed by the inventory, added by `D-314` |
+| 5.10-42 | main | Try again | link | page script | profile, profile-steam-down |  | kept; drawn by the grey, missed by the inventory, added by `D-314` |
 
 ### `5.11` Settings
 

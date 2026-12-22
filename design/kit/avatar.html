@@ -54,7 +54,7 @@
   <p>Two axes. Diameters below are read from the rendered circles, not from the stylesheet.</p>
   <ul class="kt-list">
     <li><b>Size = the container's density.</b> S 16 in the live-drops ticker, M 32 on the header's account trigger (the default), L 52 over a best drop card, XL 64 at the head of the account page and of the account menu. By D-260 the old L (64) is renamed XL (row 16) and the best drop card's own 52 becomes the new L (row 15); the account menu's head, which sized the avatar itself, takes XL (row 17).</li>
-    <li><b>Data = who is shown.</b> A player has a picture; a bot has none, and its disc stays empty on purpose, so a bot is not dressed up as a person.</li>
+    <li><b>Data = who is shown.</b> A player has a picture; a bot has none, and its disc stays empty on purpose, so a bot is not dressed up as a person. A person whose picture cannot be read, Steam being down, has the glyph of a person (<code>.avatar--none</code>, D-314): someone is there, the picture is not.</li>
   </ul>
   <div class="kt-scene"><div class="kt-tbl"><table class="cp-matrix" style="min-width:760px">
     <thead><tr><th>Data</th><th>S 16</th><th>M 32</th><th>L 52</th><th>XL 64</th></tr></thead>
@@ -69,6 +69,11 @@
         <td><div class="cell"><span class="avatar avatar--bot" aria-hidden="true" data-dim></span><span class="cp-dim"></span></div></td>
         <td><div class="cell"><span class="avatar avatar--l avatar--bot" aria-hidden="true" data-dim></span><span class="cp-dim"></span></div></td>
         <td><div class="cell"><span class="avatar avatar--xl avatar--bot" aria-hidden="true" data-dim></span><span class="cp-dim"></span></div></td></tr>
+      <tr><td><b>Unreadable</b></td>
+        <td><div class="cell"><span class="avatar avatar--s avatar--none" aria-hidden="true" data-dim><span class="icon icon--user"></span></span><span class="cp-dim"></span></div></td>
+        <td><div class="cell"><span class="avatar avatar--none" aria-hidden="true" data-dim><span class="icon icon--user"></span></span><span class="cp-dim"></span></div></td>
+        <td><div class="cell"><span class="avatar avatar--l avatar--none" aria-hidden="true" data-dim><span class="icon icon--user"></span></span><span class="cp-dim"></span></div></td>
+        <td><div class="cell"><span class="avatar avatar--xl avatar--none" aria-hidden="true" data-dim><span class="icon icon--user"></span></span><span class="cp-dim"></span></div></td></tr>
       <tr><td><b>Where it stands</b></td>
         <td class="kt-note">the ticker's winner</td>
         <td class="kt-note">the header's account trigger</td>

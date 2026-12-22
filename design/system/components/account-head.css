@@ -75,7 +75,10 @@
 .account-head__steam:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
 
 @container page (width >= 35.5rem) { .account-head__who > .avatar { width: var(--account-head-avatar); height: var(--account-head-avatar); } }
-@container page (width >= 51.875rem) { .account-head { --account-head-pad: var(--space-5); } }
+@container page (width >= 51.875rem) {
+  .account-head { --account-head-pad: var(--space-5); }
+  .account-head__who { flex: 1 1 0; } /* it takes what the money leaves, so the money stays on its line: asked at its own width, the name and both chips in one row, it pushed the money under itself at 1440 (D-314). The stage is a grid and does not read it */
+}
 @container page (width >= 70rem) {
   .account-head__row { padding-right: calc(var(--account-head-art) + var(--space-4)); }
   .account-head__row::after { content: ''; position: absolute; z-index: -1; right: var(--space-3); bottom: 0; width: var(--account-head-art); height: calc(100% + var(--account-head-rise)); background: var(--art-footer-agents) center bottom / contain no-repeat; pointer-events: none; }

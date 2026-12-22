@@ -3,9 +3,12 @@
  * Not components: each stands on one IA node (D-259). Holds: Section head, Figure, Figure group, Button, Acts row, Tabs, Badge, Text link, Note
  * line, Empty state. Colours only through roles; geometry and type from the primitives. No motion: facts to read (motion.md, 5.10). */
 .profile { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-6); min-width: 0; }
-.profile__col { display: grid; gap: var(--space-6); min-width: 0; }
-@container page (width >= 60rem) { .profile { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } } /* the grey's two columns: the daily case and the public page, the messages beside them */
-.profile__col > section, .profile > section { min-width: 0; }
+.profile > * { min-width: 0; }
+@container page (width >= 60rem) { /* the grey's two columns. The page is written in the order it is read on a phone, daily, messages, public (D-87); on a wide one the messages take the second column whole and the last block goes under the first */
+  .profile { grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr); }
+  .profile > :nth-child(2) { grid-area: 1 / 2 / span 2; }
+}
+.profile__rec { display: grid; gap: var(--space-6); } /* the last block where it holds two: Steam unreadable, then the public profile */
 
 /* THE DAILY CASE: how many can be opened now in a ring, the case itself at the panel's end, what the next tier takes and when the day turns */
 .daily-now {
