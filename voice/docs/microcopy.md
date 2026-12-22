@@ -341,6 +341,7 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 0.4-55 | layer: cookie | We could not save your last answer because this browser does not let the site store it, so we are asking again. Only the strictly necessary set runs meanwhile. | text | `_nav.js mountCookie` | cookie-nostore |  | kept |
 | 0.4-56 | layer: cookie | Analytics on, marketing off | text | _nav.js, assembled | cookie-partial |  | kept |
 | 0.4-57 | layer: cookie | A few things are stored on your device to keep this site working. Beyond those we store nothing until you say so, and you can change your answer at any time from the foot of any page. | text | `_nav.js mountCookie` | cookie |  | kept |
+| 0.4-58 | layer: cookie | This browser does not let the site store your choice, so we will ask again. Only the strictly necessary set runs meanwhile. | announced | `design/system/js/kit.js` | cookie-nostore |  | new, `D-318`: the grey told a browser that stores nothing that its choice was saved |
 
 ### `0.9` Legal and policy
 

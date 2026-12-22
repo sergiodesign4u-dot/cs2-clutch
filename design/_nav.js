@@ -189,6 +189,41 @@ window.DESIGN_NAV = {
         { node: '7.1', label: 'No proof was kept', file: 'result-noproof.html', grey: 'result-noproof.html' },
         { node: '7.1', label: 'The owner looks', file: 'result-owner.html', grey: 'result-owner.html' },
         { node: '7.1', label: 'Not available', file: 'result-gone.html', grey: 'result-gone.html' }
+      ] },
+    { node: '0.3', name: 'System pages', page: 'design/system.html',
+      about: 'What a wrong address, a failure of ours and a maintenance window say: what happened, who it waits on, two ways out. In colour since D-318, batch 3 of the rollout, built by a builder from the system alone.',
+      labsOf: [],
+      states: [
+        { node: '0.3', label: 'A wrong address', file: 'system.html', grey: 'system.html' },
+        { node: '0.3', label: 'A link of ours was wrong', file: 'system-404-internal.html', grey: 'system-404-internal.html' },
+        { node: '0.3', label: 'A retired case', file: 'system-404-retired.html', grey: 'system-404-retired.html' },
+        { node: '0.3', label: 'Our failure', file: 'system-500.html', grey: 'system-500.html' },
+        { node: '0.3', label: 'Our failure, no menu or header', file: 'system-500-noshell.html', grey: 'system-500-noshell.html' },
+        { node: '0.3', label: 'Planned maintenance', file: 'system-503-planned.html', grey: 'system-503-planned.html' },
+        { node: '0.3', label: 'Overloaded', file: 'system-503-unplanned.html', grey: 'system-503-unplanned.html' }
+      ] },
+    { node: '0.4', name: 'Cookie consent', page: 'design/cookie.html',
+      about: 'The question about cookies over Home, and the purposes Cookie settings opens from every footer. In colour since D-318, batch 3 of the rollout: Home with one word on the body, the rest drawn by design/system/js/kit.js.',
+      labsOf: [],
+      states: [
+        { node: '0.4', label: 'No answer yet', file: 'cookie.html', grey: 'cookie.html' },
+        { node: '0.4', label: 'The purposes, nothing chosen', file: 'cookie-manage.html', grey: 'cookie-manage.html' },
+        { node: '0.4', label: 'Everything accepted', file: 'cookie-accepted.html', grey: 'cookie-accepted.html' },
+        { node: '0.4', label: 'Everything rejected', file: 'cookie-rejected.html', grey: 'cookie-rejected.html' },
+        { node: '0.4', label: 'One on, one off', file: 'cookie-partial.html', grey: 'cookie-partial.html' },
+        { node: '0.4', label: 'The answer just changed', file: 'cookie-changed.html', grey: 'cookie-changed.html' },
+        { node: '0.4', label: 'The answer ran out', file: 'cookie-expired.html', grey: 'cookie-expired.html' },
+        { node: '0.4', label: 'The answer could not be saved', file: 'cookie-nostore.html', grey: 'cookie-nostore.html' }
+      ] },
+    { node: '2.1', name: 'Geo gate', page: 'design/gate.html',
+      about: 'The check of the country, over the case it interrupts, before Sign in. In colour since D-318, batch 3 of the rollout; the case screen fires it, and an open country passes straight on to sign in.',
+      labsOf: [],
+      states: [
+        { node: '2.1', label: 'The check runs', file: 'gate.html', grey: 'gate.html' },
+        { node: '2.1', label: 'Open with one cap', file: 'gate-staged.html', grey: 'gate-staged.html' },
+        { node: '2.1', label: 'Blocked, with its ground', file: 'gate-blocked.html', grey: 'gate-blocked.html' },
+        { node: '2.1', label: 'Not launched yet', file: 'gate-notlaunched.html', grey: 'gate-notlaunched.html' },
+        { node: '2.1', label: 'The check failed', file: 'gate-unavailable.html', grey: 'gate-unavailable.html' }
       ] }
   ]
 };

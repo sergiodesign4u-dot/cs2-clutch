@@ -138,7 +138,7 @@
 
   /* a layer drawn open on arrival (deposit-dialog, signin-dialog) is open as a press opens it: the page under it held, the keyboard on its close */
   var pinned = d.querySelector('.dialog__layer:not([hidden])');
-  if (pinned) { d.documentElement.classList.add('has-layer'); var pf = pinned.querySelector('.dialog__close, button, a[href], input'); if (pf) pf.focus({ preventScroll: true }); }
+  if (pinned) { d.documentElement.classList.add('has-layer'); var pf = pinned.querySelector('.dialog__close, button, a[href], input') || pinned.querySelector('[tabindex="-1"]'); if (pf) pf.focus({ preventScroll: true }); }
   /* the keyboard stays in an open layer, the modal contract of 0.1 section 6 as wireframes/_nav.js holds it (D-251): Tab walks the layer's
      own controls round and round, links and buttons too, which Safari's default Tab passes over; a script that holds its own layer first wins */
   d.addEventListener('keydown', function (e) {
@@ -201,9 +201,10 @@
     var w = b.getAttribute('data-ck');
     if (w === 'manage') { ckOpen(null); return; }
     var on = function (k) { return w === 'all' || (w === 'save' && ckBox.querySelector('[data-ck-p="' + k + '"]').checked); };
-    ck = { a: on('a'), m: on('m'), at: 'just now' };
-    try { sessionStorage.setItem('cs2-cookie', JSON.stringify(ck)); } catch (e) {}
-    ckBox.hidden = true; ckRoom(); ckLive.textContent = 'Your choice is saved. You can change it from Cookie settings at the foot of any page.';
+    var kept = d.body.getAttribute('data-cookie') !== 'nostore'; ck = { a: on('a'), m: on('m'), at: 'just now' };
+    try { if (kept) sessionStorage.setItem('cs2-cookie', JSON.stringify(ck)); } catch (e) { kept = false; }
+    if (!kept) ck = {}; /* a browser that stores nothing is never told its answer was saved (D-318, audit) */
+    ckBox.hidden = true; ckRoom(); ckLive.textContent = kept ? 'Your choice is saved. You can change it from Cookie settings at the foot of any page.' : 'This browser does not let the site store your choice, so we will ask again. Only the strictly necessary set runs meanwhile.';
     if (ckFrom && ckFrom.focus) ckFrom.focus({ preventScroll: true }); ckFrom = null;
   }
   window.KitConsent = { html: function (state) { return ckBody(CK[state], CK[state].ask); } }; /* the stand draws every state from here, cookie-consent.html */

@@ -6,11 +6,11 @@ A platform for opening CS2 skin cases, designed stage by stage against its close
 
 ## Where we are
 
-**Stage 12, Rollout, is under way:** the rest of the product in colour, ten screens and 70 grey pages in four batches. Batches 1 and 2 (Profile, Settings, Public profile, History, Public result) are done; the blocks for batch 3 (System pages, Cookie consent, Geo gate) are drawn and wait for the review, see [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout).
+**Stage 12, Rollout, is under way:** the rest of the product in colour, ten screens and 70 grey pages in four batches. Batches 1 and 2 (Profile, Settings, Public profile, History, Public result) are done; batch 3 (System pages, Cookie consent, Geo gate) is built and waits for the review, see [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout).
 
-**Next:** batch 3, 20 pages.
+**Next:** batch 4, Legal and Support, 16 pages; its missing blocks first.
 
-**Waiting on the founder:** a look at [Blocks for batch 3](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/batch-3.html).
+**Waiting on the founder:** a look at batch 3, [System pages](https://sergiodesign4u-dot.github.io/cs2-clutch/design/system.html), [Cookie consent](https://sergiodesign4u-dot.github.io/cs2-clutch/design/cookie.html) and [Geo gate](https://sergiodesign4u-dot.github.io/cs2-clutch/design/gate.html).
 
 **Not checked yet:** a real iPhone and Firefox.
 
@@ -35,7 +35,7 @@ This table and `_nav.js` are the only places where status is kept.
 | 12 | Rollout | In progress | the rest of the product in colour | [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout) |
 | 13 | Handoff | Not started | | |
 
-The rest of the product (5 screens of 19, 36 pages) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 317 records so far.
+The rest of the product (5 screens of 19, 36 pages) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 318 records so far.
 
 ## How the work runs
 

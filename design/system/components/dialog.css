@@ -91,6 +91,10 @@
 
 /* the geo gate's two parts (node 2.1, D-317). The wait: a mark that breathes as a running step's does, one line beside it, while the country is
    checked. The cap: what is limited here, on its own ground, between the heading and the acts */
+/* the check takes the keyboard on its body, for it holds no control; a place and not a control, so no ring. On a phone, where the layer is the
+   whole window, the line stands in its middle (D-318) */
+.dialog__body[tabindex="-1"]:focus { outline: none; }
+.dialog:has(> .dialog__body > .dialog__wait:only-child) { display: grid; align-content: center; }
 .dialog__wait { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--text-hi); font-size: var(--size-text); font-weight: 700; line-height: 1.4; }
 .dialog__wait::before { --dialog-breath: 2s; /* the length of a running step, status-steps.css */ content: ''; flex: none; width: var(--space-3); height: var(--space-3); margin: var(--space-1); border-radius: 50%; background: var(--bg-lit); box-shadow: 0 0 0 var(--space-1) var(--steps-halo-now); animation: steps-breathe var(--dialog-breath) ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .dialog__wait::before { animation: none; } }

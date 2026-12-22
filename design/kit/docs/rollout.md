@@ -8,13 +8,13 @@ The whole product, not only what is left. The column "Node" is the one readable 
 
 | Screen | Node (states with a node of their own) | Its spec | Grey page | Flow | Scope | Pages | State |
 |---|---|---|---|---|---|---|---|
-| System pages | 0.3 | `ia/docs/pages/system.md` | `system.html` | 6 | MVP | 7 | rolled out here, batch 3 |
-| Cookie consent | 0.4 | `ia/docs/pages/cookie.md` | `cookie.html` | 6 | MVP | 8 | rolled out here, batch 3 |
+| System pages | 0.3 | `ia/docs/pages/system.md` | `system.html` | 6 | MVP | 7 | in colour since batch 3, `D-318` |
+| Cookie consent | 0.4 | `ia/docs/pages/cookie.md` | `cookie.html` | 6 | MVP | 8 | in colour since batch 3, `D-318` |
 | Legal and policy | 0.9 | `ia/docs/pages/legal.md` | `legal.html` | 6 | MVP | 6 | rolled out here, batch 4 |
 | Support and contact | 0.10 | `ia/docs/pages/support.md` | `support.html` | 6 | MVP | 10 | rolled out here, batch 4 |
 | Home | 1.0 (1.1) | `ia/docs/pages/home.md` | `index.html` | 1 | MVP | 2 | in colour |
 | Provably fair | 1.2 (1.3, 1.4) | `ia/docs/pages/provably-fair.md` | `fair.html` | 4 | MVP | 6 | in colour |
-| Geo gate | 2.1 (2.2) | `ia/docs/pages/gate.md` | `gate.html` | 1 | MVP | 5 | rolled out here, batch 3 |
+| Geo gate | 2.1 (2.2) | `ia/docs/pages/gate.md` | `gate.html` | 1 | MVP | 5 | in colour since batch 3, `D-318` |
 | Sign in with Steam | 2.4 (2.5, 2.6) | `ia/docs/pages/signin.md` | `signin-dialog.html` | 1 | MVP | 7 | in colour |
 | Case catalogue | 3.1 (3.2) | `ia/docs/pages/catalogue.md` | `catalogue.html` | 1a | MVP | 7 | in colour |
 | Case screen | 3.3 (3.5, 3.6, 3.7) | `ia/docs/pages/case.md` | `case.html` | 1 | MVP | 13 | in colour |
@@ -29,7 +29,7 @@ The whole product, not only what is left. The column "Node" is the one readable 
 | Public profile | 7.3 | `ia/docs/pages/public-profile.md` | `player.html` | 5 | MVP | 5 | in colour since batch 1, `D-314` |
 
 - **Screens left:** 5 of 19 (10 before batch 1).
-- **Pages left, states included:** 36 of 133 (70 before batch 1).
+- **Pages left, states included:** 16 of 133 (70 before batch 1).
 - **Of them MVP:** all of them, so there is one round.
 - **Five grey pages of the Case screen** (the open on one, two and five cases, the outcome of two and of five) are one address in colour that plays when Open is pressed. Played and tied to their addresses at this step.
 
@@ -223,6 +223,7 @@ What the system gained during the rollout, and why the inventory of stage 07 did
 | 19 | The Dialog's wait and cap | backlog 27, Geo gate | two parts of the Dialog | the gate was counted as a Dialog and its two states of its own were not listed |
 | 20 | A figure that cannot be read, in the Header and in the Footer | the failure pages | a form of each | the Figure had the form, the two places that shrink it did not |
 | 21 | The failure card, `.sys` | System pages | one screen | in the inventory as a one-off |
+| 22 | The shell without its carriers, `.shell--bare` | `system-500-noshell.html` | one modifier in `layout.css` | every other page has the shell whole |
 
 ## Questions of the builders
 
@@ -251,6 +252,8 @@ Stage 13 takes this section as the first half of its onboarding gaps.
 | 19 | The same Glock's proof unreadable on one page and checkable on two | History | 2 | the grey | each page as its grey: a proof can be out of reach for a minute |
 | 20 | Rounds opened in this visit are not added to History | History | 2 | none | open, for step 5 |
 | 21 | No unfurl picture for a shared result | Public result | 2 | node 7.1, block A | title, description and type are in; the picture has no artwork yet, for stage 13 |
+| 22 | The planned 503 comes back at 03:20 in the node and at 10:11 on the grey page | `system-503-planned.html` | 3 | node 0.3, "Samples" | 10:11: the grey, `microcopy.md` and the data's own 09:31 agree; the node's line is stale |
+| 23 | A page without its Rail and Header: what holds its column? | `system-500-noshell.html` | 3 | the parent, before the launch | `.shell--bare` in `layout.css` |
 
 ## Known before the start
 

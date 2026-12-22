@@ -9050,3 +9050,21 @@ The atoms keep their places for their own reason: a component measures its neare
 **Closed.** Backlog rows 27 and 31, 11 of 15. Rows 1 to 4 wait for batch 4.
 
 **Next.** The founder's look, then batch 3, 20 pages.
+
+## D-318. Stage 12, batch 3: System pages, Cookie consent and Geo gate in colour (2026-12-22)
+
+**By.** The founder's "yes" (translated) to the look of the blocks, to publishing them and to building batch 3.
+
+**Built.** 20 pages: seven of System pages by one builder, eight of Cookie consent and five of Geo gate by the parent. Coverage 117 of 133 grey pages, 17 of 19 screens.
+
+**The gate now fires.** Sign in on the case screen, in its three guest forms, runs the check of the country first and passes on to sign in, as the grey does. In a country that is refused, Sign in brings the same refusal back; the grey's state pages opened sign in there, against their own rule that the gate fires again at the next press.
+
+**Copies that follow their original.** A Cookie consent page is Home with one word on the body; a Geo gate page is the case screen with its layer open. A change to Home or to the case screen is carried to them, and each file says so in its first comment.
+
+**Added to the system.** `.shell--bare` for the page without its menu and header. On a phone the check stands in the middle of the window, and its place shows no browser ring.
+
+**Audit.** Codex, read only, over the 20 pages in eight classes: one defect, fixed. A browser that stores nothing was told that its cookie choice was saved; it now hears that it was not, one new string.
+
+**Open.** Support and the legal pages these screens link to are grey until batch 4. The node's sample time for the planned 503 is stale, question 22 in `rollout.md`.
+
+**Next.** The founder's look, then the blocks for batch 4: Legal and Support, 16 pages.

@@ -23,7 +23,11 @@
   .shell > .shell__main { grid-area: main; }
   .shell > .footer { grid-area: footer; margin-top: calc(var(--space-7) + var(--space-5)); }
 }
+/* a page whose menu and header cannot be drawn (node 0.3, 500 without its shell, D-318): the slot and the footer alone, no column kept for a
+   rail and no room for a bottom bar that is not there */
+@media (width >= 56.25rem) { .shell--bare, .shell--bare.is-wide { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; grid-template-areas: "main" "footer"; } }
 @media (width < 56.25rem) {
+  .shell--bare.shell { padding-bottom: 0; }
   .page:has(> #sidebar) .shell { padding-top: var(--space-6); } /* the design pipeline panel's strip, 32px, scrolls away at the page's top */
   .shell { padding-bottom: var(--size-bar); }
   .shell__main { padding: var(--space-4); }
