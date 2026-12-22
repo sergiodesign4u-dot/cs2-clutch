@@ -782,7 +782,7 @@ Read from where each colour is used in live rules, by the surface it paints. A c
 | text, body | ink | `--color-text-soft` #CECED4, `--color-text` #9F9F9F | two body greys; `--color-text` is the baseline's body, `--color-text-soft` the one the kit reaches for (77 live ink references against 28) |
 | text, meta | ink | `--color-text-muted` #9E9DB1 | labels, meta, the quiet half of a pair |
 | text, lead | ink | `--color-text-lead`, white at .90 | the lead line of prose and of a page head |
-| action | fill | `--color-button` #DF055C, `--color-button-hover` #E8156A | the one lit act of a zone (D-226) |
+| action | fill | `--color-button` #DF055C, `--color-button-hover` #D90C5D since `D-326` (was #E8156A) | the one lit act of a zone (D-226) |
 | accent: link and current | ink and line | `--color-pink` #FB3F8A | the link, the current tab, the open disclosure, the edge of a chosen tile; also a fill (finding 2) |
 | money | ink | `--color-money` #FFC44D, `--color-gold` #FADA62 | every price and balance reads `--color-money` (D-209); `--color-gold` keeps the coin and the baseline's other gold jobs |
 | success, up | ink and fill | `--color-green` #33CC66, `--color-up` #35E08A, `--color-done` #7BE8A0 | a gain, a done step, a match |
@@ -1959,3 +1959,15 @@ Live and unworn references counted as in finding 6; the surfaces of live referen
 | PAYMENT PANEL | 1 |
 | THE SHELL'S PAGE LAYOUT, D-232 | 1 |
 
+## Stage 12 step 7: one value changes, D-326
+
+| Variable | Was | Becomes | Why |
+|---|---|---|---|
+| `--color-button-hover` | #E8156A | #D90C5D | the white label under the pointer and on focus stood at 4.08 to 1 on the light stripe; now 5.0 on the fill and 4.6 on the stripe, the founder's answer to question 5 of the critique |
+
+## Stage 12, before the close: roles, D-327
+
+| Variable | Was | Becomes | Why |
+|---|---|---|---|
+| `--line-field` | the field's edge read `--shadow-line` values near 1.2 to 1 | `--shadow-field`, #6F6E9C on dark, #7D7BA0 on light | the edge of an empty field has to be seen: 3 to 1 or more, question 11 of the audit |
+| `--line-panel`, `--bg-bar`, `--accent-cool`, `--accent-gold` | components read `--color-line`, `--color-ticker`, `--color-blue`, `--color-gold` | the same values under a role | several components read a raw colour; no value moved |

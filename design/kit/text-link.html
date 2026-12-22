@@ -45,13 +45,13 @@
   <div class="kt-scene"><div class="cp-stage" style="flex-direction:column;align-items:flex-start">
     <p class="cp-line">Counted since this case launched, never reset. <a class="link" href="#anatomy">How rounds are checked</a></p>
     <a class="link link--arrow" href="#anatomy">What this case pays</a>
-    <span class="cp-plate"><a class="link link--quiet" href="#variants">Steam price</a> &nbsp; <a class="link link--arrow link--hi link--s" href="#variants">Settings</a></span>
+    <span class="cp-plate"><a class="link link--quiet" href="#variants">Steam price</a> &nbsp; <a class="link link--arrow link--hi" href="#variants">Settings</a></span>
   </div></div>
   <div class="kt-tbl"><table style="min-width:620px"><thead><tr><th>Part</th><th>Class or element</th><th>What to change there</th></tr></thead><tbody>
     <tr><td><b>The link</b></td><td><code>.link</code></td><td>ink (<code>--text-link</code>), weight 700, tracking <code>--tracking-link</code>, no underline; white under the pointer</td></tr>
     <tr><td><b>Arrow</b></td><td><code>.link--arrow</code></td><td>standing alone, the link ends in an arrow and takes the 13px of a meta line</td></tr>
     <tr><td><b>Tone</b></td><td><code>.link--quiet</code>, <code>.link--hi</code></td><td>quiet: soft grey, 400, underlined; white: the words of a plate of its own colour</td></tr>
-    <tr><td><b>Size</b></td><td><code>.link--s</code>, <code>.link--l</code></td><td>S 12 and L 16; M is the arrow's own 13; in running text no size at all</td></tr>
+    <tr><td><b>Size</b></td><td><code>.link--l</code></td><td>L 16; M is the arrow's own 13; in running text no size at all</td></tr>
     <tr><td><b>Press</b></td><td><code>.link--tap</code></td><td>the target grown by 12px above and below, the room given back so the line does not move; positioned, so a positioned neighbour before it (a Section head's title) cannot cover its top (<code>D-286</code>)</td></tr>
   </tbody></table></div>
 </section>
@@ -69,16 +69,16 @@
     <tbody>
       <tr><td><b>Pink</b></td>
         <td><div class="cell"><a class="link" href="#variants">the rules</a><span class="cp-dim">its text's size</span></div></td>
-        <td><div class="cell"><a class="link link--arrow link--s" href="#variants" data-dim>Settings</a><span class="cp-dim"></span></div></td>
+        <td><div class="cell"><a class="link link--arrow" href="#variants" data-dim>Settings</a><span class="cp-dim"></span></div></td>
         <td><div class="cell"><a class="link link--arrow" href="#variants" data-dim>What this case pays</a><span class="cp-dim"></span></div></td>
         <td><div class="cell"><a class="link link--arrow link--l" href="#variants" data-dim>How it works</a><span class="cp-dim"></span></div></td></tr>
       <tr><td><b>Quiet</b></td>
         <td><div class="cell"><a class="link link--quiet" href="#variants">Steam price</a><span class="cp-dim">its text's size</span></div></td>
-        <td><div class="cell"><a class="link link--quiet link--s" href="#variants" data-dim>Steam price</a><span class="cp-dim"></span></div></td>
+        <td><div class="cell"><a class="link link--quiet" href="#variants" data-dim>Steam price</a><span class="cp-dim"></span></div></td>
         <td colspan="2"><div class="cell"><span class="cp-empty">Not used at M or L: a source is read inside its line, in its text's size.</span></div></td></tr>
       <tr><td><b>White, on a plate</b></td>
         <td><div class="cell"><span class="cp-plate"><a class="link link--hi" href="#variants">Sign out</a></span><span class="cp-dim">its text's size</span></div></td>
-        <td><div class="cell"><span class="cp-plate"><a class="link link--arrow link--hi link--s" href="#variants" data-dim>Settings</a></span><span class="cp-dim"></span></div></td>
+        <td><div class="cell"><span class="cp-plate"><a class="link link--arrow link--hi" href="#variants" data-dim>Settings</a></span><span class="cp-dim"></span></div></td>
         <td colspan="2"><div class="cell"><span class="cp-empty">Not used at M or L: a plate carries a small line.</span></div></td></tr>
     </tbody>
   </table></div></div>
@@ -98,18 +98,20 @@
 <section class="kt-sec" id="rule">
   <h2>Rule and anti-rule</h2>
   <div class="kt-pair">
-    <div class="kt-panel"><h3>Use it</h3><p>Under an answer on Home: "What this case pays" with its arrow, <code>--tap</code>. In a sentence: "RTP 94.2 %, expected value 11.68 coins" going to the table that proves it.</p></div>
+    <div class="kt-panel"><h3>Use it</h3><p>Under an answer on Home: "What this case pays" with its arrow, <code>--tap</code>. In a sentence: "RTP 94.2%, expected value 11.68 coins" going to the table that proves it.</p></div>
     <div class="kt-panel"><h3>Take another component</h3><p>Doing something here and now (open, sell, sign in) is a <b>Button</b>, even when it is drawn flat. A row that opens its answer is a <b>Disclosure</b>. The way back above a page is a <b>Breadcrumb</b>. A figure that is also a link is the <b>Figure</b> as a link.</p></div>
   </div>
 
 </section>
+<p class="kt-note" id="d-327">Since <code>D-327</code>: The small size, <code>.link--s</code>, is gone: a standing link is 13px or 16px. A link in running text takes a taller press area, drawn by nothing and moving nothing.</p>
+
 <section class="kt-sec" id="states">
   <h2>States</h2>
   <p>Live at rest, on this page's theme: point at them, reach them with Tab.</p>
   <div class="kt-scene"><div class="cp-stage">
     <a class="link link--arrow" href="#states" id="s-link">What this case pays</a>
     <a class="link link--quiet" href="#variants" id="s-quiet">Steam price</a>
-    <span class="cp-plate"><a class="link link--arrow link--hi link--s" href="#variants" id="s-hi">Settings</a></span>
+    <span class="cp-plate"><a class="link link--arrow link--hi" href="#variants" id="s-hi">Settings</a></span>
   </div></div>
   <p>Snapshots of the same instances, dark on the left and light on the right, taken with reduced motion so each shows the face the state settles on. The base set is shot once on the pink link; after it, only a named difference.</p>
 <div class="cp-shots"><figure class="cp-shot"><div class="kt-pair"><div><img src="screens/states/text-link-link-hover-dark.png" alt="Hover: the words turn to the theme's white (navy on paper), dark theme" loading="lazy"></div><div><img src="screens/states/text-link-link-hover-light.png" alt="Hover: the words turn to the theme's white (navy on paper), light theme" loading="lazy"></div></div><figcaption><b>Hover: the words turn to the theme's white (navy on paper)</b> <code>--text-hi</code></figcaption></figure><figure class="cp-shot"><div class="kt-pair"><div><img src="screens/states/text-link-link-focus-dark.png" alt="Focus-visible: the ring round the link, a 4px corner, dark theme" loading="lazy"></div><div><img src="screens/states/text-link-link-focus-light.png" alt="Focus-visible: the ring round the link, a 4px corner, light theme" loading="lazy"></div></div><figcaption><b>Focus-visible: the ring round the link, a 4px corner</b> <code>--line-focus</code></figcaption></figure><figure class="cp-shot"><div class="kt-pair"><div><img src="screens/states/text-link-quiet-hover-dark.png" alt="Quiet hover: the soft grey lifts to the same white, dark theme" loading="lazy"></div><div><img src="screens/states/text-link-quiet-hover-light.png" alt="Quiet hover: the soft grey lifts to the same white, light theme" loading="lazy"></div></div><figcaption><b>Quiet hover: the soft grey lifts to the same white</b> <code>--text-body to --text-hi</code></figcaption></figure></div>
@@ -135,7 +137,7 @@ node design/kit/tools/shoot-states.js http://localhost:8765/ text-link --check  
 &lt;a class="link link--arrow link--l" href="..."&gt;How it works&lt;/a&gt;
 &lt;a class="link link--arrow link--tap" href="..."&gt;What this case pays&lt;/a&gt;
 &lt;a class="link link--quiet" href="..."&gt;Steam price&lt;/a&gt;
-&lt;a class="link link--arrow link--hi link--s" href="..."&gt;Settings&lt;/a&gt;</pre>
+&lt;a class="link link--arrow link--hi" href="..."&gt;Settings&lt;/a&gt;</pre>
   <p>Stands on: <a href="../index.html">Home</a>, <a href="../case.html">the case screen</a>, <a href="../catalogue.html">the catalogue</a>, <a href="../deposit.html">Deposit</a>, <a href="../account.html">My items</a>, <a href="../fair.html">Provably fair</a>, <a href="../responsible.html">Responsible play</a>, <a href="../signin.html">Sign in</a>. Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>.</p>
 </section>
 <script>

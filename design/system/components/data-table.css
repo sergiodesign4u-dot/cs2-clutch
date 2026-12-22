@@ -39,12 +39,20 @@
 .data-table--ledger .data-table__t { border-spacing: 0 var(--space-2); }
 .data-table--ledger .data-table__head th { padding: 0 var(--space-3) var(--space-1); color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); text-align: left; text-transform: uppercase; white-space: nowrap; }
 .data-table--ledger .data-table__head th.data-table__num { text-align: right; }
-.data-table--ledger :where(tbody td) { padding: var(--space-3); background: var(--bg-card-deep); box-shadow: inset 0 var(--size-hairline) 0 var(--data-table-row-edge), inset 0 calc(-1 * var(--size-hairline)) 0 var(--data-table-row-edge); color: var(--text-body); vertical-align: top; }
+.data-table--ledger :where(tbody td) { padding: var(--space-3); background: var(--bg-card-deep); box-shadow: inset 0 var(--size-hairline) 0 var(--data-table-row-edge), inset 0 calc(-1 * var(--size-hairline)) 0 var(--data-table-row-edge); color: var(--text-body); vertical-align: middle; }
 .data-table--ledger :where(tbody td:first-child) { border-radius: var(--radius-m) 0 0 var(--radius-m); box-shadow: inset var(--size-hairline) var(--size-hairline) 0 var(--data-table-row-edge), inset 0 calc(-1 * var(--size-hairline)) 0 var(--data-table-row-edge); }
 .data-table--ledger :where(tbody td:last-child) { border-radius: 0 var(--radius-m) var(--radius-m) 0; box-shadow: inset calc(-1 * var(--size-hairline)) var(--size-hairline) 0 var(--data-table-row-edge), inset 0 calc(-1 * var(--size-hairline)) 0 var(--data-table-row-edge); }
-.data-table__num { color: var(--text-hi); font-weight: 900; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.data-table__num { color: var(--text-money); font-weight: 900; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .data-table__ref { color: var(--text-hi); font-family: var(--font-mono); font-size: var(--size-chip); font-weight: 500; overflow-wrap: anywhere; }
-.data-table__when { color: var(--text-hi); font-family: var(--font-mono); font-size: var(--size-chip); font-weight: 500; white-space: nowrap; } /* a moment, read as the references are and never broken */
+.data-table__when { color: var(--text-hi); font-size: var(--size-chip); font-variant-numeric: tabular-nums; } /* 21 Aug 2026, 08:40: one date form in the product (D-327) */
+.data-table__num > .icon { margin-right: var(--space-1); font-size: 1.1em; vertical-align: -.15em; }
+.data-table__what { display: flex; align-items: center; gap: var(--space-3); min-width: 0; color: var(--text-hi); font-weight: 700; } /* what the row is about, led by its picture (D-327) */
+.data-table__what > span:last-child { min-width: 0; }
+.data-table__what small { display: block; color: var(--text-body); font-size: var(--size-chip); font-weight: 400; }
+.data-table__pic { --item-tier: var(--bg-rarity-5); position: relative; isolation: isolate; flex: none; display: grid; place-items: center; width: calc(var(--size-tap) + var(--space-3)); height: var(--size-tap); }
+.data-table__pic > img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.data-table__pic--mark > img { height: calc(var(--size-tap) - var(--space-3)); border-radius: var(--radius-xs); } /* a payment's mark on its own plate */
+.data-table__pic:not(.data-table__pic--mark)::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; height: 100%; aspect-ratio: 136 / 118; translate: -50% -50%; background: linear-gradient(135deg, color-mix(in srgb, var(--item-tier) 62%, var(--text-hi)), var(--item-tier)); -webkit-mask: var(--shape-hex-inner) center / contain no-repeat; mask: var(--shape-hex-inner) center / contain no-repeat; }
 .data-table__state { display: grid; justify-items: start; gap: var(--space-1); color: var(--text-hi); font-weight: 700; }
 .data-table__why { color: var(--text-body); font-size: var(--size-chip); font-weight: 400; line-height: 1.45; }
 
@@ -53,8 +61,9 @@
 .data-table--ledger tbody tr[data-state="mismatch"] td:first-child { box-shadow: inset var(--size-hairline) var(--size-hairline) 0 var(--line-error), inset 0 calc(-1 * var(--size-hairline)) 0 var(--line-error); }
 .data-table--ledger tbody tr[data-state="mismatch"] td:last-child { box-shadow: inset calc(-1 * var(--size-hairline)) var(--size-hairline) 0 var(--line-error), inset 0 calc(-1 * var(--size-hairline)) 0 var(--line-error); }
 
-/* under 600px a ledger row is a card of label and value lines, each label read from the cell's data-l */
-@container page (width < 35.5rem) {
+/* until the table fits its page a ledger row is a card: what it is and its sum on the first line, the rest as label and value lines, each label
+   read from the cell's data-l. It turned at 568px until D-327 and was cut between that and 960 */
+@container page (width < 60rem) {
   .data-table--ledger .data-table__t, .data-table--ledger tbody, .data-table--ledger tr, .data-table--ledger td { display: block; }
   .data-table--ledger .data-table__head { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .data-table--ledger tbody tr { display: grid; gap: var(--space-2); margin-bottom: var(--space-2); padding: var(--space-3) var(--space-3-5); border-radius: var(--radius-m); background: var(--bg-card-deep); box-shadow: var(--line-edge), var(--depth-card); }
@@ -63,4 +72,10 @@
   .data-table--ledger tbody tr[data-state="mismatch"] td, .data-table--ledger tbody tr[data-state="mismatch"] td:first-child, .data-table--ledger tbody tr[data-state="mismatch"] td:last-child { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: var(--space-1) var(--space-2); padding: 0; border-radius: 0; background: none; box-shadow: none; text-align: right; }
   .data-table--ledger tbody td::before { content: attr(data-l); flex: none; margin-right: auto; color: var(--text-body); font-family: var(--font-family); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-snug); text-transform: uppercase; }
   .data-table--ledger .data-table__state { flex: 1 1 100%; justify-items: start; text-align: left; } /* a state and its reason take the card's width under their key */
+  .data-table--ledger tbody tr:has(.data-table__what) { grid-template-columns: minmax(0, 1fr) auto; }
+  .data-table--ledger tbody tr:has(.data-table__what) > td { grid-column: 1 / -1; }
+  .data-table--ledger tbody tr > td:has(> .data-table__what) { grid-column: 1; grid-row: 1; justify-content: flex-start; text-align: left; }
+  .data-table--ledger tbody tr:has(.data-table__what) > td.data-table__num { grid-column: 2; grid-row: 1; align-self: center; align-items: center; flex-wrap: nowrap; gap: var(--space-1); font-size: var(--size-text); }
+  .data-table--ledger tbody tr > td:has(> .data-table__state) { grid-row: 2; }
+  .data-table--ledger tbody tr > td:has(> .data-table__state)::before, .data-table--ledger tbody tr > td:has(> .data-table__what)::before, .data-table--ledger tbody tr:has(.data-table__what) > td.data-table__num::before { content: none; }
 }

@@ -443,3 +443,5 @@ Inherited from `0.13`. Nothing below re-decides a row of that register.
 | Row | Was | Now | Rule |
 |---|---|---|---|
 | `3.1-1` | Every case here shows what is inside before you open it: the entry cost, the risk band, and every item with its published chance and its current value. | Every case here shows what is inside before you open it: the price, the risk, and every item with its published chance and its current value. | Glossary S4 (price, not entry cost) and S2 (risk, not risk band) |
+
+**Updated 23 December 2026, `D-327`:** five cases stand in a row on a wide shelf.

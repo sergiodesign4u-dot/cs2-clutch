@@ -4,7 +4,7 @@
  * Holds: Button (ghost, S), drawn as a face: the native file input lies over the whole field, so a press, a drop and the keyboard are the browser's own.
  * Drawn at stage 12, before batch 4 (D-319), from the anatomy of D-260, backlog row 1: the Text field's plate, a ghost S beside the name.
  * kit.js writes the name of the file, or how many there are. No limit on type or size is printed: node 0.10 holds both as unknown. */
-.file { position: relative; display: flex; align-items: center; gap: var(--space-2); box-sizing: border-box; min-width: 0; min-height: var(--size-tap); padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3); border-radius: var(--radius-button); background: var(--bg-tile); box-shadow: var(--line-edge); transition: box-shadow var(--dur-fast) var(--ease-standard); }
+.file { position: relative; display: flex; align-items: center; gap: var(--space-2); box-sizing: border-box; min-width: 0; min-height: var(--size-tap); padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3); border-radius: var(--radius-button); background: var(--bg-tile); box-shadow: var(--line-field); transition: box-shadow var(--dur-fast) var(--ease-standard); }
 .file__in { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .file__in::file-selector-button { cursor: pointer; }
 .file__name { flex: 1 1 auto; min-width: 0; overflow: hidden; color: var(--text-body); font-size: var(--size-label); line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }

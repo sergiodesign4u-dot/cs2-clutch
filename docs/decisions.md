@@ -9199,3 +9199,36 @@ The atoms keep their places for their own reason: a component measures its neare
 **Coverage.** `design/kit/tools/registry-walk.js` opens every record and every address the pages lead to. The map on `design/overview.html` shows the 16 LATER nodes in a state of their own. No LATER mark left `ia/docs/sitemap.md`: every screen of the rollout was MVP there already. The roadmap's Rollout opens the product's Home; `wip` stays until the stage closes.
 
 **Checked.** 118 addresses in Chromium and WebKit at 1440 and 360, the figures of all 12 cases and the 32 rounds against the grey's data; 132 of 132 records and 193 of 193 further addresses open; less motion on 39 pages and in 17 acts. Codex, read only, found two things and both are withdrawn on verification: three winners differ from the grey (the coloured Best drops already named them so, and every coloured page agrees), and two links written after an open do not name the account (both pages are drawn signed in).
+
+## D-326. Stage 12 step 7: the critique of the whole product, ten answers and twenty-five corrections
+
+22 December 2026. **The founder: "yes" (translated)** to: "Do you accept all 10 recommendations, and I correct them together with the 25 mistakes?" The list, what was seen and what was withdrawn: `design/kit/docs/critique.md`, "Stage 12, step 7"; the page is `design/kit/critique-12.html`.
+
+**Decided, each as recommended.** One: the cases' odds and prices are reworked, one price per skin and wear, Covert under 1 %, expected value and return counted again; the grey keeps its old figures. Two: a withdrawal in progress carries Open the offer in Steam, filled, and Back to My items. Three: on a phone the acts stand right under the prize, the details below, and the page moves just enough to show them. Four: the phone's header stands above the fire of a rare drop; the fire is unchanged. Five: `--color-button-hover` was #E8156A, becomes #D90C5D (`tokens-audit.md`). Six: Pay has a bar at the foot of a phone, gone when the dock's own Pay is on screen. Seven: the account head on a phone is the picture, the name and the tabs, whole only on My items. Eight: a guest gets Sign in where a link would open an account's page. Nine: the event's countdown always ends some days ahead; the ended state is backlog row 33. Ten: a refusal says "region" and offers Keep browsing.
+
+**Two earlier answers give way to these.** Responsible play stands in the page's own column with its first two sections side by side; it was a 720px column in the middle by `D-249`. The lit pink was lighter than the rest by the founder's word of 4 November; it is a shade deeper now.
+
+**A rule for large text, not a third width.** `layout.css` answers a page column under 15rem, which no screen has at the default text size: only a reader who enlarges the text gets there. Buttons wrap, rows of cards become one column. The two width points of `D-288` stand.
+
+**Real proof data.** Every round's hash is the SHA-256 of its printed seed and every ticket follows the published recipe. `design/kit/tools/samples-check.js` recounts all of them, and `registry-walk.js` now compares a case tile's name with the page it opens, the check that was missing at step 6.
+
+**Rejected.** Hiding the fire on a phone. A lighter label or a dark one on the pink. A second set of cases for the prototype. Leaving the hash as decoration on a page whose job is proof.
+
+**Found on the way.** On a phone the wrapped links under the outcome lay over each other, so a press on Check this round went to the Steam Market; the lines stand a press apart now. Home printed the wrong tail of the round's hash.
+
+
+## D-327. Stage 12, before the close: the audit of everything, eleven answers and twenty-five corrections
+
+23 December 2026. **The founder: "yes, I accept, do it" (translated)** to all eleven recommendations and the twenty-five corrections. The list: `design/kit/docs/critique.md`, "Stage 12, before the close"; the page is `design/kit/audit-12.html`.
+
+**Decided, each as recommended.** One: a case's risk is counted from its own table, the chance that one open gives back its price or more, under 15 in 100 High, 15 to under 30 Medium, 30 and over Low; it was a sample by price (`D-127`). Two: Sell stays one press on the outcome and Settings says so. Three: Profile's daily case speaks Home's words, wagered since 00:00 UTC, with the chest in place of the ring. Four: the live drops show one Covert in twelve, near the tables' own mix, and the rare arrivals stay for the show. Five: Upgrades leaves the footer's counters; the rest and Trustpilot go to the handoff list. Six: an item card is a row on a phone. Seven: the ledgers carry pictures, gold sums and one date form. Eight: Daily cases takes the size of the other sections. Nine: five cases stand in a row on a wide shelf. Ten: one look each for a price, a skin's frame, a link and wear. Eleven: a field's edge is 3 to 1 or more, and its text is 16px on a phone.
+
+**The limits hold everywhere.** Open, Add funds and Pay read what Responsible play set and refuse with the reason and the end date. The memory is the browser's session, a prototype's; the engineer replaces it with the account.
+
+**The hash before an open is the hash of the round that opens.** It was a random string, a promise the check afterwards did not keep.
+
+**A correction of the record.** `D-326` and its log say Covert is under 1 %. It is not: 1.15 in Ironbound and up to 4.0 in Riftwork. What stands is `D-217`'s own wish, one very rare item under 1 % in a case. `samples-check.js` holds every Covert item to 4 %, and since today every tile's risk to its table.
+
+**Rejected.** Asking before every sale on the outcome, a second press the founder took off. Hiding the footer's figures in the prototype. A third size of link.
+
+**Left for the handoff:** the live source of the footer's figures and the Trustpilot score, what becomes of money and items when a restriction is upheld, the social addresses, and the shelf and the live drops at 1920.

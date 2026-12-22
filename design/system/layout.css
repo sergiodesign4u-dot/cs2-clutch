@@ -13,8 +13,17 @@
 .shell { --shell-sticky-top: 0px; --shell-sticky-bottom: var(--size-bar); min-height: 100vh; } /* where a sticky block stops: the window's top under 900, under the header strip from 900; read by the Category bar (D-291) */
 .shell__main { container: page / inline-size; /* the page: what styles its own box at a width measures the column, stage 10 step 4 round 2 (D-291) */ min-width: 0; padding: var(--space-6) var(--space-3) var(--space-6) var(--space-2); }
 .shell > .footer { margin-top: var(--space-7); }
+/* the keyboard's first stop: past the menu, the money and the live drops to the screen (D-326, WCAG 2.4.1). Off the page until it holds focus */
+.shell__skip { position: fixed; z-index: 90; top: var(--space-2); left: calc(var(--nav-w, 0px) + var(--space-2)); padding: var(--space-3) var(--space-4); border-radius: var(--radius-button); background: var(--bg-layer); box-shadow: var(--line-edge), var(--depth-card); color: var(--text-hi); font-size: var(--size-label); font-weight: 700; line-height: 1.2; }
+.shell__skip:not(:focus) { width: var(--size-hairline); height: var(--size-hairline); padding: 0; overflow: hidden; clip-path: inset(50%); }
+.shell__skip:focus { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
+.shell__main:focus { outline: none; } /* it takes focus from the skip link only, and it is the whole page */
+/* a control that takes focus is scrolled clear of what stands over the page: the bottom bar under 900px, the header strip from 900 (D-326, WCAG
+   2.4.11). A page with a bar of its own at the foot adds that bar's room in the bar's file */
+html { scroll-padding-block: var(--space-4) calc(var(--size-bar) + var(--space-4)); }
+@media (width >= 56.25rem) { html { scroll-padding-block: calc(var(--size-header) + var(--space-4)) var(--space-4); } }
 @media (width >= 56.25rem) {
-  .shell { --shell-sticky-top: var(--size-header); --shell-sticky-bottom: 0px; --rail-page-x: var(--nav-w, 0px); --rail-logo-x: calc((100vw - var(--nav-w, 0px)) / 2 - var(--space-3));
+  .shell { --shell-sticky-top: var(--size-header); --shell-sticky-bottom: 0px; --rail-page-x: var(--nav-w, 0px); --shell-money-room: 31.5rem; /* the figures, Add funds and the account at the header's end, half the logo and a gap */ --rail-logo-x: calc((100vw - var(--nav-w, 0px)) / 2 - var(--space-3));
     display: grid; grid-template-columns: var(--size-rail-collapsed) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; grid-template-areas: "header header" "rail feed" "rail main" "rail footer"; margin-left: var(--nav-w, 0px); }
   .shell.is-wide { grid-template-columns: calc(var(--size-rail) + var(--space-3)) minmax(0, 1fr); }
   .shell > .rail { grid-row: 1 / -1; grid-column: 1; }
@@ -22,6 +31,7 @@
   .shell > .ticker { grid-area: feed; min-width: 0; }
   .shell > .shell__main { grid-area: main; }
   .shell > .footer { grid-area: footer; margin-top: calc(var(--space-7) + var(--space-5)); }
+  .shell:has(.header__money) { --rail-logo-x: min((100vw - var(--nav-w, 0px)) / 2 - var(--space-3), 100vw - var(--nav-w, 0px) - var(--shell-money-room)); } /* signed in, the logo stands in the middle until the figures reach it, then clear of them (D-327) */
 }
 /* a page whose menu and header cannot be drawn (node 0.3, 500 without its shell, D-318): the slot and the footer alone, no column kept for a
    rail and no room for a bottom bar that is not there */
@@ -68,6 +78,7 @@
   .shell__main > * { margin-inline: max(var(--shell-gutter), (100% - var(--shell-column)) / 2); }
   .shell__main > .dialog { width: auto; margin-inline: max(var(--shell-gutter), (100% - var(--dialog-w)) / 2); } /* a dialog drawn on the page (Sign in, 2.4) stands inside the gutters and centred in the column, as Responsible play's panel (D-250); it was 100% wide plus the gutters, cut by the column's clip at 900 to 1010 (D-295) */
   .shell__main > :is(.banner, .commit, .page-head) { margin-inline: var(--space-2) var(--space-3); } /* the Case head and the Account head stand so as page heads, patterns/page-head.css (D-281) */
+  .shell__main > .page-head:not(.account-head, .case-head) { padding-left: calc(var(--shell-gutter) - var(--space-2)); } /* the band's words start where the column under it does (D-327) */
   .shell__main > :is(.banner, .page-head):first-child { margin-top: calc(var(--space-2) - var(--space-6)); } /* 8px under the live drops, as they sit 8px under the header; the Page head pattern's band since D-293 */
 }
 @media (width < 56.25rem) {
@@ -83,3 +94,29 @@
    button.css at stage 10 step 4 (D-290) */
 @media (width < 37.5rem) { .shell__main .button--s-tap { min-height: var(--size-tap); }
   .shell__main .chip--tap { min-height: var(--size-tap); } .shell__main .chip--tap > .chip__x { width: var(--size-tap); min-height: var(--size-tap); } } /* the Filter chip's floor, moved from filter-chip.css (D-291) */
+
+/* LARGE TEXT, D-326 (WCAG 1.4.4, critique row 13). Not a third point of the layout: a phone's page column is 20 of the reader's own letters wide at the
+   default size, and falls under 15 only when the reader has made the text about half again as large or more. Then nothing holds two things on a line
+   that no longer fit: a button's words wrap, the cards of a row stand one under the other, a chip grows with its words. No default size reaches it. */
+@container page (width < 15rem) {
+  .button:not(.button--icon, .button--close) { height: auto; padding-block: var(--space-2); white-space: normal; overflow-wrap: break-word; }
+  .badge { height: auto; min-height: var(--size-badge); }
+  .commit__act, .limits__ctl, .limits__help, .mode-card__later { flex-wrap: wrap; }
+  .commit__act { flex-direction: column; }
+  .commit__act > .commit__go { width: 100%; }
+  .commit__risk { flex-wrap: wrap; justify-content: center; height: auto; }
+  .commit__bolts { width: auto; height: auto; }
+  .limits__amount, .limits__period { flex: 1 1 100%; max-width: none; }
+  .methods .methods__grid, .mode-row__grid, .daily .daily__cards { grid-template-columns: minmax(0, 1fr); }
+  .daily .daily__cards > .daily__tier { grid-column: auto; }
+  .daily .daily__box, .daily .daily__boxes { height: auto; min-height: var(--size-tap); flex-wrap: wrap; white-space: normal; }
+  .daily .daily__box-c, .daily .daily__chip, .mode-card__later { height: auto; white-space: normal; }
+  .drop-card--fit.drop-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: 'v' 'art' 'name' 'ch' 't'; }
+  .drop-card--fit .kv--fact { flex-wrap: wrap; }
+  .drop-card__s, .recent-drop__s, .money-strip .money-strip__nw { white-space: normal; }
+  .money-strip .money-strip__hash { flex-wrap: wrap; }
+  .money-strip .money-strip__v { white-space: normal; }
+  .hero__trust, .pay-panel__code { flex-wrap: wrap; height: auto; }
+  .involves__pin { position: static; }
+  .involves__pins { position: relative; z-index: 3; display: grid; justify-items: start; gap: var(--space-2); padding: var(--space-4); }
+}

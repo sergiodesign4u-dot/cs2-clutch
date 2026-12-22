@@ -24,6 +24,11 @@
     var t = e.target.closest('[role="tab"]'); if (t) { choose(t); return; }
     var b = e.target.closest('[data-read], [data-delete]'); if (!b) return;
     var p = b.closest('[role="tabpanel"]');
+    if (b.hasAttribute('data-delete') && !b.hasAttribute('data-sure')) { /* the first press asks, the second deletes; leaving the button takes the question back (D-327) */
+      var was = b.textContent, n = p.querySelectorAll('.msgs__i').length; b.setAttribute('data-sure', ''); b.textContent = n === 1 ? 'Delete it for good?' : 'Delete all ' + n + ' for good?';
+      b.addEventListener('blur', function () { b.removeAttribute('data-sure'); b.textContent = was; }, { once: true }); return;
+    }
+    if (b.hasAttribute('data-delete')) { var none = p.querySelector('.empty__p'); if (none) none.textContent = 'You deleted them. New ones will be listed here. You can switch this channel off in Settings.'; }
     p.querySelectorAll('.msgs__i').forEach(function (i) {
       if (b.hasAttribute('data-delete')) { i.remove(); return; }
       i.classList.remove('is-unread'); var u = i.querySelector('.badge'); if (u) u.remove();

@@ -5,7 +5,7 @@
    Its parts, each from its v4 file:
    1. ICON STORY (rail-icons.js): the marks of the rail, the footer's counters and its round plate redrawn as inline SVG in parts, their host
       marked .has-story; the sound's speaker laid into its button.
-   2. RARE MARKS AND RARE DROPS (rare-mark.js, rare.js): a drop's mark by its chance, A at 5 % or less, B at 2.5 %, C at 1 %; a rare drop's
+   2. RARE MARKS AND RARE DROPS (rare-mark.js, rare.js): a drop's mark by its chance, A at 5% or less, B at 2.5%, C at 1%; a rare drop's
       landing. window.KitMotion.mark(tile) and .land(tile) are what the ticker in kit.js calls on each arrival.
    3. THE FAVOURITE'S BURST (case-tiles.js).
    4. THE DISCLOSURE SLIDING open and shut (faq-home.css), one open at a time in a group.
@@ -194,6 +194,9 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function tick() {
     d.querySelectorAll('.banner__clock[data-ends]').forEach(function (c) {
+      /* a prototype is opened on any day: an end that has passed moves on by whole weeks until it is two days off or more, and the printed date with it (D-326) */
+      var end = Date.parse(c.getAttribute('data-ends')), was = end; while (end - Date.now() < 2 * 864e5) end += 7 * 864e5;
+      if (end !== was) { var D = new Date(end), p = c.querySelector('.banner__end'); c.setAttribute('data-ends', D.toISOString()); if (p) p.textContent = 'Ends ' + D.getUTCDate() + '\u00a0' + 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[D.getUTCMonth()] + '\u00a0' + D.getUTCFullYear() + ',\u00a018:00\u00a0UTC'; }
       var left = Math.max(0, Math.floor((Date.parse(c.getAttribute('data-ends')) - Date.now()) / 1000));
       var v = [Math.floor(left / 86400), Math.floor(left % 86400 / 3600), Math.floor(left % 3600 / 60), left % 60];
       c.querySelectorAll('.banner__cell > b').forEach(function (b, k) { if (k < 4) b.textContent = pad(v[k]); });

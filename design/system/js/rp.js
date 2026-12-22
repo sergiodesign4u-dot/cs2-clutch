@@ -47,22 +47,28 @@
       page.removeAttribute('data-rp-limit'); if (depIn) depIn.value = ''; if (li) li.remove();
     }
   }
+  /* the session limit beside it: it does not end when a cool down starts (D-327) */
+  function showSession(v) {
+    var list = d.querySelector('.limits__list'), li = d.querySelector('[data-rp-force="session"]'); if (!v || !list) return;
+    if (!li) { li = d.createElement('li'); li.className = 'limits__item'; li.setAttribute('data-rp-force', 'session'); li.innerHTML = '<span class="limits__n">Session limit</span><span class="limits__e"></span>'; list.appendChild(li); }
+    li.querySelector('.limits__e').textContent = v;
+  }
   /* a state reached by an act reads this session's limits (D-152); opened by its address it keeps its sample */
   if (state === 'cool' && q('c') && COOL[q('c')]) {
     var L1 = get(), end1 = L1.cool ? Date.parse(L1.cool + ':00Z') : NOW + COOL[q('c')] * 864e5;
     page.setAttribute('data-rp-cool-end', iso(end1)); if (coolEnds) coolEnds.textContent = 'Ends ' + fmt(end1);
-    showDep(L1.dep);
+    showDep(L1.dep); showSession(L1.session);
   }
   if (state === 'excl' && q('x') && EX_END[q('x')]) {
     var L2 = get(); if (exEnds) exEnds.textContent = 'Ends ' + EX_END[q('x')];
-    showDep(L2.dep);
+    showDep(L2.dep); showSession(L2.session);
   }
   /* the status line where nothing is drawn as set: what this session set, said once, with the way to what is in force */
   function rpSay() {
     if (state !== 'none' || !account || !say) return;
     var L = get(), bits = [];
     if (L.dep) bits.push('a deposit limit of $' + L.dep.amt + ' ' + L.dep.per + (L.depNext ? ', $' + L.depNext.amt + ' ' + L.depNext.per + ' from 22 Aug 2026, 09:31' : ''));
-    if (L.session) bits.push('a session length of ' + L.session);
+    if (L.session) bits.push('a session limit of ' + L.session + (L.sessionNext ? ', ' + L.sessionNext + ' from 22 Aug 2026, 09:31' : ''));
     if (L.excl) bits.push('a self exclusion until ' + L.excl.until);
     else if (L.cool && Date.parse(L.cool + ':00Z') > NOW) bits.push('a cool down until ' + fmt(Date.parse(L.cool + ':00Z')));
     if (!bits.length) return;
@@ -123,7 +129,10 @@
       L.dep = { amt: v.toFixed(2), per: per }; delete L.depNext; put(L); showDep(L.dep); rpSay();
       answer(row, 'Saved. It applies now.'); return;
     }
-    if (act === 'session') { L.session = val(row); put(L); rpSay(); answer(row, 'Saved. A shorter session applies now; a longer one in 24 hours.'); return; }
+    if (act === 'session') {
+      var sv = val(row), min = function (t) { return parseFloat(t) * (/hour/.test(t) ? 60 : 1); };
+      if (L.session && min(sv) > min(L.session)) { L.sessionNext = sv; put(L); rpSay(); answer(row, 'Saved. The longer session applies in 24 hours; until then it stays ' + L.session + '.'); return; }
+      L.session = sv; delete L.sessionNext; put(L); showSession(sv); rpSay(); answer(row, 'Saved. It applies now.'); return; }
     if (act === 'cool') {
       if (state === 'excl') { answer(row, 'Nothing changed: the self exclusion already closes everything a cool down would, until it ends.', true); return; }
       /* a cool down adds nothing to an exclusion, round 17 */

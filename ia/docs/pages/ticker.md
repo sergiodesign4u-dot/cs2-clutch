@@ -438,3 +438,5 @@ The baseline runs 26 tiles of 92px at 1440px, `baseline.md` section 3. At 360px 
 **Neither answer touches rule 5.4 or rule 5.5.** The tile still offers ~~exactly one destination and no second action~~ **one destination for its body, `7.1`, and two hover targets since `D-59`, with no second action**, and rarity is still a tint plus a word in the accessible name. **An image is not a route and it is not a rarity label.**
 
 **And what belongs elsewhere.** The words in the empty and degraded states: stage 05. Where the strip sits ~~on each of the two surfaces~~ **on a page, at the top or after the content, `feedTop`,** and how tall it is: ~~nodes `1.0` and `3.3` at steps 5 and 6~~ **each page's own node, since `D-59` made the strip global**. The object every tile lands on: node `7.1`. The proof that object carries: node `0.14`. The item as it appears there: node `0.6`.
+
+**Updated 23 December 2026, `D-327`:** one Covert in twelve, near the tables' mix.

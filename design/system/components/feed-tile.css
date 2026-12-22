@@ -84,7 +84,7 @@
 .feed-tile__s { margin-top: var(--feed-sub-gap); font-size: var(--feed-sub); line-height: 1; letter-spacing: var(--tracking-feed-sub); opacity: .85; }
 @container ticker (width < 37.5rem) { .feed-tile__w, .feed-tile__s { line-height: 1.2; } }
 /* the mode mark, an Icon in the gold */
-.feed-tile__mode { position: absolute; z-index: 2; top: var(--space-2); right: var(--space-2); color: var(--color-gold); font-size: var(--feed-mark); opacity: .9; pointer-events: none; }
+.feed-tile__mode { position: absolute; z-index: 2; top: var(--space-2); right: var(--space-2); color: var(--accent-gold); font-size: var(--feed-mark); opacity: .9; pointer-events: none; }
 /* the back face: the case it came from, its name, then who won it, on one centred column; hidden behind a slanted edge until it wipes in. Its plate is navy
    in both themes (--gradient-feed-back has no light pair), so its words wear the plate inks and its ring the white one, --line-focus-on-plate. */
 .feed-tile__back { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--feed-back-gap); box-sizing: border-box; padding: var(--feed-back-pad-top) var(--feed-back-pad-side) var(--feed-back-pad-foot); border-radius: var(--radius-s);

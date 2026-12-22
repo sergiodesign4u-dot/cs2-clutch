@@ -432,3 +432,5 @@ Columns are the account state. **The page reads in full for a guest**, which is 
 | Row | Was | Now | Rule |
 |---|---|---|---|
 | `6.1-2` | Set a deposit limit, a session limit, a cool down or a self exclusion. Withdrawal stays open under every one of them. No account needed to read. | Set a deposit limit, a session limit, a cool down or a self exclusion. Sending items to Steam stays open under every one. No account needed to read. | Glossary C1: the act is Send to Steam, withdrawal is only its record |
+
+**Updated 23 December 2026, `D-327`:** every limit in force is listed together, and the Deposit limit says it cannot stop a crypto transfer.

@@ -24,6 +24,8 @@
 .verify__out { display: grid; gap: var(--space-3); min-width: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-s); background: var(--bg-hash-well); box-shadow: var(--line-edge-lit); color: var(--text-body); font-size: var(--size-label); line-height: 1.5; } /* .x6-hash, its padding grown from 9 and 12 to 12 and 16 for three lines instead of two */
 .verify__out:empty { display: none; }
 .verify__say { margin: 0; color: var(--text-hi); font-weight: 700; }
+.verify__say--match { display: flex; align-items: baseline; gap: var(--space-2); }
+.verify__say--match::before { content: '\2713' / ''; flex: none; color: var(--text-match); font-weight: 900; } /* what agreed, with the green tick Home gives the same fact (D-326): it marks the sentence, never the round as verified */
 
 /* two values side by side, never one value with a mark; stacked on a phone (wireframes/_wf.css .wf-vpair) */
 .verify__vs { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }

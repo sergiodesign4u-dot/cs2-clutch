@@ -234,7 +234,7 @@ The Marks column flags where screens say the same thing in different words, or w
 | G158 | main | Save | button | `WF_STR.save` | settings-no-trade, settings-refused, settings; all 5 of `6.1` |  | kept; on `5.11` the trade URL button reads Save trade URL, voice.md "One main action", `D-180` |
 | G159 | main | Server seed hash | text | `WF_STR.serverSeedHash` | all 6 of `1.2`; case-open |  | kept |
 | G160 | main | Amount | placeholder | page, `_nav.js HIST_COLS/histPanel` | deposit-crediting; history-cashout; responsible-confirm, responsible-excluded, responsible-guest, responsible |  | kept |
-| G161 | main | Wagered towards the next tier, in coins | text | page, `_nav.js dailyLadder` | index-account; catalogue-account; all 3 of `5.10` | N2 | Wagered toward the next tier (the figure above it now carries its unit, "{n} of {n} coins") |
+| G161 | main | Wagered towards the next tier, in coins | text | page, `_nav.js dailyLadder` | index-account; catalogue-account; all 3 of `5.10` | N2 | Wagered since 00:00 UTC (`D-327`) |
 | G162 | main | Network | field label | `_nav.js HIST_COLS/coLayer` | deposit-crypto-nowallet, deposit-crypto; cashout-dialog; history-cashout |  | kept |
 | G163 | main | Try again | button (link) | page, `_nav.js authCard/gateHTML`, page script | system-503-planned, system-503-unplanned; signin-steam-refused; deposit-declined |  | kept |
 | G164 | main | Your account is restricted while we look at a pattern of deposits made from three payment instruments that do not belong to the same person. | text | page | support-appeal; withdraw-restricted, withdraw-restriction-upheld; history-withdrawals-restricted | C4 | Withdrawals are paused while we check three deposits made with payment methods in different names. Your balance and items stay yours. (Forbidden: an accusation in a stop, `B8-3`) |
@@ -249,6 +249,7 @@ The Marks column flags where screens say the same thing in different words, or w
 | G173 | footer | Add funds, {d} | accessible name | `design/v4/footer-home.js` | `design/v4/index.html`, both states | C4 | new, D-209 round 8: a payment mark opens deposit, for a guest sign in first; {d} is a payment method, data; the marks are drawn (VISA, G Pay) and are not copy |
 | G174 | footer | Discord · Telegram · X · YouTube · TikTok · Instagram · Facebook | accessible name | `design/v4/footer-home.js` | `design/v4/index.html`, both states |  | new, D-209 round 8: one name per social link, brand names, never rewritten |
 | G175 | header | ID {id} | text | `design/v4/account-home.js` | `design/v4/index.html?account` |  | new, D-209 round 8: the account menu's head, under the name, read from `WF_WHO.id`, beside Copy (G138) |
+| G176 | shell | Skip to content | link | `design/kit/shell.html` | every coloured page |  | new, `D-326`: the first stop of the keyboard, past the rail and the header |
 
 ## 2. By screen
 
@@ -672,15 +673,16 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 1.2-58 | main | Reference {id}{n}{n}{n}. The round and every field on this page go with it, and we answer within {n} hours. | text | page | fair-proof-failed | C9 | kept |
 | 1.2-59 | main | No proof yet: this round's server seed has not rotated. | text | page | fair-unavailable | C9 | kept |
 | 1.2-60 | main | The round is complete and correct. It becomes checkable when the seed rotates. | text | page | fair-unavailable | C9 | The round is settled and the item is real. It becomes checkable when the seed rotates. (Principle 2: no claim the page cannot yet prove ("correct" stood beside "No proof yet"); principle 5, what still holds; wording from 7.1-30, kept) |
+| 1.2-61 | main | The hash published before the round is the SHA-256 of the server seed, taken as the 64 characters printed. | text | page | all 6 of `1.2` |  | new, `D-326`: without it a reader cannot recompute the hash |
 
 ### `2.1` Geo gate
 
 | # | Zone | String | Type | Lives in | Pages | Marks | Now |
 |---|---|---|---|---|---|---|---|
-| 2.1-1 | layer: dialog | We cannot serve this market. | heading | `_nav.js gateHTML` | gate-blocked | C3 | We cannot serve this country. (C3 c) |
+| 2.1-1 | layer: dialog | We cannot serve this market. | heading | `_nav.js gateHTML` | gate-blocked | C3 | We cannot serve this country. (C3 c) Since `D-326`: We cannot serve this region. The reason under it is one state's, not a country's |
 | 2.1-2 | layer: dialog | The law where you are does not allow what this site does. | text | `_nav.js gateHTML` | gate-blocked |  | kept |
 | 2.1-3 | layer: dialog | Washington State Gambling Commission ordered Valve to stop allowing skin transfers for gambling, October {n}. | text | `_nav.js gateHTML` | gate-blocked | C10 | kept |
-| 2.1-4 | layer: dialog | Not in this country? Tell support below, we answer within {n} hours. | text | `_nav.js gateHTML` | gate-blocked | C6 | kept |
+| 2.1-4 | layer: dialog | Not in this country? Tell support below, we answer within {n} hours. | text | `_nav.js gateHTML` | gate-blocked | C6 | kept Since `D-326`: Not in this region? |
 | 2.1-5 | layer: dialog | You can still browse. | text | `_nav.js openLine` | gate-blocked, gate-notlaunched, gate-unavailable |  | kept |
 | 2.1-6 | layer: dialog | How drops are proven | button (link) | `_nav.js refusalActs` | gate-blocked, gate-notlaunched, gate-unavailable | C10 S5 | Provably fair (S5) |
 | 2.1-7 | layer: dialog | We do not serve this market yet. | heading | `_nav.js gateHTML` | gate-notlaunched | C3 | We do not serve this country yet. |
@@ -694,6 +696,7 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 2.1-15 | layer: dialog | Opening cases is not available until we can. Try again shortly. | text | `_nav.js gateHTML` | gate-unavailable |  | kept |
 | 2.1-16 | layer: dialog | Checking whether we serve your market | text | `_nav.js gateHTML` | gate | C3 | Checking whether we serve your country |
 | 2.1-17 | layer: dialog | Checking the market | accessible name | `_nav.js gateHTML` | gate | C3 | Checking your country |
+| 2.1-18 | layer: dialog | Keep browsing | link | page | gate-blocked, gate-notlaunched, gate-unavailable |  | new, `D-326`: the act "You can still browse." had not named |
 
 ### `2.4` Sign in with Steam
 
@@ -868,7 +871,7 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 3.3-71 | main | You have {n} coins, {n} coins short. Add funds · 1 coin = $1.00 · RTP {n} %, expected value {n} coins for {n} opens | text | `design/v4/case-page.js` commit | `design/v4/case.html`, two to five opens; the shortfall when short | C4 C11 | new, D-219: run 4 rows 29 and 30; the act keeps Open {n} cases and its price when short, and the expected value is for the count chosen |
 | 3.3-72 | main | Open {n} cases for {n} coins, {n} coins short | accessible name | `design/v4/case-page.js` commit | `design/v4/case.html`, when short | C11 | new, D-219: the act's name when it refuses |
 | 3.3-73 | main | All {n} saved to My items, where they can be sent to Steam. · Saved to My items, where it can be sent to Steam. | text | `design/v4/case-page.js` outcome | `design/v4/case.html`, the outcome | C1 | new, D-219: Send to Steam left the outcome; the line names where it is now |
-| 3.3-74 | main | Nothing opened from this case is on record yet. | text | `design/system/js/samples.js` | `design/case.html?case=`, Best drops of a case with no round | C1 | new, D-325: a case nobody has opened yet says so in place of an empty strip |
+| 3.3-74 | main | Nothing opened from this case is on record yet. | text | `design/system/js/samples.js` | `design/case.html?case=`, Best drops of a case with no round | C1 | new, D-325: a case nobody has opened yet says so in place of an empty strip Retired by `D-326`: every case has rounds on record now |
 
 ### `4.1` Deposit
 
@@ -987,6 +990,9 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 4.1-109 | main | Balance before | label | `design/kit/batch-5.html` | deposit-crediting |  | new, `D-322` |
 | 4.1-110 | main | Balance now | label | `design/kit/batch-5.html` | deposit-crediting |  | new, `D-322` |
 | 4.1-111 | main | Credited | step | `design/kit/batch-5.html` | deposit-crediting |  | new, `D-322` |
+| 4.1-112 | main | You will receive | label | page | deposit-crediting |  | new, `D-326`: the promise of the step before, kept on the wait |
+| 4.1-113 | main | {n} coins, {n} of it bonus | text | page | deposit-crediting |  | new, `D-326` |
+| 4.1-114 | bar | Total charged | label | `design/system/js/pay.js` | deposit-card and every route with Pay, on a phone |  | the dock's own words, in the bar at the foot, `D-326` |
 
 ### `5.1` Account and inventory
 
@@ -1107,7 +1113,7 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 5.3-46 | main | Skin | column head | page | withdraw-many, withdraw | C10 | kept |
 | 5.3-47 | main | Not going out | cell | `_nav.js mountWithdrawMany` | withdraw-many |  | kept |
 | 5.3-48 | main | Based on the market price, {n} coins will be taken from your balance, leaving {n}. | text | `_nav.js mountClockStruck/mountWithdrawMany`, `_nav.js mountWithdrawMany` | withdraw-many | C3 | kept |
-| 5.3-49 | main | Three things can stop a withdrawal: a market we do not serve, a trade hold Steam sets, or a ban on the Steam account. | note | page | withdraw-many, withdraw | C1 C3 | Three things can stop a withdrawal: a country we do not serve, a trade hold Steam sets, or a ban on the Steam account. (glossary C3 c: country, never 'a market we do not serve') |
+| 5.3-49 | main | Three things can stop a withdrawal: a market we do not serve, a trade hold Steam sets, or a ban on the Steam account. | note | page | withdraw-many, withdraw | C1 C3 | Three things can stop a withdrawal: a country we do not serve, a trade hold Steam sets, or a ban on the Steam account. (glossary C3 c: country, never 'a market we do not serve') Removed by `D-326`: it stood right over What can stop it, which says the same |
 | 5.3-50 | main | Send {n} items to Steam | button | _nav.js, assembled | withdraw-many | C1 | kept |
 | 5.3-51 | main | {d} {d} cannot go to Steam and it is not stuck. There is no copy on sale to buy, so there is nothing to send and nothing to settle against. Selling back to us pays our own price and needs no copy to exist. The row above carries that control. | note | page, `_nav.js mountWithdrawMany`, `_nav.js mountWithdrawMany/wdRow` | withdraw-many | S1 | {d} {d} cannot go to Steam and it is not stuck. There is no copy on sale to buy, so there is nothing to send and nothing to settle against. Selling it to us pays your skin price and needs no copy to exist. The row above carries that control. (S1) |
 | 5.3-52 | main | Prices as of {date} {time} | note | page | withdraw-many, withdraw |  | Prices read {date} {time} (one wording for the as-of moment on this screen: 'read', as in 'Value now, read' and 'Market price read') |
@@ -1185,6 +1191,10 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 5.3-124 | main | Float of the copy bought | label | page | withdraw-clock, withdraw-offer-expired |  | new, `D-323` |
 | 5.3-125 | main | Market skin price, today | label | page | withdraw-clock, withdraw-offer-expired |  | new, `D-323` |
 | 5.3-126 | main | Market skin price, 18 Aug | label | page | withdraw-clock, withdraw-offer-expired |  | new, `D-323` |
+| 5.3-127 | main | Open the offer in Steam | button (link) | page | withdraw-clock |  | new, `D-326` |
+| 5.3-128 | main | Back to My items | button (link) | page | withdraw-clock |  | new, `D-326` |
+| 5.3-129 | main | {n} m · within {n} m; {n} h {n} m · within {n} h | text | page | withdraw-clock and every page with the steps |  | was "0:04, within 0:15", `D-326`: a time says its units |
+| 5.3-130 | main | Steam holds it 48 h · Steam sets the time · No further step · Just sent | text | page | withdraw-clock, withdraw-offer-expired, withdraw |  | were "48:00" and an empty dash, `D-326` |
 
 ### `5.9` History
 
@@ -1411,7 +1421,7 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 5.11-50 | main | Always on | text | page | all 4 of `5.11` |  | kept |
 | 5.11-51 | main | Failed withdrawals, unsettled rounds, limits coming into force. | text | page | all 4 of `5.11` | C1 C5 C9 | kept |
 | 5.11-52 | main | Confirmations | text | page | all 4 of `5.11` |  | kept |
-| 5.11-53 | main | Selling back, sending to Steam and cashing out always ask you first. | text | page | all 4 of `5.11` | C1 S1 N6 | Selling, sending to Steam and cashing out always ask you first. (Glossary S1: Sell, never 'selling back') |
+| 5.11-53 | main | Selling back, sending to Steam and cashing out always ask you first. | text | page | all 4 of `5.11` | C1 S1 N6 | In My items, selling, sending to Steam and cashing out ask you first. Right after an open, Sell sells on one press. (`D-327`) |
 | 5.11-54 | main | From Steam. | text | page | settings-no-trade, settings-refused, settings |  | kept |
 | 5.11-55 | main | Steam needs this link to send you skins. | text | page | settings-no-trade, settings-refused, settings | C10 | kept |
 | 5.11-56 | main | Where to get this link on Steam | link | page | settings-no-trade, settings-refused, settings |  | kept |
@@ -1777,3 +1787,19 @@ Every wording each mark caught, counted over the unique strings of sections 1 an
 
 **Placeholders still in the product (`PH`).** The legal identification values and the footer's identification line are placeholder fields by `D-124` and node `0.2`; `Clause text, written by counsel.` and `Clause text.` stand where the legal clauses go. Their labels are copy; the values are not rewritten by Voice.
 
+## Written for D-327, 23 December 2026
+
+| Where | String | Why |
+|---|---|---|
+| Catalogue, What the numbers mean | the rule of the risk band, as printed on the page | the band is counted from the table |
+| Case screen, Open | Not opened: opening cases is closed until {date} by the {limit} you set. What is in force | a limit holds where the money goes |
+| Case screen, after a sale | It is sold. The coins are on your balance. | the saved line goes with the item |
+| Responsible play, Deposit limit | A crypto transfer sent from your own wallet cannot be stopped, so it still arrives and counts toward the limit. | told before Save |
+| Profile, messages | How a daily case opens. Wager 5.00 coins on cases since 00:00 UTC and Silver opens for the day. More wagered opens a higher tier. The count starts again at 00:00 UTC and nothing carries over. See the daily cases | the case is earned, not free |
+| Profile, messages | Delete all {n} for good? / You deleted them. New ones will be listed here. You can switch this channel off in Settings. | a second press, and true words after |
+| Settings, Country | Saved. Last changed {date} | the press answers |
+| History, a round with no proof | This round is older than the ledger, which began on 12 January 2026. No seed or nonce was kept, so ... | the exception has a date |
+| Home, questions | Every round since 12 January 2026 has a proof you can recompute without an account. | the same |
+| Send to Steam, paused | Why, and what happens next / This withdrawal waits below, unchanged. | one title, one reason |
+| Send to Steam, upheld | The check is over. We checked three deposits made with payment methods in different names, and withdrawals stay paused. Your balance and items stay yours. / Withdrawals stay paused: three deposits were made with payment methods in different names. Appeal closed. | the check is not running any more |
+| Deposits, Withdrawals | Amount | Credited stood over a declined payment |

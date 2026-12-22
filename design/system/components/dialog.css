@@ -147,3 +147,6 @@
 /* a small button at the 44px floor on a phone, in a layer (the filter drawer's head, D-246): the layer measures the window (D-287, Q3), so the
    Dialog sets its Button's mode here, moved from button.css at stage 10 step 4 (D-290); layout.css does the same for the page column */
 @media (width < 37.5rem) { .dialog .button--s-tap { min-height: var(--size-tap); } }
+
+/* standing in a page, not as a sheet on the window, the card keeps its corners on a phone (D-327) */
+.shell__main > .dialog--signin { border-radius: var(--radius-m); }

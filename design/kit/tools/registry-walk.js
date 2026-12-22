@@ -26,6 +26,12 @@ const named = new Set(recs.map(f => f.split(/[?#]/)[0])), orphan = files.filter(
   await Promise.all([0, 1, 2, 3, 4, 5].map(async () => { const p = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); let f; while ((f = q.shift())) { if (await visit(p, f, true)) { opened++; done.add('design/' + f); } } await p.close(); }));
   const rest = [...links.keys()].filter(k => !done.has(k)), grey = rest.filter(k => /^wireframes\//.test(k)); let ok = 0; const r2 = rest.filter(k => /^design\/[\w-]+\.html/.test(k)), other = rest.filter(k => !r2.includes(k) && !grey.includes(k)); const n2 = r2.length;
   await Promise.all([0, 1, 2, 3, 4, 5].map(async () => { const p = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); let k; while ((k = r2.shift())) { if (await visit(p, k.slice(7), false)) ok++; else bad.push('  from ' + links.get(k)); } await p.close(); }));
+  /* a case's tile leads to that case: the tile's name against the H1 of the page it opens (D-326; 43 tiles led to Ironbound unseen, since an address that opens is not yet the right one) */
+  const tp = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }), tiles = new Map(); let wrong = 0;
+  for (const f of files.filter(f => /case-tile__link/.test(fs.readFileSync(path.join(ROOT, 'design', f), 'utf8')))) for (const m of fs.readFileSync(path.join(ROOT, 'design', f), 'utf8').matchAll(/case-tile__link" href="([^"]+)" aria-label="([^",]+)/g)) tiles.set(m[1].replace(/&amp;/g, '&') + '|' + m[2], f);
+  const asked = new Map();
+  for (const [k, f] of tiles) { const [h, n] = k.split('|'); if (!asked.has(h)) { await tp.goto(BASE + 'design/' + h, { waitUntil: 'domcontentloaded' }); asked.set(h, (await tp.locator('h1').first().textContent()).trim().toLowerCase()); } if (asked.get(h) !== n.toLowerCase()) { wrong++; bad.push(f + ': the tile ' + n + ' opens ' + asked.get(h)); } }
+  console.log(`case tiles: ${tiles.size} kinds, ${wrong} open another case`);
   await b.close();
   console.log(`screens ${D.screens.length}, records ${recs.length}, opened ${opened} (with the pages no record names)`);
   console.log('pages of design/ no record names: ' + (orphan.join(', ') || 'none'));

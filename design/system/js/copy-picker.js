@@ -19,7 +19,7 @@
       [39.03, 0.2226556, 5], [40.30, 0.3189648, 4]] },
     deagle: { w: 'Desert Eagle', s: 'Blaze', wear: 'Minimal Wear', ours: 12.05, total: 74, tier: 3, img: 'desert-eagle-blaze', offers: [
       [13.60, 0.1034146, 0], [13.97, 0.0902115, 0], [14.40, 0.1149456, 0], [14.75, 0.1109874, 2], [15.77, 0.1012467, 4], [16.88, 0.1222424, 3]] },
-    glockfn: { w: 'Glock-18', s: 'Water Elemental', wear: 'Factory New', ours: 4.20, total: 0, tier: 4, img: 'glock-18-water-elemental', offers: [] },
+    glockfn: { w: 'Glock-18', s: 'Water Elemental', wear: 'Field-Tested', ours: 4.20, total: 0, tier: 4, img: 'glock-18-water-elemental', offers: [] },
     awp: { w: 'AWP', s: 'Asiimov', wear: 'Field-Tested', ours: 66.05, total: 230, tier: 2, img: 'awp-asiimov', offers: [
       [61.20, 0.2214378, 0], [62.75, 0.3011462, 4], [64.10, 0.1893350, 0], [66.90, 0.2650014, 0], [69.40, 0.3377921, 5]] }
   };
@@ -154,7 +154,7 @@
     var d = Math.round((ours - cost - st.prior) * 100) / 100;
     put('ours', fmt(ours)); put('cost', fmt(cost)); put('sum', fmt(Math.abs(d))); put('way', d >= 0 ? 'Added to your balance' : 'Taken from your balance');
     if (st.prior) { var p = document.querySelector('[data-struck-prior]'); p.hidden = false; p.querySelector('.kv__v').textContent = fmt(st.prior) + ' coins'; }
-    if (st.hist) { var h = document.querySelector('[data-struck-hist]'); h.hidden = false; h.querySelector('ol').innerHTML = st.hist + '<li class="steps__i is-done"><span class="steps__n">Trade offer sent again</span><span class="steps__t">0:00 &middot; 21 Aug 09:31</span><span class="steps__who">waiting on you</span></li>'; }
+    if (st.hist) { var h = document.querySelector('[data-struck-hist]'); h.hidden = false; h.querySelector('ol').innerHTML = st.hist + '<li class="steps__i is-done"><span class="steps__n">Trade offer sent again</span><span class="steps__t">21 Aug 2026, 09:31</span><span class="steps__who">waiting on you</span></li>'; }
     [['balance', 74.20 + d], ['held', 140.95 - ours]].forEach(function (m) { var n = document.querySelector('[data-money="' + m[0] + '"]'); if (!n) return; var v = fmt(m[1]), a = n.closest('[aria-label]'); n.lastChild.textContent = v; if (a) a.setAttribute('aria-label', a.getAttribute('aria-label').replace(/[\d.]+(?= coins)/, v)); });
   }
   [].forEach.call(document.querySelectorAll('[data-wd-root]'), mount);

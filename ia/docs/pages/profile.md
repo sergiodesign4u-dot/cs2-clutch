@@ -333,3 +333,5 @@ The baseline's profile shows the daily mechanic **compressed**, with no ladder: 
 | Row | Was | Now | Rule |
 |---|---|---|---|
 | `5.10-12` | Your public page | Your public profile | Glossary N3: public profile for what others see; matches the Settings switch 'Public profile' |
+
+**Updated 23 December 2026, `D-327`:** the daily case says what was wagered since 00:00 UTC and nothing of a next tier; Delete all messages asks once more.

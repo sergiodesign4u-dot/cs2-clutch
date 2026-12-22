@@ -15,7 +15,7 @@
 
 /* BEFORE YOU OPEN: two plates side by side, each with a striped tile in a mode colour and its mark, a heading, its line and its route; one
    column under 760px. The plate takes a light from its corner in the tile's colour. Contains Icon and Text link. */
-.before { display: grid; grid-template-columns: repeat(2, minmax(0, 600px)); justify-content: center; gap: var(--space-3); }
+.before { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 .before__p { --before-g: var(--bg-mode-cases); --before-c: var(--line-lit-on-plate); position: relative; display: flex; align-items: flex-start; gap: var(--space-4); margin: 0; padding: 20px 22px; border-radius: var(--radius-m); overflow: hidden;
   background: radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, var(--before-c) 14%, transparent), transparent 55%), var(--bg-before-plate); box-shadow: var(--depth-before-plate);
   color: var(--text-body); font-size: var(--size-label); line-height: 1.55; } /* 20px 22px: v4 .wf-case-info[data-v="d"] > p padding */

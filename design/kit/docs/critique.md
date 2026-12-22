@@ -603,3 +603,153 @@ A list of what the stage promised, not of defects.
 | No new screen, `wireframes/` untouched | done, both by `git diff` |
 | A real iPhone, Firefox | **not done:** never opened in this stage |
 | The stage closed by the ritual | done, `D-311` |
+
+## Stage 12, step 7: the check, first pass, 22 Dec 2026
+
+Four sets, each taken whole before they were put together: Codex over the source in two tasks, an impeccable design review and an impeccable audit by two subagents that did not see each other, and Claude's walk of the rules of use over 132 states at two widths. The founder's page is `design/kit/critique-12.html`.
+
+### Yours to decide
+
+| # | Question | What was seen | Recommended | Answer |
+|---|---|---|---|---|
+| 1 | The odds of Nightfall and Warsteel | In Nightfall the dearest item, AK-47 Redline at 47.30, comes 56.45 % of the time and a cheap MP9 7.3 %. Eight more cases are Ironbound scaled down, so a Redline is worth 3.05 beside "Steam 50.43". The same skin is dearer in a worse wear. All of it came with the grey samples. | Rework the samples: one price list by skin and wear, common items often and Covert under 1 % (untrue, corrected by `D-327`: up to 4 %), expected value and return counted again. The grey keeps its old figures. | accepted, done, `D-326` |
+| 2 | Withdrawal in progress has nothing to press | "Waiting for you in Steam", and no way to the offer. | A filled Open the offer in Steam, and a quiet Back to My items. | accepted, done, `D-326` |
+| 3 | After a reveal on a phone, Sell and Open again are under the bar | They start at 693 to 783px of 740; the lines on price, float and pattern stand above them. | Acts right under the card, the details below them. | accepted, done, `D-326` |
+| 4 | The fire of a rare drop covers Menu on a phone | You chose the fire; the button under it was not looked at. | The header stands above the fire. The fire itself does not change. | accepted, done, `D-326` |
+| 5 | Pink buttons under the pointer and on focus | White on the lit pink is 4.08; the norm is 4.5. At rest 4.53. | The lit face a shade deeper, until it passes. One token, every filled button. | accepted, done, `D-326` |
+| 6 | Pay on a phone | Pay stands 1 200px down on Deposit. Send to Steam keeps its act at the bottom of the screen. | The same fixed bar: the total and Pay. | accepted, done, `D-326` |
+| 7 | The head of the account pages on a phone | On My items the first section starts at 778px of 740, on History at 672. | On every page but My items the head is the picture, the name and the tabs. My items stays as you chose it. | accepted, done, `D-326` |
+| 8 | A guest who asks how it works | "How a withdrawal settles" and "Check your settings" open somebody's signed-in account. | A guest gets Sign in, as on Home's other links. | accepted, done, `D-326` |
+| 9 | Coldfront week has ended | The banner counts 00 00 00 00 since 30 November. | The countdown always ends some days ahead in the prototype, and an ended state for the build goes to the backlog. | accepted, done, `D-326` |
+| 10 | A closed country | The reason names a commission of one American state, and "You can still browse" has no act. | "This region" in place of "this country", and a Keep browsing act. | accepted, done, `D-326` |
+
+### To correct
+
+| # | Class | Found by | Where | What | Verified | Correction | Status |
+|---|---|---|---|---|---|---|---|
+| 1 | Links | impeccable | Home, Catalogue, 16 pages | 43 case tiles open Ironbound: Warsteel, Coldfront, Nightfall and Emberforge lead to case.html with no case named. All cases on Home leads there too. Missed at step 6: that check asked whether a link opens, not whether it opens the case it names | yes, counted | name the case in each tile; add Emberforge to the samples; the check compares the name on the tile with the page | done, `D-326` |
+| 2 | Numbers | impeccable | Provably fair, Public result, every round | the SHA-256 of the printed seed is not the printed hash, while the page says "Your recomputation and ours agree" | yes, 4 of 4 rounds | real seeds and hashes, made once by script; the ticket follows the recipe the page prints | done, `D-326` |
+| 3 | Numbers | impeccable | Case screen, the outcome | the float is drawn from 0.01 to 0.39 whatever the wear: a Battle-Scarred item gets 0.19 | yes, stage.js | draw it inside the wear it is printed with | done, `D-326` |
+| 4 | Numbers | Claude | The feed | the chance that sets the rare mark differs from the case table on 10 of 12 drops: AWP Asiimov 1.8 against 0.11 | yes | read it from the round | done, `D-326` |
+| 5 | Numbers | impeccable | Profile against its message | 0 daily cases available, 0.00 of 5.00 wagered, and a message "Your daily case is waiting"; Home says 87.50 wagered | yes | one declaration: 87.50 wagered, two tiers open | done, `D-326` |
+| 6 | Numbers | impeccable | Deposit, crediting | shows $40.00 and leaves out the 42.00 coins with the bonus that the step before promised | yes | add the line with coins and bonus | done, `D-326` |
+| 7 | Numbers | impeccable | Case screen, Best drops | "By value" leaves out dearer items that are on record; a case with no round on record stands over 75 000 observed rounds | yes | fill from the same table; the empty line only where the count is zero | done, `D-326` |
+| 8 | Way out | impeccable | History, With Steam | the row does not lead to the withdrawal it names | yes | link the row | done, `D-326` |
+| 9 | Way out | impeccable | Provably fair from a result | Recompute it yourself opens the top of the page; the form's act is 2 957px down at 360 | yes, measured | open at the form | done, `D-326` |
+| 10 | Way out | impeccable | System pages | "Quote this to support", and no Support beside it | yes | a link to Support | done, `D-326` |
+| 11 | Keyboard | impeccable | Every page with the bottom bar, 360 | focus lands wholly behind the bar: 6 controls on History | yes, in Chromium; the same under the header was reported on Home and History and did not repeat on Settings | scroll padding for the bar and the header, once in the system | done, `D-326` |
+| 12 | Keyboard | impeccable | Every page, 1440 | about 40 stops before the content and no way past them | yes, counted by the audit | a Skip to content link | done, `D-326` |
+| 13 | Large text | impeccable | Case screen, Responsible play, Deposit | with the browser's text at 200 %, ticket ranges, limits and badges are cut | by the audit's pictures | let the grid drop a column and the values wrap; badge height in rem | done, `D-326` |
+| 14 | Large text | impeccable | Home, the hero | two pins overlap with wide text spacing | by the audit's picture | one wrapping row | done, `D-326` |
+| 15 | Press area | impeccable | Breadcrumb, text links, checkboxes, 360 | 14 to 21px high; the system asks for 44, 32 at the least | by the audit | the centred press area other small controls have | done, `D-326` |
+| 16 | Hierarchy | impeccable | Send to Steam, 360; Catalogue, 1440 | the page's title is 21px over a 20px section title; in the catalogue 30px over 36px | yes, measured | the title a step above its sections | done, `D-326` |
+| 17 | Words | Codex | Responsible play | the search description differs from its node and uses Withdrawal where the glossary says Send to Steam | yes | the node's line | done, `D-326` |
+| 18 | Words | impeccable | Withdrawal in progress | "0:04, within 0:15", "48:00" with no units, and an empty dash | yes | minutes and hours in words, no dash | done, `D-326` |
+| 19 | Words | impeccable | Whole product | two date forms, "7.30%" beside "94.2 %", "favourite" beside "favorite" | yes for the spelling | one form each | done, `D-326` |
+| 20 | Words | impeccable | Send to Steam | "Three things can stop a withdrawal" directly over "What can stop it" | by the picture | keep one | done, `D-326` |
+| 21 | Look | impeccable | Provably fair | a match is a plain white line; Home shows the same fact with a green tick | by the picture | Home's tick | done, `D-326` |
+| 22 | Look | impeccable | Responsible play, 1440 | its own narrower column, and 32px under a section title where others have 16 | by the audit's measure | the neighbours' grid and gap | done, `D-326` |
+| 23 | Look | impeccable | Provably fair | hash and seed fields are about 120px tall for one line | by the picture | height by content | done, `D-326` |
+| 24 | Theme | impeccable | Every page | the browser is not told the page is dark, so its own bars may be light | yes | one line in base.css | done, `D-326` |
+| 25 | Records | Codex | README | 73 components in the row of stage 08, 80 today | yes | say it is the count at that stage | done, `D-326` |
+
+### Left, and why
+
+| What | Why |
+|---|---|
+| Weight of Home, 8.7 MB on a phone and 10.2 on a desktop; 104 css requests; pictures larger than drawn | the build: bundling, sizes and formats are its work. Written into the handoff |
+| 88 movements at rest on the case screen | the build measures it on a real phone; less motion stops them all |
+| The banner's film has no pause of its own | handoff, the accessibility list |
+| Page titles in several looks, the two heads of the account pages at 1440, green on "-11% vs Steam" | each is a look you chose; left as they are |
+| The catalogue's rows and the empty column on Settings and Support at 1440 | looked at again after the fixes, on one page |
+| A picture for a shared result, "This document has changed N times" | no artwork and no words yet: stage 13 |
+
+### Withdrawn on verification
+
+| What | Found by | Where | Why |
+|---|---|---|---|
+| The detector: 249 marks | impeccable | black text, one flat size, two empty phrases | the text is white in the browser, the titles are 28 to 40px, the phrases say a fact |
+| A heading level skipped, 10 pages | Codex, impeccable | H1, then H3 Sign in | the H3 is in a closed dialog |
+| Pixel values and a font name | Codex | five block sizes; Arial in the payment marks | each is a named size of one block (D-278); the marks are drawings |
+| 128 grey pages in one record, 133 in another | Codex | census.md, README | five grey pages play inside another address |
+| Badges at 10px, arrows at 9px | Claude | the whole product | the badge is a decision (D-209); the arrows are drawings, not text |
+| See it as a stranger does opens the owner's page | impeccable | Profile | the page shows what a stranger sees and says so |
+
+### Stage 12, step 7: the second look, after the corrections
+
+| Found by | Where | What | Status |
+|---|---|---|---|
+| Codex | samples.js | the Steam price of one AK-47 Redline read 50.43 and 50.42 | corrected |
+| Codex | gate-notlaunched, gate-unavailable | "You can still browse." with no act | corrected: Keep browsing on all three refusals |
+| Codex | gate-notlaunched | "this country" where the log says "this region" | withdrawn on verification: the region wording answers a reason given by one state; here the whole country is not open, and the word is right |
+| Claude | Case screen, 360 | links under the outcome lay over each other and took each other's press | corrected |
+| Claude | Home, 9 pages | the short hash ended in figures the full one does not have | corrected |
+| Claude | Deposit, crediting, 360 | the wait stood in a column one word wide | corrected in Status steps |
+| Claude | every page, text at 200 % | 3px of sideways scroll from the footer's figures | corrected |
+
+## Stage 12, before the close: the audit of everything, 22 Dec 2026
+
+Asked for by the founder before the commit of `D-326`. Three subagents that did not see each other (the look, the behaviour, the product against its research) and Codex in two tasks (the system, the words and data). The page is `design/kit/audit-12.html`.
+
+### Yours to decide
+
+| # | Question | What was seen | Recommended | Answer |
+|---|---|---|---|---|
+| 1 | Which cases are called low risk | The page says the risk is read from the drop table. It is typed by hand and follows the price. Warsteel is Low, and 63 % of its opens give an item worth 0.31 for a price of 4.90. Coldfront is the same: 64 %, for 2.10. | Count the label from the table, by the chance to get the price back, and print the rule. Some cheap cases become High. | accepted, done, `D-327` |
+| 2 | Settings says every sale asks first | Settings: "Selling, sending to Steam and cashing out always ask you first." After an open, Sell sells on the first press, as you chose. My items does ask. | Keep the one press and correct the sentence: My items asks, the outcome does not. | accepted, done, `D-327` |
+| 3 | The daily case on Profile | "87.50 of 100.00 coins, wagered toward the next tier" is the climb you took off Home (D-220). The message says "It costs nothing", and the case is earned by wagering. The ring around 1 measures nothing. | Home's words: wagered since 00:00 UTC. The message says what opens it. The ring goes, the chest takes its place. | accepted, done, `D-327` |
+| 4 | Live drops shows more rare wins than the odds give | 5 of 12 tiles are Covert; the tables give 2 to 7 %. The same Vulcan win came twice within half a minute. | Draw the strip from the tables' own mix, with one rare arrival kept for the show. | accepted, done, `D-327` |
+| 5 | Large numbers in the footer and Trustpilot | 367 013 504 cases opened, 3 349 339 upgrades while Upgrade is not launched, 4.1 from 1 870 reviews. Nothing on the page says they are samples. | Take Upgrades out now. The rest stay as samples in the prototype and go on the handoff list: live source or not shown. | accepted, done, `D-327` |
+| 6 | Item cards on a phone | On My items and Public profile one item takes 355px and half of it is air. Seven items are 5 300px. The Case screen shows the same item as a compact row. | The row of the Case screen on both pages. | accepted, done, `D-327` |
+| 7 | Deposits and Withdrawals in History | Rounds has pictures and gold values. The next two tabs look like an admin table: machine dates, white sums, no picture. | Keep the table; add the item's or method's picture, gold sums and one date form. | accepted, done, `D-327` |
+| 8 | Daily cases is louder than the page | On Home its title is 36px, the page's own is 28, other sections 26. | The size of the other sections. The chests and colour already carry it. | accepted, done, `D-327` |
+| 9 | Emberforge stands alone | In the catalogue at 1440 Featured has five cases in rows of four: one case and three empty places. | Five in a row for Featured, as on Home. | accepted, done, `D-327` |
+| 10 | One look for the same thing | Money is written four ways, a skin's picture has four frames, text links have five looks, wear is written four ways. | A price is gold with the coin; the skin stands in the lit hexagon; two link sizes with one arrow; one line for wear. | accepted, done, `D-327` |
+| 11 | The edge of a field | The edge of an empty field stands at 1.1 to 1.2 to 1 against its ground; the norm is 3. On a phone, fields outside Support have 14px text, and an iPhone zooms in on that. | A clearer edge on every field, and 16px text in fields on a phone. | accepted, done, `D-327` |
+
+### To correct
+
+| # | Weight | Class | Where | What | Found by | Correction | Status |
+|---|---|---|---|---|---|---|---|
+| 1 | high | Money | Case screen, signed in | The RTP figure is gone from the line at Open. Broken by the last batch of corrections | all three | read it from the case's data, and a check that it is there | done, `D-327` |
+| 2 | high | Trust | Case screen, signed in | The hash shown before an open is a random string; the check afterwards shows another | research | choose the round first and print its own hash | done, `D-327` |
+| 3 | high | Limits | Case screen, Deposit | Self exclusion, a cool down and a deposit limit close nothing outside Responsible play | research | Open, Pay and Add funds read the limits and refuse with the reason and the end date | done, `D-327` |
+| 4 | high | Widths | History: Deposits, Withdrawals, Cash out | At 600 to 1024px the last column runs off the page, by up to 140px, and cannot be reached | behaviour | cards until the table truly fits | done, `D-327` |
+| 5 | medium | Money | Case screen after an open | Value of items held stays 140.95 after a win and after a sale | behaviour | both header figures move together | done, `D-327` |
+| 6 | medium | Words | Case screen after a sale | "Saved to My items" still stands under "Sold" | behaviour | the line goes with the item | done, `D-327` |
+| 7 | medium | Trust | History, Public result against Home | "Every round has a proof", and rounds of August 2026 have none | research | date the exceptions before 12 Jan 2026, when the ledger began | done, `D-327` |
+| 8 | medium | Trust | Best drops | A bot stands among winners with no word "bot" | research | leave bots out of winners | done, `D-327` |
+| 9 | medium | Limits | Responsible play | A session limit leaves "In force now" once a cool down starts; its answer does not say which case happened | behaviour | show every limit in force; answer exactly | done, `D-327` |
+| 10 | medium | Limits | Responsible play, Deposit | That a deposit limit cannot stop a crypto transfer is told only on the crypto page | research | say it beside the limit, before Save | done, `D-327` |
+| 11 | medium | Words | Withdrawal, restriction | The paused page says one reason four times; the upheld page still says "while we check" | look, research | one title, one reason; the upheld page says the check is over | done, `D-327` |
+| 12 | medium | Widths | Header, 900 to 1155px beside the project's side list | The logo lies over the balance and Add funds | behaviour | the logo keeps clear of the figures | done, `D-327` |
+| 13 | medium | Widths | Profile, 390 to 430px | The chest lies over "00:00 UTC" | behaviour | the picture waits for room | done, `D-327` |
+| 14 | medium | Act | Profile, Delete all messages | One press deletes all, and the page says "Nothing has been sent to you" | behaviour | a second press, and true words after | done, `D-327` |
+| 15 | medium | Press area | Footer and text links, 390px | 20px and 15px high. The last log said done; it was done for the breadcrumb and checkbox only | behaviour | the 44px press other links have | done, `D-327` |
+| 16 | medium | Records | D-326 and the last log | "Covert under 1 %" is untrue: 1.15 in Ironbound, up to 4.0 in Riftwork | research, behaviour | correct the record: one very rare under 1 %, as you asked in D-217 | done, `D-327` |
+| 17 | medium | Dates | History, Withdrawal, Best drops, the outcome | Three date forms, some with no year; one round is dated 22 Dec and 21 Aug | all | one form, and the time comes from the round | done, `D-327` |
+| 18 | medium | Search | Home | The title is "Home, CS2 Clutch in colour", with no description | research, Codex | the lines of the Home node | done, `D-327` |
+| 19 | medium | Spacing | Case and Send to Steam on a phone; page heads and Crediting at 1440; case tiles on a phone | Plates 12px off the edge, a 120px hole over Support, head text 16px left of the content, half the page empty, a price far from its case | look | one edge, one rhythm | done, `D-327` |
+| 20 | low | Numbers | Home, History | 87.50 coins wagered today, and no round of today in History | research | today's rounds in the samples | done, `D-327` |
+| 21 | low | Look | Sign in on a phone; Provably fair; Sold | Square corners on a card; the tick is not Home's; the label sits against the edge | look, behaviour | the system's own forms | done, `D-327` |
+| 22 | low | Words | Deposits; Settings; case pages | "Credited" over a declined payment; Save country gives no answer; "favour" beside "favor" | behaviour, research | Amount; Saved; one spelling | done, `D-327` |
+| 23 | low | Look | Empty states | Some with an act, some with none, some with no icon | look | one form: icon, title, one act | done, `D-327` |
+| 24 | low | System | legal.css; four colours | The contents list moves outside the four named exceptions; four raw colours are read by several components with no role | Claude, Codex | move the motion to the system; give the colours roles | done, `D-327` |
+| 25 | low | Records | IA nodes; the stand | The nodes stopped following decisions after D-208; one dead link on the stand | research, behaviour | a dated line in each changed node; the link | done, `D-327` |
+
+### Left, and why
+
+| What | Why |
+|---|---|
+| What happens to money and items when a restriction is upheld | open since stage 03: a founder and a lawyer decide it. The false sentence goes, the question goes to the handoff |
+| Social links lead nowhere | the addresses do not exist yet: handoff |
+| At 1920 nine drops stand eight and one, and the ticker ends early | a wide-screen matter, for the handoff list |
+| Rounds and coins do not travel between pages | known, backlog row 32: real data |
+
+### Withdrawn on verification
+
+| What | Found by | Why |
+|---|---|---|
+| motion.md counts 59 states and 71 components | Codex | a dated record of stage 11, true on its day |
+| Text over artwork below the norm in several places | behaviour | closed accordions and a few pixels of a picture |
+| A filled Add funds beside another filled act | look | a named exception (R1) |

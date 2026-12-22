@@ -88,7 +88,7 @@
 .rail__item[aria-current="page"]::before { opacity: 1; }
 .rail__item[aria-current="page"]::after { opacity: 1; transform: none; }
 /* under the pointer and for the keyboard: a live row takes its card and its object, a row not launched turns white on its card */
-.rail__item:focus-visible { outline: var(--size-edge) solid var(--color-blue); outline-offset: calc(-1 * var(--size-edge)); }
+.rail__item:focus-visible { outline: var(--size-edge) solid var(--accent-cool); outline-offset: calc(-1 * var(--size-edge)); }
 .rail__item:not(.rail__item--later):focus-visible { color: var(--text-on-plate); }
 .rail__item:not(.rail__item--later):focus-visible::before { opacity: 1; filter: brightness(1.08); }
 .rail__item:not(.rail__item--later):focus-visible::after { opacity: 1; transform: translateY(calc(-1 * var(--size-lift))) rotate(-3deg) scale(1.06); }
@@ -110,7 +110,7 @@
 .rail__amb-i { position: relative; display: grid; container-type: inline-size; }
 .rail__amb-i > .button { width: 100%; }
 .rail__social-h { display: block; margin: var(--space-3) var(--space-3) var(--space-2) var(--rail-social-start); color: var(--text-meta); font-size: var(--size-chip); font-weight: 500; }
-.rail__social-row { display: flex; justify-content: space-between; margin: 0 var(--rail-social-end) 0 var(--rail-social-start); color: color-mix(in srgb, var(--text-meta) 60%, var(--color-ticker)); font-size: var(--rail-social); line-height: 1; }
+.rail__social-row { display: flex; justify-content: space-between; margin: 0 var(--rail-social-end) 0 var(--rail-social-start); color: color-mix(in srgb, var(--text-meta) 60%, var(--bg-bar)); font-size: var(--rail-social); line-height: 1; }
 .rail__social-row .icon { opacity: .8; }
 /* the toggle, a burger tile, and the dimmed page under the open rail */
 .rail__toggle { display: none; }

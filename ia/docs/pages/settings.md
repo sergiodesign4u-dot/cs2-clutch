@@ -430,3 +430,5 @@ Sound, language, the break tool and sign out are all somewhere already. ~~**They
 | **The `0.13` row** | Section 5, and it is the third of three that record has owed since `D-36` | Node `0.13` |
 
 **And what belongs elsewhere.** The words on this page: stage 05. How it looks: stages 06 and 07. Whether a name change is ever added: `5.10`, which already refused it and named the route. The market control: `0.12` and `2.1`. The break tool: `6.1`.
+
+**Updated 23 December 2026, `D-327`:** Sell on the outcome sells on one press, and the page says so; Save country answers.

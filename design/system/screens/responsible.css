@@ -18,11 +18,12 @@
 }
 @container page (width >= 51.875rem) {
   /* the head stands as a band by the Page head pattern, patterns/page-head.css (D-281) */
-  .shell__main > .rp-head + .limits { margin-inline: auto; } /* the panel in the middle of the column, the founder at D-249: "I would centre the blocks"; the head's words stay at the band's left, D-250 */
 }
 
 /* THE PANEL'S PARTS under their Section heads: what these tools do, what a limit closes, the four limits, help that is not ours */
-.shell__main > .limits { gap: var(--space-6); }
+.shell__main > .limits { gap: var(--space-6); max-width: none; } /* the page's own column, as every other screen's blocks stand (D-326; it was a 720px measure in the middle, D-249) */
+.rp-sec > .sec-head { margin-bottom: 0; } /* the section's own 16px gap, not two of them (D-326) */
+@container page (width >= 60rem) { .shell__main > .limits { grid-template-columns: repeat(2, minmax(0, 1fr)); } .shell__main > .limits > * { grid-column: 1 / -1; } .shell__main > .limits > .rp-sec:is([aria-labelledby="h2-what"], [aria-labelledby="h2-closes"]) { grid-column: auto; } }
 .rp-sec { display: grid; gap: var(--space-4); min-width: 0; }
 .rp-sec > .prose > p { margin: 0; }
 .rp-sec > .prose > p + p { margin-top: var(--space-3); }

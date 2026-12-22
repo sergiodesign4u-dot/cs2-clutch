@@ -20,3 +20,6 @@ html:has(.settle-bar) { scroll-padding-bottom: calc(var(--size-bar) + var(--size
 .settle-bar__sum { display: grid; gap: var(--space-1); min-width: 0; color: var(--text-body); font-size: var(--size-unit); line-height: 1.3; }
 @container page (width < 60rem) { .settle { padding: var(--space-4); } .settle__acts > [data-settle-go] { display: none; } } /* the bar carries Send there */
 @container page (width >= 60rem) { .settle-bar { display: none; } }
+.settle-bar--pay { margin-top: var(--space-4); }
+.settle-bar--pay.is-off { visibility: hidden; } /* Deposit's Pay: the bar steps aside while the dock's own act is on the screen (D-326) */
+@container page (width >= 51.875rem) { .settle-bar--pay { display: none; } }

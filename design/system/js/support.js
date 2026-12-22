@@ -38,8 +38,8 @@
   var id = root.querySelector('.ticket .copy-value__v'), at = root.querySelector('[data-at]'), fz = root.querySelector('[data-frozen]'), acts = root.querySelector('[data-what-acts]');
   if (fz) fz.remove();
   if (R) {
-    id.textContent = 'rp-2026-08-21-0041'; at.textContent = 'Round reported, 21 Aug 2026 09:31';
+    id.textContent = 'rp-2026-08-21-0041'; at.textContent = 'Round reported, 21 Aug 2026, 09:31';
     what.innerHTML = 'Our recomputation of this round did not match what we published, and the round is attached: <strong>' + R.w + ' ' + R.s + '</strong>, ' + R.at + ', nonce ' + R.nonce + '. We answer with what we found and what we do about it.';
     acts.innerHTML = '<a class="button button--ghost button--m" href="fair-prefilled.html?round=' + r + (KitLink('index.html') === 'index.html' ? '' : '&account') + '">The round</a>';
-  } else { id.textContent = 'sp-2026-08-21-0032'; at.textContent = 'Question sent, 21 Aug 2026 09:31'; what.textContent = 'We answer at the address you gave.'; acts.remove(); }
+  } else { id.textContent = 'sp-2026-08-21-0032'; at.textContent = 'Question sent, 21 Aug 2026, 09:31'; what.textContent = 'We answer at the address you gave.'; acts.remove(); }
 })();

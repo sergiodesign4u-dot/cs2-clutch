@@ -2,7 +2,7 @@
    system's classes. The rows are in the markup, each with data-kase, data-state and data-at.
    - Case and date are Select menus (kit.js says which option was taken with its "pick" event), Still held is a key that stays pressed.
    - The count beside the title follows what is shown; with nothing left the list gives way to the empty state, whose act puts every filter back.
-   - The clock is the prototype's now, 21 Aug 2026 09:31 (D-135). */
+   - The clock is the prototype's now, 21 Aug 2026, 09:31 (D-135). */
 (function () {
   var d = document, root = d.querySelector('[data-rounds]');
   if (!root) return;

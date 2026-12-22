@@ -281,3 +281,9 @@ Stage 13 takes this section as the first half of its onboarding gaps.
 
 - **Three cases have no coloured page.** Warsteel, Coldfront and Nightfall are linked from the feed to `wireframes/case.html?case=`, because `design/case.html` draws Ironbound alone. Closed at step 6, `D-325`: `design/case.html?case=` answers for every case.
 - **The width audit counts fewer pages than the grey holds** for 2.1 (3 against 5) and 7.1 (5 against 6). Its ruling is per screen, so nothing changes for a builder.
+
+## Step 7: the critique, corrected
+
+`D-326`. Ten answers and twenty-five corrections, each with its status in `critique.md`, "Stage 12, step 7", and on `design/kit/critique-12.html`. What a builder must know: a page's first element is the skip link of `design/kit/shell.html`; the figures of a case and a round come from `design/system/js/samples.js` alone, and `design/kit/tools/samples-check.js` recounts them; the cookie and gate pages are copies of Home and the case screen and take every change with them.
+
+`D-327`. The audit of everything before the close: eleven answers and twenty-five corrections, statuses in `critique.md`, "Stage 12, before the close", and on `design/kit/audit-12.html`. What a builder must know: a case's risk is counted from its table, never typed; every date carries its year; wear stands without brackets; a price is gold with the coin; the limits are read from `window.KitLimits`.

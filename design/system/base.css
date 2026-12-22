@@ -14,7 +14,8 @@
 *,
 ::before,
 ::after { box-sizing: border-box; }
-html { text-size-adjust: 100%; }
+html { text-size-adjust: 100%; color-scheme: dark; } /* the browser's own parts, a scrollbar, a select's list, are drawn dark with the page (D-326) */
+[data-theme="light"] { color-scheme: light; }
 [hidden] { display: none !important; } /* hidden means hidden for every component, whatever display its own file gives it; fifteen files had said so one by one (D-324). A layer's way out still plays: a transition of display outranks this line */
 
 /* kit.css line 5760: the page's type and ground. The shell's page layout and the screen's column moved to layout.css at step 6 (D-269, Q2),

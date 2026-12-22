@@ -22,8 +22,8 @@
 .daily {
   --daily-space-4-5: 20px; /* рішення користувача, D-209; the Daily head's column gap, the panel's inset on a phone, the least air over the cards; design/v4/daily-home.css: .dc-head, .dc (phone), .dc-cards */
   --daily-money-gap: 3px; /* рішення користувача, D-209; the coin to its figure inside a line of text; design/v4/daily-home.css: .dc-m gap */
-  --daily-heading: 2.25rem; /* рішення користувача, D-209; the Daily cases title inside its panel; design/v4/daily-home.css: .dc-t font-size */
-  --daily-heading-s: 1.75rem; /* рішення користувача, D-209; the same title on a panel under 761px; design/v4/daily-home.css: @container dc (max-width: 760px) .dc-t */
+  --daily-heading: var(--size-head-l); /* 26px, the size of every large section title; it was 36, over the page's own title; рішення користувача, D-327 */
+  --daily-heading-s: 1.3125rem; /* 21px, the large Section head on a phone (--sec-head-l-s); D-327 */
   --daily-name-s: 1.1875rem; /* the tier name on a phone; design/v4/daily-home.css: @container dc (max-width: 760px) .dc-name, 18 to 19 for large text, stage 06 critique row 7 */
   --daily-mark: 46px; /* рішення користувача, D-209; the striped calendar tile before the title; design/v4/heading-home.css: .dc-t::before */
   --daily-mark-s: 36px; /* the same tile on a panel under 761px; design/v4/heading-home.css: @container dc (max-width: 760px) .dc-t::before */
@@ -81,10 +81,10 @@
 /* the tiers: their colour, their case */
 .daily__cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); margin: max(var(--daily-space-4-5), calc((100cqi - 2 * var(--space-5-5) - 4 * var(--space-3)) / 5 * .825 - var(--daily-reach))) 0 0; padding: 0; list-style: none; }
 .daily__tier--silver { --tier-hue: var(--color-daily-silver); --tier-g: var(--gradient-daily-silver); --case-art: var(--art-daily-silver); }
-.daily__tier--nova { --tier-hue: var(--color-blue); --tier-g: var(--bg-mode-battles); --case-art: var(--art-daily-nova); }
+.daily__tier--nova { --tier-hue: var(--accent-cool); --tier-g: var(--bg-mode-battles); --case-art: var(--art-daily-nova); }
 .daily__tier--guardian { --tier-hue: var(--bg-case-violet); --tier-g: var(--gradient-daily-guardian); --case-art: var(--art-daily-guardian); }
 .daily__tier--legend { --tier-hue: var(--daily-hue-legend); --tier-g: var(--gradient-daily-legend); --case-art: var(--art-daily-legend); }
-.daily__tier--elite { --tier-hue: var(--color-gold); --tier-g: var(--gradient-daily-elite); --case-art: var(--art-daily-elite); }
+.daily__tier--elite { --tier-hue: var(--accent-gold); --tier-g: var(--gradient-daily-elite); --case-art: var(--art-daily-elite); }
 .daily__tier { position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: var(--space-2); min-width: 0; height: var(--daily-card); padding: var(--space-3-5) var(--space-3-5) var(--space-4); border-radius: var(--radius-m); background: var(--bg-act-stripes), var(--tier-g); box-shadow: var(--line-lit-top); color: var(--text-on-plate); transition: translate var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
 .daily__name { position: relative; font-size: var(--size-l); font-weight: 900; line-height: 1; text-transform: uppercase; text-shadow: var(--shadow-daily-name); }
 /* the card whose case opens now: higher, an edge of its own hue, its open control inside it */

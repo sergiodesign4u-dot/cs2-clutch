@@ -11,7 +11,7 @@
 
 /* One form in three axes. Tone: pink leads onward (the default), quiet is soft grey underlined for a source or a market, hi is white for a
    plate of its own colour. Content: in running text the link takes its text's size; standing alone it carries an arrow (--arrow). Size of a
-   standing link: S 12, M 13 (the arrow's own), L 16. The press floor is --tap. */
+   standing link: M 13 (the arrow's own), L 16; S 12 left by D-327. The press floor is --tap. */
 .link { color: var(--text-link); font-weight: 700; letter-spacing: var(--tracking-link); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }
 @media (hover: hover) { .link:hover { color: var(--text-hi); } }
 .link:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); border-radius: var(--radius-xs); }
@@ -24,13 +24,14 @@
 .link--arrow::before { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--size-tap)); height: max(100%, var(--size-tap)); translate: -50% -50%; }
 
 /* tone */
+.link:not(.link--arrow, .link--tap)::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, calc(var(--size-tap) - var(--space-5))); translate: 0 -50%; } .link { position: relative; } /* a link in running text takes its line and the gaps round it; one on its own line takes --tap's 44 (D-327) */
+
 .link--quiet { color: var(--text-body); font-weight: 400; text-decoration: underline; }
 /* white on a plate of its own colour (the Steam state, D-243; the account head's name line): it reads --text-on-plate, which the light theme leaves white, and it keeps its colour under the pointer */
 .link--hi { color: var(--text-on-plate); }
 @media (hover: hover) { .link--hi:hover { color: var(--text-on-plate); } }
 
 /* size, for a standing link; written after --arrow so it wins. Row 18 gave --s the 12px that --hi used to carry; row 20 gave --l the 16px of a sub line's link and of an answer's on What still works */
-.link--s { font-size: var(--size-chip); }
 .link--l { font-size: var(--size-text); }
 
 /* the press grown by 12px above and below (40px at a 16px line) and the room given back, for a link that sits in a row of acts or under an answer (row 21): vertical padding makes the target, the negative margin keeps the layout where it was */

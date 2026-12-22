@@ -39,9 +39,9 @@
 @media (hover: hover) { .item-card__share:hover { background: var(--bg-tile); color: var(--text-hi); } }
 .item-card__share:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
 
-.item-card__band { display: block; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-3)) var(--space-1); padding: var(--space-2) var(--space-3); border-bottom: var(--size-hairline) solid var(--line-soft); color: var(--text-meta); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.4; min-height: 2.8em; text-transform: uppercase; } /* two lines kept on every band, so a wrapped one and a short one sit alike (the grey's rule) */
-.item-card.is-sending .item-card__band { color: var(--color-pink-on-dark); }
-.item-card.is-sold .item-card__band, .item-card.is-gone .item-card__band { color: var(--text-hi); border-bottom-color: var(--color-line); }
+.item-card__band { display: grid; align-items: center; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-3)) var(--space-1); padding: var(--space-2) var(--space-3); border-bottom: var(--size-hairline) solid var(--line-soft); color: var(--text-meta); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.4; min-height: 2.8em; text-transform: uppercase; } /* two lines kept on every band, so a wrapped one and a short one sit alike (the grey's rule) */
+.item-card.is-sending .item-card__band { color: var(--text-sending); }
+.item-card.is-sold .item-card__band, .item-card.is-gone .item-card__band { color: var(--text-hi); border-bottom-color: var(--line-panel); }
 
 /* the skin in its tier's hexagon: a faint fill, then the lit hexagon, the skin over both, larger and turned, straightening and rising under the pointer */
 .item-card__art { position: relative; display: block; height: calc(var(--size-drop-v4) + var(--space-2)); margin: var(--space-2) 0; }
@@ -55,7 +55,7 @@
 /* the words: the gun, the skin, the wear in a step of its tier, then the value (the Figure, centred) and the line that names it in the ledger */
 .item-card__w { margin: 0; color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.3; text-transform: uppercase; }
 .item-card__s { margin: 0; overflow: hidden; color: var(--text-hi); font-size: var(--size-text); font-weight: 900; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
-.item-card__wear { margin: 0; color: color-mix(in srgb, var(--item-tier) 35%, var(--text-hi)); font-size: var(--size-unit); line-height: 1.3; }
+.item-card__wear { margin: 0; color: color-mix(in srgb, var(--item-tier) 35%, var(--text-hi)); font-size: var(--size-chip); line-height: 1.3; }
 .item-card > .fig { align-self: center; align-items: center; margin-top: var(--space-2); }
 .item-card__k { margin: 0; color: var(--text-body); font-size: var(--size-unit); }
 .item-card__facts { position: relative; z-index: 3; display: grid; gap: var(--space-1); margin-top: var(--space-2); padding-top: var(--space-2); border-top: var(--size-hairline) solid var(--line-soft); text-align: left; }
@@ -74,3 +74,26 @@
 @media (hover: hover) { .item-card:hover .item-card__acts, .item-card:hover .item-card__share, .item-card:hover .item-card__out { visibility: visible; } }
 
 @media (prefers-reduced-motion: reduce) { .item-card:hover { translate: none; } }
+
+/* ON A PHONE, a row: the skin in its hexagon at the left, the words at its right, as the Drop card's row on Case screen, a quarter of the
+   height it took. The acts of a ticked item open under it, in the flow, not over it (D-327) */
+@container page (width < 35.5rem) {
+  .item-card { display: grid; grid-template-columns: var(--size-card-art-s, 96px) minmax(0, 1fr); grid-auto-rows: min-content; column-gap: var(--space-4); row-gap: 0; align-content: start; padding: var(--space-3) var(--space-4); text-align: left; }
+  .item-card > * { grid-column: 2; }
+  .item-card > .item-card__band { grid-column: 1 / -1; min-height: 0; margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-4)) var(--space-2); padding: var(--space-1-5) var(--space-4); }
+  .item-card > .item-card__art { grid-column: 1; grid-row: 2 / span 5; align-self: center; height: var(--size-card-art-s, 96px); margin: 0; }
+  .item-card > .item-card__top { grid-column: 1 / -1; grid-row: 1; min-height: 0; height: 0; overflow: visible; align-items: flex-start; justify-content: flex-end; }
+  .item-card__top > .check { order: 1; } /* the tick at the row's end, clear of the skin */
+  .item-card__top > .item-card__share { margin: calc(-1 * var(--space-1-5)) 0 0; }
+  .item-card:has(> .item-card__top) > .item-card__art { grid-row: 2 / span 4; }
+  .item-card > .fig { align-self: start; align-items: flex-start; margin-top: var(--space-1); }
+  .item-card > .item-card__facts { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1) var(--space-5); }
+  .item-card > .item-card__facts .kv { gap: var(--space-2); }
+  .item-card > .item-card__facts .kv__k { white-space: nowrap; letter-spacing: normal; }
+  .item-card > .item-card__facts > .item-card__out { display: none; grid-column: 1 / -1; }
+  .item-card:is(:focus-within, :has(.item-card__top input:checked)) > .item-card__facts > .item-card__out { display: flex; }
+  .item-card > .button { grid-column: 1 / -1; }
+  .item-card > .item-card__acts { position: static; grid-column: 1 / -1; display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--space-3); padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .item-card:is(:focus-within, :has(.item-card__top input:checked)) > .item-card__acts { display: grid; }
+  .item-card > .item-card__acts > :is(:nth-child(3), .note) { grid-column: 1 / -1; }
+}

@@ -243,7 +243,7 @@
 | **A line that shares a result**, Emotional Job 2 | Names the round as well as the item, so the share carries its own proof | "Share this round" | "Share it" |
 | **A name in the ticker**, Social Job 2 | A real account name; a bot is named as one | "quill, a bot" | An invented name; a bot shown as a person |
 | **Consent** | The person speaks as "I"; the documents carry their glossary names; one statement per box, `D-58` | "I agree to the Terms of use and the Privacy policy." · "I declare that I am 18 or over." | "I agree to the Terms and Conditions" |
-| **Figures, dates and times** | A figure is never split from its unit; dates read "21 Aug 2026", times "09:31", with the zone where a deadline depends on it | "Ends 25 Aug 2026, 09:31 UTC" | "25/08", "in 3 days" for a deadline |
+| **Figures, dates and times** | A figure is never split from its unit; dates read "21 Aug 2026", times "09:31", a date with a time "21 Aug 2026, 09:31", a percent with no space, "94.2%" (`D-326`), with the zone where a deadline depends on it | "Ends 25 Aug 2026, 09:31 UTC" | "25/08", "in 3 days" for a deadline |
 
 ### What the phase adds to the rule
 

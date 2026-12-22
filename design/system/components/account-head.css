@@ -88,6 +88,10 @@
   .account-head__figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); flex-basis: 100%; }
   .account-head__money { padding: var(--space-3); }
   .account-head__add { flex-basis: 100%; }
+  /* on a phone the head is the picture, the name and the tabs: the ID, the Steam account and the money are in the header and on Settings, and the page's
+     own subject starts on the first screen (D-326). My items keeps the whole stage */
+  .account-head:not(.account-head--stage) :is(.account-head__id, .account-head__steam, .account-head__money) { display: none; }
+  .account-head:not(.account-head--stage) .account-head__name { margin: 0; }
 }
 
 /* THE STAGE FORM, D-242: on My items, the founder's pick B1 (design/v4/myitems-lab.html, round 2) */

@@ -66,7 +66,7 @@ span.header__fig { padding-block: 0; margin-block: 0; } .header__fig > .fig--mis
 
 /* under 900px: no light and nothing falls, the burger leads the strip; Add funds and the pill fold to their marks under 600px (their own) */
 @media (width < 56.25rem) {
-  .header { position: relative; z-index: auto; padding: var(--space-3) var(--space-4) var(--space-1); }
+  .header { position: relative; z-index: 32; padding: var(--space-3) var(--space-4) var(--space-1); } /* over a C tile's flame (z-index 31), so the menu and the account stay clear and the flame burns as it did (D-326) */
   .header::before { inset: var(--space-2) var(--space-2) 0; background: var(--bg-layer); box-shadow: var(--line-edge); }
   .header::after, .header__fall { display: none; }
   .header__menu { display: flex; flex: none; align-items: center; justify-content: center; width: var(--size-tile); height: var(--size-tile); margin: calc(-1 * var(--size-hairline)) 0; padding: 0; border: 0; border-radius: var(--radius-tile); background: var(--bg-toggle); box-shadow: var(--line-edge); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard); -webkit-tap-highlight-color: transparent; }

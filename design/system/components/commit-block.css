@@ -83,7 +83,7 @@
 .commit__saved strong { font-weight: 700; }
 .commit__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2-5); }
 @container page (width < 35.5rem) { .commit__acts { flex-direction: column; width: 100%; } .commit__wide { width: 100%; } }
-.commit__links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1-5) var(--space-4-25); margin: 0; }
+.commit__links { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--size-tap) - 1lh) var(--space-4-25); margin: 0; } /* wrapped, the lines stand a press apart, so no link lies over another (D-326) */
 .commit__rounds { max-width: var(--commit-rounds-w); color: var(--text-body); font-size: var(--size-xs); text-align: left; }
 .commit__rounds > summary { color: var(--text-hi); font-weight: 700; text-align: center; cursor: pointer; transition: color var(--dur-fast) var(--ease-standard); }
 @media (hover: hover) { .commit__rounds > summary:hover { color: var(--text-link); } } /* it opens as the Disclosure does, so it takes the same pink under the pointer (D-305, S6) */

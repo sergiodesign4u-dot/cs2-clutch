@@ -12,19 +12,13 @@
 
 /* THE DAILY CASE: how many can be opened now in a ring, the case itself at the panel's end, what the next tier takes and when the day turns */
 .daily-now {
-  --daily-now-ring: 72px; /* the ring round the count, the account menu's 64px picture a step up; its stroke is the edge's 2px doubled */
-  --daily-now-art: 190px; /* the daily case at the panel's end, cut by its corner */
+  --daily-now-art: 104px; /* the chest before the count, where the ring with a figure stood until D-327 */
 }
 .daily-now { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: var(--space-5); box-sizing: border-box; padding: var(--space-5); border-radius: var(--radius-m); background: var(--bg-daily-panel); box-shadow: var(--line-edge), var(--depth-card); }
-.daily-now::before { content: ''; position: absolute; z-index: -1; top: calc(-1 * var(--space-5)); right: 0; width: var(--daily-now-art); aspect-ratio: 1; background: var(--art-daily-silver) center / contain no-repeat; pointer-events: none; }
-.daily-now__now { display: flex; align-items: center; gap: var(--space-4); min-width: 0; padding-right: calc(var(--daily-now-art) - var(--space-7)); }
-.daily-now__ring { display: grid; flex: none; place-items: center; width: var(--daily-now-ring); height: var(--daily-now-ring); box-sizing: border-box; border: calc(2 * var(--size-edge)) solid var(--line-soft); border-radius: 50%; background: var(--bg-veil); color: var(--text-hi); font-size: var(--size-head-l); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+.daily-now__now { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
+.daily-now__art { flex: none; width: var(--daily-now-art); aspect-ratio: 5 / 4; background: var(--art-daily-nova) center / 135% auto no-repeat; }
 .daily-now__now > .fig .fig__v { white-space: normal; }
-@container page (width < 35.5rem) {
-  .daily-now { --daily-now-art: 104px; --daily-now-ring: 60px; padding: var(--space-4); }
-  .daily-now::before { top: auto; bottom: calc(var(--size-button-m) + var(--space-5)); right: var(--space-2); } /* beside the two figures, clear of the count's caption */
-  .daily-now__now { padding-right: 0; }
-}
+@container page (width < 35.5rem) { .daily-now { --daily-now-art: 88px; padding: var(--space-4); } }
 
 /* MESSAGES: two kinds as Tabs with their unread counts, the kind's name with its acts, then the rows. An unread one is lit: its dot, its white title,
    its badge; a read one steps back */

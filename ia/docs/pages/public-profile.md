@@ -233,3 +233,5 @@ They get `player-gone.html`, and it is the same page an account that never exist
 | The public id format | Production's, before the URL is final. The recommendation is opaque and the reason is in section 3 | Production |
 | Whether a bot account has one of these | Row `A3` requires a bot to be labelled and a bot has nothing this page could hold, so the feed does not link one. Whether that is the final answer is not settled | Founder |
 | Whether the shelf paginates | No account in this prototype has enough items to make it a question. It becomes one at a real data volume | Production |
+
+**Updated 23 December 2026, `D-327`:** an item is a row on a phone.

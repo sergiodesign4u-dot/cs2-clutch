@@ -44,7 +44,7 @@
 .popover__flag--pt { --flag: var(--art-flag-pt); } .popover__flag--es { --flag: var(--art-flag-es); } .popover__flag--ua { --flag: var(--art-flag-ua); }
 .popover--lang .popover__trigger[aria-expanded="true"] ~ .popover__panel { display: flex; }
 .popover--lang .popover__panel { position: absolute; z-index: 10; bottom: calc(100% + var(--space-2)); right: 0; flex-direction: column; gap: var(--space-2); box-sizing: border-box; width: var(--popover-lang-menu); max-width: calc(100vw - 2 * var(--space-4)); padding: var(--space-4);
-  border: var(--size-hairline) solid var(--color-line); border-radius: var(--radius-m); background: var(--bg-menu); box-shadow: var(--shadow-panel); color: var(--text-base); font-size: var(--size-xs); line-height: 1.2; text-align: left; animation: popover-lift var(--dur-base) var(--ease-enter); } /* it opens upward, so it lifts from its trigger (D-301) */
+  border: var(--size-hairline) solid var(--line-panel); border-radius: var(--radius-m); background: var(--bg-menu); box-shadow: var(--shadow-panel); color: var(--text-base); font-size: var(--size-xs); line-height: 1.2; text-align: left; animation: popover-lift var(--dur-base) var(--ease-enter); } /* it opens upward, so it lifts from its trigger (D-301) */
 @keyframes popover-lift { from { translate: 0 var(--move-sm); opacity: 0; } }
 .popover__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--size-edge); }
 .popover__opt { display: flex; align-items: center; justify-content: flex-start; gap: var(--space-2); min-height: var(--size-button-m); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-s); background: none; color: var(--text-base);
@@ -64,13 +64,13 @@
    the trigger and tells the page (an event "pick" on the .popover). The former native Select, merged here by D-260 (row 1). */
 .popover--select { display: flex; width: 100%; }
 .popover--select .popover__trigger { position: relative; flex: 1 1 auto; justify-content: flex-start; gap: var(--space-2-5); min-width: 0; min-height: var(--size-button-m); box-sizing: border-box; padding: 0 var(--space-6) 0 var(--space-3);
-  border-radius: var(--radius-button); background: var(--bg-tile); box-shadow: var(--line-edge); color: var(--text-hi); font-size: var(--size-label); font-weight: 500; line-height: 1.2; text-align: left; } /* the Select's field */
+  border-radius: var(--radius-button); background: var(--bg-tile); box-shadow: var(--line-field); color: var(--text-hi); font-size: var(--size-label); font-weight: 500; line-height: 1.2; text-align: left; } /* the Select's field */
 .popover--select .popover__trigger::after { content: ''; position: absolute; top: 50%; right: var(--space-4); width: var(--space-2); height: var(--space-2); margin-top: calc(-1 * var(--space-1) - var(--space-hair)); border: solid var(--text-body); border-width: 0 var(--size-edge) var(--size-edge) 0; rotate: 45deg; transition: rotate var(--dur-base) var(--ease-standard), translate var(--dur-base) var(--ease-standard); }
 .popover--select .popover__trigger[aria-expanded="true"] { box-shadow: inset 0 0 0 var(--size-edge) var(--line-lit); }
 .popover--select .popover__trigger[aria-expanded="true"]::after { rotate: 225deg; translate: 0 calc(var(--space-1) + var(--space-hair)); } /* moved by translate, not by its margin, so opening costs no layout (D-301) */
 .popover--select .popover__val { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .popover--select .popover__panel { position: absolute; z-index: 20; top: calc(100% + var(--space-1-5)); left: 0; right: 0; box-sizing: border-box; max-height: calc(6 * var(--size-button-m) + 2 * var(--space-1-5)); overflow-y: auto; padding: var(--space-1-5);
-  border: var(--size-hairline) solid var(--color-line); border-radius: var(--radius-card); background: var(--bg-menu); box-shadow: var(--shadow-panel); animation: popover-drop var(--dur-base) var(--ease-enter); } /* the language list's panel, dropping under its field */
+  border: var(--size-hairline) solid var(--line-panel); border-radius: var(--radius-card); background: var(--bg-menu); box-shadow: var(--shadow-panel); animation: popover-drop var(--dur-base) var(--ease-enter); } /* the language list's panel, dropping under its field */
 .popover--select .popover__list { grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
 .popover--select .popover__opt { width: 100%; padding: 0 var(--space-3); white-space: normal; }
 .popover__opt[aria-selected="true"] { background: color-mix(in srgb, var(--bg-lit) 16%, transparent); color: var(--text-hi); } /* chosen, as the language's current option */
@@ -101,3 +101,4 @@
 
 /* kit.css line 3709; the Popover menu's phone sheet (--fit) and the Account menu's sheet both rise with it; declared once, here, the first of them to load (round 2: a keyframe two blocks name is declared once, by the parent, in the file of its first reader) */
 @keyframes popover-rise { from { translate: 0 var(--move-md); opacity: 0; } }
+@container page (width < 35.5rem) { .popover--select .popover__trigger { font-size: var(--size-text); } } /* 16px on a phone, as every field (D-327) */

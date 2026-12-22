@@ -12,4 +12,3 @@
 .wd__card > .figs { padding-top: var(--space-4); border-top: var(--size-hairline) solid var(--line-soft); }
 .wd__card > .figs:first-child { padding-top: 0; border-top: 0; }
 @container page (width >= 35.5rem) { .wd__card { padding: var(--space-5); } }
-@container page (width < 35.5rem) { .wd__card .steps__t { grid-column: 2; grid-row: auto; justify-self: start; text-align: left; } } /* a stage's name keeps the line, its time stands under it */

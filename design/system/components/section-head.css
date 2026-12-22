@@ -37,6 +37,7 @@
   .sec-head__tile { flex-basis: var(--sec-head-tile-s); width: var(--sec-head-tile-s); height: var(--sec-head-tile-s); border-radius: var(--radius-s); } /* v4 drew 10px, the ladder's 8, D-228 */
   .sec-head__tile > .icon { font-size: var(--sec-head-icon-s); }
   .sec-head--l .sec-head__title { font-size: var(--sec-head-l-s); } /* one large head on a phone, D-234: 21px as three of v4's four drew it */
+  .sec-head--l h1.sec-head__title { font-size: var(--size-head-l); } /* the screen's own H1 stands over its sections' 20px heads (D-326) */
 }
 @container page (width >= 51.875rem) {
   .sec-head { display: grid; grid-template-columns: auto minmax(var(--sec-head-line), 1fr); align-items: center; gap: var(--space-1) var(--space-4); }

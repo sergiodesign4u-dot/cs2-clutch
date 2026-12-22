@@ -25,5 +25,6 @@
 .case-grid--shelf > .case-grid__list { justify-content: flex-start; row-gap: var(--space-5); }
 @container case-grid (width >= 0) { .case-grid--shelf .case-grid__cell { flex-basis: calc((100% - var(--space-4)) / 2); } }
 @container case-grid (width >= 40rem) { .case-grid--shelf .case-grid__cell { flex-basis: calc((100% - 3 * var(--space-4)) / 4); } }
+@container case-grid (width >= 60rem) { .case-grid--shelf .case-grid__cell { flex-basis: calc((100% - 4 * var(--space-4)) / 5); } } /* five in a row, as Home's (D-327) */
 .case-grid__foot { display: flex; justify-content: center; margin-top: var(--space-5); }
 .case-grid__all { min-width: var(--case-grid-all-w); }

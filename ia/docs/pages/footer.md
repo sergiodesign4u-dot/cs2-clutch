@@ -433,3 +433,5 @@ The baseline runs a fixed circular headset button, bottom right, above the foote
 | The canonical social set | Seven icons on the baseline; which are ours in round 1 is not decided | ~~Founder, before stage 04~~ ~~**Founder, at stage 06, `D-150`: six reserved slots stay until then**~~ **Answered by the founder on 22 October 2026, `D-198`: The baseline's seven, Facebook, X, YouTube, Instagram, TikTok, Telegram, Discord, in its order. Seven slots, drawn with their marks in the rail on the coloured Home; not links until the accounts exist** |
 
 **And what belongs elsewhere.** The text of any legal document: `0.9` specifies the page shape, counsel drafts the documents. Visual treatment: monochrome wireframes only, and column widths, type scale and the treatment of the statistics strip are stage 06 and 07. Microcopy: labels here are structural, stage 05 owns the final strings and syncs them back.
+
+**Updated 23 December 2026, `D-327`:** three counters, Upgrades left while the mode is not launched.

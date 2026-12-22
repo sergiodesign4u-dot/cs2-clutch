@@ -891,3 +891,5 @@ Five, all numbered in the map, all specified here under their own anchors.
 | `5.3-89` | The restriction stands | The restriction stays | glossary S6: our decision reads 'The restriction stays' |
 | `5.3-24` | {n} Items to withdraw | {n} Items to send | glossary C1: 'Items to withdraw' is named as not used; the act is Send to Steam, which the H1 already says |
 | `5.3-44` | {n} Total price | {n} What this settles at | Section heading H2: names what the block holds; the block is a settlement that can add to the balance (+2.50 on the AK), so 'Total price' named a cost that is not one. Present tense before the request, past tense 'What this settled at' after it, as node 5.3 section 8 B wants the tense to carry quote against record |
+
+**Updated 23 December 2026, `D-327`:** the paused page has one title and one reason; the upheld page says the check is over.

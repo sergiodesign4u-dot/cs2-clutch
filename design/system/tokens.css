@@ -194,7 +194,7 @@
 
   /* v4: Colours */
   --color-button: #DF055C; /* a filled button's pink, founder pick A of 4 Nov 2026, buttons-lab.html Contrast: the brand pink var(--color-pink) carried a 13px white label at 3.1:1 on its light stripe, this deeper pink of the same hue at 4.5:1, WCAG AA; the brand pink itself is unchanged everywhere else; from buttons.css as --btn-fill */
-  --color-button-hover: #E8156A; /* the fill a little lighter under the pointer, founder of 4 Nov 2026: "на кнопках при ховери фон робити трохи світлишим"; the label holds 4.4:1 on it and 4.1:1 on its light stripe while hovered, under AA's 4.5, accepted as the cost; from buttons.css as --btn-fill-hover */
+  --color-button-hover: #D90C5D; /* the fill under the pointer and on focus: a shade deeper than the rest since D-326, so the white label holds 5.0:1 on it and 4.6:1 on its light stripe, WCAG AA; was #E8156A, lighter, at 4.4 and 4.1 (founder of 4 Nov 2026, replaced by the founder's yes at stage 12 step 7). The sheen and the glow say the pointer is here */
   --color-fair: #0B6A8C; /* the light end of the provably fair blue, Every round on Home and in the footer; was #0F7EA6, where white 13px sat at 3.3 to 3.9:1 under the plates' stripes; #0B6A8C holds white at 4.9:1 with the stripes over it, stage 06 critique of 10 Nov 2026, rows 4 and 5; рішення користувача, D-209 (Every round, footer I of 3 Nov 2026); value set by D-215; from theme.css as --v4-fair-blue */
   --color-tile: #0B0A22; /* the rail's tile fill, 31 Oct 2026, a dark near the page ground; рішення користувача, D-209, the side menu's tile marked OK by the founder on 4 Nov 2026; from theme.css as --v4-tile-bg */
   --color-rail-icon-red: color-mix(in srgb, var(--color-rarity-2) 72%, var(--color-text-hi)); /* the rarity red lifted until it holds on a dark tile, as the Showdowns card's colour; підібрано під характер, D-209, the side menu's icons; from rail-icons.css as --ri-red */
@@ -259,6 +259,7 @@
   --shadow-button-press: 0 2px 8px rgba(223, 5, 92, .3); /* pressed, the glow tightens; рішення користувача, D-209 update of 4 Nov 2026, buttons.css */
   --color-disabled: rgba(150, 160, 215, .14); /* the wash of a control that is busy; buttons.css; D-58 keeps controls live, so it shows only while a round rolls */
   --shadow-edge: inset 0 0 0 1px rgba(255, 255, 255, .07); /* the inner hairline of a plate, a FAQ row, a chip; v4 drew .05 to .08 for the one role, D-228 takes .07, the header plate's and the FAQ row's */
+  --shadow-field: inset 0 0 0 1px #6F6E9C; /* the edge a field is known by: 3:1 and over on every ground it stands on; рішення користувача, D-327 */
   --color-veil: rgba(6, 8, 24, .78); /* a dark plate over art, the header's money plate; account-home.css, рішення користувача, D-209 */
   --color-veil-soft: rgba(6, 8, 24, .45); /* the close button's see-through tile; buttons.css, founder of 3 Nov 2026 */
   --color-error: #FF4D6A; /* the close cross under the pointer; buttons.css, founder of 3 Nov 2026: "крестик становится красным" */
@@ -631,6 +632,7 @@
   --gradient-paper-feed: linear-gradient(to bottom, var(--color-paper-2), var(--color-text-hi)); /* a drop's plate in the ticker, light: a step under the card at its top falling to the card, as --gradient-feed-plate does in navy; technical, the light pair of D-258 */
   --gradient-burger-ink: linear-gradient(var(--color-ground) 0 var(--space-hair), transparent var(--space-hair) var(--space-1-5), var(--color-ground) var(--space-1-5) var(--space-2), transparent var(--space-2) var(--space-3), var(--color-ground) var(--space-3) var(--size-burger-h)); /* the burger's three lines in navy: --gradient-burger stop for stop with the ground for the white; technical, the light pair of D-258 */
   --shadow-edge-ink: inset 0 0 0 1px rgba(6, 10, 30, .1); /* the 1px edge of a tile on a light ground: the white .07 edge vanishes on paper, the navy at .10 draws the same faint edge; technical, the light pair of D-258 */
+  --shadow-field-ink: inset 0 0 0 1px #7D7BA0; /* the same on a light ground */
   --shadow-edge-lit-ink: inset 0 0 0 1px rgba(6, 10, 30, .14); /* the brighter edge (white .10 in the dark) light: navy at .14, a step over --shadow-edge-ink as the dark pair is; technical, the light pair of D-258 */
   --shadow-ring-ink: inset 0 0 0 1px rgba(6, 10, 30, .16); /* the soft ring of a bot's avatar (white .18 in the dark) light; technical, the light pair of D-258 */
 
@@ -862,6 +864,12 @@
   --line-error: var(--color-error); /* the ring of a control that refuses: the Field's declaration and, by D-260 (Q2), the Text field's and Text area's, which drew it in --color-down. Line:
      9 rules in 6 blocks (Data table, Field, File picker). Threshold 3:1 (a line that carries meaning, WCAG 1.4.11). Dark 6.0:1 on the
      tile, light 5.7:1 on the light tile. */
+  --line-panel: var(--color-line); /* the edge of a panel that floats and of a band that has ended: Popover menu, Item card. The components read the primitive until D-327; no value moved */
+  --bg-bar: var(--color-ticker); /* the shell's dark bars: the Bottom bar. The components read the primitive until D-327; no value moved */
+  --accent-cool: var(--color-blue); /* the cool half of a pair of accents: a Daily tier, a case's glow, an icon's story, the rail's ring. The components read the primitive until D-327; no value moved */
+  --accent-gold: var(--color-gold); /* the gold half of the same: a Daily tier, a case's glow, an icon's story, the mode's mark on a drop. The components read the primitive until D-327; no value moved */
+  --text-sending: var(--color-pink-on-dark); /* an item on its way to Steam, the band of its card and the state of its round. Ink. A role since D-327: the light theme had the dark one's pale pink */
+  --line-field: var(--shadow-field); /* the ring round what is typed in or chosen from: Text field, Text area, File picker, the stepper, the Select. The quiet --line-edge measured 1.2:1 there; D-327 */
   --line-edge: var(--shadow-edge); /* the 1px edge of a dark tile, a plate, a chip, a field; one role with the tile edge since D-260 (Q1). Line: 80 rules in 53 blocks (Account menu, Button, Dialog). An edge beside a fill that already differs from its ground; no threshold of its own. */
   --line-edge-lit: var(--shadow-edge-lit); /* the brighter edge of a plate over art. Line: 11 rules in 10 blocks (Segmented control, Button, Case tile). An edge beside a fill that already differs
      from its ground; no threshold of its own. */
@@ -1085,6 +1093,12 @@
   --line-soft: var(--color-line-light); /* dark --color-line-soft; a new light value, its why at the end of the primitives; 1.2:1 on the light tile. Both themes, step 7: dark 1.4:1 on the tile, light 1.2:1 on the tile, threshold . */
   --line-faint: var(--color-navy-08); /* dark --color-rule-faint; light reuses --color-navy-08, the pair --bg-track takes (the two were one value in dark), D-276 (Q13) */
   --line-error: var(--color-footer-age); /* dark --color-error; light reuses --color-footer-age, a value the kit already has; 5.7:1 on the light tile. Both themes, step 7: dark 6.0:1 on the tile, light 5.7:1 on the tile, threshold 3:1. */
+  --line-panel: var(--color-line); /* the edge of a panel that floats and of a band that has ended: Popover menu, Item card. The components read the primitive until D-327; no value moved */
+  --bg-bar: var(--color-ticker); /* the shell's dark bars: the Bottom bar. The components read the primitive until D-327; no value moved */
+  --accent-cool: var(--color-blue); /* the cool half of a pair of accents: a Daily tier, a case's glow, an icon's story, the rail's ring. The components read the primitive until D-327; no value moved */
+  --accent-gold: var(--color-gold); /* the gold half of the same: a Daily tier, a case's glow, an icon's story, the mode's mark on a drop. The components read the primitive until D-327; no value moved */
+  --text-sending: var(--color-pink-deep); /* an item on its way to Steam, the band of its card and the state of its round. Ink. A role since D-327: the light theme had the dark one's pale pink */
+  --line-field: var(--shadow-field-ink); /* dark --shadow-field */
   --line-edge: var(--shadow-edge-ink); /* dark --shadow-edge; a new light value, its why at the end of the primitives */
   --line-edge-lit: var(--shadow-edge-lit-ink); /* dark --shadow-edge-lit; a new light value, its why at the end of the primitives */
   --line-lit-top: var(--shadow-tile-lit); /* the same: it lights a coloured plate */
@@ -1158,7 +1172,7 @@
    A component reads its own tokens and the semantic level; nothing else reads them. */
 :root, [data-theme="dark"] {
   /* Button, round 0 of step 5, accepted at D-263 (design/system/components/button.css) */
-  --button-primary-bg-hover: var(--color-button-hover); /* the act's fill under the pointer and on focus, a lighter cut of the act pink (founder of 4 Nov 2026), also the icon tile's lit fill; not --bg-hover,
+  --button-primary-bg-hover: var(--color-button-hover); /* the act's fill under the pointer and on focus, a cut of the act pink (founder of 4 Nov 2026; a shade deeper since D-326), also the icon tile's lit fill; not --bg-hover,
      which lifts a ground, while this lights the act */
   --button-ghost-bg: var(--color-button-ghost); /* the ghost's translucent ground; dark the navy at .55 kit.css draws, light the light tile veil */
   --button-ghost-bg-hover: var(--color-button-ghost-hover); /* the ghost's fill under the pointer and on focus, the act pink at .20 */

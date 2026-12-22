@@ -13,7 +13,7 @@
   --hist-filter-w: 200px; /* a filter's list beside the others: Last 24 hours and Warsteel Case with their arrow, whole */
 }
 .hist-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); justify-items: start; gap: var(--space-2); min-width: 0; }
-@container page (width >= 35.5rem) { .hist-filters { grid-template-columns: var(--hist-filter-w) var(--hist-filter-w) auto; justify-content: start; gap: var(--space-3); } }
+@container page (width >= 35.5rem) { .hist-filters { grid-template-columns: minmax(0, var(--hist-filter-w)) minmax(0, var(--hist-filter-w)) auto; justify-content: start; gap: var(--space-3); } }
 
 /* THE ROUND ROW: a card on the Drop card's ground; the grade lights the skin's picture alone and never the row (node 5.9, the tint belongs to the item). On a phone the case, the skin, the two figures and the proof stand one
    under another; from the shell's point the same four stand in columns, every one kept (node 5.9, "Desktop from 900") */
@@ -34,7 +34,9 @@
 .round__sub { color: var(--text-meta); font-size: var(--size-chip); font-variant-numeric: tabular-nums; }
 .round__item { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
 .round__art { position: relative; flex: none; width: var(--round-art); aspect-ratio: 4 / 3; }
-.round__art::before { content: ''; position: absolute; z-index: -1; inset: calc(-1 * var(--space-4)); background: radial-gradient(closest-side, color-mix(in srgb, var(--item-tier) 42%, transparent), transparent); pointer-events: none; }
+.round__art::before, .round__art::after { content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; height: 100%; aspect-ratio: 136 / 118; translate: -50% -50%; } /* the skin in the lit hexagon of its grade, as on every card (D-327) */
+.round__art::before { background: color-mix(in srgb, var(--item-tier) 22%, var(--bg-card)); -webkit-mask: var(--shape-hex-fill) center / contain no-repeat; mask: var(--shape-hex-fill) center / contain no-repeat; }
+.round__art::after { background: linear-gradient(135deg, color-mix(in srgb, var(--item-tier) 62%, var(--text-hi)), var(--item-tier) 50%, color-mix(in srgb, var(--item-tier) 72%, var(--bg-page))); -webkit-mask: var(--shape-hex-inner) center / contain no-repeat; mask: var(--shape-hex-inner) center / contain no-repeat; }
 .round__art > img { filter: var(--depth-skin-drop); }
 .round__w { color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.3; text-transform: uppercase; }
 .round__s { color: var(--text-hi); font-size: var(--size-text); font-weight: 900; line-height: 1.25; }

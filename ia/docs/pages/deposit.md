@@ -937,3 +937,5 @@ The caption under the headline read "200.00 for the money, 10.00 the bonus, at 1
 | `4.1-48` | What is still open | What still works | Glossary C9: 'open' for availability is not used; principle 5, a stop says what still works |
 | `4.1-59` | The deposit, while it is pending | This deposit | Section heading names what the block holds; the state is already said by the H2 above; glossary C4, deposit is one payment |
 | `4.1-81` | {d} Best choice | {d} No fee | principle 2: a fact, not a superlative; the card total equals the amount, `D-180` |
+
+**Updated 23 December 2026, `D-327`:** Pay and Add funds read the deposit limit, a cool down and self exclusion.

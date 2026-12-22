@@ -8,7 +8,9 @@ A platform for opening CS2 skin cases, designed stage by stage against its close
 
 **Stage 12, Rollout, is under way:** the rest of the product in colour, ten screens and 70 grey pages in four batches. All four are built: 19 of 19 screens and 133 of 133 grey pages have their colour. The system was then counted over the whole product, see [The whole product, counted](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/whole-product.html).
 
-**Next:** the critique of the whole product, then the stage closes. No coloured page leads back to the grey any more: one page answers for every case, round and winner.
+The critique of the whole product and an audit of everything followed; every row is answered, see [the audit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/audit-12.html).
+
+**Next:** the stage closes, then the handoff. No coloured page leads back to the grey any more: one page answers for every case, round and winner.
 
 **Not checked yet:** a real iPhone and Firefox.
 
@@ -26,7 +28,7 @@ This table and `_nav.js` are the only places where status is kept.
 | 05 | Voice | Done, 19 October 2026 | the voice, the glossary, every product string | [Voice](https://sergiodesign4u-dot.github.io/cs2-clutch/voice/voice.html) |
 | 06 | Concept | Done, 11 November 2026 | the logo, the brand pink, Home and the case screen in colour | [Concept](https://sergiodesign4u-dot.github.io/cs2-clutch/design/concept/concept.html) · [Home v4](https://sergiodesign4u-dot.github.io/cs2-clutch/design/v4/index.html) |
 | 07 | UI + Visual | Done, 25 November 2026 | `DESIGN.md`, eight sample screens in colour | [Screens in colour](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html) |
-| 08 | Tokens + Components | Done, 2 December 2026 | `design/system/`: tokens in two themes, 73 components | [Stand](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/overview.html) |
+| 08 | Tokens + Components | Done, 2 December 2026 | `design/system/`: tokens in two themes, 73 components at that stage, 80 today | [Stand](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/overview.html) |
 | 09 | Design system | Done, 4 December 2026 | one pattern, the rules of use, the guide to the system | [System guide](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html) |
 | 10 | Responsive | Done, 21 December 2026 | one layout that adapts, two width points, container queries | [Responsive](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/responsive.html) |
 | 11 | Animation | Done, 22 December 2026 | three durations, three curves, a row of movement for every screen | [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |

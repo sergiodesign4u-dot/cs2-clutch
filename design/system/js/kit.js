@@ -24,6 +24,37 @@
     return /^(case|player|result(-owner)?|(fair|legal|support)[\w-]*)\.html\?(?!.*\baccount\b)/.test(h) ? h.replace('?', '?account&') : h; }; /* these name a case, a round, a person, a document or a ticket in the address */
   if (account) d.querySelectorAll('a[href]').forEach(function (a) { var h = a.getAttribute('href'), k = KitLink(h); if (k !== h) a.setAttribute('href', k); });
 
+  /* THE LIMITS A PLAYER SET (node 6.1), read by every page, as sessBoundary does in wireframes/_nav.js (D-152, D-327). rp.js writes them. A cool down or a self
+     exclusion closes opening (stage.js asks here) and every way to add funds: a way in goes to what is in force, an act that pays refuses beside itself. A
+     deposit limit caps what a payment may be; what is already in this period is the sample History prints. Sending items to Steam is never closed */
+  var IN = { 'per day': 0, 'per week': 50, 'per month': 119.6 };
+  window.KitLimits = {
+    get: function () { try { return JSON.parse(sessionStorage.getItem('cs2-limits') || '{}') || {}; } catch (e) { return {}; } },
+    shut: function () {
+      var L = account ? this.get() : {}, M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], t = L.cool ? Date.parse(L.cool + ':00Z') : 0, x = new Date(t);
+      if (L.excl) return { name: 'self exclusion', until: L.excl.until, route: 'responsible-excluded.html?x=' + encodeURIComponent(L.excl.per) };
+      if (t > Date.UTC(2026, 7, 21, 9, 31)) return { name: 'cool down', until: x.getUTCDate() + ' ' + M[x.getUTCMonth()] + ' ' + x.getUTCFullYear() + ', 09:31', route: 'responsible-in-force.html?c=' + encodeURIComponent(L.coolPer || '24 hours') };
+      return null;
+    },
+    left: function () { var D = account && this.get().dep; return D ? Math.max(0, Math.round((D.amt - (IN[D.per] || 0) - this.spent()) * 100) / 100) : null; },
+    /* what this visit has paid in counts too, whichever period the limit has (D-327) */
+    spent: function () { try { return parseFloat(sessionStorage.getItem('cs2-paid')) || 0; } catch (e) { return 0; } },
+    paid: function (n) { try { if (n > 0) sessionStorage.setItem('cs2-paid', this.spent() + n); } catch (e) {} }
+  };
+  if (account) d.addEventListener('click', function (e) {
+    var S = KitLimits.shut(); if (!S) return;
+    var pay = e.target.closest('.pay-panel__route .dock__act .button, .pay-panel__side .field__acts .button, a[href*="deposit-crediting"]');
+    if (pay && pay.closest('.pay-panel')) {
+      e.preventDefault(); e.stopPropagation(); var at = pay.closest('.dock__act, .field__acts') || pay, p = at.previousElementSibling;
+      if (!p || !p.hasAttribute('data-shut')) { p = d.createElement('p'); p.className = 'note note--refuse'; p.setAttribute('data-shut', ''); p.setAttribute('role', 'status'); at.before(p); }
+      p.innerHTML = 'Nothing went through: adding funds is closed until ' + S.until + ' by the ' + S.name + ' you set. <a class="link" href="' + S.route + '">What is in force</a>';
+      if (window.KitAppear) KitAppear(p); p.scrollIntoView({ block: 'center' }); return;
+    }
+    var way = e.target.closest('[data-layer="deposit-layer"], a[href^="deposit"]');
+    if (!way || way.closest('.pay-panel') || /deposit-(crediting|declined)/.test(way.getAttribute('href') || '')) return;
+    e.preventDefault(); e.stopPropagation(); location.href = S.route;
+  }, true);
+
   var shell = d.querySelector('.shell');
   var rail = shell && shell.querySelector('.rail'), toggle = rail && rail.querySelector('.rail__toggle'), menu = shell && shell.querySelector('.header__menu');
   var wide = matchMedia('(width >= 56.25rem)'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -132,6 +163,9 @@
     function done(e) { if (e.target !== el || e.animationName !== 'state-appear') return; el.removeEventListener('animationend', done); el.removeEventListener('animationcancel', done); el.classList.remove('is-appearing', 'is-appearing--calm', 'is-appearing--soft'); }
     el.addEventListener('animationend', done); el.addEventListener('animationcancel', done);
   };
+
+  /* a link into an account's own page, on a page a guest reads: Sign in, not someone's account (D-326) */
+  if (!account && d.getElementById('signin-layer')) d.querySelectorAll('[data-account-link]').forEach(function (a) { a.setAttribute('data-layer', 'signin-layer'); });
 
   /* layers */
   var back = null;

@@ -17,6 +17,7 @@
 (function () {
   var d = document;
   function q(k) { var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search); return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : null; }
+  var LIM = window.KitLimits || { get: function () { return {}; }, left: function () { return null; } }; /* the limits the player set, kit.js (D-327); the kit's own pages show a panel without it */
   function money(n) { return (Math.round(n * 100) / 100).toFixed(2); }
 
   /* every coin its own network, address, rate and minimum, the grey's samples (wireframes/_nav.js COINS, D-124) */
@@ -84,6 +85,7 @@
       numAt(pane.querySelector('.dock__bonus-v'), money(b));
       var tv = pane.querySelector('.dock__total .kv--total .kv__v'); if (tv) tv.textContent = '$' + money(a);
       if (!label) go.textContent = 'Pay $' + money(a);
+      if (bar) { bar.querySelector('.fig__v').textContent = '$' + money(a); bar.querySelector('button').textContent = label || 'Pay'; }
       presets.forEach(function (o) { o.setAttribute('aria-pressed', String(amt.value !== '' && parseFloat(o.textContent.replace(/[^0-9.]/g, '')) === a)); });
     }
     /* between Pay and the provider's answer, moment 42 (D-322, D-323): the act is busy, nothing in the pane changes, the line says who has the money */
@@ -93,6 +95,7 @@
       unsay(act); words = go.textContent; go.textContent = 'Sending $' + money(v); go.setAttribute('aria-busy', 'true'); if (dock) dock.classList.add('is-sending');
       locked = [].filter.call(pane.querySelectorAll('input, button'), function (x) { return !x.disabled; }); locked.forEach(function (x) { x.disabled = true; });
       note = d.createElement('p'); note.className = 'note'; note.setAttribute('role', 'status'); note.textContent = who + ' has your payment. Keep this page open, it takes a few seconds.'; go.after(note); if (window.KitAppear) KitAppear(note);
+      if (LIM.paid) LIM.paid(parseFloat(amt.value) || 0);
       setTimeout(function () { location.href = go.href; }, 2000);
     }
     window.addEventListener('pageshow', function (e) { if (!e.persisted || !note) return; note.remove(); note = null; go.removeAttribute('aria-busy'); go.textContent = words; if (dock) dock.classList.remove('is-sending'); locked.forEach(function (x) { x.disabled = false; }); });
@@ -100,7 +103,7 @@
     presets.forEach(function (o) { o.addEventListener('click', function () { amt.value = money(parseFloat(o.textContent.replace(/[^0-9.]/g, ''))); unsay(act); paint(); amt.focus(); }); });
     if (box) box.addEventListener('change', function () { if (box.checked) { terms.classList.remove('is-missing'); unsay(act); } });
     go.addEventListener('click', function (e) {
-      var v = parseFloat(amt.value) || 0, ceil = go.hasAttribute('data-ceiling') ? parseFloat(go.getAttribute('data-ceiling')) : null;
+      var v = parseFloat(amt.value) || 0, ceil = go.hasAttribute('data-ceiling') ? parseFloat(go.getAttribute('data-ceiling')) : LIM.left();
       var why = v < 5 ? 'Nothing went through: the smallest deposit is $5.00.'
               : ceil !== null && ceil <= 0 ? 'Nothing went through: your deposit limit is reached for this period.'
               : ceil !== null && v > ceil ? 'Nothing went through: your deposit limit leaves $' + money(ceil) + ' this period.'
@@ -113,6 +116,15 @@
       say(act, 'Nothing went through: the Terms of use and the Refund and payments policy have not been accepted yet.', true, true);
       terms.classList.remove('is-missing'); void terms.offsetWidth; terms.classList.add('is-missing'); box.focus();
     });
+    /* on a phone the sum and the act stand in a bar at the foot while the dock's own act is off the screen, as Send to Steam's do (D-326) */
+    var page = pane.closest('.shell__main'), bar = null;
+    if (page && dock) {
+      bar = d.createElement('div'); bar.className = 'settle-bar settle-bar--pay';
+      bar.innerHTML = '<div class="settle-bar__sum"><span>Total charged</span><span class="fig fig--title"><span class="fig__v"></span></span></div><button class="button button--primary button--m" type="button"></button>';
+      pane.closest('.pay-panel').after(bar);
+      bar.querySelector('button').addEventListener('click', function () { go.click(); });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { bar.classList.toggle('is-off', e[0].isIntersecting); }, { rootMargin: '0px 0px -72px 0px' }).observe(go);
+    }
     paint();
   }
 
@@ -146,6 +158,7 @@
     var go = pane.querySelector('.field__acts .button'), inp = pane.querySelector('.pay-panel__side input'), acts = go && go.parentNode; if (!go || !inp) return;
     go.addEventListener('click', function (e) {
       var v = inp.value.trim();
+      if (v.length >= 8 && LIM.left() === 0) { e.preventDefault(); say(acts, 'Nothing went through: your deposit limit is reached for this period.', true, true); return; }
       if (v.length >= 8) { go.setAttribute('href', 'deposit-crediting.html?m=' + encodeURIComponent('Gift Cards')); return; }
       e.preventDefault();
       say(acts, v ? 'That is not a whole card code. Paste it as printed on the card.' : 'Nothing went through: paste the code from the card first.', true, true);
@@ -170,7 +183,10 @@
       if (on.length) unsay(act);
     }
     picks.forEach(function (i) { i.addEventListener('change', paint); });
-    go.addEventListener('click', function (e) { if (picks.some(function (i) { return i.checked; })) return; e.preventDefault(); say(act, 'Nothing went through: no skin is ticked.', true, true); });
+    go.addEventListener('click', function (e) {
+      var on = picks.filter(function (i) { return i.checked; }), sum = on.reduce(function (a, i) { return a + val(i); }, 0), left = LIM.left();
+      var why = !on.length ? 'Nothing went through: no skin is ticked.' : left === null || sum <= left ? '' : left ? 'Nothing went through: your deposit limit leaves $' + money(left) + ' this period.' : 'Nothing went through: your deposit limit is reached for this period.';
+      if (why) { e.preventDefault(); say(act, why, true, true); } });
     paint();
   }
 
@@ -203,6 +219,9 @@
   });
 
   function wire(panel) {
+    /* the limit in force, where the pane said there was none (D-327) */
+    var D = LIM.get().dep, left = LIM.left();
+    if (left !== null) panel.querySelectorAll('.pay-panel__facts li').forEach(function (li) { if (/^No deposit limit set/.test(li.textContent)) li.innerHTML = 'Deposit limit <strong>$' + D.amt + ' ' + D.per + '</strong>, <strong>$' + money(left) + '</strong> left this period. <a class="link" href="responsible.html?account">Your limits</a>'; });
     head(panel);
     panel.querySelectorAll('.pay-panel__route').forEach(function (pane) {
       var k = kindOf(pane);
@@ -260,6 +279,7 @@
   if (amtCell) {
     var a = q('a'), cm = q('m') || '', isCoin = Object.prototype.hasOwnProperty.call(COINS, cm);
     var who = d.querySelector('.notice .steps__who'), when = d.querySelector('.notice .steps__t'), lead = d.querySelector('.notice .notice__p'), mCell = d.querySelector('[data-cred-m]');
+    var get = d.querySelector('[data-cred-get]'), n0 = parseFloat(a); if (get && (isCoin || cm === 'Gift Cards' || cm === 'CS2 skins')) get.hidden = true; else if (get && !isNaN(n0)) { var b0 = Math.min(n0 * .05, 100); get.querySelector('.kv__v').textContent = money(n0 + b0) + ' coins, ' + money(b0) + ' of it bonus'; }
     var missing = function (t) { amtCell.innerHTML = '<span class="fig fig--missing"><span class="fig__v">' + t + '</span></span>'; };
     if (a && !isNaN(parseFloat(a))) amtCell.textContent = cm === 'CS2 skins' ? money(parseFloat(a)) + ' coins' : '$' + money(parseFloat(a));
     if (cm && mCell) mCell.textContent = cm;

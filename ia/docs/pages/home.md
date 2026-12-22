@@ -707,3 +707,5 @@ Rendered in block B11, under the H2 `What opening a case here involves`.
 | **Where B13's words live**, `D-209` | B13 is SEO text by purpose and `CLAUDE.md` puts SEO lines in block C; its words were written into `microcopy.md` with the rest of Home. One place holds them, never both, and which one is not decided | Founder, then stage 07 when Home is assembled from the kit |
 
 **And what belongs elsewhere.** The words in any string on this page: stage 05, which syncs the voice-aligned version back into block C. How the grid, the figures and the hero look: stages 06 and 07. Whether `D-C` returns yes at all, which decides whether half of B7 and part of B9 are drawn: not a design question, `0.11` section 1.
+
+**Updated 23 December 2026, `D-327`:** the title and description are drawn as written in block C; Daily cases takes the size of the other sections.

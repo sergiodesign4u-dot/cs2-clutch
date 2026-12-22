@@ -10,7 +10,7 @@
 
 /* One form, two sizes by the container's density: M 40 is a field in a panel, L 52 is an amount, the figure of a zone. Emphasis: boxed (the tile's
    dark fill and its edge) or bare (no plate of its own, inside a control that draws one). */
-.input { box-sizing: border-box; width: 100%; min-height: var(--size-button-m); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-button); background: var(--bg-tile); box-shadow: var(--line-edge); color: var(--text-hi); font-family: inherit; font-size: var(--size-label); transition: box-shadow var(--dur-fast) var(--ease-standard); }
+.input { box-sizing: border-box; width: 100%; min-height: var(--size-button-m); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-button); background: var(--bg-tile); box-shadow: var(--line-field); color: var(--text-hi); font-family: inherit; font-size: var(--size-label); transition: box-shadow var(--dur-fast) var(--ease-standard); }
 .input.input--bare { min-width: 0; padding: 0; background: none; box-shadow: none; text-align: center; font-variant-numeric: tabular-nums; } /* a field with no plate of its own, inside a control that draws one (the number stepper, D-246); declared at stage 07 step 6 */
 .input--l { min-height: var(--size-button-l); font-size: var(--size-text); }
 .input::placeholder { color: var(--text-meta); }
@@ -23,6 +23,8 @@
 .input[aria-invalid="true"] { box-shadow: inset 0 0 0 var(--size-edge) var(--line-error); }
 
 /* with a unit: the plate and the edge belong to the wrapper, the field inside draws none, the unit's word stands at its end (an amount in coins, a limit in days) */
-.input-unit { display: flex; align-items: center; border-radius: var(--radius-button); background: var(--bg-tile); box-shadow: var(--line-edge); transition: box-shadow var(--dur-fast) var(--ease-standard); }
+.input-unit { display: flex; align-items: center; border-radius: var(--radius-button); background: var(--bg-tile); box-shadow: var(--line-field); transition: box-shadow var(--dur-fast) var(--ease-standard); }
 .input-unit > .input { flex: 1 1 auto; min-width: 0; box-shadow: none; background: none; } .input-unit > span { padding: 0 var(--space-3); color: var(--text-meta); font-size: var(--size-chip); white-space: nowrap; }
 .input-unit:focus-within { box-shadow: inset 0 0 0 var(--size-edge) var(--line-lit); }
+
+@container page (width < 35.5rem) { .input { font-size: var(--size-text); } } /* 16px on a phone: read without leaning in, and Safari does not zoom the page into the field (D-327) */

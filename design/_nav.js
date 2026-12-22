@@ -108,7 +108,7 @@ window.DESIGN_NAV = {
         { node: '3.3', label: 'Another case, Warsteel', file: 'case.html?case=warsteel' }, // every case of the catalogue is this address, samples.js, D-325
         { node: '3.3', label: 'Two at once, press Open',         file: 'case.html?account&count=2',    grey: 'case-account-2.html', also: ['case-open-2.html', 'case-outcome-2.html'] },
         { node: '3.5', label: 'Five at once, press Open',        file: 'case.html?account&count=5',    grey: 'case-account-5.html', also: ['case-open-5.html', 'case-outcome-5.html'] },
-        { node: '3.6', label: 'A gain, press Open: the knife',   file: 'case.html?account&land=k',     grey: 'case-outcome.html' },
+        { node: '3.6', label: 'A gain, press Open: the knife',   file: 'case.html?case=nightfall&account&land=k',     grey: 'case-outcome.html' },
         { node: '3.6', label: 'A loss, press Open: the P250',    file: 'case.html?account&land=8',     grey: null },
         { node: '3.3', label: 'Values degraded',                 file: 'case-degraded.html',           grey: 'case-degraded.html' },
         { node: '3.3', label: 'No observed counter',             file: 'case-nocounter.html',          grey: 'case-nocounter.html' },

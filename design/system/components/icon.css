@@ -48,9 +48,9 @@
 .icon-story__x { opacity: 0; }
 /* the colour a story's light takes, the one its mode card wears; on the footer's counters the light is white */
 .icon-story--box, .icon-story--gift { --story-c: var(--bg-lit); }
-.icon-story--battle, .icon-story--swap { --story-c: var(--color-blue); }
+.icon-story--battle, .icon-story--swap { --story-c: var(--accent-cool); }
 .icon-story--target { --story-c: var(--color-rail-icon-red); }
-.icon-story--arrow-up, .icon-story--cup, .icon-story--dollar { --story-c: var(--color-gold); }
+.icon-story--arrow-up, .icon-story--cup, .icon-story--dollar { --story-c: var(--accent-gold); }
 .icon-story--diamond { --story-c: var(--color-rail-icon-cyan); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .icon-story__chest, .icon-story__lid, .icon-story__rays, .icon-story__light, .icon-story__sparks path, .icon-story__sword-a, .icon-story__sword-b, .icon-story__clash, .icon-story__flash, .icon-story__scope, .icon-story__outer, .icon-story__dot, .icon-story__ripple, .icon-story__bar, .icon-story__rocket, .icon-story__tipglow,
@@ -58,21 +58,21 @@
   .icon-story__light { fill: color-mix(in srgb, var(--story-c, var(--bg-lit)) 45%, var(--bg-mark-on-plate)); } /* what is inside a lit box is brighter than the box */
   .icon-story__sparks, .icon-story__confetti, .icon-story__clash { opacity: 1; }
   .icon-story__sparks path, .icon-story__confetti rect { opacity: 0; }
-  .icon-story__clash { stroke: var(--color-gold); stroke-dasharray: 3.4; stroke-dashoffset: 3.4; }
+  .icon-story__clash { stroke: var(--accent-gold); stroke-dasharray: 3.4; stroke-dashoffset: 3.4; }
 
   /* the case: it shakes, the lid jumps, pink light and sparks come out, the lid slams and the chest settles under it */
   .has-story:is(:hover, :focus-visible) .icon-story__chest { animation: icon-story-shake var(--motion-rail-icon) var(--motion-ease-rail-icon); transform-origin: 12px 21px; }
   .has-story:is(:hover, :focus-visible) .icon-story__lid { animation: icon-story-lid var(--motion-rail-icon) var(--motion-ease-rail-icon); transform-origin: 3px 12.6px; }
   .has-story:is(:hover, :focus-visible) .icon-story--box .icon-story__light { animation: icon-story-light var(--motion-rail-icon) var(--motion-ease-rail-icon); transform-origin: 12px 13px; }
-  .has-story:is(:hover, :focus-visible) .icon-story__rays { color: var(--color-gold); animation: icon-story-rays var(--motion-rail-icon) var(--motion-ease-rail-icon); }
-  .has-story:is(:hover, :focus-visible) .icon-story--box .icon-story__sparks path { fill: var(--color-gold); animation: icon-story-rise var(--motion-rail-icon) var(--motion-ease-rail-icon) both; }
+  .has-story:is(:hover, :focus-visible) .icon-story__rays { color: var(--accent-gold); animation: icon-story-rays var(--motion-rail-icon) var(--motion-ease-rail-icon); }
+  .has-story:is(:hover, :focus-visible) .icon-story--box .icon-story__sparks path { fill: var(--accent-gold); animation: icon-story-rise var(--motion-rail-icon) var(--motion-ease-rail-icon) both; }
   .has-story:is(:hover, :focus-visible) .icon-story--box .icon-story__s2 { --sx: -3px; animation-delay: .04s; }
   .has-story:is(:hover, :focus-visible) .icon-story--box .icon-story__s3 { --sx: 3px; animation-delay: .08s; }
 
   /* the swords: they draw back, strike, sparks fly off the crossing, blue on one side and red on the other as the card */
   .has-story:is(:hover, :focus-visible) .icon-story--battle { color: var(--text-on-plate); }
   .has-story:is(:hover, :focus-visible) .icon-story__blade { mask: none; }
-  .has-story:is(:hover, :focus-visible) .icon-story__sword-a { color: var(--color-blue); animation: icon-story-sword-a var(--motion-rail-icon) var(--motion-ease-rail-icon); transform-origin: 21px 21px; }
+  .has-story:is(:hover, :focus-visible) .icon-story__sword-a { color: var(--accent-cool); animation: icon-story-sword-a var(--motion-rail-icon) var(--motion-ease-rail-icon); transform-origin: 21px 21px; }
   .has-story:is(:hover, :focus-visible) .icon-story__sword-b { color: var(--color-rail-icon-red); animation: icon-story-sword-b var(--motion-rail-icon) var(--motion-ease-rail-icon); transform-origin: 3px 21px; }
   .has-story:is(:hover, :focus-visible) .icon-story__clash { animation: icon-story-clash var(--motion-rail-icon) var(--motion-ease-rail-icon) both; }
   .has-story:is(:hover, :focus-visible) .icon-story__flash { fill: var(--bg-mark-on-plate); animation: icon-story-flash var(--motion-rail-icon) var(--motion-ease-rail-icon) both; transform-origin: 12px 9.6px; }
@@ -103,10 +103,10 @@
   .has-story:is(:hover, :focus-visible) .icon-story__top { animation: icon-story-hop var(--motion-rail-icon) var(--motion-ease-rail-icon); transform-origin: 12px 11px; }
   .has-story:is(:hover, :focus-visible) .icon-story--gift .icon-story__light { animation: icon-story-gift-light var(--motion-rail-icon) var(--motion-ease-rail-icon); transform-origin: 12px 12px; }
   .has-story:is(:hover, :focus-visible) .icon-story__confetti rect { animation: icon-story-confetti var(--motion-rail-icon) var(--motion-ease-rail-icon) both; }
-  .has-story:is(:hover, :focus-visible) .icon-story__c1 { fill: var(--color-gold); --cx: -5px; --cy: -7px; --cr: -120deg; transform-origin: 5.5px 8px; }
+  .has-story:is(:hover, :focus-visible) .icon-story__c1 { fill: var(--accent-gold); --cx: -5px; --cy: -7px; --cr: -120deg; transform-origin: 5.5px 8px; }
   .has-story:is(:hover, :focus-visible) .icon-story__c2 { fill: var(--bg-mark-on-plate); --cx: -2px; --cy: -7px; --cr: 90deg; transform-origin: 9.8px 5.4px; animation-delay: .05s; }
-  .has-story:is(:hover, :focus-visible) .icon-story__c3 { fill: var(--color-blue); --cx: 2px; --cy: -7px; --cr: -90deg; transform-origin: 14.2px 5.4px; animation-delay: .03s; }
-  .has-story:is(:hover, :focus-visible) .icon-story__c4 { fill: var(--color-gold); --cx: 5px; --cy: -7px; --cr: 120deg; transform-origin: 18.5px 8px; animation-delay: .07s; }
+  .has-story:is(:hover, :focus-visible) .icon-story__c3 { fill: var(--accent-cool); --cx: 2px; --cy: -7px; --cr: -90deg; transform-origin: 14.2px 5.4px; animation-delay: .03s; }
+  .has-story:is(:hover, :focus-visible) .icon-story__c4 { fill: var(--accent-gold); --cx: 5px; --cy: -7px; --cr: 120deg; transform-origin: 18.5px 8px; animation-delay: .07s; }
 
   /* the cup: it jumps and rocks like a raised trophy, a white star catches inside it */
   .has-story:is(:hover, :focus-visible) .icon-story__trophy { animation: icon-story-cheer var(--motion-rail-icon) var(--motion-ease-rail-icon); transform-origin: 12px 22.75px; }
@@ -165,7 +165,7 @@
    the two new marks, users and online, get theirs */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .icon-story__p1, .icon-story__p2, .icon-story__joins path, .icon-story__me, .icon-story__live, .icon-story__tick { transform-box: view-box; transform-origin: 12px 12px; }
-  .icon-story__joins { opacity: 1; } .icon-story__joins path { opacity: 0; fill: var(--color-gold); }
+  .icon-story__joins { opacity: 1; } .icon-story__joins path { opacity: 0; fill: var(--accent-gold); }
   .has-story:is(:hover, :focus-visible) .icon-story__p1 { animation: icon-story-hop var(--motion-rail-icon) var(--motion-ease-rail-icon); transform-origin: 9px 20.4px; }
   .has-story:is(:hover, :focus-visible) .icon-story__p2 { animation: icon-story-join var(--motion-rail-icon) var(--motion-ease-rail-icon); }
   .has-story:is(:hover, :focus-visible) .icon-story__joins path { animation: icon-story-twinkle var(--motion-rail-icon) var(--motion-ease-rail-icon) both; }

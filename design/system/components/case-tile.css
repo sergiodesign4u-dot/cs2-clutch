@@ -20,8 +20,8 @@
   --case-tile-risk: 22px; /* case-tiles.css .wf-tile-risk height, the row of four bolts; its width is four --size-check */
 }
 .case-tile { --case-glow: var(--bg-lit); --case-plate: var(--bg-mode-cases); position: relative; z-index: 0; isolation: isolate; display: flex; flex-direction: column; box-sizing: border-box; padding: calc(var(--space-4) + var(--case-tile-fav-strip)) var(--space-2) var(--space-5); border-radius: var(--radius-m); color: var(--text-base); font-size: var(--size-text); line-height: 1.2; text-align: center; transition: z-index 0s var(--dur-fast); }
-.case-tile--blue { --case-glow: var(--color-blue); --case-plate: var(--bg-mode-battles); }
-.case-tile--gold { --case-glow: var(--color-gold); --case-plate: var(--bg-case-gold); }
+.case-tile--blue { --case-glow: var(--accent-cool); --case-plate: var(--bg-mode-battles); }
+.case-tile--gold { --case-glow: var(--accent-gold); --case-plate: var(--bg-case-gold); }
 .case-tile--violet { --case-glow: var(--bg-case-violet); --case-plate: var(--gradient-case-violet); }
 .case-tile--ember { --case-glow: var(--color-rare-fire); --case-plate: var(--bg-mode-showdowns); }
 .case-tile__link { position: relative; isolation: isolate; display: flex; flex: 1 1 auto; flex-direction: column; align-items: center; gap: var(--space-hair); color: inherit; text-decoration: none; }
@@ -103,3 +103,6 @@
   .case-tile:hover .case-tile__art > img { rotate: -10deg; translate: none; scale: none; }
   .case-tile__risk:hover .case-tile__bolts > .icon { animation: none; }
 }
+
+/* on a phone's shelf the price stands by its case, not a row under it (D-327) */
+@container case-grid (width < 30rem) { .case-tile__price { min-height: var(--size-l); margin-top: 0; } }

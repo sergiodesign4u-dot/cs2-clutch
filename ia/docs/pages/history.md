@@ -737,3 +737,5 @@ Composition from `blocks.md` section 3, **T2 listing with an empty state**, rows
 | **The published withdrawal ceiling** | Section 0.5. The overdue state needs a figure to be past and **no figure exists in this repository**: ~~`withdraw-clock.html` renders every ceiling as `not published`.~~ **since `D-128` the clock and the overdue state print a sample, `6 h 15 m`, `D-124`.** It is `[?]` until `0.11` publishes one | Node `0.11`, then production |
 
 **And what belongs elsewhere.** The words: stage 05. How it looks: stages 06 and 07. The verifier itself: `1.2`. The proof component's anatomy: `0.14`. The public form of one round: `7.1`. The item's own record: `5.1`.
+
+**Updated 23 December 2026, `D-327`:** Deposits, Withdrawals and Cash out carry a picture, a gold sum and one date form, and turn to cards when their place is under 960px; a round with no proof is older than 12 January 2026, when the ledger began.
