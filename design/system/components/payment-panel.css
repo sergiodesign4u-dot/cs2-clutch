@@ -20,8 +20,8 @@
  * Carried from design/kit/kit.css part 4.3 (PAYMENT PANEL, lines 5006 to 5080) at stage 08 step 5, round 3b, unchanged in look. No rename map
  *   row applies. The rules it writes on the Radio inside a provider tile (the pinned corner, the white ring and dot on the chosen tile) are the
  *   tile's own (radio.css says so) and come here. One rule added for the light theme with no change in the dark: on the chosen tile the
- *   provider's name reads --text-on-plate, the plate staying pink in both themes. The keyframes hero-trust-sweep are declared once, in hero.css;
- *   offer-coin is this block's alone and is carried. The steps are set by design/system/js/pay.js with [hidden] on the panes. */
+ *   provider's name reads --text-on-plate, the plate staying pink in both themes. The offer plays once (D-307);
+ *   offer-coin and offer-sweep are this block's alone. The steps are set by design/system/js/pay.js with [hidden] on the panes. */
 .pay-panel {
   --pay-dock: 320px; /* wireframes/_wf.css .wf-fund-grid: the dock's column from 900px */
   --pay-head: 260px; /* wireframes/_wf.css .wf-pay-head > *: the code and the country each take at least this, so the pair stacks on a phone */
@@ -37,16 +37,19 @@
 /* step 1: the bonus strip, Before you spend's money strip (.spend__strip) at a strip of a banner's height, D-238 */
 .pay-panel__offer { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; gap: var(--space-4); min-width: 0; min-height: var(--pay-offer); box-sizing: border-box; padding: var(--space-3) var(--pay-offer-art) var(--space-3) var(--space-5);
   border-radius: var(--radius-card); background: var(--bg-act-stripes), var(--bg-spend-strip); box-shadow: var(--line-lit-top), var(--depth-plate-deep); color: var(--text-on-plate-soft); font-size: var(--size-label); line-height: 1.4; }
-.pay-panel__offer::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--bg-sweep); transform: translateX(-110%); animation: hero-trust-sweep var(--motion-banner-sweep) ease-in-out infinite; } /* the light that crosses the trust badge, .hero__trust, at the banner act's pace */
+.pay-panel__offer::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--bg-sweep); transform: translateX(-110%); --offer-sweep: 1.1s; animation: offer-sweep var(--offer-sweep) ease-in-out var(--dur-slow); } /* the light crosses once, when the offer comes on the screen, then rests (D-307): it repeated without end beside the field where money is entered */
 .pay-panel__offer-v { flex: none; color: var(--text-money-on-plate); font-size: var(--size-xl); font-weight: 900; line-height: 1; text-shadow: 0 0 var(--space-5) color-mix(in srgb, var(--text-money-on-plate) 55%, transparent), var(--depth-figure-text); } /* the 5 % at the screen title's size in the coin's gold, lit as a counter is lit (--shadow-fig-stat) */
 .pay-panel__offer p { display: grid; gap: var(--space-1); margin: 0; min-width: 0; }
 .pay-panel__offer strong { color: var(--text-on-plate); font-size: var(--size-text); font-weight: 900; letter-spacing: var(--tracking-caps); line-height: 1.2; text-transform: uppercase; text-shadow: var(--depth-stub-text); }
 .pay-panel__offer-art { position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: var(--pay-offer-art); pointer-events: none; }
-.pay-panel__offer-art > i { position: absolute; aspect-ratio: 1; background: var(--art-coin) center / contain no-repeat; filter: drop-shadow(0 var(--space-1) var(--space-3) color-mix(in srgb, var(--text-money-on-plate) 45%, transparent)); animation: offer-coin var(--motion-float) ease-in-out infinite alternate; }
+.pay-panel__offer-art > i { position: absolute; aspect-ratio: 1; background: var(--art-coin) center / contain no-repeat; filter: drop-shadow(0 var(--space-1) var(--space-3) color-mix(in srgb, var(--text-money-on-plate) 45%, transparent)); --offer-coin: .8s; animation: offer-coin var(--offer-coin) var(--motion-ease-settle) calc(var(--dur-base) + var(--k, 0) * 120ms) backwards; } /* each coin drops into its place once (D-307) */
 .pay-panel__offer-art > i:nth-child(1) { width: 52%; top: 18%; right: 34%; rotate: -14deg; }
-.pay-panel__offer-art > i:nth-child(2) { width: 34%; top: 8%; right: 10%; rotate: 18deg; animation-delay: -2s; opacity: .9; }
-.pay-panel__offer-art > i:nth-child(3) { width: 24%; bottom: 8%; right: 12%; rotate: 32deg; animation-delay: -4s; opacity: .75; }
-@keyframes offer-coin { from { translate: 0 var(--space-1); } to { translate: 0 calc(-1 * var(--space-1-5)); } }
+.pay-panel__offer-art > i:nth-child(2) { width: 34%; top: 8%; right: 10%; rotate: 18deg; --k: 1; opacity: .9; }
+.pay-panel__offer-art > i:nth-child(3) { width: 24%; bottom: 8%; right: 12%; rotate: 32deg; --k: 2; opacity: .75; }
+@keyframes offer-coin { from { translate: 0 calc(-1 * var(--space-6)); opacity: 0; } }
+@keyframes offer-sweep { to { transform: translateX(110%); } }
+/* back from a route in the dialog, the offer has played: set by pay.js */
+.pay-panel__offer.is-played::after, .pay-panel__offer.is-played .pay-panel__offer-art > i { animation: none; }
 @container page (width < 35.5rem) {
   .pay-panel__offer { align-items: flex-start; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--pay-offer-art-narrow) var(--space-4) var(--space-4); }
   .pay-panel__offer-art { width: var(--pay-offer-art-narrow); }

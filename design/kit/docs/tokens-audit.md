@@ -395,6 +395,7 @@ No theme pair: time is not colour. The 28 `--motion-*` tokens of v4 are unchange
 | `--dur-base` | `250ms` | `300ms` | the founder's yes at step 3 (`D-301`): beside 200 it read as one speed; the product's second most written value, 19 times |
 | `--motion-disclosure` | `.4s` | deleted | `--dur-slow` holds the same value; its one reader, `motion.js`, reads that (`D-301`) |
 | `--motion-ease-disclosure` | `cubic-bezier(.2, .7, .2, 1)` | deleted | `--ease-enter` holds the same curve; the Disclosure and `motion.js` read that (`D-301`) |
+| `--motion-float` | `6s` | deleted | its one reader, the offer's coins, no longer floats: the offer plays once (`D-307`) |
 
 ## The pixel proof (step 8)
 

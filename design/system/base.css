@@ -21,6 +21,15 @@ html { text-size-adjust: 100%; }
    loaded after the components, as kit.css had them */
 .page { margin: 0; background: var(--bg-page); color: var(--text-base); font-family: var(--font-family); font-size: var(--size-s); line-height: 1.55; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
+/* A STATE THAT APPEARS ON A SCREEN, stage 11 step 4 (D-307): it fades in where it stands, never slides. The script says when, the css says how:
+   KitAppear in kit.js sets .is-appearing on what a press brought and takes it off at the end, so a state the page arrives with is there at once.
+   --calm for an answer with nothing in it, --soft for a thing saved. */
+.is-appearing { animation: state-appear var(--dur-fast) var(--ease-standard); }
+.is-appearing--calm { animation-duration: var(--dur-base); }
+.is-appearing--soft { animation-duration: var(--dur-base); animation-timing-function: var(--ease-enter); }
+@keyframes state-appear { from { opacity: 0; } }
+.is-appearing.is-appearing { animation-play-state: running !important; } /* never held by .is-idle below: a state held at its first frame would stay unseen */
+
 /* kit.css lines 5824 to 5827 */
 /* A BLOCK OFF THE SCREEN PAUSES ITS LOOPS, D-235, v4 idle.js, performance pass of 4 Nov 2026, the founder: "если откріть в нескольких
    браузерах одноверменно на разних єкранах то начинает подлагивать". motion.js marks a block of the screen .is-idle while no part of it is

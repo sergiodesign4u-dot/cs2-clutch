@@ -161,7 +161,7 @@
   });
   btn.addEventListener('click', function () {
     var go = rows.filter(function (r) { return !r.removed && r.pick >= 0; });
-    if (!go.length) { if (refuse) { refuse.hidden = false; refuse.textContent = 'Nothing is going out: every item was removed or has no copy on sale. Change what is selected.'; } return; }
+    if (!go.length) { if (refuse) { refuse.hidden = false; refuse.textContent = 'Nothing is going out: every item was removed or has no copy on sale. Change what is selected.'; if (window.KitAppear) KitAppear(refuse); } return; }
     location.href = 'withdraw-clock.html?items=' + go.map(function (r) { return r.key; }).join(',');
   });
   rows.forEach(function (r) { if (r.shown) r.shown(); });

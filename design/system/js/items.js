@@ -47,7 +47,7 @@
   /* the Selection bar */
   var nOut = bar && bar.querySelector('[data-selbar-n]'), vOut = bar && bar.querySelector('[data-selbar-v]'), say = bar && bar.querySelector('[data-selbar-say]'),
       none = bar && bar.querySelector('[data-sel-none]');
-  function tell(m) { if (!say) return; say.textContent = m; say.hidden = !m; }
+  function tell(m) { if (!say) return; say.textContent = m; say.hidden = !m; if (m && window.KitAppear) KitAppear(say); }
   function paint() {
     if (!bar) return;
     var ticked = on(), src = ticked.length ? ticked : picks(), sum = src.reduce(function (a, i) { return a + val(i); }, 0),
@@ -86,7 +86,7 @@
     var i = top && top.querySelector('input'); if (i) { i.checked = false; i.disabled = true; }
     if (top) top.remove(); if (acts) acts.remove(); if (out) out.remove();
     var band = d.createElement('span'); band.className = 'item-card__band'; band.textContent = words;
-    c.insertBefore(band, c.firstChild); c.classList.add('is-sold');
+    c.insertBefore(band, c.firstChild); c.classList.add('is-sold'); if (window.KitAppear) KitAppear(band);
   }
   function sell(c) { var v = parseFloat(c.closest('li').getAttribute('data-v') || '0'); receipt(c, 'Sold, +' + f2(v) + ' coins'); money(v, -v); return v; }
   function armed(b) {
@@ -113,7 +113,7 @@
     b.addEventListener('click', function () {
       if (b.getAttribute('aria-pressed') === 'true') b.setAttribute('data-dir', b.getAttribute('data-dir') === 'desc' ? 'asc' : 'desc');
       else keys.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-      sort();
+      sort(); if (window.KitAppear) KitAppear(list);
     });
   });
 
@@ -146,8 +146,8 @@
       else if (!addr) m = an(n.name).charAt(0).toUpperCase() + an(n.name).slice(1) + n.name + ' address is needed. Nothing is sent anywhere without one.';
       else if (!n.re.test(addr)) m = 'That is not ' + an(n.name) + n.name + ' address. Check it and paste it whole: coins sent to a wrong address are lost.';
       else if (v < n.min) m = 'The smallest cash out on ' + n.name + ' is ' + f2(n.min) + ' coins. Tick more, or sell instead.';
-      if (m) { s.className = 'note note--refuse'; s.textContent = m; s.hidden = false; return; }
-      s.className = 'note note--soft'; s.hidden = false;
+      if (m) { s.className = 'note note--refuse'; s.textContent = m; s.hidden = false; if (window.KitAppear) KitAppear(s); return; }
+      s.className = 'note note--soft'; s.hidden = false; if (window.KitAppear) KitAppear(s, 'soft');
       s.textContent = 'Requested. ' + ((v - n.fee) / n.rate).toFixed(n.dp) + ' ' + n.tick + ' goes to ' + addr.slice(0, 6) + '…' + addr.slice(-4) + '. It is in History under Cash out.';
       t.forEach(function (i) { receipt(cardOf(i), 'Cash out requested'); });
       money(0, -v); paint(); q('[data-co-go]').disabled = true;

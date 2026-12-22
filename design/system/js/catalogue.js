@@ -113,6 +113,7 @@
     ul.hidden = !ul.children.length;
   }
 
+  var ready = false; /* the first apply draws what the address says: there at once; the next are answers to a press (D-307) */
   function apply() {
     var list = inForce(F), on = list.length > 0, n = 0;
     cases.forEach(function (c) { var ok = match(c, F); c.cell.hidden = !ok; if (ok) n++; });
@@ -137,6 +138,8 @@
     state.hidden = !on && !reading;
     badge.hidden = !on; badge.textContent = on ? String(list.length) : '';
     openBtn.setAttribute('aria-label', on ? 'Filters, ' + list.length + ' in force' : 'Filters');
+    if (ready && window.KitAppear) { if (empty.hidden) all('.shelf-sec:not([hidden]) .case-grid__list').forEach(function (g) { KitAppear(g); }); else KitAppear(empty, 'calm'); }
+    ready = true;
     spy();
   }
 

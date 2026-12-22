@@ -120,6 +120,15 @@
     if (say) { say.textContent = name + ' case opened. The reveal runs on the case screen.'; say.tabIndex = -1; say.focus({ preventScroll: true }); }
   }
 
+  /* a state a press brought fades in where it stands (base.css, .is-appearing, D-307); how: '' an answer, 'calm' nothing found, 'soft' saved */
+  window.KitAppear = function (el, how) {
+    if (!el) return;
+    if (el.classList.contains('is-appearing')) return; /* it is appearing already, 200 to 300ms: its new words come with it */
+    el.classList.add('is-appearing'); if (how) el.classList.add('is-appearing--' + how);
+    function done(e) { if (e.target !== el || e.animationName !== 'state-appear') return; el.removeEventListener('animationend', done); el.removeEventListener('animationcancel', done); el.classList.remove('is-appearing', 'is-appearing--calm', 'is-appearing--soft'); }
+    el.addEventListener('animationend', done); el.addEventListener('animationcancel', done);
+  };
+
   /* layers */
   var back = null;
   function openLayer(id, from) { var l = d.getElementById(id); if (!l) return; back = from || d.activeElement; l.hidden = false; d.documentElement.classList.add('has-layer');

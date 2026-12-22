@@ -120,7 +120,6 @@
 
   /* Motion of the event banner, D-194: the founder asked for a banner that moves as the baseline video does; motion is ours, not inherited, CLAUDE.md "Baseline" */
   --motion-drift: 26s; /* the arena drifting behind everything; підібрано під характер, D-194; slow enough to read as air, not as movement */
-  --motion-float: 6s; /* the case rising and settling; підібрано під характер, D-194; one breath */
   --motion-sway: 9s; /* the operator shifting his weight; підібрано під характер, D-194 */
   --motion-snow: 14s; /* snow falling through the banner; підібрано під характер, D-194 */
 

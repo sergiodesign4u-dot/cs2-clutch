@@ -39,7 +39,7 @@
     var p = at.parentNode.querySelector(':scope > [data-said="' + id + '"]');
     if (!p) { p = d.createElement('p'); p.setAttribute('role', 'status'); p.setAttribute('data-said', id); at.parentNode.insertBefore(p, before ? at : at.nextSibling); }
     p.className = 'note' + (refuse ? ' note--refuse' : ' note--soft');
-    p.textContent = text; p.hidden = !text;
+    p.textContent = text; p.hidden = !text; if (text && window.KitAppear) KitAppear(p, refuse ? '' : 'soft');
     return p;
   }
   function unsay(at) { var id = at.getAttribute('data-say-for'), p = id && at.parentNode.querySelector(':scope > [data-said="' + id + '"]'); if (p) p.hidden = true; }
@@ -216,7 +216,9 @@
   if (layer) {
     var panel = layer.querySelector('.pay-panel'), pick = panel.querySelector('.pay-panel__pick'), h = layer.querySelector('.dialog__h');
     wire(panel);
+    var offer = panel.querySelector('.pay-panel__offer');
     var show = function (kind, name, src) {
+      if (kind && offer) offer.classList.add('is-played'); /* it plays once an opening, not at each Change (D-307) */
       pick.hidden = !!kind; if (h) h.hidden = !!kind; /* a route's head names the method; Add funds stays the dialog's name for a screen reader */
       [].forEach.call(panel.querySelectorAll(':scope > .pay-panel__offer, :scope > .pay-panel__head'), function (n) { n.hidden = !!kind; });
       panel.querySelectorAll('.pay-panel__route').forEach(function (p) {
@@ -227,6 +229,7 @@
       });
       var f = kind ? panel.querySelector('.pay-panel__route:not([hidden]) .chosen__back') : pick.querySelector('.methods__t');
       if (f) f.focus({ preventScroll: true });
+      if (!layer.hidden && window.KitAppear) KitAppear(kind ? panel.querySelector('.pay-panel__route:not([hidden])') : pick);
       layer.querySelector('.dialog').scrollTop = 0;
     };
     layer.addEventListener('click', function (e) {
@@ -236,6 +239,7 @@
     });
     d.addEventListener('click', function (e) {
       if (!e.target.closest('[data-layer="deposit-layer"]')) return;
+      if (offer) offer.classList.remove('is-played');
       show(null);
     }, true);
   }

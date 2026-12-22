@@ -3,8 +3,8 @@
  * Reads: --text-hi, --text-meta, --bg-match, --bg-lit; its own --steps-halo-now (tokens.css, COMPONENT TOKENS); geometry and type from the
  *   primitives; one colour read in this block and the popover menu only, --color-line (the ring of a step still to come), one of the six
  *   with one reader per surface, was kept as a primitive at step 9 (D-278) (tokens-audit.md).
- * Carried from design/kit/kit.css part 4.1 (lines 2452 to 2460) at stage 08 step 5, round 1. Not interactive: done, now and later are data the
- *   product sets on the item (.is-done, .is-now), so the component has no states. */
+ * Carried from design/kit/kit.css part 4.1 (lines 2452 to 2460) at stage 08 step 5, round 1. Not interactive: done, now, running and later are data the
+ *   product sets on the item (.is-done, .is-now, .is-running), so the component has no states. */
 
 .steps { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; counter-reset: step; }
 .steps__i { display: grid; grid-template-columns: var(--size-check) 1fr auto; gap: var(--space-1) var(--space-3); align-items: center; color: var(--text-meta); font-size: var(--size-label); }
@@ -12,6 +12,11 @@
 .steps__i::before { content: ''; grid-row: span 2; width: var(--space-3); height: var(--space-3); justify-self: center; border-radius: 50%; box-shadow: inset 0 0 0 var(--size-edge) var(--color-line); }
 .steps__i.is-done::before { background: var(--bg-match); box-shadow: none; }
 .steps__i.is-now::before { background: var(--bg-lit); box-shadow: 0 0 0 var(--space-1) var(--steps-halo-now); }
+/* the wait runs, .is-running beside .is-now in the markup: the mark breathes, the words stand still (stage 11 step 4, D-307). A step whose wait
+   has stopped, an expired trade offer or a closed appeal, is .is-now alone and stands still */
+.steps__i.is-running::before { --steps-breath: 2s; animation: steps-breathe var(--steps-breath) ease-in-out infinite; }
+@keyframes steps-breathe { 50% { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .steps__i.is-running::before { animation: none; } }
 .steps__i.is-now, .steps__i.is-done { color: var(--text-hi); }
 /* the words: the step's name, whom it waits on under it, the time gone at the end */
 .steps__n { font-weight: 700; }

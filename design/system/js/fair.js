@@ -57,14 +57,15 @@
     var f = d.getElementById(id); if (!f) return;
     var box = f.closest('.field'), p = d.getElementById(id + '-e');
     if (msg) {
+      var fresh = !p || p.textContent !== msg;
       if (!p) { p = d.createElement('p'); p.className = 'note note--refuse'; p.id = id + '-e'; box.appendChild(p); }
-      p.textContent = msg; f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', p.id);
+      p.textContent = msg; if (fresh && window.KitAppear) KitAppear(p); f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', p.id);
     } else {
       if (p) p.remove();
       f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby');
     }
   }
-  function say(t) { var s = form.querySelector('[data-fair-say]'); if (!s) return; s.textContent = t; s.hidden = !t; }
+  function say(t) { var s = form.querySelector('[data-fair-say]'); if (!s) return; s.textContent = t; s.hidden = !t; if (t && window.KitAppear) KitAppear(s); }
   function hexMsg(x, what) { return !x ? 'Paste the ' + what + '.' : !/^[0-9a-f]*$/i.test(x) ? 'A ' + what + ' is 0 to 9 and a to f only.' : x.length !== 64 ? 'This is ' + x.length + ' characters. A ' + what + ' is 64.' : ''; }
 
   form.addEventListener('submit', function (e) {

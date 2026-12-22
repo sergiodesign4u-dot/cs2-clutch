@@ -70,14 +70,14 @@ Written in the same pass as the tokens, directly under the primitive block:
 ### Not yet: what later steps fill
 
 - **Components** (step 3): each component's transitions onto these tokens, the `--motion-*` tokens of v4 sorted, 26 of 28 left, the 9 declarations of the screen files put on the tokens where they stand, the eight missing states of Q2. All three rounds, the atoms, the molecules and the organisms, are done (below).
-- **Patterns, screen states and the move between screens** (step 4): the fork A, B or C between screens; the one pattern, Page head, moves nothing.
+- **Patterns, screen states and the move between screens** (step 4): done, below (`D-307`): nothing moves between screens.
 - **What the override does not reach** (step 5): the cost of a frame, the reduced motion audit by emulation, and every motion that does not read the tokens.
 
 ## Step 3: the components (`D-300` to `D-305`)
 
 ### Round 1, the atoms
 
-Every one of the 27 atoms has a verdict, written before any css so that none is passed over in silence, and since `D-301` the css does what the table says. **27 atoms: 17 move, 10 do not.** The last column is the computed style on each component's page, the same in Chromium and WebKit; with less motion every transition reads 1ms and no loop runs. Each of the 17 has a Motion part under States on its own page. The molecules and the organisms follow in their own rounds.
+Every one of the 27 atoms has a verdict, written before any css so that none is passed over in silence, and since `D-301` the css does what the table says. **27 atoms: 18 move, 9 do not** (17 at round 1; the Status steps joined at step 4, `D-307`). The last column is the computed style on each component's page, the same in Chromium and WebKit; with less motion every transition reads 1ms and no loop runs. Each of the 17 has a Motion part under States on its own page. The molecules and the organisms follow in their own rounds.
 
 | # | Component | States | Moment rows | Verdict | Before | Now, or why not | Measured |
 |---|---|---|---|---|---|---|---|
@@ -107,7 +107,7 @@ Every one of the 27 atoms has a verdict, written before any css so that none is 
 | 24 | Media slot | none | none | does not move | nothing | no interactive state | no transition, no animation |
 | 25 | Note line | none | none | does not move | nothing | no interactive state | no transition, no animation |
 | 26 | Prose | none | none | does not move | nothing | no interactive state | no transition, no animation |
-| 27 | Status steps | none; done and now are written by a script | none | does not move | nothing | no interactive state; a step advancing is a screen's moment, step 4 | no transition, no animation |
+| 27 | Status steps | none; done, now and running are in the markup | 43, 46 | moves, since step 4 | nothing | the mark of a wait that runs breathes, `--steps-breath` | steps-breathe 2s |
 
 ### What the founder decided before the css
 
@@ -155,7 +155,7 @@ Lengths outside the three durations, all the emotion job, each named beside its 
 
 ### Round 3, the organisms
 
-Every one of the 23 organisms has a verdict, written before any css (`D-304`), and since `D-305` the css does what the table says. **23 organisms: 10 move, 13 do not.** With the atoms and the molecules, 40 of 72 components move. The last column is the computed style on each component's page, the same in Chromium and WebKit; with less motion every transition reads 1ms and no loop runs.
+Every one of the 23 organisms has a verdict, written before any css (`D-304`), and since `D-305` the css does what the table says. **23 organisms: 10 move, 13 do not.** With the atoms and the molecules, 40 of 72 components moved at the end of step 3, 41 since step 4. The last column is the computed style on each component's page, the same in Chromium and WebKit; with less motion every transition reads 1ms and no loop runs.
 
 | # | Component | States | Moment rows | Verdict | Before | Now, or why not | Measured |
 |---|---|---|---|---|---|---|---|
@@ -190,51 +190,51 @@ Every one of the 23 organisms has a verdict, written before any css (`D-304`), a
 
 **The blocks of the screens' files** (the selection bar, the Steam state, the catalogue's head, the ways to pay) are no components: their transitions read `--dur-fast` where they stand, and their loops stay. **Found and fixed on the way:** with less motion the case stage's columns and band still folded, and its winning card still swelled; the rule that stops them was weaker than the count's own.
 
-## Step 4: the screen states, the pattern, the move between screens (`D-306`)
+## Step 4: the screen states, the pattern, the move between screens (`D-306`, `D-307`)
 
 ### Screen states, and their tone against the words
 
-Written before any css (`D-306`). A state's motion has four measures, and its words set them: how long, on which curve, how far, from where. **11 states: 9 move, 2 do not.** Nothing here slides or springs: a person reads these lines while waiting for money, for Steam or for an answer. With less motion each is there at once and the loops stand still.
+Written before any css (`D-306`), in the css since `D-307`. A state's motion has four measures, and its words set them: how long, on which curve, how far, from where. **11 states: 9 move, 2 do not.** Nothing here slides or springs: a person reads these lines while waiting for money, for Steam or for an answer. **Only what a press brought fades in:** a state a page arrives with is there at once. The rule is `.is-appearing` in `base.css`; the script says when, by `KitAppear` in `kit.js`. With less motion each is there at once and the loops stand still.
 
-| # | State | Screens | Its words, `microcopy.md` | Phase, `voice.md` | Duration | Curve | How far | Direction | Agrees with the words |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | The catalogue's answer to a filter: other cases stand on the shelf | Catalogue | Show {n} cases | T5, informed appetite | `--dur-fast` | `--ease-standard` | 0 | fades in where it stands | yes: the answer is quick, the count is the news |
-| 2 | Nothing matches | Catalogue | Nothing matches these two filters. | T5 | `--dur-base` | `--ease-standard` | 0 | fades in where it stands | yes: calm, no rise, since a rise reads as something arriving |
-| 3 | The favourite counts are being read | Catalogue, loading | Reading the favorite counts | T5 | a loop, 1.6s | `ease-in-out` | 0 | an even pulse of the grey bars, light to dark and back | yes: something is on its way; stands still today |
-| 4 | The items take a new order | My items | Newest, Highest value | T8, waiting without suspicion | `--dur-fast` | `--ease-standard` | 0 | fades in where it stands | yes: an answer to a press |
-| 5 | An item is sold or sent | My items | Sold, +{n} coins. Sending to Steam | T8 | `--dur-fast` | `--ease-standard` | 0 | the mark fades in on the card; the money figures change at once | yes: a money line is flat, so no bounce and no counting up |
-| 6 | A payment method opens in its place | Add funds, the dialog | the method's name | T4, in control of a decision already made | `--dur-fast` | `--ease-standard` | 0 | fades in where it stands | yes: one step of a form |
-| 7 | An act is refused beside itself: a sum too small, a wrong address, a round not found | Add funds, Cash out, Provably fair, Responsible play, Send to Steam | No published round has this server seed hash. Check it was copied whole, from the round you mean. | T4, T7, T8 | `--dur-fast` | `--ease-standard` | 0 | fades in where it stands | yes: short, no spring, no shake; the missing tick keeps its one nudge (`D-301`) |
-| 8 | A limit is saved | Responsible play | Saved. It applies now. | T4, by `D-151` | `--dur-base` | `--ease-enter` | 0 | fades in where it stands | yes: soft, and no celebration: a limit never gets completion mechanics |
-| 9 | A long wait runs: a deposit crediting, a trade offer waiting | Deposit crediting, the withdrawal clock | The payment has left your account and is not on your balance yet. It stays listed here until it is, and nothing is lost. | T4, T8 | a loop, 2s | `ease-in-out` | 0 | the ring of the step that runs now breathes; the words stand still | yes: slow and even says it runs; stands still today |
-| 10 | The whole page is a refusal or a stop: declined, limit reached, Steam unavailable, the trade offer expired | Deposit, Sign in, Send to Steam, Provably fair | The payment did not go through | T3, T4, T8 | none | none | none | there at once, with the page | yes: bad news is not staged |
-| 11 | The payment lands | no coloured screen draws it | none yet | T4 | none | none | none | a row for stage 12, moment 28 | not checked, there are no words yet |
+| # | State | Screens | Its words, `microcopy.md` | Phase, `voice.md` | Duration | Curve | How far | Direction | Agrees with the words | Try it |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | The catalogue's answer to a filter: other cases stand on the shelf | Catalogue | Show {n} cases | T5, informed appetite | `--dur-fast` | `--ease-standard` | 0 | fades in where it stands | yes: the answer is quick, the count is the news | `catalogue.html?account`: open Filters, pick a risk |
+| 2 | Nothing matches | Catalogue | Nothing matches these two filters. | T5 | `--dur-base` | `--ease-standard` | 0 | fades in where it stands | yes: calm, no rise, since a rise reads as something arriving | `catalogue.html?account`: in Filters, type a name no case has |
+| 3 | The favourite counts are being read | Catalogue, loading | Reading the favorite counts | T5 | a loop, 1.6s | `ease-in-out` | 0 | an even pulse of the grey bars, light to dark and back | yes: something is on its way | `catalogue-loading.html`: open it |
+| 4 | The items take a new order | My items | Newest, Highest value | T8, waiting without suspicion | `--dur-fast` | `--ease-standard` | 0 | fades in where it stands | yes: an answer to a press | `account.html`: press Highest value |
+| 5 | An item is sold, or its cash out is requested | My items | Sold, +{n} coins. Cash out requested | T8 | `--dur-fast` | `--ease-standard` | 0 | the mark fades in on the card; the money figures change at once | yes: a money line is flat, so no bounce and no counting up | `account.html`: tick an item, press Sell for coins twice |
+| 6 | A payment method opens in its place | Add funds, the dialog | the method's name | T4, in control of a decision already made | `--dur-fast` | `--ease-standard` | 0 | fades in where it stands | yes: one step of a form | `deposit-dialog.html`: press a method, then Change |
+| 7 | An act is refused beside itself: a sum too small, a wrong address, a round not found | Add funds, Cash out, Provably fair, Responsible play, Send to Steam | No published round has this server seed hash. Check it was copied whole, from the round you mean. | T4, T7, T8 | `--dur-fast` | `--ease-standard` | 0 | fades in where it stands | yes: short, no spring, no shake; the missing tick keeps its one nudge (`D-301`) | `fair.html`: press the check with empty fields |
+| 8 | A limit is saved | Responsible play | Saved. It applies now. | T4, by `D-151` | `--dur-base` | `--ease-enter` | 0 | fades in where it stands | yes: soft, and no celebration: a limit never gets completion mechanics | `responsible.html?account`: save a deposit limit |
+| 9 | A long wait runs: a deposit crediting, a trade offer waiting | Deposit crediting, the withdrawal clock | The payment has left your account and is not on your balance yet. It stays listed here until it is, and nothing is lost. | T4, T8 | a loop, 2s | `ease-in-out` | 0 | the mark of the step that runs now breathes; the words stand still | yes: slow and even says it runs. A wait that has stopped, an expired trade offer or a closed appeal, stands still | `deposit-crediting.html`: open it |
+| 10 | The whole page is a refusal or a stop: declined, limit reached, Steam unavailable, the trade offer expired | Deposit, Sign in, Send to Steam, Provably fair | The payment did not go through | T3, T4, T8 | none | none | none | there at once, with the page | yes: bad news is not staged | `deposit-declined.html`: open it |
+| 11 | The payment lands | no coloured screen draws it | none yet | T4 | none | none | none | a row for stage 12, moment 28 | not checked, there are no words yet | none |
 
 ### The three loops with a weak fit
 
-| Loop | Where | Phase | The question | Recommended |
+| Loop | Where | Phase | The question | Settled |
 |---|---|---|---|---|
-| The coins and the light on the 5 % offer | Add funds | T4, in control of a decision already made | Three coins float and a light crosses the plate, over and over, beside the field where money is entered | **a mismatch in the endless repeat, not in the offer: play it once.** The light crosses once when the screen opens and the coins settle, then all of it stands still (Q3) |
+| The coins and the light on the 5 % offer | Add funds | T4, in control of a decision already made | Three coins floated and a light crossed the plate, over and over, beside the field where money is entered | **plays once an opening** (`D-307`): each coin drops into its place in .8s, the light crosses in 1.1s, then all of it stands still. Change does not replay it |
 | The light across the trust badge | Home | T2, disarmed | It crosses in the last quarter of a 7s loop | agrees: rare, quiet, and Home is the live screen; stays |
 | The skins of today's free case | Home | T1 | They rise by 8 % and settle, 2.6s | agrees, and its job is status: this tier is ready; stays |
 
 ### Patterns
 
-**One pattern, and it does not move.** Page head, the only one in `design/system/patterns/`, has no state: it arrives with its page. The motion lies on the 40 components of step 3. The product has no split view.
+**One pattern, and it does not move.** Page head, the only one in `design/system/patterns/`, has no state: it arrives with its page. The motion lies on the components, 41 of 72 since the Status steps joined at step 4. The product has no split view.
 
 ### Between screens: the fork
 
-- **A. No motion between screens.** Recommended. Each screen is its own page, so the browser unloads one and draws the next. The strongest pair is a case tile and its case screen (moment 9): 22 of the 50 moments cross a page, and in the commonest of them, the rail and the menus (moment 18), the shell simply stays. Speed is trust (principle 5), and nothing here waits for a fade.
-- **B. The browser's own cross-fade**, one line in `base.css`. Chromium 151 and WebKit 26.5 know it, checked here on 22 December 2026; a browser that does not opens the page as today. Its cost: every press on a link gets a fade before the new page can be used, and the header, the rail and the ticker fade with it unless each is named.
-- **C. One pair only**, the case tile's picture growing into the case on its screen. The richest and the dearest: the two pictures must be named on both pages, and it should be tried on the finished screens.
+- **A. No motion between screens: taken** (`D-307`). Each screen is its own page, so the browser unloads one and draws the next. The strongest pair is a case tile and its case screen (moment 9): 22 of the 50 moments cross a page, and in the commonest of them, the rail and the menus (moment 18), the shell simply stays. Speed is trust (principle 5), and nothing here waits for a fade.
+- **B. The browser's own cross-fade, not taken**, one line in `base.css`. Chromium 151 and WebKit 26.5 know it, checked here on 22 December 2026; a browser that does not opens the page as today. Its cost: every press on a link gets a fade before the new page can be used, and the header, the rail and the ticker fade with it unless each is named.
+- **C. One pair only, not taken now**, the case tile's picture growing into the case on its screen. The richest and the dearest: the two pictures must be named on both pages, and it should be tried on the finished screens. It may come back as a trial after stage 12.
 
 **A change of layout at a breakpoint is not animated**, the course's default: it happens while a person drags the window's edge. The rail's drawer and the bottom bar arrive as elements, and the drawer already moves.
 
-### Questions to the founder before step 4's css
+### What the founder decided before step 4's css
 
-- **Q1. The states move as in the table?** Seven fades and two slow loops, the grey bars and the running step. Recommended: yes.
-- **Q2. Between screens: A, B or C?** Recommended: A. If the case tile should open into its case, C can be a trial of its own after stage 12.
-- **Q3. The 5 % offer on Add funds plays once?** The founder asked for a strip that says wow (`D-238`), and its coins and light now repeat for as long as the amount is being typed. Recommended: once when the screen opens, then still. The wow stays, the pull on the eye while money is entered goes.
+- **The states move as in the table.**
+- **Between screens: A,** nothing moves.
+- **The 5 % offer plays once,** then stands still.
 
 ## A. The census: how it is
 

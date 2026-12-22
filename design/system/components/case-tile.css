@@ -91,6 +91,10 @@
 .case-tile[aria-busy="true"] .case-tile__risk { border-radius: var(--radius-xs); background: var(--color-disabled); }
 .case-tile[aria-busy="true"] :is(.case-tile__bolts, .case-tile__tip, .case-tile__cost > .icon) { visibility: hidden; }
 .case-tile[aria-busy="true"] .case-tile__fav > :not(.icon) { min-width: 2.4em; border-radius: var(--radius-xs); background: var(--color-disabled); color: transparent; }
+/* what is being read breathes evenly, light to dark and back (stage 11 step 4, D-307) */
+.case-tile__fav[aria-busy="true"] > .case-tile__count, .case-tile[aria-busy="true"] :is(.case-tile__name, .case-tile__cost, .case-tile__risk, .case-tile__fav > :not(.icon)) { --case-tile-read: 1.6s; animation: case-tile-read var(--case-tile-read) ease-in-out infinite; }
+@keyframes case-tile-read { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .case-tile__fav[aria-busy="true"] > .case-tile__count, .case-tile[aria-busy="true"] :is(.case-tile__name, .case-tile__cost, .case-tile__risk, .case-tile__fav > :not(.icon)) { animation: none; } }
 @media (prefers-reduced-motion: reduce) {
   .case-tile:hover .case-tile__fx { translate: none; }
   .case-tile:hover .case-tile__art { transform: none; }

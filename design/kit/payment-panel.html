@@ -141,8 +141,8 @@
   </ul>
   <h3>Motion</h3>
   <p>The job: response.</p>
-  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>A provider's tile rises, its edge lights</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The offer's coins float and a light crosses it, loops</td><td>always</td><td><code>--motion-float</code>, <code>--motion-banner-sweep</code></td><td><code>ease-in-out</code></td></tr></tbody></table></div>
-  <p class="kt-note">The two loops are checked against the calm of a money screen at step 4. With less motion they stand still.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>A provider's tile rises, its edge lights</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The offer: each coin drops into its place, then the light crosses, once</td><td>the offer comes on the screen</td><td><code>--offer-coin</code>, .8s; <code>--offer-sweep</code>, 1.1s</td><td><code>--motion-ease-settle</code>, <code>ease-in-out</code></td></tr></tbody></table></div>
+  <p class="kt-note">The offer plays once an opening and stands still while the amount is entered (D-307). With less motion it does not play.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ payment-panel           # re-shoot after a change to payment-panel.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ payment-panel --check   # step 9: fails if a snapshot drifted</pre>
 </section>
@@ -151,7 +151,7 @@ node design/kit/tools/shoot-states.js http://localhost:8765/ payment-panel --che
   <h2>In the code</h2>
   <div class="kt-tbl"><table style="min-width:640px"><thead><tr><th>Token</th><th>Kind</th><th>Dark</th><th>Light</th></tr></thead><tbody id="tok-body"></tbody></table></div>
   <p class="kt-note">Read live from <code>tokens.css</code>. The bonus strip and the chosen tile are plates that keep their colour in both themes, so what is on them reads the on-plate inks (<code>--text-on-plate</code>, <code>--text-on-plate-soft</code>, <code>--text-money-on-plate</code>, the dot <code>--bg-mark-on-plate</code>). One component token, <code>--pay-panel-prov-ring</code>: the white ring of the radio on the chosen tile, which no line role paints (a job one block has is its own token, D-266). One colour read in this block only, <code>--gradient-mode-cases-deep</code>, the chosen tile's plate, was kept as a primitive at step 9 as the block's own picture (D-278). The coin of the strip is <code>--art-coin</code> of <code>art.css</code>. The widths and heights of the strip, the head, the tiles and the dock's column are declared on <code>.pay-panel</code> with their origin.</p>
-  <p>File: <code>design/system/components/payment-panel.css</code>, loaded by <code>design/system/index.css</code> in the organisms' group. The keyframes <code>hero-trust-sweep</code> are declared once, in <code>hero.css</code>; <code>offer-coin</code> is the panel's own.</p>
+  <p>File: <code>design/system/components/payment-panel.css</code>, loaded by <code>design/system/index.css</code> in the organisms' group. The keyframes <code>offer-coin</code> and <code>offer-sweep</code> are the panel's own.</p>
   <pre>&lt;div class="pay-panel" data-bonus="5" data-cap="100"&gt;
   &lt;div class="pay-panel__offer"&gt;...&lt;/div&gt; &lt;div class="pay-panel__head"&gt;&lt;div class="field"&gt;...&lt;/div&gt;&lt;div class="field"&gt;...&lt;/div&gt;&lt;/div&gt;
   &lt;div class="pay-panel__pick"&gt;...&lt;/div&gt;

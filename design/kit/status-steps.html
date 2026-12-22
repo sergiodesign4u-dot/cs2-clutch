@@ -73,7 +73,7 @@
   <p>One form and one size: the list is as wide as its container (the status notice stretches it) and a step is a 13px line over a 12px line. The variation is <b>data</b>, the fourth axis of D-260: done, now and later are set by the product on each step as it learns where the payment is, not chosen by a designer.</p>
   <ul class="kt-list">
     <li><b>Done</b> (<code>.is-done</code>): a green dot, the step's words in white. A step that happened.</li>
-    <li><b>Now</b> (<code>.is-now</code>): a pink dot with a halo, white words. The one step the person is waiting on; there is one at a time.</li>
+    <li><b>Now</b> (<code>.is-now</code>): a pink dot with a halo, white words. The one step the person is waiting on; there is one at a time. While the wait runs it also wears <code>.is-running</code> and its mark breathes.</li>
     <li><b>Later</b> (no class): a ring, quiet grey words. A step that has not started.</li>
     <li><b>Content:</b> the name always; whom it waits on and the time gone where the product knows them. A step with no time simply leaves the third column empty.</li>
   </ul>
@@ -82,6 +82,7 @@
     <tbody>
       <tr><td><b>Done</b></td><td style="text-align:left"><ol class="steps" style="min-width:300px"><li class="steps__i is-done"><span class="steps__n">Payment sent</span><span class="steps__t">done</span><span class="steps__who">you</span></li></ol></td><td class="kt-note">a step that happened</td></tr>
       <tr><td><b>Now</b></td><td style="text-align:left"><ol class="steps" style="min-width:300px"><li class="steps__i is-now"><span class="steps__n">Crediting</span><span class="steps__t">1 min</span><span class="steps__who">waiting on the payment provider</span></li></ol></td><td class="kt-note">Deposit, Crediting</td></tr>
+      <tr><td><b>Running</b></td><td style="text-align:left"><ol class="steps" style="min-width:300px"><li class="steps__i is-now is-running"><span class="steps__n">Crediting</span><span class="steps__t">1 min</span><span class="steps__who">waiting on the payment provider</span></li></ol></td><td class="kt-note"><code>.is-running</code> beside <code>.is-now</code>: the wait runs, so the mark breathes, <code>--steps-breath</code>, 2s, a loop; the words stand still. A wait that has stopped, an expired trade offer or a closed appeal, is <code>.is-now</code> alone (D-307). With less motion it stands still.</td></tr>
       <tr><td><b>Later</b></td><td style="text-align:left"><ol class="steps" style="min-width:300px"><li class="steps__i"><span class="steps__n">In your balance</span><span class="steps__who">us</span></li></ol></td><td class="kt-note">a step still to come</td></tr>
     </tbody>
   </table></div></div>

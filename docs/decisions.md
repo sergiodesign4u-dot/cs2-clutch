@@ -8872,3 +8872,19 @@ The atoms keep their places for their own reason: a component measures its neare
 **Asked.** Three questions: the states as in the table; between screens A (recommended), B or C; the offer playing once instead of without end.
 
 **Next.** The founder's answers, then the css of step 4.
+
+## D-307. Stage 11 step 4: the screen states move by their words, nothing moves between screens
+
+**Date.** 22 December 2026. **Founder.** "да" (yes) to all three questions of `D-306`: the states as in the table, A between screens, the 5 % offer plays once.
+
+**What was made.** One rule for a state a press brings, `.is-appearing` in `base.css`: it fades in where it stands, 200ms, or 300 for an empty answer and a saved limit. The scripts call it, `KitAppear` in `kit.js`; a state a page arrives with is there at once. The favourite counts being read breathe, and so does the mark of a wait that runs, `.is-running` on a step. The offer's coins drop into place and its light crosses once an opening.
+
+**Changed from `D-238`.** The offer's motion repeated without end; it now plays once. `--motion-float` lost its one reader and is deleted.
+
+**Fixed on the way.** A block off the screen has its animations paused (`D-235`), and an answer appearing inside one would have waited unseen; `.is-appearing` is never paused.
+
+**Not taken.** B, a cross-fade of every page, and C, the case tile growing into its case; C may be tried after stage 12.
+
+**Proof.** At rest, 59 screen states and the overview at 1440 and 360 with less motion, against the commit before: 120 loads, no difference. Each state was brought by a press in Chromium and WebKit and its animation read: 200 or 300ms on its curve, both the same; the pages arrive with their states there at once; the two loops run where the wait runs and stand still on the expired offer and the closed appeal; with less motion no loop runs. The offer played on opening, not on Change, and again on the next opening.
+
+**Next.** The founder tries the states; then step 5, the cost of a frame and the audit of less motion.
