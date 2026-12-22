@@ -56,7 +56,6 @@
     <tr><td><b>The picture</b></td><td><code>&lt;img&gt;</code> or <code>&lt;video&gt;</code> in the slot</td><td>the skin, or the clip of a story; always <code>alt=""</code> when a name beside it says what it is</td></tr>
     <tr><td><b>The case's art</b></td><td><code>--case-art</code>, <code>--case-glow</code> (custom properties set by the screen)</td><td>which case: <code>--case-art</code> is an <code>--art-*</code> picture from <code>art.css</code>, <code>--case-glow</code> the case's light round the skin; with no glow set the slot takes <code>--media-case-glow</code></td></tr>
     <tr><td><b>The front</b></td><td><code>.media--case::after</code></td><td>a copy of the case's picture cut at its rim, in front of the skin so the skin lies inside; not drawn when the case holds no skin (a daily case)</td></tr>
-    <tr><td><b>Aspect</b></td><td><code>.media--square</code>, <code>--wide</code>, <code>--banner</code></td><td>1 : 1, 3 : 2 and 16 : 7. Declared and worn by no coloured state: kept, wired or deleted at step 6</td></tr>
   </tbody></table></div>
   <div class="kt-panel" id="width">
     <h3>Behaviour at width</h3>
@@ -81,13 +80,6 @@
     <span class="media media--case cp-w1" style="--case-art:var(--art-case-coldfront)"></span>
   </div></div>
   <p class="kt-note">Left to right: a skin on its card's plate, a case with a skin and the default light, a case with a skin and its own light (blue), a case with no skin, which draws no front copy.</p>
-  <h3>The frame, with its aspects</h3>
-  <p>The three aspect modifiers on the default frame, for the grey pages that will need them; no coloured screen wears them yet.</p>
-  <div class="kt-scene"><div class="cp-stage">
-    <span class="media media--square cp-w2"><img src="../concept/assets/skins/ak-47-redline.png" alt=""></span>
-    <span class="media media--wide cp-w2"><img src="../concept/assets/skins/awp-asiimov.png" alt=""></span>
-    <span class="media media--banner cp-w3"><img src="../concept/assets/skins/awp-asiimov.png" alt=""></span>
-  </div></div>
 </section>
 
 <section class="kt-sec" id="when">

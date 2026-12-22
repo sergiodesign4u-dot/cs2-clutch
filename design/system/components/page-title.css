@@ -1,0 +1,10 @@
+/* design/system/components/page-title.css, stage 12 step 5 (D-324): THE PAGE TITLE, the one H1 a screen opens with, on the head that holds it.
+ *
+ * Six heads had written the same five lines of type each for itself; the pattern Page head named it as a component the system lacks (D-281).
+ * It carries the type and nothing of the place: the ground, the gap and the art stay the head's. Beside it a head may write its own margin.
+ *   --plate   on a filled plate: the ink made for it
+ *   --slant   leaning, as a person's name and a system page's answer stand
+ * The size is fluid on the page column, --size-page-title (D-295). Not interactive, no motion. */
+.page-title { margin: 0; color: var(--text-hi); font-size: var(--size-page-title); font-weight: 900; letter-spacing: var(--tracking-score); line-height: 1.05; overflow-wrap: anywhere; text-transform: uppercase; }
+.page-title--plate { color: var(--text-on-plate); }
+.page-title--slant { font-style: italic; }

@@ -24,7 +24,7 @@
 .icon--users { --i: var(--icon-users); } .icon--pulse { --i: var(--icon-pulse); } .icon--star { --i: var(--icon-star); } .icon--home { --i: var(--icon-home); }
 .icon--user { --i: var(--icon-user); } .icon--history { --i: var(--icon-history); } .icon--send { --i: var(--icon-send); } .icon--mail { --i: var(--icon-mail); } .icon--settings { --i: var(--icon-settings); }
 .icon--shield { --i: var(--icon-shield); } .icon--out { --i: var(--icon-out); } .icon--like { --i: var(--icon-like); }
-.icon--cup { --i: var(--icon-cup); } .icon--calendar { --i: var(--icon-calendar); } .icon--rail { --i: var(--icon-rail); }
+.icon--cup { --i: var(--icon-cup); }
 .icon--sound { --i: var(--icon-sound); } .icon--mute { --i: var(--icon-mute); } .icon--gift { --i: var(--icon-gift); } .icon--dollar { --i: var(--icon-dollar); }
 .icon--swap { --i: var(--icon-swap); } .icon--diamond { --i: var(--icon-diamond); } .icon--pistol { --i: var(--icon-pistol); } .icon--heart { --i: var(--icon-heart); }
 .icon--bolt { --i: var(--icon-bolt); } .icon--question { --i: var(--icon-question); } .icon--steam { --i: var(--icon-steam); }

@@ -104,4 +104,3 @@
 .pay-panel__list { display: grid; gap: var(--space-3); min-width: 0; }
 .pay-panel__denoms { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .pay-panel__route, .pay-panel__pick { display: grid; gap: var(--space-5); min-width: 0; }
-.pay-panel [hidden] { display: none; }

@@ -8,7 +8,7 @@
 .player-head { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; gap: var(--space-4) var(--space-5); min-width: 0; box-sizing: border-box; padding: var(--space-5) var(--space-6); border-radius: var(--radius-l); background: var(--bg-stripes), var(--bg-mode-battles); box-shadow: var(--line-lit-top); color: var(--text-on-plate); } /* blue where the owner's own head is pink: the two stand on one page for the owner and must not read as one */
 .player-head > .avatar { width: var(--player-head-avatar); height: var(--player-head-avatar); }
 .player-head__t { display: grid; justify-items: start; gap: var(--space-2); min-width: 0; }
-.player-head__n { margin: 0; font-size: var(--size-page-title); font-style: italic; font-weight: 900; letter-spacing: var(--tracking-score); line-height: 1; overflow-wrap: anywhere; text-shadow: var(--depth-figure-text); text-transform: uppercase; } /* the name as My items sets it */
+.player-head__n { color: inherit; line-height: 1; text-shadow: var(--depth-figure-text); } /* the name as My items sets it */
 .player-head__id { display: inline-flex; align-items: center; min-height: var(--size-button-s); margin: 0; padding: 0 var(--space-2-5); border-radius: var(--radius-s); background: var(--bg-plate-veil); color: var(--text-hi); font-size: var(--size-chip); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-link); }
 @container page (width >= 51.875rem) {
   .player-head { padding-right: calc(var(--player-head-art) + var(--space-4)); }

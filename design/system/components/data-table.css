@@ -43,7 +43,6 @@
 .data-table--ledger :where(tbody td:first-child) { border-radius: var(--radius-m) 0 0 var(--radius-m); box-shadow: inset var(--size-hairline) var(--size-hairline) 0 var(--data-table-row-edge), inset 0 calc(-1 * var(--size-hairline)) 0 var(--data-table-row-edge); }
 .data-table--ledger :where(tbody td:last-child) { border-radius: 0 var(--radius-m) var(--radius-m) 0; box-shadow: inset calc(-1 * var(--size-hairline)) var(--size-hairline) 0 var(--data-table-row-edge), inset 0 calc(-1 * var(--size-hairline)) 0 var(--data-table-row-edge); }
 .data-table__num { color: var(--text-hi); font-weight: 900; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-.data-table__num.is-money { color: var(--text-money); }
 .data-table__ref { color: var(--text-hi); font-family: var(--font-mono); font-size: var(--size-chip); font-weight: 500; overflow-wrap: anywhere; }
 .data-table__when { color: var(--text-hi); font-family: var(--font-mono); font-size: var(--size-chip); font-weight: 500; white-space: nowrap; } /* a moment, read as the references are and never broken */
 .data-table__state { display: grid; justify-items: start; gap: var(--space-1); color: var(--text-hi); font-weight: 700; }

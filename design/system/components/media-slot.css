@@ -8,11 +8,10 @@
  *   --bg-menu, the role named for it. Not interactive: no states; the item card's skin that rises under the pointer is the card's own rule. */
 
 /* Content: a frame that fills (the default), a skin that floats (--skin: no plate, its frame belongs to the card around it), a case as Home draws it
-   (--case). The aspect modifiers --square, --wide and --banner are declared and worn by no coloured state: kept, wired or deleted at step 6. */
+   (--case). The three aspect modifiers no screen wore left at stage 12 (D-324). */
 .media { position: relative; display: block; overflow: hidden; border-radius: var(--radius-card); background: var(--bg-menu); }
 .media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .media--skin { background: none; overflow: visible; } .media--skin > img { object-fit: contain; }
-.media--square { aspect-ratio: 1; } .media--wide { aspect-ratio: 3 / 2; } .media--banner { aspect-ratio: 16 / 7; }
 .media > video { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* A CASE AS HOME DRAWS IT, D-230: the picture, the skin across the tray, and a copy of the picture cut at the rim in front of the skin.
    theme.css and case-tiles.css on the case tile, proof-home.css on What this case pays. The picture is --case-art, its light --case-glow;

@@ -14,6 +14,5 @@
 }
 .payment-record { min-width: 0; }
 .payment-record__lines { display: grid; gap: var(--space-3); max-width: var(--payment-record-w); box-sizing: border-box; padding: var(--space-5); border-radius: var(--radius-m); background: var(--bg-plate); box-shadow: var(--line-plate-edge); }
-.payment-record__acts[hidden] { display: none; }
 .payment-record > .note { margin-top: var(--space-3); }
 .payment-record__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-4); }

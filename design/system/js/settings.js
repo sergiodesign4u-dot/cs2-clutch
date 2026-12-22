@@ -2,7 +2,7 @@
    mountCountry, mountSwitches), on the system's classes.
    - A switch says what it did: its value line is one of the two sentences the row carries (data-on, data-off), D-130.
    - Sound is one setting with the rail's: either moves the other (D-136).
-   - Save country answers with the date; Save trade URL checks the link when it is offered, never at the exit: what is missing is named under the field
+   - Save country keeps the country for Add funds and answers with the date; Save trade URL checks the link when it is offered, never at the exit: what is missing is named under the field
      and the field keeps the ring (D-58). Nothing saves without a press. Words: microcopy.md 5.11, R153, R154. */
 (function () {
   var d = document, root = d.querySelector('[data-settings]');
@@ -27,7 +27,12 @@
     e.stopPropagation(); var n = lang.closest('.field').querySelector('.note'); n.classList.add('note--hi'); if (window.KitAppear) KitAppear(n, '');
   });
   var country = root.querySelector('[data-save-country]');
-  if (country) country.addEventListener('click', function () { stamp(country); });
+  if (country) {
+    /* one country, two screens (D-143, D-174): what is saved here is what Add funds offers its methods for, and the other way round */
+    var pick = country.closest('.set__group, section').querySelector('.popover--select'), opts = [].slice.call(pick.querySelectorAll('.popover__opt')), nameOf = function (o) { return o.textContent.trim(); };
+    try { var was = sessionStorage.getItem('wf-country'), at = opts.filter(function (o) { return nameOf(o) === was; })[0]; if (at && at.getAttribute('aria-selected') !== 'true') at.click(); } catch (e) {}
+    country.addEventListener('click', function () { var on = pick.querySelector('.popover__opt[aria-selected="true"]'); try { if (on) sessionStorage.setItem('wf-country', nameOf(on)); } catch (e) {} stamp(country); });
+  }
 
   var save = root.querySelector('[data-save-url]'), url = root.querySelector('[data-url]'), say = root.querySelector('[data-url-say]');
   if (!save || !url || !say) return;

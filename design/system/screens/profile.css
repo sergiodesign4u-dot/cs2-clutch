@@ -19,7 +19,6 @@
 .daily-now::before { content: ''; position: absolute; z-index: -1; top: calc(-1 * var(--space-5)); right: 0; width: var(--daily-now-art); aspect-ratio: 1; background: var(--art-daily-silver) center / contain no-repeat; pointer-events: none; }
 .daily-now__now { display: flex; align-items: center; gap: var(--space-4); min-width: 0; padding-right: calc(var(--daily-now-art) - var(--space-7)); }
 .daily-now__ring { display: grid; flex: none; place-items: center; width: var(--daily-now-ring); height: var(--daily-now-ring); box-sizing: border-box; border: calc(2 * var(--size-edge)) solid var(--line-soft); border-radius: 50%; background: var(--bg-veil); color: var(--text-hi); font-size: var(--size-head-l); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
-.daily-now.is-ready .daily-now__ring { border-color: var(--line-lit); }
 .daily-now__now > .fig .fig__v { white-space: normal; }
 @container page (width < 35.5rem) {
   .daily-now { --daily-now-art: 104px; --daily-now-ring: 60px; padding: var(--space-4); }
@@ -47,4 +46,3 @@
 .public-entry { display: grid; justify-items: start; gap: var(--space-4); box-sizing: border-box; padding: var(--space-5); border-radius: var(--radius-m); background: var(--bg-row); box-shadow: var(--line-edge); color: var(--text-body); font-size: var(--size-label); line-height: 1.5; }
 .public-entry > p { margin: 0; }
 @container page (width < 35.5rem) { .public-entry { padding: var(--space-4); } }
-.msgs [hidden] { display: none; } /* a tab's panel, its acts, its list and its empty state are shown and put away by profile.js; each sets its own display */

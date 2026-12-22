@@ -12,7 +12,6 @@
 .fair-head { display: grid; gap: var(--space-5); min-width: 0; box-sizing: border-box; padding: var(--space-5) var(--space-6) var(--space-6); border-radius: var(--radius-m); background: var(--bg-act-stripes), var(--bg-fair); box-shadow: var(--line-lit-top), var(--depth-fair); color: var(--text-on-plate); }
 .fair-head__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); align-items: center; }
 .fair-head__lead { display: grid; gap: var(--space-4); justify-items: start; min-width: 0; }
-.fair-head__h { margin: 0; color: var(--text-on-plate); font-size: var(--size-page-title); font-weight: 900; letter-spacing: var(--tracking-score); line-height: 1.05; text-transform: uppercase; overflow-wrap: anywhere; } /* the screen title, --size-xl 900 (D-187), in capitals as every head of the kit */
 .fair-head__sub { margin: 0; max-width: 46ch; color: var(--text-on-plate); font-size: var(--size-lead); line-height: 1.5; }
 .fair-head__acts { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-1); }
 .fair-head__scope { display: grid; gap: var(--space-3); min-width: 0; }

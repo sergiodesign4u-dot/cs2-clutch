@@ -53,6 +53,7 @@ Moments the census named and stage 11 did not draw: the state does not exist, an
 | 29 | **Closed by `D-322` and `D-323`.** the payment is being sent (moment 42) | Deposit, 4.1 | a state of the Deposit dock | high | `motion.md`, part B; stage 11 step 6, `D-310` |
 | 30 | the verifier recounts a round (moment 45) | Provably fair, 1.2 | a state of the Verify form | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
 | 31 | **Closed by `D-317`: the component Cookie consent.** the cookie layer, not a component yet (moments 24, 25) | Cookie consent, 0.4 | a new component | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
+| 32 | **Rounds opened and coins spent travel between the pages** | the case screen, My items, History, the Header | in the grey one visit is one session (`WF_SESS`): an opened round enters History and the balance follows. In colour each page shows its own sample; only the country, the cookie answer, the limits and the item just sent travel | behaviour | the engineer: real data does it, a prototype's memory would be thrown away | `D-324`, question 20 of the builders |
 
 ## Stage 12 step 1: what becomes of each row
 

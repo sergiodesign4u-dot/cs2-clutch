@@ -52,7 +52,6 @@
 
 /* the card, or the sheet at 360; its width by its content */
 .dialog { container: dialog page / inline-size; /* also the page of what it holds since stage 10 step 4 round 2 (D-291): a Section head in a dialog reads the dialog as its page */ position: relative; isolation: isolate; box-sizing: border-box; width: 100%; max-width: var(--dialog-w); margin: auto; overflow: hidden; background: var(--bg-layer); box-shadow: var(--line-edge); color: var(--text-hi); text-align: left; } /* .sd: the panel gradient and its .06 hairline (--shadow-edge, D-228) */
-.dialog[hidden] { display: none; }
 .dialog--plain { max-width: var(--dialog-w-card); }
 .dialog--pay { max-width: var(--dialog-w-pay); }
 @media (width >= 37.5rem) { .dialog { border-radius: var(--radius-m); box-shadow: var(--line-edge), var(--shadow-dialog); } } /* a card from 600px, its 18px corner on the ladder's 16 */

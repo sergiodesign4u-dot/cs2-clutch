@@ -4,7 +4,7 @@
  * File picker, Button, Badge, Figure, Figure group, Copyable value, Status notice, Key-value line, Empty state, Acts row, Note line, Text link.
  * Colours only through roles; geometry and type from the primitives. No motion of its own (motion.md, 0.10). */
 .sup-head { display: grid; justify-items: start; gap: var(--space-3); min-width: 0; box-sizing: border-box; padding: var(--space-5) var(--space-6); border-radius: var(--radius-m); background: var(--bg-stripes-m), var(--bg-mode-battles); box-shadow: var(--line-lit-top-soft); color: var(--text-on-plate); } /* the blue of Responsible play's head: a page that helps, not one that sells */
-.sup-head__h { margin: var(--space-1) 0 0; color: var(--text-on-plate); font-size: var(--size-page-title); font-weight: 900; letter-spacing: var(--tracking-score); line-height: 1.05; overflow-wrap: anywhere; text-transform: uppercase; }
+.sup-head__h { margin-top: var(--space-1); }
 .sup-head__p { max-width: var(--size-measure); margin: 0; color: var(--text-on-plate); font-size: var(--size-lead); line-height: 1.5; }
 
 .sup { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-6); min-width: 0; }
@@ -14,7 +14,7 @@
 .sup__sec > p:not(.note) { color: var(--text-body); font-size: var(--size-text); line-height: 1.55; }
 .sup__sec > * + :not(.sec-head) { margin-top: var(--space-3); }
 .sup__sec > .sec-head + * { margin-top: 0; }
-@container page (width >= 60rem) { .sup { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sup--one { grid-template-columns: minmax(0, 1fr); } }
+@container page (width >= 60rem) { .sup { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* the questions by topic: a topic opens on what it covers and its questions, each opening its answer */
 .sup-faq { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }

@@ -5,7 +5,6 @@
  * Prose. Colours only through roles; geometry and type from the primitives. No motion of its own (motion.md, 0.9).
  * The document itself is never folded; only its contents and its history are, and both start shut under 900 (legal.js). */
 .doc-head { display: grid; gap: var(--space-4); min-width: 0; box-sizing: border-box; padding: var(--space-5) var(--space-6); border-radius: var(--radius-m); background: var(--bg-card-deep); box-shadow: var(--line-edge), var(--depth-card); } /* no colour of a mode or of Steam: a document sells nothing and plays nothing */
-.doc-head__h { margin: 0; color: var(--text-hi); font-size: var(--size-page-title); font-weight: 900; letter-spacing: var(--tracking-score); line-height: 1.05; overflow-wrap: anywhere; text-transform: uppercase; } /* the screen title, as every head of the kit (D-187) */
 .doc-head__id { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); margin: 0; }
 .doc-head__id > div { display: grid; gap: var(--space-1); }
 .doc-head__id dt { color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.2; text-transform: uppercase; }
@@ -58,4 +57,3 @@
 .doc-who dt { color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.2; text-transform: uppercase; }
 .doc-who dd { margin: 0; color: var(--text-hi); font-size: var(--size-text); line-height: 1.4; overflow-wrap: anywhere; }
 @container page (width < 35.5rem) { .doc-head { padding: var(--space-4); } .doc-short, .doc-who { padding: var(--space-4); } }
-.acts > [data-doc][hidden] { display: none; } /* the document being read is not offered again; a Button's own display would win over [hidden] (D-320) */

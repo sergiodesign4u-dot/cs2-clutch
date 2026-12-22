@@ -19,4 +19,3 @@
 .copy-card:has(input:checked) { box-shadow: inset 0 0 0 var(--size-edge) var(--line-lit); }
 .copy-card:has(input:focus-visible) { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
 .copy-card input:focus-visible { outline: none; } /* the ring is the card's */
-.copy-card[hidden] { display: none; }

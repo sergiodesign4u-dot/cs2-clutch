@@ -123,7 +123,6 @@
 .daily__chip { position: relative; display: inline-flex; align-items: center; gap: var(--space-1-5); max-width: 100%; box-sizing: border-box; padding: var(--size-badge-pad) var(--space-2-5) var(--size-badge-pad) var(--space-2); border-radius: var(--radius-s); background: var(--color-daily-chip); color: var(--text-on-plate); font-size: var(--size-xs); font-weight: 700; line-height: 1.2; }
 .daily__chip > svg { flex: 0 0 auto; width: 1em; height: 1em; font-size: var(--size-label); fill: currentColor; }
 .daily__chip--opened > svg { fill: var(--text-match-on-plate); }
-.daily__chip--open { background: var(--bg-mark-on-plate); color: var(--text-on-accent); }
 .daily__chip--locked { color: var(--text-meta-on-plate); }
 .daily__say { order: 4; max-width: var(--size-measure); margin: var(--space-2-5) 0 0; color: var(--text-body); font-size: var(--size-xs); }
 .daily__say:empty { display: none; }

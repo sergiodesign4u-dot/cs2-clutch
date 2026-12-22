@@ -19,7 +19,6 @@
 .picker__line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2-5); }
 .picker__line b { color: var(--text-hi); font-weight: 700; font-variant-numeric: tabular-nums; }
 .picker__shelf { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4) 0; border-top: var(--size-hairline) solid var(--line-soft); background: var(--bg-well); }
-.picker__shelf[hidden] { display: none; }
 .picker__shelf > :not(.picker__run) { margin-inline: var(--space-4); }
 .picker__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); margin: 0; color: var(--text-body); font-size: var(--size-chip); line-height: 1.3; }
 .picker__top b { color: var(--text-hi); font-size: var(--size-text); }

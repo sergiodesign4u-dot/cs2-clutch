@@ -15,7 +15,7 @@
 }
 .shelf-head { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: center; gap: var(--space-4); box-sizing: border-box; min-width: 0; min-height: calc(var(--shelf-head-art) * .72); padding: var(--space-5) calc(var(--shelf-head-art) + var(--space-4)) var(--space-5) var(--space-6); border-radius: var(--radius-m); background: var(--bg-act-stripes), var(--bg-mode-cases-card); box-shadow: var(--depth-mode-card); color: var(--text-on-plate); }
 .shelf-head__h { display: grid; gap: var(--space-2); margin: 0; color: var(--text-on-plate); font-weight: 900; text-transform: uppercase; }
-.shelf-head__h-1 { font-size: var(--size-page-title); letter-spacing: var(--tracking-score); line-height: 1.02; }
+.shelf-head__h-1 { font-size: var(--size-page-title); letter-spacing: var(--tracking-score); line-height: 1.05; }
 .shelf-head__h-2 { font-size: clamp(var(--size-chip), .066rem + 3.3333cqi, var(--size-title)); line-height: 1.15; text-wrap: balance; }
 .shelf-head__art { position: absolute; z-index: -1; top: 50%; right: var(--space-4); width: var(--shelf-head-art); height: var(--shelf-head-art); margin-top: calc(var(--shelf-head-art) / -2); background: var(--art-mode-cases) center / contain no-repeat; filter: var(--depth-mode-art); animation: mode-card-float var(--motion-mode-float) ease-in-out infinite; pointer-events: none; }
 @container page (width < 35.5rem) {
@@ -26,7 +26,6 @@
 @media (prefers-reduced-motion: reduce) { .shelf-head__art { animation: none; } }
 .shell__main > .catbar { margin-top: var(--space-4); }
 .shelf-sec, .shelf-state { scroll-margin-top: calc(var(--size-tap) + 2 * var(--space-3) + var(--space-4)); }
-.shell__main > .shelf-sec[hidden], .shell__main > .shelf-state[hidden], .shell__main > .empty[hidden] { display: none; }
 .shell__main > .catbar ~ .shelf-sec { margin-top: calc(var(--space-6) + var(--space-4)); }
 .shell__main > .catbar ~ .shelf-sec--daily { margin-top: var(--space-5); }
 .shell__main > .shelf-state:not([hidden]) ~ .shelf-sec { margin-top: var(--space-6); }
@@ -40,7 +39,6 @@
 .shell__main > .shelf-state { margin-top: var(--space-3); }
 .shelf-state { display: grid; gap: var(--space-2); min-width: 0; }
 .shelf-state__chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; }
-.shelf-state__chips[hidden], .shelf-state__n[hidden] { display: none; }
 .shelf-state__n { margin: 0; color: var(--text-body); font-size: var(--size-label); line-height: 1.4; }
 
 /* THE FILTER DRAWER: the Dialog at the right edge, the whole window on a phone; its head and its one act stay while the controls scroll */

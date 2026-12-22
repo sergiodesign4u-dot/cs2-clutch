@@ -27,13 +27,11 @@ html:has(.selbar) { scroll-padding-bottom: calc(var(--selbar-room, 0px) + var(--
 .selbar__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-4); }
 .selbar__pk { position: relative; padding: 0; border: 0; background: none; font-family: inherit; font-size: var(--size-chip); cursor: pointer; } /* Select all and Deselect all as Text links beside the count, so the four acts keep one row */
 .selbar__pk::after { content: ''; position: absolute; inset: calc(-1 * var(--space-2)) calc(-1 * var(--space-1)); } /* a press area past its words, as .button--s draws one; nothing is drawn */
-.selbar__pk[hidden] { display: none; }
 .selbar__acts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-left: auto; }
 .selbar__a > .icon { font-size: var(--size-m); }
 .selbar__a > .icon--coin { width: 1em; height: 1em; }
 .selbar__s { display: none; }
 .selbar__say { flex-basis: 100%; }
-.selbar__say[hidden] { display: none; }
 @container page (width < 35.5rem) {
   .selbar { gap: var(--space-2) var(--space-3); padding: var(--space-3); }
   .selbar__acts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); flex-basis: 100%; margin-left: 0; }

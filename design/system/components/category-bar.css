@@ -31,7 +31,6 @@
 }
 @container page (width >= 35.5rem) { .catbar { gap: var(--space-3); padding: var(--space-3); } }
 @container page (width >= 70rem) { .catbar { padding: var(--space-3) var(--space-4); } .catbar__l { display: block; } }
-.catbar [hidden] { display: none; } /* a section a filter emptied takes its chip, and with no section left the run and its label go (D-58) */
 
 /* sticky: the bar that stays while the shelves scroll, on the ground so nothing shows through (D-246); under the header strip from 900px, at the window's top under that, where the header scrolls away */
 .catbar--sticky { position: sticky; z-index: 25; top: var(--shell-sticky-top, 0px); background: var(--bg-plate), var(--bg-page); }

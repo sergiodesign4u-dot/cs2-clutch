@@ -8,7 +8,6 @@
   .wd > .settle { position: sticky; top: calc(var(--shell-sticky-top, 0px) + var(--space-4)); }
 }
 .wd__card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-width: 0; padding: var(--space-4); border-radius: var(--radius-m); background: var(--bg-row); box-shadow: var(--line-edge); }
-.wd__card[hidden], .settle__lines > .kv[hidden] { display: none; }
 :is(.wd__card, .wd__items) > .sec-head { margin-bottom: 0; } /* the grid's gap is the space under a head */
 .wd__card > .figs { padding-top: var(--space-4); border-top: var(--size-hairline) solid var(--line-soft); }
 .wd__card > .figs:first-child { padding-top: 0; border-top: 0; }

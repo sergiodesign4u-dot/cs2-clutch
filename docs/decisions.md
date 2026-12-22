@@ -9169,3 +9169,17 @@ The atoms keep their places for their own reason: a component measures its neare
 **Audit.** Codex, read only: four found. Fixed: the outage sentence lost from the clock, this record's wording on the columns, two stale paths in the backlog. Withdrawn on verification: the header after a second send, 73.70; the 74.20 it starts from already holds the 3.00 added on 18 August.
 
 **Next.** The founder's look, then step 5, the consolidation over the whole product.
+
+## D-324. Stage 12 step 5: the third census and the consolidation over the whole product (2026-12-22)
+
+**By.** The founder's "yes" (translated) to Send to Steam and Deposit (`D-323`), to publishing them and to starting the consolidation.
+
+**Measured.** The census of stage 08 for the first time over all 19 screens: 129 addresses at two widths, and the 128 grey pages. The numbers and the three lists are in `design/kit/docs/census.md`, "Measure over the whole product"; the founder's page is `design/kit/whole-product.html`. The walk is now a committed tool, `census.js` and `census-fold.py`.
+
+**Merged, no value moved.** Page title, a new atom, in place of six copies of one type; `[hidden]` once in `base.css` in place of seventeen rules; the inventory's and the registry's "screens" filled from the measure.
+
+**Corrected.** Responsible play and Sign in load `motion.js`: their Rail and Footer stood still and no decision asked for it. Settings keeps the country for Add funds, as `D-143` and `D-174` say and as Add funds already told the person.
+
+**Left out, with the reason.** Rounds and money do not travel between the coloured pages (backlog 32): the build's data does it.
+
+**Decided by the founder, the same day.** "Yes" (translated) to all three recommendations. Deleted, ten classes no screen wears: `.media--banner`, `.media--square`, `.media--wide`, `.icon--calendar`, `.icon--rail` (with its token `--icon-rail`; `--icon-calendar` stays, the Daily cases head reads it), `.fig--xs`, `.data-table__num.is-money`, `.daily__chip--open`, `.daily-now.is-ready`, `.sup--one`. Kept, two real states without a page: `.daily__note` and `.item-card.is-gone`. The catalogue title's line height: was 1.02, becomes 1.05, because every other page's title is 1.05. Rounds and money stay on their own pages.

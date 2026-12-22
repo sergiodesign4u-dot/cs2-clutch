@@ -255,7 +255,7 @@ Stage 13 takes this section as the first half of its onboarding gaps.
 | 9 | Two cards across at 360 in the node and the width audit, one in the system | Public profile | 1 | `responsive.md`, node 7.3 | one, the founder's pick `D-232` |
 | 10 | Other winners' pages | Public profile | 1 | none | grey until step 6, beside the three cases |
 | 11 | The filled act on a page that is not there | `player-gone.html` | 1 | `empty-state.html`, R1 | none filled: a guest's Sign in is already filled |
-| 12 | The deposit layer does not follow a saved country (`D-143`) | Settings | 1 | none | open, for step 5 |
+| 12 | The deposit layer does not follow a saved country (`D-143`) | Settings | 1 | none | closed by `D-324`: Save country keeps it, Add funds reads it, and the other way round |
 | 13 | A hidden H1 where the page has no head: which class? | Public result | 2 | the contract | the parent draws one before the launch, or names it |
 | 14 | An empty state's act beside the head's filled Add funds | History, 5 pages | 2 | R1, `empty-state.html` | a ghost, as the grey's plain button; two builders answered it differently |
 | 15 | A form a coloured screen already gave to the same words | `history-withdrawals-restricted.html` | 2 | the contract | the same form: the text to copy is a Copyable value |
@@ -263,7 +263,7 @@ Stage 13 takes this section as the first half of its onboarding gaps.
 | 17 | A bare `12.90` in Cash out | `history-cashout.html` | 2 | node 5.9 against glossary C11 | coins, as the node says and the other ledgers show |
 | 18 | "Everything you have already sent to Steam is below" over a row that was never sent | `history-withdrawals-restricted.html` | 2 | `microcopy.md` 5.9-105 | open, for the critique of step 7 |
 | 19 | The same Glock's proof unreadable on one page and checkable on two | History | 2 | the grey | each page as its grey: a proof can be out of reach for a minute |
-| 20 | Rounds opened in this visit are not added to History | History | 2 | none | open, for step 5 |
+| 20 | Rounds opened in this visit are not added to History | History | 2 | none | backlog 32: the coloured screens keep no money or rounds between pages |
 | 21 | No unfurl picture for a shared result | Public result | 2 | node 7.1, block A | title, description and type are in; the picture has no artwork yet, for stage 13 |
 | 22 | The planned 503 comes back at 03:20 in the node and at 10:11 on the grey page | `system-503-planned.html` | 3 | node 0.3, "Samples" | 10:11: the grey, `microcopy.md` and the data's own 09:31 agree; the node's line is stale |
 | 23 | A page without its Rail and Header: what holds its column? | `system-500-noshell.html` | 3 | the parent, before the launch | `.shell--bare` in `layout.css` |
@@ -271,7 +271,7 @@ Stage 13 takes this section as the first half of its onboarding gaps.
 | 25 | The appeal needs no account by its node, but the grey draws it signed in | `support-appeal.html` | 1 | node 0.10 | open to a guest, with an empty address; signed in with `?account` |
 | 26 | "Your tickets" is for an account by the node; the grey draws it for everyone | `support.html` | 1 | node 0.10, section 7 | the node: a guest does not see it |
 | 27 | Where the page's title stands on a ticket and an answer: the sample drew the blocks alone | Support's states | 2 | the parent's stand | the head of Support with no lead |
-| 28 | `[hidden]` does not hide a Button | `legal-unpublished.html` | 3 | `base.css` | one rule in `legal.css`; whether `base.css` should carry it for all is for step 5 |
+| 28 | `[hidden]` does not hide a Button | `legal-unpublished.html` | 3 | `base.css` | closed by `D-324`: one rule in `base.css` for all |
 
 ## Known before the start
 

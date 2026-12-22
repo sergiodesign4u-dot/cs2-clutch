@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-design-base="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS2 Clutch - Design system, The whole product, counted</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,900&display=swap">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="../../_nav.css">
+<link rel="stylesheet" href="_page.css">
+<script>window.KIT_SECTIONS = [{ id: 'numbers', label: 'In numbers' }, { id: 'merged', label: 'Merged already' }, { id: 'unworn', label: 'What no screen wears' }, { id: 'title', label: 'One line height' }, { id: 'later', label: 'Left for the build' }];</script>
+<script src="_nav.js"></script>
+<style>
+  .wt { container: page / inline-size; padding: 24px; border-radius: 12px; background: var(--bg-card-deep); box-shadow: var(--line-edge); }
+  .wg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+  .wg p.kt-c { margin: 8px 0 0; font-size: 12px; color: var(--text-meta); }
+</style>
+</head>
+<body class="kt">
+<main class="kt-main"><div class="kt-wrap">
+<header class="kt-head">
+  <span class="kt-eyebrow">Stage 12 &middot; step 5, the consolidation</span>
+  <h1>The whole product, counted</h1>
+  <p class="kt-lead">Every control of all 19 screens, measured in the browser at two widths and set beside the grey pages. It answers three questions: is one job drawn in several forms, does any control lack a form, and what does the system draw that no screen wears.</p>
+</header>
+
+<section class="kt-sec" id="numbers"><h2>In numbers</h2>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>Question</th><th>Counted</th><th>Answer</th></tr></thead><tbody>
+    <tr><td><b>One job, several forms</b></td><td>389 different words on a control, 43 in more than one form</td><td>42 are a rank or a place; one was a real difference, corrected below</td></tr>
+    <tr><td><b>A control without a form</b></td><td>128 grey pages against 129 coloured addresses</td><td>none</td></tr>
+    <tr><td><b>A component no screen wears</b></td><td>80 components</td><td>none</td></tr>
+    <tr><td><b>A class no screen wears</b></td><td>1 246 classes</td><td>12: ten deleted, two kept, below</td></tr>
+  </tbody></table></div>
+  <p>Taken over 258 loads and 61 972 controls, 22 189 of them visible. The whole record is the last section of <code>design/kit/docs/census.md</code>.</p>
+</section>
+
+<section class="kt-sec" id="merged"><h2>Merged already</h2>
+  <ul>
+    <li><b>The page's title</b> is one component, <a class="link" href="page-title.html">Page title</a>. Six screens had written it each for itself.</li>
+    <li><b>The menu and the footer</b> have their moving marks on Responsible play and Sign in too. There they stood still.</li>
+    <li><b>The country</b> saved in Settings is the one Add funds shows, and the other way round.</li>
+    <li><b>Hidden means hidden</b> is said once for the whole system, in place of 17 separate rules.</li>
+  </ul>
+  <p>Nothing else moved: every element of every screen was compared with the version before.</p>
+</section>
+
+<section class="kt-sec" id="unworn"><h2>What no screen wears</h2>
+  <p>Twelve classes. Ten were deleted on the founder's yes; two stay, real states that only lack a page.</p>
+  <div class="kt-tbl"><table style="min-width:860px"><thead><tr><th>#</th><th>Class</th><th>Component</th><th>What it draws</th><th>Why no screen has it</th><th>Decided</th></tr></thead><tbody><tr><td>1</td><td><code>.media--banner</code></td><td>Media slot</td><td>a 16:7 picture</td><td>no screen shows one: the Event banner cuts its own</td><td>Deleted</td></tr><tr><td>2</td><td><code>.media--square</code></td><td>Media slot</td><td>a square picture</td><td>no screen shows one</td><td>Deleted</td></tr><tr><td>3</td><td><code>.media--wide</code></td><td>Media slot</td><td>a 3:2 picture</td><td>no screen shows one</td><td>Deleted</td></tr><tr><td>4</td><td><code>.icon--calendar</code></td><td>Icon</td><td>the calendar as a mark of its own</td><td>the Daily cases head draws the same picture by its token, so the picture stays</td><td>Deleted</td></tr><tr><td>5</td><td><code>.icon--rail</code></td><td>Icon</td><td>the rail as a mark</td><td>no control carries it</td><td>Deleted</td></tr><tr><td>6</td><td><code>.fig--xs</code></td><td>Figure</td><td>a figure at 13px</td><td>made for a batch on a narrow outcome, which took another size</td><td>Deleted</td></tr><tr><td>7</td><td><code>.data-table__num.is-money</code></td><td>Data table</td><td>a figure in the colour of money</td><td>the ledgers print money in the text colour</td><td>Deleted</td></tr><tr><td>8</td><td><code>.daily__chip--open</code></td><td>Daily ladder</td><td>a filled chip on an open tier</td><td>an open tier has its button instead</td><td>Deleted</td></tr><tr><td>9</td><td><code>.daily-now.is-ready</code></td><td>Profile</td><td>a lit ring when the free case is ready</td><td>no state of Profile and no script sets it</td><td>Deleted</td></tr><tr><td>10</td><td><code>.sup--one</code></td><td>Support</td><td>the form in one column</td><td>every state of Support has two</td><td>Deleted</td></tr><tr><td>11</td><td><code>.daily__note</code></td><td>Daily ladder</td><td>the line under Daily cases when a limit is in force</td><td>a real state, not on a page yet: no daily case while a limit holds</td><td><b>Keep</b></td></tr><tr><td>12</td><td><code>.item-card.is-gone</code></td><td>Item card</td><td>an item that has left</td><td>a real state: another tab sold it, or Steam took it</td><td><b>Keep</b></td></tr></tbody></table></div>
+  <p>The rungs of the rarity ladders that today's sample skins do not reach stay: a ladder is kept whole.</p>
+</section>
+
+<section class="kt-sec" id="title"><h2>One line height</h2>
+  <p>The catalogue's title was set at a line height of 1.02, every other page's at 1.05. It is 1.05 everywhere now, a difference of about 1px on one line.</p>
+</section>
+
+<section class="kt-sec" id="later"><h2>Left for the build</h2>
+  <p>On the grey pages an opened round entered History and the balance followed from page to page. In colour each page shows its own sample. Decided: it stays so. Real data does this in the product, and a prototype's memory would be thrown away (row 32 of the <a class="link" href="why.html">backlog</a>).</p>
+</section>
+</div></main>
+<script src="../system/js/kit.js"></script>
+</body>
+</html>

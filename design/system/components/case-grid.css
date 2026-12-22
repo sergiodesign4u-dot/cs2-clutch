@@ -20,7 +20,6 @@
 .case-grid__cell { display: grid; flex: 0 0 calc((100% - var(--space-4)) / 2); min-width: 0; }
 @container case-grid (width >= 30rem) { .case-grid__cell { flex-basis: calc((100% - 2 * var(--space-4)) / 3); } }
 @container case-grid (width >= 45rem) { .case-grid__cell { flex-basis: calc((100% - 4 * var(--space-4)) / 5); } }
-.case-grid[hidden], .case-grid__cell[hidden] { display: none; }
 /* the whole shelf, node 3.1: a section of four stands four to a row and two under that, never three over one; what a filter leaves starts
    where the section's head starts, D-246 */
 .case-grid--shelf > .case-grid__list { justify-content: flex-start; row-gap: var(--space-5); }

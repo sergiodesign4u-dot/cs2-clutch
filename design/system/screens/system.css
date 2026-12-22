@@ -13,7 +13,6 @@
 .sys__dot { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); }
 .sys__b { display: grid; align-content: center; justify-items: start; gap: var(--space-5); min-width: 0; padding: var(--space-5); }
 .sys__head { display: grid; gap: var(--space-3); min-width: 0; }
-.sys__h { margin: 0; color: var(--text-hi); font-size: var(--size-page-title); font-style: italic; font-weight: 900; letter-spacing: var(--tracking-score); line-height: 1.05; overflow-wrap: anywhere; text-transform: uppercase; }
 .sys__p { margin: 0; max-width: var(--size-measure); color: var(--text-body); font-size: var(--size-text); line-height: 1.5; }
 .sys__fact { display: grid; gap: var(--space-1); min-width: 0; }
 .sys__k { color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.2; text-transform: uppercase; }

@@ -314,3 +314,34 @@ A walk does not see what a state turns on, so the rows above were checked agains
 - **Read after the transitions.** A class the rename adds after load starts a link's colour transition; the first run read some colours mid-way (a white at 253 253 254). The walk now turns transitions off before the rename, and the numbers above are from that run.
 - **The account menu, closed and open.** It is closed at load on all 27 states, so its panel was compared hidden; the open menu was compared on its own page at step 5 (`design/kit/account-menu.html`).
 - **What scripts set after a press** (a saved limit's answer, the case's outcome, a copied seed) is not in a load. `rp.js` now writes the saved answer with `.note--hi` (row 25) and `stage.js` the outcome's figure with `.fig--win` (row 28); on `kit.css`, where neither variant exists, nothing changes.
+
+## Measure over the whole product (stage 12, step 5)
+
+**Taken on 22 Dec 2026** by `design/kit/tools/census.js`, the first over the whole product: the two before it saw eight screens. The fold is `census-fold.py`.
+
+- **Corpus.** Every state `design/_nav.js` registers: 19 screens, 129 addresses, at 1440 and at 360, 258 loads; and the 128 grey pages they were copied from. None failed, no script error, 360 measured on every narrow load, no sideways scroll.
+- **Taken whole.** 61 972 controls, 22 189 of them visible. Nineteen computed properties each, folded afterwards by the words (digits as one sign), by the classes, and by the classes with their rank, state and width.
+
+### 1. One job, several forms
+
+389 different words on a control, 43 of them in more than one form. Forty two are a rank or a carrier: a footer link beside a button, S on a card beside M in a dialog, a tab that is a link beside the tab one stands on. One was drift:
+
+- **The Rail's and the Footer's moving marks stood still on ten pages**, Responsible play's four and Sign in's six: they did not load `motion.js`, and no decision says so. They load it now.
+
+The same classes drawn in more than one way: 35 of 223 forms, every one by its place (a link takes its line's size, a field is larger in a roomy form), its state, or its two line form on a phone.
+
+### 2. Control without a form
+
+**Empty.** Every control of a grey page's main part has its form in colour. The words that differ are named decisions: the shelf of copies is cards (`D-322`), the outcome is played and not a page, a figure is read with its unit.
+
+### 3. A class no screen wears
+
+- **Components: none.** All 80 stand on a screen; the Copy card opens on a press.
+- **Classes: 70 of 1 246 are on no page at load.** 32 are written by a script after a press. 24 are rungs of a rarity ladder whose skins are not on the pages' samples (`--r1` to `--r7`, consumer, industrial) and stay, since a ladder is whole or it is not one; two are not classes (parts of an address in `art.css`). Twelve went to the founder: ten deleted, two kept as real states without a page, `D-324`, `design/kit/whole-product.html`. The number is the count at the measure, before the deletion.
+- **The other way round:** 27 names stand in the markup with no css. Ten are parts of the moving marks, three belong to the roadmap panel, fourteen name a part and set nothing. None is a look a screen made for itself.
+
+### Merged at this step
+
+- **Page title**, a new atom: six heads had written the same five lines of type each for itself.
+- **Hidden means hidden**, once in `base.css`: seventeen rules in fifteen files had said so one by one.
+- **Proof.** Every element of 258 loads against the commit before, place, size and look: 236 identical, the 22 others are the ten pages with their moving marks back (and Responsible play signed in), and with the marks left out they are identical too.

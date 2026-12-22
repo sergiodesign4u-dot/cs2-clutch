@@ -6,7 +6,7 @@
  *   colour read in this block only, --shadow-fig-stat, was kept as a primitive at step 9 as the block's own picture (D-278) (tokens-audit.md). --text-up and --color-down left with the tones
  *   up and down at step 6 (D-269, Q4).
  * Carried from design/kit/kit.css part 4.1 (lines 2282 to 2308) at stage 08 step 5, round 1, by the decisions of step 2 (D-260) and step 4 (D-262):
- *   the seven sizes by container named as variants (rename map row 28), the alignment variant .fig--end not carried (row 14, the commit block's
+ *   the six sizes by container named as variants (rename map row 28), the alignment variant .fig--end not carried (row 14, the commit block's
  *   act sets its own alignment). From design/v4/account-home.css (the header's money plate), footer-home.css (the counter), case-page.css
  *   (the figure beside an act). */
 
@@ -19,10 +19,9 @@
 .fig--money .fig__v { color: var(--text-money); }
 .fig--soft .fig__v { color: var(--text-body); font-size: var(--size-unit); font-weight: 700; }
 
-/* Size is the container's density, seven steps named by the type step each reads (D-262, Q4); the plain figure is 14. 22 is the Figure's own value,
+/* Size is the container's density, six steps named by the type step each reads (D-262, Q4; the 13 left at D-324, worn by no screen); the plain figure is 14. 22 is the Figure's own value,
    off the scale, the price beside an act (D-262, Q5). Each variant equals what its container drew before (rename map row 28). Spacing between
    the coin and the number stays the container's. */
-.fig--xs .fig__v { font-size: var(--size-xs); } /* 13: a batch's figure on a narrow outcome */
 .fig--m .fig__v { font-size: var(--size-m); } /* 18: a drop's price on a phone and on a row */
 .fig--title .fig__v { font-size: var(--size-title); font-weight: 900; } /* 20: the price on a drop card and an item, the selection's sum (D-239), the account head's figures */
 .fig--l { /* 22: the money figure standing beside an act */

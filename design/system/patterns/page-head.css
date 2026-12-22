@@ -17,8 +17,8 @@
  * edge to edge run on a phone stays in layout.css with the banner's, as before.
  *
  * What did not move, and why. Every head keeps its ground, its art, its gap and its padding on its screen or in its component: they
- * differ, and a pattern carries no look of its own. The title's type (--size-xl 900, --tracking-score, capitals, --size-head-l under
- * 600px) repeats on three heads; that is a component the system lacks, not a rule a pattern may hold, and it is named, not built here.
+ * differ, and a pattern carries no look of its own. The title's type is the component Page title since
+ * stage 12 step 5 (D-324); until then every head wrote it for itself. The catalogue's title keeps its own two lines.
  *
  * Its page: design/kit/page-head.html (stage 09 step 2). */
 
