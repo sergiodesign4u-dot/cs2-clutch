@@ -31,13 +31,13 @@
     old.innerHTML = '<strong>v' + v + '</strong> governed from ' + R[0] + ' until ' + R[4] + '. It is kept because a decision taken while it was in force is answered under it.';
     root.querySelectorAll('[data-v]').forEach(function (li) {
       var n = li.getAttribute('data-v'), a = li.querySelector('.doc-ver__a');
-      a.innerHTML = n === v ? '<span class="note">You are reading it</span>' : '<a class="button button--ghost button--s" href="' + (n === '4' ? 'legal.html' : 'legal-superseded.html?v=' + n) + '">Read this version</a>';
+      a.innerHTML = n === v ? '<span class="note">You are reading it</span>' : '<a class="button button--ghost button--s" href="' + KitLink(n === '4' ? 'legal.html' : 'legal-superseded.html?v=' + n) + '">Read this version</a>';
     });
   }
 
   var docs = root.querySelectorAll('[data-doc]'), D = { privacy: 'Privacy policy', cookie: 'Cookie policy' };
   if (docs.length) {
-    var k = (/[?&]doc=([a-z]+)/.exec(location.search) || [])[1]; if (k === 'refund') { location.replace('legal-refund.html'); return; } if (!D[k]) k = 'privacy';
+    var k = (/[?&]doc=([a-z]+)/.exec(location.search) || [])[1]; if (k === 'refund') { location.replace(KitLink('legal-refund.html')); return; } if (!D[k]) k = 'privacy';
     root.querySelector('h1').textContent = D[k]; root.querySelector('.crumb [aria-current]').textContent = D[k]; d.title = d.title.replace(D.privacy, D[k]);
     docs.forEach(function (a) { a.hidden = a.getAttribute('data-doc') === k; });
   }

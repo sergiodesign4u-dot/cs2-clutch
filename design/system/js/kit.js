@@ -18,8 +18,11 @@
   /* signed in travels between the screens in colour, as the grey prototype's session carries it (D-152): with ?account, a link to another
      screen of design/ keeps it, D-236, and so does a link from a page drawn signed in only, D-316. Links out of design/ and links that already
      ask for a state are left as they are; player.html is the owner's look at their page as a stranger sees it, so it stays a guest's */
-  if (account) d.querySelectorAll('a[href]').forEach(function (a) {
-    var h = a.getAttribute('href'); if (/^(?!player\.html)[\w-]+\.html(#.*)?$/.test(h)) a.setAttribute('href', h.replace(/\.html/, '.html?account')); });
+  window.KitLink = function (h) { /* a link a script writes goes through here too, D-320 */
+    if (!account) return h;
+    if (/^(?!player\.html)[\w-]+\.html(#.*)?$/.test(h)) return h.replace(/\.html/, '.html?account');
+    return /^(legal|support)[\w-]*\.html\?(?!.*\baccount\b)/.test(h) ? h.replace('?', '?account&') : h; }; /* these two ask for a document or a ticket in the address */
+  if (account) d.querySelectorAll('a[href]').forEach(function (a) { var h = a.getAttribute('href'), k = KitLink(h); if (k !== h) a.setAttribute('href', k); });
 
   var shell = d.querySelector('.shell');
   var rail = shell && shell.querySelector('.rail'), toggle = rail && rail.querySelector('.rail__toggle'), menu = shell && shell.querySelector('.header__menu');

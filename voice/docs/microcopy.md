@@ -1621,7 +1621,7 @@ Lines `_nav.js` writes after an act: refusals, confirmations, the answers of a f
 | R76 | `mountSupportSubject` | 5052 | Round reported, 21 Aug 2026 09:31 | kept |
 | R77 | `mountSupportSubject` | 5055 | Our recomputation of this round did not match what we published, and the round is attached: | kept |
 | R78 | `mountSupportSubject` | 5057 | The round | kept |
-| R79 | `mountSupportSubject` | 5062 | Question submitted | kept |
+| R79 | `mountSupportSubject` | 5062 | Question sent | row corrected, `D-320`: both the grey and the colour say "sent", as "Appeal sent" does |
 | R80 | `mountSupportSubject` | 5066 | We answer at the address you gave. | kept |
 | R81 | `MSG_TABS` | 5092 | Product messages | kept |
 | R82 | `MSG_TABS` | 5092 | No product messages | kept |

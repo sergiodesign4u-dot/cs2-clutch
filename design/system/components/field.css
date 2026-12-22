@@ -19,6 +19,8 @@
 .field { display: grid; gap: var(--space-2); min-width: 0; }
 .field__l { color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.2; text-transform: uppercase; }
 .field--roomy > .field__l { font-size: var(--size-chip); } /* the questions of a form that is written, not filled in (node 0.10): the label one step up, its gap the same; backlog row 3, D-319 */
+.field--roomy > :is(.input, .file), .field--roomy > .popover--select > .popover__trigger { min-height: calc(var(--size-tap) + var(--space-1)); padding-left: var(--space-4); font-size: var(--size-text); } /* and the control with it: 48px tall, 16px inside, the words at 16px, which also keeps an iPhone from zooming in (D-321) */
+.field--roomy > .textarea { padding: var(--space-3) var(--space-4); font-size: var(--size-text); }
 .field__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-1); }
 
 /* row: the words left, the control right; a control too wide for the row goes under the words */

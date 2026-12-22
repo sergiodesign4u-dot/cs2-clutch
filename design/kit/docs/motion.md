@@ -492,8 +492,8 @@ One row for each of the product's 19 screens, the grey ones too: stage 12 builds
 |---|---|---|---|---|---|---|
 | 0.3 | System pages | yes | the shell only | 18 | nothing | **No motion of its own:** a page that says what went wrong is there at once. No ticker. The page for a server that cannot draw the shell moves nothing at all |
 | 0.4 | Cookie consent | yes | Cookie consent, Button, Checkbox | 24, 25 | layer 1 leaves as a dialog leaves; layer 2 fades in, `--dur-fast`, by likeness with a payment method | there with the page, no entrance. A component since `D-317` |
-| 0.9 | Legal and policy | no | Disclosure (contents, versions), Text link | 36 | an answer opens by the Disclosure | the text itself |
-| 0.10 | Support and contact | no | Text field, Text area, Popover menu, Disclosure, File picker | 35, 36 | the appeal is a page of its own, there at once (`D-82`). A refusal: state 7 | the record after sending is a page of its own, there at once |
+| 0.9 | Legal and policy | yes | Disclosure (contents, versions), Text link | 36 | an answer opens by the Disclosure | the text itself |
+| 0.10 | Support and contact | yes | Text field, Text area, Popover menu, Disclosure, File picker | 35, 36 | the appeal is a page of its own, there at once (`D-82`). A refusal: state 7 | the record after sending is a page of its own, there at once |
 | 1.0 | Home | yes | Hero, Event banner, Mode card, Daily ladder, Case tile, Favourite toggle, Money strip, Disclosure, Rare mark | 9, 17, 36 | nothing of the screen's own | the order of the blocks; numbers do not count up |
 | 1.2 | Provably fair | yes | How this case works, Text field, Text area, Disclosure | 15, 34 | a refusal: state 7 | the answer matched, failed or not ready arrives with its page, at once. The recount: needs a state, backlog row 30 |
 | 2.1 | Geo gate | yes | Dialog | 1, 2 | the verdict takes the place of the check: it fades in, `--dur-base`, calm | a verdict that closes the door is not staged: each is a page, there at once. The check: a mark that breathes, 2s as a running step, still with less motion, `D-317` |

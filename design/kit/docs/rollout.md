@@ -10,8 +10,8 @@ The whole product, not only what is left. The column "Node" is the one readable 
 |---|---|---|---|---|---|---|---|
 | System pages | 0.3 | `ia/docs/pages/system.md` | `system.html` | 6 | MVP | 7 | in colour since batch 3, `D-318` |
 | Cookie consent | 0.4 | `ia/docs/pages/cookie.md` | `cookie.html` | 6 | MVP | 8 | in colour since batch 3, `D-318` |
-| Legal and policy | 0.9 | `ia/docs/pages/legal.md` | `legal.html` | 6 | MVP | 6 | rolled out here, batch 4 |
-| Support and contact | 0.10 | `ia/docs/pages/support.md` | `support.html` | 6 | MVP | 10 | rolled out here, batch 4 |
+| Legal and policy | 0.9 | `ia/docs/pages/legal.md` | `legal.html` | 6 | MVP | 6 | in colour since batch 4, `D-320` |
+| Support and contact | 0.10 | `ia/docs/pages/support.md` | `support.html` | 6 | MVP | 10 | in colour since batch 4, `D-320` |
 | Home | 1.0 (1.1) | `ia/docs/pages/home.md` | `index.html` | 1 | MVP | 2 | in colour |
 | Provably fair | 1.2 (1.3, 1.4) | `ia/docs/pages/provably-fair.md` | `fair.html` | 4 | MVP | 6 | in colour |
 | Geo gate | 2.1 (2.2) | `ia/docs/pages/gate.md` | `gate.html` | 1 | MVP | 5 | in colour since batch 3, `D-318` |
@@ -29,7 +29,7 @@ The whole product, not only what is left. The column "Node" is the one readable 
 | Public profile | 7.3 | `ia/docs/pages/public-profile.md` | `player.html` | 5 | MVP | 5 | in colour since batch 1, `D-314` |
 
 - **Screens left:** 5 of 19 (10 before batch 1).
-- **Pages left, states included:** 16 of 133 (70 before batch 1).
+- **Pages left, states included:** 0 of 133 (70 before batch 1).
 - **Of them MVP:** all of them, so there is one round.
 - **Five grey pages of the Case screen** (the open on one, two and five cases, the outcome of two and of five) are one address in colour that plays when Open is pressed. Played and tied to their addresses at this step.
 
@@ -189,10 +189,10 @@ Three builders: the rounds and the items of History (7 pages), its ledgers (9), 
 
 | Screen | Node | Pages | Seen by |
 |---|---|---|---|
-| Legal and policy | 0.9, `ia/docs/pages/legal.md` | `legal.html`, `legal-refund.html`, `legal-changed.html`, `legal-superseded.html`, `legal-unpublished.html`; `legal-guest.html` | signed in; the last one a guest |
-| Support and contact | 0.10, `ia/docs/pages/support.md` | `support.html`, `support-appeal.html`, `support-submitted.html`, `support-waiting.html`, `support-answered.html`, `support-deadline.html`, `support-refused.html`, `support-upheld.html`, `support-nodispute.html`; `support-notfound.html` | signed in; the last one a guest |
+| Legal and policy | 0.9, `ia/docs/pages/legal.md` | `legal.html`, `legal-refund.html`, `legal-superseded.html`, `legal-unpublished.html`; `legal-changed.html` | a guest, and signed in with `?account`; the last one signed in only. The grey `legal-guest.html` is `legal.html`, its other face is `legal.html?account`, as on Responsible play |
+| Support and contact | 0.10, `ia/docs/pages/support.md` | `support.html`, `support-appeal.html`, `support-submitted.html`, `support-waiting.html`, `support-answered.html`, `support-deadline.html`, `support-refused.html`, `support-upheld.html`, `support-nodispute.html`, `support-notfound.html` | `support.html`, `support-submitted.html` and `support-notfound.html`: a guest, and signed in with `?account`; the others signed in only |
 
-**What was drawn for these screens** (`D-319`): `design/system/screens/legal.css` and `support.css`, the component File picker, the Field's roomy label. All live on `design/kit/batch-4.html`; a builder copies the markup from there. **Scripts:** `legal.js` reads `data-legal`, which the parent puts on `<main>`; `support.js` reads `data-support` on `.sup`, or on the appeal's `.sup-form`. `support-submitted.html` loads `fair.js` before `support.js`: the round of a reported proof comes from there.
+**What was drawn for these screens** (`D-319`): `design/system/screens/legal.css` and `support.css`, the component File picker, the Field's roomy label. All live on `design/kit/batch-4.html`; a builder copies the markup from there. **An email filled in from the account** carries `data-mine`: `support.js` empties it for a guest. **A link inside `<main>`** is written with no `?account`: `kit.js` adds it for a person who is signed in. **Scripts:** `legal.js` reads `data-legal`, which the parent puts on `<main>`; `support.js` reads `data-support` on `.sup`, or on the appeal's `.sup-form`. `support-submitted.html` loads `fair.js` before `support.js`: the round of a reported proof comes from there.
 
 ### Where this contract departs from the course's text, and why
 
@@ -267,6 +267,11 @@ Stage 13 takes this section as the first half of its onboarding gaps.
 | 21 | No unfurl picture for a shared result | Public result | 2 | node 7.1, block A | title, description and type are in; the picture has no artwork yet, for stage 13 |
 | 22 | The planned 503 comes back at 03:20 in the node and at 10:11 on the grey page | `system-503-planned.html` | 3 | node 0.3, "Samples" | 10:11: the grey, `microcopy.md` and the data's own 09:31 agree; the node's line is stale |
 | 23 | A page without its Rail and Header: what holds its column? | `system-500-noshell.html` | 3 | the parent, before the launch | `.shell--bare` in `layout.css` |
+| 24 | Node 0.9 asks for "This document has changed N times" above the version history; the grey and `microcopy.md` have no such line | the four documents | 1 | node 0.9, block C | left out, as on the grey; for the critique at step 7 |
+| 25 | The appeal needs no account by its node, but the grey draws it signed in | `support-appeal.html` | 1 | node 0.10 | open to a guest, with an empty address; signed in with `?account` |
+| 26 | "Your tickets" is for an account by the node; the grey draws it for everyone | `support.html` | 1 | node 0.10, section 7 | the node: a guest does not see it |
+| 27 | Where the page's title stands on a ticket and an answer: the sample drew the blocks alone | Support's states | 2 | the parent's stand | the head of Support with no lead |
+| 28 | `[hidden]` does not hide a Button | `legal-unpublished.html` | 3 | `base.css` | one rule in `legal.css`; whether `base.css` should carry it for all is for step 5 |
 
 ## Known before the start
 

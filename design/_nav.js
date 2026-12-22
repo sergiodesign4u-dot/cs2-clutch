@@ -224,6 +224,32 @@ window.DESIGN_NAV = {
         { node: '2.1', label: 'Blocked, with its ground', file: 'gate-blocked.html', grey: 'gate-blocked.html' },
         { node: '2.1', label: 'Not launched yet', file: 'gate-notlaunched.html', grey: 'gate-notlaunched.html' },
         { node: '2.1', label: 'The check failed', file: 'gate-unavailable.html', grey: 'gate-unavailable.html' }
+      ] },
+    { node: '0.9', name: 'Legal and policy', page: 'design/legal.html',
+      about: 'One template for every document: the short version, the contents beside the text, the version history, who we are. In colour since D-320, batch 4 of the rollout; played by design/system/js/legal.js.',
+      labsOf: [],
+      states: [
+        { node: '0.9', label: 'Terms of use, a guest', file: 'legal.html', grey: 'legal-guest.html' },
+        { node: '0.9', label: 'Terms of use, signed in', file: 'legal.html?account', grey: 'legal.html' },
+        { node: '0.9', label: 'Refund and payments policy', file: 'legal-refund.html?account', grey: 'legal-refund.html' },
+        { node: '0.9', label: 'Changed since you agreed', file: 'legal-changed.html', grey: 'legal-changed.html' },
+        { node: '0.9', label: 'An earlier version', file: 'legal-superseded.html?account', grey: 'legal-superseded.html' },
+        { node: '0.9', label: 'Not published yet', file: 'legal-unpublished.html?account', grey: 'legal-unpublished.html' }
+      ] },
+    { node: '0.10', name: 'Support and contact', page: 'design/support.html',
+      about: 'Questions by topic, one form, the appeal, the ticket and its answer, each with the deadline we publish. In colour since D-320, batch 4 of the rollout; played by design/system/js/support.js.',
+      labsOf: [],
+      states: [
+        { node: '0.10', label: 'Support', file: 'support.html?account', grey: 'support.html' },
+        { node: '0.10', label: 'The appeal', file: 'support-appeal.html?account', grey: 'support-appeal.html' },
+        { node: '0.10', label: 'Sent', file: 'support-submitted.html?account', grey: 'support-submitted.html' },
+        { node: '0.10', label: 'Waiting on you', file: 'support-waiting.html', grey: 'support-waiting.html' },
+        { node: '0.10', label: 'Answered', file: 'support-answered.html', grey: 'support-answered.html' },
+        { node: '0.10', label: 'Past our deadline', file: 'support-deadline.html', grey: 'support-deadline.html' },
+        { node: '0.10', label: 'Refused, with its reason', file: 'support-refused.html', grey: 'support-refused.html' },
+        { node: '0.10', label: 'Lifted', file: 'support-upheld.html', grey: 'support-upheld.html' },
+        { node: '0.10', label: 'Nothing to appeal', file: 'support-nodispute.html', grey: 'support-nodispute.html' },
+        { node: '0.10', label: 'No such ticket', file: 'support-notfound.html', grey: 'support-notfound.html' }
       ] }
   ]
 };

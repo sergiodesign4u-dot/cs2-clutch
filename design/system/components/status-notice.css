@@ -17,6 +17,12 @@
   --notice-mark: 30px; /* v4 signin-home.css .sd-note-i: the mark tile beside a line of the foot plate */
 }
 .notice { display: flex; align-items: flex-start; gap: var(--space-3); min-width: 0; box-sizing: border-box; padding: var(--space-3-5); border-radius: var(--radius-card); background: var(--bg-note-plate); box-shadow: var(--line-edge); color: var(--text-body); font-size: var(--size-label); line-height: 1.5; } /* .sd-note: 14px of padding, its 14px corner on the ladder's 12 (D-228) */
+.notice--page { --notice-mark: var(--size-tile); gap: var(--space-4); padding: var(--space-5); border-radius: var(--radius-m); background: var(--bg-card-deep); box-shadow: var(--line-edge), var(--depth-card); } /* the notice is the page's own answer, not a line inside a block: the plate, corner and 24px of the cards beside it (D-321) */
+.notice--page > .notice__body { gap: var(--space-3); font-size: var(--size-text); }
+.notice--page > .notice__mark { border-radius: var(--radius-tile); font-size: var(--size-tile-icon); }
+.notice--page .notice__h { font-size: var(--size-title); line-height: 1.2; }
+.notice--page .notice__acts { margin-top: var(--space-2); }
+@container page (width < 35.5rem) { .notice--page { flex-direction: column; padding: var(--space-4); } .notice--page > .notice__body { width: 100%; } }
 .notice__mark { flex: none; display: grid; place-items: center; width: var(--notice-mark); height: var(--notice-mark); border-radius: var(--radius-s); background: var(--bg-wash); color: var(--text-body); font-size: var(--size-text); font-weight: 900; line-height: 1; } /* .sd-note-i: the plain tile, its 9px corner on the ladder's 8; the glyph is an .icon at the tile's text size */
 /* tone: --stopped is the base, the plain tile with its soft glyph */
 .notice--progress .notice__mark { background: var(--bg-stripes-s), var(--bg-mode-battles); color: var(--text-on-plate); } /* .sd-note .is-guard .sd-note-i: the guard line's striped blue tile */

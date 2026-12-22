@@ -9087,3 +9087,43 @@ The atoms keep their places for their own reason: a component measures its neare
 **Open.** The head's title type now repeats on five heads (Provably fair, Responsible play, the catalogue, Legal, Support). The Page head pattern already names it as a component the system lacks; it goes to step 5, the consolidation.
 
 **Next.** The founder's look, then batch 4, 16 pages, the last one.
+
+## D-320. Stage 12, batch 4: Legal and Support in colour, the whole grey product has its colour (2026-12-22)
+
+**By.** The founder's "yes" (translated) to the look of the blocks, to publishing them and to building batch 4.
+
+**Built.** 15 files for 16 grey pages, by two builders: five of Legal, ten of Support. Terms of use for a guest and for a person signed in is one file with two faces, as Responsible play is. Coverage 133 of 133 grey pages, 19 of 19 screens.
+
+**Links.** 1 366 links to the grey legal and Support pages, on the screens, the stand and in the scripts, now go to the coloured ones. A link that names a document or a ticket keeps the person signed in, and so does a link a script writes: `KitLink` in `kit.js`.
+
+**Decided between two sources.** The appeal is open to a guest, because its node says that it needs no account and a locked out person is the one who needs it. Your tickets is shown to an account only, as the node says. An address is filled in for a person signed in, and is empty for a guest.
+
+**Audit.** Codex, read only, over the 15 pages in seven classes: one finding, in the record and not on the screen. `microcopy.md` said "Question submitted" where the grey and the colour say "Question sent"; the row is corrected. By eye at 360: one link of the refund policy had the browser's own blue, fixed.
+
+**Open.** The line that counts a document's changes, question 24 in `rollout.md`. Other rounds, other winners and three case pages still go to the grey: step 6. The Send to Steam and Deposit rows of the backlog were set for after the four batches.
+
+**Next.** The founder's look, then those backlog rows, then step 5, the consolidation over the whole product.
+
+## D-321. Stage 12, batch 4 sent back: the spacing and the fields of Support and Legal redone (2026-12-22)
+
+**By.** The founder, on a screenshot of Support: the spacing and the fields are done very badly, look at all of it again (translated).
+
+**Two causes.** The screenshot is reproduced exactly by Support without `screens/support.css`: no plate under the title, one column, rows touching. The browser most likely held an older `index.css`, which the local server lets it keep. That explains the worst of it, not all of it: the pages were then read at full size and had real defects, listed below.
+
+**Was, becomes, why.**
+
+| What | Was | Becomes | Why |
+|---|---|---|---|
+| A form's heading | inside its plate, 24px lower and further in than the heading beside it | over the plate, as every section head | two columns start on one line |
+| Between fields | 16px | 24px, 8px from a label to its control | a field reads as one thing |
+| `.field--roomy`, the controls | 40px tall, 12px inside, 14px text | 48px, 16px, 16px text | a form that is written; 16px also keeps an iPhone from zooming in |
+| What the appeal has filled in | 14px text, 46px tall | 16px text, 48px | the same line as the fields beside it |
+| Between topics | 10px | 12px | the scale's own step |
+| A topic's line to its question | 12px | 16px | the line belongs to the topic |
+| The title's plate, bottom padding | 32px, 24px on a phone | 24px, 16px on a phone, equal to the top | the words sat high |
+| `.notice--page`, new size of Status notice | 14px of padding, 30px mark, on a darker plate than the cards beside it | 24px, 42px mark, title size, the cards' plate; on a phone the mark stands over the words | it is the page's own answer, not a line in a block |
+| `.disclosure`, open | in a plain block the answer touched the row's bottom edge | 12px under it everywhere (`display: flow-root`) | the margin fell out of the row |
+
+**Scope.** The Disclosure's fix shows on Legal and on the questions inside a topic; Home, Provably fair and Deposit measured the same before and after. `.notice--page` is on Legal and Support only.
+
+**Next.** The founder's look again. Nothing of batch 4 is published yet.

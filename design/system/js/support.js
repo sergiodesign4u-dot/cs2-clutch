@@ -8,7 +8,9 @@
 (function () {
   var d = document, root = d.querySelector('[data-support]');
   if (!root) return;
-  root.addEventListener('pick', function (e) { var o = e.target.querySelector('.popover__opt[aria-selected="true"]'), go = o && o.getAttribute('data-go'); if (go) location.href = go; });
+  root.addEventListener('pick', function (e) { var o = e.target.querySelector('.popover__opt[aria-selected="true"]'), go = o && o.getAttribute('data-go'); if (go) location.href = KitLink(go); });
+
+  if (!/[?&]account\b/.test(location.search) && !d.body.hasAttribute('data-account')) root.querySelectorAll('[data-mine]').forEach(function (f) { f.value = ''; }); /* a guest has no address on record */
 
   function say(f, text) {
     var id = f.id + '-e', p = d.getElementById(id);
@@ -38,6 +40,6 @@
   if (R) {
     id.textContent = 'rp-2026-08-21-0041'; at.textContent = 'Round reported, 21 Aug 2026 09:31';
     what.innerHTML = 'Our recomputation of this round did not match what we published, and the round is attached: <strong>' + R.w + ' ' + R.s + '</strong>, ' + R.at + ', nonce ' + R.nonce + '. We answer with what we found and what we do about it.';
-    acts.innerHTML = '<a class="button button--ghost button--m" href="fair-prefilled.html?round=' + r + '">The round</a>';
+    acts.innerHTML = '<a class="button button--ghost button--m" href="fair-prefilled.html?round=' + r + (KitLink('index.html') === 'index.html' ? '' : '&account') + '">The round</a>';
   } else { id.textContent = 'sp-2026-08-21-0032'; at.textContent = 'Question sent, 21 Aug 2026 09:31'; what.textContent = 'We answer at the address you gave.'; acts.remove(); }
 })();

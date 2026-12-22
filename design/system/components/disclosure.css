@@ -9,7 +9,7 @@
  *   writes them. */
 
 /* One form: the question row that opens its answer. */
-.disclosure { position: relative; border-radius: var(--radius-card); background: var(--bg-row); box-shadow: var(--line-edge); transition: box-shadow var(--dur-fast) var(--ease-standard); }
+.disclosure { display: flow-root; /* the answer's margin stays inside: in a plain block it fell out and the well touched the row's bottom edge (D-321) */ position: relative; border-radius: var(--radius-card); background: var(--bg-row); box-shadow: var(--line-edge); transition: box-shadow var(--dur-fast) var(--ease-standard); }
 .disclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--size-row); padding: var(--space-3) var(--space-4) var(--space-3) var(--space-5); color: var(--text-hi); font-size: var(--size-lead); font-weight: 700; line-height: 1.3; list-style: none; cursor: pointer; }
 .disclosure > summary::-webkit-details-marker { display: none; }
 .disclosure > summary::after { --bar: calc(var(--size-edge) + var(--size-hairline)); --len: calc(var(--size-check) - var(--size-edge)); content: ''; flex: none; width: var(--size-mark); height: var(--size-mark); background: linear-gradient(currentColor, currentColor) center / var(--len) var(--bar) no-repeat, linear-gradient(currentColor, currentColor) center / var(--bar) var(--len) no-repeat; }
