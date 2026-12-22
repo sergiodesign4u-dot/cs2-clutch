@@ -110,6 +110,10 @@
     <li><b>No disabled look.</b> A case that cannot be opened refuses with its reason on the case screen and stays live (D-58); a tile never draws itself disabled. What a tile cannot know it says in words (D-246).</li>
     <li><b>Missing and gone</b> are shown in Form above. They are not interactive states and are not shot.</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response, and emotion on the bolts. Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The picture grows, turns and lights; the light on <code>--ease-standard</code></td><td>hover</td><td><code>--dur-slow</code></td><td><code>--motion-ease-pop</code>, a small bounce</td></tr><tr><td>The card behind rises into place</td><td>hover, focus</td><td><code>--dur-base</code></td><td><code>--ease-enter</code></td></tr><tr><td>The price's plate, the name, the cost, the bolts, the heart</td><td>hover, focus inside</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The tip beside the bolts</td><td>the bolts' hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code>, <code>--ease-enter</code></td></tr><tr><td>The bolts strike in turn, <code>--motion-stagger-bolt</code> apart</td><td>the bolts' hover</td><td><code>--bolt-strike</code>, .5s</td><td><code>--motion-ease-bounce</code></td></tr></tbody></table></div>
+  <p class="kt-note">With less motion the picture stays in its place and the bolts do not strike.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ case-tile           # re-shoot after a change to case-tile.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ case-tile --check   # step 9: fails if a snapshot drifted</pre>
 </section>

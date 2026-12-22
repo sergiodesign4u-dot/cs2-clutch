@@ -22,7 +22,7 @@
 }
 .item-card { --item-tier: var(--bg-rarity-5); position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; padding: var(--space-4) var(--space-3); border-radius: var(--radius-m); text-align: center;
   background: linear-gradient(to top, color-mix(in srgb, var(--item-tier) var(--item-card-wash), transparent), transparent 62%), linear-gradient(160deg, color-mix(in srgb, var(--item-tier) 14%, var(--bg-card)), var(--bg-card) 55%);
-  box-shadow: inset 0 var(--size-edge) 0 color-mix(in srgb, var(--item-tier) 80%, transparent), var(--line-edge), var(--depth-card); transition: translate .2s, box-shadow .2s; } /* D-241: the grade washed up from the foot, its line on the top edge */
+  box-shadow: inset 0 var(--size-edge) 0 color-mix(in srgb, var(--item-tier) 80%, transparent), var(--line-edge), var(--depth-card); transition: translate var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); } /* D-241: the grade washed up from the foot, its line on the top edge */
 .item-card::after { content: ''; position: absolute; left: 50%; bottom: 0; width: var(--size-tap); height: calc(var(--size-edge) + var(--size-hairline)); translate: -50% 0; border-radius: var(--radius-xs) var(--radius-xs) 0 0; background: var(--item-tier); box-shadow: 0 0 var(--space-3) var(--size-hairline) var(--item-tier); }
 
 /* STATES. Under the pointer the card rises and its grade's edge lights; ticked, it takes the pressed pink edge of the Favourite toggle, and the acts,
@@ -34,7 +34,7 @@
 .item-card__top { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: var(--size-button-s); } /* centred on one line, D-243: the founder, the tick and the share "не выровнено, странно выглядит" (not aligned, looks odd) */
 .item-card__top > .check { position: relative; }
 .item-card__top > .check::before { content: ''; position: absolute; left: 50%; top: 50%; width: var(--size-button-s); height: var(--size-button-s); translate: -50% -50%; } /* the tick's press at the small button's 32, a small control inside content (D-144), nothing drawn (stage 08 step 9, D-278, C12) */
-.item-card__share { position: relative; display: inline-grid; place-items: center; width: var(--size-button-s); height: var(--size-button-s); margin-right: calc((var(--size-check) - var(--size-button-s)) / 2); border-radius: var(--radius-s); color: var(--text-body); font-size: var(--size-check); transition: background .15s, color .15s; visibility: hidden; } /* Share this round shows with the acts, D-128; a Text link at D-243, since D-244 the share glyph alone at the tick's size, its words its name (aria-label and title): the founder, "просто иконку share поставим" (just put a share icon). The glyph's edge stands on the card's padding as the tick's does; the colours are the icon button's */
+.item-card__share { position: relative; display: inline-grid; place-items: center; width: var(--size-button-s); height: var(--size-button-s); margin-right: calc((var(--size-check) - var(--size-button-s)) / 2); border-radius: var(--radius-s); color: var(--text-body); font-size: var(--size-check); transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); visibility: hidden; } /* Share this round shows with the acts, D-128; a Text link at D-243, since D-244 the share glyph alone at the tick's size, its words its name (aria-label and title): the founder, "просто иконку share поставим" (just put a share icon). The glyph's edge stands on the card's padding as the tick's does; the colours are the icon button's */
 .item-card__share::after { content: ''; position: absolute; inset: calc((var(--size-button-s) - var(--size-tap)) / 2); } /* the 44px target around the 32px box */
 @media (hover: hover) { .item-card__share:hover { background: var(--bg-tile); color: var(--text-hi); } }
 .item-card__share:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
@@ -49,7 +49,7 @@
 .item-card__art::before { background: color-mix(in srgb, var(--item-tier) 22%, var(--bg-card)); -webkit-mask: var(--shape-hex-fill) center / contain no-repeat; mask: var(--shape-hex-fill) center / contain no-repeat; }
 .item-card__art::after { background: linear-gradient(135deg, color-mix(in srgb, var(--item-tier) 62%, var(--text-hi)), var(--item-tier) 50%, color-mix(in srgb, var(--item-tier) 72%, var(--bg-page))); -webkit-mask: var(--shape-hex-inner) center / contain no-repeat; mask: var(--shape-hex-inner) center / contain no-repeat; }
 .item-card__art > .media { position: absolute; inset: 0; z-index: 1; }
-.item-card__art > .media > img { filter: var(--depth-skin-drop); rotate: var(--item-card-tilt); scale: var(--item-card-skin); transition: scale .25s, rotate .25s, translate .25s; }
+.item-card__art > .media > img { filter: var(--depth-skin-drop); rotate: var(--item-card-tilt); scale: var(--item-card-skin); transition: scale var(--dur-slow) var(--motion-ease-pop), rotate var(--dur-slow) var(--motion-ease-pop), translate var(--dur-slow) var(--motion-ease-pop); }
 @media (hover: hover) { .item-card:hover .item-card__art > .media > img { rotate: calc(var(--item-card-tilt) / 2.5); scale: calc(var(--item-card-skin) + .1); translate: 0 calc(-1 * var(--space-1)); } } /* the skin straightens and rises under the pointer, D-241 */
 
 /* the words: the gun, the skin, the wear in a step of its tier, then the value (the Figure, centred) and the line that names it in the ledger */
@@ -72,4 +72,4 @@
 .item-card:focus-within .item-card__out, .item-card:has(.item-card__top input:checked) .item-card__out { visibility: visible; }
 @media (hover: hover) { .item-card:hover .item-card__acts, .item-card:hover .item-card__share, .item-card:hover .item-card__out { visibility: visible; } }
 
-@media (prefers-reduced-motion: reduce) { .item-card, .item-card__art > .media > img { transition: none; } .item-card:hover { translate: none; } }
+@media (prefers-reduced-motion: reduce) { .item-card:hover { translate: none; } }

@@ -69,11 +69,11 @@ Written in the same pass as the tokens, directly under the primitive block:
 
 ### Not yet: what later steps fill
 
-- **Components** (step 3): each component's transitions onto these tokens, the `--motion-*` tokens of v4 sorted, 26 of 28 left, the 9 declarations moved out of the screen files, the eight missing states of Q2. Round 1, the atoms, is done (below); rounds 2 and 3 are the molecules and the organisms.
+- **Components** (step 3): each component's transitions onto these tokens, the `--motion-*` tokens of v4 sorted, 26 of 28 left, the 9 declarations moved out of the screen files, the eight missing states of Q2. Rounds 1 and 2, the atoms and the molecules, are done (below); round 3 is the organisms.
 - **Patterns, screen states and the move between screens** (step 4): the fork A, B or C between screens; the one pattern, Page head, moves nothing.
 - **What the override does not reach** (step 5): the cost of a frame, the reduced motion audit by emulation, and every motion that does not read the tokens.
 
-## Step 3: the components (`D-300`, `D-301`)
+## Step 3: the components (`D-300` to `D-303`)
 
 ### Round 1, the atoms
 
@@ -119,37 +119,39 @@ Two values stay outside the three durations, both the length of a loop and not o
 
 ### Round 2, the molecules
 
-Every one of the 22 molecules has a verdict, written before any css. **22 molecules: 13 move, 9 do not.** Nothing below is in the css yet: it waits for the founder's answers. An atom inside a molecule keeps the motion of round 1 and gets no second one here.
+Every one of the 22 molecules has a verdict, written before any css (`D-302`), and since `D-303` the css does what the table says. **22 molecules: 13 move, 9 do not.** The last column is the computed style on each component's page, the same in Chromium and WebKit; with less motion every transition reads 1ms and no loop runs. An atom inside a molecule keeps the motion of round 1 and gets no second one here.
 
-| # | Component | States | Moment rows | Verdict | Before | What changes, or why not |
-|---|---|---|---|---|---|---|
-| 1 | Case tile | hover, focus, bolts' hover, favourite, loading | 51 to 55 | moves | the picture `.45s` with a bounce, its light `.35s`; the card behind `.22s` and `.3s`; the price plate, bolts and heart `.2s`, the cost `.25s`; the tip `.15s` and `.2s`; the bolts' strike `.5s`; the name's colour jumps | the picture on `--dur-slow`, the bounce kept (Q1); the card behind on `--dur-base`; plate, cost, name, bolts, heart and tip on `--dur-fast`; the strike stays, emotion, its length named in the file |
-| 2 | Drop card | hover | 59, 60 | moves | the lift and edge `.2s`, the skin `.3s` without a bounce | the lift and edge on `--dur-fast`; the skin with the other pictures (Q1) |
-| 3 | Recent drop card | hover, focus | 61, 62 | moves | the lift, edge and the winner's face `.2s`, the skin `.3s` without a bounce | the lift, edge and face on `--dur-fast`; the skin with the other pictures (Q1) |
-| 4 | Feed tile | hover, focus; a rare drop lands | 66 to 68 | moves | the skin `.3s` with a bounce; the back face opens in `.42s`, its words `.25s` and `.35s` after `.12s`; the landing `.5s` to `.8s`, the equaliser a loop | the skin with the other pictures (Q1); the back face on `--dur-slow`, its words on `--dur-base` after a third of it, as the Disclosure's; the landing and the loop stay, emotion, their lengths named in the file |
-| 5 | Item card | hover, focus inside, ticked; Share's hover | 69 to 73 | moves | the lift and edge `.2s`, the skin `.25s` without a bounce, Share `.15s`; the ticked ring jumps | the lift, the edge, the ticked ring and Share on `--dur-fast`; the skin with the other pictures (Q1) |
-| 6 | Mode card | hover | 74, 75 | moves | the light `.35s`, the object `.4s` with a bounce; the knives `.7s`; two loops | the light on `--dur-base`, the object with the other pictures (Q1); the knives and the loops stay, emotion |
-| 7 | Outcome card | none; the prize lands | emotion table | moves | the foil crosses once, `1.4s` after `.7s` | stays: the emotion job, "signals outcomes"; its length named in the file |
-| 8 | Account menu | trigger focus, open; hover on Copy, the tiles, Sign out; trigger hover ordered (S3) | 76 to 82 | moves | colours and the chevron `.2s`, the case `.25s`; the menu jumps open on a computer and rises in `.28s` on a phone | colours on `--dur-fast`; the chevron on `--dur-base`, by `translate`, not by its margin; the menu drops on `--dur-base` on a computer, as the Popover menu's lists, and the phone's sheet rises on `--dur-base`; the case on `--dur-base`; the trigger gets the Popover trigger's hover (S3) |
-| 9 | Daily ladder | hover on a tier and on the live tier | 56 to 58 | moves | the lift and light `.22s`; the live skins breathe, `2.6s` | the lift and light on `--dur-fast`; the breath stays, emotion, its length named in the file |
-| 10 | Event banner | hover, the act's hover and focus, the story | 63 to 65 | moves | the layers lean in `.9s`, the flare and the story `.6s`; the scene's loops | stays: the emotion job, a living scene, on its own `--motion-banner-*` tokens (Q2) |
-| 11 | Money strip | hover, focus (links) | 83, 84 | moves | grounds and arrows `.2s`, the pictures `.45s` with a bounce | grounds and arrows on `--dur-fast`, the arrow's bounce kept; the pictures on `--dur-slow`, the bounce kept (Q1) |
-| 12 | Field | ticked, missing; the links' hover and focus | 85 to 87 | moves | the row `.2s`; the nudge `.32s` | the row on `--dur-fast`; the nudge on `--dur-base` |
-| 13 | Account head | hover, focus (the chip); the stage's tier | 88 to 90 | moves | the chip jumps; the band `.4s`; the skin breathes, its foil crosses every `4.2s` | the chip is an underline and stays at once, as a link's in a sentence; the band on `--dur-slow`; the breath and the foil stay, emotion, the foil's length named in the file |
-| 14 | Withdraw item | none | none | does not move | nothing | no interactive state; on no coloured screen yet |
-| 15 | Amount field | none of its own | none | does not move | nothing | its states are the Text field's and the Segmented control's |
-| 16 | Copyable value | none of its own; Copied is a word | none | does not move | nothing | Copy is the Button's; the answer is there at once, a delay would harm it |
-| 17 | Filter chip | none of its own | none | does not move | nothing | the cross is the Button's; the chip's rule that keeps its ground clear stops hiding its press (`D-301`) |
-| 18 | Chosen method | none of its own | none | does not move | nothing | the Back tile is the Button's |
-| 19 | Category bar | none of its own | none | does not move | nothing | its options are the Segmented control's |
-| 20 | Section head | none | none | does not move | nothing | no interactive state; the onward link is the Text link's |
-| 21 | Empty state | none | none | does not move | nothing | no interactive state; its act is the Button's |
-| 22 | Payment record | none | none | does not move | nothing | no interactive state; its acts are the Button's |
+| # | Component | States | Moment rows | Verdict | Before | Now, or why not | Measured |
+|---|---|---|---|---|---|---|---|
+| 1 | Case tile | hover, focus, bolts' hover, favourite, loading | 51 to 55 | moves | the picture `.45s` with a bounce, its light `.35s`; the card behind `.22s` and `.3s`; the price plate, bolts and heart `.2s`, the cost `.25s`; the tip `.15s` and `.2s`; the bolts' strike `.5s`; the name's colour jumps | the picture on `--dur-slow`, the bounce kept; the card behind on `--dur-base`; plate, cost, name, bolts, heart and tip on `--dur-fast`; the strike stays, emotion, its length named in the file | transform, rotate, translate, scale, filter .4s; the card behind .3s; the rest .2s; the strike .5s |
+| 2 | Drop card | hover | 59, 60 | moves | the lift and edge `.2s`, the skin `.3s` without a bounce | the lift and edge on `--dur-fast`; the skin on `--dur-slow` with the bounce | transform, box-shadow .2s; the skin .4s |
+| 3 | Recent drop card | hover, focus | 61, 62 | moves | the lift, edge and the winner's face `.2s`, the skin `.3s` without a bounce | the lift, edge and face on `--dur-fast`; the skin on `--dur-slow` with the bounce | transform, box-shadow, opacity .2s; the skin .4s |
+| 4 | Feed tile | hover, focus; a rare drop lands | 66 to 68 | moves | the skin `.3s` with a bounce; the back face opens in `.42s`, its words `.25s` and `.35s` after `.12s`; the landing `.5s` to `.8s`, the equaliser a loop | the skin on `--dur-slow` with the bounce; the back face on `--dur-slow`, its words on `--dur-base` after a third of it, as the Disclosure's; the landing and the loop stay, emotion, their lengths named in the file | transform, clip-path .4s; the words .3s after .1s; the landing .5s to .8s |
+| 5 | Item card | hover, focus inside, ticked; Share's hover | 69 to 73 | moves | the lift and edge `.2s`, the skin `.25s` without a bounce, Share `.15s`; the ticked ring jumps | the lift, the edge, the ticked ring and Share on `--dur-fast`; the skin on `--dur-slow` with the bounce | translate, box-shadow, background-color, color .2s; the skin .4s |
+| 6 | Mode card | hover | 74, 75 | moves | the light `.35s`, the object `.4s` with a bounce; the knives `.7s`; two loops | the light on `--dur-base`, the object on `--dur-slow` with the bounce; the knives and the loops stay, emotion | filter .3s; the object .4s; loops 4.6s and 5s |
+| 7 | Outcome card | none; the prize lands | emotion table | moves | the foil crosses once, `1.4s` after `.7s` | stays: the emotion job, "signals outcomes"; its length named in the file | at rest nothing; the foil 1.4s when the prize lands, read in the css, not seen playing in this round |
+| 8 | Account menu | trigger focus, open; hover on Copy, the tiles, Sign out; trigger hover (S3) | 76 to 82 | moves | colours and the chevron `.2s`, the case `.25s`; the menu jumps open on a computer and rises in `.28s` on a phone | colours on `--dur-fast`; the chevron on `--dur-base`, by `translate`, not by its margin; the menu drops on `--dur-base` on a computer, as the Popover menu's lists, and the phone's sheet rises on `--dur-base`; the case on `--dur-base`; the trigger gets the Popover trigger's hover (S3) | background-color, box-shadow, color, filter .2s; rotate, translate .3s; popover-drop, popover-rise .3s |
+| 9 | Daily ladder | hover on a tier and on the live tier | 56 to 58 | moves | the lift and light `.22s`; the live skins breathe, `2.6s` | the lift and light on `--dur-fast`; the breath stays, emotion, its length named in the file | translate, box-shadow .2s; daily-lift 2.6s |
+| 10 | Event banner | hover, the act's hover and focus, the story | 63 to 65 | moves | the layers lean in `.9s`, the flare and the story `.6s`; the scene's loops | stays: the emotion job, a living scene, on its own `--motion-banner-*` tokens, a named exception | translate .9s; filter, opacity .6s; its loops |
+| 11 | Money strip | hover, focus (links) | 83, 84 | moves | grounds and arrows `.2s`, the pictures `.45s` with a bounce | grounds and arrows on `--dur-fast`, the arrow's bounce kept; the pictures on `--dur-slow`, the bounce kept | background-color, filter .2s; transform .4s |
+| 12 | Field | ticked, missing; the links' hover and focus | 85 to 87 | moves | the row `.2s`; the nudge `.32s` | the row on `--dur-fast`; the nudge on `--dur-base` | box-shadow, background-color, color .2s; field-nudge .3s |
+| 13 | Account head | hover, focus (the chip); the stage's tier | 88 to 90 | moves | the chip jumps; the band `.4s`; the skin breathes, its foil crosses every `4.2s` | the chip is an underline and stays at once, as a link's in a sentence; the band on `--dur-slow`; the breath and the foil stay, emotion, the foil's length named in the file | background .4s; loops 4.6s and 4.2s |
+| 14 | Withdraw item | none | none | does not move | nothing | no interactive state; on no coloured screen yet | no transition, no animation |
+| 15 | Amount field | none of its own | none | does not move | nothing | its states are the Text field's and the Segmented control's | no transition, no animation |
+| 16 | Copyable value | none of its own; Copied is a word | none | does not move | nothing | Copy is the Button's; the answer is there at once, a delay would harm it | no transition, no animation |
+| 17 | Filter chip | none of its own | none | does not move | nothing | the cross is the Button's; the chip's rule that keeps its ground clear stops hiding its press (`D-301`) | only the Button's inside it |
+| 18 | Chosen method | none of its own | none | does not move | nothing | the Back tile is the Button's | only the Button's inside it |
+| 19 | Category bar | none of its own | none | does not move | nothing | its options are the Segmented control's | no transition, no animation |
+| 20 | Section head | none | none | does not move | nothing | no interactive state; the onward link is the Text link's | no transition, no animation |
+| 21 | Empty state | none | none | does not move | nothing | no interactive state; its act is the Button's | no transition, no animation |
+| 22 | Payment record | none | none | does not move | nothing | no interactive state; its acts are the Button's | no transition, no animation |
 
-### Questions to the founder before round 2
+### What the founder decided before round 2
 
-- **Q1. One gesture for every picture under the pointer?** Today a case, a mode's object and a feed skin pop with a small bounce, `.3s` to `.45s`, and the skins on the Drop, Recent drop and Item cards move evenly, `.25s` and `.3s`. Recommended: all of them on `--dur-slow` with the bounce the case already has, `--motion-ease-pop`.
-- **Q2. The Event banner keeps its own slow speeds?** `.9s` for the lean and `.6s` for the flare and the story, longer than the longest of the three durations. Recommended: keep, as a named exception: it is a scene that lives, not an answer to a press.
+- **One gesture for every picture under the pointer:** 400ms, `--dur-slow`, with the bounce the case already had, `--motion-ease-pop`. The skins on the Drop, Recent drop and Item cards moved evenly before.
+- **The Event banner keeps its own slow speeds**, `.9s` and `.6s`, a named exception to the three durations: a scene that lives, not an answer to a press.
+
+Lengths outside the three durations, all the emotion job, each named beside its rule: `--bolt-strike`, `--hit-*`, `--eq-loop-*`, `--foil-pass`, `--foil-loop`, `--daily-breath`, and the `--motion-banner-*` and `--motion-mode-*` tokens of v4.
 
 ## A. The census: how it is
 

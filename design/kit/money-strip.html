@@ -113,6 +113,10 @@
     <li><b>A link's last word:</b> under the pointer the arrow after it steps three pixels forward; with reduced motion it still moves but the transitions stop.</li>
     <li><b>No disabled look.</b> A panel that has no page to go to is a plain block and is not shown muted.</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response. Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>A linked panel's ground, a round card's light</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The arrow steps</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--motion-ease-pop</code></td></tr><tr><td>The case and the skins grow and turn</td><td>hover</td><td><code>--dur-slow</code></td><td><code>--motion-ease-pop</code>, a small bounce</td></tr></tbody></table></div>
+  <p class="kt-note">With less motion they are there at once.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ money-strip           # re-shoot after a change to money-strip.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ money-strip --check   # step 9: fails if a snapshot drifted</pre>
 </section>

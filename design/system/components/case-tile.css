@@ -19,7 +19,7 @@
   --case-tile-fav-strip: 36px; /* case-tiles.css .wf-tile padding-top calc(var(--space-4) + 36px), the strip over a case where its favourite sits */
   --case-tile-risk: 22px; /* case-tiles.css .wf-tile-risk height, the row of four bolts; its width is four --size-check */
 }
-.case-tile { --case-glow: var(--bg-lit); --case-plate: var(--bg-mode-cases); position: relative; z-index: 0; isolation: isolate; display: flex; flex-direction: column; box-sizing: border-box; padding: calc(var(--space-4) + var(--case-tile-fav-strip)) var(--space-2) var(--space-5); border-radius: var(--radius-m); color: var(--text-base); font-size: var(--size-text); line-height: 1.2; text-align: center; transition: z-index 0s .2s; }
+.case-tile { --case-glow: var(--bg-lit); --case-plate: var(--bg-mode-cases); position: relative; z-index: 0; isolation: isolate; display: flex; flex-direction: column; box-sizing: border-box; padding: calc(var(--space-4) + var(--case-tile-fav-strip)) var(--space-2) var(--space-5); border-radius: var(--radius-m); color: var(--text-base); font-size: var(--size-text); line-height: 1.2; text-align: center; transition: z-index 0s var(--dur-fast); }
 .case-tile--blue { --case-glow: var(--color-blue); --case-plate: var(--bg-mode-battles); }
 .case-tile--gold { --case-glow: var(--color-gold); --case-plate: var(--bg-case-gold); }
 .case-tile--violet { --case-glow: var(--bg-case-violet); --case-plate: var(--gradient-case-violet); }
@@ -27,26 +27,26 @@
 .case-tile__link { position: relative; isolation: isolate; display: flex; flex: 1 1 auto; flex-direction: column; align-items: center; gap: var(--space-hair); color: inherit; text-decoration: none; }
 .case-tile__link:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); border-radius: var(--radius-m); }
 /* the tile's own card under the pointer, starting under the lid so the case stands out of its top edge */
-.case-tile__fx { position: absolute; z-index: -1; inset: 30% calc(-1 * var(--space-1)) calc(-1 * var(--space-2-5)); border-radius: var(--radius-m); background: var(--bg-act-stripes), var(--case-plate); opacity: 0; translate: 0 var(--space-2-5); pointer-events: none; -webkit-mask: var(--gradient-fade-up); mask: var(--gradient-fade-up); transition: opacity .22s, translate .3s var(--motion-ease-settle); }
+.case-tile__fx { position: absolute; z-index: -1; inset: 30% calc(-1 * var(--space-1)) calc(-1 * var(--space-2-5)); border-radius: var(--radius-m); background: var(--bg-act-stripes), var(--case-plate); opacity: 0; translate: 0 var(--space-2-5); pointer-events: none; -webkit-mask: var(--gradient-fade-up); mask: var(--gradient-fade-up); transition: opacity var(--dur-base) var(--ease-enter), translate var(--dur-base) var(--ease-enter); }
 /* the case: the Media slot, wider than the tile and moved right so the case's body stands on the tile's centre line */
-.case-tile__art { width: 124%; margin: -6% -12% var(--space-3); translate: 6.8% 0; transform-origin: 50% 82%; transition: transform .45s var(--motion-ease-pop), filter .35s; }
-.case-tile__art > img { transition: rotate .45s var(--motion-ease-pop), translate .45s var(--motion-ease-pop), scale .45s var(--motion-ease-pop); }
-.case-tile__name { color: var(--text-hi); font-size: var(--size-text); font-weight: 900; letter-spacing: var(--tracking-case-name); text-transform: uppercase; }
+.case-tile__art { width: 124%; margin: -6% -12% var(--space-3); translate: 6.8% 0; transform-origin: 50% 82%; transition: transform var(--dur-slow) var(--motion-ease-pop), filter var(--dur-slow) var(--ease-standard); }
+.case-tile__art > img { transition: rotate var(--dur-slow) var(--motion-ease-pop), translate var(--dur-slow) var(--motion-ease-pop), scale var(--dur-slow) var(--motion-ease-pop); }
+.case-tile__name { color: var(--text-hi); font-size: var(--size-text); font-weight: 900; letter-spacing: var(--tracking-case-name); text-transform: uppercase; transition: color var(--dur-fast) var(--ease-standard); }
 /* the risk: four bolts, one to four lit in the band's colour; its words stay for a screen reader */
 .case-tile__risk { --rc: var(--text-meta); --n: 0; position: relative; display: block; width: calc(4 * var(--size-check)); height: var(--case-tile-risk); margin-block: var(--space-hair) var(--space-2); overflow: visible; color: transparent; font-size: 0; }
 .case-tile__risk[data-risk="low"] { --rc: var(--text-risk-low); } .case-tile__risk[data-risk="medium"] { --rc: var(--text-risk-mid); }
 .case-tile__risk[data-risk="high"] { --rc: var(--text-risk-high); } .case-tile__risk[data-risk="extreme"] { --rc: var(--text-risk-extreme); }
 .case-tile__bolts { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: var(--size-check); }
-.case-tile__bolts > .icon { position: relative; display: block; color: var(--text-risk-off); transition: filter .2s, scale .2s; }
+.case-tile__bolts > .icon { position: relative; display: block; color: var(--text-risk-off); transition: filter var(--dur-fast) var(--ease-standard), scale var(--dur-fast) var(--ease-standard); }
 .case-tile__bolts > .icon.is-on { color: var(--rc); }
 .case-tile__bolts > .icon:nth-child(2) { --k: 1; } .case-tile__bolts > .icon:nth-child(3) { --k: 2; } .case-tile__bolts > .icon:nth-child(4) { --k: 3; }
 /* the band in words beside the bolts on their right, or their left (.is-left, set by the screen's script where the right has no room) */
-.case-tile__tip { position: absolute; z-index: 5; left: 0; right: auto; top: 50%; translate: calc(-1 * var(--space-1)) -50%; padding: var(--space-1-5) var(--space-2-5); border-radius: var(--radius-s); background: var(--bg-tile); box-shadow: inset 0 0 0 var(--size-hairline) color-mix(in srgb, var(--rc) 70%, transparent), var(--shadow-tip); color: var(--text-hi); font-size: var(--size-chip); font-weight: 700; line-height: 1.2; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s, translate .2s var(--motion-ease-settle), left 0s .2s, right 0s .2s; }
+.case-tile__tip { position: absolute; z-index: 5; left: 0; right: auto; top: 50%; translate: calc(-1 * var(--space-1)) -50%; padding: var(--space-1-5) var(--space-2-5); border-radius: var(--radius-s); background: var(--bg-tile); box-shadow: inset 0 0 0 var(--size-hairline) color-mix(in srgb, var(--rc) 70%, transparent), var(--shadow-tip); color: var(--text-hi); font-size: var(--size-chip); font-weight: 700; line-height: 1.2; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--dur-fast) var(--ease-standard), translate var(--dur-fast) var(--ease-enter), left 0s var(--dur-fast), right 0s var(--dur-fast); }
 .case-tile__tip::after { content: ''; position: absolute; right: 100%; top: 50%; width: var(--space-1-5); height: var(--space-2-5); translate: 0 -50%; background: color-mix(in srgb, var(--rc) 70%, var(--bg-tile)); clip-path: var(--shape-tip-tail); }
 .case-tile__tip.is-left { translate: var(--space-1) -50%; }
 .case-tile__tip.is-left::after { right: auto; left: 100%; scale: -1 1; }
-.case-tile__price { position: relative; display: flex; align-self: center; align-items: center; justify-content: center; min-height: var(--size-button-m); margin-top: var(--space-1); padding: 0; border-radius: var(--radius-s); transition: background .2s, box-shadow .2s, padding .2s; }
-.case-tile__cost { color: var(--text-money); font-size: var(--size-title); font-weight: 900; font-variant-numeric: tabular-nums; transition: opacity .2s, translate .25s; }
+.case-tile__price { position: relative; display: flex; align-self: center; align-items: center; justify-content: center; min-height: var(--size-button-m); margin-top: var(--space-1); padding: 0; border-radius: var(--radius-s); transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard), padding var(--dur-fast) var(--ease-standard); }
+.case-tile__cost { color: var(--text-money); font-size: var(--size-title); font-weight: 900; font-variant-numeric: tabular-nums; transition: color var(--dur-fast) var(--ease-standard), opacity var(--dur-fast) var(--ease-standard), translate var(--dur-fast) var(--ease-standard); }
 .case-tile__cost > .icon--coin { width: .8em; height: .8em; margin-right: var(--space-1-5); vertical-align: -.05em; }
 /* under the pointer or keyboard focus the price stands on a dark plate; the money keeps its plate value there, so it holds its contrast in the light theme too (kit.css has no such line: its one theme is dark, where the two values are the same) */
 .case-tile:is(:hover, :focus-within) .case-tile__price { padding: 0 var(--space-3-5); background: var(--bg-price-plate); box-shadow: var(--shadow-price-edge); }
@@ -69,14 +69,14 @@
   .case-tile:hover .case-tile__art { transform: scale(1.06); filter: brightness(1.1); }
   .case-tile:hover .case-tile__art > img { rotate: 4deg; translate: 0 -14%; scale: 1.14; }
   .case-tile:hover .case-tile__bolts > .is-on { filter: brightness(1.2) drop-shadow(0 0 var(--blur-bolt) color-mix(in srgb, var(--rc) 60%, transparent)); }
-  .case-tile__risk:hover .case-tile__bolts > .is-on { animation: case-tile-strike .5s var(--motion-ease-bounce) calc(var(--k, 0) * var(--motion-stagger-bolt)) both; filter: brightness(1.3) drop-shadow(0 0 var(--blur-bolt-strike) var(--rc)); }
-  .case-tile__risk:hover .case-tile__bolts > :not(.is-on) { animation: case-tile-flicker .5s ease-out calc(var(--k, 0) * var(--motion-stagger-bolt)) both; }
-  .case-tile .case-tile__fav:not([aria-pressed="true"]) { opacity: 0; transition: opacity .2s; }
+  .case-tile__risk:hover .case-tile__bolts > .is-on { --bolt-strike: .5s; /* one bolt's strike and flicker, the emotion job (D-303) */ animation: case-tile-strike var(--bolt-strike) var(--motion-ease-bounce) calc(var(--k, 0) * var(--motion-stagger-bolt)) both; filter: brightness(1.3) drop-shadow(0 0 var(--blur-bolt-strike) var(--rc)); }
+  .case-tile__risk:hover .case-tile__bolts > :not(.is-on) { --bolt-strike: .5s; animation: case-tile-flicker var(--bolt-strike) ease-out calc(var(--k, 0) * var(--motion-stagger-bolt)) both; }
+  .case-tile .case-tile__fav:not([aria-pressed="true"]) { opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); } /* the last two are the Favourite's own, named again so this rule does not cut them */
   .case-tile:is(:hover, :focus-within) .case-tile__fav { opacity: 1; }
 }
 @keyframes case-tile-strike { 0% { scale: 1; translate: 0 0; } 35% { scale: 1.4; translate: 0 calc(-1 * var(--space-thin)); } 100% { scale: 1.15; translate: 0 calc(-1 * var(--size-hairline)); } }
 @keyframes case-tile-flicker { 0%, 100% { filter: none; color: var(--text-risk-off); } 30% { filter: drop-shadow(0 0 var(--space-1) var(--rc)); color: color-mix(in srgb, var(--rc) 55%, var(--text-risk-off)); } }
-.case-tile__risk:hover .case-tile__tip { left: calc(100% + var(--space-2-5)); opacity: 1; translate: 0 -50%; transition: opacity .15s, translate .2s var(--motion-ease-settle), left 0s, right 0s; }
+.case-tile__risk:hover .case-tile__tip { left: calc(100% + var(--space-2-5)); opacity: 1; translate: 0 -50%; transition: opacity var(--dur-fast) var(--ease-standard), translate var(--dur-fast) var(--ease-enter), left 0s, right 0s; }
 .case-tile__risk:hover .case-tile__tip.is-left { left: auto; right: calc(100% + var(--space-2-5)); }
 .case-tile:has(.case-tile__risk:hover) { z-index: 2; transition: z-index 0s; } /* the tile whose bolts are hovered rises over its neighbours, so its tooltip is not covered */
 .case-tile .case-tile__fav:focus-visible { opacity: 1; }
@@ -92,7 +92,6 @@
 .case-tile[aria-busy="true"] :is(.case-tile__bolts, .case-tile__tip, .case-tile__cost > .icon) { visibility: hidden; }
 .case-tile[aria-busy="true"] .case-tile__fav > :not(.icon) { min-width: 2.4em; border-radius: var(--radius-xs); background: var(--color-disabled); color: transparent; }
 @media (prefers-reduced-motion: reduce) {
-  .case-tile__fx, .case-tile__art, .case-tile__art > img, .case-tile__cost, .case-tile__price, .case-tile__tip, .case-tile__bolts > .icon, .case-tile__fav > .icon { transition: none; }
   .case-tile:hover .case-tile__fx { translate: none; }
   .case-tile:hover .case-tile__art { transform: none; }
   .case-tile:hover .case-tile__art > img { rotate: -10deg; translate: none; scale: none; }

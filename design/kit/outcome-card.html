@@ -108,6 +108,10 @@
 <section class="kt-sec" id="states">
   <h2>States</h2>
   <p>No states: it is not interactive. A batch's Sell is the Button and keeps the Button's own states (its page). The product sets <code>.is-on</code> when the prize lands and a band of light crosses the card once; the keyframes that draw it, <code>outcome-foil</code>, are shared with the account head and declared once, at the end of this component's file. With reduced motion the band is off.</p>
+  <h3>Motion</h3>
+  <p>The job: emotion, "signals outcomes".</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>A band of light crosses the card once, after <code>--foil-wait</code></td><td>the prize lands (<code>.is-on</code>)</td><td><code>--foil-pass</code>, 1.4s</td><td><code>ease-in-out</code></td></tr></tbody></table></div>
+  <p class="kt-note">It plays on <a href="../case.html">the case screen</a>, when a case is opened. With less motion it does not play.</p>
 </section>
 
 <section class="kt-sec" id="tech">

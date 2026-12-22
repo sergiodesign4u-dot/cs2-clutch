@@ -54,7 +54,7 @@
 .money-strip small { font-size: .56em; font-weight: 700; }
 .money-strip code { color: inherit; font-family: var(--font-mono); font-size: var(--size-chip); letter-spacing: var(--tracking-link); overflow-wrap: anywhere; } /* the hash takes the strip's on-plate ink, said here so a host's own rule on code cannot reach it: the stand's did, in light (step 7, D-271 Q4) */
 .money-strip__nw { white-space: nowrap; }
-.money-strip__nw > svg { display: inline; width: var(--space-3-5); height: var(--space-3-5); margin-left: var(--space-1-5); vertical-align: calc(-1 * var(--space-hair)); transition: translate .2s var(--motion-ease-pop); }
+.money-strip__nw > svg { display: inline; width: var(--space-3-5); height: var(--space-3-5); margin-left: var(--space-1-5); vertical-align: calc(-1 * var(--space-hair)); transition: translate var(--dur-fast) var(--motion-ease-pop); }
 .money-strip__vh { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* the strip: the stub and its figures on one blue to violet to pink ticket */
@@ -65,7 +65,7 @@
 .money-strip__stub svg { width: var(--money-strip-shield-w); height: var(--money-strip-shield-h); fill: var(--bg-mark-on-plate); }
 .money-strip__stub .money-strip__tick { stroke: var(--text-link-on-plate); }
 .money-strip__title { margin: 0; font-size: clamp(var(--size-title), 2.2cqw, var(--size-head-l)); font-weight: 900; line-height: 1; text-transform: uppercase; text-shadow: var(--depth-stub-text); }
-.money-strip__p { position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; min-height: var(--money-strip-min); padding: var(--money-strip-pad); transition: background-color .2s; }
+.money-strip__p { position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; min-height: var(--money-strip-min); padding: var(--money-strip-pad); transition: background-color var(--dur-fast) var(--ease-standard); }
 .money-strip__p + .money-strip__p::before { content: ''; position: absolute; left: 0; top: var(--money-strip-pad); bottom: var(--money-strip-pad); width: var(--size-hairline); background: var(--color-plate-rule); }
 .money-strip__p:last-child { border-radius: 0 var(--radius-card) var(--radius-card) 0; }
 .money-strip__k { position: relative; display: block; font-size: clamp(var(--size-unit), 1.02cqw, var(--size-chip)); font-weight: 900; letter-spacing: var(--tracking-caps); line-height: 1.25; text-transform: uppercase; color: var(--text-on-plate); }
@@ -81,11 +81,11 @@
 .money-strip__p--rtp { isolation: isolate; clip-path: inset(calc(-1 * var(--money-strip-rtp-rise)) 0 0 0); overflow-x: clip; }
 .money-strip__p--rtp > .money-strip__k, .money-strip__p--rtp > .money-strip__v { max-width: 48%; }
 .money-strip__p--rtp > .money-strip__say { max-width: 44%; }
-.money-strip__case { position: absolute; z-index: 0; right: -3%; bottom: calc(-1 * var(--space-2)); height: var(--money-strip-case-h); aspect-ratio: 3 / 2; pointer-events: none; transform-origin: 60% 90%; transition: transform .45s var(--motion-ease-pop); }
+.money-strip__case { position: absolute; z-index: 0; right: -3%; bottom: calc(-1 * var(--space-2)); height: var(--money-strip-case-h); aspect-ratio: 3 / 2; pointer-events: none; transform-origin: 60% 90%; transition: transform var(--dur-slow) var(--motion-ease-pop); }
 .money-strip__case-b, .money-strip__case-f { position: absolute; inset: 0; background: var(--art-case-ironbound) center / 100% auto no-repeat; }
 .money-strip__case-b { filter: var(--depth-case-lift); }
 .money-strip__case-f { z-index: 2; clip-path: var(--shape-case-rim); }
-.money-strip__case-sk { position: absolute; z-index: 1; left: 46%; top: 26%; width: 70%; height: auto; transform: translate(-50%, -50%) rotate(-8deg); filter: var(--depth-skin-lift); transition: transform .45s var(--motion-ease-pop); }
+.money-strip__case-sk { position: absolute; z-index: 1; left: 46%; top: 26%; width: 70%; height: auto; transform: translate(-50%, -50%) rotate(-8deg); filter: var(--depth-skin-lift); transition: transform var(--dur-slow) var(--motion-ease-pop); }
 
 /* the second ticket: the Every round plate in the provably fair blue, then two round cards. --r1 and --r2 are set on the card by the screen:
    the round's rarity plate, a pair of colours */
@@ -104,9 +104,9 @@
 .money-strip__hash > .button { flex: none; margin: 0; }
 .money-strip__card { position: relative; isolation: isolate; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; min-height: var(--money-strip-card-min); padding: var(--money-strip-pad);
   border-radius: var(--radius-card); background: linear-gradient(120deg, var(--r1), var(--r2)); box-shadow: var(--line-lit-top), var(--shadow-card-drop);
-  clip-path: inset(calc(-1 * var(--money-strip-card-rise)) 0 0 0 round 0 0 var(--radius-card) var(--radius-card)); overflow-x: clip; transition: filter .2s; }
+  clip-path: inset(calc(-1 * var(--money-strip-card-rise)) 0 0 0 round 0 0 var(--radius-card) var(--radius-card)); overflow-x: clip; transition: filter var(--dur-fast) var(--ease-standard); }
 .money-strip__card > :not(.money-strip__skin) { position: relative; z-index: 1; }
-.money-strip__skin { position: absolute; z-index: 0; right: -3%; top: calc(-1 * var(--money-strip-skin-rise)); width: 50%; height: auto; transform: rotate(-12deg); filter: var(--filter-card-skin); transition: transform .45s var(--motion-ease-pop); }
+.money-strip__skin { position: absolute; z-index: 0; right: -3%; top: calc(-1 * var(--money-strip-skin-rise)); width: 50%; height: auto; transform: rotate(-12deg); filter: var(--filter-card-skin); transition: transform var(--dur-slow) var(--motion-ease-pop); }
 .money-strip__r { font-size: var(--size-unit); font-weight: 900; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-on-plate); }
 .money-strip__w { margin-top: var(--space-1-5); font-size: var(--size-chip); font-weight: 700; letter-spacing: var(--tracking-snug); text-transform: uppercase; color: var(--text-on-plate); }
 .money-strip__s { max-width: 54%; font-size: var(--money-strip-round-s); font-weight: 900; line-height: 1.1; }
@@ -129,7 +129,6 @@
   .money-strip__card:hover .money-strip__skin--whole { transform: translateY(calc(-1 * var(--space-1-5))) rotate(-10deg) scale(1.03); }
   a.money-strip__p:hover .money-strip__go svg, .money-strip__card:hover .money-strip__cgo svg { translate: var(--space-thin) 0; }
 }
-@media (prefers-reduced-motion: reduce) { .money-strip__case, .money-strip__case-sk, .money-strip__card, .money-strip__skin, .money-strip__nw > svg { transition: none; } }
 
 /* narrower than 820px: the stub is a bar across the top, three panels under it, the Every round plate across the row's top */
 @container money-strip (width <= 51.1875rem) {

@@ -31,15 +31,15 @@
    with a 4px corner and takes the act's fill when ticked, D-231; the row takes the pink edge once its box is ticked; the refusal is the Note line
    under the rows (D-58), and the row it names takes the refusal ring and a short nudge (.is-missing, set by kit.js in Sign in and pay.js on the
    dock, never by a load). D-232: 10px above and below, v4 signin-home.css .sd-cbx padding 10px 12px. */
-.field--declare { display: flex; align-items: center; gap: var(--space-3); min-height: calc(var(--size-tap) + var(--space-1)); box-sizing: border-box; padding: var(--space-2-5) var(--space-3); border-radius: var(--radius-card); background: var(--bg-tile); box-shadow: var(--line-edge); color: var(--text-body); font-size: var(--size-label); line-height: 1.4; cursor: pointer; transition: box-shadow .2s, background-color .2s, color .2s; }
+.field--declare { display: flex; align-items: center; gap: var(--space-3); min-height: calc(var(--size-tap) + var(--space-1)); box-sizing: border-box; padding: var(--space-2-5) var(--space-3); border-radius: var(--radius-card); background: var(--bg-tile); box-shadow: var(--line-edge); color: var(--text-body); font-size: var(--size-label); line-height: 1.4; cursor: pointer; transition: box-shadow var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
 .field--declare:has(> input:checked) { color: var(--text-hi); box-shadow: inset 0 0 0 var(--size-hairline) var(--color-pink-edge); }
-.field--declare.is-missing { box-shadow: inset 0 0 0 var(--size-edge) var(--line-error); animation: field-nudge .32s ease-out; }
+.field--declare.is-missing { box-shadow: inset 0 0 0 var(--size-edge) var(--line-error); animation: field-nudge var(--dur-base) var(--ease-enter); }
 .field__s { flex: 1; min-width: 0; }
 .field__s a { color: var(--text-link); font-weight: 700; text-decoration: none; }
 .field__s a:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); border-radius: var(--radius-xs); }
 @media (hover: hover) { .field__s a:hover { text-decoration: underline; } }
 @keyframes field-nudge { 25% { translate: calc(-1 * var(--space-1)) 0; } 55% { translate: var(--space-1) 0; } 80% { translate: calc(-1 * var(--size-edge)) 0; } }
-@media (prefers-reduced-motion: reduce) { .field--declare { transition: none; } .field--declare.is-missing { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .field--declare.is-missing { animation: none; } }
 
 /* roomy: the declaration row where the sign in dialog has its two columns, signin-home.css @container dlg (min-width: 760px) .sd--e .sd-cbx:
    58px tall, 12px and 16px of padding, the sentence at 15px; it reads the Dialog's container, so outside a dialog it is the size M row (D-232) */

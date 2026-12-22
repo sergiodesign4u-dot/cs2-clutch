@@ -126,6 +126,10 @@
     <li><b>The controls keep their own.</b> The Text field and the Text area ring pink on focus and red under <code>aria-invalid</code>, the select form opens and rings, the box lights its ring under the pointer, the Switch slides: those are the atoms' states, shot on their pages, and the Field adds none on top of them. The row and the stacked field draw no hover and no press.</li>
     <li><b>No disabled look.</b> A Field stays live and refuses with its reason under it (D-58).</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response, and status when a tick is missing. Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The declaration's edge, ground and words</td><td>ticked, missing</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The row nudges from side to side, once</td><td>missing</td><td><code>--dur-base</code></td><td><code>--ease-enter</code></td></tr></tbody></table></div>
+  <p class="kt-note">With less motion the row does not nudge; the red ring and the words say it.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ field           # re-shoot after a change to field.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ field --check   # step 9: fails if a snapshot drifted</pre>
 </section>

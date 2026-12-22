@@ -8816,3 +8816,17 @@ The atoms keep their places for their own reason: a component measures its neare
 **Asked.** Two questions, both on the Motion page: one gesture, 400ms with the bounce, for every picture under the pointer; the Event banner keeping its own `.9s` and `.6s` as a named exception.
 
 **Next.** The founder's answers, then the molecules' css.
+
+## D-303. Stage 11 step 3, round 2: the molecules' motion on the tokens
+
+**Date.** 22 December 2026. **Founder.** "да" (yes) to both questions of `D-302`: one gesture for every picture under the pointer, 400ms with the bounce; the Event banner keeps `.9s` and `.6s` as a named exception.
+
+**What was made.** The 13 molecules that move read `--dur-*` and `--ease-*`, or a named length where the job is emotion; the 9 others stay still. The Account menu drops from its pill on a computer, where it jumped, rises in 300ms on a phone, and its pill answers the pointer (S3) as the Popover menu's trigger does. Its chevron moves by `translate`. The ticked Item card's edge eases in. The Filter chip's cross shows its press.
+
+**Less motion.** Rules that only switched a transition off left the files: the token block does their work. The rules that stop a loop or undo a move stay.
+
+**Documentation.** A Motion part under States on the 13 pages, the Motion column in `design/kit/inventory.md`, the measured table in `design/kit/docs/motion.md` and on `design/kit/motion.html`.
+
+**Proof.** The computed style of every element on 59 screen states and the overview, at 1440 and 360 with less motion, against the commit before: 120 loads, nothing of the molecules differs at rest; one column of the case stage read `scale` 1 on one side and 1 0 on the other, both ways round, its script caught mid step. The transitions read on the 22 pages in Chromium and WebKit, the same in both. On Home and My items, both engines: the menu, the sheet, a tick, a case, its bolts, a feed tile, each with its length. State shots: the old ones unchanged, four new.
+
+**Next.** The founder tries the molecules; then round 3, the organisms, their roll call first.

@@ -128,6 +128,10 @@
     <li><b>The lift is carried as drawn.</b> Under the pointer the card rises 3px, as <code>kit.css</code> draws it since D-241, where the rule for a state is ground, colour or edge and never position. Said here so the gate can keep it or take it out.</li>
     <li><b>No disabled look of its own.</b> Exchange is the one disabled Button of the product (D-239), the Button's.</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response. Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The card lifts, its edge lights; ticked, the pink edge</td><td>hover, ticked</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>Share's ground and glyph</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The skin straightens and rises</td><td>hover</td><td><code>--dur-slow</code></td><td><code>--motion-ease-pop</code>, a small bounce</td></tr></tbody></table></div>
+  <p class="kt-note">The acts over the card are there at once, so a press never waits for them. With less motion the card does not lift.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ item-card           # re-shoot after a change to item-card.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ item-card --check   # step 9: fails if a snapshot drifted</pre>
 </section>

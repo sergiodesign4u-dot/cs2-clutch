@@ -8,11 +8,11 @@ A platform for opening CS2 skin cases, designed stage by stage against its close
 
 **Stage 11, Animation, is in progress: steps 1 and 2 of 6 are done.** The product's motion is counted and its tokens exist (three durations, three curves, two distances), shown live on the [Motion page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html).
 
-**Step 3 is under way, round 1 of 3 is done:** the atoms. 17 of 27 move, 10 stay still, and each has its verdict on the [Motion page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#components).
+**Step 3 is under way, rounds 1 and 2 of 3 are done:** the atoms and the molecules, 30 of 49 move, each with its verdict on the [Motion page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#components).
 
-**Waiting on the founder:** two answers before round 2, the 22 molecules, [on the same page](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#round-2-questions).
+**Waiting on the founder:** a try of the molecules, on [that page's links](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html#round-2).
 
-**Next:** the molecules' css, then the organisms.
+**Next:** round 3, the organisms.
 
 ## Status
 
@@ -31,11 +31,11 @@ This table and `_nav.js` are the only places where status is kept.
 | 08 | Tokens + Components | Done, 2 December 2026 | `design/system/`: tokens in two themes, 71 components | [Stand](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/overview.html) |
 | 09 | Design system | Done, 4 December 2026 | one pattern, the rules of use, the guide to the system | [System guide](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html) |
 | 10 | Responsive | Done, 21 December 2026 | one layout that adapts, two width points, container queries | [Responsive](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/responsive.html) |
-| 11 | Animation | In progress, step 2 of 6 | motion tokens and the atoms so far | [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
+| 11 | Animation | In progress, step 2 of 6 | motion tokens, the atoms and the molecules so far | [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
 | 12 | Rollout | Not started | the rest of the product in colour | |
 | 13 | Handoff | Not started | | |
 
-The rest of the product (all but eight sample screens and Send to Steam) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 302 records so far.
+The rest of the product (all but eight sample screens and Send to Steam) is still grey and gets its colour at stage 12. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 303 records so far.
 
 ## How the work runs
 

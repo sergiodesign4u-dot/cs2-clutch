@@ -49,7 +49,7 @@
 .outcome__card::before { content: ''; position: absolute; z-index: 2; left: 50%; top: 0; width: var(--size-tier-bar-w); height: var(--size-tier-bar); margin-left: calc(var(--size-tier-bar-w) / -2); border-radius: 0 0 var(--radius-xs) var(--radius-xs); background: var(--tier); box-shadow: 0 0 var(--blur-tier-bar) var(--size-hairline) var(--tier); }
 .outcome__card::after { content: ''; position: absolute; inset: -30%; z-index: 2; pointer-events: none; opacity: 0; transform: translateX(-60%);
   background: linear-gradient(115deg, transparent 42%, var(--bg-foil) 49%, color-mix(in srgb, var(--tier) 55%, var(--text-hi)) 51%, transparent 58%); }
-.outcome.is-on .outcome__card::after { animation: outcome-foil 1.4s ease-in-out .7s; } /* the product sets .is-on when the prize lands; outcome-foil is declared once at the end of this file */
+.outcome.is-on .outcome__card::after { --foil-pass: 1.4s; --foil-wait: .7s; animation: outcome-foil var(--foil-pass) ease-in-out var(--foil-wait); } /* the product sets .is-on when the prize lands; outcome-foil is declared once at the end of this file */
 
 /* the stage's own card, shared with the Drop card and the Recent drop card: the fill inside the ring, its tier from clear at the top left to deep at
    the foot; the ring, one hexagon stroked with its own gradient (the card's svg names it), light from the top left corner; a word for a screen reader only */

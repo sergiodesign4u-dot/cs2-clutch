@@ -42,7 +42,7 @@
 }
 .recent-drop { position: relative; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; height: 100%; padding: var(--space-4) var(--space-3) var(--space-4-25); border-radius: var(--radius-m); overflow: hidden;
   background: radial-gradient(70% 34% at 50% 100%, color-mix(in srgb, var(--tier) 18%, transparent), transparent), linear-gradient(100deg, color-mix(in srgb, var(--tier) 10%, var(--bg-card-deep)), var(--bg-card-deep) 60%);
-  box-shadow: var(--line-edge), var(--depth-card); color: var(--text-hi); font-size: var(--size-text); line-height: 1.2; text-align: center; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+  box-shadow: var(--line-edge), var(--depth-card); color: var(--text-hi); font-size: var(--size-text); line-height: 1.2; text-align: center; text-decoration: none; transition: transform var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
 .recent-drop::after { content: ''; position: absolute; left: 50%; bottom: 0; width: var(--size-tier-bar-w); height: var(--size-tier-bar); margin-left: calc(var(--size-tier-bar-w) / -2); border-radius: var(--radius-xs) var(--radius-xs) 0 0; background: var(--tier); box-shadow: 0 0 var(--blur-tier-bar) var(--size-hairline) var(--tier); }
 .recent-drop:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
 /* the value: a Figure (--title); the gap to the coin and the coin's size are the card's */
@@ -50,17 +50,17 @@
 .recent-drop__v .icon--coin { font-size: var(--size-m); }
 /* the skin: a Media slot with no plate, in its ring */
 .recent-drop__art { width: 100%; height: var(--size-card-art); margin: var(--space-2-5) 0 var(--space-2); }
-.recent-drop__art > img { position: absolute; inset: 0; z-index: 1; transform: scale(1.06); filter: var(--depth-skin-card); transition: transform .3s; }
+.recent-drop__art > img { position: absolute; inset: 0; z-index: 1; transform: scale(1.06); filter: var(--depth-skin-card); transition: transform var(--dur-slow) var(--motion-ease-pop); }
 .recent-drop__w { color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; }
 .recent-drop__s { display: block; max-width: 100%; overflow: hidden; color: var(--text-hi); font-size: var(--size-text); font-weight: 900; white-space: nowrap; text-overflow: ellipsis; }
 .recent-drop__t { margin-top: auto; white-space: nowrap; padding-top: var(--space-2); color: var(--text-body); font-size: var(--size-unit); opacity: .85; font-variant-numeric: tabular-nums; }
 /* the winner's face: over the drop, its tier's light behind it; the Avatar is the L, ringed in the tier */
 .recent-drop__who { position: absolute; inset: var(--recent-drop-who-top) 0 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); padding: 0 var(--space-2-5) var(--space-3-5); opacity: 0;
-  background: radial-gradient(60% 50% at 50% 46%, color-mix(in srgb, var(--tier) 22%, transparent), transparent 70%); transition: opacity .2s; }
+  background: radial-gradient(60% 50% at 50% 46%, color-mix(in srgb, var(--tier) 22%, transparent), transparent 70%); transition: opacity var(--dur-fast) var(--ease-standard); }
 .recent-drop__who .avatar--l { margin-bottom: var(--space-1); box-shadow: 0 0 0 var(--size-edge) var(--tier), 0 0 var(--blur-winner-ring) color-mix(in srgb, var(--tier) 45%, transparent); }
 .recent-drop__wn { display: block; max-width: 100%; overflow: hidden; color: var(--text-hi); font-size: var(--size-s); font-weight: 900; white-space: nowrap; text-overflow: ellipsis; }
 .recent-drop__who .recent-drop__t { margin: 0; padding: 0; }
-.recent-drop__art, .recent-drop__w, .recent-drop__s { transition: opacity .2s; }
+.recent-drop__art, .recent-drop__w, .recent-drop__s { transition: opacity var(--dur-fast) var(--ease-standard); }
 
 /* STATES. The card is one link. Hover and focus-visible turn the faces: the skin falls back to a faint .14, the gun and the skin's name go out, the winner
    comes in; hover also lifts the card by --size-lift and lights its edge and glow in its tier. The ring on focus is the system's. With no pointer to hover
@@ -73,4 +73,3 @@
 }
 @media (hover: none) { .recent-drop__who { position: static; opacity: 1; margin-top: auto; padding: var(--space-2) 0 0; background: none; } .recent-drop__who .avatar--l, .recent-drop__wn { display: none; } }
 @container recent-strip (width < 35.5rem) { .recent-drop { padding: var(--space-3-5) var(--space-2-5) var(--space-4); } .recent-drop__v .fig__v { font-size: var(--size-m); } .recent-drop__s { font-size: var(--size-label); } .recent-drop__art { height: var(--size-card-art-s); } }
-@media (prefers-reduced-motion: reduce) { .recent-drop, .recent-drop__art > img, .recent-drop__who, .recent-drop__art, .recent-drop__w, .recent-drop__s { transition: none; } }

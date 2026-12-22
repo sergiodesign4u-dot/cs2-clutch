@@ -85,7 +85,7 @@
 .daily__tier--guardian { --tier-hue: var(--bg-case-violet); --tier-g: var(--gradient-daily-guardian); --case-art: var(--art-daily-guardian); }
 .daily__tier--legend { --tier-hue: var(--daily-hue-legend); --tier-g: var(--gradient-daily-legend); --case-art: var(--art-daily-legend); }
 .daily__tier--elite { --tier-hue: var(--color-gold); --tier-g: var(--gradient-daily-elite); --case-art: var(--art-daily-elite); }
-.daily__tier { position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: var(--space-2); min-width: 0; height: var(--daily-card); padding: var(--space-3-5) var(--space-3-5) var(--space-4); border-radius: var(--radius-m); background: var(--bg-act-stripes), var(--tier-g); box-shadow: var(--line-lit-top); color: var(--text-on-plate); transition: translate .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s ease; }
+.daily__tier { position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: var(--space-2); min-width: 0; height: var(--daily-card); padding: var(--space-3-5) var(--space-3-5) var(--space-4); border-radius: var(--radius-m); background: var(--bg-act-stripes), var(--tier-g); box-shadow: var(--line-lit-top); color: var(--text-on-plate); transition: translate var(--dur-fast) var(--ease-enter), box-shadow var(--dur-fast) var(--ease-standard); }
 .daily__name { position: relative; font-size: var(--size-l); font-weight: 900; line-height: 1; text-transform: uppercase; text-shadow: var(--shadow-daily-name); }
 /* the card whose case opens now: higher, an edge of its own hue, its open control inside it */
 .daily__tier.is-live { translate: 0 calc(-1 * var(--space-3)); box-shadow: var(--shadow-tile-lit-live), inset 0 0 0 var(--size-edge) color-mix(in srgb, var(--tier-hue) 70%, transparent), var(--shadow-daily-lift); }
@@ -111,7 +111,7 @@
 .daily__tier--elite .daily__skin--b { left: 12%; top: 14%; width: 56%; height: 44%; rotate: 14deg; }
 .daily__tier--elite .daily__skin--c { left: 6%; top: 44%; width: 36%; height: 36%; rotate: -30deg; }
 .daily__tier--elite .daily__skin--d { left: 52%; top: 42%; width: 36%; height: 36%; rotate: 30deg; }
-.daily__tier.is-live .daily__skin { animation: daily-lift 2.6s ease-in-out infinite alternate; } /* ready: the skins lift a little and settle */
+.daily__tier.is-live .daily__skin { --daily-breath: 2.6s; animation: daily-lift var(--daily-breath) ease-in-out infinite alternate; } /* ready: the skins lift a little and settle */
 @keyframes daily-lift { to { translate: 0 -8%; } }
 .daily--acct .daily__tier.is-locked .daily__art { filter: brightness(.45) saturate(.75); } /* a case not reached is darkened, the card keeps its colour */
 @container daily (width >= 47.5625rem) and (width <= 74.9375rem) {
@@ -129,7 +129,6 @@
 .daily__say:empty { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .daily__tier { transition: none; }
   .daily__tier:hover { translate: none; }
   .daily__tier.is-live:hover { translate: 0 calc(-1 * var(--space-3)); }
   .daily__tier.is-live .daily__skin { animation: none; }

@@ -136,6 +136,10 @@
     <li><b>Hover and focus-within open the back face together</b>; a keyboard reaches it through the case and the winner's links. Reduced motion shows the opened back at once, with no wipe, and no rare drop animates.</li>
     <li><b>No disabled look.</b> A drop that cannot be linked has no tile.</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: connection, and emotion when a rare drop lands. Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The back face wipes across the tile</td><td>hover, focus inside</td><td><code>--dur-slow</code></td><td><code>--ease-standard</code></td></tr><tr><td>Its words come in, a third of <code>--dur-base</code> later</td><td>hover, focus inside</td><td><code>--dur-base</code></td><td><code>--ease-enter</code></td></tr><tr><td>The skin grows and leans</td><td>hover</td><td><code>--dur-slow</code></td><td><code>--motion-ease-pop</code>, a small bounce</td></tr><tr><td>The landing: the bump, the wave, the flash, the neighbours' shove</td><td>a rare drop, by <code>motion.js</code></td><td><code>--hit-*</code>, .5s to .8s</td><td><code>ease-out</code>, the bump with a curve of its own</td></tr><tr><td>The bars round a rare drop, a loop</td><td>a rare drop, live</td><td><code>--eq-loop-l</code>, <code>--eq-loop-r</code></td><td><code>ease-in-out</code></td></tr></tbody></table></div>
+  <p class="kt-note">The landing needs the script and plays on <a href="../index.html">Home</a>. With less motion the back is open at once and no landing plays.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ feed-tile           # re-shoot after a change to feed-tile.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ feed-tile --check   # step 9: fails if a snapshot drifted</pre>
 </section>

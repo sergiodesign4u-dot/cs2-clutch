@@ -78,7 +78,7 @@
   -webkit-mask: var(--shape-feed-ring) center / 100% 100% no-repeat; mask: var(--shape-feed-ring) center / 100% 100% no-repeat; }
 .feed-tile__hit:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: calc(-1 * var(--size-edge)); border-radius: var(--radius-s); }
 /* the skin, larger than the ring, a Media slot with no plate */
-.feed-tile__art { width: 128%; height: var(--feed-skin); margin: var(--feed-skin-above) -14% var(--feed-skin-below); border-radius: 0; filter: var(--shadow-feed-skin); transition: transform .3s var(--motion-ease-pop); }
+.feed-tile__art { width: 128%; height: var(--feed-skin); margin: var(--feed-skin-above) -14% var(--feed-skin-below); border-radius: 0; filter: var(--shadow-feed-skin); transition: transform var(--dur-slow) var(--motion-ease-pop); }
 .feed-tile__w, .feed-tile__s { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: var(--shadow-feed-text); }
 .feed-tile__w { font-size: var(--feed-name); font-weight: 700; line-height: 1; }
 .feed-tile__s { margin-top: var(--feed-sub-gap); font-size: var(--feed-sub); line-height: 1; letter-spacing: var(--tracking-feed-sub); opacity: .85; }
@@ -89,9 +89,9 @@
    in both themes (--gradient-feed-back has no light pair), so its words wear the plate inks and its ring the white one, --line-focus-on-plate. */
 .feed-tile__back { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--feed-back-gap); box-sizing: border-box; padding: var(--feed-back-pad-top) var(--feed-back-pad-side) var(--feed-back-pad-foot); border-radius: var(--radius-s);
   background: radial-gradient(70% 42% at 50% 0%, color-mix(in srgb, var(--rarity) 34%, transparent), transparent), radial-gradient(70% 42% at 50% 100%, color-mix(in srgb, var(--rarity) 30%, transparent), transparent), var(--gradient-feed-back);
-  clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%); pointer-events: none; transition: clip-path .42s cubic-bezier(.65, 0, .35, 1); }
+  clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%); pointer-events: none; transition: clip-path var(--dur-slow) var(--ease-standard); }
 .feed-tile__back::before { content: ''; position: absolute; top: 0; left: 50%; width: var(--feed-bar-back); height: var(--feed-bar-h); margin-left: calc(var(--feed-bar-back) / -2); border-radius: 0 0 var(--radius-xs) var(--radius-xs); background: var(--rarity); box-shadow: 0 0 var(--blur-tier-bar) var(--size-hairline) var(--rarity); pointer-events: none; }
-.feed-tile__back > * { opacity: 0; translate: calc(-1 * var(--feed-back-shift)) 0; transition: opacity .25s ease-out .12s, translate .35s var(--motion-ease-pop) .12s; }
+.feed-tile__back > * { opacity: 0; translate: calc(-1 * var(--feed-back-shift)) 0; transition: opacity var(--dur-base) var(--ease-enter) calc(var(--dur-base) / 3), translate var(--dur-base) var(--ease-enter) calc(var(--dur-base) / 3); }
 .feed-tile__case { flex: none; display: flex; flex-direction: column; align-items: center; gap: var(--space-1-5); color: var(--text-on-plate); font-size: var(--size-chip); line-height: 1.2; text-decoration: none; text-transform: uppercase; }
 .feed-tile__case-art { flex: none; align-self: center; width: var(--feed-case-w); height: var(--feed-case-h); background: var(--case-art) center / contain no-repeat; } /* the case's cover, --case-art as .media--case names it */
 .feed-tile__case-n { font-size: var(--size-xs); font-weight: 700; letter-spacing: var(--tracking-caps); line-height: 1.2; }
@@ -111,7 +111,6 @@ a.feed-tile__who .feed-tile__whon { text-decoration: underline; text-underline-o
   .feed-tile:hover .feed-tile__back > * { opacity: 1; translate: 0 0; }
   .feed-tile:hover .feed-tile__art { transform: scale(1.08) rotate(-3deg); }
 }
-@media (prefers-reduced-motion: reduce) { .feed-tile__art, .feed-tile__back, .feed-tile__back > * { transition: none; } }
 
 /* RARE MARKS ON A DROP, D-235, the tile's own side: a drop whose chance in its case is 5 % or less carries mark A, 2.5 % or less B, 1 % or less C, the
    rarest that applies (the chance is the tile's data-chance, a sample, D-124; motion.js lays the mark on). The moving layers are the Rare mark atom
@@ -130,7 +129,7 @@ a.feed-tile__who .feed-tile__whon { text-decoration: underline; text-underline-o
 @container ticker (width < 37.5rem) { .feed-tile { --mark-ring-top: 5px; --mark-ring-w: 60px; --mark-ring-h: 52px; --mark-bolt-out: 6px; } }
 /* the tile lends its ground to a layer under it, for C's flame and for a rare drop's lit edge */
 .feed-tile:is(.is-mark-c, .feed-tile--rare) { isolation: isolate; background: none; }
-.feed-tile:is(.is-mark-c, .feed-tile--rare)::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(70% 42% at 50% 100%, color-mix(in srgb, var(--rarity) 38%, transparent), transparent), var(--bg-feed-plate); pointer-events: none; transition: box-shadow .4s; }
+.feed-tile:is(.is-mark-c, .feed-tile--rare)::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(70% 42% at 50% 100%, color-mix(in srgb, var(--rarity) 38%, transparent), transparent), var(--bg-feed-plate); pointer-events: none; transition: box-shadow var(--dur-slow) var(--ease-standard); }
 .feed-tile.is-mark-c { z-index: 31; } /* over the sticky header, z-index 30, while the page is at its top */
 .is-scrolled .feed-tile.is-mark-c { z-index: auto; }
 
@@ -165,13 +164,13 @@ a.feed-tile__who .feed-tile__whon { text-decoration: underline; text-underline-o
 /* plasma's frame, an equalizer: two bars of light climbing its sides out of step */
 @property --feed-eq-l { syntax: '<percentage>'; inherits: false; initial-value: 40%; }
 @property --feed-eq-r { syntax: '<percentage>'; inherits: false; initial-value: 40%; }
-.feed-tile__eq { position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: var(--feed-eq-edge); pointer-events: none; opacity: 0; transition: opacity .4s;
+.feed-tile__eq { position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: var(--feed-eq-edge); pointer-events: none; opacity: 0; transition: opacity var(--dur-slow) var(--ease-standard);
   background:
     linear-gradient(to top, color-mix(in srgb, var(--rarity) 55%, var(--bg-mark-on-plate)) 0%, var(--rarity) calc(var(--feed-eq-l) * .45), transparent var(--feed-eq-l)) left / 50% 100% no-repeat,
     linear-gradient(to top, color-mix(in srgb, var(--rarity) 55%, var(--bg-mark-on-plate)) 0%, var(--rarity) calc(var(--feed-eq-r) * .45), transparent var(--feed-eq-r)) right / 50% 100% no-repeat,
     color-mix(in srgb, var(--rarity) 22%, transparent);
   -webkit-mask: linear-gradient(var(--bg-mark-on-plate) 0 0) content-box, linear-gradient(var(--bg-mark-on-plate) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--bg-mark-on-plate) 0 0) content-box exclude, linear-gradient(var(--bg-mark-on-plate) 0 0);
-  animation: feed-eq-l 1.7s ease-in-out infinite, feed-eq-r 1.3s ease-in-out infinite; }
+  --eq-loop-l: 1.7s; --eq-loop-r: 1.3s; /* two lengths that do not meet, so the bars never repeat; the emotion job (D-303) */ animation: feed-eq-l var(--eq-loop-l) ease-in-out infinite, feed-eq-r var(--eq-loop-r) ease-in-out infinite; }
 .feed-tile.is-live .feed-tile__eq { opacity: 1; }
 @keyframes feed-eq-l { 0%, 100% { --feed-eq-l: 30%; } 14% { --feed-eq-l: 72%; } 26% { --feed-eq-l: 45%; } 41% { --feed-eq-l: 88%; } 55% { --feed-eq-l: 36%; } 70% { --feed-eq-l: 64%; } 84% { --feed-eq-l: 92%; } }
 @keyframes feed-eq-r { 0%, 100% { --feed-eq-r: 55%; } 18% { --feed-eq-r: 28%; } 33% { --feed-eq-r: 80%; } 47% { --feed-eq-r: 50%; } 62% { --feed-eq-r: 94%; } 78% { --feed-eq-r: 34%; } 90% { --feed-eq-r: 70%; } }
@@ -179,14 +178,15 @@ a.feed-tile__who .feed-tile__whon { text-decoration: underline; text-underline-o
 .feed-tile__wave { position: absolute; z-index: 6; top: 50%; left: 50%; width: var(--rare-wave); height: var(--rare-wave); margin: calc(var(--rare-wave) / -2) 0 0 calc(var(--rare-wave) / -2); border-radius: 50%; pointer-events: none; opacity: 0;
   border: var(--size-edge) solid var(--rare-mid); box-shadow: 0 0 var(--feed-wave-glow) var(--rare-mid), inset 0 0 var(--feed-wave-glow) var(--rare-deep); }
 .feed-tile__flash { position: absolute; inset: 0; z-index: 5; border-radius: inherit; pointer-events: none; opacity: 0; mix-blend-mode: screen; background: radial-gradient(circle at 50% 45%, var(--rare-light), transparent 72%); }
-.feed-tile.is-hit { animation: feed-rare-bump .5s cubic-bezier(.2, .9, .3, 1.3); }
-.feed-tile.is-hit .feed-tile__wave { animation: feed-rare-wave .8s ease-out both; }
-.feed-tile.is-hit .feed-tile__flash { animation: feed-rare-flash .7s ease-out both; }
-.feed-tile.is-shoved { animation: feed-rare-shove .6s ease-out; }
+.feed-tile:is(.is-hit, .is-shoved) { --hit-bump: .5s; --hit-wave: .8s; --hit-flash: .7s; --hit-shove: .6s; } /* a rare drop landing: the bump, its wave and flash, the neighbours' shove; one event, the emotion job (D-303) */
+.feed-tile.is-hit { animation: feed-rare-bump var(--hit-bump) cubic-bezier(.2, .9, .3, 1.3); }
+.feed-tile.is-hit .feed-tile__wave { animation: feed-rare-wave var(--hit-wave) ease-out both; }
+.feed-tile.is-hit .feed-tile__flash { animation: feed-rare-flash var(--hit-flash) ease-out both; }
+.feed-tile.is-shoved { animation: feed-rare-shove var(--hit-shove) ease-out; }
 @keyframes feed-rare-bump { 0% { transform: scale(1); } 30% { transform: scale(1.12); } 100% { transform: none; } }
 @keyframes feed-rare-wave { 0% { transform: scale(.3); opacity: 1; } 100% { transform: scale(2.1); opacity: 0; } }
 @keyframes feed-rare-flash { 0% { opacity: .75; } 100% { opacity: 0; } }
 @keyframes feed-rare-shove { 0% { transform: none; } 30% { transform: translateX(var(--space-1-75)) rotate(1.2deg); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .feed-tile--rare, .feed-tile--rare *, .feed-tile--rare::before, .feed-tile.is-shoved { animation: none !important; transition: none !important; }
+  .feed-tile--rare, .feed-tile--rare *, .feed-tile--rare::before, .feed-tile.is-shoved { animation: none !important; }
 }

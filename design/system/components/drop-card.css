@@ -48,7 +48,7 @@
 .drop-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto auto; grid-template-areas: 'v' 'art' 'name' 'ch' 't'; align-items: start; gap: 0;
   padding: var(--space-4) var(--space-3-5) var(--space-4-25); border-radius: var(--radius-m); overflow: hidden; container: drop-card / inline-size;
   background: radial-gradient(70% 34% at 50% 100%, color-mix(in srgb, var(--tier) 16%, transparent), transparent), linear-gradient(100deg, color-mix(in srgb, var(--tier) 10%, var(--bg-card-deep)), var(--bg-card-deep) 60%);
-  box-shadow: var(--line-edge), var(--depth-card); color: var(--text-base); font-size: var(--size-text); line-height: 1.2; text-align: center; transition: transform .2s, box-shadow .2s; }
+  box-shadow: var(--line-edge), var(--depth-card); color: var(--text-base); font-size: var(--size-text); line-height: 1.2; text-align: center; transition: transform var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
 .drop-card::after { content: ''; position: absolute; left: 50%; bottom: 0; width: var(--size-tier-bar-w); height: var(--size-tier-bar); margin-left: calc(var(--size-tier-bar-w) / -2); border-radius: var(--radius-xs) var(--radius-xs) 0 0; background: var(--tier); box-shadow: 0 0 var(--blur-tier-bar) var(--size-hairline) var(--tier); }
 .drop-card::before { content: ''; position: absolute; grid-area: ch; top: 0; left: 0; right: 0; height: var(--size-tier-bar); border-radius: var(--radius-xs);
   background: linear-gradient(90deg, transparent calc(var(--a, 0) * 1%), var(--tier) calc(var(--a, 0) * 1%), var(--tier) max(calc(var(--b, 0) * 1%), calc(var(--a, 0) * 1% + var(--space-1))), transparent 0), var(--bg-track); }
@@ -58,7 +58,7 @@
 .drop-card__v .icon--coin { font-size: var(--size-m); }
 /* the skin: a Media slot with no plate, in its ring; it grows and turns under the pointer */
 .drop-card__art { grid-area: art; width: 100%; height: var(--size-card-art); margin: var(--space-2-5) 0 var(--space-2); }
-.drop-card__art > img { position: absolute; inset: 0; z-index: 1; transform: scale(1.06); filter: var(--depth-skin-card); transition: transform .3s; }
+.drop-card__art > img { position: absolute; inset: 0; z-index: 1; transform: scale(1.06); filter: var(--depth-skin-card); transition: transform var(--dur-slow) var(--motion-ease-pop); }
 .drop-card__name { grid-area: name; display: flex; font-size: inherit; font-weight: 400; flex-direction: column; align-items: center; gap: var(--size-hairline); min-width: 0; margin: 0 0 var(--space-3-5); }
 .drop-card__w { color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; }
 .drop-card__s { max-width: 100%; overflow: hidden; color: var(--text-hi); font-size: var(--size-text); font-weight: 900; white-space: nowrap; text-overflow: ellipsis; }
@@ -81,7 +81,6 @@
 }
 /* as a row (the value over the skin on the left, the name, the chance and the tickets on the right) the card is drawn by its container's form, --fit
    below; the explicit .drop-card--row, which no page or script set, was deleted at stage 08 step 6 (D-269, Q4) */
-@media (prefers-reduced-motion: reduce) { .drop-card, .drop-card__art > img { transition: none; } }
 /* RARE MARKS ON THE CASE'S CARDS, D-236, the card's side: D-214's marks (the Rare mark atom, laid on by motion.js by the card's data-chance) on an
    item of What is in this case only while it is hovered or holds focus, founder of 10 Nov 2026: "давай тут при ховере показивать анимации редких
    скинов"; A's ring where the card draws its ring, B's lightning past the card's edge, C, the rarest, burning outside the card, "по самому редкому

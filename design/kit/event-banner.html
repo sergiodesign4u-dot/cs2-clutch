@@ -116,6 +116,10 @@
     <li><b>Reduced motion:</b> every layer stands still, the story is not shown, the act's light does not cross, and the flare is a step, not a pulse (<code>--filter-banner-flare-still</code>).</li>
     <li>The banner is a dark scene in both themes. The light snapshot shows the scene unchanged, the countdown cells and the ink on the scene on-plate roles, and the ghost act as the Button draws it in the light theme.</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: emotion, "keeps the platform alive". Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The layers lean apart</td><td>hover</td><td><code>--motion-banner-lean</code>, .9s</td><td><code>--motion-ease-settle</code></td></tr><tr><td>The flare, and the story fading in</td><td>hover, the story</td><td><code>--motion-banner-fade</code>, .6s</td><td><code>--motion-ease-settle</code>, <code>ease</code></td></tr><tr><td>The act's light at once</td><td>hover and focus on the act</td><td><code>--motion-banner-sweep-fast</code></td><td><code>ease-out</code></td></tr><tr><td>The drift, the snow, the pulse, loops</td><td>always</td><td>the <code>--motion-banner-*</code> tokens</td><td>each its own</td></tr></tbody></table></div>
+  <p class="kt-note">Slower than the three durations on purpose: the founder kept it as a named exception, a living scene and not an answer to a press (D-303).</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ event-banner           # re-shoot after a change to event-banner.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ event-banner --check   # step 9: fails if a snapshot drifted</pre>
 </section>

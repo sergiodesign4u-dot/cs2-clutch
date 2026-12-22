@@ -89,10 +89,11 @@
 
 <section class="kt-sec" id="states">
   <h2>States</h2>
-  <p>No states: it is not interactive. The pill has no hover, press or focus of its own; the cross is a Button and keeps the Button's focus-visible ring and press (<a href="button.html">the Button's page</a>), so no snapshot is repeated here.</p>
+  <p>No states: it is not interactive. The pill has no hover, press or focus of its own; the cross is a Button and keeps the Button's focus-visible ring and press (<a href="button.html">the Button's page</a>), so only the press is shot here, since the chip keeps the cross's ground clear until then (D-303).</p>
   <div class="kt-scene"><div class="cp-stage">
-    <span class="chip"><span class="chip__t">Under 10 coins</span><button class="button button--close chip__x" type="button" aria-label="Remove filter: Under 10 coins"></button></span>
+    <span class="chip" id="s-chip"><span class="chip__t">Under 10 coins</span><button class="button button--close chip__x" id="s-x" type="button" aria-label="Remove filter: Under 10 coins"></button></span>
   </div></div>
+  <div class="kt-pair"><div><img src="screens/states/filter-chip-x-active-dark.png" alt="The cross pressed, dark theme" loading="lazy"></div><div><img src="screens/states/filter-chip-x-active-light.png" alt="The cross pressed, light theme" loading="lazy"></div></div>
   <ul class="kt-list">
     <li><b>One difference to know.</b> The chip paints its cross in the body ink after the Button's own hover colour, so under the pointer the cross keeps its quiet ink and only its quarter turn shows. This is what <code>kit.css</code> draws today and the parity test carries it unchanged.</li>
   </ul>
@@ -109,6 +110,9 @@
 &lt;/span&gt;</pre>
   <p>Stands on: <a href="../catalogue-filtered.html">the catalogue with filters in force</a>, <a href="../catalogue-empty.html">the empty answer</a>; the chips are drawn by <code>catalogue.js</code> from the drawer's choices. Since step 8 (<code>D-274</code>) those screens read this file through <code>design/system/index.css</code>; <code>kit.css</code> is frozen at <code>design/v4/</code>.</p>
 </section>
+<script>
+window.KIT_SHOTS = [{ id: 'x', sel: '#s-x', box: '#s-chip', pad: 12, states: ['active'] }];
+</script>
 <script>
 document.querySelectorAll('[data-dim]').forEach(function (b) { var r = b.getBoundingClientRect(); var d = b.closest('.cell').querySelector('.cp-dim'); d.textContent = Math.round(r.width) + ' x ' + Math.round(r.height); });
 </script>

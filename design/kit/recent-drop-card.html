@@ -119,8 +119,11 @@
   <ul class="kt-list">
     <li><b>The same answer, said once:</b> the tier colours it in every tier; only the tier 2 card is shot. With no pointer (<code>hover: none</code>) the winner's face is not drawn and the moment stays at the foot; that is a media feature, not a state to shoot here.</li>
     <li><b>No press look, no disabled look.</b> kit.css draws no press; a card that links to a round has nothing to refuse (D-58).</li>
-    <li><b>Reduced motion</b> turns the lift and the fades off.</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response. Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The card lifts, its edge and glow light</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The winner's face replaces the skin and the words</td><td>hover, focus</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The skin grows and leans under it</td><td>hover</td><td><code>--dur-slow</code></td><td><code>--motion-ease-pop</code>, a small bounce</td></tr></tbody></table></div>
+  <p class="kt-note">With less motion the lift and the face are there at once.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ recent-drop-card           # re-shoot after a change to recent-drop-card.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ recent-drop-card --check   # step 9: fails if a snapshot drifted</pre>
 </section>

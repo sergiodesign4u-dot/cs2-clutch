@@ -125,8 +125,11 @@
   <ul class="kt-list">
     <li><b>The same answer, said once:</b> the row and the fit form lift and light as the card does, since the hover is the card's; the market line inside takes the Text link's hover (white), shot on its own page.</li>
     <li><b>No press, no focus, no disabled look.</b> The card is not a control: kit.css draws no press, and a card that cannot be acted on has nothing to refuse (D-58).</li>
-    <li><b>Reduced motion</b> turns the lift and the skin's turn off (the card keeps the lit edge).</li>
   </ul>
+  <h3>Motion</h3>
+  <p>The job: response. Try it on the live instances above.</p>
+  <div class="kt-tbl"><table style="min-width:560px"><thead><tr><th>What moves</th><th>When</th><th>Duration</th><th>Curve</th></tr></thead><tbody><tr><td>The card lifts, its edge and glow light</td><td>hover</td><td><code>--dur-fast</code></td><td><code>--ease-standard</code></td></tr><tr><td>The skin grows and leans</td><td>hover</td><td><code>--dur-slow</code></td><td><code>--motion-ease-pop</code>, a small bounce</td></tr></tbody></table></div>
+  <p class="kt-note">With less motion the lift and the turn are there at once.</p>
   <pre>node design/kit/tools/shoot-states.js http://localhost:8765/ drop-card           # re-shoot after a change to drop-card.css or its tokens
 node design/kit/tools/shoot-states.js http://localhost:8765/ drop-card --check   # step 9: fails if a snapshot drifted</pre>
 </section>
