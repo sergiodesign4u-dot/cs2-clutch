@@ -104,7 +104,7 @@ Folder convention per stage: `docs/` for markdown sources of truth, the html pag
 
 **Markdown stays alive, html does not freeze.** Changing a markdown file that already has a deployed page means rebuilding the affected section of that page in the same step. If the page structure cannot hold the new material, put a visible "Updated after publication" block on it and say so out loud. **A record file, `docs/decisions.md`, `DESIGN-artifacts.md`, a critique log or `microcopy.md`, is edited in place or appended, never written whole:** a whole-file write cut `DESIGN-artifacts.md` from 33 458 bytes to 270 under `D-205` and nobody saw it for eleven days.
 
-**`wireframes/` is grey and never recoloured**: structure, states and copy live there, colour goes onto copies in `design/`. The etalon and the first flow are at the top of `wireframes/docs/screens.md`; the rest is in `wireframes/CLAUDE.md`.
+**`wireframes/` is grey, never recoloured and takes no new page** (`D-330`): a new feature is its node in `ia/`, then its page in `design/`. The etalon and the first flow are at the top of `wireframes/docs/screens.md`; the rest is in `wireframes/CLAUDE.md`.
 
 `research/docs/personas.md` is read only: a contradiction comes back as a finding, and reopening it is a decision with its new writer named in `docs/decisions.md`.
 

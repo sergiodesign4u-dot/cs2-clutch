@@ -62,6 +62,8 @@ Moments the census named and stage 11 did not draw: the state does not exist, an
 | 38 | **The tables of the daily cases** | Home, Catalogue | ten tiers have no contents, no chances and no view of what was won; the paid cases have all three | high | the last audit, question 4, `D-329`; for the handoff |
 | 39 | **The RTP test has no name and no date** | every page that says "tested RTP" | no release until an outside tester and a date stand beside the figure, or the word goes | high | the last audit, question 5, `D-329`; for the handoff |
 | 40 | **The canonical address of every page** | the build | it needs the real domain | medium | the last audit, `D-329`; for the handoff |
+| 41 | **The picture of a shared result** | Public result, 7.1 | title, description and type are in the head, the picture is not: a link shared in a chat shows words alone. The build makes it from the item's own art | medium | question 21 of the builders; `D-330`; for the handoff |
+| 42 | **The head comment of `tokens.css`** | `design/system/tokens.css` | it says nothing is linked to the file yet and names `design/kit/kit.css`; every screen reads it since `D-274`, and that file stands in `design/v4/` | low | the reader of stage 13, N20 and N21, `D-330` |
 
 ## Stage 12 step 1: what becomes of each row
 

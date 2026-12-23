@@ -9267,3 +9267,20 @@ The atoms keep their places for their own reason: a component measures its neare
 **Lesson.** Seven corrections of `D-327` had been marked done by the edit and were not true on the page. A row is done when it is measured there; the measurements stand beside the rows.
 
 **Rejected.** Hiding the empty bar of the catalogue altogether: Search and Filters are how a person leaves the empty state, so they take its whole width.
+
+## D-330. Stage 13 begun: a stranger's reading, and four answers
+
+23 December 2026. **The founder: "everything as you recommend" (translated)** to the four questions of step 1.
+
+**Given.** A reader with a clean context went through the repository: 28 things not understood, 57 conclusions, 6 of them not as meant. With the 28 questions of the stage 12 builders they are the order for the stage: `handoff/docs/onboarding-gaps.md`, shown on `handoff/handoff.html`.
+
+**The four answers.**
+
+1. **A new feature needs no grey page.** Its node in `ia/`, then the page in colour. `wireframes/` stays the history of stages 04 and 05. `D-329` had already drawn three pages so, and no rule said it.
+2. **After the handoff the founder decides, and says when to push.** The way to reach them is an issue in the GitHub repository, so no address is published.
+3. **The picture of a shared result** is made by the build from the item's own art: `design/kit/docs/backlog.md`, row 41.
+4. **"This document has changed N times" is left out** and struck from node 0.9: the version history stands right below.
+
+**Found with it.** The head of `design/system/tokens.css` still says nothing is linked to it and names a file that moved. The product's code is closed to this stage, so it is row 42 of the backlog.
+
+**Rejected.** Keeping the grey first for every feature: the grey carries no colour, width or motion, and the system now does.

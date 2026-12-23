@@ -1,0 +1,100 @@
+# Onboarding gaps
+
+Stage 13, step 1, 23 December 2026. What a person who was in no session could not find in this repository, or read wrongly. This is the order for the whole stage, not a report: every row names the step that closes it, and "Closed by" is filled as the steps go. Nothing was corrected before the founder answered; the four answers are `D-330`.
+
+Its visible place is `handoff/handoff.html`, which reads this file.
+
+## How it was taken
+
+- **Two readers.** The builders of stage 12 left 28 questions while they built the screens (`design/kit/docs/rollout.md`, "Questions of the builders"). A new reader with a clean context then read the whole repository as a developer who starts tomorrow.
+- **What the reader was denied, by path:** every critique log and its page, `tokens-audit.md`, `census.md`, `rollout.md`, `pixel-proof.html`, the memory of the sessions, the stage packs, and the diffs in git.
+- **How the denial was checked.** Against the record of the reader's own commands, not against its word: no forbidden file was opened. A size count and two searches ran over the folders that hold them; they printed file sizes and file names, no contents.
+- **What the reader did not do:** look at a screen. Its account of behaviour comes from the code and the text of the pages.
+- **The result:** 28 things not understood, 57 conclusions. All 85 were read again in the files.
+
+## Not understood
+
+Verdicts: **absent**, no file answers; **open**, the repository says itself that nobody has decided; **out of date**, two files disagree and one is old; **on purpose, unwritten**, a choice was made and never written as a rule; **withdrawn**, the answer stands in a file this reader was denied.
+
+| # | Question | Where the reader looked | Verdict | Closed at step | Closed by |
+|---|---|---|---|---|---|
+| N1 | What stack will this be built on, and who gives the engineer the task? | README, AGENTS, CLAUDE, architecture, backlog | absent | 5, "What this package is"; the owner is question 2 | |
+| N2 | What is the API: methods, fields, error codes? | samples.js, pay.js, sitemap, numbers | absent, and rightly: there is no server. The 16 entities of `ia/docs/sitemap.md` are the nearest thing | 5, "What this package is" | |
+| N3 | Is a new feature drawn in grey first? | wireframes/CLAUDE, conventions, design/_nav.js, architecture | on purpose, unwritten: `D-329` drew three pages in colour with no grey page, and no rule says so | question 1, then `CLAUDE.md` | `CLAUDE.md`, "Files and structure"; `D-330` |
+| N4 | How is the rail or the footer changed on every page at once? The markup stands in each page: the rail in 4 forms, the footer in 6 | deposit.html, history-empty.html, kit.js, decisions | absent: the generator the records name is not in the repository | 7, `one-shot.md` | |
+| N5 | What does a row of `tokens-audit.md` look like? | CLAUDE, architecture | withdrawn: the file shows it | none | the file itself |
+| N6 | What are the builders' questions the handoff starts from? | README | withdrawn: the next table | none | this file |
+| N7 | What happens to money and items when a restriction is upheld? | README, backlog 36, withdrawal node | open: the founder and a lawyer | 2, "Not decided" | |
+| N8 | Who tests the RTP, and when? | README, backlog 39 | open: the founder | 2, "Not decided" | |
+| N9 | The live source of the footer's figures, the domain, the social addresses | README, backlog 35, 37, 40 | open: the founder | 2, "Not decided" | |
+| N10 | What is inside the daily cases? | backlog 38 | open: the founder | 2, "Not decided" | |
+| N11 | What does the event banner show when the event has ended? | backlog 33 | open: the founder | 2, "Not decided" | |
+| N12 | One trade offer for a basket, or one for each item? Does one item with no copy hold the rest? | withdrawal node, 9b | open: the founder; one way is drawn | 2, "Not decided" | |
+| N13 | The real time limit of each step of a withdrawal; what p90 measures and over what window | withdrawal node, 9b | open: the founder, with data | 2, "Not decided" | |
+| N14 | Which countries are open? | CLAUDE, withdrawal node, 9b | open: a lawyer | 2, "Not decided" | |
+| N15 | Is a person told outside the site that a withdrawal is running late? | withdrawal node, 9b | open: the founder | 2, "Not decided" | |
+| N16 | Which version of Playwright do the tools need? | README, design/kit/tools | absent: no `package.json`, and the tools fall back to a folder of the author's machine | 6, the clean clone | |
+| N17 | Who is the founder, and how are they reached? | README, AGENTS, CLAUDE | absent | question 2, then 5 | |
+| N18 | Does the order of `motion.js` and `pay.js` matter? 27 pages load one first, 91 the other | the pages, the heads of the scripts | absent. Read in the source: neither calls the other, both need `kit.js` before them | 7, `one-shot.md` | |
+| N19 | README says stage 13 has not begun, `_nav.js` says it has | README, _nav.js | out of date for an hour: the flag was set as the reader started | 1 | README, "Where we are", this step |
+| N20 | The head of `tokens.css` says it is linked to nothing yet | tokens.css, index.css | out of date: every screen reads it since `D-274` | the product's code is closed to this stage: a row in `backlog.md` | backlog 42 |
+| N21 | The same head names `design/kit/kit.css`, which now stands in `design/v4/` | tokens.css, CLAUDE | out of date | with N20 | backlog 42 |
+| N22 | 515 primitives and 132 roles in `architecture.md`, 532 and 139 in the file | architecture, tokens.css | out of date: a count of 2 December that reads as today's | 3, beside the map's own count | |
+| N23 | "Eleven scripts" in `architecture.md`, 16 in the folder | architecture, design/system/js | out of date | 3 | |
+| N24 | `architecture.md` says Send to Steam has no file of its own; `index.css` loads `screens/withdraw.css` | architecture, index.css | out of date | 3 | |
+| N25 | The File picker is level 1 in one table of the inventory and level 2 in two others | inventory | out of date: level 2 since `D-319` | 3 | |
+| N26 | Backlog 32 names four things that travel between pages; the code also keeps what was paid and the number of the round | backlog, kit.js, stage.js | out of date | 2 | |
+| N27 | The grey conventions call the country block a dead end; the page has three ways out | conventions, flows, gate-blocked.html | out of date: three ways out since `D-326`; the grey folder is frozen, so the new text says it | 2 | |
+| N28 | README: "nothing to install"; five lines below, the tools need node and Playwright | README | out of date: true of the product, not of the tools | 5 | |
+
+## Understood
+
+Fifty-one of the 57 conclusions are what was meant. Six are not, or not wholly, and they cost more than what was not understood: a developer would act on them without asking.
+
+| # | What the reader would do tomorrow | What was meant | Verdict | Closed at step | Closed by |
+|---|---|---|---|---|---|
+| U42 | Promise an answer to an appeal within 72 hours, as a rule of the product | 72 hours is a sample (`D-124`); the real deadline is not set. The screens print it as a fact, and only the nodes say it is a sample | **wrong** | 2: every sample figure on a screen is named as one | |
+| U23 | Search `microcopy.md` for the newest row of a string | Take the column "Now", and "String" where Now says "kept"; a later section replaces an earlier row. That rule stands in one closed log, `rollout.md` | right by a guess | 7, `one-shot.md` | |
+| U13 | Describe the node, build the missing components, then the page; ask whether a grey page comes first, 60 % sure | the question is open | not sure | question 1 | `CLAUDE.md`; `D-330` |
+| U17 | Add a page `<name>-<state>.html` and its entry in `states` | Also its strings in `microcopy.md`, its line in `less-motion.js` if it moves in a way of its own, and the copies if it is Home or the case screen. The steps are spread over several files and none names all | not the whole list | 7, `one-shot.md`, "The file and its registration" | |
+| U56 | Push one finished batch, but only when asked, 90 % sure | Right, and no file says who may push | right by a guess | question 2, then 5 | |
+| U57 | Ask whether stage 13 has begun | It has | caused by N19 | 1 | README, this step |
+
+### The fifty-one that hold
+
+| # | Subject | What the reader concluded |
+|---|---|---|
+| U1, U2 | The start | README, then CLAUDE, the rules of the system, `architecture.md`, the registry, one screen; the product opens at `/design/index.html`, the root is the roadmap |
+| U3, U4 | Two themes | the product is dark only; the light one tests the roles on the stand, and every new role still gets both values |
+| U5, U6 | Two copies of a screen | change `design/`, never `wireframes/`; Home and the case screen carry their cookie and gate copies with them |
+| U7, U8 | Component or pattern | a look of its own is a component; a placing of ready components on three grey screens is a pattern; a component is five things at once |
+| U9 to U11 | One value in `tokens.css` | it moves the whole product; the chain is read before the change; a width point is also a number in every `@media` |
+| U12, U14 to U16, U18 to U21 | A new screen | a parent first, the shell from the nearest screen, no style and no motion on the page, a state drawn in its component, one filled act in view, a way out of every state |
+| U22, U24 | The words | written by `voice.md`, kept in `microcopy.md`, carried into the page by hand: a change in that file alone changes no screen |
+| U25 to U32 | The edge of the package | real: tokens, css, markup, states, refusals, the recipe of a round. A sample: every figure. Absent: API, base, sign in, payment, Steam, router. The addresses of the product are in `seo.md` |
+| U33 to U41 | Behaviour | empty, error, waiting, paid and limited, each with its page; a missing figure is never a zero; a refusing button stays live; a limit never closes Send to Steam |
+| U43 to U48 | Behaviour | the country is asked at Sign in and an unknown one is not launched; the round is fixed before the press; one press sells; a withdrawal is a purchase and is priced again when it is sent again |
+| U49, U50 | Who decides | stop and ask the founder; a small conflict goes to The Opener, then to the principles in order |
+| U51 to U55 | Nothing broken | `samples-check.js` and `registry-walk.js` run by the reader with no errors: 90 tiles, 13 cases, 252 rounds, 19 screens, 135 of 135 records; then the eyes at six widths |
+
+## The builders' questions, stage 12
+
+The same 28 rows, sorted by what is still owed. The questions in full: `design/kit/docs/rollout.md`.
+
+| Rows | What is still owed | Closed at step | Closed by |
+|---|---|---|---|
+| B2, B8, B9, B10, B12, B18, B20, B23, B28 | Nothing. Answered in the system, on the page or in the backlog; B18, the line over a withdrawal that was never sent, was still marked open and was corrected by `D-327` | none | `R1` (d); `account-head.html`; `D-232`; `D-325`; `D-324`; `D-327`; backlog 32; `layout.css`; `base.css` |
+| B17, B19, B22, B25, B26 | Behaviour answered in the log alone: coins in Cash out, a proof out of reach for a minute, the end of planned work, an appeal without an account, "Your tickets" for an account only | 2 | |
+| B3, B5 | What a screen is made of: a page that is not indexed has no SEO block; which rung is which rarity | 3 | |
+| B1, B4, B6, B7, B11, B13, B14, B15, B16, B27 | How a screen is built, known to the builders' contract alone: what wins when a sample and the grey differ, which address keeps a person signed in, the anchors, the hidden H1, a ghost act on an empty state | 7, `one-shot.md` | |
+| B21 | A shared result has no picture, and no row in the backlog | question 3 | backlog 41 |
+| B24 | Node 0.9 asks for "This document has changed N times"; no page and no string has it | question 4 | struck from node 0.9, `D-330` |
+
+## Questions to the founder
+
+| # | Question | Recommended | Answer |
+|---|---|---|---|
+| 1 | Does a new feature need a grey page first? | No. Its node in `ia/`, then the page in colour. The grey folder stays the history of stages 04 and 05 | as recommended |
+| 2 | Who decides after the handoff, who may push, and how is that person reached? | The founder decides and says when to push; the contact is an issue in the GitHub repository, so no address is published | as recommended |
+| 3 | A picture for a shared result | A row in the backlog: the build makes it from the item's own art | as recommended |
+| 4 | "This document has changed N times" | Leave it out and strike the line from the node: the version history stands right below | as recommended |

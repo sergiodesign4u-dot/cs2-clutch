@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS2 Clutch - Handoff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,900&display=swap">
+<link rel="stylesheet" href="../design/system/index.css">
+<link rel="stylesheet" href="../_nav.css">
+<link rel="stylesheet" href="../design/kit/_page.css">
+<style>
+  @media (width >= 56.25rem) { .kt-main { margin-left: var(--nav-w); } }
+  .md table { min-width: 860px; }
+  .md td:first-child { white-space: nowrap; }
+  .md p, .md li { max-width: 80ch; }
+  .md .kt-tbl { margin-top: 16px; }
+  .md h3 { margin: 40px 0 0; }
+</style>
+</head>
+<body class="kt">
+<aside id="sidebar"></aside>
+<!-- Stage 13. Step 1 gave it the gaps; step 5 puts the route, the behaviour, the map and the accessibility above them. Every section below is read
+     from docs/onboarding-gaps.md at load, so the page and the file cannot part. -->
+<main class="kt-main"><div class="kt-wrap">
+<header class="kt-head">
+  <span class="kt-eyebrow">Stage 13 &middot; step 1, a stranger's reading</span>
+  <h1>Handoff</h1>
+  <p class="kt-lead">A reader with a clean context went through the repository as a developer who starts tomorrow. 28 things it did not understand, 57 it concluded, 6 of those not as meant. This list is the order for the stage: the last column fills as the steps go.</p>
+</header>
+<section class="kt-sec" id="questions"><h2>Questions to the founder</h2><div class="md" data-h="Questions to the founder"></div></section>
+<section class="kt-sec" id="understood"><h2>Understood</h2><div class="md" data-h="Understood"></div></section>
+<section class="kt-sec" id="gaps"><h2>Not understood</h2><div class="md" data-h="Not understood"></div></section>
+<section class="kt-sec" id="builders"><h2>The builders' questions, stage 12</h2><div class="md" data-h="The builders' questions, stage 12"></div></section>
+<section class="kt-sec" id="how"><h2>How it was taken</h2><div class="md" data-h="How it was taken"></div></section>
+</div></main>
+<script>
+(function () {
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function inline(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+  function cells(l) { return l.trim().replace(/^\||\|$/g, '').split('|').map(function (c) { return inline(c.trim()); }); }
+  function render(md) {
+    var out = '', L = md.split('\n'), i = 0;
+    while (i < L.length) {
+      var l = L[i];
+      if (/^\|/.test(l)) {
+        out += '<div class="kt-tbl" tabindex="0"><table><thead><tr><th>' + cells(l).join('</th><th>') + '</th></tr></thead><tbody>'; i += 2;
+        while (i < L.length && /^\|/.test(L[i])) { out += '<tr><td>' + cells(L[i]).join('</td><td>') + '</td></tr>'; i++; }
+        out += '</tbody></table></div>'; continue;
+      }
+      if (/^- /.test(l)) { out += '<ul>'; while (i < L.length && /^- /.test(L[i])) { out += '<li>' + inline(L[i].slice(2)) + '</li>'; i++; } out += '</ul>'; continue; }
+      if (/^### /.test(l)) out += '<h3>' + inline(l.slice(4)) + '</h3>'; else if (l.trim()) out += '<p>' + inline(l) + '</p>';
+      i++;
+    }
+    return out;
+  }
+  fetch('docs/onboarding-gaps.md', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
+    var by = {}; t.split(/^## /m).slice(1).forEach(function (s) { var n = s.indexOf('\n'); by[s.slice(0, n).trim()] = s.slice(n + 1); });
+    document.querySelectorAll('.md').forEach(function (d) { d.innerHTML = render(by[d.getAttribute('data-h')] || 'This section is missing from the file.'); });
+    if (location.hash) { var to = document.getElementById(location.hash.slice(1)); if (to) to.scrollIntoView(); }
+  }).catch(function () {
+    document.querySelectorAll('.md').forEach(function (d) { d.innerHTML = '<p>The text did not load. Open <a class="link" href="docs/onboarding-gaps.md">docs/onboarding-gaps.md</a>, or start the local server from README.</p>'; });
+  });
+})();
+window.NAV_BASE = '../';
+window.NAV_SECTIONS = [
+  { id: 'questions', label: 'Questions to the founder' },
+  { id: 'understood', label: 'Understood' },
+  { id: 'gaps', label: 'Not understood' },
+  { id: 'builders', label: "The builders' questions" },
+  { id: 'how', label: 'How it was taken' }
+];
+</script>
+<script src="../_nav.js"></script>
+</body>
+</html>

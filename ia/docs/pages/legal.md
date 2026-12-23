@@ -358,7 +358,7 @@ The clause text is counsel's. **These four leads are the node's own copy and the
 - **Cookie policy.** "What we store on your device, what each thing is for, and how to change your mind. You can change your choices from this page at any time."
 - **Refund and payments policy.** "How money moves in and out, what happens when a payment fails or is charged back, and what you can get back. The short version is first and the full policy is below it."
 
-**One line is not a lead and it appears on all four**, above the version history: "This document has changed *N* times. Every version is below, with the date it took effect and what changed." The count is read from the version register, never typed.
+~~**One line is not a lead and it appears on all four**, above the version history: "This document has changed *N* times. Every version is below, with the date it took effect and what changed." The count is read from the version register, never typed.~~ **Struck by `D-330`, 23 December 2026:** the version history stands right below and says it.
 
 **Interface strings do not live here.** Button labels, field labels and state text go to `voice/docs/microcopy.md` after stage 05. What this node holds is which information has to be in each place.
 
