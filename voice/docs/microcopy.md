@@ -1823,3 +1823,11 @@ Every wording each mark caught, counted over the unique strings of sections 1 an
 | D329-13 | Provably fair | The observed rate of every tier, beside its published chance, on the case screen | it stands by tier |
 | D329-14 | Home | Every paid case shows its chances, its item values and its tested return before you open it | a daily case shows none |
 | D329-15 | Case screen, Skin prices | Values in this case are set when the case is priced. | one word, value |
+
+## Written for D-342, 24 December 2026
+
+| Key | Where | String | Why |
+|---|---|---|---|
+| D342-1 | Send to Steam, refusal | Nothing was sent: your account has no Steam trade URL yet. Add it in Settings. What you chose here is kept. | what happened, where to go, what is not lost |
+| D342-2 | Trade offer expired, refusal | Nothing was sent: your account has no Steam trade URL yet. Add it in Settings, then send it again. | the same, for one item |
+| D342-3 | Settings, after Save trade URL | Back to the items you chose | the way back, shown only to a person Send to Steam sent here |

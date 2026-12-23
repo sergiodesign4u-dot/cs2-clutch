@@ -24,9 +24,9 @@ The main job. It starts on Home and ends when the person has the item, has sold 
 |---|---|---|---|---|
 | 1.1 | Opens Home or Cases, presses a case tile | Nothing is asked. Every public page is readable without an account and without the country check | The case screen of that case, named in the address by `?case=` | `index.html`, `catalogue.html`; `gate.md` section 1 |
 | 1.2 | Reads the case: chances, values, tested return, best drops | Nothing is spent. A guest sees the price and Sign in in the Commit block | Stays | `case.html`; `case.md` section 12 |
-| 1.3 | A guest presses Sign in in the Commit block | A Dialog opens and checks the country, `2.1-16`. An open country passes on by itself, with no press | Step 1.4, or a refusal below | `case.html`, `kit.js`; `gate.md` section 1 |
+| 1.3 | A guest presses Sign in in the Commit block, or any other control that opens sign in: the header, the heart, a link into an account | A Dialog opens and checks the country, `2.1-16`. An open country passes on by itself, with no press | Step 1.4, or a refusal below | `case.html`, `kit.js`, which adds the check on a page that does not draw it; `gate.md` section 1, `D-342` |
 | 1.4 | Makes the two declarations and chooses Steam, Google, Discord or X | The provider's button is live from the start. A press with a declaration missing signs nobody in: see "Checks" | The provider | `signin-dialog.html`, `signin.html`; `signin.md` section 0.10.6 |
-| 1.5 | Confirms at the provider and returns | The session starts. It returns to the page the sign in was opened over, with its address: the same case, the same round. A sign in opened by its own address lands on Home. **The prototype loses the address: from any case it returns to Ironbound, from a result to Provably fair, backlog 43** | The case screen, signed in | `signin.md`, amendments `D-138` and `D-161` |
+| 1.5 | Confirms at the provider and returns | The session starts. It returns to the page the sign in was opened over, with its address: the same case, the same round. A sign in opened by its own address lands on Home. | The case screen, signed in | `signin.md`, amendments `D-138` and `D-161` |
 | 1.6 | Chooses how many to open, one to five | The Segmented control moves; the stage shows as many cases; the total on the button, the balance after the open, the expected value and the number of hashes follow | Stays | `case.html?account`, `stage.js` |
 | 1.7 | Reads the hash under the button | The result is already fixed and its hash printed before the press. Changing the count keeps the hashes already printed and adds to them | Stays | `stage.js`; `D-327` |
 | 1.8 | Presses Open | In this order: the limits are asked, then the balance. If both pass, the full total leaves the balance at once and the reveal starts | Step 1.9, or a refusal below | `stage.js` |
@@ -84,7 +84,7 @@ Every page of the four nodes of this flow, 29 in all.
 |---|---|---|---|
 | Both declarations: the terms, and 18 or over | On the press of a provider, never before | The missing ones are marked invalid and tied to the line that names them; the keyboard goes to the first. Making one updates the line at once | `kit.js`, `signin-blocked.html`; `signin.md` section 0.10.6 |
 | A link inside a declaration | On its press | Opens the document and does not make the declaration | `signin.md` section 0.10.6 |
-| The country | On Sign in from the case; in the build at every sign in, and on the server at Open (row 10 below). A country with no row is not launched, and a check that failed is closed too | One of the four pages above. The answer to the server is an ordinary page, never an error code | `gate.md` sections 7.1 and 7.4 |
+| The country | At every sign in, the sign in page included; in the build once more on the server at Open (row 10 below). A country with no row is not launched, and a check that failed is closed too | One of the four pages above. The answer to the server is an ordinary page, never an error code | `gate.md` sections 7.1 and 7.4 |
 | A limit in force: self exclusion, then a cool down, then a session limit | On the press of Open, before the balance | Refused beside the button. The first that applies is the one named | `kit.js`, `stage.js` |
 | The balance covers the total | When the count changes, and again on the press | The button stays live and spends nothing; the keyboard moves to Add funds | `stage.js`; `D-219` |
 | The round in the address of a result | On load | An unknown one opens the page of `7.1-19`, with the server's not found code in the build | `result.html?round=`; `public-result.md` section 6 |
@@ -329,7 +329,7 @@ Twelve pages of node 5.
 | Something is going out | On Send | Refused, `5.3-110` | `copy-picker.js` |
 | The balance covers the difference | On Send | Refused with both sums and two ways out, `D329-1` | `copy-picker.js` |
 | The price of the copy | Read again on Send | What is shown at the press is what settles | `withdraw-offer-expired.html`; `withdrawal.md` section 1 |
-| The Steam trade link | Settings says nothing can be sent without it | **The prototype sends anyway: row 14 below** | `settings-no-trade.html`, `withdraw.html` |
+| The Steam trade link | Settings says nothing can be sent without it | Send to Steam refuses beside the button and leads to the field; the copies chosen and the items removed are kept for the way back, `D342-1` to `D342-3`. Open `settings-no-trade.html` first to see it | `settings-no-trade.html`, `withdraw.html`, `copy-picker.js`, `settings.js` |
 
 ### Edge cases
 
@@ -404,7 +404,7 @@ It starts in the account menu, or with a stranger pressing a winner's name. Sour
 | 5.7 | Opens Settings | Country and trade link are saved by their own button; switches act at once and say what they did | Stays | `settings.html`, `settings.js` |
 | 5.8 | Opens their public profile | What a stranger sees, with a line that says so, `7.3-24` | Settings, to hide it | `player-owner.html` |
 | 5.9 | A stranger presses a winner's name in the live drops or on a result | Every item the account has won, each with a way to its round. No total | Flow 4 | `player.html`; `public-profile.md` section 2 |
-| 5.10 | Presses Sign out | The session ends; Home, as a guest. **From the Settings page the prototype stays signed in, backlog 49;** from the menu it works | Home | `kit.js`, `settings.html` |
+| 5.10 | Presses Sign out | The session ends; Home, as a guest. The same from Settings and from the menu | Home | `kit.js`, `settings.html` |
 
 ### The states of each step
 
@@ -543,6 +543,8 @@ The prototype has no server. What it remembers lives in the browser tab and is g
 | The cookie answer | `cs2-cookie` | `kit.js` |
 | The number of the next round, so two opens never share a proof | `cs2-seq` | `stage.js` |
 | The country chosen in Settings | `wf-country` | `settings.js` |
+| Whether there is a trade URL, as the last Settings page seen showed it | `cs2-trade` | `settings.js` |
+| What was chosen on Send to Steam when it refused for want of a trade URL | `wd-kept` | `copy-picker.js` |
 | The item just sent to Steam | `wd-struck` | `copy-picker.js` |
 
 **What does not travel:** the balance after an open, the items won and the rounds opened. Each page shows its own sample. In the build one open changes the header, My items and History together (backlog 32).
@@ -593,9 +595,9 @@ Answers the screens do not show yet, `D-331`; rows 14 to 17, `D-333`. The produc
 | 6 | Several items to Steam: one trade offer or one each? Does one item without a copy hold the others? | One offer for all | One offer; an item without a copy is left out and stays in My items |
 | 7 | How long may each step of a withdrawal take, and what does the published time measure? | Samples | Publish nothing until there are real withdrawals to measure |
 | 9 | Is a person told outside the site that a withdrawal is late? | Only on the site | An e-mail, if the person gave one |
-| 10 | **Which doors to an account check the country?** Only Sign in on the case screen does. Sign in in the header, on every page, does not, and neither does the heart on a case, and an account's Open does not check again because the node assumes the door did. So a person in a closed country signs in from the header and can open a case | Two presses past the check, seen in the browser on 23 December | Check at every sign in, and once more on the server when Open is pressed |
+| 10 | **Which doors to an account check the country?** Only Sign in on the case screen did, until `D-342` | Every sign in checks. An account's Open does not check again: that is the server's | Check at every sign in, and once more on the server when Open is pressed |
 | 12 | Which rounds get a public page, and may an owner hide their name? | Every round in the feed has one, with the name | A page for every round; the name is hidden by a switch in Settings |
-| 14 | **What does Send to Steam do without a trade link?** Settings says nothing can be sent; the Send page never asks | It sends | Refuse beside the button and lead to the trade link in Settings, keeping the chosen items |
+| 14 | **What does Send to Steam do without a trade link?** It sent, until `D-342` | It refuses, as decided | Refuse beside the button and lead to the trade link in Settings, keeping the chosen items |
 | 15 | May a person cancel a withdrawal that is on its way? | History shows one canceled by the person; no page has the button | Yes, until the copy is bought; after that, no |
 | 16 | What does a restriction, or a limit, do to selling and Cash out? | Both stay open; the pages speak only of Send to Steam and of a frozen balance | A limit closes neither. A restriction closes Cash out and holds the balance; selling for coins may stay. A lawyer reads it before release |
 | 17 | Which country counts when the one in Settings differs from the one the check found? | Two answers that never meet | The check decides what is open; the choice in Settings only lists payment methods. A lawyer reads it before release |

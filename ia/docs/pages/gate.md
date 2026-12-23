@@ -27,7 +27,7 @@
 
 | The live product | What we keep | What we change, and why |
 |---|---|---|
-| One sentence in the terms and a self-selected country | The check before sign in, `D-136` | **Every control that opens sign in passes the check, wherever it stands, and the server checks once more when Open is pressed.** Section 1's table reads "any Sign in press". Not drawn: the product's code is closed in stage 13, backlog 45 |
+| One sentence in the terms and a self-selected country | The check before sign in, `D-136` | **Every control that opens sign in passes the check, wherever it stands, and the server checks once more when Open is pressed.** Section 1's table reads "any Sign in press". Drawn since `D-342`; the server's check at Open is the build's |
 
 ---
 ## Amended 4 October 2026 by `D-164`. The two controls stack at 360

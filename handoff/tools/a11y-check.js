@@ -189,7 +189,7 @@ async function keys() {
         await p.goto(BASE + 'design/' + page); await p.waitForTimeout(300); if (before) await before(p);
         const ok = await p.evaluate(s => { document.querySelectorAll('.footer details').forEach(x => { x.open = true; }); const e = [...document.querySelectorAll(s)].find(x => x.checkVisibility({ visibilityProperty: true }) && x.getBoundingClientRect().width > 0); if (!e) return false; window.__o = e; e.focus(); return document.activeElement === e; }, opener);
         if (!ok) throw new Error('no opener that takes the focus');
-        await p.keyboard.press('Enter'); await p.waitForTimeout(450);
+        await p.keyboard.press('Enter'); await p.waitForTimeout(450); if (name === 'Sign in') await p.locator(box).waitFor({ state: 'visible' }); /* the country check stands before it, D-342 */
         const st = () => p.evaluate(s => { const x = [...document.querySelectorAll(s)].find(v => v.checkVisibility({ visibilityProperty: true })), a = document.activeElement; return { open: !!x, inside: !!x && (x.contains(a) || (x.parentElement && /trigger/.test(x.className) && x.parentElement.contains(a))), back: a === window.__o, a: a.tagName + '.' + a.className }; }, box);
         let s = await st(); if (!s.open) say.push('did not open'); else {
           if (trap && !s.inside) say.push('the focus stayed outside');

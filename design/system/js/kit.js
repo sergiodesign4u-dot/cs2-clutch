@@ -17,12 +17,12 @@
   d.querySelectorAll('[data-when]').forEach(function (n) { n.hidden = n.getAttribute('data-when') !== (account ? 'account' : 'guest'); });
   /* signed in travels between the screens in colour, as the grey prototype's session carries it (D-152): with ?account, a link to another
      screen of design/ keeps it, D-236, and so does a link from a page drawn signed in only, D-316. Links out of design/ and links that already
-     ask for a state are left as they are; player.html is the owner's look at their page as a stranger sees it, so it stays a guest's */
+     ask for a state are left as they are, and so is Sign out in Settings, which ends the session (data-signout, D-342); player.html is the owner's look at their page as a stranger sees it, so it stays a guest's */
   window.KitLink = function (h) { /* a link a script writes goes through here too, D-320 */
     if (!account) return h;
     if (/^(?!player\.html)[\w-]+\.html(#.*)?$/.test(h)) return h.replace(/\.html/, '.html?account');
     return /^(case|player|result(-owner)?|(fair|legal|support)[\w-]*)\.html\?(?!.*\baccount\b)/.test(h) ? h.replace('?', '?account&') : h; }; /* these name a case, a round, a person, a document or a ticket in the address */
-  if (account) d.querySelectorAll('a[href]').forEach(function (a) { var h = a.getAttribute('href'), k = KitLink(h); if (k !== h) a.setAttribute('href', k); });
+  if (account) d.querySelectorAll('a[href]:not([data-signout])').forEach(function (a) { var h = a.getAttribute('href'), k = KitLink(h); if (k !== h) a.setAttribute('href', k); });
 
   /* THE LIMITS A PLAYER SET (node 6.1), read by every page, as sessBoundary does in wireframes/_nav.js (D-152, D-327). rp.js writes them. A cool down or a self
      exclusion closes opening (stage.js asks here) and every way to add funds: a way in goes to what is in force, an act that pays refuses beside itself. A
@@ -180,13 +180,25 @@
 
   /* layers */
   var back = null;
-  function openLayer(id, from) { var l = d.getElementById(id); if (!l) return; back = from || d.activeElement; l.hidden = false; d.documentElement.classList.add('has-layer');
+  /* every sign in passes the country check, whichever control opened it (D-331, D-342): a page that draws its own check or its refusal shows that one,
+     any other page gets the check here. passed says the check has just answered. The words: microcopy.md 2.1-16 */
+  function checkLayer() { var g = d.getElementById('gate-layer'); if (g || !shell) return g;
+    g = d.createElement('div'); g.className = 'dialog__layer'; g.id = 'gate-layer'; g.hidden = true; g.setAttribute('data-gate-next', 'signin-layer');
+    g.innerHTML = '<div class="dialog dialog--plain" role="dialog" aria-modal="true" aria-label="Checking your country"><div class="dialog__body" tabindex="-1"><p class="dialog__wait" role="status">Checking whether we serve your country</p></div></div>';
+    return d.body.appendChild(g); }
+  /* a sign in lands on the page it was opened over with its address, the same case, round or filter (D-161, D-342): the link in the markup names the
+     page's signed in version, the rest of the address is added here, read when the layer opens because a filter changes it */
+  function landHere(l) { var q = location.search.slice(1).split('&').filter(function (x) { return x && !/^account(=|$)/.test(x); }).join('&');
+    l.querySelectorAll('a[data-go]').forEach(function (a) { var h = a.getAttribute('data-land') || a.getAttribute('href'); a.setAttribute('data-land', h);
+      a.setAttribute('href', h + (q ? (h.indexOf('?') < 0 ? '?' : '&') + q : '') + location.hash); }); }
+  function openLayer(id, from, passed) { if (id === 'signin-layer' && !passed && d.getElementById(id) && checkLayer()) id = 'gate-layer';
+    var l = d.getElementById(id); if (!l) return; if (id === 'signin-layer') landHere(l); back = from || d.activeElement; l.hidden = false; d.documentElement.classList.add('has-layer');
     var f = l.querySelector('.dialog__close, button, a[href], input') || l.querySelector('[tabindex="-1"]'); if (f) f.focus(); if (l.hasAttribute('data-gate-next')) gate(l); }
   function closeLayer(l) { l.hidden = true; d.documentElement.classList.remove('has-layer'); if (back && back.focus) back.focus(); back = null; }
 
   /* a layer drawn open on arrival (deposit-dialog, signin-dialog) is open as a press opens it: the page under it held, the keyboard on its close */
   var pinned = d.querySelector('.dialog__layer:not([hidden])');
-  if (pinned) { d.documentElement.classList.add('has-layer'); var pf = pinned.querySelector('.dialog__close, button, a[href], input') || pinned.querySelector('[tabindex="-1"]'); if (pf) pf.focus({ preventScroll: true }); }
+  if (pinned) { if (pinned.id === 'signin-layer') landHere(pinned); d.documentElement.classList.add('has-layer'); var pf = pinned.querySelector('.dialog__close, button, a[href], input') || pinned.querySelector('[tabindex="-1"]'); if (pf) pf.focus({ preventScroll: true }); }
   /* the keyboard stays in an open layer, the modal contract of 0.1 section 6 as wireframes/_nav.js holds it (D-251): Tab walks the layer's
      own controls round and round, links and buttons too, which Safari's default Tab passes over; a script that holds its own layer first wins */
   d.addEventListener('keydown', function (e) {
@@ -217,8 +229,9 @@
 
   /* the geo gate (node 2.1, D-317): a press that opens it waits for the check, and an open country passes on to the layer the gate names; a
      refusal is a page of its own, drawn open. Closed before the answer, nothing follows */
-  function gate(l) { var next = l.getAttribute('data-gate-next'), from = back; if (!next) return;
-    setTimeout(function () { if (l.hidden) return; closeLayer(l); openLayer(next, from); }, 700); }
+  var then = null; /* where the sign in page itself goes once the check has passed: it has no layer to open (D-342) */
+  function gate(l) { var next = l.getAttribute('data-gate-next'), from = back, go = then; then = null; if (!next) return;
+    setTimeout(function () { if (l.hidden) return; closeLayer(l); if (go) location.href = go; else openLayer(next, from, true); }, 700); }
 
   /* COOKIE CONSENT (node 0.4, D-317): the region, its two forms and what is remembered, in one place for every page. A page that asks says which
      state it draws in body[data-cookie]; Cookie settings in the footer opens the purposes on any page. An answer given here is kept for the
@@ -285,7 +298,8 @@
     /* both made: the line says so, the grey's wireAuth and microcopy 2.4-19 (D-251); it was left empty since D-232 */
     rows.forEach(function (r) { r.querySelector('input').addEventListener('change', function () { if (this.checked) r.classList.remove('is-missing'); var m = miss(); if (!m[0] && !m[1]) why.innerHTML = '<p class="note">' + DONE + '</p>'; else if (why.innerHTML.indexOf(DONE) > -1) why.innerHTML = ''; else if (why.innerHTML) say(m); tie(); }); });
     s.addEventListener('click', function (e) {
-      var go = e.target.closest('[data-go]'); if (!go) return; var m = miss(); if (!m[0] && !m[1]) return; e.preventDefault();
+      var go = e.target.closest('[data-go]'); if (!go) return; var m = miss();
+      if (!m[0] && !m[1]) { if (!s.closest('.dialog__layer') && checkLayer()) { e.preventDefault(); then = go.getAttribute('href'); openLayer('gate-layer', go); } return; } e.preventDefault();
       rows.forEach(function (r, i) { if (m[i]) { r.classList.remove('is-missing'); void r.offsetWidth; r.classList.add('is-missing'); } });
       say(m); tie(); rows[m[0] ? 0 : 1].querySelector('input').focus({ preventScroll: true });
     });
@@ -302,7 +316,7 @@
 
   d.addEventListener('click', function (e) {
     var x = e.target.closest('[data-layer]'), lid = x && (!account && x.hasAttribute('data-account-only') ? 'signin-layer' : x.getAttribute('data-layer')); /* a layer for an account asks a guest to sign in first, D-237 */
-    if (x && d.getElementById(lid)) { e.preventDefault(); var under = x.closest('.dialog__layer'); if (under) { var f0 = back; closeLayer(under); openLayer(lid, f0 || x); } else openLayer(lid, x); return; }
+    if (x && d.getElementById(lid)) { e.preventDefault(); var under = x.closest('.dialog__layer'); if (under) { var f0 = back; closeLayer(under); openLayer(lid, f0 || x, under.id === 'gate-layer'); } else openLayer(lid, x); return; }
     x = e.target.closest('.dialog [data-close]'); if (x) { closeLayer(x.closest('.dialog__layer')); return; } /* Not now, D-317 */
     x = e.target.closest('.consent [data-ck]'); if (x && ckBox && ckBox.contains(x)) { ckAct(x); return; }
     x = shell && e.target.closest('.footer__link--button'); if (x) { ckOpen(x); return; }

@@ -4,7 +4,8 @@
      Settlement at once. The two float ranges and the stickers choice narrow the shelf; a chosen copy that is filtered out gives way to the cheapest
      still shown, never to nothing.
    - Remove takes the item out. An item with no copy on sale says why and offers the sale instead (D-38).
-   - Send goes to the clock; with nothing left to send it refuses and says so (D-58).
+   - Send goes to the clock; with nothing left to send it refuses and says so (D-58), and with no trade URL too (D-342): it leads to the field in
+     Settings and keeps what was chosen, which copies, what was removed and what was sold, for the way back.
    A root is [data-wd-root], its items in data-wd-keys, or ?item= and ?items= on the screen. Prices and floats are samples (D-124). */
 (function () {
   var SHELF = {
@@ -33,6 +34,10 @@
   function button(cls, text) { var b = el('button', 'button ' + cls, text); b.type = 'button'; return b; }
   var base = document.documentElement.getAttribute('data-design-base') || '', seq = 0;
 
+  function noTrade() { try { return sessionStorage.getItem('cs2-trade') === 'none'; } catch (e) { return false; } } /* settings.js says so */
+  var NO_TRADE = 'Nothing was sent: your account has no Steam trade URL yet. <a class="link" href="settings-no-trade.html#cfg-url">Add it in Settings</a>';
+  var HERE = location.pathname.split('/').pop() + location.search;
+
   function mount(root) {
     var uid = 'wd' + (++seq), host = root.querySelector('[data-wd-items]'), q = root.hasAttribute('data-wd-fixed') ? '' : location.search;
     var one = (/[?&]item=([a-z0-9]+)/.exec(q) || [])[1], many = (/[?&]items=([a-z0-9,]+)/.exec(q) || [])[1];
@@ -41,7 +46,9 @@
       var lo = o.length ? Math.min.apply(null, o.map(function (x) { return x.p; })) : s.ours;
       return { key: k, id: uid + '-' + i, s: s, name: s.w + ' ' + s.s, offers: o, steam: Math.round(lo * 112) / 100, pick: o.length ? 0 : -1 }; });
     var start = +(/[?&]balance=([\d.]+)/.exec(location.search) || [])[1] || (root.hasAttribute('data-wd-balance') ? +root.getAttribute('data-wd-balance') : 74.20), lack = null; /* ?balance= shows the refusal when the coins do not cover the copy (D-329) */
-    var sold = 0, all = function (a) { return [].slice.call(root.querySelectorAll('[data-settle-' + a + ']')); };
+    var sold = 0, kept = null;
+    if (!root.hasAttribute('data-wd-fixed')) try { kept = JSON.parse(sessionStorage.getItem('wd-kept') || 'null'); if (kept && kept.at === HERE) { sessionStorage.removeItem('wd-kept'); sold = kept.sold; rows.forEach(function (r, i) { var k = kept.rows[i]; if (!k || k.k !== r.key) return; r.removed = k.gone; if (r.offers[k.pick]) r.pick = k.pick; }); } } catch (e) {}
+    var all = function (a) { return [].slice.call(root.querySelectorAll('[data-settle-' + a + ']')); };
 
     function badge(b, p, steam) { var pct = Math.round((p / steam - 1) * 100); b.className = 'badge' + (pct < 0 ? ' badge--good' : ' badge--status'); b.textContent = (pct > 0 ? '+' : '') + pct + '% vs Steam'; return b; }
     function stickers(n) { return n ? n + ' stickers' : 'no stickers'; }
@@ -127,11 +134,14 @@
       return going;
     }
 
-    rows.forEach(function (r) { add(host, build(r)); });
+    rows.forEach(function (r) { add(host, build(r)); if (r.removed) r.box.remove(); });
     rows.forEach(function (r) { if (r.narrow) r.narrow(); });
     paint();
     all('go').concat(all('go-short')).forEach(function (b) { b.addEventListener('click', function () {
       if (!paint()) { all('refuse').forEach(function (n) { n.hidden = false; n.textContent = 'Nothing is going out: every item was removed or has no copy on sale. Change what is selected.'; if (window.KitAppear) KitAppear(n); }); return; }
+      if (!root.hasAttribute('data-wd-fixed') && noTrade()) {
+        try { sessionStorage.setItem('wd-kept', JSON.stringify({ at: HERE, sold: sold, rows: rows.map(function (r) { return { k: r.key, pick: r.pick, gone: !!r.removed }; }) })); } catch (e) {}
+        all('refuse').forEach(function (n) { n.hidden = false; n.innerHTML = NO_TRADE + '. What you chose here is kept.'; if (window.KitAppear) KitAppear(n); }); return; }
       if (lack) { all('refuse').forEach(function (n) { n.hidden = false; n.innerHTML = 'Nothing was sent: this takes ' + fmt(lack.need) + ' coins and you have ' + fmt(lack.have) + '. Pick a cheaper copy, or <a class="link" href="account.html">sell the item</a> instead.'; if (window.KitAppear) KitAppear(n); }); return; }
       if (root.hasAttribute('data-wd-fixed')) return; /* on the stand the act goes nowhere */
       strike(rows.filter(function (r) { return !r.removed && r.pick >= 0; }).map(function (r) { var o = r.offers[r.pick]; return { k: r.key, p: o.p, f: o.f }; }));
@@ -142,7 +152,9 @@
   var KEY = 'wd-struck';
   function strike(items, prior, hist) { try { sessionStorage.setItem(KEY, JSON.stringify({ items: items, prior: prior || 0, hist: hist || '', bal: +(/[?&]balance=([\d.]+)/.exec(location.search) || [])[1] || 74.20 })); } catch (e) {} location.href = 'withdraw-clock.html'; }
   var again = document.querySelector('[data-wd-again]');
-  if (again) again.addEventListener('click', function (e) { e.preventDefault(); var h = document.querySelector('[data-wd-record]'), k = again.getAttribute('data-wd-again'), o = SHELF[k].offers[0]; strike([{ k: k, p: o[0], f: o[1] }], +again.getAttribute('data-wd-prior'), h ? h.innerHTML : ''); });
+  if (again) again.addEventListener('click', function (e) { e.preventDefault();
+    if (noTrade()) { var n = document.querySelector('[data-again-refuse]'); if (!n) { n = el('p', 'note note--refuse'); n.setAttribute('role', 'status'); n.setAttribute('data-again-refuse', ''); again.parentNode.after(n); } n.innerHTML = NO_TRADE + ', then send it again.'; if (window.KitAppear) KitAppear(n); return; }
+    var h = document.querySelector('[data-wd-record]'), k = again.getAttribute('data-wd-again'), o = SHELF[k].offers[0]; strike([{ k: k, p: o[0], f: o[1] }], +again.getAttribute('data-wd-prior'), h ? h.innerHTML : ''); });
 
   function clock(host) {
     var st = null; try { st = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}

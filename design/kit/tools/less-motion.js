@@ -82,7 +82,7 @@ const click = (p, s, n) => p.locator(s).nth(n || 0).click();
 const ACTS = [
   ['a question opens', 'index.html', p => click(p, '.disclosure:not([open]) > summary:visible'), '.disclosure[open] .disclosure__body:visible'],
   ['the drawer', 'index.html', p => click(p, '.header__menu:visible'), '.rail', 'narrow'],
-  ['Sign in', 'index.html', p => click(p, '[data-layer="signin-layer"]:visible'), '#signin-layer .dialog'],
+  ['Sign in', 'index.html', async p => { await click(p, '[data-layer="signin-layer"]:visible'); await p.locator('#signin-layer .dialog').waitFor({ state: 'visible' }); }, '#signin-layer .dialog'],
   ['three cases open', 'case.html?account', async p => { await click(p, '.commit__count .seg__opt:visible', 2); await p.waitForTimeout(300); await click(p, '.commit .button--primary:visible'); await p.waitForSelector('.case-stage[data-phase="won"]', { timeout: 14000 }); await p.waitForTimeout(700); }, '.case-stage .outcome'],
   ['an item is sold', 'account.html', async p => { await p.locator('.item-card input[type=checkbox]').first().click({ force: true }); await click(p, '[data-sel-act="sell"]'); await p.waitForTimeout(150); await click(p, '[data-sel-act="sell"]'); }, '.item-card__band'],
   ['the account menu', 'account.html', p => click(p, '.account-menu__trigger:visible'), '.account-menu a'],

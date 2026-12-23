@@ -36,6 +36,9 @@
 
   var save = root.querySelector('[data-save-url]'), url = root.querySelector('[data-url]'), say = root.querySelector('[data-url-say]');
   if (!save || !url || !say) return;
+  /* what this page shows is what Send to Steam asks about: with no trade URL nothing is sent (D-333, D-342). A link refused is neither */
+  function keep(v) { try { sessionStorage.setItem('cs2-trade', v); } catch (e) {} }
+  if (d.querySelector('.shell') && url.getAttribute('aria-invalid') !== 'true') keep(url.value.trim() ? 'set' : 'none');
   function answer(text, bad) {
     say.className = 'note ' + (bad ? 'note--refuse' : 'note--hi'); say.textContent = text; say.hidden = false;
     if (bad) { url.setAttribute('aria-invalid', 'true'); url.focus(); } else url.removeAttribute('aria-invalid');
@@ -49,6 +52,9 @@
     var no = [who ? '' : 'no partner number', key ? '' : 'no token'].filter(Boolean).join(' and ');
     if (no) miss.push((path ? 'It' : 'it') + ' has ' + no);
     if (miss.length) { answer('Not saved: Steam will not accept this link. ' + miss.join(', and ') + '. Get a fresh link from Steam and paste it whole.', true); return; }
-    answer('Saved. Withdrawals go to this address.'); stamp(save);
+    answer('Saved. Withdrawals go to this address.'); stamp(save); keep('set');
+    var stop = url.closest('section').querySelector('.notice--stopped'); if (stop) stop.hidden = true; /* it said nothing can be sent until this is set */
+    /* a person sent here by a refused Send goes back to the items they chose */
+    try { var was = JSON.parse(sessionStorage.getItem('wd-kept') || 'null'); if (was && /^withdraw[\w-]*\.html/.test(was.at)) { var a = d.createElement('a'); a.className = 'link'; a.href = was.at; a.textContent = 'Back to the items you chose'; say.append(' ', a); } } catch (e) {}
   });
 })();

@@ -9437,3 +9437,16 @@ The atoms keep their places for their own reason: a component measures its neare
 **Checked.** The close in Chromium and WebKit; the names before and after a choice; `a11y-check.js names` over 270 loads, none left; `keys`, 44 acts, one of them failed in a run beside another and passed alone; `shoot-states.js --check`, 42 components, none left.
 
 **Left as it is.** The tag v1.0 stays on the commit that closed stage 13: this batch comes after it.
+
+## D-342. After the handoff, the second small batch: backlog 43, 45, 49 and 50
+
+24 December 2026. **The founder: "yes, we do everything that is needed" (translated)**, to the four rows named after `D-341`.
+
+**Decided and built.**
+
+1. **49, Sign out in Settings.** The script that carries the session from page to page added it to this link as well. The link is marked `data-signout` and is left alone.
+2. **43, sign in lands where it was opened.** The markup of 58 pages named Provably fair; each names its own page now, and `kit.js` adds the rest of the address: the case, the round, the filter. The catalogue lands on its signed in page. The sign in page opened by its own address still lands on Home.
+3. **45, the country at every sign in.** Any control that opens sign in passes the check first: the header, the heart, a link into an account, the page `/signin` itself. A page that draws its own refusal shows that refusal. The eighteen "Sign in" links inside the answers on Home, its cookie copies and Support open the layer too. The check at Open stays the server's, `D-331`.
+4. **50, no trade URL, nothing sent.** Send to Steam and Send to Steam again refuse beside the button and lead to the field in Settings. The copies chosen, the items removed and the coins of an item sold there are kept; after Save a link leads back to them, and the notice "What this stops right now" leaves.
+
+**How the prototype knows there is no trade URL.** The last Settings page seen says so: `settings-no-trade.html` has none, `settings.html` has one. The build reads the account.
