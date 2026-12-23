@@ -753,3 +753,80 @@ Asked for by the founder before the commit of `D-326`. Three subagents that did 
 | motion.md counts 59 states and 71 components | Codex | a dated record of stage 11, true on its day |
 | Text over artwork below the norm in several places | behaviour | closed accordions and a few pixels of a picture |
 | A filled Add funds beside another filled act | look | a named exception (R1) |
+
+## After the close of stage 12: the last audit, 23 Dec 2026
+
+The page: `design/kit/audit-close.html`. Two Codex passes over the source, a design look, a behaviour walk, a reader with a clean context; each row below was confirmed on the page or in the file, or rests on the reporter's measurement and is re-read before its correction.
+
+### Yours to decide
+
+| # | Question | What was seen | Recommended | Status |
+|---|---|---|---|---|
+| 1 | Consent to a policy that does not exist | Sign in asks for consent to the Privacy policy, and Cookie settings says "Under: Cookie policy v3". Both links open a page that says the document does not exist. | Give both documents a page with placeholder clauses for counsel, as the Refund policy has (it changes D-141). | done, `D-329`: legal-privacy.html, legal-cookie.html |
+| 2 | Sending to Steam with too few coins | A dearer copy can cost coins. Nothing says what happens when the balance does not cover it; the sample balance is too large to show it. | Send refuses beside itself with both sums and two ways out: a cheaper copy, or selling the item. | done, `D-329`: withdraw.html?balance=1, with a dearer copy picked |
+| 3 | The rule about another person's payment method | Withdrawals can be paused because deposits came from methods in different names. The player learns it only after paying. | One line at Pay and one row in "What can stop it". | done, `D-329`: under Pay and on Send to Steam |
+| 4 | The daily case shows no contents | Home says every case shows its chances. A daily case has none, and what was won is never shown. | Not now: ten new tables. A high row for the handoff, and the sentence on Home speaks of the paid cases. | done, `D-329`: backlog row 38 |
+| 5 | "Tested RTP" with no test named | The figure is counted from the table. No tester and no date stand beside it. The founder kept the words earlier. | Keep the words in the prototype. The handoff says: no release until the test has a name and a date. | done, `D-329`: backlog row 39 |
+| 6 | The session limit does nothing | It saves and says "It applies now", but no page shows what happens when the time is up. | Draw the state from the refusal that exists: the session has ended, what still works, when opening returns. | done, `D-329`: responsible-session.html |
+| 7 | Fields of four heights | 40px in Settings, Responsible play and Provably fair, 48px in Support, 52px for the amount beside a 40px email. | 48px for every field of a form, 52px for the amount alone, 40px only for filters. | done, `D-329`: measured on eight pages: 48, 52, 40 |
+
+### To correct
+
+| # | Weight | Class | Where | What is wrong | Found by | Correction | Status |
+|---|---|---|---|---|---|---|---|
+| 1 | high | Limits | Responsible play | after a reload, or by changing week to day, a deposit limit is loosened at once; the page promises 24 hours | behaviour | compare with the stored limit, per day | done, `D-329`: 40 a week saved, page reloaded: 500 a week and 39 a day wait 24 hours, 30 a week applies at once |
+| 2 | high | Limits | Home, Catalogue | the daily case opens under a self exclusion and a cool down; D-327 says the limits hold everywhere | behaviour, reader | refuse beside the button with the end date | done, `D-329`: refused with 21 Aug 2031 and a link, Home and Catalogue |
+| 3 | high | Limits | Deposit by skins and crypto | skins are never counted toward the limit; a new crypto address is given under a self exclusion | behaviour, reader | count them; ask the limits before an address | done, `D-329`: 3 skins count 13.40, 26.60 left of 40; no address under a self exclusion; the crypto sentence stands on all three pages in force |
+| 4 | high | Spacing | Send to Steam, 360 | 120px of nothing above Support, marked done in the last log | look | the bar at the foot leaves the flow | withdrawn on verification: the bar rests there when it is not floating, 24px under the card above; no empty place is seen on the screen |
+| 5 | high | Money | Send to Steam, My items, the outcome | prices are white with no coin; the last log says gold everywhere | look | the Figure's money form | done, `D-329`: the three places read the money colour |
+| 6 | high | Money | Nightfall, Riftwork | 1940.00 instead of 1 940.00, the project's own rule | look | one formatter and a check | done, `D-329`: 0 values without the space on 132 states; samples-check.js looks for them now |
+| 7 | medium | Limits | Responsible play | a longer session is accepted under a self exclusion | behaviour | the refusal the deposit row has | done, `D-329`: refused, 1 hour stays |
+| 8 | medium | Limits | Profile | a player under a limit still gets the daily case and a promotion | reader | neither while a limit holds, as node 5.10 says | done, `D-329`: 0 daily cases and 0 promotions under a limit |
+| 9 | medium | Keyboard | Case screen, My items, Cookie | focus falls to the top of the page after Open, Sell and Save; two sales are not announced | behaviour | focus to the outcome and to the answer; both are announced | done, `D-329`: focus on Sell after an open, on the next item after a sale, on the page after Save; both sales are said |
+| 10 | medium | Forms | Deposit | a wrong email is refused and the focus goes to the amount; reasons are not tied to their fields | behaviour | as Settings does | done, `D-329`: focus on the email, its reason tied to it |
+| 11 | medium | Act | Case screen, 2 to 5 opens | "Check each of the rounds" opens an empty form | behaviour | it opens Round details, where each round has its link | done, `D-329`: Round details open, focus on the first Check this round |
+| 12 | medium | Numbers | Public result | one skin in one wear has two values at the same minute | behaviour | one value, and a check | done, `D-329`: one value; samples-check.js compares every round with its case |
+| 13 | medium | Trust | History | one round cannot be read on one tab and can on the next | behaviour | one state on both | done, `D-329`: the same round has its two links on both tabs |
+| 14 | medium | Trust | Provably fair | "the table's version is printed with the round": no round prints it; the observed rate stands by tier, not by item | reader | print the version; say by tier | done, `D-329`: version v3 on six pages; "of every tier" |
+| 15 | medium | Look | Case screen, five opens, 360 | the skin is off centre in its card and long guns are cut | look | centre it, equal sides | done, `D-329`: 8px left and right, on all five |
+| 16 | medium | Width | History, 768 | a phone card stretched over a tablet, more than half of it empty | look | a middle form by its container | done, `D-329`: 768: 160px a round, two columns |
+| 17 | medium | Spacing | Section heads, 360 and 768 | 0px between the title row and the line under it | look | 8px, in the system | done, `D-329`: 8px at 360 and 768 |
+| 18 | medium | Spacing | Case screen, 360; Home, Before you spend | two plates stand 12px inside the edge; blocks of one group are 12 and 48px apart | look | one edge, one gap | done, `D-329`: one edge, 16px; 12px between the blocks |
+| 19 | medium | Look | Wear, arrows, the tick on Provably fair | several looks of one thing, marked done in the last log | look | one form for each | done, `D-329`: one arrow, one tick, one separator; the whole word on a single prize |
+| 20 | medium | Look | Deposit by skins, 360 | prices do not stand in a column | look | to the right edge | done, `D-329`: all four end at 344 |
+| 21 | low | Words | Case screen | favour and favor two lines apart; a value called current and also fixed | all | one word each | done, `D-329`: favor; "value" |
+| 22 | low | Dates | Best drops, Public result, cookie pages | dates without a year or a comma | behaviour, Codex | one form, from one place | done, `D-329`: day, month, year, comma |
+| 23 | low | Numbers | case-interrupted, Profile messages | a sale leaves a total it was never in; a round's name and two facts match nothing | behaviour | the header, the hash, the dates | done, `D-329`: 153.85 in the header; round 7d6af3b3; Saltmarsh and Deadbolt |
+| 24 | low | Look | Public profile, empty Catalogue, Footer | one card's button lower than its row; an empty bar; social tiles 2px from the plate | look | align, fill, space | done, `D-329`: buttons on one line; Search and Filters fill the bar; 24px under the tiles |
+| 25 | low | Names | Cash out, Live drops | a choice a screen reader ignores; twelve marks with a name that is not allowed | behaviour | the right roles | done, `D-329`: a pressed choice in a named group; the marks are images with a name |
+| 26 | low | Search | Home, Case screen, Catalogue | no robots line, which their nodes ask for | Codex | index, follow | done, `D-329`: index, follow on Home and the case screen |
+| 27 | medium | Records | README, AGENTS.md, flows.md, microcopy.md, backlog.md | no word on how to run the product; AGENTS.md describes an earlier project; flows.md stops at D-158; the newest strings have no key; three rows stand twice | reader | corrected before stage 13 | done, `D-329`: README, AGENTS.md, flows.md, microcopy.md, backlog.md |
+
+### Left, and why
+
+| What | Why |
+|---|---|
+| The canonical address of every page | it needs the real domain: handoff |
+| History's IA node is 85 KB of layered decisions | the behaviour spec of stage 13 is where it is told short |
+| Contents and chances of the daily tiers | question 4 |
+
+### Withdrawn on verification
+
+| What | Found by | Why |
+|---|---|---|
+| The support column is shorter than the questions beside it | look | accepted with D-321 |
+| Classes with no rule in the markup | Codex, reader | allowed by the contract, question 7 of the builders |
+| Two filled acts, heads in several looks | look | named exceptions, R1 |
+| The home cards at 1920 | look | already in the backlog, row 37 |
+
+### The second look at the corrections
+
+Codex had reached its account limit, so a read-only Claude subagent took its classes, the founder's rule of 29 September 2026. Five rows, each reproduced or re-read, all corrected.
+
+| # | Weight | What was wrong | Found by | Status |
+|---|---|---|---|---|
+| 1 | high | saving a session limit again started its clock again | substitute for Codex | done: one clock for the visit |
+| 2 | high | responsible-session.html showed its sample in place of the player's own limits, and a Save there could store the sample | substitute for Codex | done: it reads the stored limits |
+| 3 | low | after a send the header counted from 74.20 whatever the balance was | substitute for Codex | done |
+| 4 | low | the log said the refusal of Send is seen on arrival | substitute for Codex | done: once a dearer copy is picked |
+| 5 | low | the commission link on Home led to a heading that is not there | substitute for Codex | done: it leads to the settlement |

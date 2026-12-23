@@ -8,7 +8,7 @@
 
 /* One form. It shares the field's plate, corner and type; it differs in its height (three rows of the field), its padding all round and its handle. */
 .textarea { box-sizing: border-box; width: 100%; min-height: calc(3 * var(--size-button-m)); padding: var(--space-3); border: 0; border-radius: var(--radius-button); background: var(--bg-tile); box-shadow: var(--line-field); color: var(--text-hi); font-family: inherit; font-size: var(--size-label); line-height: 1.5; resize: vertical; transition: box-shadow var(--dur-fast) var(--ease-standard); }
-.textarea[rows="2"] { min-height: 0; field-sizing: content; } /* a hash or a seed: as tall as its 64 characters take, one line or two (D-326); where the browser cannot size by content, its two rows */
+.textarea[rows="2"] { min-height: var(--size-field); field-sizing: content; } /* a hash or a seed: as tall as its 64 characters take, one line or two (D-326); where the browser cannot size by content, its two rows */
 .textarea::placeholder { color: var(--text-meta); }
 
 /* STATES, the Text field's: no hover; focus-visible takes the pink ring inside the box, the refusal is aria-invalid and

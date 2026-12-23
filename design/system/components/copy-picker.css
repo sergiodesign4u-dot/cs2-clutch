@@ -12,6 +12,8 @@
 .picker__sum > div { display: grid; align-content: start; gap: var(--space-1-5); min-width: 0; }
 .picker__sum dt { order: 2; color: var(--text-body); font-size: var(--size-unit); line-height: 1.3; }
 .picker__sum dd { margin: 0; color: var(--text-hi); font-size: var(--size-m); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
+.picker__sum dd:not(.is-word, .is-up) { color: var(--text-money); } /* a price is gold wherever it stands (D-329) */
+.picker__sum dd > .icon--coin { margin-right: var(--space-1); vertical-align: calc(-1 * var(--space-hair)); }
 .picker__sum .is-word { font-size: var(--size-label); line-height: 1.3; white-space: normal; }
 .picker__sum .is-up { color: var(--text-up); }
 .picker__copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-3) var(--space-4); padding: var(--space-3) var(--space-4); border-top: var(--size-hairline) solid var(--line-soft); background: var(--bg-well); }

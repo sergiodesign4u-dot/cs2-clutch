@@ -83,6 +83,12 @@
 
 ---
 
+## Amended 23 December 2026 by `D-329`. The privacy and cookie policies have pages
+
+**What changed.** `legal-privacy.html` and `legal-cookie.html` stand on the template of the Refund policy, with block C's leads, a short version and seven clauses left for counsel. Every link in the footer, sign in and the cookie layer opens them. **Baseline row:** the live product has four documents at four addresses, and so do we now. `legal-unpublished.html` stays as a state. The rows below that say the two are not written describe the time before this amendment.
+
+---
+
 ## Amended 30 September 2026 by `D-141`. Privacy and cookies open their own state, and the history follows the version read
 
 **Why.** Round 15 of the critique found the Privacy and Cookie links on every legal page, the footer and the cookie layer opening the terms, the superseded page marking v3 current and read on every `?v=`, and a machine date that contradicted its text.

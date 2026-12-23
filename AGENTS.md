@@ -4,7 +4,7 @@ The rules of this repository live in **`CLAUDE.md`** at the root. Read it on you
 
 ## What this repository is
 
-Not an application. A **product design pipeline** for a CS2 skin platform: thirteen stages, each leaving a markdown source of truth in its `docs/` folder and an html page that renders the shared sidebar from the root `/_nav.js`. Nothing here is executed. The material is text and structure, and it is checked as text and structure.
+A **product design pipeline** for a CS2 skin platform: thirteen stages, twelve of them closed, each leaving a markdown source of truth in its `docs/` folder and an html page. **From stage 06 on there is also code that runs:** the coloured product in `design/*.html`, its css and scripts in `design/system/`, the stand of the system in `design/kit/`. It is a prototype: plain html, css and javascript, no build, no server, sample data in `design/system/js/samples.js`. `design/system/CLAUDE.md` holds the rules of that code, `README.md` says how to run it and where the project stands.
 
 Stage packs are not in this repo. They live in `AI Design Workflow/` alongside it, and nothing from there is committed here.
 
@@ -18,6 +18,6 @@ Stage packs are not in this repo. They live in `AI Design Workflow/` alongside i
    - `[?]` marks a claim the research could not source. It is honest bookkeeping, not a hole.
    - Four files in `research/docs/` are named migration residue in `README.md` and `docs/decisions.md`. Naming them is the decision; they are not orphans.
    - Stage 01 carries two openly named gaps. They are in `README.md`. Reporting them again is not a finding.
-   - Wireframes, when they exist, are grey on purpose and do not get coloured in place.
+   - Wireframes are grey on purpose, frozen since stage 05, and do not get coloured in place.
    - Token levels are three since `D-263` (stage 08 step 5): primitive, semantic and component. A component token exists where a component needs a value no role holds; a colour read by one block only stays a primitive that block reads (`D-278`). Not a finding by itself.
 5. **Response language is Ukrainian.** The files themselves are English, and that is deliberate.

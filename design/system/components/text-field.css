@@ -10,7 +10,7 @@
 
 /* One form, two sizes by the container's density: M 40 is a field in a panel, L 52 is an amount, the figure of a zone. Emphasis: boxed (the tile's
    dark fill and its edge) or bare (no plate of its own, inside a control that draws one). */
-.input { box-sizing: border-box; width: 100%; min-height: var(--size-button-m); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-button); background: var(--bg-tile); box-shadow: var(--line-field); color: var(--text-hi); font-family: inherit; font-size: var(--size-label); transition: box-shadow var(--dur-fast) var(--ease-standard); }
+.input { box-sizing: border-box; width: 100%; min-height: var(--size-field); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-button); background: var(--bg-tile); box-shadow: var(--line-field); color: var(--text-hi); font-family: inherit; font-size: var(--size-label); transition: box-shadow var(--dur-fast) var(--ease-standard); }
 .input.input--bare { min-width: 0; padding: 0; background: none; box-shadow: none; text-align: center; font-variant-numeric: tabular-nums; } /* a field with no plate of its own, inside a control that draws one (the number stepper, D-246); declared at stage 07 step 6 */
 .input--l { min-height: var(--size-button-l); font-size: var(--size-text); }
 .input::placeholder { color: var(--text-meta); }

@@ -9247,3 +9247,23 @@ The atoms keep their places for their own reason: a component measures its neare
 **Not done in the stage.** A real iPhone, Firefox, a screen reader. The critique by impeccable ran once over the whole product, not after each batch; contrast was measured on samples.
 
 **Corrected at the close.** Three state pages of the case screen were open to search engines; they carry `noindex` now, as the grey does.
+
+## D-329. After the close: the last audit before stage 13, seven answers and twenty-seven corrections
+
+23 December 2026. **The founder: "yes, I accept, do everything that is needed" (translated)** to the seven recommendations of `design/kit/audit-close.html` and its list of mistakes.
+
+**The seven answers.**
+
+1. **The Privacy policy and the Cookie policy have their own pages**, `legal-privacy.html` and `legal-cookie.html`, on the template of the Refund policy: a short version in plain words, clauses left for counsel. Consent is asked for a document that can be opened. This replaces the part of `D-141` that sent both to the unpublished state; that state stays as a page. The facts of the two short versions are the product's own; counsel confirms them.
+2. **Send to Steam refuses when the coins do not cover the copy**, beside Send, with both sums and two ways out: a cheaper copy, or selling the item. `withdraw.html?balance=1` shows it once a dearer copy is picked.
+3. **The rule about other people's payment methods is told before the payment**, under Pay, and in "What can stop it" on Send to Steam.
+4. **The daily cases keep no table in the prototype.** Ten tables are a row for the handoff, and Home now says "every paid case".
+5. **"Tested RTP" stays.** The handoff carries the condition: no release until the test has a name and a date.
+6. **The session limit has its end**, `responsible-session.html`: opening and adding funds are closed until 22 Aug 2026, 09:31, sending to Steam and reading stay. The limit counts real time from Save, and `?session=over` shows the refusal on any page.
+7. **A field of a form is 48px tall**, `--size-field`, and a long address grows to its lines; the amount alone is 52, a filter 40. A button on a field's line is as tall as the field.
+
+**The twenty-seven corrections**, each with what was measured on the page after it: `design/kit/docs/critique.md`, "After the close of stage 12". Twenty-six are done, one was withdrawn: the empty 120px on Send to Steam at 360 is the place the bar at the foot takes when it is not floating, and nothing empty is seen on the screen.
+
+**Lesson.** Seven corrections of `D-327` had been marked done by the edit and were not true on the page. A row is done when it is measured there; the measurements stand beside the rows.
+
+**Rejected.** Hiding the empty bar of the catalogue altogether: Search and Filters are how a person leaves the empty state, so they take its whole width.

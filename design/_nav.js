@@ -85,6 +85,7 @@ window.DESIGN_NAV = {
         { node: '6.1', label: 'Signed in, nothing set',      file: 'responsible.html?account',    grey: 'responsible.html' },
         { node: '6.2', label: 'Self exclusion confirmation', file: 'responsible-confirm.html',    grey: 'responsible-confirm.html' },
         { node: '6.3', label: 'A limit in force',            file: 'responsible-in-force.html',   grey: 'responsible-in-force.html' },
+        { node: '6.3', label: 'Session ended',               file: 'responsible-session.html' },
         { node: '6.3', label: 'Self excluded',               file: 'responsible-excluded.html',   grey: 'responsible-excluded.html' }
       ] },
     { node: '2.4', name: 'Sign in', page: 'design/signin.html',
@@ -254,6 +255,8 @@ window.DESIGN_NAV = {
       states: [
         { node: '0.9', label: 'Terms of use, a guest', file: 'legal.html', grey: 'legal-guest.html' },
         { node: '0.9', label: 'Terms of use, signed in', file: 'legal.html?account', grey: 'legal.html' },
+        { node: '0.9', label: 'Privacy policy', file: 'legal-privacy.html?account' },
+        { node: '0.9', label: 'Cookie policy', file: 'legal-cookie.html?account' },
         { node: '0.9', label: 'Refund and payments policy', file: 'legal-refund.html?account', grey: 'legal-refund.html' },
         { node: '0.9', label: 'Changed since you agreed', file: 'legal-changed.html', grey: 'legal-changed.html' },
         { node: '0.9', label: 'An earlier version', file: 'legal-superseded.html?account', grey: 'legal-superseded.html' },

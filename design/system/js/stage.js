@@ -35,7 +35,8 @@
 
   function el(tag, cls, html) { var n = d.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-  function coins(v) { return v.toFixed(2) + '&#160;coins'; }
+  var money = KitMoney; /* D-329 */
+  function coins(v) { return money(v) + '&#160;coins'; }
   function num(s) { return parseFloat(String(s || '').replace(/[^\d.]/g, '')); }
   function tierOf(n, base) { var m = n.className.match(new RegExp(base + '--(r\\d)')); return m ? m[1] : 'r5'; }
 
@@ -109,7 +110,7 @@
     c.setAttribute('data-chance', String(x.ch));
     c.innerHTML = '<span class="case-stage__card-plate"></span><img src="' + (b || x.art) + '" alt=""' + (b ? ' class="is-baked"' : '') + '>' +
       '<span class="case-stage__card-name"><b class="case-stage__card-w">' + esc(x.w) + '</b><span class="case-stage__card-s">' + esc(x.s) + '</span></span>' +
-      (isNaN(x.v) ? '' : '<span class="case-stage__card-v"><span class="icon icon--coin"></span>' + x.v.toFixed(2) + '</span>') + '<span class="case-stage__card-glow"></span>' + ring('case-stage__card-ring'); // a value that could not be read is not drawn, D-124
+      (isNaN(x.v) ? '' : '<span class="case-stage__card-v"><span class="icon icon--coin"></span>' + money(x.v) + '</span>') + '<span class="case-stage__card-glow"></span>' + ring('case-stage__card-ring'); // a value that could not be read is not drawn, D-124
     if (M && M.mark) M.mark(c);
     return c;
   }
@@ -214,14 +215,14 @@
   var balance = balEl() ? num(balEl().textContent) : 0;
   function setBalance(v) {
     balance = Math.round(v * 100) / 100; var b = balEl(); if (!b) return;
-    b.lastChild.textContent = balance.toFixed(2); var a = b.closest('.header__fig'); if (a) a.setAttribute('aria-label', 'Balance, ' + balance.toFixed(2) + ' coins');
+    b.lastChild.textContent = money(balance); var a = b.closest('.header__fig'); if (a) a.setAttribute('aria-label', 'Balance, ' + money(balance) + ' coins');
   }
   /* what is held grows by a win and falls by a sale, beside the balance, never summed with it (D-327) */
   function heldEl() { return d.querySelector('.header__fig .fig--soft .fig__v'); }
   var held = heldEl() ? num(heldEl().textContent) : 0;
   function setHeld(v) {
     held = Math.round(v * 100) / 100; var b = heldEl(); if (!b) return;
-    b.lastChild.textContent = held.toFixed(2); var a = b.closest('.header__fig'); if (a) a.setAttribute('aria-label', 'Value of items held, ' + held.toFixed(2) + ' coins');
+    b.lastChild.textContent = money(held); var a = b.closest('.header__fig'); if (a) a.setAttribute('aria-label', 'Value of items held, ' + money(held) + ' coins');
   }
 
   /* ---- the commit block signed in: the count, the act with the total riding in it, the risk, the money line, the hashes ---- */
@@ -232,7 +233,7 @@
     for (var n = 1; n <= 5; n++) h += '<button class="seg__opt" type="button" aria-pressed="' + (n === count) + '">' + n + '</button>';
     return h + '</div>'; }
   function priced(words, total, label, extra) {
-    return '<button class="button button--primary button--l button--priced commit__go" type="button" aria-label="' + label + '"' + (extra || '') + '><span>' + words + '</span><span class="button__price"><span class="icon icon--coin" aria-hidden="true"></span>' + total.toFixed(2) + '</span></button>'; }
+    return '<button class="button button--primary button--l button--priced commit__go" type="button" aria-label="' + label + '"' + (extra || '') + '><span>' + words + '</span><span class="button__price"><span class="icon icon--coin" aria-hidden="true"></span>' + money(total) + '</span></button>'; }
   function moneyLine() { var ev = count > 1 ? coins(EV * count) + ' for ' + count + ' opens' : coins(EV);
     return '1 coin = $1.00 · <a class="link" href="#h2-pays">RTP ' + RTP + ', expected value ' + ev + '</a>'; }
   /* THE ROUND IS FIXED BEFORE THE OPEN (D-327): what comes out is decided when the commit is drawn, the hash printed under it is that round's own, and
@@ -253,7 +254,7 @@
     var total = PRICE * count, short = total > balance, w = 'Open ' + count + ' case' + (count > 1 ? 's' : '');
     commit.setAttribute('data-state', short ? 'short' : 'funded'); commit.setAttribute('aria-label', 'Open this case');
     commit.innerHTML = '<div class="commit__plate">' + seg() + '<div class="commit__act">' +
-      priced(w, total, w + ' for ' + total.toFixed(2) + ' coins' + (short ? ', ' + (total - balance).toFixed(2) + ' coins short' : ''), short ? ' aria-describedby="commit-short"' : '') + '</div>' + riskHTML + '</div>' +
+      priced(w, total, w + ' for ' + money(total) + ' coins' + (short ? ', ' + money(total - balance) + ' coins short' : ''), short ? ' aria-describedby="commit-short"' : '') + '</div>' + riskHTML + '</div>' +
       (short ? '<p class="commit__line"><span class="note note--refuse" id="commit-short">You have ' + coins(balance) + ', ' + coins(total - balance) + ' short. <a class="link" href="deposit.html" data-layer="deposit-layer">Add funds</a></span></p>' : '') +
       '<p class="commit__line">' + (short ? '' : 'After this open, ' + coins(balance - total) + ' · ') + moneyLine() + '</p>' + hashes();
   }
@@ -286,7 +287,7 @@
     busy = true; setBalance(balance - total);
     fix(); var results = next;
     var go = commit.querySelector('.commit__go'), wd = go.offsetWidth;
-    commit.setAttribute('data-state', 'open');
+    commit.setAttribute('data-state', 'open'); commit.tabIndex = -1; commit.focus({ preventScroll: true }); /* the act that was pressed goes, so the keyboard stays in the block that answers (D-329) */
     commit.querySelectorAll('.seg__opt').forEach(function (b) { b.disabled = true; });
     go.style.width = wd + 'px'; go.setAttribute('aria-busy', 'true'); go.setAttribute('aria-label', 'Rolling'); go.removeAttribute('aria-describedby');
     go.innerHTML = '<span>Rolling<span class="button__dots" aria-hidden="true"><i></i><i></i><i></i></span></span>';
@@ -341,12 +342,12 @@
 
   /* ---- the outcome: the prizes take the stage, the commit becomes what came out (D-219, D-221: the net on a gain only, the facts in both) ---- */
   function prize(x, n, i) {
-    var wear = WEAR[x.wear.split(' · ')[0]] || '', up = x.v >= PRICE;
+    var wear = n > 1 ? WEAR[x.wear.split(' · ')[0]] || '' : x.wear, up = x.v >= PRICE;
     return '<div class="outcome outcome--' + x.r + (n > 1 ? ' outcome--batch' : '') + '" data-v="' + x.v.toFixed(2) + '" style="--i: ' + i + '"><div class="outcome__card">' +
       '<span class="outcome__odds"><b>' + x.ch.toFixed(3) + '%</b> <span>chance<span class="outcome__sr"> on this case</span></span></span>' +
       '<span class="media media--skin outcome__art"><span class="outcome__plate" aria-hidden="true"></span>' + ring('outcome__ring') + '<img src="' + x.art + '" alt=""></span>' +
       '<span class="outcome__name"><span class="outcome__w">' + esc(x.w) + (wear ? '<span class="outcome__wear"><span class="outcome__sr">, wear </span>' + wear + '</span>' : '') + '</span><b class="outcome__s">' + esc(x.s) + '</b></span>' +
-      '<span class="fig fig--win outcome__v"><span class="fig__v"><span class="icon icon--coin"></span>' + x.v.toFixed(2) + '<span class="outcome__sr">&#160;coins</span></span></span>' +
+      '<span class="fig fig--win outcome__v"><span class="fig__v"><span class="icon icon--coin"></span>' + money(x.v) + '<span class="outcome__sr">&#160;coins</span></span></span>' +
       '<span class="outcome__x' + (up ? ' is-up' : '') + '">×' + (x.v / PRICE).toFixed(2) + '<span class="outcome__sr"> of the price</span></span></div>' +
       (n > 1 ? '<button class="button button--ghost button--s outcome__sell" type="button">Sell<span class="outcome__sr"> for ' + coins(x.v) + '</span></button>' : '') + '</div>';
   }
@@ -357,24 +358,24 @@
     stage.setAttribute('data-phase', 'won'); stage.className = 'case-stage case-stage--played is-landed case-stage--' + best.r;
     row.innerHTML = rs.map(function (x, i) { return prize(x, n, i); }).join('');
     requestAnimationFrame(function () { requestAnimationFrame(function () { row.querySelectorAll('.outcome').forEach(function (o) { o.classList.add('is-on'); }); }); });
-    live.textContent = rs.map(function (x) { return x.w + ' ' + x.s + ', ' + x.v.toFixed(2) + ' coins'; }).join('; ') + '.';
+    live.textContent = rs.map(function (x) { return x.w + ' ' + x.s + ', ' + money(x.v) + ' coins'; }).join('; ') + '.';
     rs.forEach(function (x) { x.copy = Math.round(x.v * (0.9 + Math.random() * 0.25) * 100) / 100; });
     var spent = PRICE * n, got = rs.reduce(function (a, x) { return a + x.v; }, 0), net = Math.round((got - spent) * 100) / 100;
     var facts = n === 1
       ? '<p class="commit__inst">As of ' + when() + ' · Float <b>' + rs[0].float + '</b> · Pattern <b>' + rs[0].pattern + '</b> · <a class="link" href="steam://rungame/730">Inspect in game</a></p>' +
-        '<p class="commit__inst">Value <b>' + rs[0].v.toFixed(2) + '</b> coins · a copy on sale <b>' + rs[0].copy.toFixed(2) + '</b> coins, read ' + when() + '</p>'
-      : '<details class="commit__rounds"><summary>Round details, ' + n + ' rounds</summary><p>Every round, in the order of the row above, which is the order of the reels.</p><ol>' +
+        '<p class="commit__inst">Value <b>' + money(rs[0].v) + '</b> coins · a copy on sale <b>' + money(rs[0].copy) + '</b> coins, read ' + when() + '</p>'
+      : '<details class="commit__rounds" id="commit-rounds"><summary>Round details, ' + n + ' rounds</summary><p>Every round, in the order of the row above, which is the order of the reels.</p><ol>' +
         rs.map(function (x) { return '<li>' + esc(x.w + ' ' + x.s) + ' · Float <b>' + x.float + '</b> · Pattern <b>' + x.pattern + '</b> · <a class="link" href="' + KitLink('fair-prefilled.html' + round(x)) + '">Check this round</a> · <a class="link" href="steam://rungame/730">Inspect in game</a></li>'; }).join('') + '</ol></details>';
     commit.setAttribute('data-state', 'outcome'); commit.setAttribute('aria-label', 'What you got');
-    commit.innerHTML = '<div class="fig fig--money fig--l commit__net">' + (net > 0 ? '<span class="fig__v">+<span class="icon icon--coin" aria-hidden="true"></span>' + net.toFixed(2) + '<span class="commit__sr"> coins</span></span>' : '') +
+    commit.innerHTML = '<div class="fig fig--money fig--l commit__net">' + (net > 0 ? '<span class="fig__v">+<span class="icon icon--coin" aria-hidden="true"></span>' + money(net) + '<span class="commit__sr"> coins</span></span>' : '') +
       '<span class="fig__c">Spent ' + coins(spent) + ' · items worth ' + coins(got) + '</span></div>' +
       '<div class="commit__acts"><button class="button button--primary button--l button--priced commit__wide" type="button" data-sell></button><button class="button button--ghost button--l commit__wide" type="button" data-again>Open again</button></div>' + facts +
       '<p class="commit__saved">' + (n > 1 ? 'All ' + n + ' saved' : 'Saved') + ' to <a class="link" href="account.html">My items</a>, where ' + (n > 1 ? 'they' : 'it') + ' can be sent to Steam. <strong>Selling cannot be undone.</strong></p>' +
-      '<p class="commit__links"><a class="link link--arrow" href="' + KitLink(n > 1 ? 'fair.html#check' : 'fair-prefilled.html' + round(rs[0])) + '">' + (n > 1 ? 'Check each of the ' + n + ' rounds' : 'Check this round') + '</a>' +
+      '<p class="commit__links"><a class="link link--arrow" href="' + (n > 1 ? '#commit-rounds' : KitLink('fair-prefilled.html' + round(rs[0]))) + '"' + (n > 1 ? ' data-rounds' : '') + '>' + (n > 1 ? 'Check each of the ' + n + ' rounds' : 'Check this round') + '</a>' +
       '<a class="link link--arrow" href="' + KitLink('result.html' + round(best)) + '">' + (n > 1 ? 'Share a round' : 'Share this round') + '</a>' +
       '<a class="link link--arrow" href="https://steamcommunity.com/market/" rel="external nofollow">See it on the Steam Market</a></p>';
     setHeld(held + got); seq += n; spare.splice(0, n); try { sessionStorage.setItem(KEY, seq); } catch (e) {}
-    busy = false; wire();
+    busy = false; wire(); if (!d.activeElement || d.activeElement === d.body || commit.contains(d.activeElement) || d.activeElement === commit) { var sb = commit.querySelector('[data-sell]'); if (sb) sb.focus({ preventScroll: true }); }
     /* on a phone the acts are brought over the bottom bar where the prize pushed them under it; the prize stays whole (D-326) */
     var ac = commit.querySelector('.commit__acts'), over = ac.getBoundingClientRect().bottom - (innerHeight - 80);
     if (innerWidth < 900 && over > 0) scrollBy({ top: Math.min(over, Math.max(0, row.getBoundingClientRect().top - 8)), behavior: still ? 'auto' : 'smooth' });
@@ -391,19 +392,24 @@
       var l = left(); if (!sell) return;
       if (!l.length) { sell.disabled = true; sell.innerHTML = 'All sold'; sell.removeAttribute('aria-label'); return; }
       var w = l.length > 1 ? 'Sell all' : 'Sell';
-      sell.innerHTML = '<span>' + w + '</span><span class="button__price"><span class="icon icon--coin" aria-hidden="true"></span>' + sum(l).toFixed(2) + '</span>';
-      sell.setAttribute('aria-label', (l.length > 1 ? 'Sell all ' + l.length + ' for ' : 'Sell for ') + sum(l).toFixed(2) + ' coins');
+      sell.innerHTML = '<span>' + w + '</span><span class="button__price"><span class="icon icon--coin" aria-hidden="true"></span>' + money(sum(l)) + '</span>';
+      sell.setAttribute('aria-label', (l.length > 1 ? 'Sell all ' + l.length + ' for ' : 'Sell for ') + money(sum(l)) + ' coins');
     }
     /* what is sold is no longer in My items, so the line that says where it is goes with it (D-327) */
     var saved = commit.querySelector('.commit__saved');
     function drawSaved() { var k = left().length; if (!saved || k === vals.length) return;
       if (!k) { saved.textContent = (vals.length > 1 ? 'All ' + vals.length + ' are' : 'It is') + ' sold. The coins are on your balance.'; return; }
       saved.innerHTML = k + ' of ' + vals.length + ' saved to <a class="link" href="account.html">My items</a>, where ' + (k > 1 ? 'they' : 'it') + ' can be sent to Steam. <strong>Selling cannot be undone.</strong>'; }
-    function sellOne(i) { sold[i] = true; setBalance(balance + vals[i]); setHeld(held - vals[i]); var b = prizes[i].querySelector('.outcome__sell'); if (b) { b.disabled = true; b.innerHTML = 'Sold, +' + coins(vals[i]); } }
+    /* a sold button cannot hold the keyboard: it goes to the next thing to press (D-329) */
+    function after(l) { var n = l.concat([sell, again]).filter(function (b) { return b && !b.disabled; })[0]; if (n) n.focus({ preventScroll: true }); }
+    function sellOne(i) { sold[i] = true; live.textContent = 'Sold for ' + money(vals[i]) + ' coins.'; setBalance(balance + vals[i]); setHeld(held - vals[i]); var b = prizes[i].querySelector('.outcome__sell'); if (b) { b.disabled = true; b.innerHTML = 'Sold, +' + coins(vals[i]); } }
     // one press sells (founder of 6 Nov 2026); the line under the acts says it cannot be undone
     if (sell) sell.addEventListener('click', function () { var back = sum(left()); if (!back) return; vals.forEach(function (v, i) { if (!sold[i]) sellOne(i); });
-      sell.disabled = true; sell.innerHTML = 'Sold, +' + coins(back); sell.removeAttribute('aria-label'); drawSaved(); });
-    prizes.forEach(function (o, i) { var b = o.querySelector('.outcome__sell'); if (b) b.addEventListener('click', function () { if (sold[i]) return; sellOne(i); drawSell(); drawSaved(); }); });
+      sell.disabled = true; sell.innerHTML = 'Sold, +' + coins(back); sell.removeAttribute('aria-label'); live.textContent = 'Sold for ' + money(back) + ' coins.'; drawSaved(); after([]); });
+    prizes.forEach(function (o, i) { var b = o.querySelector('.outcome__sell'); if (b) b.addEventListener('click', function () { if (sold[i]) return; sellOne(i); drawSell(); drawSaved(); after(prizes.map(function (p) { return p.querySelector('.outcome__sell'); })); }); });
+    /* each round has its own check, in Round details: the link opens them and goes there (D-329) */
+    var many = commit.querySelector('[data-rounds]');
+    if (many) many.addEventListener('click', function (e) { e.preventDefault(); var r = commit.querySelector('.commit__rounds'); r.open = true; r.querySelector('li a').focus(); });
     // Open again spends nothing: the case comes back to rest at the same count, and Open, where the price is printed, takes the spend
     if (again) again.addEventListener('click', function () { reset(); var g = commit.querySelector('.commit__go'); if (g) g.focus({ preventScroll: true }); });
     drawSell();

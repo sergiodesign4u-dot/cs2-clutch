@@ -16,7 +16,7 @@
 /* typed and saved: the Field stacked on the row's own plate, so the group reads as one column of rows */
 .settings__form { display: grid; gap: var(--space-3); min-width: 0; box-sizing: border-box; padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5); border-radius: var(--radius-card); background: var(--bg-row); box-shadow: var(--line-edge); }
 .settings__form .field__l { margin: 0; color: var(--text-hi); font-size: var(--size-label); letter-spacing: 0; line-height: 1.3; text-transform: none; } /* the name of a row, .field__k, not a small caption: it stands in the same column as the rows */
-.settings__form .textarea { overflow-wrap: anywhere; min-height: calc(2 * var(--size-tap)); }
+.settings__form .textarea { overflow-wrap: anywhere; min-height: var(--size-field); }
 
 /* a linked account: the provider's mark, its name with the status under it; no act stands in the row (D-137) */
 .settings__mark { display: grid; flex: none; place-items: center; width: var(--size-button-m); height: var(--size-button-m); border-radius: 50%; background: var(--bg-veil); box-shadow: var(--line-edge); color: var(--text-body); font-size: var(--size-m); }

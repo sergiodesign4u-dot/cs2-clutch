@@ -25,7 +25,7 @@
 .verify__out:empty { display: none; }
 .verify__say { margin: 0; color: var(--text-hi); font-weight: 700; }
 .verify__say--match { display: flex; align-items: baseline; gap: var(--space-2); }
-.verify__say--match::before { content: '\2713' / ''; flex: none; color: var(--text-match); font-weight: 900; } /* what agreed, with the green tick Home gives the same fact (D-326): it marks the sentence, never the round as verified */
+.verify__say--match::before { content: ''; flex: none; align-self: center; width: var(--space-4); height: var(--space-4); background: var(--text-match); -webkit-mask: var(--shape-tick) center / contain no-repeat; mask: var(--shape-tick) center / contain no-repeat; } /* what agreed, with the green tick Home gives the same fact (D-326): it marks the sentence, never the round as verified */
 
 /* two values side by side, never one value with a mark; stacked on a phone (wireframes/_wf.css .wf-vpair) */
 .verify__vs { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }

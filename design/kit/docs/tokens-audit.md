@@ -1971,3 +1971,11 @@ Live and unworn references counted as in finding 6; the surfaces of live referen
 |---|---|---|---|
 | `--line-field` | the field's edge read `--shadow-line` values near 1.2 to 1 | `--shadow-field`, #6F6E9C on dark, #7D7BA0 on light | the edge of an empty field has to be seen: 3 to 1 or more, question 11 of the audit |
 | `--line-panel`, `--bg-bar`, `--accent-cool`, `--accent-gold` | components read `--color-line`, `--color-ticker`, `--color-blue`, `--color-gold` | the same values under a role | several components read a raw colour; no value moved |
+
+## After the close of stage 12: one height and two shapes, D-329
+
+| Variable | Was | Becomes | Why |
+|---|---|---|---|
+| `--size-field` | a form's field read `--size-button-m`, 40px, or a sum of its own | 48px | one height for every field of a form, the founder's answer to question 7; the amount stays `--size-button-l`, a filter `--size-button-m` |
+| `--shape-arrow`, `--shape-tick` | a character of the font on some pages, a drawing on others | the Money strip's arrow and Home's round tick, as masks | one thing, one look |
+| `--money-strip-row-stack-gap`, `--money-strip-row-fold-gap` | 48px; 46 to 54px | `--space-3` | blocks of one group stood 12 and 48px apart |

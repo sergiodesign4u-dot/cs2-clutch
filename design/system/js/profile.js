@@ -19,6 +19,12 @@
       if (l) l.hidden = !all.length; if (e) e.hidden = !!all.length;
     });
   }
+  /* while any limit the player set is in force neither the daily case nor a promotion is shown (node 5.10, D-25 rule 2, D-329) */
+  var LM = window.KitLimits, G = LM ? LM.get() : {};
+  if (LM && (LM.shut() || G.dep || G.session)) {
+    var day = d.querySelector('[aria-labelledby="h2-daily"]'), pro = root.querySelector('#p-promo'); if (day) day.hidden = true;
+    if (pro) { pro.querySelectorAll('.msgs__i').forEach(function (i) { i.remove(); }); var pt = pro.querySelector('.empty__p'); if (pt) pt.textContent = 'No promotions are sent while a limit you set is in force.'; }
+  }
   function choose(t, focus) { tabs.forEach(function (o) { o.setAttribute('aria-selected', String(o === t)); }); draw(); if (focus) t.focus(); }
   root.addEventListener('click', function (e) {
     var t = e.target.closest('[role="tab"]'); if (t) { choose(t); return; }

@@ -19,6 +19,9 @@ for (const k in R) { const r = R[k], h = cr.createHmac('sha256', r.client + ':' 
   const row = C[r.kase.toLowerCase()].rows.find(x => x[0] === r.w && x[1] === r.s && x[2] === r.axes.slice(0, -1).join(' · ')), rg = r.range.split(' to ').map(n);
   if (cr.createHash('sha256').update(r.seed).digest('hex') !== r.hash) bad.push(k + ': hash'); if (t !== n(r.ticket)) bad.push(k + ': ticket ' + t + ', printed ' + r.ticket);
   if (!row || rg[0] !== row[6] || rg[1] !== row[7] || t < rg[0] || t > rg[1]) bad.push(k + ': range ' + r.range); }
+/* one value for a skin in a wear, in the rounds as well as in the cases, and a space between the thousands (D-329) */
+for (const k in R) { const r = R[k], id = r.w + ' ' + r.s + ', ' + r.axes.slice(0, -1).join(' · '), v = +String(r.now).replace(/[^\d.]/g, ''); if (price[id] && Math.abs(price[id] - v) > .001) bad.push(k + ': ' + id + ' is worth ' + r.now + ', the cases say ' + price[id]); }
+fs.readdirSync(path.join(__dirname, '../..')).filter(f => f.endsWith('.html')).forEach(f => { const m = fs.readFileSync(path.join(__dirname, '../..', f), 'utf8').replace(/<svg[\s\S]*?<\/svg>|<[^>]*>/g, ' ').match(/(^|[\s$])\d{4,}\.\d\d(?!\d)/g); if (m) bad.push(f + ': no space between the thousands, ' + m[0].trim()); });
 /* the risk a tile states is the table's own (D-327): under 15 % of tickets give the price back High, under 30 Medium, else Low */
 let tiles = 0; const dir = path.join(__dirname, '../..');
 fs.readdirSync(dir).filter(f => f.endsWith('.html')).forEach(f => { const h = fs.readFileSync(path.join(dir, f), 'utf8'), re = /data-name="([^"]+)"[^>]*data-band="(\w+)"|data-band="(\w+)"[^>]*data-name="([^"]+)"/g; let m;

@@ -178,7 +178,7 @@
     fkoi: {"w": "Nova", "s": "Koi", "axes": ["Minimal Wear", "Mil-Spec"], "won": "7.10", "now": "7.10", "at": "21 Aug 2026, 09:13", "hash": "1815ddc4651f64ce85064b96723659c9f5d9e1605f7b0056a301b9e754a0f995", "seed": "0f07cb6b3c9c5e6aa4132ab14b2348450fd68495f7a611a9d3061a5d766ed1c9", "client": "5b366554", "nonce": "45 091", "ticket": "92 483", "range": "65 562 to 100 000", "kase": "Tinderbox"},
     iawp: {"w": "AWP", "s": "Asiimov", "axes": ["Well-Worn", "Covert"], "won": "38.90", "now": "38.90", "at": "19 Aug 2026, 11:07", "hash": "3a030dc5de21fefc26704f2f8b5d40330e9dcd7195d630176400a1fb76ad663f", "seed": "9c1ab3df5a6d3d1abcfe20632913ec656d184f25a5aa1cc65829b6339b040a12", "client": "c41e90aa", "nonce": "18 092", "ticket": "1 204", "range": "641 to 1 790", "kase": "Ironbound"}
   };
-  var WHO = { iawp: 'saltyfox', m4: 'duskrunner', usp: 'tallowcs', nova: 'kovalskii', mp9: 'mira_fps', p250: 'deadeye_ua', fawp: 'kestrel', fglock: 'quill', fusp: 'mira_cs', fm4: 'vandal88', fdeagle: 'frostbyte', fmp9: 'okapi', fp250: 'lynx_cs', fawpnn: 'duskrunner', fvulcan: 'saltyfox', ffive: 'emberjay', fsg: 'ghostline', fbuild: 'okapi', fsand: 'kestrel', fkoi: 'duskrunner' }; /* a round not named here is the account's own */
+  var WHO = { ex: 'tallowcs', iawp: 'saltyfox', m4: 'duskrunner', usp: 'tallowcs', nova: 'kovalskii', mp9: 'mira_fps', p250: 'deadeye_ua', fawp: 'kestrel', fglock: 'quill', fusp: 'mira_cs', fm4: 'vandal88', fdeagle: 'frostbyte', fmp9: 'okapi', fp250: 'lynx_cs', fawpnn: 'duskrunner', fvulcan: 'saltyfox', ffive: 'emberjay', fsg: 'ghostline', fbuild: 'okapi', fsand: 'kestrel', fkoi: 'duskrunner' }; /* a round not named here is the account's own */
   var PEOPLE = { "tallowcs": ["a1"], "kovalskii": ["a2"], "mira_fps": ["a4"], "deadeye_ua": ["a6"], "kestrel": ["a6", "p-e254b9"], "quill": ["bot"], "mira_cs": ["a1"], "vandal88": ["a2", "p-51cb45"], "frostbyte": ["a3", "p-cbf447"], "okapi": ["a4", "p-dddc36"], "lynx_cs": ["a6", "p-34519a"], "duskrunner": ["a1"], "saltyfox": ["a2", "p-7ef1ee"], "emberjay": ["a3", "p-efa00a"], "ghostline": ["bot"] }; /* the picture, and the ID of whoever has a public page */
   var ME = 'nightjar_cs', TIERS = [['Covert', 2], ['Classified', 3], ['Restricted', 4], ['Mil-Spec', 5], ['Consumer Grade', 7], ['Extraordinary', 1]];
   var NUM = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
@@ -225,9 +225,14 @@
     var m = /^([nb])([a-z]+?)(\d+)(?:x(\d{1,3}))?$/.exec(k || ''), r = m && CASES[m[2]] && rowsOf(m[2])[+m[3]]; if (!r) return null;
     var names = Object.keys(PEOPLE).filter(function (n) { return PEOPLE[n][0] !== 'bot'; }), i = +m[3] + m[2].length * 3 + m[2].charCodeAt(0), old = m[1] === 'b', nonce = old ? sp(12000 + i * 83) : sp(41230 + (+m[4] || 0)), client = old ? hex(sha(bytes(k))).slice(0, 8) : '7d19f4a2';
     var p = strike(k, r[6], r[7], client, nonce); if (old) WHO[k] = names[i % names.length];
-    return (ROUNDS[k] = { w: r[0], s: r[1], axes: r[2].split(' · ').concat(TIERS[r[3]][0]), won: r[5].toFixed(2), now: r[5].toFixed(2), at: old ? (12 + i % 7) + ' Aug 2026 ' + ('0' + (8 + i % 12)).slice(-2) + ':' + ('0' + i * 7% 60).slice(-2) : '21 Aug 2026, 09:31',
+    return (ROUNDS[k] = { w: r[0], s: r[1], axes: r[2].split(' · ').concat(TIERS[r[3]][0]), won: r[5].toFixed(2), now: r[5].toFixed(2), at: old ? (12 + i % 7) + ' Aug 2026, ' + ('0' + (8 + i % 12)).slice(-2) + ':' + ('0' + i * 7% 60).slice(-2) : '21 Aug 2026, 09:31',
       hash: p.hash, seed: p.seed, client: client, nonce: nonce, ticket: p.ticket, range: sp(r[6]) + ' to ' + sp(r[7]), kase: CASES[m[2]].n });
   }
+  /* the one form of money, voice.md C11 (D-329): two decimals, a space between thousands. kit.js declares the same where no page loads this file */
+  var M2 = window.KitMoney = function (n) { return (Math.round(n * 100) / 100 || 0).toFixed(2).replace(/\B(?=(\d{3})+\.)/g, '\u00a0'); };
+  /* one skin in one wear has one value now, whichever round it came from: the price its case prints (D-329) */
+  var PRICE = {}; Object.keys(CASES).forEach(function (k) { rowsOf(k).forEach(function (r) { PRICE[r[0] + r[1] + r[2]] = r[5]; }); });
+  Object.keys(ROUNDS).forEach(function (k) { var R = ROUNDS[k], p = PRICE[R.w + R.s + R.axes.slice(0, -1).join(' · ')]; if (p) R.now = p.toFixed(2); });
   var CASE = CASES[q('case')] ? q('case') : 'ironbound';
   round(q('round')); round(q('r'));
   window.KitCases = CASES;
@@ -246,7 +251,7 @@
   function aCase(k) {
     var main = d.querySelector('.shell__main'), C = CASES[k], rows = rowsOf(k), ID = 0;
     if (!main || !main.querySelector('.case-head')) return;
-    var price = C.p.toFixed(2), ev = Math.round(rows.reduce(function (a, r) { return a + r[4] / 100 * r[5]; }, 0) * 100) / 100, back = rows.reduce(function (a, r) { return a + (r[5] >= C.p ? r[4] : 0); }, 0);
+    var price = M2(C.p), ev = Math.round(rows.reduce(function (a, r) { return a + r[4] / 100 * r[5]; }, 0) * 100) / 100, back = rows.reduce(function (a, r) { return a + (r[5] >= C.p ? r[4] : 0); }, 0);
     function fresh(n) { n.querySelectorAll('linearGradient').forEach(function (g) { var id = 'smp' + (++ID); g.id = id; var p = g.closest('svg').querySelector('[stroke^="url"]'); if (p) p.setAttribute('stroke', 'url(#' + id + ')'); }); return n; }
     function tiered(n, base, r) { n.className = n.className.replace(new RegExp(base + '--r\\d'), base + '--r' + TIERS[r[3]][1]); return n; }
     function coin(n, v) { [].some.call(n.childNodes, function (t) { if (t.nodeType === 3) { t.nodeValue = v; return true; } }); }
@@ -255,7 +260,7 @@
     main.querySelectorAll('.case-stage__case').forEach(function (c) { c.style.setProperty('--case-art', 'var(--art-case-' + k + ')'); });
     var run = main.querySelector('.case-stage__run'), card0 = run.firstElementChild.cloneNode(true), order = rows.concat(rows); run.textContent = '';
     order.forEach(function (r) { var c = tiered(fresh(card0.cloneNode(true)), 'case-stage__card', r); c.setAttribute('data-chance', r[4]); c.querySelector('img').src = art(r[0], r[1]);
-      text('.case-stage__card-w', r[0], c); text('.case-stage__card-s', r[1], c); coin(c.querySelector('.case-stage__card-v'), r[5].toFixed(2)); run.appendChild(c); });
+      text('.case-stage__card-w', r[0], c); text('.case-stage__card-s', r[1], c); coin(c.querySelector('.case-stage__card-v'), M2(r[5])); run.appendChild(c); });
 
     main.querySelectorAll(':scope > .commit').forEach(function (c) {
       c.setAttribute('data-price', C.p);
@@ -263,8 +268,8 @@
       var b = c.querySelector('.button__price'); if (b) { coin(b, price); b.parentNode.setAttribute('aria-label', 'Open 1 case for ' + price + ' coins'); }
       var rk = c.querySelector('.commit__risk'); rk.setAttribute('data-risk', C.risk.toLowerCase()); text('.commit__band', C.risk, rk);
       rk.querySelectorAll('.icon--bolt').forEach(function (i, n) { i.classList.toggle('is-on', n < { Low: 1, Medium: 2, High: 3 }[C.risk]); });
-      var a = c.querySelector('.commit__line a'); a.textContent = a.textContent.replace(/value [\d.]+/, 'value ' + ev.toFixed(2));
-      var t = c.querySelector('.commit__line').firstChild; if (t.nodeType === 3) t.nodeValue = t.nodeValue.replace(/After this open, [\d.]+/, 'After this open, ' + (74.20 - C.p).toFixed(2));
+      var a = c.querySelector('.commit__line a'); a.textContent = a.textContent.replace(/value \d[\d.\u00a0]*\d/, 'value ' + M2(ev));
+      var t = c.querySelector('.commit__line').firstChild; if (t.nodeType === 3) t.nodeValue = t.nodeValue.replace(/After this open, \d[\d.\u00a0]*\d/, 'After this open, ' + M2(74.20 - C.p));
     });
 
     var strip = main.querySelector('.recent-drops__strip'), cell0 = strip.firstElementChild.cloneNode(true);
@@ -275,8 +280,8 @@
     best.forEach(function (x) {
       var R = ROUNDS[x], c = fresh(cell0.cloneNode(true)), a = c.querySelector('.recent-drop'), n = WHO[x] || ME, im = c.querySelector('.avatar');
       a.className = a.className.replace(/recent-drop--r\d/, 'recent-drop--r' + rung(R.axes[R.axes.length - 1])); a.setAttribute('href', 'result.html?round=' + x);
-      coin(c.querySelector('.fig__v'), R.won); c.querySelector('.recent-drop__art img').src = art(R.w, R.s); text('.recent-drop__w', R.w, c); text('.recent-drop__s', R.s, c); text('.recent-drop__wn', n, c);
-      text('.recent-drop__t', nb(R.at.replace(' 2026 ', ', ')).replace(',\u00a0', ', '), c);
+      coin(c.querySelector('.fig__v'), M2(+R.won)); c.querySelector('.recent-drop__art img').src = art(R.w, R.s); text('.recent-drop__w', R.w, c); text('.recent-drop__s', R.s, c); text('.recent-drop__wn', n, c);
+      text('.recent-drop__t', nb(R.at).replace(',\u00a0', ', '), c);
       if (n !== ME) im.replaceWith(face(n, 'l')); strip.appendChild(c);
     });
 
@@ -289,9 +294,9 @@
       b.setAttribute('aria-label', t.n + ', ' + t.ch.toFixed(3) + ' percent'); text('.data-table__tier td', t.n + ' ' + t.ch.toFixed(3) + '%', b);
       t.of.forEach(function (r) {
         var c = tiered(fresh(row0.cloneNode(true)), 'drop-card', r); c.setAttribute('data-chance', r[4]); c.style.setProperty('--a', +at.toFixed(3)); at += r[4]; c.style.setProperty('--b', +at.toFixed(3));
-        coin(c.querySelector('.fig__v'), r[5].toFixed(2)); c.querySelector('img').src = art(r[0], r[1]); text('.drop-card__w', r[0], c); text('.drop-card__s', r[1], c); text('.drop-card__ax', r[2] + ' · ' + t.n, c);
+        coin(c.querySelector('.fig__v'), M2(r[5])); c.querySelector('img').src = art(r[0], r[1]); text('.drop-card__w', r[0], c); text('.drop-card__s', r[1], c); text('.drop-card__ax', r[2] + ' · ' + t.n, c);
         text('.drop-card__ch .kv__v', r[4].toFixed(3) + '%', c); text('.drop-card__t .kv__v', sp(r[6]) + ' to ' + sp(r[7]), c);
-        if (r === rows[0]) { mk.textContent = 'Steam ' + r[8] + '\u00a0coins, 18\u00a0Aug, 14:02'; c.querySelector('.drop-card__name').appendChild(mk); }
+        if (r === rows[0]) { mk.textContent = 'Steam ' + M2(+r[8]) + '\u00a0coins, 18\u00a0Aug\u00a02026, 14:02'; c.querySelector('.drop-card__name').appendChild(mk); }
         b.appendChild(c);
       });
       tbl.appendChild(b);
@@ -299,7 +304,7 @@
 
     var pays = main.querySelector('.money-strip--pays');
     pays.querySelectorAll('.money-strip__case-b, .money-strip__case-f').forEach(function (x) { x.style.setProperty('--case-art', 'var(--art-case-' + k + ')'); }); pays.querySelector('.money-strip__case-sk').src = art(rows[0][0], rows[0][1]);
-    text('.money-strip__p--rtp .money-strip__k', 'Tested RTP, ' + C.n, pays); text('.money-strip__money', ev.toFixed(2), pays);
+    text('.money-strip__p--rtp .money-strip__k', 'Tested RTP, ' + C.n, pays); text('.money-strip__money', M2(ev), pays);
     var bk = pays.querySelectorAll('.money-strip__p')[2]; bk.querySelector('.money-strip__v').firstChild.nodeValue = back.toFixed(1); text('.money-strip__say', 'At least ' + price + '\u00a0coins back.', bk);
 
     var ob = main.querySelector('.observed__t tbody'), o0 = ob.firstElementChild.cloneNode(true); ob.textContent = '';
@@ -310,7 +315,7 @@
       r.className = 'observed__tier observed__tier--r' + t.r; r.querySelector('th').lastChild.nodeValue = t.n; text('.observed__pv', t.ch.toFixed(3) + '%', r);
       var bar = r.querySelector('.observed__bar'); bar.style.setProperty('--p', +t.ch.toFixed(2)); bar.style.setProperty('--o', +seen.toFixed(2));
       r.querySelector('.observed__ov').lastChild.nodeValue = seen.toFixed(2) + '%'; dl.className = 'observed__dl ' + (good ? 'is-up' : 'is-dn');
-      dl.firstChild.textContent = df > 0 ? '▲' : '▼'; dl.childNodes[1].nodeValue = (df > 0 ? '+' : '−') + Math.abs(df).toFixed(2) + '%'; text('.observed__sr', good ? ', in your favour' : ', against you', dl);
+      dl.firstChild.textContent = df > 0 ? '▲' : '▼'; dl.childNodes[1].nodeValue = (df > 0 ? '+' : '−') + Math.abs(df).toFixed(2) + '%'; text('.observed__sr', good ? ', in your favor' : ', against you', dl);
       text('.observed__n', sp(Math.round(60000 / C.p)), r); ob.appendChild(r);
     });
     var why = main.querySelector('.observed__why'); if (why) why.innerHTML = why.innerHTML.replace(/12\.40/g, price);
@@ -337,7 +342,7 @@
     var pz = box.querySelector('.result-prize'); pz.style.setProperty('--item-tier', 'var(--bg-rarity-' + rung(tier) + ')'); pz.querySelector('img').src = art(R.w, R.s);
     text('.result-prize__w', R.w, pz); text('.result-prize__s', R.s, pz);
     var ul = pz.querySelector('.result-prize__axes'), li = ul.firstElementChild; ul.textContent = ''; R.axes.forEach(function (a) { var x = li.cloneNode(true); x.firstElementChild.textContent = a; ul.appendChild(x); });
-    var f = pz.querySelectorAll('.fig'); text('.fig__v', R.won + '\u00a0coins', f[0]); text('.fig__c', 'Value when it was won, ' + nb(R.at), f[0]); text('.fig__v', R.now + '\u00a0coins', f[1]);
+    var f = pz.querySelectorAll('.fig'); text('.fig__v', M2(+R.won) + '\u00a0coins', f[0]); text('.fig__c', 'Value when it was won, ' + nb(R.at), f[0]); text('.fig__v', M2(+R.now) + '\u00a0coins', f[1]);
     var ln = box.querySelector('a.result-line'), to = 'case.html' + (ck === 'ironbound' ? '' : '?case=' + ck); ln.setAttribute('href', to); ln.querySelector('img').src = 'visuals/cases/' + ck + '-c.webp'; text('b', R.kase, ln); text('b + span', 'Opened ' + nb(R.at), ln);
     var pr = box.querySelector('.proof'), cv = pr.querySelectorAll('.copy-value__v'), kv = pr.querySelectorAll('.kv__v'); cv[0].textContent = R.hash; cv[1].textContent = R.seed;
     [R.client, nb(R.nonce), nb(R.ticket), R.range + ', ' + R.w + ' ' + R.s].forEach(function (v, i) { kv[i].textContent = v; });
@@ -354,8 +359,8 @@
     c0 = c0.parentNode.cloneNode(true); meta(ME, n); text('#h1-plr', n); text('.player-head__id', 'ID ' + PEOPLE[n][1]); d.querySelector('.player-head .avatar').replaceWith(face(n, 'xl')); list.textContent = '';
     Object.keys(WHO).filter(function (k) { return WHO[k] === n && k.charAt(0) === 'f'; }).forEach(function (k) {
       var R = ROUNDS[k], c = c0.cloneNode(true), kv = c.querySelectorAll('.kv__v'); c.querySelector('.item-card').style.setProperty('--item-tier', 'var(--bg-rarity-' + rung(R.axes[R.axes.length - 1]) + ')');
-      c.querySelector('.item-card__art img').src = art(R.w, R.s); text('.item-card__w', R.w, c); text('.item-card__s', R.s, c); text('.item-card__wear', R.axes.slice(0, -1).join(', '), c);
-      c.querySelector('.fig__v').lastChild.nodeValue = R.won; kv[0].textContent = R.kase; kv[1].textContent = nb(R.at.slice(0, -7)); c.querySelector('a.button').setAttribute('href', 'result.html?round=' + k); list.appendChild(c);
+      c.querySelector('.item-card__art img').src = art(R.w, R.s); text('.item-card__w', R.w, c); text('.item-card__s', R.s, c); text('.item-card__wear', R.axes.slice(0, -1).join(' · '), c);
+      c.querySelector('.fig__v').lastChild.nodeValue = M2(+R.won); kv[0].textContent = R.kase; kv[1].textContent = nb(R.at.slice(0, -7)); c.querySelector('a.button').setAttribute('href', 'result.html?round=' + k); list.appendChild(c);
     });
   }
 

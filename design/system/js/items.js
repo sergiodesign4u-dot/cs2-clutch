@@ -22,7 +22,7 @@
     { name: 'Litecoin', tick: 'LTC', chain: 'Litecoin', fee: 0.05, rate: 84.20, dp: 6, min: 2, re: /^(ltc1[0-9a-z]{25,60}|[LM][1-9A-HJ-NP-Za-km-z]{26,33})$/, saved: '' },
     { name: 'Tether', tick: 'USDT', chain: 'Tron (TRC-20)', fee: 1.00, rate: 1, dp: 2, min: 5, re: /^T[1-9A-HJ-NP-Za-km-z]{33}$/, saved: '' }
   ];
-  function f2(n) { return (Math.round(n * 100) / 100 || 0).toFixed(2); } /* rounded as pay.js rounds, and never -0.00: selling everything held left a float's -0.00 on the head, found at D-242 */
+  var f2 = KitMoney; /* rounded as pay.js rounds, and never -0.00: selling everything held left a float's -0.00 on the head, found at D-242 */
   function sp(s) { return s.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
   function an(n) { return /^[AEIOU]/.test(n) ? 'an ' : 'a '; }
   function picks() { return [].slice.call(list.querySelectorAll('.item-card__top input[type="checkbox"]')).filter(function (i) { return !i.disabled; }); }
@@ -40,7 +40,7 @@
     d.querySelectorAll('[data-money]').forEach(function (e) {
       var v = f2(M[e.getAttribute('data-money')]), t = e.lastChild;
       if (t && t.nodeType === 3) t.textContent = v; else e.appendChild(d.createTextNode(v));
-      var a = e.closest('a[aria-label]'); if (a) a.setAttribute('aria-label', a.getAttribute('aria-label').replace(/, [\d.]+ coins$/, ', ' + v + ' coins'));
+      var a = e.closest('a[aria-label]'); if (a) a.setAttribute('aria-label', a.getAttribute('aria-label').replace(/, [\d.\u00a0]+ coins$/, ', ' + v + ' coins'));
     });
   }
 
@@ -123,7 +123,7 @@
   function coPaint() {
     if (!co) return;
     var n = NETS[st.net], t = on(), v = t.reduce(function (a, i) { return a + val(i); }, 0), rec = Math.max(0, v - n.fee);
-    co.querySelectorAll('[data-co-net]').forEach(function (b) { b.setAttribute('aria-selected', String(+b.getAttribute('data-co-net') === st.net)); });
+    co.querySelectorAll('[data-co-net]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-co-net') === st.net)); });
     q('[data-co-chain]').textContent = n.chain;
     q('[data-co-lab]').textContent = n.name + ' address';
     q('[data-co-saved]').hidden = !n.saved; q('[data-co-none]').hidden = !!n.saved;
@@ -146,11 +146,12 @@
       else if (!addr) m = an(n.name).charAt(0).toUpperCase() + an(n.name).slice(1) + n.name + ' address is needed. Nothing is sent anywhere without one.';
       else if (!n.re.test(addr)) m = 'That is not ' + an(n.name) + n.name + ' address. Check it and paste it whole: coins sent to a wrong address are lost.';
       else if (v < n.min) m = 'The smallest cash out on ' + n.name + ' is ' + f2(n.min) + ' coins. Tick more, or sell instead.';
-      if (m) { s.className = 'note note--refuse'; s.textContent = m; s.hidden = false; if (window.KitAppear) KitAppear(s); return; }
+      var inp = q('[data-co-in]'), bad = !!m && !!t.length && !(v < n.min && n.re.test(addr)); if (!s.id) s.id = 'co-say'; if (bad) { inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', s.id); } else { inp.removeAttribute('aria-invalid'); inp.removeAttribute('aria-describedby'); }
+      if (m) { if (bad) inp.focus(); s.className = 'note note--refuse'; s.textContent = m; s.hidden = false; if (window.KitAppear) KitAppear(s); return; }
       s.className = 'note note--soft'; s.hidden = false; if (window.KitAppear) KitAppear(s, 'soft');
       s.textContent = 'Requested. ' + ((v - n.fee) / n.rate).toFixed(n.dp) + ' ' + n.tick + ' goes to ' + addr.slice(0, 6) + '…' + addr.slice(-4) + '. It is in History under Cash out.';
       t.forEach(function (i) { receipt(cardOf(i), 'Cash out requested'); });
-      money(0, -v); paint(); q('[data-co-go]').disabled = true;
+      money(0, -v); paint(); q('[data-co-go]').disabled = true; co.querySelector('.dialog__close').focus();
     });
     q('[data-co-saved]').addEventListener('pick', function (e) {
       var inp = q('[data-co-in]'); inp.value = e.detail.index === 0 ? NETS[st.net].saved : ''; if (e.detail.index !== 0) inp.focus();
@@ -163,7 +164,7 @@
     if (one) {
       var c = one.closest('.item-card');
       if (blind(c)) { one.textContent = 'Not sold: its value cannot be read right now'; return; }
-      if (armed(one)) { sell(c); paint(); }
+      if (armed(one)) { var got1 = sell(c), nx = picks()[0]; paint(); tell('Sold, +' + f2(got1) + ' coins.'); if (say) say.classList.remove('note--refuse'); (nx || d.querySelector('[data-sel-all]') || list).focus({ preventScroll: true }); }
       return;
     }
     if (!bar) return;

@@ -13,6 +13,7 @@
   --hist-filter-w: 200px; /* a filter's list beside the others: Last 24 hours and Warsteel Case with their arrow, whole */
 }
 .hist-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); justify-items: start; gap: var(--space-2); min-width: 0; }
+.hist-filters .popover--select .popover__trigger { min-height: var(--size-button-m); } /* a filter is 40, a field of a form 48 (D-329) */
 @container page (width >= 35.5rem) { .hist-filters { grid-template-columns: minmax(0, var(--hist-filter-w)) minmax(0, var(--hist-filter-w)) auto; justify-content: start; gap: var(--space-3); } }
 
 /* THE ROUND ROW: a card on the Drop card's ground; the grade lights the skin's picture alone and never the row (node 5.9, the tint belongs to the item). On a phone the case, the skin, the two figures and the proof stand one
@@ -53,6 +54,11 @@
 /* our own failure, said so: the row in the refusal's wash with its edge, as a ledger row whose proof does not check out */
 .round.is-bad { background: linear-gradient(var(--bg-error-wash), var(--bg-error-wash)), var(--bg-card-deep); box-shadow: inset 0 0 0 var(--size-hairline) var(--line-error), var(--depth-card); }
 
+/* a tablet: the case beside the skin, the figures beside the proof, two rows instead of a phone's four (D-329) */
+@container page (35.5rem <= width < 51.875rem) {
+  .round { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--space-3) var(--space-5); }
+  .round__proof { padding-top: 0; border-top: 0; }
+}
 @container page (width >= 51.875rem) {
   .round { grid-template-columns: minmax(0, 10fr) minmax(0, 13fr) minmax(0, 11fr) minmax(0, 13fr); align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-4); }
   .round__proof { min-height: var(--size-button-l); padding: 0 0 0 var(--space-4); border-top: 0; border-left: var(--size-hairline) solid var(--line-soft); }

@@ -100,7 +100,7 @@
   .outcome:not(.outcome--batch) .outcome__art { justify-self: center; width: var(--outcome-art-s); }
   .outcome--batch .outcome__card { height: var(--outcome-batch-h-s); padding: var(--space-3) var(--space-2) calc(var(--outcome-foot) - var(--space-3)); }
   .outcome--batch .outcome__odds { display: none; }
-  .outcome--batch .outcome__art { width: var(--size-card-art-s); height: var(--outcome-batch-art-s); }
+  .outcome--batch .outcome__art { justify-self: center; width: min(var(--size-card-art-s), 100%); height: var(--outcome-batch-art-s); }
   .outcome--batch .outcome__name { min-width: 0; max-width: 100%; overflow: hidden; }
   .outcome--batch .outcome__s { font-size: var(--size-xs); line-height: 1.1; white-space: normal; overflow: visible; text-overflow: clip; text-wrap: balance; }
   .outcome--batch .outcome__v .fig__v { gap: var(--space-1); font-size: var(--size-xs); }

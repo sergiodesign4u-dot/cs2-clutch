@@ -29,6 +29,10 @@
   .catbar__acts > .button { width: var(--size-tap); padding: 0; }
   .catbar__acts .button__label { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+/* nothing matches: no section to go to, so the acts take the whole bar instead of standing at the end of an empty one (D-329) */
+.catbar__run:not(:has(> :not([hidden]))) { display: none; }
+.catbar__run:not(:has(> :not([hidden]))) + .catbar__acts { flex: 1 1 auto; margin-left: 0; }
+.catbar__run:not(:has(> :not([hidden]))) + .catbar__acts > .button { flex: 1 1 0; }
 @container page (width >= 35.5rem) { .catbar { gap: var(--space-3); padding: var(--space-3); } }
 @container page (width >= 70rem) { .catbar { padding: var(--space-3) var(--space-4); } .catbar__l { display: block; } }
 

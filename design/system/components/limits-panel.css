@@ -46,6 +46,7 @@
 .limits__rows { display: grid; gap: var(--space-2); }
 .limits__rows .field__k { margin: 0; } /* a limit's name is the page's h3, as wireframes/responsible.html draws it (D-248) */
 .limits__ctl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); max-width: 100%; }
+.limits__ctl > .button { min-height: var(--size-field); } /* an act on a field's line is as tall as the field (D-329) */
 .limits__amount { flex: 1 1 var(--limits-amount); min-width: 0; max-width: var(--limits-amount); }
 .limits__period { flex: 1 1 var(--limits-period); min-width: 0; max-width: var(--limits-period); }
 .limits__sr { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* the period's name, the select's aria-label in the grey, heard before its value (D-248) */

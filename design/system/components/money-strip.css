@@ -132,7 +132,7 @@
 
 /* narrower than 820px: the stub is a bar across the top, three panels under it, the Every round plate across the row's top */
 @container money-strip (width <= 51.1875rem) {
-  .money-strip__in { --money-strip-shield-w: 22px; --money-strip-shield-h: 25px; --money-strip-col-b: 188px; --money-strip-col-c: 158px; --money-strip-row-fold-gap: clamp(46px, 9cqw, 54px); --money-strip-fig-max: 190px; --money-strip-hash-grow: 170px; } /* proof-home.css .x6 FOLD 1 */
+  .money-strip__in { --money-strip-shield-w: 22px; --money-strip-shield-h: 25px; --money-strip-col-b: 188px; --money-strip-col-c: 158px; --money-strip-row-fold-gap: var(--space-3); --money-strip-fig-max: 190px; --money-strip-hash-grow: 170px; } /* proof-home.css .x6 FOLD 1 */
   .money-strip__strip { grid-template-columns: minmax(0, 1.25fr) minmax(var(--money-strip-col-b), 1fr) minmax(var(--money-strip-col-c), .85fr); }
   .money-strip__stub { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; gap: var(--space-2-5); padding: var(--space-3) var(--money-strip-pad); border-radius: var(--radius-card) var(--radius-card) 0 0; }
   .money-strip__p--rtp { border-radius: 0 0 0 var(--radius-card); }
@@ -152,7 +152,7 @@
   .money-strip__p--fee::after { content: ''; position: absolute; left: var(--money-strip-pad); right: var(--money-strip-pad); top: 0; height: var(--size-hairline); background: var(--color-plate-rule); }
 }
 @container money-strip (width <= 29.9375rem) {
-  .money-strip__in { --money-strip-case-bottom-s: 34px; --money-strip-row-stack-gap: 48px; --money-strip-skin-rise-s: 44px; } /* the stacked strip: v4's phone cut */
+  .money-strip__in { --money-strip-case-bottom-s: 34px; --money-strip-row-stack-gap: var(--space-3); --money-strip-skin-rise-s: 44px; } /* the stacked strip: v4's phone cut */
   .money-strip__strip { grid-template-columns: minmax(0, 1fr); }
   .money-strip__p--rtp + .money-strip__p { border-radius: 0; }
   .money-strip__p--fee { border-radius: 0 0 var(--radius-card) var(--radius-card); }

@@ -18,6 +18,12 @@ Stage 03a, step 4, written on 11 August 2026. **Revised at step 6** after the tw
 
 ---
 
+## Amended 23 December 2026 by `D-329`. What the flows gained since the grey
+
+**Read these four beside the diagrams, which are not redrawn.** Flow 1: a limit in force, a session that ran out included, refuses Open beside the button with its end date (`D-327`, `D-329`). Deposit: Pay, a new crypto address and the skins route ask the same limits, and the rule about other people's payment methods stands under Pay. Withdrawal: Send refuses when the balance does not cover a dearer copy, with a cheaper copy and a sale as the ways on; after sending, the offer in Steam has its own button (`D-326`). A refusal by country leads to Support, Provably fair and Keep browsing (`D-326`).
+
+---
+
 ## Amended 3 October 2026 by `D-147`. The map and the flows catch up
 
 **Why.** Round 15 of the critique found the map and the flows still describing decisions later ones had reversed, and the node count one short.

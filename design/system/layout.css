@@ -86,7 +86,6 @@ html { scroll-padding-block: var(--space-4) calc(var(--size-bar) + var(--space-4
   .case-head { border-radius: 0; box-shadow: none; } /* edge to edge, square and flat, moved from case-head.css (D-292) */
   .shell__main > :is(.banner, .case-head) { margin-inline: calc(-1 * var(--space-4)); }
   .shell__main > .commit { margin-inline: 0; } /* the commit on the content edge, the column's own 16px */
-  .shell__main > .before { margin-inline: var(--space-3); } /* 12px inside it, v4 .wf-case-info margin-inline max(var(--v4-gutter, 12px), ...) */
   .shell__main > :is(.banner, .case-head):first-child { margin-top: calc(-1 * var(--space-4)); }
 }
 /* a small button at the 44px floor on a phone, in the page column (the shelf state's chips, Withdraw's Remove, D-246; a layer's head is

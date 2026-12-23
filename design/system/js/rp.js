@@ -34,6 +34,10 @@
   var coolEnds = d.querySelector('[data-rp-cool-ends]'), exEnds = d.querySelector('[data-rp-ex-ends]');
   var depRow = d.querySelector('[data-rp-row="dep"]'), depIn = depRow && depRow.querySelector('input');
 
+  var DAYS = { 'per day': 1, 'per week': 7, 'per month': 30 };
+  function excl(L) { return state === 'excl' || !!L.excl; }
+  function forcePer() { var e = d.querySelector('[data-rp-force="dep"] .limits__e'), m = e && /per (day|week|month)/.exec(e.textContent); return m ? m[0] : 'per day'; }
+
   /* the deposit limit in force, one figure: the list in What is in force now, the field */
   function showDep(dep) {
     var li = d.querySelector('[data-rp-force="dep"]'), list = d.querySelector('.limits__list');
@@ -63,6 +67,7 @@
     var L2 = get(); if (exEnds) exEnds.textContent = 'Ends ' + EX_END[q('x')];
     showDep(L2.dep); showSession(L2.session);
   }
+  if (state === 'over' && get().session) { showDep(get().dep); showSession(get().session); } /* the player's own limits, the sample only where none is stored (D-152) */
   /* the status line where nothing is drawn as set: what this session set, said once, with the way to what is in force */
   function rpSay() {
     if (state !== 'none' || !account || !say) return;
@@ -71,12 +76,13 @@
     if (L.session) bits.push('a session limit of ' + L.session + (L.sessionNext ? ', ' + L.sessionNext + ' from 22 Aug 2026, 09:31' : ''));
     if (L.excl) bits.push('a self exclusion until ' + L.excl.until);
     else if (L.cool && Date.parse(L.cool + ':00Z') > NOW) bits.push('a cool down until ' + fmt(Date.parse(L.cool + ':00Z')));
+    var ended = !L.excl && !(L.cool && Date.parse(L.cool + ':00Z') > NOW) && KitLimits.over(L); if (ended) bits.push('your session has ended, and opening returns 22 Aug 2026, 09:31');
     if (!bits.length) return;
-    var route = L.excl ? 'responsible-excluded.html?x=' + encodeURIComponent(L.excl.per) : (L.cool && Date.parse(L.cool + ':00Z') > NOW) ? 'responsible-in-force.html?c=' + encodeURIComponent(L.coolPer || '24 hours') : '';
+    var route = L.excl ? 'responsible-excluded.html?x=' + encodeURIComponent(L.excl.per) : (L.cool && Date.parse(L.cool + ':00Z') > NOW) ? 'responsible-in-force.html?c=' + encodeURIComponent(L.coolPer || '24 hours') : ended ? 'responsible-session.html' : '';
     say.textContent = 'In force: ' + bits.join('; ') + '.';
     if (route) { say.appendChild(d.createTextNode(' ')); var a = d.createElement('a'); a.className = 'link'; a.href = route; a.textContent = 'What is in force'; say.appendChild(a); }
   }
-  if (state === 'none' && !page.hasAttribute('data-rp-pinned')) rpSay();
+  if (state === 'none' && !page.hasAttribute('data-rp-pinned')) { if (account && get().dep) showDep(get().dep); rpSay(); }
 
   /* 6.2, the confirmation: the period chosen on the row restated with its end; two acts of equal weight; focus held inside */
   var layer = d.getElementById('exclude-layer'), opener = null;
@@ -123,31 +129,34 @@
       /* the reason is the reason, round 15: 0 and -5 were told to enter an amount */
       if (!raw) { answer(row, 'Nothing was set: enter an amount first.', true); return; }
       if (!(v > 0)) { answer(row, 'Nothing was set: a limit has to be more than 0.', true); return; }
-      var cur = parseFloat(page.getAttribute('data-rp-limit') || '0'), per = val(row);
-      if (state === 'excl' && cur && v > cur) { answer(row, 'Nothing changed: a self exclusion is running, so a limit can only be tightened.', true); return; }
-      if (cur && v > cur) { L.depNext = { amt: v.toFixed(2), per: per }; put(L); rpSay(); answer(row, 'Saved. A looser limit applies in 24 hours.'); return; }
+      /* what is in force is what this session stored, or a state page's own sample; looser is more money at once or more a day, so a longer period cannot carry a raise past the 24 hours (D-329) */
+      var per = val(row), now = L.dep || (page.hasAttribute('data-rp-limit') ? { amt: page.getAttribute('data-rp-limit'), per: forcePer() } : null);
+      var looser = now && (v > +now.amt || v / DAYS[per] > now.amt / DAYS[now.per]);
+      if (excl(L) && looser) { answer(row, 'Nothing changed: a self exclusion is running, so a limit can only be tightened.', true); return; }
+      if (looser) { L.dep = L.dep || now; L.depNext = { amt: v.toFixed(2), per: per }; put(L); rpSay(); answer(row, 'Saved. A looser limit applies in 24 hours.'); return; }
       L.dep = { amt: v.toFixed(2), per: per }; delete L.depNext; put(L); showDep(L.dep); rpSay();
       answer(row, 'Saved. It applies now.'); return;
     }
     if (act === 'session') {
-      var sv = val(row), min = function (t) { return parseFloat(t) * (/hour/.test(t) ? 60 : 1); };
-      if (L.session && min(sv) > min(L.session)) { L.sessionNext = sv; put(L); rpSay(); answer(row, 'Saved. The longer session applies in 24 hours; until then it stays ' + L.session + '.'); return; }
-      L.session = sv; delete L.sessionNext; put(L); showSession(sv); rpSay(); answer(row, 'Saved. It applies now.'); return; }
+      var sv = val(row), min = function (t) { return parseFloat(t) * (/hour/.test(t) ? 60 : 1); }, li = d.querySelector('[data-rp-force="session"] .limits__e'), was = L.session || (li && li.textContent.trim());
+      if (was && min(sv) > min(was) && excl(L)) { answer(row, 'Nothing changed: a self exclusion is running, so a limit can only be tightened.', true); return; }
+      if (was && min(sv) > min(was)) { L.session = was; L.sessionAt = L.sessionAt || Date.now(); L.sessionNext = sv; put(L); rpSay(); answer(row, 'Saved. The longer session applies in 24 hours; until then it stays ' + was + '.'); return; }
+      L.session = sv; L.sessionAt = L.sessionAt || Date.now(); /* one visit, one clock: a second Save never starts it again */ delete L.sessionNext; put(L); showSession(sv); rpSay(); answer(row, 'Saved. It applies now.'); return; }
     if (act === 'cool') {
       if (state === 'excl') { answer(row, 'Nothing changed: the self exclusion already closes everything a cool down would, until it ends.', true); return; }
       /* a cool down adds nothing to an exclusion, round 17 */
       if (L.excl) { answer(row, 'Nothing changed: a self exclusion runs until ' + L.excl.until + ', and a cool down inside it would add nothing.', true); return; }
-      var cp = val(row), end = NOW + (COOL[cp] || 1) * 864e5, curEnd = page.getAttribute('data-rp-cool-end');
+      var cp = val(row), end = NOW + (COOL[cp] || 1) * 864e5, curEnd = page.getAttribute('data-rp-cool-end') || (L.cool && Date.parse(L.cool + ':00Z') > NOW ? L.cool : '');
       if (!curEnd) { L.cool = iso(end); L.coolPer = cp; put(L); location.href = 'responsible-in-force.html?c=' + encodeURIComponent(cp); return; }
       /* a running cool down extends and never shortens, round 15 */
       var ct = Date.parse(curEnd + ':00Z');
       if (end <= ct) { answer(row, 'Nothing changed: the cool down already runs until ' + fmt(ct) + ', and it cannot be shortened.', true); return; }
       page.setAttribute('data-rp-cool-end', iso(end)); L.cool = iso(end); L.coolPer = cp; put(L);
       if (coolEnds) coolEnds.textContent = 'Ends ' + fmt(end);
-      answer(row, 'Extended. It now ends ' + fmt(end) + '.'); return;
+      rpSay(); answer(row, 'Extended. It now ends ' + fmt(end) + '.'); return;
     }
     if (act === 'exclude') {
-      if (state === 'excl') { answer(row, 'Nothing changed here: a self exclusion that is running cannot be lifted or shortened. Support can lengthen it.', true); return; }
+      if (excl(L)) { answer(row, 'Nothing changed here: a self exclusion that is running cannot be lifted or shortened. Support can lengthen it.', true); return; }
       if (layer) openExcl(val(row), b);
     }
   });

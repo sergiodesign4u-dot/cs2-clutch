@@ -397,6 +397,7 @@ Columns are the account state. **The page reads in full for a guest**, which is 
 | `responsible-confirm.html` | Self exclusion confirmation | `6.2` |
 | `responsible-in-force.html` | Boundary in force | `6.3` |
 | `responsible-excluded.html` | Self excluded | `6.3` |
+| `responsible-session.html` | The session has ended, `D-329`: opening and adding funds return the next day, sending to Steam and reading stay. No grey original | `6.3` |
 
 ---
 

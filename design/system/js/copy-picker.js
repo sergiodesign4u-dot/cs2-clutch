@@ -24,7 +24,7 @@
       [61.20, 0.2214378, 0], [62.75, 0.3011462, 4], [64.10, 0.1893350, 0], [66.90, 0.2650014, 0], [69.40, 0.3377921, 5]] }
   };
 
-  function fmt(n) { return (Math.round(n * 100) / 100).toFixed(2); }
+  var fmt = KitMoney;
   function signed(n) { return (n >= 0 ? '+' : '\u2212') + fmt(Math.abs(n)); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function add(p) { for (var i = 1; i < arguments.length; i++) p.appendChild(arguments[i]); return p; }
@@ -40,6 +40,7 @@
       var s = SHELF[k], o = s.offers.map(function (x) { return { p: x[0], f: x[1], stk: x[2] }; });
       var lo = o.length ? Math.min.apply(null, o.map(function (x) { return x.p; })) : s.ours;
       return { key: k, id: uid + '-' + i, s: s, name: s.w + ' ' + s.s, offers: o, steam: Math.round(lo * 112) / 100, pick: o.length ? 0 : -1 }; });
+    var start = +(/[?&]balance=([\d.]+)/.exec(location.search) || [])[1] || (root.hasAttribute('data-wd-balance') ? +root.getAttribute('data-wd-balance') : 74.20), lack = null; /* ?balance= shows the refusal when the coins do not cover the copy (D-329) */
     var sold = 0, all = function (a) { return [].slice.call(root.querySelectorAll('[data-settle-' + a + ']')); };
 
     function badge(b, p, steam) { var pct = Math.round((p / steam - 1) * 100); b.className = 'badge' + (pct < 0 ? ' badge--good' : ' badge--status'); b.textContent = (pct > 0 ? '+' : '') + pct + '% vs Steam'; return b; }
@@ -110,18 +111,19 @@
     function paint() {
       var total = 0, going = 0;
       rows.forEach(function (r) {
-        var o = r.offers[r.pick], dd = r.dd; dd[0].textContent = fmt(r.s.ours);
+        var o = r.offers[r.pick], dd = r.dd, gold = function (n, t) { n.textContent = ''; add(n, coin(), document.createTextNode(t)); }; gold(dd[0], fmt(r.s.ours));
         if (!o) { dd[1].textContent = 'None on sale'; dd[2].textContent = r.removed ? 'Sold' : 'Not going out'; [1, 2].forEach(function (i) { dd[i].className = 'is-word'; }); return; }
-        var d = r.s.ours - o.p; dd[1].textContent = fmt(o.p); dd[2].textContent = signed(d); dd[2].className = d >= 0 ? 'is-up' : '';
+        var d = r.s.ours - o.p; gold(dd[1], fmt(o.p)); gold(dd[2], signed(d)); dd[2].className = d >= 0 ? 'is-up' : '';
         r.fl.textContent = 'Float ' + o.f.toFixed(7); r.st.textContent = stickers(o.stk); badge(r.bd, o.p, r.steam); r.wear.style.setProperty('--wear', (o.f * 100).toFixed(1) + '%');
         if (!r.removed) { total += d; going++; }
       });
       total = Math.round(total * 100) / 100;
-      var bal = 74.20 + sold, put = function (a, t) { all(a).forEach(function (n) { n.textContent = t; }); };
+      var bal = start + sold, put = function (a, t) { all(a).forEach(function (n) { n.textContent = t; }); };
       put('way', !going ? 'Nothing settles' : total >= 0 ? 'Goes onto your balance' : 'Taken from your balance');
       put('sum', fmt(Math.abs(total))); put('now', fmt(bal) + ' coins'); put('after', fmt(bal + total) + ' coins');
       put('go', going ? 'Send ' + going + (going === 1 ? ' item' : ' items') + ' to Steam' : 'Nothing to send'); put('go-short', going ? 'Send ' + going + (going === 1 ? ' item' : ' items') : 'Nothing to send');
       if (going) all('refuse').forEach(function (n) { n.hidden = true; });
+      lack = going && bal + total < 0 ? { need: -total, have: bal } : null; if (lack) put('after', 'Not enough coins');
       return going;
     }
 
@@ -130,6 +132,7 @@
     paint();
     all('go').concat(all('go-short')).forEach(function (b) { b.addEventListener('click', function () {
       if (!paint()) { all('refuse').forEach(function (n) { n.hidden = false; n.textContent = 'Nothing is going out: every item was removed or has no copy on sale. Change what is selected.'; if (window.KitAppear) KitAppear(n); }); return; }
+      if (lack) { all('refuse').forEach(function (n) { n.hidden = false; n.innerHTML = 'Nothing was sent: this takes ' + fmt(lack.need) + ' coins and you have ' + fmt(lack.have) + '. Pick a cheaper copy, or <a class="link" href="account.html">sell the item</a> instead.'; if (window.KitAppear) KitAppear(n); }); return; }
       if (root.hasAttribute('data-wd-fixed')) return; /* on the stand the act goes nowhere */
       strike(rows.filter(function (r) { return !r.removed && r.pick >= 0; }).map(function (r) { var o = r.offers[r.pick]; return { k: r.key, p: o.p, f: o.f }; }));
     }); });
@@ -137,7 +140,7 @@
   /* what the press settled travels to the clock in this tab's own store, the grey's mountClockStruck (D-155): which copies, at what price, and on a
      second send what the first one had already added. With no store the clock shows its own sample. */
   var KEY = 'wd-struck';
-  function strike(items, prior, hist) { try { sessionStorage.setItem(KEY, JSON.stringify({ items: items, prior: prior || 0, hist: hist || '' })); } catch (e) {} location.href = 'withdraw-clock.html'; }
+  function strike(items, prior, hist) { try { sessionStorage.setItem(KEY, JSON.stringify({ items: items, prior: prior || 0, hist: hist || '', bal: +(/[?&]balance=([\d.]+)/.exec(location.search) || [])[1] || 74.20 })); } catch (e) {} location.href = 'withdraw-clock.html'; }
   var again = document.querySelector('[data-wd-again]');
   if (again) again.addEventListener('click', function (e) { e.preventDefault(); var h = document.querySelector('[data-wd-record]'), k = again.getAttribute('data-wd-again'), o = SHELF[k].offers[0]; strike([{ k: k, p: o[0], f: o[1] }], +again.getAttribute('data-wd-prior'), h ? h.innerHTML : ''); });
 
@@ -155,7 +158,7 @@
     put('ours', fmt(ours)); put('cost', fmt(cost)); put('sum', fmt(Math.abs(d))); put('way', d >= 0 ? 'Added to your balance' : 'Taken from your balance');
     if (st.prior) { var p = document.querySelector('[data-struck-prior]'); p.hidden = false; p.querySelector('.kv__v').textContent = fmt(st.prior) + ' coins'; }
     if (st.hist) { var h = document.querySelector('[data-struck-hist]'); h.hidden = false; h.querySelector('ol').innerHTML = st.hist + '<li class="steps__i is-done"><span class="steps__n">Trade offer sent again</span><span class="steps__t">21 Aug 2026, 09:31</span><span class="steps__who">waiting on you</span></li>'; }
-    [['balance', 74.20 + d], ['held', 140.95 - ours]].forEach(function (m) { var n = document.querySelector('[data-money="' + m[0] + '"]'); if (!n) return; var v = fmt(m[1]), a = n.closest('[aria-label]'); n.lastChild.textContent = v; if (a) a.setAttribute('aria-label', a.getAttribute('aria-label').replace(/[\d.]+(?= coins)/, v)); });
+    [['balance', (st.bal || 74.20) + d], ['held', 140.95 - ours]].forEach(function (m) { var n = document.querySelector('[data-money="' + m[0] + '"]'); if (!n) return; var v = fmt(m[1]), a = n.closest('[aria-label]'); n.lastChild.textContent = v; if (a) a.setAttribute('aria-label', a.getAttribute('aria-label').replace(/[\d.\u00a0]+(?= coins)/, v)); });
   }
   [].forEach.call(document.querySelectorAll('[data-wd-root]'), mount);
   [].forEach.call(document.querySelectorAll('[data-wd-clock]'), clock);

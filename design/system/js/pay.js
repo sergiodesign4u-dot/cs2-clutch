@@ -18,7 +18,8 @@
   var d = document;
   function q(k) { var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search); return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : null; }
   var LIM = window.KitLimits || { get: function () { return {}; }, left: function () { return null; } }; /* the limits the player set, kit.js (D-327); the kit's own pages show a panel without it */
-  function money(n) { return (Math.round(n * 100) / 100).toFixed(2); }
+  var money = KitMoney;
+  function raw(n) { return (Math.round(n * 100) / 100).toFixed(2); } /* a field and an address carry the figure without its space */
 
   /* every coin its own network, address, rate and minimum, the grey's samples (wireframes/_nav.js COINS, D-124) */
   var COINS = {
@@ -99,8 +100,11 @@
       setTimeout(function () { location.href = go.href; }, 2000);
     }
     window.addEventListener('pageshow', function (e) { if (!e.persisted || !note) return; note.remove(); note = null; go.removeAttribute('aria-busy'); go.textContent = words; if (dock) dock.classList.remove('is-sending'); locked.forEach(function (x) { x.disabled = false; }); });
-    amt.addEventListener('input', function () { var c = clean(amt.value); if (c !== amt.value) amt.value = c; unsay(act); paint(); });
-    presets.forEach(function (o) { o.addEventListener('click', function () { amt.value = money(parseFloat(o.textContent.replace(/[^0-9.]/g, ''))); unsay(act); paint(); amt.focus(); }); });
+    /* the field a refusal is about is marked and tied to its reason, until it is typed in (D-329) */
+    function wrong(f, id) { [amt, mail].forEach(function (x) { if (!x) return; if (x === f) { x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-describedby', id); } else { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); } }); }
+    if (mail) mail.addEventListener('input', function () { wrong(null); unsay(act); });
+    amt.addEventListener('input', function () { wrong(null); var c = clean(amt.value); if (c !== amt.value) amt.value = c; unsay(act); paint(); });
+    presets.forEach(function (o) { o.addEventListener('click', function () { amt.value = raw(parseFloat(o.textContent.replace(/[^0-9.]/g, ''))); wrong(null); unsay(act); paint(); amt.focus(); }); });
     if (box) box.addEventListener('change', function () { if (box.checked) { terms.classList.remove('is-missing'); unsay(act); } });
     go.addEventListener('click', function (e) {
       var v = parseFloat(amt.value) || 0, ceil = go.hasAttribute('data-ceiling') ? parseFloat(go.getAttribute('data-ceiling')) : LIM.left();
@@ -110,9 +114,10 @@
               : mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim()) ? 'Nothing went through: the receipt needs an email address it can reach.' : '';
       var needTerms = box && !box.checked;
       if (go.getAttribute('aria-busy')) { e.preventDefault(); return; }
-      if (!why && !needTerms) { go.setAttribute('href', 'deposit-crediting.html?a=' + money(v) + '&m=' + encodeURIComponent(method(pane))); if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); send(v); return; }
+      if (!why && !needTerms) { go.setAttribute('href', 'deposit-crediting.html?a=' + raw(v) + '&m=' + encodeURIComponent(method(pane))); if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); send(v); return; }
       e.preventDefault();
-      if (!needTerms) { say(act, why, true, true); amt.focus(); return; }
+      var at = /email/.test(why) ? mail : amt;
+      if (!needTerms) { var sp = say(act, why, true, true); if (!sp.id) sp.id = 'pay-why-' + (++n); wrong(at, sp.id); at.focus(); return; }
       say(act, 'Nothing went through: the Terms of use and the Refund and payments policy have not been accepted yet.', true, true);
       terms.classList.remove('is-missing'); void terms.offsetWidth; terms.classList.add('is-missing'); box.focus();
     });
@@ -179,14 +184,15 @@
       numAt(pane.querySelector('.dock__bonus-v'), money(b));
       var c = pane.querySelector('.dock__rate'); if (c) c.textContent = k;
       go.textContent = on.length ? 'Add ' + k : 'Pick a skin';
-      go.setAttribute('href', 'deposit-crediting.html?a=' + money(sum + b) + '&m=' + encodeURIComponent('CS2 skins'));
+      go.setAttribute('href', 'deposit-crediting.html?a=' + raw(sum + b) + '&m=' + encodeURIComponent('CS2 skins'));
       if (on.length) unsay(act);
     }
     picks.forEach(function (i) { i.addEventListener('change', paint); });
     go.addEventListener('click', function (e) {
       var on = picks.filter(function (i) { return i.checked; }), sum = on.reduce(function (a, i) { return a + val(i); }, 0), left = LIM.left();
       var why = !on.length ? 'Nothing went through: no skin is ticked.' : left === null || sum <= left ? '' : left ? 'Nothing went through: your deposit limit leaves $' + money(left) + ' this period.' : 'Nothing went through: your deposit limit is reached for this period.';
-      if (why) { e.preventDefault(); say(act, why, true, true); } });
+      if (why) { e.preventDefault(); say(act, why, true, true); return; }
+      if (LIM.paid && !(e.metaKey || e.ctrlKey || e.shiftKey)) LIM.paid(sum); /* skins count toward the limit as a card does (D-329) */ });
     paint();
   }
 

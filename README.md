@@ -6,11 +6,21 @@ A platform for opening CS2 skin cases, designed stage by stage against its close
 
 ## Where we are
 
-**Stage 12, Rollout, is closed.** The whole product is in colour: 19 of 19 screens, 133 of 133 grey pages. [The stage in numbers](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/pixel-proof.html#stage12) · [the audit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/audit-12.html)
+**Stage 12, Rollout, is closed.** The whole product is in colour: 19 of 19 screens, 133 of 133 grey pages. [The stage in numbers](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/pixel-proof.html#stage12) · [the last audit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/audit-close.html)
 
-**Next:** stage 13, Handoff. It has not begun.
+**Next:** stage 13, Handoff. It has not begun. It starts from the rows marked "for the handoff" in `design/kit/docs/backlog.md` and the builders' questions in `design/kit/docs/rollout.md`.
 
-**Not checked yet:** a real iPhone and Firefox.
+**Not checked yet:** a real iPhone, Firefox and a screen reader.
+
+## Run it
+
+No build and nothing to install. From this folder:
+
+```
+python3 -m http.server 8765
+```
+
+Then open `http://127.0.0.1:8765/` for the roadmap, or `http://127.0.0.1:8765/design/index.html` for the product. If a page looks old, reload it without the cache. The check tools in `design/kit/tools/` run on node with Playwright and take the address as their argument.
 
 ## Status
 
@@ -33,7 +43,7 @@ This table and `_nav.js` are the only places where status is kept.
 | 12 | Rollout | Done, 23 December 2026 | the whole product in colour | [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout) |
 | 13 | Handoff | Not started | | |
 
-Every grey page now has its coloured copy. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 325 records so far.
+Every grey page now has its coloured copy. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 329 records so far.
 
 ## How the work runs
 

@@ -320,6 +320,7 @@
         { file: 'batch-5.html', label: 'Blocks for Send to Steam and Deposit', about: 'What the two money screens lacked: the copy picker and its shelf, the total beside Send, the payment being sent and the payment landing, live, wide and on a phone, before the screens change.' },
         { file: 'critique-12.html', label: 'The whole product, the critique', about: 'Stage 12, step 7: what two instruments found over all 19 screens, what is the founder\'s to decide, what is corrected and what was withdrawn.' },
         { file: 'audit-12.html', label: 'Everything so far, the audit', about: 'Stage 12, before the close: the look, the behaviour, the research, the system and the words, checked after the corrections.' },
+        { file: 'audit-close.html', label: 'After the close, the last audit', about: 'Stage 12, after the close: the look, the behaviour, a new reader and the source, before stage 13.' },
         { file: 'whole-product.html', label: 'The whole product, counted', about: 'The third census, the first over all 19 screens: one job in several forms, a control without a form, and what the system draws and no screen wears, with what waits for the founder.' },
         { file: 'pixel-proof.html', label: 'The proof', about: 'Every screen of the sample before the move onto the system and after it, each difference with the row that explains it; the critique by class, the audit, the consolidation and the census in numbers.' } ] }
     ]

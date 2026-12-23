@@ -27,6 +27,7 @@
   /* THE LIMITS A PLAYER SET (node 6.1), read by every page, as sessBoundary does in wireframes/_nav.js (D-152, D-327). rp.js writes them. A cool down or a self
      exclusion closes opening (stage.js asks here) and every way to add funds: a way in goes to what is in force, an act that pays refuses beside itself. A
      deposit limit caps what a payment may be; what is already in this period is the sample History prints. Sending items to Steam is never closed */
+  window.KitMoney = window.KitMoney || function (n) { return (Math.round(n * 100) / 100 || 0).toFixed(2).replace(/\B(?=(\d{3})+\.)/g, '\u00a0'); }; /* D-329, samples.js has the same */
   var IN = { 'per day': 0, 'per week': 50, 'per month': 119.6 };
   window.KitLimits = {
     get: function () { try { return JSON.parse(sessionStorage.getItem('cs2-limits') || '{}') || {}; } catch (e) { return {}; } },
@@ -34,7 +35,13 @@
       var L = account ? this.get() : {}, M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], t = L.cool ? Date.parse(L.cool + ':00Z') : 0, x = new Date(t);
       if (L.excl) return { name: 'self exclusion', until: L.excl.until, route: 'responsible-excluded.html?x=' + encodeURIComponent(L.excl.per) };
       if (t > Date.UTC(2026, 7, 21, 9, 31)) return { name: 'cool down', until: x.getUTCDate() + ' ' + M[x.getUTCMonth()] + ' ' + x.getUTCFullYear() + ', 09:31', route: 'responsible-in-force.html?c=' + encodeURIComponent(L.coolPer || '24 hours') };
+      if (this.over(L)) return { name: 'session limit', until: '22 Aug 2026, 09:31', route: 'responsible-session.html' };
       return null;
+    },
+    /* a session limit runs on the visit's own clock from the moment it was saved; ?session=over ends it at once, to see the state (D-329) */
+    over: function (L) {
+      if (/[?&]session=over\b/.test(location.search)) { L.session = L.session || '2 hours'; L.sessionAt = 1; try { sessionStorage.setItem('cs2-limits', JSON.stringify(L)); } catch (e) {} }
+      return !!(L.session && L.sessionAt && Date.now() - L.sessionAt >= parseFloat(L.session) * (/hour/.test(L.session) ? 36e5 : 6e4));
     },
     left: function () { var D = account && this.get().dep; return D ? Math.max(0, Math.round((D.amt - (IN[D.per] || 0) - this.spent()) * 100) / 100) : null; },
     /* what this visit has paid in counts too, whichever period the limit has (D-327) */
@@ -43,9 +50,9 @@
   };
   if (account) d.addEventListener('click', function (e) {
     var S = KitLimits.shut(); if (!S) return;
-    var pay = e.target.closest('.pay-panel__route .dock__act .button, .pay-panel__side .field__acts .button, a[href*="deposit-crediting"]');
+    var pay = e.target.closest('.pay-panel__route .dock__act .button, .pay-panel__side .field__acts .button, .copy-value__row a[href*="deposit-crypto"], a[href*="deposit-crediting"]');
     if (pay && pay.closest('.pay-panel')) {
-      e.preventDefault(); e.stopPropagation(); var at = pay.closest('.dock__act, .field__acts') || pay, p = at.previousElementSibling;
+      e.preventDefault(); e.stopPropagation(); var at = pay.closest('.dock__act, .field__acts, .copy-value__row') || pay, p = at.previousElementSibling;
       if (!p || !p.hasAttribute('data-shut')) { p = d.createElement('p'); p.className = 'note note--refuse'; p.setAttribute('data-shut', ''); p.setAttribute('role', 'status'); at.before(p); }
       p.innerHTML = 'Nothing went through: adding funds is closed until ' + S.until + ' by the ' + S.name + ' you set. <a class="link" href="' + S.route + '">What is in force</a>';
       if (window.KitAppear) KitAppear(p); p.scrollIntoView({ block: 'center' }); return;
@@ -149,6 +156,10 @@
   /* the Daily ladder's one open control, as v4's daily-home.js answered it (D-220): the tier reads Opened today and the line says where the
      reveal runs; it was left dead when Home was assembled, found and fixed at D-246 */
   function openTier(b) {
+    var S = KitLimits.shut(), say0 = b.closest('.daily').querySelector('.daily__say');
+    if (S) { /* the daily case is an open like any other: a limit in force refuses it here too (D-329) */
+      if (say0) { say0.innerHTML = '<span class="note note--refuse">Not opened: opening cases is closed until ' + S.until + ' by the ' + S.name + ' you set. <a class="link" href="' + S.route + '">What is in force</a></span>'; say0.setAttribute('role', 'status'); KitAppear(say0); }
+      return; }
     var li = b.closest('.daily__tier'), panel = li.closest('.daily'), name = li.querySelector('.daily__name').textContent, done = panel.querySelector('.daily__chip--opened'), say = panel.querySelector('.daily__say');
     if (done) b.replaceWith(done.cloneNode(true)); else b.remove();
     li.classList.remove('is-live');
@@ -219,7 +230,7 @@
   var ck = null, ckBox = null, ckLive = null, ckFrom = null;
   function ckRead() { try { return JSON.parse(sessionStorage.getItem('cs2-cookie')); } catch (e) { return null; } }
   function ckBody(s, ask) {
-    var policy = d.querySelector('.footer__link[href*="doc=cookie"]'), href = policy ? policy.getAttribute('href') : '#cookie-policy';
+    var policy = d.querySelector('.footer__link[href*="legal-cookie"]'), href = policy ? policy.getAttribute('href') : '#cookie-policy';
     var acts = '<div class="consent__acts"><button class="button button--ghost button--m button--tap" type="button" data-ck="all">Accept all</button><button class="button button--ghost button--m button--tap" type="button" data-ck="none">Reject all</button></div>';
     var link = '<a class="link link--tap" href="' + href + '">Cookie policy</a>';
     if (ask) return '<div class="consent__in"><div class="consent__t"><p class="consent__h" id="consent-h">Before we store anything on your device</p>' +
@@ -231,7 +242,7 @@
       (s.changed ? '<p class="consent__p">Your new answer applies from the moment you save it. It does not undo what was collected while the old answer stood.</p>' : '') +
       '<ul class="consent__list"><li><div class="consent__fixed"><span class="consent__on">ON</span><span class="consent__row"><b>Strictly necessary</b><span>Signing you in, keeping you signed in, security, and remembering the answer you give here. <strong>Always on.</strong></span></span></div></li>' +
       row('a', 'Analytics', 'Counting how many people use each part of the site, so we can tell what is working. Nothing here identifies you to anyone outside this company.') + row('m', 'Marketing', 'Measuring whether an advert brought you here.') + '</ul>' +
-      '<div class="consent__rec">' + (s.at ? kv('Your answer, as we have it', 'Analytics ' + (s.a ? 'on' : 'off') + ', marketing ' + (s.m ? 'on' : 'off')) + kv('Saved', s.at) + kv('Under', 'Cookie policy v3') :
+      '<div class="consent__rec">' + (s.at ? kv('Your answer, as we have it', 'Analytics ' + (s.a ? 'on' : 'off') + ', marketing ' + (s.m ? 'on' : 'off')) + kv('Saved', s.at) + kv('Under', 'Cookie policy v1') :
         '<span class="kv kv--m"><span class="kv__k">Your answer, as we have it</span></span><p class="note">Nothing recorded yet. Until you answer, only the strictly necessary set is stored.</p>') + '</div></div>' +
       '<div class="consent__foot">' + acts + '<div class="consent__more"><button class="button button--ghost button--s" type="button" data-ck="save">Save my choices</button>' + link + '</div></div></div>';
   }
@@ -249,7 +260,7 @@
     try { if (kept) sessionStorage.setItem('cs2-cookie', JSON.stringify(ck)); } catch (e) { kept = false; }
     if (!kept) ck = {}; /* a browser that stores nothing is never told its answer was saved (D-318, audit) */
     ckBox.hidden = true; ckRoom(); ckLive.textContent = kept ? 'Your choice is saved. You can change it from Cookie settings at the foot of any page.' : 'This browser does not let the site store your choice, so we will ask again. Only the strictly necessary set runs meanwhile.';
-    if (ckFrom && ckFrom.focus) ckFrom.focus({ preventScroll: true }); ckFrom = null;
+    var to = ckFrom && ckFrom.isConnected ? ckFrom : d.querySelector('.shell__main'); if (to) { if (to !== ckFrom && !to.hasAttribute('tabindex')) to.tabIndex = -1; to.focus({ preventScroll: true }); } ckFrom = null; /* never to the top of the page (D-329) */
   }
   window.KitConsent = { html: function (state) { return ckBody(CK[state], CK[state].ask); } }; /* the stand draws every state from here, cookie-consent.html */
   if (shell) { ckLive = d.createElement('span'); ckLive.className = 'consent__sr'; ckLive.setAttribute('role', 'status'); d.body.appendChild(ckLive);

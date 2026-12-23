@@ -1789,17 +1789,37 @@ Every wording each mark caught, counted over the unique strings of sections 1 an
 
 ## Written for D-327, 23 December 2026
 
-| Where | String | Why |
-|---|---|---|
-| Catalogue, What the numbers mean | the rule of the risk band, as printed on the page | the band is counted from the table |
-| Case screen, Open | Not opened: opening cases is closed until {date} by the {limit} you set. What is in force | a limit holds where the money goes |
-| Case screen, after a sale | It is sold. The coins are on your balance. | the saved line goes with the item |
-| Responsible play, Deposit limit | A crypto transfer sent from your own wallet cannot be stopped, so it still arrives and counts toward the limit. | told before Save |
-| Profile, messages | How a daily case opens. Wager 5.00 coins on cases since 00:00 UTC and Silver opens for the day. More wagered opens a higher tier. The count starts again at 00:00 UTC and nothing carries over. See the daily cases | the case is earned, not free |
-| Profile, messages | Delete all {n} for good? / You deleted them. New ones will be listed here. You can switch this channel off in Settings. | a second press, and true words after |
-| Settings, Country | Saved. Last changed {date} | the press answers |
-| History, a round with no proof | This round is older than the ledger, which began on 12 January 2026. No seed or nonce was kept, so ... | the exception has a date |
-| Home, questions | Every round since 12 January 2026 has a proof you can recompute without an account. | the same |
-| Send to Steam, paused | Why, and what happens next / This withdrawal waits below, unchanged. | one title, one reason |
-| Send to Steam, upheld | The check is over. We checked three deposits made with payment methods in different names, and withdrawals stay paused. Your balance and items stay yours. / Withdrawals stay paused: three deposits were made with payment methods in different names. Appeal closed. | the check is not running any more |
-| Deposits, Withdrawals | Amount | Credited stood over a declined payment |
+| Key | Where | String | Why |
+|---|---|---|---|
+| D327-1 | Catalogue, What the numbers mean | the rule of the risk band, as printed on the page | the band is counted from the table |
+| D327-2 | Case screen, Open | Not opened: opening cases is closed until {date} by the {limit} you set. What is in force | a limit holds where the money goes |
+| D327-3 | Case screen, after a sale | It is sold. The coins are on your balance. | the saved line goes with the item |
+| D327-4 | Responsible play, Deposit limit | A crypto transfer sent from your own wallet cannot be stopped, so it still arrives and counts toward the limit. | told before Save |
+| D327-5 | Profile, messages | How a daily case opens. Wager 5.00 coins on cases since 00:00 UTC and Silver opens for the day. More wagered opens a higher tier. The count starts again at 00:00 UTC and nothing carries over. See the daily cases | the case is earned, not free |
+| D327-6 | Profile, messages | Delete all {n} for good? / You deleted them. New ones will be listed here. You can switch this channel off in Settings. | a second press, and true words after |
+| D327-7 | Settings, Country | Saved. Last changed {date} | the press answers |
+| D327-8 | History, a round with no proof | This round is older than the ledger, which began on 12 January 2026. No seed or nonce was kept, so ... | the exception has a date |
+| D327-9 | Home, questions | Every round since 12 January 2026 has a proof you can recompute without an account. | the same |
+| D327-10 | Send to Steam, paused | Why, and what happens next / This withdrawal waits below, unchanged. | one title, one reason |
+| D327-11 | Send to Steam, upheld | The check is over. We checked three deposits made with payment methods in different names, and withdrawals stay paused. Your balance and items stay yours. / Withdrawals stay paused: three deposits were made with payment methods in different names. Appeal closed. | the check is not running any more |
+| D327-12 | Deposits, Withdrawals | Amount | Credited stood over a declined payment |
+
+## Written for D-329, 23 December 2026
+
+| Key | Where | String | Why |
+|---|---|---|---|
+| D329-1 | Send to Steam, refusal | Nothing was sent: this takes {n} coins and you have {n}. Pick a cheaper copy, or sell the item instead. / Not enough coins | both sums and two ways out |
+| D329-2 | Deposit, under Pay | Pay with a method in your own name. Deposits from other people's can pause your withdrawals. | the rule before the payment |
+| D329-3 | Send to Steam, What can stop it | Payment methods in different names. We pause withdrawals while we ask whose they are. Paying with methods in your own name avoids it. | the same, where the withdrawal is |
+| D329-4 | Responsible play, session ended | Your session has ended. Sending items to Steam, Support and reading stay open. / You reached it. Opening cases and adding funds are closed until {date}. Nothing you hold is affected. | the limit has an end |
+| D329-5 | Responsible play, in force | A transfer from your own crypto wallet to an address you already have still arrives. We cannot stop it. | what a limit cannot do |
+| D329-6 | Responsible play, Save | Saved. A looser limit applies in 24 hours. / Nothing changed: a self exclusion is running, so a limit can only be tightened. | the press answers |
+| D329-7 | Case screen, daily case, crypto address | Not opened: opening cases is closed until {date} by the {limit} you set. / Nothing went through: adding funds is closed until {date} by the {limit} you set. | the limits hold everywhere |
+| D329-8 | Profile, promotions | No promotions are sent while a limit you set is in force. | node 5.10 |
+| D329-9 | Case screen and My items, said after a sale | Sold for {n} coins. / Sold, +{n} coins. | heard, not only seen |
+| D329-10 | Privacy policy | the lead, the four lines of In short and the seven headings, as printed on legal-privacy.html | block C of legal.md owns the lead; the clauses are counsel's |
+| D329-11 | Cookie policy | the lead, the four lines of In short and the seven headings, as printed on legal-cookie.html | the clauses are counsel's |
+| D329-12 | Public result, the proof | Drop table version | the round prints the version it ran on |
+| D329-13 | Provably fair | The observed rate of every tier, beside its published chance, on the case screen | it stands by tier |
+| D329-14 | Home | Every paid case shows its chances, its item values and its tested return before you open it | a daily case shows none |
+| D329-15 | Case screen, Skin prices | Values in this case are set when the case is priced. | one word, value |
