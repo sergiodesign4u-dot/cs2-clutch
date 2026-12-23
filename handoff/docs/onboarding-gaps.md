@@ -130,3 +130,40 @@ Step 7, 23 December 2026, `D-337`. Another agent with a clean context built iden
 | E23 | "In view at 360" names no height | node 2.7: 360 by 800 |
 | E24 | The log of values was closed to the reader | withdrawn: a condition of the exam |
 | E25 | "A string's row first, then the page" does not work in practice | `one-shot.md`, "Words": one pass |
+
+## The second exam
+
+Step 7, 23 December 2026, `D-338`. A third agent, on the mended documents, built the upgrade of a skin, node 8.3, which had no node file. Same bans; no forbidden file opened, though its searches printed a few rows of critique by accident, with no answer in them. Its screens were a probe and are deleted. Of 30 rows, 24 hold: **no fewer than in the first exam, so the condition is not met** and a third exam follows. Three of the 24 are the first exam's own fixes, incomplete or wrong.
+
+| # | What it stumbled on | Closed by |
+|---|---|---|
+| U1 | How does a node leave `LATER`? | `one-shot.md`, "Read first" |
+| U2 | Which mark does a built node take? | `one-shot.md`, "Read first" |
+| U3 | How does the baseline do it? Nobody walked its page | `behaviour.md`, "Not decided", row 20 |
+| U4 | Competitors give something back on a miss; do we? | row 20 |
+| U5 | No formula of the chance, no return, no least or most | row 20 |
+| U6 | Do limits close an upgrade? | row 20 |
+| U7 | What does a restriction do to it? | row 20 |
+| U8 | Is every state a file? Some live by an address | `one-shot.md`, "The file and its registration" |
+| U9 | The html twins in `ia/` are not named | `one-shot.md`, the same place; the first exam's fix was incomplete |
+| U10 | Roll call needs a flow first | `one-shot.md`, the same place; the first exam's fix was incomplete |
+| U11 | No generator for the shell | withdrawn: the prompt says so |
+| U12 | A launched mode stands under the heading of what is not launched | backlog 61 |
+| U13 | What Home's card gains is hidden in its node | `one-shot.md`, "Read first" |
+| U14 | A round presumes a case | backlog 62 |
+| U15 | Two tables of one name in `inventory.md` | `one-shot.md`, "Markup"; the first exam's fix pointed at the wrong one |
+| U16 | Counts are typed by hand | withdrawn: the prompt gives the command |
+| U17 | Copy card forbids a skin the person owns | with the upgrade itself |
+| U18 | The sideways shelf lives inside Copy picker | backlog 63 |
+| U19 | The list of motion exceptions is closed | withdrawn: on purpose, the prompt says to ask |
+| U20 | The striped head fails on the upgrade's colour, by the agent's measure | with the upgrade itself |
+| U21 | A dimmed skin fails its contrast | withdrawn: the agent's own choice, mended by it |
+| U22 | Checks report old debts as new | withdrawn: `a11y.md` names them |
+| U23 | `less-motion.js` takes no single screen | `one-shot.md`, "Check your own work" |
+| U24 | The documents are very long | `one-shot.md`, "Read first": search, do not read whole |
+| U25 | Decisions are cited by number | `one-shot.md`, "Read first": the command that opens one |
+| U26 | Comments in Ukrainian in `tokens.css` | backlog 64 |
+| U27 | Home says "trade", and a miss gives nothing back | with the upgrade itself |
+| U28 | `handoff.html` asks for a missing file | withdrawn: a condition of the exam |
+| U29 | Does a feature write a decision and take a number? | `one-shot.md`, "Do not guess" |
+| U30 | Where in `responsive.md` and `motion.md` does a row go? | `one-shot.md`, "Width and motion" |

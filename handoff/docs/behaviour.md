@@ -578,6 +578,7 @@ Nothing here may be guessed by the person who builds. The founder accepted the d
 | 13 | What does the address of a result look like? | A short word | the engineer | A random one: a running number tells a stranger how many rounds were played |
 | 18 | Where does a person go after a refused appeal? | The terms and our reason; the way ends | a lawyer | Name the outside body once the licence exists; until then say that none is named |
 | 19 | When is identity checked, from which page does a person enter the check, and what closes while it runs? With it: the method, how long the documents are kept, the time for an answer, a second attempt | No page asks for identity: the nodes 2.7 to 2.9 are `LATER` | the founder and a lawyer | None accepted. `D-26` puts it before the first withdrawal, and row `B2` of node 2.7 forbids it as a step of that withdrawal; both must hold |
+| 20 | How does an upgrade work: the chance and its return, the least and the most; does anything come back on a miss; which limits close it; what happens to it on a restricted account? | Nothing: node 8.3 is `LATER` | the founder; the restriction, a lawyer | None accepted. First walk the baseline's own page: nobody has, `research/docs/baseline.md` holds its address only. `research/docs/ux-patterns.md`, Pattern D: competitors give a small item back |
 
 ## Decided for the build
 

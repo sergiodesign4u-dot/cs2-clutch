@@ -9377,3 +9377,17 @@ The atoms keep their places for their own reason: a component measures its neare
 **Corrected in `D-336`.** The walk's stops were put down to the local server alone. On the new server it stopped again, waiting for the typefaces, and passed without them.
 
 **Rejected.** Keeping the agent's four steps, code by email and 72 hours: it invented them, and said so.
+
+## D-338. Stage 13, step 7: the second exam did not pass, and a third follows
+
+23 December 2026. **The founder: "yes, everything as you recommend" (translated)** to closing the holes as listed, to deleting the screens, to a third exam and to the push.
+
+**Given.** Another agent built the upgrade of a skin, 8.3, from the mended documents: 11 states. It named 30 places, 24 hold. The first exam left 24 too, and the second had to leave fewer. The feature was harder, with no node file and a rail row on 123 pages; that explains part of it and does not change the result. Three of the 24 are fixes of `D-337` that were incomplete or pointed at the wrong table.
+
+**Decided.**
+
+1. **The holes are closed by documents:** 12 in `one-shot.md`, 5 in row 20 of "Not decided". Four are the product's, backlog 61 to 64. Three wait for the upgrade itself.
+2. **The screens are deleted.** The agent invented the chance, a return of 94.2 % and the loss of the skin with nothing back; competitors give a small item back.
+3. **A third exam, on 8.5, rakeback and loyalty.** It has no node file either, so the two compare fairly.
+
+**Rejected.** Accepting the handoff with its condition not met.

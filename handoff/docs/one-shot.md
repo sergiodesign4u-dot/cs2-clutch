@@ -18,9 +18,15 @@ You may grow the system. You may not grow it inside a page.
 
 READ FIRST, FROM DISK
 - CLAUDE.md and design/system/CLAUDE.md: the rules.
+- The documents are long. Search them by the node's number and the screen's name; read whole only what this
+  prompt calls whole. Struck text is history: the rule is the sentence left standing.
+- A decision cited as D-<number> is one record: grep -n -A25 "^## D-<number>" docs/decisions.md
 - The node, ia/docs/pages/<node>.md: blocks, states, title, H1, and its own list of what it does not decide.
   An open item there is not yours to answer either. No node file yet? Write it first, in the shape
   of its neighbours, with a parent from research/docs/. A grey page in wireframes/ is not needed (D-330).
+- The node is marked LATER? Only the founder takes the mark off: no word from them, ask first. Once they
+  asked for it, the mark reads "built, not MVP" unless they call it MVP. ia/docs/pages/home.md, the row of
+  modes, says what its card on Home gains that day.
 - handoff/docs/map.md: what the neighbouring screens of the same kind are made of.
 - handoff/docs/behaviour.md: when an error appears, what is valid, what an empty list says, what travels
   between pages. A row under "Not decided" is not built by common sense. It goes to your list of questions.
@@ -40,7 +46,8 @@ WORDS
 MARKUP
 - Build from design/system/components/ and design/system/patterns/. The page of each,
   design/kit/<name>.html, shows its markup, its states and its limits.
-- The table that decides what exists is "The table" in design/kit/inventory.md. The later ones are records.
+- What exists is the table under "### The table" (three #) in design/kit/inventory.md, in the section "Stage 08
+  step 2". The one under "## The table" (two #) is stage 07's record. Your component's row goes into the first.
 - Before you name a class, search design/system/ for it. A taken name breaks the page.
 - A block one screen wears stays with that screen: design/system/screens/<screen>.css, with its @import. What
   has states of its own, or a second screen needs, is a component.
@@ -62,12 +69,16 @@ VALUES
 
 WIDTH AND MOTION
 - Read design/kit/docs/responsive.md and design/kit/docs/motion.md, "Screens to moments": add your row there.
+  In responsive.md a screen's row goes under "B. The width audit", a component's under "C. The component
+  registry", "The registry". The rest of both files is the record of a stage: leave it.
 - A width @media in a screen file is forbidden.
 - On a screen transition, animation and @keyframes are forbidden.
 - A third width point, a fourth duration or a new curve is the founder's decision. Ask.
 
 THE FILE AND ITS REGISTRATION
-- The page lies flat in design/. Each state is a file of its own: <screen>-<state>.html.
+- The page lies flat in design/. A state is a file of its own, <screen>-<state>.html, when its markup
+  differs. When a switch in the address already gives it (?account, ?count=), the address is the state and no
+  file is made. Both are records in design/_nav.js.
 - Copy the shell from the nearest screen whole: head, rail, header, ticker, footer, bottom bar, layers,
   scripts. There is no generator: a change to the shell itself is made on every page. You write inside
   <main id="screen">. Keep the empty <aside id="sidebar">, NAV_BASE, _nav.css and _nav.js.
@@ -78,9 +89,13 @@ THE FILE AND ITS REGISTRATION
   case.html?account, responsible.html?account.
 - Changed Home or the case screen? The cookie and gate pages are copies of them: change those too.
 - Afterwards: a row in behaviour.md for what a press does (a screen outside the flows gets a section of its own
-  after them, and a line under "Roll call"), the node's mark in ia/docs/sitemap.md, and
+  after them). "Roll call" counts the flows of ia/docs/flows.md: a new way through the product is written there
+  first and counted in Roll call after. Then the node's mark and the counts in ia/docs/sitemap.md, and
   node handoff/tools/build-map.js to write map.md again. Never edit map.md by hand.
 - An md you changed may have an html page that repeats it, and that page is edited by hand in the same step.
+  Every file in ia/docs/pages/ has one in ia/, and so do flows.md and sitemap.md: a new node gets its page and its record in
+  ia/_nav.js, and flows, sitemap, seo, navigation and home change in both. design/kit/ has them for
+  responsive.md, motion.md and docs/backlog.md (why.html).
   Three read their md by themselves: voice/voice.html, handoff/handoff.html, the table on design/overview.html.
 - Counts are typed in several files. Take the old ones from map.md, "The count", and find them:
   git grep -nE "<old> (screens|states|components)" -- handoff design/kit README.md. A dated record keeps its
@@ -95,9 +110,12 @@ CHECK YOUR OWN WORK
 - Look at every state at 360, 600, 768, 900, 1024 and 1440. Nothing scrolls sideways.
 - node handoff/tools/a11y-check.js contrast --only=<screen>, then focus, size and names the same way.
   handoff/docs/a11y.md says what each one means and which debts were there before you.
-- node design/kit/tools/less-motion.js, registry-walk.js and samples-check.js.
+- node design/kit/tools/less-motion.js, registry-walk.js and samples-check.js. These three go over the whole
+  product and take no --only.
 
 DO NOT GUESS
 End with four lists: what you made; what you added to the system; what was missing or contradictory; what you
-had to decide yourself, and why. The founder decides and says when to push. Ask by an issue on GitHub.
+had to decide yourself, and why. You write no record in docs/decisions.md
+and take no D number: the founder's answer to these lists makes the record. The founder decides and says when to
+push. Ask by an issue on GitHub.
 ```
