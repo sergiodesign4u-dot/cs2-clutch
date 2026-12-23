@@ -9358,4 +9358,22 @@ The atoms keep their places for their own reason: a component measures its neare
 
 **Decided.** The tag is `v1.0`, on `main`. If steps 7 and 8 change anything, it moves to the final commit, and that is said aloud.
 
+**Corrected by `D-337`:** the server is one cause of two; the walk also waited for Google's typefaces.
+
 **Found by the clone.** `python3 -m http.server` drops connections when a check tool opens six pages at once. `handoff/tools/serve.py` is the server for the tools; README says how to install Playwright.
+
+## D-337. Stage 13, step 7: the first exam, and what it changed
+
+23 December 2026. **The founder: "yes, everything as you recommend" (translated)** to closing the holes as listed, to deleting the exam's screens and to the push.
+
+**Given.** An agent with a clean context built identity verification, 2.7 to 2.9, from the documents alone: 12 pages. The record of its commands shows no forbidden file opened. It stumbled 25 times; 24 hold after a second reading, one was a condition of the exam.
+
+**Decided.**
+
+1. **The holes are closed by documents:** 12 in `one-shot.md`, 5 in node `2.7`, 3 in row 19 of "Not decided". The product's one is backlog 60.
+2. **Two service files change:** `design/_nav.js` shows a screen with no grey page on the coverage map and no longer leads it to a stranger's grey page; `registry-walk.js` does not ask for Google's typefaces.
+3. **The screens are deleted.** Nothing leads to them until row 19 is answered, and its method belongs to a lawyer.
+
+**Corrected in `D-336`.** The walk's stops were put down to the local server alone. On the new server it stopped again, waiting for the typefaces, and passed without them.
+
+**Rejected.** Keeping the agent's four steps, code by email and 72 hours: it invented them, and said so.

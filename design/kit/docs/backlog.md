@@ -81,6 +81,7 @@ Moments the census named and stage 11 did not draw: the state does not exist, an
 | 57 | **The second figure in the header is a low target** | Header, signed in, on a computer | lower than 24 and close to the figure above it, WCAG 2.5.8; on a phone its press area is wide enough | low | stage 13 step 4, `D-334`: after the handoff, one small batch; `handoff/docs/a11y.md`; `a11y-check.js names` |
 | 58 | **The light theme below its thresholds** | the stand alone | 18 kinds of text, and the focus ring on the Footer, the Money strip and the Case head, which stay dark; the product ships dark (`D-276`), so it matters only if a light theme ships | low | stage 13 step 4, `D-334`: only with a light theme; `handoff/docs/a11y.md`; `a11y-check.js light` and `focus` |
 | 59 | **No screen reader, real iPhone or Firefox** | the whole product | the checks read the page as a browser does, not as a person hears it | medium | stage 13 step 4, `D-334`: the build; `handoff/docs/a11y.md`; never run; `handoff/docs/a11y.md` |
+| 60 | **An appeal can speak of one kind of decision only** | Support and contact, 0.10: the appeal and its sent state | the page names a paused withdrawal in its own words, and its field asks for a round or a transaction; an appeal against another decision, an identity check for one, has no words and no field | low until such a decision exists | stage 13 step 7, `D-337`: with the first screen that needs it |
 
 ## Stage 12 step 1: what becomes of each row
 

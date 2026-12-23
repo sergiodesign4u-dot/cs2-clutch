@@ -21,7 +21,7 @@ Verdicts: **absent**, no file answers; **open**, the repository says itself that
 | N1 | What stack will this be built on, and who gives the engineer the task? | README, AGENTS, CLAUDE, architecture, backlog | absent | 5, "What this package is"; the owner is question 2 | `handoff.html`, "What this package is": no stack is chosen |
 | N2 | What is the API: methods, fields, error codes? | samples.js, pay.js, sitemap, numbers | absent, and rightly: there is no server. The 16 entities of `ia/docs/sitemap.md` are the nearest thing | 5, "What this package is" | `handoff.html`, "What this package is": no API; the entities are linked |
 | N3 | Is a new feature drawn in grey first? | wireframes/CLAUDE, conventions, design/_nav.js, architecture | on purpose, unwritten: `D-329` drew three pages in colour with no grey page, and no rule says so | question 1, then `CLAUDE.md` | `CLAUDE.md`, "Files and structure"; `D-330` |
-| N4 | How is the rail or the footer changed on every page at once? The markup stands in each page: the rail in 4 forms, the footer in 6 | deposit.html, history-empty.html, kit.js, decisions | absent: the generator the records name is not in the repository | 7, `one-shot.md` | |
+| N4 | How is the rail or the footer changed on every page at once? The markup stands in each page: the rail in 4 forms, the footer in 6 | deposit.html, history-empty.html, kit.js, decisions | absent: the generator the records name is not in the repository | 7, `one-shot.md` | `one-shot.md`, "The file and its registration": there is no generator, a change to the shell is made on every page |
 | N5 | What does a row of `tokens-audit.md` look like? | CLAUDE, architecture | withdrawn: the file shows it | none | the file itself |
 | N6 | What are the builders' questions the handoff starts from? | README | withdrawn: the next table | none | this file |
 | N7 | What happens to money and items when a restriction is upheld? | README, backlog 36, withdrawal node | open: the founder and a lawyer | 2, "Not decided" | carried to `behaviour.md`, "Not decided", row 1 |
@@ -33,9 +33,9 @@ Verdicts: **absent**, no file answers; **open**, the repository says itself that
 | N13 | The real time limit of each step of a withdrawal; what p90 measures and over what window | withdrawal node, 9b | open: the founder, with data | 2, "Not decided" | `behaviour.md`, "Decided for the build", row 7; `D-331` |
 | N14 | Which countries are open? | CLAUDE, withdrawal node, 9b | open: a lawyer | 2, "Not decided" | carried to `behaviour.md`, "Not decided", row 8 |
 | N15 | Is a person told outside the site that a withdrawal is running late? | withdrawal node, 9b | open: the founder | 2, "Not decided" | `behaviour.md`, "Decided for the build", row 9; `D-331` |
-| N16 | Which version of Playwright do the tools need? | README, design/kit/tools | absent: no `package.json`, and the tools fall back to a folder of the author's machine | 6, the clean clone | |
+| N16 | Which version of Playwright do the tools need? | README, design/kit/tools | absent: no `package.json`, and the tools fall back to a folder of the author's machine | 6, the clean clone | README, "Run it": the install line; the tools ran clean on 1.62.0 and 1.66.1 |
 | N17 | Who is the founder, and how are they reached? | README, AGENTS, CLAUDE | absent | question 2, then 5 | `handoff.html`, "Who decides"; README |
-| N18 | Does the order of `motion.js` and `pay.js` matter? 27 pages load one first, 91 the other | the pages, the heads of the scripts | absent. Read in the source: neither calls the other, both need `kit.js` before them | 7, `one-shot.md` | |
+| N18 | Does the order of `motion.js` and `pay.js` matter? 27 pages load one first, 91 the other | the pages, the heads of the scripts | absent. Read in the source: neither calls the other, both need `kit.js` before them | 7, `one-shot.md` | `one-shot.md`, "The file and its registration" |
 | N19 | README says stage 13 has not begun, `_nav.js` says it has | README, _nav.js | out of date for an hour: the flag was set as the reader started | 1 | README, "Where we are", this step |
 | N20 | The head of `tokens.css` says it is linked to nothing yet | tokens.css, index.css | out of date: every screen reads it since `D-274` | the product's code is closed to this stage: a row in `backlog.md` | backlog 42 |
 | N21 | The same head names `design/kit/kit.css`, which now stands in `design/v4/` | tokens.css, CLAUDE | out of date | with N20 | backlog 42 |
@@ -54,9 +54,9 @@ Fifty-one of the 57 conclusions are what was meant. Six are not, or not wholly, 
 | # | What the reader would do tomorrow | What was meant | Verdict | Closed at step | Closed by |
 |---|---|---|---|---|---|
 | U42 | Promise an answer to an appeal within 72 hours, as a rule of the product | 72 hours is a sample (`D-124`); the real deadline is not set. The screens print it as a fact, and only the nodes say it is a sample | **wrong** | 2: every sample figure on a screen is named as one | `behaviour.md`, "Figures that are samples" |
-| U23 | Search `microcopy.md` for the newest row of a string | Take the column "Now", and "String" where Now says "kept"; a later section replaces an earlier row. That rule stands in one closed log, `rollout.md` | right by a guess | 7, `one-shot.md` | |
+| U23 | Search `microcopy.md` for the newest row of a string | Take the column "Now", and "String" where Now says "kept"; a later section replaces an earlier row. That rule stands in one closed log, `rollout.md` | right by a guess | 7, `one-shot.md` | `one-shot.md`, "Words" |
 | U13 | Describe the node, build the missing components, then the page; ask whether a grey page comes first, 60 % sure | the question is open | not sure | question 1 | `CLAUDE.md`; `D-330` |
-| U17 | Add a page `<name>-<state>.html` and its entry in `states` | Also its strings in `microcopy.md`, its line in `less-motion.js` if it moves in a way of its own, and the copies if it is Home or the case screen. The steps are spread over several files and none names all | not the whole list | 7, `one-shot.md`, "The file and its registration" | |
+| U17 | Add a page `<name>-<state>.html` and its entry in `states` | Also its strings in `microcopy.md`, its line in `less-motion.js` if it moves in a way of its own, and the copies if it is Home or the case screen. The steps are spread over several files and none names all | not the whole list | 7, `one-shot.md`, "The file and its registration" | `one-shot.md`, "The file and its registration" |
 | U56 | Push one finished batch, but only when asked, 90 % sure | Right, and no file says who may push | right by a guess | question 2, then 5 | `handoff.html`, "Who decides": what is pushed is the founder's word |
 | U57 | Ask whether stage 13 has begun | It has | caused by N19 | 1 | README, this step |
 
@@ -86,7 +86,7 @@ The same 28 rows, sorted by what is still owed. The questions in full: `design/k
 | B2, B8, B9, B10, B12, B18, B20, B23, B28 | Nothing. Answered in the system, on the page or in the backlog; B18, the line over a withdrawal that was never sent, was still marked open and was corrected by `D-327` | none | `R1` (d); `account-head.html`; `D-232`; `D-325`; `D-324`; `D-327`; backlog 32; `layout.css`; `base.css` |
 | B17, B19, B22, B25, B26 | Behaviour answered in the log alone: coins in Cash out, a proof out of reach for a minute, the end of planned work, an appeal without an account, "Your tickets" for an account only | 2 | `behaviour.md`: Flow 3 (coins), Flow 4 (out of reach), Flow 6 (the end of planned work, the appeal, the tickets) |
 | B3, B5 | What a screen is made of: a page that is not indexed has no SEO block; which rung is which rarity | 3 | `map.md`: "In search" under each screen; "Which rung is which rarity" |
-| B1, B4, B6, B7, B11, B13, B14, B15, B16, B27 | How a screen is built, known to the builders' contract alone: what wins when a sample and the grey differ, which address keeps a person signed in, the anchors, the hidden H1, a ghost act on an empty state | 7, `one-shot.md` | |
+| B1, B4, B6, B7, B11, B13, B14, B15, B16, B27 | How a screen is built, known to the builders' contract alone: what wins when a sample and the grey differ, which address keeps a person signed in, the anchors, the hidden H1, a ghost act on an empty state | 7, `one-shot.md` | `one-shot.md`: the example screen, the signed-in addresses, the hidden H1, the ghost act |
 | B21 | A shared result has no picture, and no row in the backlog | question 3 | backlog 41 |
 | B24 | Node 0.9 asks for "This document has changed N times"; no page and no string has it | question 4 | struck from node 0.9, `D-330` |
 
@@ -98,3 +98,35 @@ The same 28 rows, sorted by what is still owed. The questions in full: `design/k
 | 2 | Who decides after the handoff, who may push, and how is that person reached? | The founder decides and says when to push; the contact is an issue in the GitHub repository, so no address is published | as recommended |
 | 3 | A picture for a shared result | A row in the backlog: the build makes it from the item's own art | as recommended |
 | 4 | "This document has changed N times" | Leave it out and strike the line from the node: the version history stands right below | as recommended |
+
+## The first exam
+
+Step 7, 23 December 2026, `D-337`. Another agent with a clean context built identity verification, nodes 2.7 to 2.9, from the documents alone. It was denied this file, the critique logs, the history in git and the sessions; the record of its commands shows none of them opened. Its screens were a probe and are deleted. Of 25 rows, 24 hold.
+
+| # | What it stumbled on | Closed by |
+|---|---|---|
+| E1 | When does the check fire: before funding or before a withdrawal? | `behaviour.md`, "Not decided", row 19 |
+| E2 | From which page does a person enter it? | the same row 19 |
+| E3 | "Not decided" says nothing of identity; the questions stand in the node alone | row 19; `one-shot.md`, "Read first" |
+| E4 | Two sentences the node requires disagree: before the first withdrawal, never on the way out | marked in node 2.7; answered with row 19 |
+| E5 | The node asks for a disabled button, the product forbids one | node 2.7, block 6 |
+| E6 | The node calls 2.8 and 2.9 MVP and itself `LATER` | node 2.7: `LATER` |
+| E7 | Passed leads to Deposit, which has no line for it | node 2.7: shown on its own page |
+| E8 | The class name `.stepper` was taken | `one-shot.md`, "Markup" |
+| E9 | A screen with no grey page falls off the coverage map and links to a stranger's | `design/_nav.js` |
+| E10 | What becomes a component and what stays with the screen? | `one-shot.md`, "Markup" |
+| E11 | Two tables in `inventory.md`: which one decides? | `one-shot.md`, "Markup" |
+| E12 | Rule C1 is a closed list; may a new screen join it? | `one-shot.md`, "Markup" |
+| E13 | What shape do the strings of a new screen take in `microcopy.md`? | `one-shot.md`, "Words" |
+| E14 | Which html pages are edited by hand after their md? | `one-shot.md`, "The file and its registration" |
+| E15 | Counts of screens and states are typed in several files | `one-shot.md`, the same place: a command that finds them |
+| E16 | The appeal page speaks of one decision only | backlog 60 |
+| E17 | Its field asks for a round or a transaction | backlog 60 |
+| E18 | Where in `behaviour.md` does a screen outside the flows go? | `one-shot.md`, "The file and its registration" |
+| E19 | The tools ask port 8765 | `one-shot.md`, "Check your own work" |
+| E20 | `registry-walk.js` stops when Google's typefaces are slow | `registry-walk.js`; `D-336` corrected |
+| E21 | The node uses words the glossary replaces | `one-shot.md`, "Words" |
+| E22 | The page head carries a breadcrumb the node forbids | `one-shot.md`, "Markup" |
+| E23 | "In view at 360" names no height | node 2.7: 360 by 800 |
+| E24 | The log of values was closed to the reader | withdrawn: a condition of the exam |
+| E25 | "A string's row first, then the page" does not work in practice | `one-shot.md`, "Words": one pass |

@@ -567,7 +567,7 @@ A figure on a screen is not a promise. These stand in for numbers nobody has set
 
 ## Not decided
 
-Nothing here may be guessed by the person who builds. The founder accepted the direction of each on 23 December 2026 (`D-331`); what is missing stands in its row. Row 18 was found with the other seven flows, `D-333`. "Meanwhile" is what the screens do today. Numbers do not change when a row moves to the next table.
+Nothing here may be guessed by the person who builds. The founder accepted the direction of each on 23 December 2026 (`D-331`); what is missing stands in its row. Row 18 was found with the other seven flows, `D-333`. Row 19 was found by the first exam, `D-337`, and no direction is accepted for it. "Meanwhile" is what the screens do today. Numbers do not change when a row moves to the next table.
 
 | # | Question | Meanwhile | Who closes it | The direction |
 |---|---|---|---|---|
@@ -577,6 +577,7 @@ Nothing here may be guessed by the person who builds. The founder accepted the d
 | 11 | How is an interrupted reveal noticed? | A page by its address | the engineer | The server knows the round was not seen to its end; show it on the next visit |
 | 13 | What does the address of a result look like? | A short word | the engineer | A random one: a running number tells a stranger how many rounds were played |
 | 18 | Where does a person go after a refused appeal? | The terms and our reason; the way ends | a lawyer | Name the outside body once the licence exists; until then say that none is named |
+| 19 | When is identity checked, from which page does a person enter the check, and what closes while it runs? With it: the method, how long the documents are kept, the time for an answer, a second attempt | No page asks for identity: the nodes 2.7 to 2.9 are `LATER` | the founder and a lawyer | None accepted. `D-26` puts it before the first withdrawal, and row `B2` of node 2.7 forbids it as a step of that withdrawal; both must hold |
 
 ## Decided for the build
 

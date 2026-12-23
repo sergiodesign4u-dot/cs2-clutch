@@ -17,7 +17,8 @@
   .md p, .md li { max-width: 80ch; }
   .md .kt-tbl { margin-top: 16px; }
   .md h3 { margin: 40px 0 0; }
-  .go { display: flex; flex-wrap: wrap; gap: 12px; }
+  .go { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  #shot { overflow: auto; max-height: 70vh; white-space: pre-wrap; }
   #route table { min-width: 820px; }
   .find { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 0; }
   .find .input { width: min(100%, 320px); }
@@ -50,6 +51,7 @@
     <tr><td>Is it accessible, and how do I check?</td><td><a href="#a11y-debts">Accessibility</a></td><td><a href="docs/a11y.md">handoff/docs/a11y.md</a></td><td>a developer, a tester</td></tr>
     <tr><td>Which component do I take?</td><td><a href="../design/kit/overview.html">The design system</a>, <a href="../design/kit/why.html">its guide</a></td><td><code>design/system/</code></td><td>a developer, a designer</td></tr>
     <tr><td>How do I add to the system, and what may I not do?</td><td><a href="../design/kit/architecture.html">Architecture</a></td><td><code>design/system/CLAUDE.md</code></td><td>a developer, a new Claude session</td></tr>
+    <tr><td>How do I add a feature?</td><td><a href="#add">One prompt</a></td><td><a href="docs/one-shot.md">handoff/docs/one-shot.md</a></td><td>a developer, a new Claude session</td></tr>
     <tr><td>How does it behave on a computer?</td><td><a href="../design/kit/responsive.html">Responsive</a></td><td><code>design/kit/docs/responsive.md</code></td><td>a developer</td></tr>
     <tr><td>How does it move, and for how long?</td><td><a href="../design/kit/motion.html">Motion</a></td><td><code>design/kit/docs/motion.md</code></td><td>a developer</td></tr>
     <tr><td>Which words stand on the screen?</td><td><a href="../voice/voice.html">Voice</a></td><td><code>voice/docs/microcopy.md</code></td><td>a developer, a writer</td></tr>
@@ -57,6 +59,11 @@
     <tr><td>Why is it so?</td><td><a href="../docs/decisions.html">Decision records</a></td><td><code>docs/decisions.md</code></td><td>the founder a year from now</td></tr>
     <tr><td>Who is it for?</td><td><a href="../research/personas.html">Personas</a>, <a href="../research/jtbd.html">Jobs</a>, <a href="../research/research.html">Research</a></td><td><code>research/docs/</code></td><td>whoever plans a feature</td></tr>
   </tbody></table></div>
+</section>
+<section class="kt-sec" id="add"><h2>How to add a feature</h2>
+  <p>One prompt that leads to every source. Copy it, fill the first two lines, and give it to Claude or work by it yourself. Its text lives in <a href="docs/one-shot.md">handoff/docs/one-shot.md</a>.</p>
+  <p class="go"><button class="button button--ghost button--m" type="button" id="copy-shot">Copy the prompt</button><span role="status" id="copy-say"></span></p>
+  <pre id="shot" tabindex="0" aria-label="The prompt">The text is loading.</pre>
 </section>
 <section class="kt-sec" id="who"><h2>Who decides</h2>
   <ul class="kt-list">
@@ -104,6 +111,7 @@
 <section class="kt-sec" id="understood"><h2>Understood</h2><div class="md" data-h="Understood"></div></section>
 <section class="kt-sec" id="gaps"><h2>Not understood</h2><div class="md" data-h="Not understood"></div></section>
 <section class="kt-sec" id="builders"><h2>The builders' questions, stage 12</h2><div class="md" data-h="The builders' questions, stage 12"></div></section>
+<section class="kt-sec" id="exam1"><h2>The first exam</h2><div class="md" data-h="The first exam"></div></section>
 <section class="kt-sec" id="how"><h2>How it was taken</h2><div class="md" data-h="How it was taken"></div></section>
 </div></main>
 <script>
@@ -126,6 +134,12 @@
     }
     return out;
   }
+  fetch('docs/one-shot.md', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
+    var pre = document.getElementById('shot'), say = document.getElementById('copy-say'); pre.textContent = t.split('```')[1].trim();
+    document.getElementById('copy-shot').addEventListener('click', function () {
+      navigator.clipboard.writeText(pre.textContent).then(function () { say.textContent = 'Copied'; }, function () { say.textContent = 'The browser did not allow it. Select the text below.'; });
+    });
+  }).catch(function () { document.getElementById('shot').textContent = 'The text did not load. Open docs/one-shot.md, or start the local server from README.'; });
   Promise.all(['behaviour', 'map', 'a11y', 'onboarding-gaps'].map(function (f) {
     var at = [].filter.call(document.querySelectorAll('.md'), function (d) { return (d.getAttribute('data-src') || 'onboarding-gaps') === f; });
     return fetch('docs/' + f + '.md', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
@@ -155,6 +169,7 @@ window.NAV_BASE = '../';
 window.NAV_SECTIONS = [
   { id: 'package', label: 'What this package is' },
   { id: 'route', label: 'The route' },
+  { id: 'add', label: 'How to add a feature' },
   { id: 'who', label: 'Who decides' },
   { id: 'undone', label: 'Left undone on purpose' },
   { id: 'open', label: 'Not decided' },
@@ -193,6 +208,7 @@ window.NAV_SECTIONS = [
   { id: 'understood', label: 'Understood' },
   { id: 'gaps', label: 'Not understood' },
   { id: 'builders', label: "The builders' questions" },
+  { id: 'exam1', label: 'The first exam' },
   { id: 'how', label: 'How it was taken' }
 ];
 </script>

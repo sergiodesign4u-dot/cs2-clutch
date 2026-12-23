@@ -27,6 +27,20 @@
 
 ---
 
+## Amended 23 December 2026 by `D-337`. What the first exam of the handoff stumbled on
+
+**Why.** A reader with a clean context built this node from the documents alone. Five places disagreed with the product or with each other.
+
+**What changed.** Block 6: the button stays live and refuses with its reason beside it. Passed is shown on this page. `2.8` and `2.9` are `LATER`, as their parent is. "In view at 360px" means 360 by 800. **What stays open:** "before your first withdrawal" and "never a step on the way out" stand side by side in section 10, and how both hold at once is row 19 of "Not decided" in `handoff/docs/behaviour.md`.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| No identity step was seen on any walked or captured screen | Nothing inherited | The node follows the product's own rules for a refusing button, `D-337` |
+
+---
+
 ## Amended 4 October 2026 by `D-158`. Stale lines struck in place
 
 **Why.** Round 16 of the critique, step 6, found lines in this node that later decisions had reversed and nobody had struck, read by a Claude subagent in Codex's place. They are struck in place, each followed by the line that replaces it and the decision behind it.
@@ -92,7 +106,7 @@
 | Live capture step | Yes, step 1 | No | Yes, branch 1 only |
 | Document upload step | On escalation only | Step 1 | Yes |
 | One-time code card | `[?]`, branch dependent | `[?]`, branch dependent | Drawn, marked `[?]` |
-| Review card, submit disabled until complete | Yes | Yes | Yes |
+| Review card, ~~submit disabled until complete~~ **submit live, refusing with its reason, `D-337`** | Yes | Yes | Yes |
 | **`2.8` pending review** | **Escalation path only** | **Main path** | Yes, its position differs |
 | **`2.9` failed, appeal and exit** | Yes | Yes | Yes |
 | Retention statement | Biometric, and it is the contested one | Document trove | Yes, contents differ |
@@ -134,7 +148,7 @@ Composition from `blocks.md` section 5, T4. **That type has no competitor screen
 | 3 | **The account state strip:** what is resolved, what is not, what each one unlocks | Row `B1`, which requires the account state on the deposit screen. Here it is the same object before it is true |
 | 4 | **The method block**, branch dependent, section 1 | `D-A`. Contents `[?]` |
 | 5 | **The code card**, six digit code with submit, cancel, **resend** and **log out**, plus a support line | Refero New Balance, `blocks.md` T4, named there as "the craft floor for `2.7`". Whether a code exists at all is `[?]` and branch dependent; its four controls are not |
-| 6 | **The review card, and submit disabled until complete** | Refero Wealthsimple, `blocks.md` T4 |
+| 6 | **The review card, and ~~submit disabled until complete~~ a submit that stays live and says beside it what is missing, `D-337`** | Refero Wealthsimple, `blocks.md` T4 |
 | 7 | **What we keep, and for how long** | The compliance constraint in `CLAUDE.md` read with `cjm-to-be.md` T3's document trove. **The retention period is `[?]`.** No competitor publishes this and it is the block the category does not have |
 | 8 | **The exit that was open the whole time:** withdrawal is not behind this check | **Row `B2`, made visible instead of merely true.** A rule proven by code review is invisible to the person it was written for |
 | 9 | **Support, with the published response deadline** | Row `G4`, routed through `0.10` |
@@ -167,10 +181,10 @@ Composition from `blocks.md` section 5, T4. **That type has no competitor screen
 | State | Node? | Behaviour |
 |---|---|---|
 | **Default, not started** | no | Section 3 |
-| **In progress, per step** | no | Submit stays disabled until the step is complete, block 6 |
+| **In progress, per step** | no | ~~Submit stays disabled until the step is complete~~ **Submit stays live; pressed early it says what is missing, `D-337`**, block 6 |
 | **Submitting** | no | A parent-internal loading state, seconds not hours. It is not `2.8` |
 | **Session expired or left mid-flow** | no | Returns the person **to the step they were on, never to step one**. See below |
-| **Passed** | no | Routes to `4.1` with the account state visible there, row `B1` |
+| **Passed** | no | ~~Routes to `4.1` with the account state visible there~~ **Shown on this page: Deposit carries no such line, `D-337`.** Whether it gets one, row `B1`, goes with row 19 of "Not decided" |
 | **`2.8` pending review** | yes | Section 6 |
 | **`2.9` failed, appeal and exit** | yes | Section 7 |
 | **Market refused on the document** | no | Section 4. Renders `closing`, owned by `markets.md` section 7 |
@@ -187,7 +201,7 @@ Composition from `blocks.md` section 5, T4. **That type has no competitor screen
 
 ## 6. State 2.8. Pending review
 
-**Type:** state. **Scope:** MVP. **Parent:** `2.7`. **Transitions:** `2.7`.
+**Type:** state. **Scope:** ~~MVP~~ `LATER`, `D-337`. **Parent:** `2.7`. **Transitions:** `2.7`.
 
 **Hours rather than seconds, and it is the state only one branch has.** `D-17`: the asynchronous pending review is what document KYC has and estimation does not, and it "changes the shape of the flow rather than its screen count". Under branch 1 it sits on the escalation path only. Under branch 2 it sits on the main path and most people meet it.
 
@@ -211,7 +225,7 @@ Composition from `blocks.md` section 5, T4. **That type has no competitor screen
 
 ## 7. State 2.9. Identity failed, appeal and exit
 
-**Type:** state. **Scope:** MVP. **Parent:** `2.7`. **Transitions:** `5.3` stays open regardless, or funding closed with the ground on record.
+**Type:** state. **Scope:** ~~MVP~~ `LATER`, `D-337`. **Parent:** `2.7`. **Transitions:** `5.3` stays open regardless, or funding closed with the ground on record.
 
 **Two exits, and both were already owed.** `flows.md` records the correction that produced this state, and the correction came from a contradiction rather than from taste: **the failed check was drawn as an absolute dead end while row `B2` guarantees the withdrawal route carries no verification branch at all.** The diagram was contradicting a shipped capability. A person whose check fails can still take out what they already hold.
 
@@ -225,7 +239,7 @@ Composition from `blocks.md` section 5, T4. **That type has no competitor screen
 
 ### 7.2 The withdrawal route is a block, not a footnote
 
-**It is visible in the same viewport as the refusal at 360px.** That is the acceptance test for this state, and it is written as a test because the natural design instinct puts an exit link at the bottom of a refusal page.
+**It is visible in the same viewport as the refusal at 360px, 360 by 800, `D-337`.** That is the acceptance test for this state, and it is written as a test because the natural design instinct puts an exit link at the bottom of a refusal page.
 
 **The sentence a person needs is short and it is the whole answer to `B8-4`:** what you already hold is still yours and still leaves. This check was about putting money in.
 
@@ -317,7 +331,7 @@ Whether a second attempt at the check is allowed at all depends on the method an
 | **The published review deadline** | `2.8`. Registered as a candidate row for `0.11` rather than guessed | `0.10` for the service level, `0.11` if it is published |
 | **Whether a failed check may be retried** | Section 7.4. It depends on the method and on what counsel permits | Counsel |
 | **The exit window when a market closes** | Section 4, step 6. Nothing in this repository sets it | Founder with counsel. `markets.md` section 12 already carries it |
-| **Where the check fires and what closes while it runs, now that `D-26` put it before withdrawal** | Sections 0, 2, 5, 6 and 7 still assume before funding. `B2` forbids a check on the exit, so the answer is not a rename. Kept open by founder decision of 3 October 2026, `D-146` | Founder with counsel |
+| **Where the check fires and what closes while it runs, now that `D-26` put it before withdrawal** | Sections 0, 2, 5, 6 and 7 still assume before funding. `B2` forbids a check on the exit, so the answer is not a rename. Kept open by founder decision of 3 October 2026, `D-146`; row 19 of "Not decided" in `handoff/docs/behaviour.md` | Founder with counsel |
 | **Minimum age and age method per open market** | This node inherits them from `0.12` and the first open market is the first row that needs them | Counsel, as each market opens |
 
 **And what belongs elsewhere.** The wording of every string: stage 05. How the page looks: stages 06 and 07. The deposit screen that shows the resolved account state: `4.1`. The withdrawal route this node is forbidden to touch: `5.3`. The register whose verdict can override a passed check: `0.12`.

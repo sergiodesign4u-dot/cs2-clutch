@@ -174,6 +174,13 @@
   </div>
 </div>
 
+<section id="d337">
+  <div class="sec-head">
+    <h2>Updated after publication: what the first exam of the handoff stumbled on, D-337</h2>
+  </div>
+  <div class="card is-note"><p>The button stays live and refuses with its reason beside it. Passed is shown on this page. States 2.8 and 2.9 are <code>LATER</code>, as their parent is. "In view at 360px" means 360 by 800. When the check fires, and from which page a person enters it, is row 19 of <a href="../handoff/handoff.html#open">Not decided</a>.</p></div>
+</section>
+
 <section id="d158">
   <div class="sec-head">
     <h2>Updated after publication: Stale lines struck in place, D-158</h2>
@@ -263,7 +270,7 @@
         <tr><td>Live capture step</td><td>Yes, step 1</td><td>No</td><td>Yes, branch 1 only</td></tr>
         <tr><td>Document upload step</td><td>On escalation only</td><td>Step 1</td><td>Yes</td></tr>
         <tr><td>One-time code card</td><td><span class="q">[?]</span> branch dependent</td><td><span class="q">[?]</span> branch dependent</td><td>Drawn, marked <span class="q">[?]</span></td></tr>
-        <tr><td>Review card, submit disabled until complete</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Review card, <s>submit disabled until complete</s> <strong>submit live, refusing with its reason, <code>D-337</code></strong></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
         <tr><td><strong><span class="surf">2.8</span> pending review</strong></td><td><strong>Escalation path only</strong></td><td><strong>Main path</strong></td><td>Yes, its position differs</td></tr>
         <tr><td><strong><span class="surf">2.9</span> failed, appeal and exit</strong></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
         <tr><td>Retention statement</td><td>Biometric, the contested one</td><td>Document trove</td><td>Yes, contents differ</td></tr>
@@ -346,7 +353,7 @@
             <span class="wf-btn is-ghost">Resend</span>
             <span class="wf-btn is-ghost">Log out</span>
           </div>
-          <div class="wf-btn is-off">Check and submit <span class="wf-li-r">(disabled until complete)</span></div>
+          <div class="wf-btn is-off">Check and submit <span class="wf-li-r">(live; says what is missing, D-337)</span></div>
           <div class="wf-open"><b>What we keep, and for how long:</b> <span class="q">[?]</span></div>
           <div class="wf-exit">
             <div class="wf-exit-h">Withdrawing what you already hold</div>
@@ -362,7 +369,7 @@
         <div class="wf-leg"><span class="wf-leg-n">3</span><span class="wf-leg-t"><b>The account state strip.</b> Row <span class="row-code">B1</span> requires it on the deposit screen. Here it is the same object before it is true</span></div>
         <div class="wf-leg"><span class="wf-leg-n">4</span><span class="wf-leg-t"><b>The method block</b>, branch dependent. Contents <span class="q">[?]</span></span></div>
         <div class="wf-leg"><span class="wf-leg-n">5</span><span class="wf-leg-t"><b>The code card:</b> six digits, submit, cancel, <b>resend</b>, <b>log out</b>. Refero New Balance, named in the bank as "the craft floor for 2.7". Whether a code exists at all is <span class="q">[?]</span>; its four controls are not</span></div>
-        <div class="wf-leg"><span class="wf-leg-n">6</span><span class="wf-leg-t"><b>The review card, and submit disabled until complete.</b> Refero Wealthsimple</span></div>
+        <div class="wf-leg"><span class="wf-leg-n">6</span><span class="wf-leg-t"><b>The review card, and a submit that stays live and says what is missing, <code>D-337</code>.</b> Refero Wealthsimple</span></div>
         <div class="wf-leg"><span class="wf-leg-n">7</span><span class="wf-leg-t"><b>What we keep, and for how long.</b> The retention period is <span class="q">[?]</span>. <b>No competitor publishes this</b></span></div>
         <div class="wf-leg"><span class="wf-leg-n">8</span><span class="wf-leg-t"><b>The exit that was open the whole time.</b> Row <span class="row-code">B2</span> made visible instead of merely true</span></div>
         <div class="wf-leg"><span class="wf-leg-n">9</span><span class="wf-leg-t"><b>Support, with the published response deadline.</b> Row <span class="row-code">G4</span>, routed through <span class="surf">0.10</span></span></div>
@@ -406,10 +413,10 @@
       <thead><tr><th>State</th><th style="width:12%">Node?</th><th>Behaviour</th></tr></thead>
       <tbody>
         <tr><td><strong>Default, not started</strong></td><td>no</td><td>The blocks above</td></tr>
-        <tr><td><strong>In progress, per step</strong></td><td>no</td><td>Submit stays disabled until the step is complete</td></tr>
+        <tr><td><strong>In progress, per step</strong></td><td>no</td><td><s>Submit stays disabled until the step is complete</s> <strong>Submit stays live; pressed early it says what is missing, <code>D-337</code></strong></td></tr>
         <tr><td><strong>Submitting</strong></td><td>no</td><td>A parent-internal loading state, seconds not hours. <strong>It is not <span class="surf">2.8</span></strong></td></tr>
         <tr><td><strong>Session expired or left mid-flow</strong></td><td>no</td><td>Returns the person <strong>to the step they were on, never to step one</strong></td></tr>
-        <tr><td><strong>Passed</strong></td><td>no</td><td>Routes to <span class="surf">4.1</span> with the account state visible there, row <span class="row-code">B1</span></td></tr>
+        <tr><td><strong>Passed</strong></td><td>no</td><td><s>Routes to <span class="surf">4.1</span> with the account state visible there</s> <strong>Shown on this page: Deposit carries no such line, <code>D-337</code>.</strong> Whether it gets one, row <span class="row-code">B1</span>, is not decided</td></tr>
         <tr><td><strong><span class="surf">2.8</span> pending review</strong></td><td><strong>yes</strong></td><td>Below</td></tr>
         <tr><td><strong><span class="surf">2.9</span> failed, appeal and exit</strong></td><td><strong>yes</strong></td><td>Below</td></tr>
         <tr><td><strong>Market refused on the document</strong></td><td>no</td><td>Renders <code>closing</code>, owned by <span class="surf">0.12</span></td></tr>
@@ -510,7 +517,7 @@
         <div class="wf-leg"><span class="wf-leg-n">G4</span><span class="wf-leg-t"><b>Written notice with a stated ground</b>, in words, not a code, not a category label. The same rule <span class="surf">2.2</span> obeys for the geo ground</span></div>
         <div class="wf-leg"><span class="wf-leg-n">G4</span><span class="wf-leg-t"><b>The balance is frozen, not zeroed</b>, and the items are not taken. <span class="row-code">B8-3</span>'s evidence is exactly this: <i>"They took my deposited skins and locked my account"</i></span></div>
         <div class="wf-leg"><span class="wf-leg-n">G4</span><span class="wf-leg-t"><b>An appeal with a published response deadline</b>, routed through <span class="surf">0.10</span>. The number is <span class="q">[?]</span> and it is <span class="surf">0.10</span>'s</span></div>
-        <div class="wf-leg"><span class="wf-leg-n">B2</span><span class="wf-leg-t"><b>The withdrawal route is a block, not a footnote</b>, and it is in the same viewport as the refusal at 360px. Written as a test because the natural instinct puts an exit link at the bottom</span></div>
+        <div class="wf-leg"><span class="wf-leg-n">B2</span><span class="wf-leg-t"><b>The withdrawal route is a block, not a footnote</b>, and it is in the same viewport as the refusal at 360px, 360 by 800, <code>D-337</code>. Written as a test because the natural instinct puts an exit link at the bottom</span></div>
       </div>
     </div>
   </div>
@@ -693,6 +700,7 @@ window.NAV_ACTIVE = 'ia/structure.html';
 window.NAV_ACTIVE_LABEL = '2.7 Identity verification';
 window.NAV_SECTIONS = [
   { id: 'overview',  label: 'Overview' },
+  { id: 'd337', label: 'D-337 exam' },
   { id: 'd158', label: 'D-158 rail' },
   { id: 'd145', label: 'D-145 catch-up' },
   { id: 'd138', label: 'D-138 baseline row' },

@@ -297,7 +297,7 @@ window.DESIGN_NAV = {
     D.screens.forEach(function (sc) {
       out.push({ head: sc.node + ' ' + sc.name });
       sc.states.forEach(function (st) { out.push({ node: st.node, label: st.label, file: st.file }); });
-      out.push({ node: 'grey', label: 'Grey original', file: '../wireframes/' + (sc.states[0].grey || 'index.html') });
+      if (sc.states[0].grey) out.push({ node: 'grey', label: 'Grey original', file: '../wireframes/' + sc.states[0].grey });
     });
     // The kit the screens are assembled from, stage 07 step 3: its own row, so it is one click from any screen in colour.
     out.push({ head: 'Kit' });
@@ -412,9 +412,11 @@ window.DESIGN_NAV = {
         });
         card.appendChild(lw);
       }
-      var g = el('a', 'dz-grey', 'Grey original, ' + sc.node + ' ' + sc.name);
-      g.href = BASE + 'wireframes/' + (sc.states[0].grey || 'index.html');
-      card.appendChild(g);
+      if (sc.states[0].grey) {
+        var g = el('a', 'dz-grey', 'Grey original, ' + sc.node + ' ' + sc.name);
+        g.href = BASE + 'wireframes/' + sc.states[0].grey;
+        card.appendChild(g);
+      }
       host.appendChild(card);
     });
   }
@@ -442,6 +444,18 @@ window.DESIGN_NAV = {
       g.appendChild(grid);
       host.appendChild(g);
     });
+    // built after wireframes/ froze, from its node and with no grey page (D-330): the groups above are drawn from the grey registry, so it needs its own
+    var own = D.screens.filter(function (c) { return !c.states.some(function (s) { return s.grey; }); });
+    if (own.length) {
+      var og = el('div', 'wf-cov-group'), ogrid = el('div', 'wf-cov-grid');
+      og.appendChild(el('div', 'wf-cov-head', 'Built with no grey page, ' + own.length));
+      own.forEach(function (c) {
+        var t = el('a', 'wf-cov is-built'); t.href = BASE + c.page;
+        t.appendChild(el('span', 'wf-cov-node', c.node)); t.appendChild(el('span', 'wf-cov-name', c.name)); t.appendChild(el('span', 'wf-cov-meta', c.states.length + ' pages in colour'));
+        ogrid.appendChild(t);
+      });
+      og.appendChild(ogrid); host.appendChild(og);
+    }
     var lg = el('div', 'wf-cov-group'), lgrid = el('div', 'wf-cov-grid');
     lg.appendChild(el('div', 'wf-cov-head', 'Left out of round 1 on purpose, ' + D.later.length));
     D.later.forEach(function (n) {
