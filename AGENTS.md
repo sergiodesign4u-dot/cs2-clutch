@@ -4,7 +4,7 @@ The rules of this repository live in **`CLAUDE.md`** at the root. Read it on you
 
 ## What this repository is
 
-A **product design pipeline** for a CS2 skin platform: thirteen stages, twelve of them closed, each leaving a markdown source of truth in its `docs/` folder and an html page. **From stage 06 on there is also code that runs:** the coloured product in `design/*.html`, its css and scripts in `design/system/`, the stand of the system in `design/kit/`. It is a prototype: plain html, css and javascript, no build, no server, sample data in `design/system/js/samples.js`. `design/system/CLAUDE.md` holds the rules of that code, `README.md` says how to run it and where the project stands.
+A **product design pipeline** for a CS2 skin platform: thirteen stages, all closed, each leaving a markdown source of truth in its `docs/` folder and an html page. **From stage 06 on there is also code that runs:** the coloured product in `design/*.html`, its css and scripts in `design/system/`, the stand of the system in `design/kit/`. It is a prototype: plain html, css and javascript, no build, no server, sample data in `design/system/js/samples.js`. `design/system/CLAUDE.md` holds the rules of that code, `README.md` says how to run it and where the project stands.
 
 Stage packs are not in this repo. They live in `AI Design Workflow/` alongside it, and nothing from there is committed here.
 

@@ -16,7 +16,7 @@ New to the project? Open **[the handoff page](https://sergiodesign4u-dot.github.
 | Which component do I take, and what may I not do? | [System guide](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html) and [Architecture](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/architecture.html) |
 | How does it behave on a computer, and how does it move? | [Responsive](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/responsive.html) and [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
 | Which words stand on the screen? | [Voice](https://sergiodesign4u-dot.github.io/cs2-clutch/voice/voice.html), every string in `voice/docs/microcopy.md` |
-| Why is it so? | [Decision records](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html), 339 so far |
+| Why is it so? | [Decision records](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html), 340 so far |
 | What is left undone on purpose? | [The backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog), source `design/kit/docs/backlog.md` |
 
 ## What this package is
@@ -44,13 +44,11 @@ python3 handoff/tools/serve.py
 
 ## Where we are
 
-**Twelve stages of thirteen are closed.** The whole product is in colour: 19 of 19 screens, 133 of 133 grey pages. [The stage in numbers](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/pixel-proof.html#stage12) · [the last audit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/audit-close.html)
+**All thirteen stages are closed.** The whole product is in colour: 19 of 19 screens, 133 of 133 grey pages. [The last stage and its contract](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#contract) · [the last audit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/audit-close.html)
 
-**Now:** stage 13, Handoff, begun 23 December 2026. Done and accepted: the gaps, the behaviour, the map, the accessibility checklist, version v1.0 and the route: this file and [the handoff page](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html).
+**Next:** one small batch on the product: backlog 68, the white diamond in the Account menu on a phone, then 55, 57 and 67.
 
-**Next:** step 7: an exam, two new features built from the documents alone. After the handoff, one small batch: backlog 55 and 57.
-
-**Waiting for the founder:** with a lawyer, what happens to money and items when a restriction is upheld, which countries open and where an appeal goes after a refusal; who tests the RTP and when, the real domain, a live source for the footer's figures.
+**Waiting for the founder:** with a lawyer, what happens to money and items when a restriction is upheld, which countries open and where an appeal goes after a refusal; who tests the RTP and when, the real domain, a live source for the footer's figures; how upgrades and rakeback work. Nine questions in all, in [Not decided](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#open).
 
 **Not checked yet:** a real iPhone, Firefox and a screen reader.
 
@@ -73,7 +71,7 @@ This table and `_nav.js` are the only places where status is kept.
 | 10 | Responsive | Done, 21 December 2026 | one layout that adapts, two width points, container queries | [Responsive](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/responsive.html) |
 | 11 | Animation | Done, 22 December 2026 | three durations, three curves, a row of movement for every screen | [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
 | 12 | Rollout | Done, 23 December 2026 | the whole product in colour | [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout) |
-| 13 | Handoff | In work since 23 December 2026 | the gaps, the behaviour of all eight flows, the map, the accessibility checklist, the route | [Handoff](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html) |
+| 13 | Handoff | Done, 23 December 2026 | the gaps, the behaviour of all eight flows, the map, the accessibility checklist, the route | [Handoff](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html) |
 
 ## Where things live
 

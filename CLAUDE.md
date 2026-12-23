@@ -122,6 +122,10 @@ Folder convention per stage: `docs/` for markdown sources of truth, the html pag
 
 **"залишаємо" (keep it)** about a value means its token in `design/system/tokens.css`, at its level, in both themes if it is a state, and it reaches every screen by itself; about a component, `design/system/components/<name>.css` and its page `design/kit/<name>.html`; about a composition, `design/system/patterns/<name>.css` and its page. Never a value on a screen.
 
+## Handoff
+
+The way in for a newcomer is `handoff/handoff.html`; its sources are in `handoff/docs/`. They link to the code and never copy a value, a string or css. A change to a screen, a component or a token updates its row in `behaviour.md`, `map.md` or `a11y.md` in the same step. What nobody has decided stays in "Not decided" until the founder answers.
+
 ## Where things get written
 
 | What it is | Where it goes | Owner |

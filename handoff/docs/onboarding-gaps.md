@@ -199,3 +199,71 @@ Step 7, 23 December 2026, `D-339`. A fourth agent, on the documents mended twice
 | R23 | The tool does not mark known debts | withdrawn: `a11y.md` names them |
 | R24 | The Account menu's close is a white diamond on a phone | backlog 68 |
 | R25 | Rules cite a file closed to the reader | withdrawn: a condition of the exam |
+
+## Was unclear, became
+
+23 December 2026, `D-340`, at the close of the stage.
+
+### In numbers
+
+| What | How many |
+|---|---|
+| Questions of the first reader, one with a clean context | 28 |
+| of them, nobody had decided and the files said so | 9 |
+| of them, two files disagreed and one was old | 9 |
+| of them, no file answered | 6 |
+| of them, the answer was there and the reader was denied it or missed it | 3 |
+| of them, a choice made on purpose and never written | 1 |
+| The first reader's conclusions that were wrong, unsure or not whole | 6 of 57 |
+| Questions the builders of stage 12 had left, counted apart | 28 |
+| Holes after the first exam, the second, the third | 24, 24, 20 |
+
+### Five of them
+
+| It was unclear | Where the answer stands now |
+|---|---|
+| Does a new feature need a grey page first? | It does not: `CLAUDE.md`, "Files and structure", and `D-330` |
+| What does the product do when a person is refused? | `behaviour.md`, "Checks" under each flow |
+| If I change this token, what moves? | `map.md`, "If a role changes" and "If a primitive changes" |
+| Is 72 hours a promise? | A sample: `behaviour.md`, "Figures that are samples" |
+| How does a postponed page stop being postponed? | `one-shot.md`, "Read first" |
+
+### The critique, by class
+
+| Class | Found | Who found it | Mended | Withdrawn, and why |
+|---|---|---|---|---|
+| A status that disagrees | 1 | Codex | 1: README named a closed step as the next | 0 |
+| A second truth about a text | 6 | Codex 5, Claude 1 | 6: a key in place of the quoted words | 0 |
+| The spec against the code | 2 | Codex | 0 | 2: the page does print a zero, and Settings does leave the person signed in; both are in the backlog, 44 and 49 |
+| A check without a method | 1 | Codex | 0 | 1: it is a debt already, backlog 59 |
+| Form of the project's own pages | 3 | impeccable, axe | 2: the panel's pale and small text, the width of a line | 1: the count of long dashes took hyphens for them |
+| Not understood | 28, and 80 in three exams | readers | row by row, in the tables of this file | 3 and 12, each with its reason in its row |
+| Understood wrongly | 6 | the first reader | 6 | 0 |
+
+Codex read 337 rows of the behaviour and 413 of its sources, 119 closed gaps, 80 components and every link. Claude played 14 rows of the behaviour in a browser: all 14 hold.
+
+## The stage against its contract
+
+| What the stage had to do | Done? |
+|---|---|
+| The first reader and the examinees were denied the answers by path, and their commands were read afterwards | done; searches of the last two printed a few lines of critique, with no answer in them |
+| Every flow has its behaviour, every row its source | done, 8 of 8 |
+| "Not decided" is empty, or each row has the founder's answer | **not done:** 9 rows stay open, each with who closes it. The founder closes the stage with them, `D-340`; they block a real launch |
+| The map is read from the code and has its way back | done: 19 screens, 135 states, 80 components |
+| The map agrees with the last census of controls | done for components, 80 of 80; **the forms of each were not compared** |
+| Every line of the accessibility checklist can be checked | done; what failed is in the backlog |
+| A clean clone opens with no build | done at version v1.0, `D-336`; not repeated at the close |
+| The second exam leaves fewer holes than the first | **not done:** 24 and 24. A third was held and left 20, `D-339` |
+| The exam's screens are accepted whole or deleted | deleted, all three |
+| The product is not changed | done, against the commit that closed stage 12. Three service files are: `design/_nav.js`, `design/kit/why.html`, `design/kit/tools/registry-walk.js` |
+| Every file here has a reader | done, below |
+
+### Who reads what
+
+| File | Its reader | What proved it |
+|---|---|---|
+| `one-shot.md` | a developer, a new Claude session | the three exams began with it |
+| `behaviour.md`, `map.md`, `a11y.md` | a developer | all three examinees worked by them |
+| `onboarding-gaps.md` | the founder a year from now | no exam: it was closed to the examinees |
+| `handoff.html` | whoever comes first | no exam: the examinees read the files under it |
+| `handoff/tools/` | a developer, a new Claude session | the examinees ran them on their screens |

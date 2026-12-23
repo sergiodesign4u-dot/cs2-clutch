@@ -9405,3 +9405,20 @@ The atoms keep their places for their own reason: a component measures its neare
 3. **The white diamond in the Account menu on a phone, backlog 68, is mended after the handoff,** first in the small batch with 55 and 57.
 
 **Rejected.** A fourth exam. Mending the diamond now: the handoff records the product and does not change it.
+
+## D-340. Stage 13 closed, and the pipeline with it
+
+23 December 2026. **The founder: "yes, everything as you recommend" (translated)** to the four corrections, to closing the stage with nine open questions, to the section in `CLAUDE.md` and to moving the tag.
+
+**Given.** The critique ran on two instruments, Codex over the files and Claude in a browser, with impeccable and axe beside them. Four problems hold, none of them in the product's screens. Three findings of Codex and one of impeccable were withdrawn on verification.
+
+**Decided.**
+
+1. **All four are mended:** README's next step; six quoted texts of `behaviour.md` give way to their keys; the project panel's pale and small text (`_nav.css`: the muted colour was #6f6b90, 4.0:1, becomes #8a86ad, 5.9:1; nothing in it under 11px); the lines of the handoff page are narrower.
+2. **The stage closes with nine rows in "Not decided".** Each names who answers. They block a real launch, not the handoff.
+3. **`CLAUDE.md` gains "Handoff".** Nothing is deleted from it.
+4. **The tag v1.0 moves** from `cc15a4e` to the commit that closes the stage.
+
+**Left as it is, said aloud.** The second exam did not leave fewer holes, a third did. The map was compared with the census by component, not by each form.
+
+**Next.** One small batch on the product: backlog 68, 55, 57 and 67.

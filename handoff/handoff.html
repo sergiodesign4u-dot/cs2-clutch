@@ -14,7 +14,7 @@
   @media (width >= 56.25rem) { .kt-main { margin-left: var(--nav-w); } }
   .md table { min-width: 860px; }
   .md td:first-child { white-space: nowrap; }
-  .md p, .md li { max-width: 80ch; }
+  .kt-wrap p:not(.go, .kt-lead), .kt-wrap ul:not(#sidebar *) > li { max-width: 62ch; }
   .md .kt-tbl { margin-top: 16px; }
   .md h3 { margin: 40px 0 0; }
   .go { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -75,6 +75,7 @@
 <section class="kt-sec" id="undone"><h2>Left undone on purpose</h2>
   <p><a href="../design/kit/why.html#backlog">The backlog</a> holds what the product still lacks, each row with its weight and its reason. A row there is a decision or a known debt, not something nobody saw. The features of later rounds, such as battles and upgrades, are marked on <a href="../ia/sitemap.html">the site map</a>.</p>
 </section>
+<section class="kt-sec" id="became"><h2>Was unclear, became</h2><div class="md" data-h="Was unclear, became"></div></section>
 <section class="kt-sec" id="open"><h2>Not decided</h2><div class="md" data-src="behaviour" data-h="Not decided"></div></section>
 <section class="kt-sec" id="decided"><h2>Decided for the build</h2><div class="md" data-src="behaviour" data-h="Decided for the build"></div></section>
 <section class="kt-sec" id="read"><h2>How to read it</h2><div class="md" data-src="behaviour" data-h="How to read it"></div></section>
@@ -114,6 +115,7 @@
 <section class="kt-sec" id="exam1"><h2>The first exam</h2><div class="md" data-h="The first exam"></div></section>
 <section class="kt-sec" id="exam2"><h2>The second exam</h2><div class="md" data-h="The second exam"></div></section>
 <section class="kt-sec" id="exam3"><h2>The third exam</h2><div class="md" data-h="The third exam"></div></section>
+<section class="kt-sec" id="contract"><h2>The stage against its contract</h2><div class="md" data-h="The stage against its contract"></div></section>
 <section class="kt-sec" id="how"><h2>How it was taken</h2><div class="md" data-h="How it was taken"></div></section>
 </div></main>
 <script>
@@ -174,6 +176,7 @@ window.NAV_SECTIONS = [
   { id: 'add', label: 'How to add a feature' },
   { id: 'who', label: 'Who decides' },
   { id: 'undone', label: 'Left undone on purpose' },
+  { id: 'became', label: 'Was unclear, became' },
   { id: 'open', label: 'Not decided' },
   { id: 'decided', label: 'Decided for the build' },
   { id: 'read', label: 'How to read it' },
@@ -213,6 +216,7 @@ window.NAV_SECTIONS = [
   { id: 'exam1', label: 'The first exam' },
   { id: 'exam2', label: 'The second exam' },
   { id: 'exam3', label: 'The third exam' },
+  { id: 'contract', label: 'The stage and its contract' },
   { id: 'how', label: 'How it was taken' }
 ];
 </script>

@@ -37,7 +37,7 @@ The main job. It starts on Home and ends when the person has the item, has sold 
 | 1.13 | Presses Open again | Spends nothing. The case returns to rest with the same count and new hashes; the price must be pressed again | Step 1.6 | `stage.js`; `D-219` |
 | 1.14 | Presses Check this round | The verifier opens with this round's fields filled in and nothing computed yet. With several cases the link opens the list of rounds, each with its own link | Provably fair, Flow 4 | `stage.js`, `fair-prefilled.html`; `case.md` section 8.2 |
 | 1.15 | Presses Share this round | Opens the public page of that round. With several cases it is the round of the dearest item | The public result | `stage.js`, `result.html` |
-| 1.16 | The owner copies the link or takes the page down | Copy answers in words under the button, also when the browser refuses. After a take down every copy of the link opens the page "not available"; publishing again restores the same address | `result-gone.html` | `result-owner.html`, `result.js`; `public-result.md` section 4 |
+| 1.16 | The owner copies the link or takes the page down | Copy answers in words under the button, also when the browser refuses. After a take down every copy of the link opens the page of `7.1-19`; publishing again restores the same address | `result-gone.html` | `result-owner.html`, `result.js`; `public-result.md` section 4 |
 
 Sending to Steam is not on the outcome. It left in `D-219`; the saved line, `3.3-73`, leads to My items, where Flow 3 starts. Section 8 of `case.md` still lists it.
 
@@ -66,7 +66,7 @@ Every page of the four nodes of this flow, 29 in all.
 | 1.6 | Signed in, enough money | Commit block, state funded | Open | `case.html?account` |
 | 1.6 | Several chosen | The total for all, one hash for each | Open | `case.html?account&count=2`, `case.html?account&count=5` |
 | 1.6 | Not enough money | Commit block, state short: both sums and Add funds beside the button, `3.3-71` | Flow 2, in a layer over this case | `case.html?case=nightfall&account&count=3`, `stage.js` |
-| 1.8 | A limit the person set is in force | Nothing is spent. The line under the button names the limit and its end, `D329-7` | "What is in force" on Responsible play | `case.html?account&session=over`, `kit.js` |
+| 1.8 | A limit the person set is in force | Nothing is spent. The line under the button names the limit and its end, `D329-7` | The block of `6.1-54` on Responsible play | `case.html?account&session=over`, `kit.js` |
 | 1.9 | The reveal | Commit block, state open; the case, then the run of items | None until it stops | `stage.js` |
 | 1.10 | A gain | The gain above the two sums | Sell, Open again | `case.html?case=nightfall&account&land=k` |
 | 1.10 | A loss | The two sums, no minus and no red | The same | `case.html?account&land=8` |
@@ -87,7 +87,7 @@ Every page of the four nodes of this flow, 29 in all.
 | The country | On Sign in from the case; in the build at every sign in, and on the server at Open (row 10 below). A country with no row is not launched, and a check that failed is closed too | One of the four pages above. The answer to the server is an ordinary page, never an error code | `gate.md` sections 7.1 and 7.4 |
 | A limit in force: self exclusion, then a cool down, then a session limit | On the press of Open, before the balance | Refused beside the button. The first that applies is the one named | `kit.js`, `stage.js` |
 | The balance covers the total | When the count changes, and again on the press | The button stays live and spends nothing; the keyboard moves to Add funds | `stage.js`; `D-219` |
-| The round in the address of a result | On load | An unknown one opens "not available", with the server's not found code in the build | `result.html?round=`; `public-result.md` section 6 |
+| The round in the address of a result | On load | An unknown one opens the page of `7.1-19`, with the server's not found code in the build | `result.html?round=`; `public-result.md` section 6 |
 
 ### Edge cases
 
@@ -153,7 +153,7 @@ Seven pages of nodes 3.1 and 3.2, and the two of Home.
 |---|---|---|---|
 | A figure that is missing | When a filter or a sort uses it | It is never read as zero: the case matches no filter on that figure and stands last in the sort | `catalogue.js` |
 | The filter in the address | On load | A value outside the list is ignored; a price is held inside the range | `catalogue.js` |
-| Favorites, and "within my balance" | On load | They work for an account only; for a guest the address does not switch them on | `catalogue.js` |
+| Favorites, and the filter by balance, `R64` | On load | They work for an account only; for a guest the address does not switch them on | `catalogue.js` |
 
 ### Edge cases
 
@@ -447,7 +447,7 @@ Twenty nine pages of nodes 5.9, 5.10, 5.11 and 7.3.
 |---|---|---|---|
 | The trade link: Steam's address, the partner number, the token | On Save, never while typing | Not saved; the line names everything missing; the field is marked and has the keyboard | `settings.js` |
 | The language | On choosing | English is the only live one; the choice stays and the line beside it says why | `settings.js` |
-| The name in the address of a public profile | On load | An unknown one opens "not available" | `player-gone.html`; `public-profile.md` section 6 |
+| The name in the address of a public profile | On load | An unknown one opens the page of `7.3-13` | `player-gone.html`; `public-profile.md` section 6 |
 
 ### Edge cases
 
@@ -501,7 +501,7 @@ Thirty three pages of nodes 0.3, 0.4, 0.9 and 0.10.
 | 6.6 | Changed since you agreed | What changed; nothing is blocked now, and we ask at the next act that depends on it, `0.9-11`, `0.9-13` | Read both, Send to Steam | `legal-changed.html` |
 | 6.6 | An earlier version | From when until when it governed, `0.9-87` | The current one | `legal-superseded.html` |
 | 6.6 | Not published yet | That there is nothing to read and nothing was agreed, `0.9-90`. Never placeholder law | Ask us | `legal-unpublished.html` |
-| 6.7 | Support | Questions and the form. **"Your tickets" is shown to an account only** | Send | `support.html`; `support.md` section 7 |
+| 6.7 | Support | Questions and the form. **The list of the person's tickets, `0.10-105`, is shown to an account only** | Send | `support.html`; `support.md` section 7 |
 | 6.9 | The appeal | The decision, our reason, the terms it was taken under, the person's words, evidence | Send | `support-appeal.html` |
 | 6.8 | Sent | The number to copy and the deadline | Waits | `support-submitted.html` |
 | 6.10 | Waiting on the person | What we asked for | Reply; the turn passes to us | `support-waiting.html` |
