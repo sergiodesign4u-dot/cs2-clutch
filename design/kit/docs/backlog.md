@@ -70,6 +70,11 @@ Moments the census named and stage 11 did not draw: the state does not exist, an
 | 46 | **A switch that hides the winner's name** | Settings, 5.11; Public result, 7.1 | every round has a public page, and today the name always shows | medium | the behaviour spec, stage 13 step 2; `D-331` |
 | 47 | **A late withdrawal is told by e-mail** | Send to Steam, 5.3 | the site is the only place that says it; the letter has no text yet | medium | the behaviour spec, stage 13 step 2; `D-331` |
 | 48 | **The pictures made after the baseline's** | Home, Catalogue, Case screen | case covers, daily tiers, mode pictures and the ground of `D-194` and `D-196` began as variations of its pictures; draw them again before a real launch | high | `D-332` |
+| 49 | **Sign out on the Settings page does not sign out** | Settings, 5.11 | it opens Home still signed in; Sign out in the account menu works | high | the behaviour spec, stage 13 step 2; seen in the browser |
+| 50 | **Send to Steam without a trade link** | Send to Steam, 5.3 | it sends; it must refuse beside the button and lead to the link in Settings, keeping the chosen items | high | `D-333` |
+| 51 | **Cancel a withdrawal** | Send to Steam, 5.3; History, 5.9 | allowed until the copy is bought; no page has the button | medium | `D-333` |
+| 52 | **Cash out under a restriction** | My items, 5.1 | it must be closed and the balance held; the page has no such state | high | `D-333` |
+| 53 | **Two countries on one account** | Settings, 5.11; Geo gate, 2.1 | the check decides what is open, Settings only lists payment methods; no text says it | medium | `D-333` |
 
 ## Stage 12 step 1: what becomes of each row
 

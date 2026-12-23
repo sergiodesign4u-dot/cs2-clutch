@@ -1,6 +1,6 @@
 # How the product behaves
 
-Stage 13, step 2, 23 December 2026. What happens when a person presses, waits, refuses or loses the connection. One flow is described in full so the form can be accepted; the others follow in the same form.
+Stage 13, step 2, 23 December 2026. What happens when a person presses, waits, refuses or loses the connection. All eight flows of `ia/docs/flows.md`, in one form.
 
 Its visible place is `handoff/handoff.html`, which reads this file.
 
@@ -11,6 +11,7 @@ Its visible place is `handoff/handoff.html`, which reads this file.
 - **Texts are named by their key** in `voice/docs/microcopy.md`, for example `3.3-60`. Take the column "Now"; where it says "kept", take "String". A row whose key starts with `D327` or `D329` is newer and wins.
 - **Looks are named by the component**, its variant and its state; the component's page stands in `design/kit/`. No value is repeated here.
 - **Where the screen and its node disagree, the screen is described and the difference is said.** The screens are newer.
+- **A step is numbered by its flow:** 3.6 is the sixth step of Flow 3. A screen's number in the site map is always called a node.
 - **`?account` in an address means signed in.** It stands for the session; the build has a real one.
 
 ## Flow 1: open a case and see the result
@@ -113,6 +114,423 @@ Every page of the four nodes of this flow, 29 in all.
 | The reveal ends | The keyboard stands on Sell | `stage.js` |
 | A refusal | It is said aloud and stands beside the button | `stage.js`, `kit.js` |
 
+## Flow 1a: browse the catalogue
+
+It starts on Cases and ends on a case screen, where Flow 1 takes over. Source of the route: `ia/docs/flows.md`, Flow 1a.
+
+### The steps
+
+| Step | What the person does | What happens | Where it leads | Source |
+|---|---|---|---|---|
+| 1a.1 | Opens Home or Cases | The shelf stands in sections, and Daily is the first. Nothing asks for an account | Stays | `index.html`, `catalogue.html`; `catalogue.md` section 1 |
+| 1a.2 | Presses a category in the bar | The page moves to that section. The bar is a jump list: it never hides a case | Stays | `catalogue.js`; `catalogue.md` section 4 |
+| 1a.3 | Presses Search or Filters | One Filter drawer opens for both. Search puts the keyboard on the case name | Step 1a.4 | `catalogue-filter.html`, `catalogue.js` |
+| 1a.4 | Changes something in the drawer | Only the drawer's button changes: it says how many cases would be shown. The shelf stands still | Stays | `catalogue.js` |
+| 1a.5 | Presses that button | The shelf narrows. Every filter in force stands above it as a Chip with its own way off, and the address keeps the filter, so the link can be sent | Stays | `catalogue-filtered.html`, `catalogue.js` |
+| 1a.6 | A guest presses the heart on a case | Sign in opens over the shelf | Flow 1, step 1.4 | `catalogue.html`, `kit.js` |
+| 1a.7 | A signed in person presses the heart | The case joins the favorites, and the drawer can show favorites alone | Stays | `catalogue-account.html`, `catalogue.js` |
+| 1a.8 | Presses a tile | The case opens | Flow 1, step 1.2 | `catalogue.html` |
+
+### The states of each step
+
+Seven pages of nodes 3.1 and 3.2, and the two of Home.
+
+| Step | State | What stands on the screen | The way on | Page |
+|---|---|---|---|---|
+| 1a.1 | Home, a guest | What the place is, featured cases, live drops | A case, or Cases | `index.html` |
+| 1a.1 | Home, signed in | The same page; the header holds the balance and the value of items | The same | `index.html?account` |
+| 1a.1 | The shelf, a guest | Every case with its price and risk; the daily tiers ask to sign in | A tile, Search, Filters | `catalogue.html` |
+| 1a.1 | The shelf, signed in | The daily tiers say which is opened, which is open now and what the others need | The same | `catalogue-account.html` |
+| 1a.1 | Part of the data is still being read | The shelf is readable; a line says what is being read | Waits, or opens a case | `catalogue-loading.html` |
+| 1a.1 | A figure cannot be read | The tile says which figure is not available, `3.1-18`, `3.1-19`. The case still opens | A tile | `catalogue-degraded.html` |
+| 1a.4 | The drawer is open | A draft of the filter | Apply, clear, or close | `catalogue-filter.html` |
+| 1a.5 | Filtered | How many match out of how many, and the Chips. Daily and emptied sections leave with their categories | A tile, or a Chip off | `catalogue-filtered.html` |
+| 1a.5 | Nothing matches | What met nowhere, `3.1-26`, `3.1-27`, and the ways to widen, `3.1-28`, `3.1-30`. Never an offer to add funds | A way to widen, or the whole shelf | `catalogue-empty.html`; `catalogue.md` section 7 |
+
+### Checks
+
+| What is checked | When | What a failure does | Source |
+|---|---|---|---|
+| A figure that is missing | When a filter or a sort uses it | It is never read as zero: the case matches no filter on that figure and stands last in the sort | `catalogue.js` |
+| The filter in the address | On load | A value outside the list is ignored; a price is held inside the range | `catalogue.js` |
+| Favorites, and "within my balance" | On load | They work for an account only; for a guest the address does not switch them on | `catalogue.js` |
+
+### Edge cases
+
+| What can go wrong | What must happen | Drawn? | Source |
+|---|---|---|---|
+| The drawer is closed without its button | The shelf stays as it was | drawn | `catalogue.js` |
+| A Chip is taken off | The keyboard goes to Filters, because the Chip is gone | drawn | `catalogue.js` |
+| A case was retired | Its address answers with the retired page, Flow 6 | drawn | `system-404-retired.html` |
+| A daily case is opened while a limit is in force | Refused, as a paid one, `D329-7` | drawn | `kit.js` |
+
+## Flow 2: add funds inside the limit
+
+It starts at Add funds in the header or at a balance that is too small, and ends when the coins are on the balance. Source of the route: `ia/docs/flows.md`, Flow 2.
+
+### The steps
+
+| Step | What the person does | What happens | Where it leads | Source |
+|---|---|---|---|---|
+| 2.1 | Presses Add funds | A Dialog opens over the page they are on; the same list has its own address | Step 2.2 | `deposit-dialog.html`, `deposit.html`; `deposit.md` |
+| 2.2 | Chooses the country | The methods of that country are listed, and Settings keeps the same country, `4.1-101` | Stays | `pay.js`, `settings.js` |
+| 2.3 | Types a promo or partner code | An empty field is refused beside the button. No code exists yet, so every code answers that it was not issued | Stays | `deposit.html`, `pay.js` |
+| 2.4 | Chooses a method | Its form replaces the list in the same place, with a way back | One of 2.5 to 2.8 | `pay.js` |
+| 2.5 | By card or wallet: provider, amount, email, one declaration, then Pay | Coins, bonus and the charge follow the amount. After Pay the button waits, names the provider and locks the fields, `4.1-106` | Step 2.9 | `deposit-card.html`, `pay.js` |
+| 2.6 | By crypto: chooses the network, copies the address, sends from their own wallet | Nothing is paid here. The network changes the address, the rate and the minimum. The bonus is counted when the coins arrive | Step 2.9 | `deposit-crypto.html`, `pay.js` |
+| 2.7 | By gift card: buys a code from a reseller, types it here | The reseller is an outside page. The code is redeemed here | Step 2.9 | `deposit-giftcards.html`, `pay.js` |
+| 2.8 | By skins: ticks items from their Steam inventory | The sum follows the ticks. Each item is credited at our value once Steam completes the trade | Step 2.9 | `deposit-skins.html`, `pay.js` |
+| 2.9 | Waits | The deposit is listed with its amount, its method and who the wait is on: the provider, the network, the reseller or Steam. It can be left and found in History, Deposits | Step 2.10 | `deposit-crediting.html`, `pay.js` |
+| 2.10 | The coins arrive | The same page says so and shows the balance, `4.1-107` | Cases, Send to Steam | `deposit-crediting.html?landed`, `pay.js` |
+
+### The states of each step
+
+Eleven pages of node 4.
+
+| Step | State | What stands on the screen | The way on | Page |
+|---|---|---|---|---|
+| 2.1 | The layer | Methods, bonus, promo code, country | A method, or close | `deposit-dialog.html` |
+| 2.1 | Its own page | The same | The same | `deposit.html` |
+| 2.1 | The deposit limit is used up | When the period resets, and what still works, `4.1-45` to `4.1-49` | Open from the balance, Send to Steam, lower the limit | `deposit-ceiling-reached.html` |
+| 2.5 | Card and wallets | The form and the sum | Pay | `deposit-card.html` |
+| 2.5 | A raise of the limit is waiting | Both limits and the moment the higher one starts, `4.1-37`. Paying inside the present limit stays open | Pay, or cancel the raise at once | `deposit-ceiling-pending.html` |
+| 2.5 | Declined | Nothing left the account, no reason was given, the limit is unchanged, `4.1-76` to `4.1-78`. The form keeps what was typed | Try again, or another method | `deposit-declined.html` |
+| 2.6 | Crypto | Network, address, minimum, rate, and that a limit cannot stop a transfer, `4.1-66`, `4.1-71`, `4.1-72` | Copy, then Done | `deposit-crypto.html` |
+| 2.6 | No address on this network yet | The same without an address, `4.1-67` | Create my address | `deposit-crypto-nowallet.html` |
+| 2.7 | Gift cards | Resellers and the code field | Redeem | `deposit-giftcards.html` |
+| 2.8 | Skins | The items and the sum | Add the ticked | `deposit-skins.html` |
+| 2.9 | Crediting | The record and who it waits on, `4.1-57`. Nothing is lost | Cases, Send to Steam, Support | `deposit-crediting.html` |
+
+### Checks
+
+| What is checked | When | What a failure does | Source |
+|---|---|---|---|
+| A limit that closes adding funds: self exclusion, cool down, session | On every route's act | Nothing goes through; the line names the limit and its end, `D329-7` | `pay.js`, `kit.js` |
+| Card: the declaration, then the smallest deposit, then the limit used up, then the amount over what the limit leaves, then the email | On Pay, in this order, one at a time | The reason stands above the button, the field is marked invalid and has the keyboard | `pay.js` |
+| The amount as typed | While typing | Digits and one point; a comma becomes a point | `pay.js` |
+| Gift card: the code is empty, too short, or the limit is used up | On Redeem | Said beside the button | `pay.js` |
+| Skins: something is ticked, and the sum fits the limit | On the act | Said beside the button | `pay.js` |
+| A crypto transfer below the minimum or on another network | It cannot be checked before it is sent | The warning stands beside the address, before the copy | `deposit-crypto.html` |
+
+### Edge cases
+
+| What can go wrong | What must happen | Drawn? | Source |
+|---|---|---|---|
+| Pay is pressed twice | One payment: the button takes no second press while it waits | drawn | `pay.js` |
+| The deposit takes longer than it should | It keeps its line and its state; Support answers, `4.1-64` | drawn | `deposit-crediting.html` |
+| A person closes the page while it is credited | The record stays in History, Deposits | for the build | `history-deposits.html`; `deposit.md` section 7 |
+| Money arrives from a wallet during a limit or an exclusion | It cannot be stopped, so it is credited and counts toward the limit, `D327-4`, `D329-5` | said on the page | `responsible.html`, `deposit-crypto.html` |
+| Copy is refused by the browser | The button says so in words | drawn | `pay.js` |
+| A payment method in another person's name | The rule is said before Pay, `D329-2`. It can pause withdrawals, Flow 3 | drawn | `deposit-card.html` |
+
+## Flow 2a: set a limit and stop
+
+It starts in the footer or in the account menu and ends when the limit is in force. Source of the route: `ia/docs/flows.md`, Flow 2a. **No celebration, no count of days, no score: a limit is not a game** (`responsible.md` section 5).
+
+### The steps
+
+| Step | What the person does | What happens | Where it leads | Source |
+|---|---|---|---|---|
+| 2a.1 | Opens Responsible play | The page reads in full without an account | Stays | `responsible.html` |
+| 2a.2 | Sets a deposit limit or a session limit and presses Save | A first or a tighter limit applies at once. A looser one waits a day and the present one holds until then, `D329-6` | Stays; the line answers under its own row | `rp.js`; `responsible.md` section 3 |
+| 2a.3 | Starts a cool down | It applies at once. It can be made longer and never shorter, `6.1-25` | Step 2a.6 | `rp.js` |
+| 2a.4 | Presses Self exclude | A Dialog asks once: when it ends, what closes, what stays open, that nobody can end it early, `6.1-40`, `6.1-44` | Step 2a.5, or back with nothing changed | `responsible-confirm.html`; `responsible.md` section 4 |
+| 2a.5 | Starts the self exclusion | It applies at once | Step 2a.6 | `rp.js` |
+| 2a.6 | Reads what is in force | Each limit with its end as a date. Nothing counts down | Send to Steam, Support, reading | `responsible-in-force.html`; `responsible.md` section 5 |
+
+### The states of each step
+
+Six pages of node 6.
+
+| Step | State | What stands on the screen | The way on | Page |
+|---|---|---|---|---|
+| 2a.1 | A guest | The whole page; setting a limit needs an account, `6.1-57` | Sign in, or reading | `responsible.html` |
+| 2a.1 | Signed in, nothing set | The four limits | Any of them | `responsible.html?account` |
+| 2a.4 | The question before a self exclusion | Both lists and the end date | Cancel, or start | `responsible-confirm.html` |
+| 2a.6 | A cool down runs | Its end; the other limits can still be tightened | Send to Steam | `responsible-in-force.html` |
+| 2a.6 | The session has ended | That it was reached and until when opening and adding funds are closed, `D329-4` | Send to Steam, Support | `responsible-session.html` |
+| 2a.6 | Self excluded | Its end; only tightening is possible, `6.1-53` | Send to Steam, Support | `responsible-excluded.html` |
+
+### What each limit closes
+
+The same table for the whole product: the case screen, a daily case and every way to add funds ask it.
+
+| Limit | Opening a case | Adding funds | Send to Steam, Support, reading | Ends |
+|---|---|---|---|---|
+| Deposit limit | open | closed when it is used up | open | When the period resets |
+| Session limit | closed when it is reached | closed when it is reached | open | On the date the page prints |
+| Cool down | closed | closed | open | On its date |
+| Self exclusion | closed | closed | open | On its date; not earlier, by anyone |
+
+Source: `kit.js`, `rp.js`; `6.1-8`, `6.1-10`; `D-327`, `D-329`. Whether selling an item and Cash out stay open is not said anywhere: row 16 below.
+
+### Checks
+
+| What is checked | When | What a failure does | Source |
+|---|---|---|---|
+| Somebody is signed in | On every act | Nothing is set; the line says a limit belongs to an account | `responsible.html`, `rp.js` |
+| The amount is there and above zero | On Save | Nothing is set; the line asks for an amount | `rp.js` |
+| Tighter or looser | On Save, against the limit in force | Looser waits a day; under a self exclusion looser is refused, `D329-6` | `rp.js` |
+| A self exclusion already runs | On Self exclude and on a cool down | Refused: it is never doubled, shortened or lifted | `rp.js` |
+
+### Edge cases
+
+| What can go wrong | What must happen | Drawn? | Source |
+|---|---|---|---|
+| The question is left with Escape, the close or Cancel | Nothing is set and the keyboard returns to Self exclude | drawn | `rp.js`; `responsible.md` section 4 |
+| The session limit is saved again while it runs | The clock runs from the first Save and is not restarted | drawn | `rp.js` |
+| A limit is in force and a promotion was to be sent | It is not sent, `D329-8`, and the daily case leaves the profile | drawn | `profile.js` |
+| The limit cannot be saved | The page must say it was not set. A brake that failed in silence is the worst case here | for the build | `ia/docs/flows.md`, Flow 2a, says a limit cannot fail; with a server it can |
+
+## Flow 3: send an item to Steam, or cash it out
+
+It starts in My items and ends when the item is in the Steam inventory, sold or on its way to a wallet. Source of the route: `ia/docs/flows.md`, Flow 3. Cash out, `D-118`, is drawn on the same page and has no route there.
+
+### The steps
+
+| Step | What the person does | What happens | Where it leads | Source |
+|---|---|---|---|---|
+| 3.1 | Opens My items | Every item with its value and the price of a copy on sale | Stays | `account.html`; `account.md` section 1 |
+| 3.2 | Ticks one item or several, or all | The bar counts them and adds their value | One of 3.3 to 3.5 | `items.js` |
+| 3.3 | Presses Sell for coins | The first press asks, the second within a few seconds sells. This differs from the outcome, where one press sells | Stays; the items leave, the balance grows, `D329-9` | `items.js`; `settings.md`, Confirmation switches |
+| 3.4 | Presses Cash out | A Dialog: the network, the address, the fee, what arrives. The request takes the items out of the grid | History, Cash out | `cashout-dialog.html`, `items.js` |
+| 3.5 | Presses Send to Steam | Each item is matched with its cheapest copy on sale. Sending means buying a real copy | Step 3.6 | `withdraw.html`, `copy-picker.js`; `withdrawal.md` section 1 |
+| 3.6 | Changes the copy, or takes an item out | The shelf of copies can be narrowed by float and stickers. The difference between the item's value and the copy's price goes onto the balance or is taken from it, and the sum follows | Stays | `copy-picker.js` |
+| 3.7 | Presses Send | The sum is settled now and does not move again, `5.3-11` | Step 3.8 | `copy-picker.js`, `withdraw-clock.html` |
+| 3.8 | Watches the record | Five steps; each says who it waits on: us, the person or Steam | Step 3.9 | `withdraw-clock.html`; `withdrawal.md` section 2 |
+| 3.9 | Accepts the trade offer in Steam | The item is delivered. The record stays in History, Withdrawals | The end | `withdraw-clock.html`, `history-withdrawals.html` |
+
+### The states of each step
+
+Twelve pages of node 5.
+
+| Step | State | What stands on the screen | The way on | Page |
+|---|---|---|---|---|
+| 3.1 | Items held | The grid and the bar | Tick, or sort | `account.html` |
+| 3.1 | Some values cannot be read | That line, `5.1-10`; the item says so and shows no figure. It is not sold while its value is unknown | Everything else | `account-degraded.html` |
+| 3.1 | Nothing held | Why it is empty, `5.1-36` | The cases | `account-empty.html` |
+| 3.4 | The Cash out layer | Networks, address, sums, what happens after, `5.1-60` | Request, or close | `cashout-dialog.html` |
+| 3.6 | One item | The copy, the sum, what can stop it, `5.3-49` | Send, or cancel | `withdraw.html` |
+| 3.6 | Several items | A row for each and one sum. An item with no copy on sale stays behind and does not hold the others, `5.3-39` to `5.3-41` | Send the rest, sell that one, or keep it | `withdraw-many.html` |
+| 3.8 | On its way | The steps and what was settled | Open the offer in Steam | `withdraw-clock.html` |
+| 3.6 | Not eligible | Whose limit it is and that nothing was bought or settled | My items | `withdraw-not-eligible.html` |
+| 3.8 | Steam is not working | The withdrawal keeps its place, the wait is Steam's, our time limit is off meanwhile, `5.3-95`, `5.3-97` | Waits | `withdraw-steam-degraded.html` |
+| 3.8 | Withdrawals are paused | The reason in words the person can copy; the balance is frozen and not reduced, `5.3-87` | Appeal, Flow 6 | `withdraw-restricted.html` |
+| 3.8 | The restriction stays | The appeal and its answer on the record | Support. What happens to the money: row 1 below | `withdraw-restriction-upheld.html` |
+| 3.9 | The trade offer expired | The item is still theirs. Sending again settles again at today's price, and the difference is said before the press, `5.3-65`, `5.3-67` | Send again, in the same record | `withdraw-offer-expired.html` |
+
+### Checks
+
+| What is checked | When | What a failure does | Source |
+|---|---|---|---|
+| Something is ticked | On every act of the bar | The bar asks to tick first; nothing opens | `items.js` |
+| The value can be read | On Sell | Not sold; with several, the line asks to untick that one | `items.js` |
+| Cash out: something is ticked, an address is there, it fits the network, the sum reaches the smallest | On Request, in this order | The reason stands in the layer and the address field is marked | `items.js` |
+| Something is going out | On Send | Refused, `5.3-110` | `copy-picker.js` |
+| The balance covers the difference | On Send | Refused with both sums and two ways out, `D329-1` | `copy-picker.js` |
+| The price of the copy | Read again on Send | What is shown at the press is what settles | `withdraw-offer-expired.html`; `withdrawal.md` section 1 |
+| The Steam trade link | Settings says nothing can be sent without it | **The prototype sends anyway: row 14 below** | `settings-no-trade.html`, `withdraw.html` |
+
+### Edge cases
+
+| What can go wrong | What must happen | Drawn? | Source |
+|---|---|---|---|
+| The filter hides the chosen copy | The cheapest shown is chosen. When no copy fits, the choice stays, `5.3-109` | drawn | `copy-picker.js` |
+| The offer expires more than once | Every attempt stays on the record, nothing is relabeled, `5.3-83` | drawn once | `withdraw-offer-expired.html` |
+| The network fee grows above the item's value before a cash out leaves | Nothing is sent, the item returns to My items, the row says why, `5.9-26` | drawn | `history-cashout.html` |
+| The withdrawal is late | Our fault is said first, with the reference; Support already has it, `5.9-88`. The e-mail is row 9 below | drawn on the site | `history-withdrawals-overdue.html` |
+| A limit or a self exclusion is in force | Send to Steam works as always | drawn | `responsible-in-force.html`, `withdraw.html` |
+| Amounts in the Cash out ledger | They are coins, as in every other ledger | drawn | `history-cashout.html`; `design/kit/docs/rollout.md`, question 17 |
+
+## Flow 4: check a round
+
+It starts at a result, in History or outside the site, and ends when the person knows whether the round was changed. Source of the route: `ia/docs/flows.md`, Flow 4. No account at any step.
+
+### The steps
+
+| Step | What the person does | What happens | Where it leads | Source |
+|---|---|---|---|---|
+| 4.1 | Opens Provably fair, or Check this round on a result | The page says what a proof shows and what it does not, `1.2-6`, `1.2-8`. From a result the four fields are already filled | Step 4.2 | `fair.html`, `fair-prefilled.html?round=`; `provably-fair.md` sections 2 and 3 |
+| 4.2 | Pastes the four fields, if they are empty | Nothing is computed while typing | Step 4.3 | `fair.html` |
+| 4.3 | Presses Recompute | The fields are checked for shape, then compared with the round that has this hash | A state below | `fair.js` |
+| 4.4 | Reads the answer | Our number, the number counted here and the ticket range it fell in | The public result, or the end | `fair-matched.html` |
+
+### The states of each step
+
+Six pages of nodes 1.2 to 1.4. The three answers on a public result, node 7.1, are in Flow 1, step 1.15.
+
+| Step | State | What stands on the screen | The way on | Page |
+|---|---|---|---|---|
+| 4.1 | Nothing filled | The explanation, then an empty form | Paste, or read the algorithm | `fair.html` |
+| 4.1 | Filled from a round | The four fields; nothing computed yet | Recompute | `fair-prefilled.html` |
+| 4.3 | A field has the wrong shape | Each wrong field says what is wrong with it, `1.2-33`, `1.2-35`. Nothing is cleared | Correct it | `fair-malformed.html` |
+| 4.4 | It matches | Both numbers and the range | The result | `fair-matched.html` |
+| 4.4 | No proof yet | The seed has not been revealed; the round is complete, `1.2-59` | Come back later | `fair-unavailable.html` |
+| 4.4 | It does not match | Said as our failure, with a reference, `1.2-56`, `1.2-58` | Report it: a ticket with the round attached, Flow 6 | `fair-proof-failed.html` |
+
+### Checks
+
+| What is checked | When | What a failure does | Source |
+|---|---|---|---|
+| The shape: the hash and the server seed are complete, the client seed is there, the nonce is a whole number | On Recompute, all four at once | Every bad field is named under itself; the keyboard goes to the first | `fair.js` |
+| A published round has this hash | After the shape | The line says none has it and asks whether it was copied whole | `fair.js` |
+| The other three belong to that round | After the hash | The ones that differ are named. Nothing is computed from a mix of two rounds | `fair.js` |
+
+### Edge cases
+
+| What can go wrong | What must happen | Drawn? | Source |
+|---|---|---|---|
+| The round is older than the ledger | No seed was kept, and the page says since when they are, `1.2-20`, `D327-8` | drawn | `result-noproof.html`, `history-no-seed.html` |
+| The source of proofs is out of reach for a minute | Different from "never kept": the round still counts, try again later, `5.9-113`. The same round can be readable on another page | said in words | `history.md` section 4; `design/kit/docs/rollout.md`, question 19 |
+| The mismatch is found by us first | It is reported without the person, and stands above their rounds in History, `5.9-65` | drawn | `history-mismatch.html` |
+| The person doubts the chances, not the round | The page sends them to the case: published chances beside observed ones | drawn | `fair.html`, `case.html` |
+
+**In the prototype the recount is played.** It compares the fields with the samples and opens the page of the answer. The recipe for a real one is on the page itself, under the algorithm; the build computes it in the browser.
+
+## Flow 5: the account's own pages, and a stranger's view
+
+It starts in the account menu, or with a stranger pressing a winner's name. Source of the route: `ia/docs/flows.md`, Flow 5.
+
+### The steps
+
+| Step | What the person does | What happens | Where it leads | Source |
+|---|---|---|---|---|
+| 5.1 | Presses their name in the header | The menu: My items, History, Withdrawals, Profile, Settings, Responsible play, Sign out | Any of them | `kit.js`, every signed in page |
+| 5.2 | Opens History | Five ledgers: Rounds, Items, Deposits, Withdrawals, Cash out. Each keeps its rows for good | Stays | `history.html`; `history.md` section 2 |
+| 5.3 | Narrows Rounds by case, date or still held | The count follows. When nothing is left, one act puts every filter back | Stays | `history.js` |
+| 5.4 | Presses Check it on a round | The verifier with that round | Flow 4 | `history.html` |
+| 5.5 | Opens Profile | The daily case, two kinds of messages, the public profile | The daily cases, a message's link, step 5.8 | `profile.html` |
+| 5.6 | Marks messages read, or deletes them all | Deleting asks once more in the button itself, `D327-6` | Stays | `profile.js` |
+| 5.7 | Opens Settings | Country and trade link are saved by their own button; switches act at once and say what they did | Stays | `settings.html`, `settings.js` |
+| 5.8 | Opens their public profile | What a stranger sees, with a line that says so, `7.3-24` | Settings, to hide it | `player-owner.html` |
+| 5.9 | A stranger presses a winner's name in the live drops or on a result | Every item the account has won, each with a way to its round. No total | Flow 4 | `player.html`; `public-profile.md` section 2 |
+| 5.10 | Presses Sign out | The session ends; Home, as a guest. **From the Settings page the prototype stays signed in, backlog 49;** from the menu it works | Home | `kit.js`, `settings.html` |
+
+### The states of each step
+
+Twenty nine pages of nodes 5.9, 5.10, 5.11 and 7.3.
+
+| Step | State | What stands on the screen | The way on | Page |
+|---|---|---|---|---|
+| 5.2 | Rounds | Case, price, item, its chance and value then, its proof | Check it, the public page | `history.html` |
+| 5.2 | No rounds yet | What will be listed here | The cases | `history-empty.html` |
+| 5.2 | One proof does not match | A Status notice above the list: it is our failure and already reported, `5.9-65` | The round | `history-mismatch.html` |
+| 5.2 | Nothing to check | Old rounds without a seed, `5.9-73` | None needed | `history-no-seed.html` |
+| 5.2 | An open that did not finish | What it was and what came out, `5.9-81` | Check this round | `history-unfinished.html` |
+| 5.2 | Items | Every item won and where it went | Its round | `history-items.html` |
+| 5.2 | No items yet | What will be listed | The cases | `history-items-empty.html` |
+| 5.2 | Deposits | Every attempt, also the ones that failed or were refused | Add funds | `history-deposits.html` |
+| 5.2 | No deposits yet | What will be listed | Add funds | `history-deposits-empty.html` |
+| 5.2 | Deposits, a limit in force | Which limit closed it and until when; no payment is tried | Your limits, Send to Steam | `history-deposits-blocked.html` |
+| 5.2 | Withdrawals | Each with its state and who it waits on | The record | `history-withdrawals.html` |
+| 5.2 | Nothing sent to Steam | What will be listed | My items | `history-withdrawals-empty.html` |
+| 5.2 | One is late | That it is ours, and the reference, `5.9-88` | Support | `history-withdrawals-overdue.html` |
+| 5.2 | Withdrawals are paused | The reason to copy; the row is held, nothing is lost, `5.9-107`, `5.9-111` | Appeal | `history-withdrawals-restricted.html` |
+| 5.2 | Cash out | Network, wallet, amount, state: requested, blocked or sent | None needed | `history-cashout.html` |
+| 5.2 | No cash out yet | What will be listed | My items | `history-cashout-empty.html` |
+| 5.5 | Messages waiting | Unread ones are marked and counted on their tab | Read, delete, follow | `profile.html` |
+| 5.5 | No messages | Why it is empty, `5.10-11` | Settings | `profile-quiet.html` |
+| 5.5 | Steam cannot be read | The name and picture are missing and everything else works, `5.10-30` | The same | `profile-steam-down.html` |
+| 5.7 | Everything set | Country, trade link, language, sound, limits, public profile, linked accounts, messages | Any of them | `settings.html` |
+| 5.7 | No trade link | What it stops right now, `5.11-58` | Paste it | `settings-no-trade.html` |
+| 5.7 | The trade link is refused | What is missing in it, `5.11-60` | A fresh link | `settings-refused.html` |
+| 5.7 | No Steam account | Items cannot leave; the rest works, `5.11-13`, `5.11-15` | Link Steam | `settings-no-steam.html` |
+| 5.9 | A stranger looks | The items won | A round | `player.html`, `player.html?u=kestrel` |
+| 5.9 | Nothing opened yet | What will be listed, `7.3-11` | The cases | `player-empty.html` |
+| 5.9 | Not available | One text for "never existed" and "hidden", `7.3-14`: telling them apart would give a person away | Home, Provably fair | `player-gone.html` |
+| 5.8 | The owner looks | A line says it is their page and that it is on | Settings | `player-owner.html` |
+| 5.8 | The owner hid it | Only they can open it, and what still shows elsewhere, `7.3-16` to `7.3-19` | Settings | `player-hidden.html` |
+
+### Checks
+
+| What is checked | When | What a failure does | Source |
+|---|---|---|---|
+| The trade link: Steam's address, the partner number, the token | On Save, never while typing | Not saved; the line names everything missing; the field is marked and has the keyboard | `settings.js` |
+| The language | On choosing | English is the only live one; the choice stays and the line beside it says why | `settings.js` |
+| The name in the address of a public profile | On load | An unknown one opens "not available" | `player-gone.html`; `public-profile.md` section 6 |
+
+### Edge cases
+
+| What can go wrong | What must happen | Drawn? | Source |
+|---|---|---|---|
+| The profile is hidden | Rounds already shared stay up, and the name stays in the live drops until Make me anonymous is on, `5.11-33` | drawn | `settings.html`, `player-hidden.html` |
+| Sound is switched in the rail and in Settings | One setting: either moves the other | drawn | `settings.js` |
+| Delete all is pressed once and left | The question is taken back | drawn | `profile.js` |
+| The filters of Rounds and the length of the list | Paging is not drawn; no size is set | for the build | `history.md` section 9 |
+
+## Flow 6: a wrong address, a document, a person to ask
+
+It starts with any address and ends back in the product, in a document or with a ticket. Source of the route: `ia/docs/flows.md`, Flow 6. **Its diagram still says that the privacy and cookie policies are not published; they are drawn since `D-329`.**
+
+### The steps
+
+| Step | What the person does | What happens | Where it leads | Source |
+|---|---|---|---|---|
+| 6.1 | Arrives for the first time | A band asks what may be stored. Nothing beyond the necessary is stored before the answer. The page under it can be read and used | Step 6.2, or reading on | `cookie.html`; `cookie.md` section 2 |
+| 6.2 | Accepts all, rejects all, or chooses | Accepting and rejecting are the same size and one press each. The answer is said aloud and the keyboard returns to the page | The page | `kit.js` |
+| 6.3 | Changes the answer later | Cookie settings in the footer opens the purposes on any page | The page | `kit.js` |
+| 6.4 | Opens an address that has nothing | The page says whether the link was wrong, was ours or the case is retired | Home, all cases | `system.html`; `system.md` section 3 |
+| 6.5 | Meets our failure or a stop | Whose fault it is and who it waits on. Nothing reloads by itself | Try again, Support | `system-500.html`, `system-503-planned.html` |
+| 6.6 | Opens a document | The short version, then the full text, then every earlier version | Stays | `legal.html`; `legal.md` section 3 |
+| 6.7 | Opens Support | Questions, a form, an address. No account is needed | Step 6.8 | `support.html` |
+| 6.8 | Sends a question | A ticket with a number and our deadline | `support-submitted.html?q=1` | `support.js` |
+| 6.9 | Appeals a decision | Choosing that subject opens the appeal, with the decision and its reason filled in, `0.10-43`. **It needs no account:** a person who is locked out is the one who needs it | The ticket | `support-appeal.html`; `support.md` section 3; `D-319` |
+| 6.10 | Follows the ticket | Waiting on us, waiting on the person, answered | Its end below | `support-waiting.html`; `support.md` section 5 |
+
+### The states of each step
+
+Thirty three pages of nodes 0.3, 0.4, 0.9 and 0.10.
+
+| Step | State | What stands on the screen | The way on | Page |
+|---|---|---|---|---|
+| 6.1 | No answer yet | The question, `0.4-57` | Accept, reject, choose | `cookie.html` |
+| 6.1 | The answer ran out | Why we ask again, `0.4-51` | The same | `cookie-expired.html` |
+| 6.1 | The answer could not be saved | That this browser keeps nothing, `0.4-55` | The same | `cookie-nostore.html` |
+| 6.2 | Choosing | The purposes, all off, and that nothing is recorded yet | Save | `cookie-manage.html` |
+| 6.3 | Accepted, rejected, or one of the two | The answer as we have it, and when it was given | Change it | `cookie-accepted.html`, `cookie-rejected.html`, `cookie-partial.html` |
+| 6.3 | Just changed | The new answer applies from now and undoes nothing before, `0.4-48` | The page | `cookie-changed.html` |
+| 6.4 | A wrong address | Nothing is broken, `0.3-21` | Home, all cases | `system.html` |
+| 6.4 | A link of ours was wrong | It is our mistake, `0.3-3` | The same | `system-404-internal.html` |
+| 6.4 | A retired case | The address was right, `0.3-5` | The same | `system-404-retired.html` |
+| 6.5 | Our failure | We know, `0.3-8`, and a reference to quote | Home, all cases, Support | `system-500.html` |
+| 6.5 | Our failure, and the shell cannot load | The same without menu and header | Home, all cases | `system-500-noshell.html` |
+| 6.5 | Planned work | When it comes back, `0.3-17` | Try again | `system-503-planned.html` |
+| 6.5 | Overloaded | That there is no end time yet, `0.3-20` | Try again, Support | `system-503-unplanned.html` |
+| 6.6 | Terms of use | Version, dates, short version, clauses | Another document | `legal.html`, `legal.html?account` |
+| 6.6 | Privacy, cookies, refund and payments | The same frame | The same | `legal-privacy.html`, `legal-cookie.html`, `legal-refund.html` |
+| 6.6 | Changed since you agreed | What changed; nothing is blocked now, and we ask at the next act that depends on it, `0.9-11`, `0.9-13` | Read both, Send to Steam | `legal-changed.html` |
+| 6.6 | An earlier version | From when until when it governed, `0.9-87` | The current one | `legal-superseded.html` |
+| 6.6 | Not published yet | That there is nothing to read and nothing was agreed, `0.9-90`. Never placeholder law | Ask us | `legal-unpublished.html` |
+| 6.7 | Support | Questions and the form. **"Your tickets" is shown to an account only** | Send | `support.html`; `support.md` section 7 |
+| 6.9 | The appeal | The decision, our reason, the terms it was taken under, the person's words, evidence | Send | `support-appeal.html` |
+| 6.8 | Sent | The number to copy and the deadline | Waits | `support-submitted.html` |
+| 6.10 | Waiting on the person | What we asked for | Reply; the turn passes to us | `support-waiting.html` |
+| 6.10 | Answered | The answer with its reason | The account | `support-answered.html` |
+| 6.10 | Past our deadline | That we are late and by how much; the clock is not reset, `0.10-61` | Waits | `support-deadline.html` |
+| 6.10 | The appeal was refused | The restriction stays, with its reason, `0.10-82` | The terms. What comes next: row 18 below | `support-refused.html` |
+| 6.10 | The restriction is lifted | What was frozen is free and was never reduced, `0.10-94` | Send to Steam, cases | `support-upheld.html` |
+| 6.9 | Nothing to appeal | No decision exists, `0.10-64`, `0.10-65` | The form | `support-nodispute.html` |
+| 6.10 | No such ticket | The number may be mistyped or belong to another address, `0.10-79` | The form | `support-notfound.html` |
+
+### Checks
+
+| What is checked | When | What a failure does | Source |
+|---|---|---|---|
+| The message is there, the email can be reached | On Send, both at once | Nothing is sent; each field has its reason, `0.10-110`, `0.10-111`; the keyboard goes to the first on the page | `support.js` |
+| The reply is there | On Send the reply | The same | `support.js` |
+| The browser can keep the answer about storage | On the answer | It is never told that the answer was saved, `0.4-58`; only the necessary runs | `kit.js` |
+
+### Edge cases
+
+| What can go wrong | What must happen | Drawn? | Source |
+|---|---|---|---|
+| Escape on the cookie band | It is not an answer: the band stays | drawn | `kit.js` |
+| Try again is pressed and nothing changed | The line says it asked just now and that it is still us. No loop | drawn | `system-503-planned.html`, `kit.js` |
+| The end of planned work | The page prints the hour and how far it is, and the server sends the same moment. The hour in the node, section 0.6, is older than the page: the page wins | drawn | `system-503-planned.html`; `system.md` section 5; `design/kit/docs/rollout.md`, question 22 |
+| The reply arrives after a break | The deadline counts from when the ticket was sent, not from the reply | drawn | `support.js` |
+| A failed proof is reported | The ticket carries the round | drawn | `support-submitted.html?r=mp9n` |
+| The file added as evidence is too large or of a wrong kind | No limit is set: `support.md` section 9 leaves it open | not drawn | `support-appeal.html` |
+
 ## What travels between the pages
 
 The prototype has no server. What it remembers lives in the browser tab and is gone when the tab closes. The build keeps all of this on the account.
@@ -141,11 +559,15 @@ A figure on a screen is not a promise. These stand in for numbers nobody has set
 | The tested return of a case | every case, Home | Nobody has tested it: row 2 of "Not decided" |
 | Prices, chances, values, observed rates, rounds, seeds, balances, names of winners | `design/system/js/samples.js` | The build's data |
 | The support reference | `2.4-23` | The format is the build's |
+| Deposit minimum, bonus, crediting time, cash out fees, rates and minimums, the smallest sum for Steam | Flow 2, Flow 3 | `ia/docs/pages/deposit.md` section 12, `account.md` section 8 |
+| The times of a withdrawal | `5.3-4`, History | Row 7 of "Decided for the build" |
+| The lengths of the limits | Flow 2a | `ia/docs/pages/responsible.md` section 9 |
+| How long a ticket and a cookie answer are kept | `0.10-9`, `0.4-51` | A lawyer: `support.md` section 9, `cookie.md` section 9 |
 | The figures and the rating in the footer | every page | Row 3 of "Decided for the build" |
 
 ## Not decided
 
-Nothing here may be guessed by the person who builds. The founder accepted the direction of each on 23 December 2026 (`D-331`); what is missing stands in its row. "Meanwhile" is what the screens do today. Numbers do not change when a row moves to the next table.
+Nothing here may be guessed by the person who builds. The founder accepted the direction of each on 23 December 2026 (`D-331`); what is missing stands in its row. Row 18 was found with the other seven flows, `D-333`. "Meanwhile" is what the screens do today. Numbers do not change when a row moves to the next table.
 
 | # | Question | Meanwhile | Who closes it | The direction |
 |---|---|---|---|---|
@@ -154,10 +576,11 @@ Nothing here may be guessed by the person who builds. The founder accepted the d
 | 8 | Which countries are open? | None is signed, so every one is closed by default | a lawyer | Keep it closed by default |
 | 11 | How is an interrupted reveal noticed? | A page by its address | the engineer | The server knows the round was not seen to its end; show it on the next visit |
 | 13 | What does the address of a result look like? | A short word | the engineer | A random one: a running number tells a stranger how many rounds were played |
+| 18 | Where does a person go after a refused appeal? | The terms and our reason; the way ends | a lawyer | Name the outside body once the licence exists; until then say that none is named |
 
 ## Decided for the build
 
-Answers the screens do not show yet, `D-331`. The product's code was closed when they were given.
+Answers the screens do not show yet, `D-331`; rows 14 to 17, `D-333`. The product's code was closed when they were given.
 
 | # | Question | What the prototype does | The answer |
 |---|---|---|---|
@@ -167,20 +590,24 @@ Answers the screens do not show yet, `D-331`. The product's code was closed when
 | 6 | Several items to Steam: one trade offer or one each? Does one item without a copy hold the others? | One offer for all | One offer; an item without a copy is left out and stays in My items |
 | 7 | How long may each step of a withdrawal take, and what does the published time measure? | Samples | Publish nothing until there are real withdrawals to measure |
 | 9 | Is a person told outside the site that a withdrawal is late? | Only on the site | An e-mail, if the person gave one |
-| 10 | **Which doors to an account check the country?** Only Sign in on the case screen does. Sign in in the header, on every page, does not, and an account's Open does not check again because the node assumes the door did. So a person in a closed country signs in from the header and can open a case | Two presses past the check, seen in the browser on 23 December | Check at every sign in, and once more on the server when Open is pressed |
+| 10 | **Which doors to an account check the country?** Only Sign in on the case screen does. Sign in in the header, on every page, does not, and neither does the heart on a case, and an account's Open does not check again because the node assumes the door did. So a person in a closed country signs in from the header and can open a case | Two presses past the check, seen in the browser on 23 December | Check at every sign in, and once more on the server when Open is pressed |
 | 12 | Which rounds get a public page, and may an owner hide their name? | Every round in the feed has one, with the name | A page for every round; the name is hidden by a switch in Settings |
+| 14 | **What does Send to Steam do without a trade link?** Settings says nothing can be sent; the Send page never asks | It sends | Refuse beside the button and lead to the trade link in Settings, keeping the chosen items |
+| 15 | May a person cancel a withdrawal that is on its way? | History shows one canceled by the person; no page has the button | Yes, until the copy is bought; after that, no |
+| 16 | What does a restriction, or a limit, do to selling and Cash out? | Both stay open; the pages speak only of Send to Steam and of a frozen balance | A limit closes neither. A restriction closes Cash out and holds the balance; selling for coins may stay. A lawyer reads it before release |
+| 17 | Which country counts when the one in Settings differs from the one the check found? | Two answers that never meet | The check decides what is open; the choice in Settings only lists payment methods. A lawyer reads it before release |
 
 ## Roll call
 
-`ia/docs/flows.md` holds 8 flows. Described: 1. To come in this form: 7. Left out on purpose: 0.
+`ia/docs/flows.md` holds 8 flows. Described: 8. To come: 0. Left out on purpose: 0. The registry `design/_nav.js` holds 135 states and every one stands in a flow above.
 
 | Flow | What it is | Here |
 |---|---|---|
 | 1 | Open a case and see the result | described |
-| 1a | Browse the catalogue | to come |
-| 2 | Add funds inside the limit | to come |
-| 2a | Set a limit and stop | to come |
-| 3 | Send an item to Steam | to come |
-| 4 | Check a round | to come |
-| 5 | The account's own pages, and a stranger's view | to come |
-| 6 | A wrong address, a document, a person to ask | to come |
+| 1a | Browse the catalogue | described |
+| 2 | Add funds inside the limit | described |
+| 2a | Set a limit and stop | described |
+| 3 | Send an item to Steam | described |
+| 4 | Check a round | described |
+| 5 | The account's own pages, and a stranger's view | described |
+| 6 | A wrong address, a document, a person to ask | described |

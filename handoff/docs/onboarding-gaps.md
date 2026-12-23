@@ -84,7 +84,7 @@ The same 28 rows, sorted by what is still owed. The questions in full: `design/k
 | Rows | What is still owed | Closed at step | Closed by |
 |---|---|---|---|
 | B2, B8, B9, B10, B12, B18, B20, B23, B28 | Nothing. Answered in the system, on the page or in the backlog; B18, the line over a withdrawal that was never sent, was still marked open and was corrected by `D-327` | none | `R1` (d); `account-head.html`; `D-232`; `D-325`; `D-324`; `D-327`; backlog 32; `layout.css`; `base.css` |
-| B17, B19, B22, B25, B26 | Behaviour answered in the log alone: coins in Cash out, a proof out of reach for a minute, the end of planned work, an appeal without an account, "Your tickets" for an account only | 2 | |
+| B17, B19, B22, B25, B26 | Behaviour answered in the log alone: coins in Cash out, a proof out of reach for a minute, the end of planned work, an appeal without an account, "Your tickets" for an account only | 2 | `behaviour.md`: Flow 3 (coins), Flow 4 (out of reach), Flow 6 (the end of planned work, the appeal, the tickets) |
 | B3, B5 | What a screen is made of: a page that is not indexed has no SEO block; which rung is which rarity | 3 | |
 | B1, B4, B6, B7, B11, B13, B14, B15, B16, B27 | How a screen is built, known to the builders' contract alone: what wins when a sample and the grey differ, which address keeps a person signed in, the anchors, the hidden H1, a ghost act on an empty state | 7, `one-shot.md` | |
 | B21 | A shared result has no picture, and no row in the backlog | question 3 | backlog 41 |

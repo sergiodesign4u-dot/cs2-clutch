@@ -9307,3 +9307,17 @@ The atoms keep their places for their own reason: a component measures its neare
 **Decided.** `LICENSE` keeps every right and allows reading, quoting with a link and running the project locally. `THIRD-PARTY-NOTICES.txt` names what belongs to others, read from the files: typefaces, Solar and Material icons, flags, payment marks, Valve's item pictures, research screenshots. README has a short section.
 
 **One exception is said openly.** Some case covers and mode pictures were made as variations of the baseline's own (`D-194`, `D-196`). They are named in the notices and are not claimed as original work. **They are drawn again before a real launch**, backlog 48.
+
+## D-333. Stage 13, step 2 closed: eight flows described, four more answers for the build
+
+23 December 2026. **The founder: "yes" (translated)** to the seven remaining flows and to the advice on the questions they raised.
+
+**Decided.**
+
+1. **Without a trade link nothing is sent.** Send to Steam refuses beside the button and leads to the link in Settings; the chosen items stay chosen. Backlog 50.
+2. **A withdrawal can be canceled until the copy is bought**, and not after. Backlog 51.
+3. **A limit the person set closes neither selling nor Cash out. A restriction closes Cash out and holds the balance.** A lawyer reads this before release. Backlog 52.
+4. **The country the check finds decides what is open.** The one in Settings only lists payment methods. A lawyer reads this too. Backlog 53.
+5. **Where a refused appeal leads waits for the licence.** Until then the page says that no outside body is named.
+
+**Found with it.** Sign out on the Settings page leaves the person signed in, backlog 49. The heart on a case opens sign in past the country check; `D-331` item 2 covers it.
