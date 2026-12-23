@@ -9,6 +9,10 @@
   if (!root) return;
   var TODAY = 'Last changed 21\u00a0Aug\u00a02026';
   function stamp(b) { var s = b.parentNode.querySelector('[data-stamp]'); if (s) s.textContent = TODAY; }
+  /* Make me anonymous is read by the best drops and the public result (samples.js, D-343) */
+  var anon = root.querySelector('[data-anon]');
+  if (anon) { try { anon.checked = sessionStorage.getItem('cs2-anon') === '1'; } catch (e) {}
+    anon.addEventListener('change', function () { try { sessionStorage.setItem('cs2-anon', anon.checked ? '1' : '0'); } catch (e) {} }); }
   root.querySelectorAll('.switch > input').forEach(function (i) {
     var v = i.closest('.field').querySelector('[data-on]');
     function paint() { if (v) v.textContent = v.getAttribute(i.checked ? 'data-on' : 'data-off'); }

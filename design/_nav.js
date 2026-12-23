@@ -146,6 +146,7 @@ window.DESIGN_NAV = {
       states: [
         { node: '5.3', label: 'Before the request',         file: 'withdraw.html',                    grey: 'withdraw.html' },
         { node: '5.3', label: 'Several items at once',      file: 'withdraw-many.html',               grey: 'withdraw-many.html' },
+        { node: '5.3', label: 'Our checks, can be canceled', file: 'withdraw-checks.html',           grey: null },
         { node: '5.3', label: 'Requested, the clock running', file: 'withdraw-clock.html',            grey: 'withdraw-clock.html' },
         { node: '5.4', label: 'Not eligible, limit stated', file: 'withdraw-not-eligible.html',       grey: 'withdraw-not-eligible.html' },
         { node: '5.5', label: 'Steam degraded',             file: 'withdraw-steam-degraded.html',     grey: 'withdraw-steam-degraded.html' },

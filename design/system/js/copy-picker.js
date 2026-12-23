@@ -150,15 +150,46 @@
   /* what the press settled travels to the clock in this tab's own store, the grey's mountClockStruck (D-155): which copies, at what price, and on a
      second send what the first one had already added. With no store the clock shows its own sample. */
   var KEY = 'wd-struck';
-  function strike(items, prior, hist) { try { sessionStorage.setItem(KEY, JSON.stringify({ items: items, prior: prior || 0, hist: hist || '', bal: +(/[?&]balance=([\d.]+)/.exec(location.search) || [])[1] || 74.20 })); } catch (e) {} location.href = 'withdraw-clock.html'; }
+  function strike(items, prior, hist) { try { sessionStorage.setItem(KEY, JSON.stringify({ items: items, prior: prior || 0, hist: hist || '', bal: +(/[?&]balance=([\d.]+)/.exec(location.search) || [])[1] || 74.20 })); } catch (e) {} location.href = hist ? 'withdraw-clock.html' : 'withdraw-checks.html'; } /* our checks come first, and until they end it can be canceled (D-333, D-343); an offer sent again has passed them */
   var again = document.querySelector('[data-wd-again]');
   if (again) again.addEventListener('click', function (e) { e.preventDefault();
     if (noTrade()) { var n = document.querySelector('[data-again-refuse]'); if (!n) { n = el('p', 'note note--refuse'); n.setAttribute('role', 'status'); n.setAttribute('data-again-refuse', ''); again.parentNode.after(n); } n.innerHTML = NO_TRADE + ', then send it again.'; if (window.KitAppear) KitAppear(n); return; }
     var h = document.querySelector('[data-wd-record]'), k = again.getAttribute('data-wd-again'), o = SHELF[k].offers[0]; strike([{ k: k, p: o[0], f: o[1] }], +again.getAttribute('data-wd-prior'), h ? h.innerHTML : ''); });
 
+  function record() { var st = null; try { st = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {} return st && st.items && st.items.length && st.items.every(function (i) { return SHELF[i.k]; }) ? st : null; }
+  /* canceled before the copy was bought: the record says so in place, what was settled goes back and the figures in the header with it (D-343) */
+  function cancel(host, press) {
+    var st = record() || { items: [{ k: 'wak', p: 18.90, f: 0.2544283 }], bal: 74.20 }, q = function (s) { return document.querySelector(s); }, d = 0;
+    st.items.forEach(function (i) { d += SHELF[i.k].ours - i.p; }); st.off = true; try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+    q('#h1').lastChild.textContent = 'Withdrawal canceled'; document.title = 'Withdrawal canceled';
+    var li = host.querySelectorAll('.steps__i'); [].slice.call(li, 2).forEach(function (n) { n.remove(); });
+    li[1].className = 'steps__i is-done'; li[1].querySelector('.steps__n').textContent = 'Canceled by you'; li[1].querySelector('.steps__t').textContent = '21 Aug 2026, 09:31'; li[1].querySelector('.steps__who').textContent = 'closed';
+    var one = st.items.length === 1, go = el('a', 'button button--ghost button--m', 'Send to Steam again'), was = host.querySelector('[data-wd-cancel]');
+    go.href = one ? 'withdraw.html?item=' + st.items[0].k : 'withdraw-many.html?items=' + st.items.map(function (i) { return i.k; }).join(','); was.replaceWith(go);
+    var say = host.querySelector('[data-wd-say]'); say.textContent = 'Canceled. No copy was bought, and ' + (one ? 'the item is' : 'the items are') + ' back in My items. Sending again settles at the price of that moment.'; host.querySelector('.figs').remove();
+    q('#h2-settle').textContent = 'What went back'; q('[data-struck-way]').textContent = d >= 0 ? 'Taken back from your balance' : 'Returned to your balance'; q('[data-struck-sum]').textContent = fmt(Math.abs(d));
+    var set = q('.settle'); set.querySelector('.settle__lines').remove(); [].forEach.call(set.querySelectorAll('.note'), function (n) { n.remove(); }); add(set, el('p', 'note note--hi', 'Your balance is what it was before you asked, ' + fmt(st.bal || 74.20) + ' coins.'));
+    [].forEach.call(host.querySelectorAll('.withdraw-item .kv'), function (n) { n.remove(); });
+    money(st.bal || 74.20, 140.95);
+    if (press) { go.focus({ preventScroll: true }); if (window.KitAppear) { KitAppear(say); KitAppear(set.querySelector('.note')); } }
+  }
+  function money(bal, held) { [['balance', bal], ['held', held]].forEach(function (m) { var n = document.querySelector('[data-money="' + m[0] + '"]'); if (!n) return; var v = fmt(m[1]), a = n.closest('[aria-label]'); n.lastChild.textContent = v; if (a) a.setAttribute('aria-label', a.getAttribute('aria-label').replace(/[\d.\u00a0]+(?= coins)/, v)); }); }
+  /* the ledger of withdrawals holds what this visit sent, while our checks run or after it was canceled */
+  function ledger() {
+    var body = document.querySelector('[aria-labelledby="h2-withdrawals"] tbody'), st = record(); if (!body || !st || st.hist || !body.rows.length) return;
+    var first = body.rows[0]; st.items.forEach(function (i) {
+      var s = SHELF[i.k], r = first.cloneNode(true), c = r.cells; c[0].textContent = '21\u00a0Aug\u00a02026, 09:31'; r.querySelector('.data-table__pic').style.setProperty('--item-tier', 'var(--bg-rarity-' + s.tier + ')'); r.querySelector('img').src = base + 'concept/assets/skins/' + s.img + '.png';
+      var n = r.querySelector('.data-table__what > span:last-child'); n.firstChild.textContent = s.w + ' ' + s.s; n.querySelector('small').textContent = s.wear; c[2].lastChild.textContent = fmt(s.ours);
+      var t = r.querySelector('.data-table__state'), a = el('a', 'link', 'Open the record'); a.href = 'withdraw-checks.html'; t.textContent = st.off ? 'Canceled by you' : 'Our checks'; if (!st.off) add(t, el('span', 'data-table__why', 'You can cancel until the copy is bought.')); add(t, a);
+      c[4].textContent = st.off ? 'Nobody' : 'Us'; c[5].textContent = 'wd-8840c1'; body.insertBefore(r, first); });
+    var sub = document.querySelector('[aria-labelledby="h2-withdrawals"] .sec-head__sub'); if (sub) sub.textContent = body.rows.length + ' withdrawals';
+  }
+
   function clock(host) {
-    var st = null; try { st = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
-    if (!st || !st.items || !st.items.length || !st.items.every(function (i) { return SHELF[i.k]; })) return;
+    var st = record(), checks = host.getAttribute('data-wd-clock') === 'checks', off = host.querySelector('[data-wd-cancel]');
+    if (off) off.addEventListener('click', function () { cancel(host, true); });
+    if (st && (checks ? st.hist : st.off)) st = null; /* an offer sent again is past our checks, and a canceled one never reached the offer */
+    if (!st) return;
     var tpl = host.querySelector('.withdraw-item'), ours = 0, cost = 0, put = function (a, t) { document.querySelector('[data-struck-' + a + ']').textContent = t; };
     st.items.forEach(function (i) {
       var s = SHELF[i.k], c = tpl.cloneNode(true), q = function (x) { return c.querySelector(x); }; ours += s.ours; cost += i.p;
@@ -170,8 +201,9 @@
     put('ours', fmt(ours)); put('cost', fmt(cost)); put('sum', fmt(Math.abs(d))); put('way', d >= 0 ? 'Added to your balance' : 'Taken from your balance');
     if (st.prior) { var p = document.querySelector('[data-struck-prior]'); p.hidden = false; p.querySelector('.kv__v').textContent = fmt(st.prior) + ' coins'; }
     if (st.hist) { var h = document.querySelector('[data-struck-hist]'); h.hidden = false; h.querySelector('ol').innerHTML = st.hist + '<li class="steps__i is-done"><span class="steps__n">Trade offer sent again</span><span class="steps__t">21 Aug 2026, 09:31</span><span class="steps__who">waiting on you</span></li>'; }
-    [['balance', (st.bal || 74.20) + d], ['held', 140.95 - ours]].forEach(function (m) { var n = document.querySelector('[data-money="' + m[0] + '"]'); if (!n) return; var v = fmt(m[1]), a = n.closest('[aria-label]'); n.lastChild.textContent = v; if (a) a.setAttribute('aria-label', a.getAttribute('aria-label').replace(/[\d.\u00a0]+(?= coins)/, v)); });
+    money((st.bal || 74.20) + d, 140.95 - ours); if (checks && st.off) cancel(host);
   }
   [].forEach.call(document.querySelectorAll('[data-wd-root]'), mount);
   [].forEach.call(document.querySelectorAll('[data-wd-clock]'), clock);
+  ledger();
 })();

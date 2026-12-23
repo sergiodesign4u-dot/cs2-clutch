@@ -1831,3 +1831,17 @@ Every wording each mark caught, counted over the unique strings of sections 1 an
 | D342-1 | Send to Steam, refusal | Nothing was sent: your account has no Steam trade URL yet. Add it in Settings. What you chose here is kept. | what happened, where to go, what is not lost |
 | D342-2 | Trade offer expired, refusal | Nothing was sent: your account has no Steam trade URL yet. Add it in Settings, then send it again. | the same, for one item |
 | D342-3 | Settings, after Save trade URL | Back to the items you chose | the way back, shown only to a person Send to Steam sent here |
+
+## Written for D-343, 24 December 2026
+
+| Key | Where | String | Why |
+|---|---|---|---|
+| D343-1 | Withdrawal, our checks | Cancel this withdrawal. You can cancel until our checks end and the copy is bought. Your balance goes back to what it was, and what you sent goes back to My items. | the button, until when it works, what it returns |
+| D343-2 | Withdrawal, our checks, the settlement | Settled when you asked, on the copy you picked. It does not change before delivery, unless you cancel. | 5.3-11 with its one exception |
+| D343-3 | Withdrawal canceled | Withdrawal canceled. Canceled by you. Canceled. No copy was bought, and the item is back in My items. Sending again settles at the price of that moment. Send to Steam again | what happened, what is not lost, what a second try costs |
+| D343-4 | Withdrawal canceled, the settlement | What went back. Taken back from your balance / Returned to your balance. Your balance is what it was before you asked, {n} coins. | how much and which way |
+| D343-5 | Withdrawal, the clock | The copy is bought, so this can no longer be canceled. If you do not accept the offer, Steam closes it and the item goes back to My items. | why there is no button, and what still works |
+| D343-6 | History, Withdrawals | Our checks. You can cancel until the copy is bought. Open the record | the way back to the button |
+| D343-7 | Case screen, the outcome with values unread | Not available. It can be sold once values can be read again. | no figure is made of what is not known |
+| D343-8 | Public result and best drops, name hidden | Anonymous | the word the switch promises, 5.11-35 |
+| D343-9 | Public result, the owner looks | Only you see your name here. Others see Anonymous. | the owner is not left to guess |

@@ -25,6 +25,18 @@
 
 ---
 
+## Amended 24 December 2026 by `D-343`. The winner may be Anonymous
+
+**Why.** Block 6 always printed the name, whatever the switch in Settings said.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| An avatar and a display name | Both, by default | **With Make me anonymous on, the block reads Anonymous, with no picture and no link.** The owner sees the name and a line saying what others see |
+
+---
+
 ## Amended 18 October 2026 by `D-177`. A winner's name opens their page
 
 **Why.** The founder gave every feed winner a profile, through the live strip, and the round they won has to give the same answer as the strip.

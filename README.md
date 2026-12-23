@@ -16,7 +16,7 @@ New to the project? Open **[the handoff page](https://sergiodesign4u-dot.github.
 | Which component do I take, and what may I not do? | [System guide](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html) and [Architecture](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/architecture.html) |
 | How does it behave on a computer, and how does it move? | [Responsive](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/responsive.html) and [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
 | Which words stand on the screen? | [Voice](https://sergiodesign4u-dot.github.io/cs2-clutch/voice/voice.html), every string in `voice/docs/microcopy.md` |
-| Why is it so? | [Decision records](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html), 342 so far |
+| Why is it so? | [Decision records](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html), 343 so far |
 | What is left undone on purpose? | [The backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog), source `design/kit/docs/backlog.md` |
 
 ## What this package is
@@ -46,9 +46,9 @@ python3 handoff/tools/serve.py
 
 **All thirteen stages are closed.** The whole product is in colour: 19 of 19 screens, 133 of 133 grey pages. [The last stage and its contract](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#contract) · [the last audit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/audit-close.html)
 
-**After the handoff:** two small batches are done. `D-341`: backlog 55, 57, 67 and 68. `D-342`: 43, 45, 49 and 50.
+**After the handoff:** three small batches are done. `D-341`: backlog 55, 57, 67 and 68. `D-342`: 43, 45, 49 and 50. `D-343`: 44, 46 and 51.
 
-**Next:** not chosen yet. The heaviest open rows of [the backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog) that need no lawyer: 51, 44, 46 and 38.
+**Next:** not chosen yet. The heaviest open row of [the backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog) that needs no lawyer: 38, the tables of the ten daily cases.
 
 **Waiting for the founder:** with a lawyer, what happens to money and items when a restriction is upheld, which countries open and where an appeal goes after a refusal; who tests the RTP and when, the real domain, a live source for the footer's figures; how upgrades and rakeback work. Nine questions in all, in [Not decided](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#open).
 

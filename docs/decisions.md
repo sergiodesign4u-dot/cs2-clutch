@@ -9450,3 +9450,15 @@ The atoms keep their places for their own reason: a component measures its neare
 4. **50, no trade URL, nothing sent.** Send to Steam and Send to Steam again refuse beside the button and lead to the field in Settings. The copies chosen, the items removed and the coins of an item sold there are kept; after Save a link leads back to them, and the notice "What this stops right now" leaves.
 
 **How the prototype knows there is no trade URL.** The last Settings page seen says so: `settings-no-trade.html` has none, `settings.html` has one. The build reads the account.
+
+## D-343. After the handoff, the third small batch: backlog 44, 46 and 51
+
+24 December 2026. **The founder: "yes, all as you recommend" (translated)**, to the three rows named after `D-342`.
+
+**Decided and built.**
+
+1. **51, cancel a withdrawal.** `D-333` said until when: until the copy is bought. No page showed that time, so there is a new state, `design/withdraw-checks.html`, Our checks, with no grey original (`D-330`). Send to Steam leads there. One press cancels: the record says so in place, the difference goes back, the items are in My items again, History keeps the record. The page after it, with the offer sent, says it can no longer be canceled. An expired offer sent again skips the checks it has passed.
+2. **46, the winner's name.** The backlog row said there was no switch. There was one, Make me anonymous, `D-124`, and it changed nothing. It now takes the name, the picture and the link to the profile off the best drops and the public result. The owner still sees the name on their own view, with a line saying what others see.
+3. **44, values unread.** The case screen printed a zero for the expected value. An open there was worse: it valued the prize at zero and offered to sell it for zero. No figure is made of an unread value now, and nothing is sold until it can be read.
+
+**Assumptions, to be confirmed by the founder.** Canceling asks no second question, because nothing is lost by it. The settlement moves the balance at Send, as before, and a cancel moves it back; a build may hold the sum instead. The anonymous picture is the person's glyph.

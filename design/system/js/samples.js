@@ -367,5 +367,15 @@
   var file = location.pathname.split('/').pop(), acc = /[?&]account\b/.test(location.search) ? '?account' : '';
   if (file === 'case.html' && CASE !== 'ironbound') aCase(CASE);
   var rk = q('round'); if (/^result(-owner)?\.html$/.test(file) && rk && rk !== 'ak') { if (ROUNDS[rk]) aResult(rk); else location.replace('result-gone.html' + acc); }
+  /* Make me anonymous (node 5.11, D-124, D-343): the account's own name leaves the best drops of a case and the public result, with the picture and the
+     way to its page. The owner still reads the name on their own view and is told what others see. The public profile has a switch of its own */
+  if ((function () { try { return sessionStorage.getItem('cs2-anon') === '1'; } catch (e) { return false; } })()) {
+    var noFace = function (im, size) { var s = d.createElement('span'); s.className = 'avatar avatar--' + size + ' avatar--none'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = '<span class="icon icon--user"></span>'; im.replaceWith(s); };
+    d.querySelectorAll('.recent-drop__wn').forEach(function (n) { if (n.textContent !== ME) return; n.textContent = 'Anonymous'; noFace(n.parentNode.querySelector('.avatar'), 'l'); });
+    var won = d.querySelector('.result div.result-line'), me = won && won.querySelector('.link');
+    if (me && me.textContent === ME) {
+      if (/result-owner/.test(file)) { var tip = d.createElement('span'); tip.textContent = 'Only you see your name here. Others see Anonymous.'; me.after(tip); }
+      else { var an = d.createElement('b'); an.textContent = 'Anonymous'; me.replaceWith(an); noFace(won.querySelector('.avatar'), 'l'); } }
+  }
   var u = q('u'); if (file === 'player.html' && u && u !== ME) { if (PEOPLE[u] && PEOPLE[u][1]) aPlayer(u); else location.replace('player-gone.html' + acc); }
 })();

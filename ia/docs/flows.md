@@ -248,6 +248,7 @@ flowchart TD
     NotYet --> Inv
     Elig -->|yes| Start2["S-E2 Withdrawal"]
     Start2 --> Clock["Named states, per-state timer, each labelled waiting on us, Steam or you, G1"]
+    Clock -->|"canceled before the copy is bought, D-343"| Inv
     Clock --> Health{"Steam API healthy?"}
     Health -->|no| Degraded["Live degraded banner driven by the health probe, G2"]
     Degraded --> Clock

@@ -17,6 +17,18 @@
 **Amended 23 August 2026 by `D-92`, and the largest remaining `[?]` on this node closed into a smaller and sharper one.** The founder named the market the settlement price is read from: **it is us.** The prices are ours, taken from Steam, and the market for these items is this product. **So both columns of the four column table are ours**, our credited value and our price for a copy, **and the outbound route this node kept asking for cannot exist**, because a link to our own listing confirms nothing. **What block `1b` renders instead is the relation to Steam and the hole inside it**, section 1b.1: the price is ours, it is set against the Steam market, and how far under Steam we set it is not published. ~~**The founder's own hedge travels with all of it**, section 9b: the wording was "in principle", and if a third party supplies the copy at withdrawal time one word changes on every line above.~~ **The hedge was spent by `D-93` the next day, section 0c: our market, we sell the copy.**
 
 
+## Amended 24 December 2026 by `D-343`. It can be canceled until the copy is bought
+
+**Why.** The clock had no way back, and `D-333` had already said until when there is one.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| A withdrawal, with no cancel seen | The five stages and their owners | **While our checks run the record carries Cancel this withdrawal.** The difference goes back, the items return to My items, History keeps the record. **Once the copy is bought there is no button and the page says why.** Our own addition, no row in the baseline |
+
+---
+
 ## Amended 4 October 2026 by `D-163`. A sold row says it is sold, and sending again waits on you
 
 **Why.** Round 17 found a no-copy row in the basket keeping "Keep it and go back" after it was sold, the resend history saying waiting on us under a clock waiting on you, and the expired record timing a stage it never reached.
@@ -826,6 +838,7 @@ Five, all numbered in the map, all specified here under their own anchors.
 | Page | What it draws | Node |
 |---|---|---|
 | `withdraw.html` | Before the request | `5.3` |
+| `withdraw-checks.html` | Our checks, can be canceled | `5.3` |
 | `withdraw-clock.html` | Requested, the clock running | `5.3` |
 | `withdraw-many.html` | Several items at once | `5.3` |
 | `withdraw-not-eligible.html` | Not eligible, limit stated | `5.4` |

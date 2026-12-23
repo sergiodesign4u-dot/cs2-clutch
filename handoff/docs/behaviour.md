@@ -49,7 +49,7 @@ Every page of the four nodes of this flow, 29 in all.
 |---|---|---|---|---|
 | 1.2 | Guest | Price, risk, Sign in | Step 1.3 | `case.html` |
 | 1.2 | Another case | The same screen with its own table and rounds | The same | `case.html?case=warsteel` |
-| 1.2 | Values cannot be read | A Note line says when they were last read, `3.3-11`; the value column shows no old figure. Opening stays possible. The expected value must not be printed: **signed in, the prototype prints it as zero, backlog 44** | Open, or wait | `case-degraded.html`; `case.md` section 12 |
+| 1.2 | Values cannot be read | A Note line says when they were last read, `3.3-11`; the value column shows no old figure. Opening stays possible. No expected value is printed. An open says what was spent and what came out, each prize reads "Not available", and there is no Sell until values can be read, `D343-7` | Open, or wait | `case-degraded.html`; `case.md` section 12 |
 | 1.2 | No observed rate | The block of observed rates is replaced by one line with a link, `3.3-25` | Open, or Provably fair | `case-nocounter.html` |
 | 1.3 | The check runs | One line, no control. Escape closes it and nothing follows. In the build it must not flash when the answer is instant | Waits for the answer | `gate.html`; `gate.md` section 6 |
 | 1.3 | Open, with a cap | The cap in words, Continue and Not now at equal weight | Sign in, or back to reading | `gate-staged.html` |
@@ -296,8 +296,9 @@ It starts in My items and ends when the item is in the Steam inventory, sold or 
 | 3.4 | Presses Cash out | A Dialog: the network, the address, the fee, what arrives. The request takes the items out of the grid | History, Cash out | `cashout-dialog.html`, `items.js` |
 | 3.5 | Presses Send to Steam | Each item is matched with its cheapest copy on sale. Sending means buying a real copy | Step 3.6 | `withdraw.html`, `copy-picker.js`; `withdrawal.md` section 1 |
 | 3.6 | Changes the copy, or takes an item out | The shelf of copies can be narrowed by float and stickers. The difference between the item's value and the copy's price goes onto the balance or is taken from it, and the sum follows | Stays | `copy-picker.js` |
-| 3.7 | Presses Send | The sum is settled now and does not move again, `5.3-11` | Step 3.8 | `copy-picker.js`, `withdraw-clock.html` |
-| 3.8 | Watches the record | Five steps; each says who it waits on: us, the person or Steam | Step 3.9 | `withdraw-clock.html`; `withdrawal.md` section 2 |
+| 3.7 | Presses Send | The sum is settled now and does not move again unless the person cancels, `D343-2` | Step 3.8, at Our checks | `copy-picker.js`, `withdraw-checks.html` |
+| 3.8 | Watches the record | Five steps; each says who it waits on: us, the person or Steam. While our checks run no copy is bought, and Cancel this withdrawal stands under the steps | Step 3.9, or 3.8a | `withdraw-checks.html`, `withdraw-clock.html`; `withdrawal.md` section 2 |
+| 3.8a | Presses Cancel this withdrawal | The record says Canceled by you, the difference goes back, the items are in My items again, `D343-3`. One press, no question: nothing is lost by it. Once the copy is bought there is no button and the page says why, `D343-5` | Send to Steam again, or My items; History, Withdrawals keeps the record | `copy-picker.js`, `withdraw-checks.html` |
 | 3.9 | Accepts the trade offer in Steam | The item is delivered. The record stays in History, Withdrawals | The end | `withdraw-clock.html`, `history-withdrawals.html` |
 
 ### The states of each step
@@ -312,7 +313,8 @@ Twelve pages of node 5.
 | 3.4 | The Cash out layer | Networks, address, sums, what happens after, `5.1-60` | Request, or close | `cashout-dialog.html` |
 | 3.6 | One item | The copy, the sum, what can stop it, `5.3-49` | Send, or cancel | `withdraw.html` |
 | 3.6 | Several items | A row for each and one sum. An item with no copy on sale stays behind and does not hold the others, `5.3-39` to `5.3-41` | Send the rest, sell that one, or keep it | `withdraw-many.html` |
-| 3.8 | On its way | The steps and what was settled | Open the offer in Steam | `withdraw-clock.html` |
+| 3.8 | Our checks | The steps, what was settled, until when it can be canceled | Cancel, or wait | `withdraw-checks.html` |
+| 3.8 | On its way | The steps and what was settled; it can no longer be canceled | Open the offer in Steam | `withdraw-clock.html` |
 | 3.6 | Not eligible | Whose limit it is and that nothing was bought or settled | My items | `withdraw-not-eligible.html` |
 | 3.8 | Steam is not working | The withdrawal keeps its place, the wait is Steam's, our time limit is off meanwhile, `5.3-95`, `5.3-97` | Waits | `withdraw-steam-degraded.html` |
 | 3.8 | Withdrawals are paused | The reason in words the person can copy; the balance is frozen and not reduced, `5.3-87` | Appeal, Flow 6 | `withdraw-restricted.html` |
@@ -545,7 +547,8 @@ The prototype has no server. What it remembers lives in the browser tab and is g
 | The country chosen in Settings | `wf-country` | `settings.js` |
 | Whether there is a trade URL, as the last Settings page seen showed it | `cs2-trade` | `settings.js` |
 | What was chosen on Send to Steam when it refused for want of a trade URL | `wd-kept` | `copy-picker.js` |
-| The item just sent to Steam | `wd-struck` | `copy-picker.js` |
+| The item just sent to Steam, and whether it was canceled | `wd-struck` | `copy-picker.js` |
+| Make me anonymous | `cs2-anon` | `settings.js`, `samples.js` |
 
 **What does not travel:** the balance after an open, the items won and the rounds opened. Each page shows its own sample. In the build one open changes the header, My items and History together (backlog 32).
 
@@ -596,15 +599,15 @@ Answers the screens do not show yet, `D-331`; rows 14 to 17, `D-333`. The produc
 | 7 | How long may each step of a withdrawal take, and what does the published time measure? | Samples | Publish nothing until there are real withdrawals to measure |
 | 9 | Is a person told outside the site that a withdrawal is late? | Only on the site | An e-mail, if the person gave one |
 | 10 | **Which doors to an account check the country?** Only Sign in on the case screen did, until `D-342` | Every sign in checks. An account's Open does not check again: that is the server's | Check at every sign in, and once more on the server when Open is pressed |
-| 12 | Which rounds get a public page, and may an owner hide their name? | Every round in the feed has one, with the name | A page for every round; the name is hidden by a switch in Settings |
+| 12 | Which rounds get a public page, and may an owner hide their name? | As decided, since `D-343`: Make me anonymous in Settings hides the name in best drops and on the public result, and takes the link to the profile away. The owner still sees it | A page for every round; the name is hidden by a switch in Settings |
 | 14 | **What does Send to Steam do without a trade link?** It sent, until `D-342` | It refuses, as decided | Refuse beside the button and lead to the trade link in Settings, keeping the chosen items |
-| 15 | May a person cancel a withdrawal that is on its way? | History shows one canceled by the person; no page has the button | Yes, until the copy is bought; after that, no |
+| 15 | May a person cancel a withdrawal that is on its way? | As decided, since `D-343`: the button stands while our checks run and is gone after | Yes, until the copy is bought; after that, no |
 | 16 | What does a restriction, or a limit, do to selling and Cash out? | Both stay open; the pages speak only of Send to Steam and of a frozen balance | A limit closes neither. A restriction closes Cash out and holds the balance; selling for coins may stay. A lawyer reads it before release |
 | 17 | Which country counts when the one in Settings differs from the one the check found? | Two answers that never meet | The check decides what is open; the choice in Settings only lists payment methods. A lawyer reads it before release |
 
 ## Roll call
 
-`ia/docs/flows.md` holds 8 flows. Described: 8. To come: 0. Left out on purpose: 0. The registry `design/_nav.js` holds 135 states and every one stands in a flow above.
+`ia/docs/flows.md` holds 8 flows. Described: 8. To come: 0. Left out on purpose: 0. The registry `design/_nav.js` holds 136 states and every one stands in a flow above.
 
 | Flow | What it is | Here |
 |---|---|---|

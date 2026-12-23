@@ -50,7 +50,8 @@
   if (!ITEMS.length) return;
   var SKINS = ITEMS[0].art.replace(/[^/]*$/, '');
   var SPAN = { 'Factory New': [0, .07], 'Minimal Wear': [.07, .15], 'Field-Tested': [.15, .38], 'Well-Worn': [.38, .45], 'Battle-Scarred': [.45, 1] }; /* the game's own five wears */
-  function value(x) { return RANK[x.r] * 1e6 + x.v; }
+  function value(x) { return RANK[x.r] * 1e6 + (x.v || 0); }
+  function blank(l) { return l.some(function (x) { return isNaN(x.v); }); } /* values cannot be read (node 3.3): no figure is made of what is not known, neither an expected value nor a worth nor a price to sell at (D-343) */
   function dress(x) { var f = SPAN[x.wear.split(' · ')[0]] || [0, 1]; /* a float inside the wear it is printed with (D-326) */
     return Object.assign({}, x, { float: (f[0] + .001 + Math.random() * (f[1] - f[0] - .002)).toFixed(4), pattern: 1 + Math.floor(Math.random() * 999) }); }
   function roll(n) {
@@ -234,7 +235,7 @@
     return h + '</div>'; }
   function priced(words, total, label, extra) {
     return '<button class="button button--primary button--l button--priced commit__go" type="button" aria-label="' + label + '"' + (extra || '') + '><span>' + words + '</span><span class="button__price"><span class="icon icon--coin" aria-hidden="true"></span>' + money(total) + '</span></button>'; }
-  function moneyLine() { var ev = count > 1 ? coins(EV * count) + ' for ' + count + ' opens' : coins(EV);
+  function moneyLine() { var ev = blank(ITEMS) ? 'below' : count > 1 ? coins(EV * count) + ' for ' + count + ' opens' : coins(EV);
     return '1 coin = $1.00 · <a class="link" href="#h2-pays">RTP ' + RTP + ', expected value ' + ev + '</a>'; }
   /* THE ROUND IS FIXED BEFORE THE OPEN (D-327): what comes out is decided when the commit is drawn, the hash printed under it is that round's own, and
      Check this round shows the same one. A changed count keeps the rounds already printed and adds to them */
@@ -298,7 +299,7 @@
     var fr = stage.getBoundingClientRect();
     if (fr.top < 0 || fr.bottom > innerHeight) stage.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
     var lanes = count === 1 ? [{ box: band, axis: 'x' }] : cols.slice(0, count).map(function (c) { return { box: c, axis: 'y' }; });
-    var best = results.slice().sort(function (a, b) { return RANK[b.r] - RANK[a.r] || b.v - a.v; })[0];
+    var best = results.slice().sort(function (a, b) { return RANK[b.r] - RANK[a.r] || (b.v || 0) - (a.v || 0); })[0];
     stage.classList.add('case-stage--' + best.r);
     fr = stage.getBoundingClientRect();
     var mid = [fr.left + fr.width / 2, fr.top + fr.height / 2];
@@ -342,40 +343,41 @@
 
   /* ---- the outcome: the prizes take the stage, the commit becomes what came out (D-219, D-221: the net on a gain only, the facts in both) ---- */
   function prize(x, n, i) {
-    var wear = n > 1 ? WEAR[x.wear.split(' · ')[0]] || '' : x.wear, up = x.v >= PRICE;
-    return '<div class="outcome outcome--' + x.r + (n > 1 ? ' outcome--batch' : '') + '" data-v="' + x.v.toFixed(2) + '" style="--i: ' + i + '"><div class="outcome__card">' +
+    var wear = n > 1 ? WEAR[x.wear.split(' · ')[0]] || '' : x.wear, up = x.v >= PRICE, no = isNaN(x.v);
+    return '<div class="outcome outcome--' + x.r + (n > 1 ? ' outcome--batch' : '') + '" data-v="' + (no ? '' : x.v.toFixed(2)) + '" style="--i: ' + i + '"><div class="outcome__card">' +
       '<span class="outcome__odds"><b>' + x.ch.toFixed(3) + '%</b> <span>chance<span class="outcome__sr"> on this case</span></span></span>' +
       '<span class="media media--skin outcome__art"><span class="outcome__plate" aria-hidden="true"></span>' + ring('outcome__ring') + '<img src="' + x.art + '" alt=""></span>' +
       '<span class="outcome__name"><span class="outcome__w">' + esc(x.w) + (wear ? '<span class="outcome__wear"><span class="outcome__sr">, wear </span>' + wear + '</span>' : '') + '</span><b class="outcome__s">' + esc(x.s) + '</b></span>' +
+      (no ? '<span class="fig fig--missing outcome__v"><span class="fig__v"><span class="outcome__sr">Value </span>Not available</span></span></div>' :
       '<span class="fig fig--win outcome__v"><span class="fig__v"><span class="icon icon--coin"></span>' + money(x.v) + '<span class="outcome__sr">&#160;coins</span></span></span>' +
-      '<span class="outcome__x' + (up ? ' is-up' : '') + '">×' + (x.v / PRICE).toFixed(2) + '<span class="outcome__sr"> of the price</span></span></div>' +
-      (n > 1 ? '<button class="button button--ghost button--s outcome__sell" type="button">Sell<span class="outcome__sr"> for ' + coins(x.v) + '</span></button>' : '') + '</div>';
+      '<span class="outcome__x' + (up ? ' is-up' : '') + '">×' + (x.v / PRICE).toFixed(2) + '<span class="outcome__sr"> of the price</span></span></div>') +
+      (n > 1 && !no ? '<button class="button button--ghost button--s outcome__sell" type="button">Sell<span class="outcome__sr"> for ' + coins(x.v) + '</span></button>' : '') + '</div>';
   }
   function round(x) { return '?round=' + x.key; } /* the round just struck, samples.js (D-325) */
   function when() { return KitRound(next[0].key).at.replace(/ /g, '&#160;'); } /* the round's own time, the one its page prints (D-327) */
   function outcome(rs) {
-    var n = rs.length, best = rs.slice().sort(function (a, b) { return RANK[b.r] - RANK[a.r] || b.v - a.v; })[0];
+    var n = rs.length, dark = blank(rs), best = rs.slice().sort(function (a, b) { return RANK[b.r] - RANK[a.r] || (b.v || 0) - (a.v || 0); })[0];
     stage.setAttribute('data-phase', 'won'); stage.className = 'case-stage case-stage--played is-landed case-stage--' + best.r;
     row.innerHTML = rs.map(function (x, i) { return prize(x, n, i); }).join('');
     requestAnimationFrame(function () { requestAnimationFrame(function () { row.querySelectorAll('.outcome').forEach(function (o) { o.classList.add('is-on'); }); }); });
-    live.textContent = rs.map(function (x) { return x.w + ' ' + x.s + ', ' + money(x.v) + ' coins'; }).join('; ') + '.';
+    live.textContent = rs.map(function (x) { return x.w + ' ' + x.s + (isNaN(x.v) ? '' : ', ' + money(x.v) + ' coins'); }).join('; ') + '.';
     rs.forEach(function (x) { x.copy = Math.round(x.v * (0.9 + Math.random() * 0.25) * 100) / 100; });
     var spent = PRICE * n, got = rs.reduce(function (a, x) { return a + x.v; }, 0), net = Math.round((got - spent) * 100) / 100;
     var facts = n === 1
       ? '<p class="commit__inst">As of ' + when() + ' · Float <b>' + rs[0].float + '</b> · Pattern <b>' + rs[0].pattern + '</b> · <a class="link" href="steam://rungame/730">Inspect in game</a></p>' +
-        '<p class="commit__inst">Value <b>' + money(rs[0].v) + '</b> coins · a copy on sale <b>' + money(rs[0].copy) + '</b> coins, read ' + when() + '</p>'
+        (dark ? '' : '<p class="commit__inst">Value <b>' + money(rs[0].v) + '</b> coins · a copy on sale <b>' + money(rs[0].copy) + '</b> coins, read ' + when() + '</p>')
       : '<details class="commit__rounds" id="commit-rounds"><summary>Round details, ' + n + ' rounds</summary><p>Every round, in the order of the row above, which is the order of the reels.</p><ol>' +
         rs.map(function (x) { return '<li>' + esc(x.w + ' ' + x.s) + ' · Float <b>' + x.float + '</b> · Pattern <b>' + x.pattern + '</b> · <a class="link" href="' + KitLink('fair-prefilled.html' + round(x)) + '">Check this round</a> · <a class="link" href="steam://rungame/730">Inspect in game</a></li>'; }).join('') + '</ol></details>';
     commit.setAttribute('data-state', 'outcome'); commit.setAttribute('aria-label', 'What you got');
     commit.innerHTML = '<div class="fig fig--money fig--l commit__net">' + (net > 0 ? '<span class="fig__v">+<span class="icon icon--coin" aria-hidden="true"></span>' + money(net) + '<span class="commit__sr"> coins</span></span>' : '') +
-      '<span class="fig__c">Spent ' + coins(spent) + ' · items worth ' + coins(got) + '</span></div>' +
-      '<div class="commit__acts"><button class="button button--primary button--l button--priced commit__wide" type="button" data-sell></button><button class="button button--ghost button--l commit__wide" type="button" data-again>Open again</button></div>' + facts +
-      '<p class="commit__saved">' + (n > 1 ? 'All ' + n + ' saved' : 'Saved') + ' to <a class="link" href="account.html">My items</a>, where ' + (n > 1 ? 'they' : 'it') + ' can be sent to Steam. <strong>Selling cannot be undone.</strong></p>' +
+      '<span class="fig__c">Spent ' + coins(spent) + (dark ? '' : ' · items worth ' + coins(got)) + '</span></div>' +
+      '<div class="commit__acts">' + (dark ? '' : '<button class="button button--primary button--l button--priced commit__wide" type="button" data-sell></button>') + '<button class="button button--ghost button--l commit__wide" type="button" data-again>Open again</button></div>' + facts +
+      '<p class="commit__saved">' + (n > 1 ? 'All ' + n + ' saved' : 'Saved') + ' to <a class="link" href="account.html">My items</a>, where ' + (n > 1 ? 'they' : 'it') + ' can be sent to Steam. ' + (dark ? (n > 1 ? 'They' : 'It') + ' can be sold once values can be read again.' : '<strong>Selling cannot be undone.</strong>') + '</p>' +
       '<p class="commit__links"><a class="link link--arrow" href="' + (n > 1 ? '#commit-rounds' : KitLink('fair-prefilled.html' + round(rs[0]))) + '"' + (n > 1 ? ' data-rounds' : '') + '>' + (n > 1 ? 'Check each of the ' + n + ' rounds' : 'Check this round') + '</a>' +
       '<a class="link link--arrow" href="' + KitLink('result.html' + round(best)) + '">' + (n > 1 ? 'Share a round' : 'Share this round') + '</a>' +
       '<a class="link link--arrow" href="https://steamcommunity.com/market/" rel="external nofollow">See it on the Steam Market</a></p>';
-    setHeld(held + got); seq += n; spare.splice(0, n); try { sessionStorage.setItem(KEY, seq); } catch (e) {}
-    busy = false; wire(); if (!d.activeElement || d.activeElement === d.body || commit.contains(d.activeElement) || d.activeElement === commit) { var sb = commit.querySelector('[data-sell]'); if (sb) sb.focus({ preventScroll: true }); }
+    if (!dark) setHeld(held + got); seq += n; spare.splice(0, n); try { sessionStorage.setItem(KEY, seq); } catch (e) {}
+    busy = false; wire(); if (!d.activeElement || d.activeElement === d.body || commit.contains(d.activeElement) || d.activeElement === commit) { var sb = commit.querySelector('[data-sell]') || commit.querySelector('[data-again]'); if (sb) sb.focus({ preventScroll: true }); }
     /* on a phone the acts are brought over the bottom bar where the prize pushed them under it; the prize stays whole (D-326) */
     var ac = commit.querySelector('.commit__acts'), over = ac.getBoundingClientRect().bottom - (innerHeight - 80);
     if (innerWidth < 900 && over > 0) scrollBy({ top: Math.min(over, Math.max(0, row.getBoundingClientRect().top - 8)), behavior: still ? 'auto' : 'smooth' });
