@@ -10,6 +10,8 @@ A platform for opening CS2 skin cases, designed stage by stage against its close
 
 **Next:** stage 13, Handoff. It has not begun. It starts from the rows marked "for the handoff" in `design/kit/docs/backlog.md` and the builders' questions in `design/kit/docs/rollout.md`.
 
+**Waiting for the founder:** what happens to money and items when a restriction is upheld (with a lawyer), who tests the RTP and when, the real domain, a live source for the footer's figures.
+
 **Not checked yet:** a real iPhone, Firefox and a screen reader.
 
 ## Run it
