@@ -9321,3 +9321,18 @@ The atoms keep their places for their own reason: a component measures its neare
 5. **Where a refused appeal leads waits for the licence.** Until then the page says that no outside body is named.
 
 **Found with it.** Sign out on the Settings page leaves the person signed in, backlog 49. The heart on a case opens sign in past the country check; `D-331` item 2 covers it.
+
+## D-334. Stage 13, steps 3 and 4 closed: the map and the accessibility checklist, and when each debt is mended
+
+23 December 2026. **The founder: "yes to the map" and "everything as you recommend" (translated)** to the checklist, its six debts and the push.
+
+**Given.** `handoff/docs/map.md`, and `handoff/docs/a11y.md` with 23 lines: 16 confirmed by a run of the same day, 7 debts in six rows of the backlog, 54 to 59.
+
+**Decided.**
+
+1. **Both are accepted.**
+2. **55 and 57 are mended after the handoff, in one small batch:** the three lists that do not say what is chosen, and the low second figure in the header.
+3. **54, 56 and 59 go to the build:** text enlarged by the browser's setting, three texts at their worst pixel, and the look with a screen reader, a real iPhone and Firefox.
+4. **58 waits for a light theme,** which the product does not have (`D-276`).
+
+**Rejected.** Mending 55 at once, though it weighs most: the product's code is closed to this stage, and a change after the acceptance of stage 12 would undo the proofs it stands on.

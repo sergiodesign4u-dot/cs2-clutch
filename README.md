@@ -8,11 +8,11 @@ A platform for opening CS2 skin cases, designed stage by stage against its close
 
 **Stage 12, Rollout, is closed.** The whole product is in colour: 19 of 19 screens, 133 of 133 grey pages. [The stage in numbers](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/pixel-proof.html#stage12) · [the last audit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/audit-close.html)
 
-**Now:** stage 13, Handoff, begun 23 December 2026. Step 1 is done: [what a stranger did not understand](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html). Step 2 is done: [how the product behaves](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#open), all eight flows. Step 3, [the map](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#screens) from a screen to its components, tokens and texts, is built and not accepted yet.
+**Now:** stage 13, Handoff, begun 23 December 2026. Step 1 is done: [what a stranger did not understand](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html). Step 2 is done: [how the product behaves](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#open), all eight flows. Step 3, [the map](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#screens) from a screen to its components, tokens and texts, is accepted. Step 4, [the accessibility checklist](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#a11y-debts), is accepted: 16 of 23 lines confirmed, six debts, nothing mended (`D-334`).
 
-**Next:** the founder's word on the map, then step 4, the accessibility checklist, each line checked by a run.
+**Next:** step 5, the route: one page and a README that lead a newcomer. After the handoff, one small batch: backlog 55 and 57.
 
-**Waiting for the founder:** the map; with a lawyer, what happens to money and items when a restriction is upheld, which countries open and where an appeal goes after a refusal; who tests the RTP and when, the real domain, a live source for the footer's figures.
+**Waiting for the founder:** with a lawyer, what happens to money and items when a restriction is upheld, which countries open and where an appeal goes after a refusal; who tests the RTP and when, the real domain, a live source for the footer's figures.
 
 **Not checked yet:** a real iPhone, Firefox and a screen reader.
 
@@ -45,9 +45,9 @@ This table and `_nav.js` are the only places where status is kept.
 | 10 | Responsive | Done, 21 December 2026 | one layout that adapts, two width points, container queries | [Responsive](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/responsive.html) |
 | 11 | Animation | Done, 22 December 2026 | three durations, three curves, a row of movement for every screen | [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
 | 12 | Rollout | Done, 23 December 2026 | the whole product in colour | [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout) |
-| 13 | Handoff | In work since 23 December 2026 | the gaps, the behaviour of all eight flows, the map | [Handoff](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html) |
+| 13 | Handoff | In work since 23 December 2026 | the gaps, the behaviour of all eight flows, the map, the accessibility checklist | [Handoff](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html) |
 
-Every grey page now has its coloured copy. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 333 records so far.
+Every grey page now has its coloured copy. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 334 records so far.
 
 ## How the work runs
 
