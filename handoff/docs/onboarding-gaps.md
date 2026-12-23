@@ -39,10 +39,10 @@ Verdicts: **absent**, no file answers; **open**, the repository says itself that
 | N19 | README says stage 13 has not begun, `_nav.js` says it has | README, _nav.js | out of date for an hour: the flag was set as the reader started | 1 | README, "Where we are", this step |
 | N20 | The head of `tokens.css` says it is linked to nothing yet | tokens.css, index.css | out of date: every screen reads it since `D-274` | the product's code is closed to this stage: a row in `backlog.md` | backlog 42 |
 | N21 | The same head names `design/kit/kit.css`, which now stands in `design/v4/` | tokens.css, CLAUDE | out of date | with N20 | backlog 42 |
-| N22 | 515 primitives and 132 roles in `architecture.md`, 532 and 139 in the file | architecture, tokens.css | out of date: a count of 2 December that reads as today's | 3, beside the map's own count | |
-| N23 | "Eleven scripts" in `architecture.md`, 16 in the folder | architecture, design/system/js | out of date | 3 | |
-| N24 | `architecture.md` says Send to Steam has no file of its own; `index.css` loads `screens/withdraw.css` | architecture, index.css | out of date | 3 | |
-| N25 | The File picker is level 1 in one table of the inventory and level 2 in two others | inventory | out of date: level 2 since `D-319` | 3 | |
+| N22 | 515 primitives and 132 roles in `architecture.md`, 532 and 139 in the file | architecture, tokens.css | out of date: a count of 2 December that reads as today's | 3, beside the map's own count | `architecture.md`: both counts with their dates; `map.md`, "The count" |
+| N23 | "Eleven scripts" in `architecture.md`, 16 in the folder | architecture, design/system/js | out of date | 3 | `architecture.md`: eleven at `D-313`, sixteen since stage 12 |
+| N24 | `architecture.md` says Send to Steam has no file of its own; `index.css` loads `screens/withdraw.css` | architecture, index.css | withdrawn on verification: no such sentence stands in `architecture.md`; it says one file a screen, and Send to Steam has one | none | `map.md`, "What a component reads" |
+| N25 | The File picker is level 1 in one table of the inventory and level 2 in two others | inventory | out of date: level 2 since `D-319` | 3 | `inventory.md`: "1; 2 since `D-319`" |
 | N26 | Backlog 32 names four things that travel between pages; the code also keeps what was paid and the number of the round | backlog, kit.js, stage.js | out of date | 2 | `behaviour.md`, "What travels between the pages" |
 | N27 | The grey conventions call the country block a dead end; the page has three ways out | conventions, flows, gate-blocked.html | out of date: three ways out since `D-326`; the grey folder is frozen, so the new text says it | 2 | `behaviour.md`, Flow 1, the states of step 1.3 |
 | N28 | README: "nothing to install"; five lines below, the tools need node and Playwright | README | out of date: true of the product, not of the tools | 5 | |
@@ -85,7 +85,7 @@ The same 28 rows, sorted by what is still owed. The questions in full: `design/k
 |---|---|---|---|
 | B2, B8, B9, B10, B12, B18, B20, B23, B28 | Nothing. Answered in the system, on the page or in the backlog; B18, the line over a withdrawal that was never sent, was still marked open and was corrected by `D-327` | none | `R1` (d); `account-head.html`; `D-232`; `D-325`; `D-324`; `D-327`; backlog 32; `layout.css`; `base.css` |
 | B17, B19, B22, B25, B26 | Behaviour answered in the log alone: coins in Cash out, a proof out of reach for a minute, the end of planned work, an appeal without an account, "Your tickets" for an account only | 2 | `behaviour.md`: Flow 3 (coins), Flow 4 (out of reach), Flow 6 (the end of planned work, the appeal, the tickets) |
-| B3, B5 | What a screen is made of: a page that is not indexed has no SEO block; which rung is which rarity | 3 | |
+| B3, B5 | What a screen is made of: a page that is not indexed has no SEO block; which rung is which rarity | 3 | `map.md`: "In search" under each screen; "Which rung is which rarity" |
 | B1, B4, B6, B7, B11, B13, B14, B15, B16, B27 | How a screen is built, known to the builders' contract alone: what wins when a sample and the grey differ, which address keeps a person signed in, the anchors, the hidden H1, a ghost act on an empty state | 7, `one-shot.md` | |
 | B21 | A shared result has no picture, and no row in the backlog | question 3 | backlog 41 |
 | B24 | Node 0.9 asks for "This document has changed N times"; no page and no string has it | question 4 | struck from node 0.9, `D-330` |
