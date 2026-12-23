@@ -1,30 +1,53 @@
 # CS2 Clutch
 
-A platform for opening CS2 skin cases, designed stage by stage against its closest established competitor, the baseline. CS2 Clutch is a working name.
+A CS2 skin case-opening platform, dark and electric, where the case is the hero on a lit stage and every price sits beside its chance. CS2 Clutch is a working name.
 
-**Open it:** [roadmap](https://sergiodesign4u-dot.github.io/cs2-clutch/) · [screens in colour](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html) · [design system stand](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/overview.html) · [decisions](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html)
+**Three links:** [the product](https://sergiodesign4u-dot.github.io/cs2-clutch/design/index.html) · [the design system](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/overview.html) · [this repository](https://github.com/sergiodesign4u-dot/cs2-clutch)
 
-## Where we are
+## Start here
 
-**Stage 12, Rollout, is closed.** The whole product is in colour: 19 of 19 screens, 133 of 133 grey pages. [The stage in numbers](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/pixel-proof.html#stage12) · [the last audit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/audit-close.html)
+New to the project? Open **[the handoff page](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html)**: what the package is, where everything stands and who decides. Then go by your question.
 
-**Now:** stage 13, Handoff, begun 23 December 2026. Step 1 is done: [what a stranger did not understand](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html). Step 2 is done: [how the product behaves](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#open), all eight flows. Step 3, [the map](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#screens) from a screen to its components, tokens and texts, is accepted. Step 4, [the accessibility checklist](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#a11y-debts), is accepted: 16 of 23 lines confirmed, six debts, nothing mended (`D-334`).
+| Your question | Where the answer is |
+|---|---|
+| What happens when a person presses, waits or is refused? | [Behaviour](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#open), source `handoff/docs/behaviour.md` |
+| What is this screen made of, and what moves if I change a token? | [The map](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#screens), source `handoff/docs/map.md` |
+| Is it accessible, and how do I check? | [Accessibility](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#a11y-debts), source `handoff/docs/a11y.md` |
+| Which component do I take, and what may I not do? | [System guide](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html) and [Architecture](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/architecture.html) |
+| How does it behave on a computer, and how does it move? | [Responsive](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/responsive.html) and [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
+| Which words stand on the screen? | [Voice](https://sergiodesign4u-dot.github.io/cs2-clutch/voice/voice.html), every string in `voice/docs/microcopy.md` |
+| Why is it so? | [Decision records](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html), 335 so far |
+| What is left undone on purpose? | [The backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog), source `design/kit/docs/backlog.md` |
 
-**Next:** step 5, the route: one page and a README that lead a newcomer. After the handoff, one small batch: backlog 55 and 57.
+## What this package is
 
-**Waiting for the founder:** with a lawyer, what happens to money and items when a restriction is upheld, which countries open and where an appeal goes after a refusal; who tests the RTP and when, the real domain, a live source for the footer's figures.
+A finished product to click through, not an application. There is no server, no API, no sign in and no payment, and every figure is a sample. No stack is chosen. A state of a screen is a page of its own or an address with a switch.
 
-**Not checked yet:** a real iPhone, Firefox and a screen reader.
+**Who decides:** the founder, also about what is pushed here. Ask by [an issue](https://github.com/sergiodesign4u-dot/cs2-clutch/issues). What nobody has decided is listed in [Not decided](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#open) and is not to be guessed.
 
 ## Run it
 
-No build and nothing to install. From this folder:
+The product has no build and needs nothing installed. From this folder:
 
 ```
 python3 -m http.server 8765
 ```
 
-Then open `http://127.0.0.1:8765/` for the roadmap, or `http://127.0.0.1:8765/design/index.html` for the product. If a page looks old, reload it without the cache. The check tools in `design/kit/tools/` run on node with Playwright and take the address as their argument.
+Then open `http://127.0.0.1:8765/design/index.html` for the product, or `http://127.0.0.1:8765/` for the roadmap. If a page looks old, reload it without the cache.
+
+**The check tools do need something:** node and [Playwright](https://playwright.dev), and one of them Google Chrome. They live in `design/kit/tools/` and `handoff/tools/`; the head of each says what it reads and how to start it.
+
+## Where we are
+
+**Twelve stages of thirteen are closed.** The whole product is in colour: 19 of 19 screens, 133 of 133 grey pages. [The stage in numbers](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/pixel-proof.html#stage12) · [the last audit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/audit-close.html)
+
+**Now:** stage 13, Handoff, begun 23 December 2026. Done and accepted: the gaps, the behaviour, the map, the accessibility checklist and the route: this file and [the handoff page](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html).
+
+**Next:** step 6: a version tag and a clean copy of the repository, started from nothing. After the handoff, one small batch: backlog 55 and 57.
+
+**Waiting for the founder:** with a lawyer, what happens to money and items when a restriction is upheld, which countries open and where an appeal goes after a refusal; who tests the RTP and when, the real domain, a live source for the footer's figures.
+
+**Not checked yet:** a real iPhone, Firefox and a screen reader.
 
 ## Status
 
@@ -45,60 +68,32 @@ This table and `_nav.js` are the only places where status is kept.
 | 10 | Responsive | Done, 21 December 2026 | one layout that adapts, two width points, container queries | [Responsive](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/responsive.html) |
 | 11 | Animation | Done, 22 December 2026 | three durations, three curves, a row of movement for every screen | [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
 | 12 | Rollout | Done, 23 December 2026 | the whole product in colour | [Rollout](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html#rollout) |
-| 13 | Handoff | In work since 23 December 2026 | the gaps, the behaviour of all eight flows, the map, the accessibility checklist | [Handoff](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html) |
+| 13 | Handoff | In work since 23 December 2026 | the gaps, the behaviour of all eight flows, the map, the accessibility checklist, the route | [Handoff](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html) |
 
-Every grey page now has its coloured copy. What each stage decided, and why, is in [docs/decisions.md](docs/decisions.md), 334 records so far.
+## Where things live
 
-## How the work runs
+```
+handoff/            what a newcomer needs: behaviour, the map, accessibility
+design/             the product in colour, a page for a state
+design/system/      the code the product loads: tokens, components, screens, scripts
+design/kit/         the stand of the system, its documents and its proof
+voice/              the voice, the glossary, every string
+ia/                 the site map, the flows, one spec per screen
+research/           the market, personas, jobs, the journey, the baseline
+wireframes/         the grey prototype of stage 04: history, not a source
+docs/decisions.md   every decision, with its reason
+CLAUDE.md           the rules of the work; for the code, design/system/CLAUDE.md
+AGENTS.md           the way in for a second critic, Codex
+DESIGN.md           the product's visual language
+_nav.js             the one registry of stages, pages and done flags
+```
 
-- **Every stage leaves two things:** a markdown source in `docs/` for the model and an html page for the person who decides.
-- **One step at a time.** Each step is shown on screen, and the founder answers before the next one starts.
-- **Critique runs on two instruments,** Claude with a browser and Codex reading the files. The findings are verified before anything is fixed.
-- **Rules for the next session** are in `CLAUDE.md` (and `design/system/CLAUDE.md` for the code). Decisions are in `docs/decisions.md`. Status is kept here and in `_nav.js`.
-
-## Scope
-
-**Round 1, thirteen surfaces:** home, case opening, registration and account, deposit, skin withdrawal to Steam, provably fair page with its verification tool, geo block layer, responsible play page, public result page, roll history, profile, settings, public profile.
-
-**Later:** case battles, showdowns, upgrades, in-platform exchange, giveaways, leaderboards, referral programme, rakeback.
-
-## Locked decisions
-
-| Decision | Value |
-|---|---|
-| Language | One, English |
-| Brand | A new logo; the colour register comes from the baseline (`D-18`) |
-| Inherited from the baseline | Structure, information architecture, colour, voice (`D-166`), typography, shapes and component look (`D-181`), made consistent |
-| Our own | The logo and the motion |
-
-The reasoning is in `CLAUDE.md`, "Locked decisions".
+The scope of round 1 and the locked decisions stand in `CLAUDE.md`. The stage instructions live outside this repository, in `AI Design Workflow/`.
 
 ## Named gaps
 
 - **Stage 01:** its critique ran on two instruments and closed with 22 findings fixed (`D-10`). The benchmark was re-run against products from other categories on the reveal moment (`D-11`). One limit stays: no product documents the craft of its reveal publicly, so timing and feel are designed here, not copied.
 - **Migration residue:** four files in `research/docs/` (`strategy.md`, `live-research.md`, `quality-check.md`, `product-model.md`) hold real research but map onto no stage yet. Their fate is recorded in `docs/decisions.md`.
-
-## Where things live
-
-```
-index.html          the roadmap, entry point
-_nav.js             the one registry of stages, pages and done flags
-CLAUDE.md           rules that must hold next session
-AGENTS.md           entry point for the Codex critic
-docs/decisions.md   every decision, with its reason (page: docs/decisions.html)
-research/           stages 01, 02 and 02+: research, personas, JTBD, journey maps, the baseline
-ia/                 stage 03: site map, flows, one spec per screen
-wireframes/         stage 04: the grey prototype, frozen
-voice/              stage 05: voice, glossary, microcopy
-design/             stage 06 on: the concept, the screens in colour
-design/system/      the code the product loads: tokens, components, screens, scripts
-design/kit/         the stand of the system, its docs and its proof
-handoff/            stage 13: what a newcomer needs, from the gaps up
-DESIGN.md           the product's visual language
-DESIGN-artifacts.md every value with its origin
-```
-
-The stage instructions live outside this repo, in `AI Design Workflow/`. Nothing from there is committed here.
 
 ## Licence
 

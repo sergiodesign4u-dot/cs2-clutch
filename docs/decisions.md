@@ -9336,3 +9336,16 @@ The atoms keep their places for their own reason: a component measures its neare
 4. **58 waits for a light theme,** which the product does not have (`D-276`).
 
 **Rejected.** Mending 55 at once, though it weighs most: the product's code is closed to this stage, and a change after the acceptance of stage 12 would undo the proofs it stands on.
+
+## D-335. Stage 13, step 5 closed: the route, and no stack is chosen
+
+23 December 2026. **The founder: "yes" and "yes" (translated)** to the two questions of step 5.
+
+**Given.** `handoff/handoff.html` opens with the package, the route, who decides and what is left undone; `README.md` is rewritten as a route, with one table of status.
+
+**Decided.**
+
+1. **No stack is chosen.** The founder settles it with whoever builds. No file had said so.
+2. **The route is accepted.**
+
+**Changed with it.** A stage in work reads "In progress" on the roadmap even when all its pages are finished: `_nav.js` and `index.html` read `wip` before `done`.

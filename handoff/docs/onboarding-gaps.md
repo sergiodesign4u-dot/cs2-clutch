@@ -18,8 +18,8 @@ Verdicts: **absent**, no file answers; **open**, the repository says itself that
 
 | # | Question | Where the reader looked | Verdict | Closed at step | Closed by |
 |---|---|---|---|---|---|
-| N1 | What stack will this be built on, and who gives the engineer the task? | README, AGENTS, CLAUDE, architecture, backlog | absent | 5, "What this package is"; the owner is question 2 | |
-| N2 | What is the API: methods, fields, error codes? | samples.js, pay.js, sitemap, numbers | absent, and rightly: there is no server. The 16 entities of `ia/docs/sitemap.md` are the nearest thing | 5, "What this package is" | |
+| N1 | What stack will this be built on, and who gives the engineer the task? | README, AGENTS, CLAUDE, architecture, backlog | absent | 5, "What this package is"; the owner is question 2 | `handoff.html`, "What this package is": no stack is chosen |
+| N2 | What is the API: methods, fields, error codes? | samples.js, pay.js, sitemap, numbers | absent, and rightly: there is no server. The 16 entities of `ia/docs/sitemap.md` are the nearest thing | 5, "What this package is" | `handoff.html`, "What this package is": no API; the entities are linked |
 | N3 | Is a new feature drawn in grey first? | wireframes/CLAUDE, conventions, design/_nav.js, architecture | on purpose, unwritten: `D-329` drew three pages in colour with no grey page, and no rule says so | question 1, then `CLAUDE.md` | `CLAUDE.md`, "Files and structure"; `D-330` |
 | N4 | How is the rail or the footer changed on every page at once? The markup stands in each page: the rail in 4 forms, the footer in 6 | deposit.html, history-empty.html, kit.js, decisions | absent: the generator the records name is not in the repository | 7, `one-shot.md` | |
 | N5 | What does a row of `tokens-audit.md` look like? | CLAUDE, architecture | withdrawn: the file shows it | none | the file itself |
@@ -34,7 +34,7 @@ Verdicts: **absent**, no file answers; **open**, the repository says itself that
 | N14 | Which countries are open? | CLAUDE, withdrawal node, 9b | open: a lawyer | 2, "Not decided" | carried to `behaviour.md`, "Not decided", row 8 |
 | N15 | Is a person told outside the site that a withdrawal is running late? | withdrawal node, 9b | open: the founder | 2, "Not decided" | `behaviour.md`, "Decided for the build", row 9; `D-331` |
 | N16 | Which version of Playwright do the tools need? | README, design/kit/tools | absent: no `package.json`, and the tools fall back to a folder of the author's machine | 6, the clean clone | |
-| N17 | Who is the founder, and how are they reached? | README, AGENTS, CLAUDE | absent | question 2, then 5 | |
+| N17 | Who is the founder, and how are they reached? | README, AGENTS, CLAUDE | absent | question 2, then 5 | `handoff.html`, "Who decides"; README |
 | N18 | Does the order of `motion.js` and `pay.js` matter? 27 pages load one first, 91 the other | the pages, the heads of the scripts | absent. Read in the source: neither calls the other, both need `kit.js` before them | 7, `one-shot.md` | |
 | N19 | README says stage 13 has not begun, `_nav.js` says it has | README, _nav.js | out of date for an hour: the flag was set as the reader started | 1 | README, "Where we are", this step |
 | N20 | The head of `tokens.css` says it is linked to nothing yet | tokens.css, index.css | out of date: every screen reads it since `D-274` | the product's code is closed to this stage: a row in `backlog.md` | backlog 42 |
@@ -45,7 +45,7 @@ Verdicts: **absent**, no file answers; **open**, the repository says itself that
 | N25 | The File picker is level 1 in one table of the inventory and level 2 in two others | inventory | out of date: level 2 since `D-319` | 3 | `inventory.md`: "1; 2 since `D-319`" |
 | N26 | Backlog 32 names four things that travel between pages; the code also keeps what was paid and the number of the round | backlog, kit.js, stage.js | out of date | 2 | `behaviour.md`, "What travels between the pages" |
 | N27 | The grey conventions call the country block a dead end; the page has three ways out | conventions, flows, gate-blocked.html | out of date: three ways out since `D-326`; the grey folder is frozen, so the new text says it | 2 | `behaviour.md`, Flow 1, the states of step 1.3 |
-| N28 | README: "nothing to install"; five lines below, the tools need node and Playwright | README | out of date: true of the product, not of the tools | 5 | |
+| N28 | README: "nothing to install"; five lines below, the tools need node and Playwright | README | out of date: true of the product, not of the tools | 5 | README, "Run it": the product needs nothing, the tools need node and Playwright |
 
 ## Understood
 
@@ -57,7 +57,7 @@ Fifty-one of the 57 conclusions are what was meant. Six are not, or not wholly, 
 | U23 | Search `microcopy.md` for the newest row of a string | Take the column "Now", and "String" where Now says "kept"; a later section replaces an earlier row. That rule stands in one closed log, `rollout.md` | right by a guess | 7, `one-shot.md` | |
 | U13 | Describe the node, build the missing components, then the page; ask whether a grey page comes first, 60 % sure | the question is open | not sure | question 1 | `CLAUDE.md`; `D-330` |
 | U17 | Add a page `<name>-<state>.html` and its entry in `states` | Also its strings in `microcopy.md`, its line in `less-motion.js` if it moves in a way of its own, and the copies if it is Home or the case screen. The steps are spread over several files and none names all | not the whole list | 7, `one-shot.md`, "The file and its registration" | |
-| U56 | Push one finished batch, but only when asked, 90 % sure | Right, and no file says who may push | right by a guess | question 2, then 5 | |
+| U56 | Push one finished batch, but only when asked, 90 % sure | Right, and no file says who may push | right by a guess | question 2, then 5 | `handoff.html`, "Who decides": what is pushed is the founder's word |
 | U57 | Ask whether stage 13 has begun | It has | caused by N19 | 1 | README, this step |
 
 ### The fifty-one that hold

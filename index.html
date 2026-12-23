@@ -109,7 +109,7 @@
   var nextIdx = -1;
   var rows = reg.map(function (s, i) {
     var lv = leaves(s), done = lv.filter(function (l) { return l.done; }).length;
-    var complete = lv.length > 0 && done === lv.length;
+    var complete = lv.length > 0 && done === lv.length && !s.wip;
     if (!complete && nextIdx === -1) nextIdx = i;
     return { stage: s, leaves: lv, done: done, complete: complete };
   });
