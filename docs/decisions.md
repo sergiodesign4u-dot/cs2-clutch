@@ -9422,3 +9422,18 @@ The atoms keep their places for their own reason: a component measures its neare
 **Left as it is, said aloud.** The second exam did not leave fewer holes, a third did. The map was compared with the census by component, not by each form.
 
 **Next.** One small batch on the product: backlog 68, 55, 57 and 67.
+
+## D-341. After the handoff, the first small batch: backlog 68, 55, 57 and 67
+
+23 December 2026. **The founder: "yes of course, everything as you recommend" (translated)**, to the batch named in `D-340`.
+
+**Decided and built.**
+
+1. **68, the white diamond.** The Header's 44px press area is drawn on a button's `::before`, and the close of the Account menu's sheet uses that `::before` as a bar of its cross. The rule leaves `.button--close` out. The close stays 40 by 40.
+2. **55, three lists.** Case and Date on History (4 pages) and the saved addresses in Cash out (11 pages) name themselves and their value: `aria-labelledby` points at the button and at `.popover__val`. The same on three pages of the stand.
+3. **57, the figures in the header.** It was both of them: from 600px the two areas lay over one another, and the balance answered on 16px of its 24. They now part at the middle of their gap, 24 and 25px high. Nothing drawn moves; the focus ring is as high as the press. The variable `--header-fig-hit` is gone. Under 600px nothing changes.
+4. **67, old pictures.** The check of every component, not only two, found old pictures in 21. The large differences were looked at: each is a later decision the pictures had not caught up with, such as the 48px field. All were shot again.
+
+**Checked.** The close in Chromium and WebKit; the names before and after a choice; `a11y-check.js names` over 270 loads, none left; `keys`, 44 acts, one of them failed in a run beside another and passed alone; `shoot-states.js --check`, 42 components, none left.
+
+**Left as it is.** The tag v1.0 stays on the commit that closed stage 13: this batch comes after it.
