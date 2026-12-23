@@ -9349,3 +9349,13 @@ The atoms keep their places for their own reason: a component measures its neare
 2. **The route is accepted.**
 
 **Changed with it.** A stage in work reads "In progress" on the roadmap even when all its pages are finished: `_nav.js` and `index.html` read `wip` before `done`.
+
+## D-336. Stage 13, step 6 closed: version v1.0
+
+23 December 2026. **The founder: "go ahead" (translated)** to the commit, the push and the tag.
+
+**Given.** A clean clone from GitHub opens with no build: 467 addresses, no page error. Inside the version: 19 screens, 135 states, 80 components, 1 pattern. Outside it: the 16 LATER nodes of `ia/docs/sitemap.md`.
+
+**Decided.** The tag is `v1.0`, on `main`. If steps 7 and 8 change anything, it moves to the final commit, and that is said aloud.
+
+**Found by the clone.** `python3 -m http.server` drops connections when a check tool opens six pages at once. `handoff/tools/serve.py` is the server for the tools; README says how to install Playwright.

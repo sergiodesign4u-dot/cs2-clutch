@@ -16,7 +16,7 @@ New to the project? Open **[the handoff page](https://sergiodesign4u-dot.github.
 | Which component do I take, and what may I not do? | [System guide](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html) and [Architecture](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/architecture.html) |
 | How does it behave on a computer, and how does it move? | [Responsive](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/responsive.html) and [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
 | Which words stand on the screen? | [Voice](https://sergiodesign4u-dot.github.io/cs2-clutch/voice/voice.html), every string in `voice/docs/microcopy.md` |
-| Why is it so? | [Decision records](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html), 335 so far |
+| Why is it so? | [Decision records](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html), 336 so far |
 | What is left undone on purpose? | [The backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog), source `design/kit/docs/backlog.md` |
 
 ## What this package is
@@ -35,15 +35,20 @@ python3 -m http.server 8765
 
 Then open `http://127.0.0.1:8765/design/index.html` for the product, or `http://127.0.0.1:8765/` for the roadmap. If a page looks old, reload it without the cache.
 
-**The check tools do need something:** node and [Playwright](https://playwright.dev), and one of them Google Chrome. They live in `design/kit/tools/` and `handoff/tools/`; the head of each says what it reads and how to start it.
+**The check tools do need something:** node and [Playwright](https://playwright.dev), and one of them Google Chrome. They live in `design/kit/tools/` and `handoff/tools/`; the head of each says what it reads and how to start it. Install once, then start the server made for them, since the plain one drops connections when six pages open at once:
+
+```
+npm install --no-save playwright && npx playwright install chromium
+python3 handoff/tools/serve.py
+```
 
 ## Where we are
 
 **Twelve stages of thirteen are closed.** The whole product is in colour: 19 of 19 screens, 133 of 133 grey pages. [The stage in numbers](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/pixel-proof.html#stage12) · [the last audit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/audit-close.html)
 
-**Now:** stage 13, Handoff, begun 23 December 2026. Done and accepted: the gaps, the behaviour, the map, the accessibility checklist and the route: this file and [the handoff page](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html).
+**Now:** stage 13, Handoff, begun 23 December 2026. Done and accepted: the gaps, the behaviour, the map, the accessibility checklist, version v1.0 and the route: this file and [the handoff page](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html).
 
-**Next:** step 6: a version tag and a clean copy of the repository, started from nothing. After the handoff, one small batch: backlog 55 and 57.
+**Next:** step 7: an exam, two new features built from the documents alone. After the handoff, one small batch: backlog 55 and 57.
 
 **Waiting for the founder:** with a lawyer, what happens to money and items when a restriction is upheld, which countries open and where an appeal goes after a refusal; who tests the RTP and when, the real domain, a live source for the footer's figures.
 

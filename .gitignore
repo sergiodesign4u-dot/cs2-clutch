@@ -9,3 +9,6 @@ _archive/
 # Tool state of local skills (impeccable, skills installer), not project artefacts
 .impeccable/
 skills-lock.json
+
+# Playwright for the check tools, installed by hand (README, "Run it")
+node_modules/
