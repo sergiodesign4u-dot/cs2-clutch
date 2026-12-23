@@ -1,0 +1,65 @@
+What in this repository belongs to other people. The LICENSE file does not
+cover it.
+
+1. TYPEFACES, SIL Open Font License 1.1. Loaded from Google Fonts. No copy
+   stands in this repository.
+   Roboto, every page
+     Copyright 2011 The Roboto Project Authors
+     https://github.com/googlefonts/roboto-classic
+   Early design directions and one lab page in design/ (v2-b, v2-c, v4) also
+   load Chakra Petch, Antonio, Archivo and JetBrains Mono, each by its own
+   project authors.
+
+2. MERMAID. Three pages in ia/ load it from cdn.jsdelivr.net. No copy stands
+   in this repository. MIT License, https://github.com/mermaid-js/mermaid
+
+3. ICONS
+   Solar, by 480 Design, CC BY 4.0
+     https://creativecommons.org/licenses/by/4.0/
+     https://www.figma.com/community/file/1166831539721848736
+     Used in design/: the icons marked "solar:" in design/system/tokens.css,
+     the same icons in the concept pages and the earlier versions, and the
+     icons that move in design/system/js/motion.js.
+     Changes: turned into one-colour CSS masks; some redrawn or cut into parts
+     so that they can move.
+   Material Design Icons, by Pictogrammers, Apache License 2.0
+     https://www.apache.org/licenses/LICENSE-2.0
+     https://github.com/Templarian/MaterialDesign
+     Used: the icons marked "mdi:" in design/system/tokens.css.
+     Changes: turned into one-colour CSS masks.
+   Simple Icons, CC0 1.0, https://github.com/simple-icons/simple-icons
+     Used: the marks of sign in providers, social networks and four ways to
+     pay.
+
+4. FLAGS, design/concept/assets/flags/ and design/system/tokens.css
+   circle-flags 2.7.0, MIT License
+   https://github.com/HatScripts/circle-flags
+
+5. MARKS OF THE WAYS TO PAY, design/system/marks/
+   Sixteen from datatrans/payment-logos, CC BY-SA 4.0
+     https://creativecommons.org/licenses/by-sa/4.0/
+     https://github.com/datatrans/payment-logos
+     Changes: Visa and Mastercard are joined in one picture.
+   Eight coins from cryptocurrency-icons, CC0 1.0
+     https://github.com/spothq/cryptocurrency-icons
+   The marks themselves are trademarks of their owners.
+
+6. COUNTER-STRIKE 2 ITEMS, design/concept/assets/skins/
+   Pictures of in-game items come from Steam and belong to Valve Corporation.
+   They also stand inside some screenshots and compositions in this repository.
+   Their addresses were read from the dataset ByMykel/CSGO-API, MIT License.
+
+7. PICTURES MADE AFTER ANOTHER PRODUCT'S
+   Some case covers, daily case pictures, mode pictures and the page ground in
+   design/ were generated as variations of pictures on an existing case opening
+   site. The author claims no rights in what they take from those pictures.
+   They stand here as a design study and will be drawn again before any launch.
+
+8. SCREENSHOTS AND QUOTES IN THE RESEARCH, research/ and docs that cite it
+   Pages of other products, reviews and forum posts are shown as sources, for
+   study and comment. The rights stay with their owners.
+
+9. NAMES. Counter-Strike, CS2, Steam and Valve are trademarks of Valve
+   Corporation. Other product, company and payment names are trademarks of
+   their owners. CS2 Clutch is a design project. It has no link with Valve and
+   is not endorsed by Valve or by any company named here.

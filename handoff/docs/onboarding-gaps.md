@@ -24,15 +24,15 @@ Verdicts: **absent**, no file answers; **open**, the repository says itself that
 | N4 | How is the rail or the footer changed on every page at once? The markup stands in each page: the rail in 4 forms, the footer in 6 | deposit.html, history-empty.html, kit.js, decisions | absent: the generator the records name is not in the repository | 7, `one-shot.md` | |
 | N5 | What does a row of `tokens-audit.md` look like? | CLAUDE, architecture | withdrawn: the file shows it | none | the file itself |
 | N6 | What are the builders' questions the handoff starts from? | README | withdrawn: the next table | none | this file |
-| N7 | What happens to money and items when a restriction is upheld? | README, backlog 36, withdrawal node | open: the founder and a lawyer | 2, "Not decided" | |
-| N8 | Who tests the RTP, and when? | README, backlog 39 | open: the founder | 2, "Not decided" | |
-| N9 | The live source of the footer's figures, the domain, the social addresses | README, backlog 35, 37, 40 | open: the founder | 2, "Not decided" | |
-| N10 | What is inside the daily cases? | backlog 38 | open: the founder | 2, "Not decided" | |
-| N11 | What does the event banner show when the event has ended? | backlog 33 | open: the founder | 2, "Not decided" | |
-| N12 | One trade offer for a basket, or one for each item? Does one item with no copy hold the rest? | withdrawal node, 9b | open: the founder; one way is drawn | 2, "Not decided" | |
-| N13 | The real time limit of each step of a withdrawal; what p90 measures and over what window | withdrawal node, 9b | open: the founder, with data | 2, "Not decided" | |
-| N14 | Which countries are open? | CLAUDE, withdrawal node, 9b | open: a lawyer | 2, "Not decided" | |
-| N15 | Is a person told outside the site that a withdrawal is running late? | withdrawal node, 9b | open: the founder | 2, "Not decided" | |
+| N7 | What happens to money and items when a restriction is upheld? | README, backlog 36, withdrawal node | open: the founder and a lawyer | 2, "Not decided" | carried to `behaviour.md`, "Not decided", row 1 |
+| N8 | Who tests the RTP, and when? | README, backlog 39 | open: the founder | 2, "Not decided" | carried to `behaviour.md`, "Not decided", row 2 |
+| N9 | The live source of the footer's figures, the domain, the social addresses | README, backlog 35, 37, 40 | open: the founder | 2, "Not decided" | `behaviour.md`, "Decided for the build", row 3; `D-331` |
+| N10 | What is inside the daily cases? | backlog 38 | open: the founder | 2, "Not decided" | `behaviour.md`, "Decided for the build", row 4; `D-331` |
+| N11 | What does the event banner show when the event has ended? | backlog 33 | open: the founder | 2, "Not decided" | `behaviour.md`, "Decided for the build", row 5; `D-331` |
+| N12 | One trade offer for a basket, or one for each item? Does one item with no copy hold the rest? | withdrawal node, 9b | open: the founder; one way is drawn | 2, "Not decided" | `behaviour.md`, "Decided for the build", row 6; `D-331` |
+| N13 | The real time limit of each step of a withdrawal; what p90 measures and over what window | withdrawal node, 9b | open: the founder, with data | 2, "Not decided" | `behaviour.md`, "Decided for the build", row 7; `D-331` |
+| N14 | Which countries are open? | CLAUDE, withdrawal node, 9b | open: a lawyer | 2, "Not decided" | carried to `behaviour.md`, "Not decided", row 8 |
+| N15 | Is a person told outside the site that a withdrawal is running late? | withdrawal node, 9b | open: the founder | 2, "Not decided" | `behaviour.md`, "Decided for the build", row 9; `D-331` |
 | N16 | Which version of Playwright do the tools need? | README, design/kit/tools | absent: no `package.json`, and the tools fall back to a folder of the author's machine | 6, the clean clone | |
 | N17 | Who is the founder, and how are they reached? | README, AGENTS, CLAUDE | absent | question 2, then 5 | |
 | N18 | Does the order of `motion.js` and `pay.js` matter? 27 pages load one first, 91 the other | the pages, the heads of the scripts | absent. Read in the source: neither calls the other, both need `kit.js` before them | 7, `one-shot.md` | |
@@ -43,8 +43,8 @@ Verdicts: **absent**, no file answers; **open**, the repository says itself that
 | N23 | "Eleven scripts" in `architecture.md`, 16 in the folder | architecture, design/system/js | out of date | 3 | |
 | N24 | `architecture.md` says Send to Steam has no file of its own; `index.css` loads `screens/withdraw.css` | architecture, index.css | out of date | 3 | |
 | N25 | The File picker is level 1 in one table of the inventory and level 2 in two others | inventory | out of date: level 2 since `D-319` | 3 | |
-| N26 | Backlog 32 names four things that travel between pages; the code also keeps what was paid and the number of the round | backlog, kit.js, stage.js | out of date | 2 | |
-| N27 | The grey conventions call the country block a dead end; the page has three ways out | conventions, flows, gate-blocked.html | out of date: three ways out since `D-326`; the grey folder is frozen, so the new text says it | 2 | |
+| N26 | Backlog 32 names four things that travel between pages; the code also keeps what was paid and the number of the round | backlog, kit.js, stage.js | out of date | 2 | `behaviour.md`, "What travels between the pages" |
+| N27 | The grey conventions call the country block a dead end; the page has three ways out | conventions, flows, gate-blocked.html | out of date: three ways out since `D-326`; the grey folder is frozen, so the new text says it | 2 | `behaviour.md`, Flow 1, the states of step 1.3 |
 | N28 | README: "nothing to install"; five lines below, the tools need node and Playwright | README | out of date: true of the product, not of the tools | 5 | |
 
 ## Understood
@@ -53,7 +53,7 @@ Fifty-one of the 57 conclusions are what was meant. Six are not, or not wholly, 
 
 | # | What the reader would do tomorrow | What was meant | Verdict | Closed at step | Closed by |
 |---|---|---|---|---|---|
-| U42 | Promise an answer to an appeal within 72 hours, as a rule of the product | 72 hours is a sample (`D-124`); the real deadline is not set. The screens print it as a fact, and only the nodes say it is a sample | **wrong** | 2: every sample figure on a screen is named as one | |
+| U42 | Promise an answer to an appeal within 72 hours, as a rule of the product | 72 hours is a sample (`D-124`); the real deadline is not set. The screens print it as a fact, and only the nodes say it is a sample | **wrong** | 2: every sample figure on a screen is named as one | `behaviour.md`, "Figures that are samples" |
 | U23 | Search `microcopy.md` for the newest row of a string | Take the column "Now", and "String" where Now says "kept"; a later section replaces an earlier row. That rule stands in one closed log, `rollout.md` | right by a guess | 7, `one-shot.md` | |
 | U13 | Describe the node, build the missing components, then the page; ask whether a grey page comes first, 60 % sure | the question is open | not sure | question 1 | `CLAUDE.md`; `D-330` |
 | U17 | Add a page `<name>-<state>.html` and its entry in `states` | Also its strings in `microcopy.md`, its line in `less-motion.js` if it moves in a way of its own, and the copies if it is Home or the case screen. The steps are spread over several files and none names all | not the whole list | 7, `one-shot.md`, "The file and its registration" | |

@@ -19,6 +19,17 @@
 **Cluster 2 is three screens nobody chooses to visit.** This is the one that arrives uninvited, in the middle of somebody else's intention.
 
 
+## Amended 23 December 2026 by `D-331`. Every sign in passes the check
+
+**Why.** The behaviour spec of stage 13 found the check on one door only: Sign in on the case screen. Sign in in the header led past it, and an account's Open asks nothing, because `D-146` item 7 assumed the door had asked.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| One sentence in the terms and a self-selected country | The check before sign in, `D-136` | **Every control that opens sign in passes the check, wherever it stands, and the server checks once more when Open is pressed.** Section 1's table reads "any Sign in press". Not drawn: the product's code is closed in stage 13, backlog 45 |
+
+---
 ## Amended 4 October 2026 by `D-164`. The two controls stack at 360
 
 **Why.** Round 17 re-read twelve lower rows round 16 carried, against the render; seven still held, and Codex found six stale IA lines.

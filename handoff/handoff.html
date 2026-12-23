@@ -22,13 +22,20 @@
 <body class="kt">
 <aside id="sidebar"></aside>
 <!-- Stage 13. Step 1 gave it the gaps; step 5 puts the route, the behaviour, the map and the accessibility above them. Every section below is read
-     from docs/onboarding-gaps.md at load, so the page and the file cannot part. -->
+     at load from docs/behaviour.md or docs/onboarding-gaps.md, so the page and the files cannot part. -->
 <main class="kt-main"><div class="kt-wrap">
 <header class="kt-head">
-  <span class="kt-eyebrow">Stage 13 &middot; step 1, a stranger's reading</span>
+  <span class="kt-eyebrow">Stage 13 &middot; step 2, how the product behaves</span>
   <h1>Handoff</h1>
-  <p class="kt-lead">A reader with a clean context went through the repository as a developer who starts tomorrow. 28 things it did not understand, 57 it concluded, 6 of those not as meant. This list is the order for the stage: the last column fills as the steps go.</p>
+  <p class="kt-lead">What happens when a person presses, waits, is refused or loses the connection: one flow in full, then what nobody has decided. Below it stands the list the stage works from: 28 things a stranger did not understand in this repository, and 6 it understood wrongly.</p>
 </header>
+<section class="kt-sec" id="open"><h2>Not decided</h2><div class="md" data-src="behaviour" data-h="Not decided"></div></section>
+<section class="kt-sec" id="decided"><h2>Decided for the build</h2><div class="md" data-src="behaviour" data-h="Decided for the build"></div></section>
+<section class="kt-sec" id="read"><h2>How to read it</h2><div class="md" data-src="behaviour" data-h="How to read it"></div></section>
+<section class="kt-sec" id="flow1"><h2>Flow 1: open a case and see the result</h2><div class="md" data-src="behaviour" data-h="Flow 1: open a case and see the result"></div></section>
+<section class="kt-sec" id="travels"><h2>What travels between the pages</h2><div class="md" data-src="behaviour" data-h="What travels between the pages"></div></section>
+<section class="kt-sec" id="samples"><h2>Figures that are samples</h2><div class="md" data-src="behaviour" data-h="Figures that are samples"></div></section>
+<section class="kt-sec" id="roll"><h2>Roll call</h2><div class="md" data-src="behaviour" data-h="Roll call"></div></section>
 <section class="kt-sec" id="questions"><h2>Questions to the founder</h2><div class="md" data-h="Questions to the founder"></div></section>
 <section class="kt-sec" id="understood"><h2>Understood</h2><div class="md" data-h="Understood"></div></section>
 <section class="kt-sec" id="gaps"><h2>Not understood</h2><div class="md" data-h="Not understood"></div></section>
@@ -55,16 +62,25 @@
     }
     return out;
   }
-  fetch('docs/onboarding-gaps.md', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
-    var by = {}; t.split(/^## /m).slice(1).forEach(function (s) { var n = s.indexOf('\n'); by[s.slice(0, n).trim()] = s.slice(n + 1); });
-    document.querySelectorAll('.md').forEach(function (d) { d.innerHTML = render(by[d.getAttribute('data-h')] || 'This section is missing from the file.'); });
-    if (location.hash) { var to = document.getElementById(location.hash.slice(1)); if (to) to.scrollIntoView(); }
-  }).catch(function () {
-    document.querySelectorAll('.md').forEach(function (d) { d.innerHTML = '<p>The text did not load. Open <a class="link" href="docs/onboarding-gaps.md">docs/onboarding-gaps.md</a>, or start the local server from README.</p>'; });
-  });
+  Promise.all(['behaviour', 'onboarding-gaps'].map(function (f) {
+    var at = [].filter.call(document.querySelectorAll('.md'), function (d) { return (d.getAttribute('data-src') || 'onboarding-gaps') === f; });
+    return fetch('docs/' + f + '.md', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
+      var by = {}; t.split(/^## /m).slice(1).forEach(function (s) { var n = s.indexOf('\n'); by[s.slice(0, n).trim()] = s.slice(n + 1); });
+      at.forEach(function (d) { d.innerHTML = render(by[d.getAttribute('data-h')] || 'This section is missing from the file.'); });
+    }).catch(function () {
+      at.forEach(function (d) { d.innerHTML = '<p>The text did not load. Open <a class="link" href="docs/' + f + '.md">docs/' + f + '.md</a>, or start the local server from README.</p>'; });
+    });
+  })).then(function () { if (location.hash) { var to = document.getElementById(location.hash.slice(1)); if (to) to.scrollIntoView(); } });
 })();
 window.NAV_BASE = '../';
 window.NAV_SECTIONS = [
+  { id: 'open', label: 'Not decided' },
+  { id: 'decided', label: 'Decided for the build' },
+  { id: 'read', label: 'How to read it' },
+  { id: 'flow1', label: 'Flow 1' },
+  { id: 'travels', label: 'What travels' },
+  { id: 'samples', label: 'Figures that are samples' },
+  { id: 'roll', label: 'Roll call' },
   { id: 'questions', label: 'Questions to the founder' },
   { id: 'understood', label: 'Understood' },
   { id: 'gaps', label: 'Not understood' },

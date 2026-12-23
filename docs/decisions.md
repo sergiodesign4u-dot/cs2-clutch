@@ -9284,3 +9284,26 @@ The atoms keep their places for their own reason: a component measures its neare
 **Found with it.** The head of `design/system/tokens.css` still says nothing is linked to it and names a file that moved. The product's code is closed to this stage, so it is row 42 of the backlog.
 
 **Rejected.** Keeping the grey first for every feature: the grey carries no colour, width or motion, and the system now does.
+
+## D-331. Stage 13, step 2: the form of the behaviour spec, and what the build does where nobody had decided
+
+23 December 2026. **The founder: "everything as you recommend" (translated)** to the five questions of the first flow.
+
+**Given.** `handoff/docs/behaviour.md` with one flow in full and thirteen questions no file answered.
+
+**Decided.**
+
+1. **The form is accepted.** The other seven flows are described the same way.
+2. **The country is checked at every sign in, and once more on the server when Open is pressed.** In the prototype the header's Sign in leads past the check. Node 2.1 carries the amendment, backlog 45 the work.
+3. **For the build:** no figure without a live source; the daily cases publish the same table as a paid case; the event banner leaves with the event; one trade offer for a basket, and an item with no copy stays in My items; no published withdrawal time before there are real withdrawals; a late withdrawal is told by e-mail (backlog 47); every round has a public page and a switch in Settings hides the name (backlog 46).
+4. **A direction, not yet an answer:** money and items after an upheld restriction, and the open countries, wait for a lawyer; the test of the cases waits for a tester's name and a date; how an interrupted reveal is noticed and what a result's address looks like are the engineer's.
+
+**Found with it.** Signing in forgets the page it was opened over (backlog 43), and a signed in person reads a zero for the expected value when values cannot be read (backlog 44). The product's code is closed to this stage.
+
+## D-332. A licence for the repository: all rights reserved
+
+23 December 2026. **Asked by the founder** for all their public repositories and passed on by another session; the founder accepted the text and the advice here: "everything as you recommend" (translated).
+
+**Decided.** `LICENSE` keeps every right and allows reading, quoting with a link and running the project locally. `THIRD-PARTY-NOTICES.txt` names what belongs to others, read from the files: typefaces, Solar and Material icons, flags, payment marks, Valve's item pictures, research screenshots. README has a short section.
+
+**One exception is said openly.** Some case covers and mode pictures were made as variations of the baseline's own (`D-194`, `D-196`). They are named in the notices and are not claimed as original work. **They are drawn again before a real launch**, backlog 48.

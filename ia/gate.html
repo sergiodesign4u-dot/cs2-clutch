@@ -158,6 +158,24 @@
   </div>
 </div>
 
+<section id="d331">
+  <div class="sec-head">
+    <h2>Updated after publication: Every sign in passes the check, D-331</h2>
+    <p>23 December 2026. The behaviour spec of stage 13 found the check on one door only: Sign in on the case screen. Sign in in the header led past it, and an account's Open asks nothing.</p>
+  </div>
+  <div class="card is-note">
+    <h4>Baseline row for this amendment</h4>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>The live product</th><th>What we keep</th><th>What we change, and why</th></tr></thead>
+      <tbody>
+        <tr><td>One sentence in the terms and a self-selected country</td><td>The check before sign in, <code>D-136</code></td><td><strong>Every control that opens sign in passes the check, wherever it stands, and the server checks once more when Open is pressed.</strong> Not drawn: the product's code is closed in stage 13, backlog 45</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 <section id="d164">
   <div class="sec-head">
     <h2>Updated after publication: The two controls stack at 360, D-164</h2>
@@ -729,6 +747,7 @@ window.NAV_ACTIVE = 'ia/structure.html';
 window.NAV_ACTIVE_LABEL = '2.1 Geo gate';
 window.NAV_SECTIONS = [
   { id: 'overview',  label: 'Overview' },
+  { id: 'd331', label: 'D-331 every sign in' },
   { id: 'd164', label: 'D-164 stack' },
   { id: 'd158', label: 'D-158 transitions' },
   { id: 'd157', label: 'D-157 equal weight' },

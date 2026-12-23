@@ -64,6 +64,12 @@ Moments the census named and stage 11 did not draw: the state does not exist, an
 | 40 | **The canonical address of every page** | the build | it needs the real domain | medium | the last audit, `D-329`; for the handoff |
 | 41 | **The picture of a shared result** | Public result, 7.1 | title, description and type are in the head, the picture is not: a link shared in a chat shows words alone. The build makes it from the item's own art | medium | question 21 of the builders; `D-330`; for the handoff |
 | 42 | **The head comment of `tokens.css`** | `design/system/tokens.css` | it says nothing is linked to the file yet and names `design/kit/kit.css`; every screen reads it since `D-274`, and that file stands in `design/v4/` | low | the reader of stage 13, N20 and N21, `D-330` |
+| 43 | **Sign in forgets the page it was opened over** | Sign in, 2.4, over the case screen and the public result | signing in over any case returns to Ironbound, over a result to Provably fair: the link in the layer is fixed. `D-161` asks for the same page with its address | high | the behaviour spec, stage 13 step 2; seen in the browser on 23 December 2026 |
+| 44 | **A zero for the expected value when values cannot be read** | Case screen, `case-degraded.html?account` | the guest page prints none, the signed in one prints zero; node 3.3 forbids the figure there | medium | the behaviour spec, stage 13 step 2; seen in the browser on 23 December 2026 |
+| 45 | **The country is checked at one door only** | Sign in, 2.4, everywhere | Sign in on the case screen checks the country, Sign in in the header does not. Every sign in checks it, and the server checks again at Open | high | the behaviour spec, stage 13 step 2; `D-331` |
+| 46 | **A switch that hides the winner's name** | Settings, 5.11; Public result, 7.1 | every round has a public page, and today the name always shows | medium | the behaviour spec, stage 13 step 2; `D-331` |
+| 47 | **A late withdrawal is told by e-mail** | Send to Steam, 5.3 | the site is the only place that says it; the letter has no text yet | medium | the behaviour spec, stage 13 step 2; `D-331` |
+| 48 | **The pictures made after the baseline's** | Home, Catalogue, Case screen | case covers, daily tiers, mode pictures and the ground of `D-194` and `D-196` began as variations of its pictures; draw them again before a real launch | high | `D-332` |
 
 ## Stage 12 step 1: what becomes of each row
 
