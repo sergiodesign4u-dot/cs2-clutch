@@ -167,3 +167,35 @@ Step 7, 23 December 2026, `D-338`. A third agent, on the mended documents, built
 | U28 | `handoff.html` asks for a missing file | withdrawn: a condition of the exam |
 | U29 | Does a feature write a decision and take a number? | `one-shot.md`, "Do not guess" |
 | U30 | Where in `responsive.md` and `motion.md` does a row go? | `one-shot.md`, "Width and motion" |
+
+## The third exam
+
+Step 7, 23 December 2026, `D-339`. A fourth agent, on the documents mended twice, built rakeback, node 8.5, which had no node file. Same bans; no forbidden file opened, though two of its searches printed a few lines of critique, with no answer in them. Its screens were a probe and are deleted. Of 25 rows, 20 hold, against 24 and 24: **the condition is met.** It rests on the second reading: one of the five withdrawn was a condition of the exam, the other four had their answer in the documents. Four of the 20 are earlier fixes, incomplete.
+
+| # | What it stumbled on | Closed by |
+|---|---|---|
+| R1 | No rule: the rate, its base, the rounding, the start, the end | `behaviour.md`, "Not decided", row 21 |
+| R2 | No word in the glossary, and no way for a new one | `one-shot.md`, "Words" |
+| R3 | Node 4.1 forbids a bonus built up, the feature needs one | row 21 |
+| R4 | Does a limit or a restriction stop the move? | row 21 |
+| R5 | The prompt leads to a card on Home, and this is no way to play | `one-shot.md`, "Read first": the way in; the second exam's fix was incomplete |
+| R6 | The Account menu is copied into 117 pages | withdrawn: the prompt says there is no generator |
+| R7 | Exceptions for a filled act are a closed list of pages | `one-shot.md`, "Markup" |
+| R8 | A component, or one screen's block? | withdrawn: the prompt answers, it has states |
+| R9 | What is loyalty in this node? | row 21 |
+| R10 | Is the rate shown before a deposit? | row 21 |
+| R11 | How many rounds has the sample person? | backlog 65 |
+| R12 | One step at a time, or the whole feature? | `one-shot.md`, "Two moves": a feature is one step |
+| R13 | Pages of `ia/` are written by hand | withdrawn: the prompt says so |
+| R14 | Two figures overlap in the ledger on a phone | backlog 66 |
+| R15 | `data-when` is taken, and only the code says so | `one-shot.md`, "Markup" |
+| R16 | The search for counts misses numbers in words | `one-shot.md`, "The file and its registration"; the first exam's fix was incomplete |
+| R17 | No example of "built, not MVP" | `one-shot.md`, "Read first" |
+| R18 | Do totals in `responsive.md` and `motion.md` move? | `one-shot.md`, "Width and motion"; the second exam's fix was incomplete |
+| R19 | Eight components are missing from the table the prompt names | `design/kit/inventory.md`, "The table"; the second exam's fix was incomplete |
+| R20 | Are pictures shot again after a component changes? | `one-shot.md`, "Check your own work" |
+| R21 | Pictures had drifted before the work | backlog 67 |
+| R22 | `stand-walk.js` is not named | `one-shot.md`, "Check your own work" |
+| R23 | The tool does not mark known debts | withdrawn: `a11y.md` names them |
+| R24 | The Account menu's close is a white diamond on a phone | backlog 68 |
+| R25 | Rules cite a file closed to the reader | withdrawn: a condition of the exam |

@@ -9391,3 +9391,17 @@ The atoms keep their places for their own reason: a component measures its neare
 3. **A third exam, on 8.5, rakeback and loyalty.** It has no node file either, so the two compare fairly.
 
 **Rejected.** Accepting the handoff with its condition not met.
+
+## D-339. Stage 13, step 7 closed: the third exam left fewer holes
+
+23 December 2026. **The founder: "yes, everything as you recommend" (translated)** to closing the holes as listed with no fourth exam, to deleting the screens, to mending the diamond after the handoff and to the push.
+
+**Given.** A clean agent built rakeback, 8.5, from the documents alone: 7 states. It named 25 places, 20 hold; the first two exams left 24 each. The result rests on the second reading, which withdrew four rows the documents already answer and one condition of the exam. Four of the 20 are fixes of `D-337` and `D-338` that were incomplete.
+
+**Decided.**
+
+1. **The holes are closed by documents:** 10 in `one-shot.md`, one in `inventory.md`, whose main table gains the eight components of stage 12 it lacked; 5 in row 21 of "Not decided". Four are the product's, backlog 65 to 68.
+2. **The screens are deleted.** The agent invented the rule: 1 % of a case's price, no conditions, no end.
+3. **The white diamond in the Account menu on a phone, backlog 68, is mended after the handoff,** first in the small batch with 55 and 57.
+
+**Rejected.** A fourth exam. Mending the diamond now: the handoff records the product and does not change it.

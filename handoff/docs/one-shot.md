@@ -15,6 +15,7 @@ TWO MOVES, IN THIS ORDER
 1. In a screen's file you invent nothing.
 2. What is missing appears in the system first, whole, and only then on the screen.
 You may grow the system. You may not grow it inside a page.
+The whole feature is one step: build it to the end, show it, then wait for the founder.
 
 READ FIRST, FROM DISK
 - CLAUDE.md and design/system/CLAUDE.md: the rules.
@@ -26,7 +27,10 @@ READ FIRST, FROM DISK
   of its neighbours, with a parent from research/docs/. A grey page in wireframes/ is not needed (D-330).
 - The node is marked LATER? Only the founder takes the mark off: no word from them, ask first. Once they
   asked for it, the mark reads "built, not MVP" unless they call it MVP. ia/docs/pages/home.md, the row of
-  modes, says what its card on Home gains that day.
+  modes, says what its card on Home gains that day. In ia/docs/sitemap.md the mark is written so:
+  **built, not MVP**, <date>, asked for by the founder.
+- The way in: a way to play has its row in the Rail and its card on Home; a page of the account has its row in
+  the Account menu and its tab under the Account head. ia/docs/pages/navigation.md says what each carrier holds.
 - handoff/docs/map.md: what the neighbouring screens of the same kind are made of.
 - handoff/docs/behaviour.md: when an error appears, what is valid, what an empty list says, what travels
   between pages. A row under "Not decided" is not built by common sense. It goes to your list of questions.
@@ -38,6 +42,8 @@ WORDS
   as the page, and always before you hand in. A new screen gets a section of its own at the end of the file,
   in the shape of the last one there; the key is the node and a number. In an existing row take the column "Now"; where it says "kept", take "String". A later section
   replaces an earlier row.
+- The feature needs a word the glossary in voice.md lacks? Give it a row there, marked "waits for the founder",
+  and put the word on your list of questions.
 - Title, description and headings belong to the node, not to microcopy.md. In every other string the glossary
   wins over a word the node uses.
 - A figure nobody has given is a sample and is marked so in the node (D-124). Cases and rounds read
@@ -55,6 +61,9 @@ MARKUP
   its record in design/kit/_nav.js in its level's group; its row with its level in design/kit/inventory.md;
   its @import in its level's group of design/system/index.css, never at the end.
 - A behaviour is missing: a script in design/system/js/, never inline.
+- data-when is taken: kit.js shows and hides by it for a guest and an account. Never use it for a date.
+- A page of the account may have one filled act of its own beside Add funds: add the page to exception (d) of
+  rule R1 in architecture.md and say so when you hand in.
 - One filled act in view. An empty state beside a filled act takes a ghost. A refusing button stays live and
   its reason stands beside it.
 - Rule C1 in architecture.md is a closed list of screens with no ticker and no bonus. Your node asks for that?
@@ -70,7 +79,8 @@ VALUES
 WIDTH AND MOTION
 - Read design/kit/docs/responsive.md and design/kit/docs/motion.md, "Screens to moments": add your row there.
   In responsive.md a screen's row goes under "B. The width audit", a component's under "C. The component
-  registry", "The registry". The rest of both files is the record of a stage: leave it.
+  registry", "The registry". Add your row and leave
+  every total as it is: a total there is the record of its stage.
 - A width @media in a screen file is forbidden.
 - On a screen transition, animation and @keyframes are forbidden.
 - A third width point, a fourth duration or a new curve is the founder's decision. Ask.
@@ -98,7 +108,8 @@ THE FILE AND ITS REGISTRATION
   responsive.md, motion.md and docs/backlog.md (why.html).
   Three read their md by themselves: voice/voice.html, handoff/handoff.html, the table on design/overview.html.
 - Counts are typed in several files. Take the old ones from map.md, "The count", and find them:
-  git grep -nE "<old> (screens|states|components)" -- handoff design/kit README.md. A dated record keeps its
+  git grep -niE "(<old>|<old in words>) (screens|states|components|nodes|LATER|file-level)" -- handoff design/kit
+  ia README.md. Search in words too: "Thirteen screens" is one of them. A dated record keeps its
   number; a sentence about today gets the new one.
 
 STATES
@@ -112,6 +123,9 @@ CHECK YOUR OWN WORK
   handoff/docs/a11y.md says what each one means and which debts were there before you.
 - node design/kit/tools/less-motion.js, registry-walk.js and samples-check.js. These three go over the whole
   product and take no --only.
+- You touched the stand? node design/kit/tools/stand-walk.js. You changed a component? shoot-states.js, first with
+  --check: look at each picture that drifted, then shoot it again. "Checking the system" in architecture.md has
+  every tool and when to run it.
 
 DO NOT GUESS
 End with four lists: what you made; what you added to the system; what was missing or contradictory; what you

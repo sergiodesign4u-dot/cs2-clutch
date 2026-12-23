@@ -506,6 +506,8 @@ Written on 26 November 2026 after the founder accepted the three levels one gate
 
 "Coloured" counts the states of 51 that draw the component's root visible at either width; "grey pages" is the product, from the tables above. Within level 3 the order is the load order: an organism that holds another comes after it. Moved to their level's group at stage 08 step 9 (`D-278`, finding C8): `D-265` had changed their level in the row and left the row in its old group.
 
+Eight components of stage 12 stood only in "Stage 08 step 5: the components built" and entered this table on 23 December 2026 (`D-339`); a new one enters both.
+
 #### Level 1, atoms (27 since `D-265`; 23 at step 2)
 
 | Component | Class | Level | Axes and values | Coloured | Grey pages | Contains | Since step 2 |
@@ -537,6 +539,9 @@ Written on 26 November 2026 after the founder accepted the three levels one gate
 | Breadcrumb | `.crumb` | 1 | Emphasis by its ground: plain, lit (on a coloured band), fit (in the case head). Content: the way back only (`--back`, a phone; verify at step 6). | 33: Case, Catalogue, Deposit, My items, Provably fair, Responsible play, Sign in | 74 | nothing from the kit | kept; D-265: Contains read from the coloured markup; level 1 by the recount |
 | Hero | `.hero` | 1 | One form. | 2: Home | 2 | nothing from the kit | kept; D-265: Contains read from the coloured markup; level 1 by the recount |
 | Popover menu | `.popover` | 1 | Content: language list, select list (`--select`, the former Select). | 51: Case, Catalogue, Deposit, Home, My items, Provably fair, Responsible play, Sign in | 133 | nothing from the kit | kept; the Select merged in, the account form split out; D-265: Contains read from the coloured markup; level 1 by the recount |
+| Acts row | `.acts` | 1 | One form; `--fill`, the acts share the row's width | not counted then: see "Stage 08 step 5" for where it stands | not counted | nothing from the kit; its buttons and links are placed by the screen | new, `D-313` |
+| Page title | `.page-title` | 1 | On the page's ground, on a filled plate (`--plate`), leaning (`--slant`) | not counted then: see "Stage 08 step 5" for where it stands | not counted | nothing from the kit | new, `D-324` |
+| Wear bar | `.wear` | 1 | One form; data: the float in percent | not counted then: see "Stage 08 step 5" for where it stands | not counted | nothing from the kit | new, `D-322` |
 
 #### Level 2, molecules (22 since `D-265`; 23 at step 2)
 
@@ -564,6 +569,8 @@ Written on 26 November 2026 after the founder accepted the three levels one gate
 | Payment record | `.payment-record` | 2 | One form: the payment's lines, the line that decides last, its acts. | 1: Deposit | 5 | Key-value line, Note line, Button, Text link | new, from the one-off `.record`, also support's upheld state; D-265: Contains read from the coloured markup |
 | Field | `.field` | 2 | Content: a label over a control, a row, a declaration. Size: M, roomy. | 28: Catalogue, Deposit, My items, Provably fair, Responsible play, Sign in | 29 | Text field, Popover menu, Text area, Checkbox, Switch, Button, Note line | kept; rises from 2 to 3: its select is now the Popover menu, a molecule; D-265: level 2 by the recount |
 | Account head | `.account-head` | 2 | Content: plain (the other account pages), stage (My items, D-242). | 4: My items | 28 | Breadcrumb, Avatar, Figure, Button, Badge, Tabs, Media slot | kept; D-265: level 2 by the recount |
+| Copy card | `.copy-card` | 2 | One form; chosen is a state | not counted then: see "Stage 08 step 5" for where it stands | not counted | Radio, Badge, Media slot, Wear bar, Icon | new, `D-322` |
+| Figure group | `.figs` | 2 | Two or three figures | not counted then: see "Stage 08 step 5" for where it stands | not counted | Figure | new, `D-313` |
 
 #### Level 3, organisms (23 since `D-265`; 25 at step 2)
 
@@ -592,6 +599,9 @@ Written on 26 November 2026 after the founder accepted the three levels one gate
 | Sign-in block | `.signin` | 3 | Content: page, dialog. | 7: Sign in | 7 | Field, Button, Status notice | kept |
 | Payment panel | `.pay-panel` | 3 | One form, two steps. | 9: Deposit | 9 | Chosen method, Amount field, Field, Copyable value, Deposit dock, Status notice | kept |
 | Dialog | `.dialog` | 3 | Content: sign in, a plain question, deposit, cash out, the filter drawer at the right edge. | 11: Catalogue, Deposit, My items, Responsible play, Sign in | 9 | Button, Sign-in block, Payment panel, Field, Copyable value | kept |
+| Settlement | `.settle` | 3 | Onto the balance, taken from it, nothing to send | not counted then: see "Stage 08 step 5" for where it stands | not counted | Figure, Key-value line, Button, Note line | new, `D-322` |
+| Copy picker | `.picker` | 3 | Shut, open | not counted then: see "Stage 08 step 5" for where it stands | not counted | Withdraw item, Figure, Badge, Wear bar, Button, Field, Segmented control, Copy card, Note line | new, `D-322` |
+| Cookie consent | `.consent` | 3 | Ask, choose (`--choose`) | not counted then: see "Stage 08 step 5" for where it stands | not counted | Button, Checkbox, Key-value line, Note line, Text link | new, `D-317` |
 
 ### The rename map
 

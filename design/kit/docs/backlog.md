@@ -86,6 +86,10 @@ Moments the census named and stage 11 did not draw: the state does not exist, an
 | 62 | **A round presumes a case** | `samples.js`, `samples-check.js`, the public result | a round names the case it was opened from; a round of any other mode has no form and no public page | medium when the first mode launches | stage 13 step 7, `D-338`: with the first mode |
 | 63 | **The sideways shelf lives inside Copy picker** | Copy picker | a second screen that needs it has to repeat it | low | stage 13 step 7, `D-338`: with the second screen that needs it |
 | 64 | **Comments in Ukrainian** | `design/system/tokens.css`, 466 lines | the documents are English, and whoever builds may not read them | low | stage 13 step 7, `D-338`: after the handoff, comments alone |
+| 65 | **The sample person's rounds have no source** | History, `samples.js` | `D-142` says ten rounds, the page shows 14, and `samples.js` holds none of them | low | stage 13 step 7, `D-339`: with the first page that sums them |
+| 66 | **The ledger on a phone has room for one figure** | Data table | a second figure in a row lies over the first; found in the exam, its page says nothing of it, not repeated since | low | stage 13 step 7, `D-339`: with the first ledger of two figures |
+| 67 | **Pictures of two components are old** | Account head, 4 of 4; Account menu, 2 of 22 | `shoot-states.js --check` finds them unlike the live component; look at each, then shoot it again | low | stage 13 step 7, `D-339`: after the handoff, one small batch |
+| 68 | **The Account menu's close is a white diamond on a phone** | Account menu on every signed-in page | the Header's press area, `header.css`, also lands on the menu's Close and is painted and turned with its cross; it still closes | high | stage 13 step 7, `D-339`: after the handoff, first in the small batch with 55 and 57 |
 
 ## Stage 12 step 1: what becomes of each row
 
