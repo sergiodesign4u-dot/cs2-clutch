@@ -301,6 +301,16 @@
   /* ---- the open: each case draws back, lunges to the stage's middle and hits, a flash and a wave, the stage jolts once, the case bursts
      toward the reader and its run takes off; two to five lock one after another (founder of 5 Nov 2026, "a sort of bam") ---- */
   var HIT = 390;
+  /* the page brought to a block by hand: Safari drops its own smooth scroll as soon as the run starts, and the case opened out of sight */
+  function glide(n, then) {
+    var r = n.getBoundingClientRect(), from = scrollY, by = r.top + r.height / 2 - innerHeight / 2, t0 = null;
+    if (still) { scrollTo({ top: from + by, behavior: 'instant' }); if (then) then(); return; }
+    requestAnimationFrame(function step(now) {
+      if (t0 === null) t0 = now;
+      var t = Math.min(1, (now - t0) / 400); scrollTo({ top: from + by * (1 - Math.pow(1 - t, 3)), behavior: 'instant' });
+      if (t < 1) requestAnimationFrame(step); else if (then) then();
+    });
+  }
   function open() {
     var total = PRICE * count;
     if (busy) return;
@@ -323,7 +333,7 @@
     live.textContent = 'Opening ' + (count > 1 ? count + ' cases' : 'the case') + '.';
     stage.setAttribute('data-phase', 'open');
     var fr = stage.getBoundingClientRect();
-    if (fr.top < 0 || fr.bottom > innerHeight) stage.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+    if (fr.top < 0 || fr.bottom > innerHeight) glide(stage);
     var lanes = count === 1 ? [{ box: band, axis: 'x' }] : cols.slice(0, count).map(function (c) { return { box: c, axis: 'y' }; });
     var best = results.slice().sort(function (a, b) { return RANK[b.r] - RANK[a.r] || (b.v || 0) - (a.v || 0); })[0];
     stage.classList.add('case-stage--' + best.r);
@@ -452,6 +462,32 @@
     drawCommit();
   }
 
+  /* ---- the bar at the foot on a phone: the act and what it costs while the act itself is off the screen (case.md section 14, moment 23). It is the
+     Settlement's bar, as Deposit's Pay is. It stands for an act that can be pressed, so not while a case rolls and not over an outcome ---- */
+  var bar = el('div', 'settle-bar settle-bar--pay is-off'), eye = null, going = false;
+  if ('IntersectionObserver' in window) {
+    commit.closest('.shell__main').appendChild(bar);
+    bar.addEventListener('click', function (e) {
+      if (!e.target.closest('button')) return; /* a guest's Sign in is a link and opens its layer by itself */
+      if (going || busy) return; going = true;
+      var no = commit.getAttribute('data-state') === 'short' || window.KitLimits && KitLimits.shut(); /* refused: the reason stands beside the act, so the page goes there and not to the stage */
+      glide(no ? commit : stage, function () { going = false; open(); });
+    });
+    new MutationObserver(dock).observe(commit, { childList: true, attributes: true, attributeFilter: ['data-state'] });
+  }
+  function dock() {
+    var go = commit.querySelector('.commit__go'), st = commit.getAttribute('data-state');
+    if (eye) { eye.disconnect(); eye = null; }
+    bar.hidden = !go || /^(open|outcome|interrupted|done|locked)$/.test(st); if (bar.hidden) { bar.classList.add('is-off'); return; }
+    var link = go.tagName === 'A', sum = link ? num((commit.querySelector('.commit__act .fig__v') || {}).textContent) : PRICE * count, lack = sum - balance;
+    var say = DAY ? 'Daily case' : st === 'short' ? coins(lack) + ' short' : count + ' case' + (count > 1 ? 's' : '') + (rtpM ? ' · RTP ' + RTP : '');
+    bar.innerHTML = '<div class="settle-bar__sum"><span>' + say + '</span><span class="fig fig--title"><span class="fig__v">' + (DAY && !link ? 'Costs nothing' : '<span class="icon icon--coin" role="img" aria-label="coins"></span>' + money(sum)) + '</span></span></div>' +
+      (link ? '<a class="button button--primary button--m" href="' + go.getAttribute('href') + '"' + (go.dataset.layer ? ' data-layer="' + go.dataset.layer + '"' : '') + '>' + go.textContent + '</a>'
+        : '<button class="button button--primary button--m" type="button"' + (go.getAttribute('aria-label') ? ' aria-label="' + go.getAttribute('aria-label') + '"' : '') + '>' + (DAY ? 'Open' : 'Open ' + count + ' case' + (count > 1 ? 's' : '')) + '</button>');
+    eye = new IntersectionObserver(function (es) { bar.classList.toggle('is-off', es[es.length - 1].isIntersecting); }, { rootMargin: '0px 0px -72px 0px' });
+    eye.observe(go);
+  }
+
   /* ---- start ---- */
   commit.addEventListener('click', function (e) {
     var b = e.target.closest('.seg__opt'); if (b && !b.disabled) { setCount(+b.textContent); return; }
@@ -467,4 +503,5 @@
   fillIdle();
   var start = DAY ? 1 : /^[1-5]$/.test(Q.get('count') || '') ? +Q.get('count') : 1;
   if (start !== 1) setCount(start); else drawCommit();
+  if (bar.isConnected) dock();
 })();

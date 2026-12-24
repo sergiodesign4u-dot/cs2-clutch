@@ -72,15 +72,17 @@
 .button--priced {
   --button-price-h: 36px; /* v4 case-stage.css: .v4c-go-price min-height, the chip inside a large button; founder decision, D-209 (v4) carried by D-232 */
   --button-price-coin: 20px; /* v4 case-stage.css: .v4c-go-price img, the coin in the chip; founder decision, D-209 (v4) carried by D-232 */
-  --button-dots-loop: 1.2s; /* the three dots after Rolling, one round; v4 case-page.css .v4c-roll i; a loop's length, not a duration of a job (D-301) */
-  --button-dot: 5px; /* v4 case-page.css: .v4c-roll i, a dot after Rolling; founder decision, D-209 (v4) carried by D-232 */
 }
 .button--priced { gap: var(--space-3-5); padding-right: var(--space-2); }
 @container commit (width < 35.5rem) { .button--priced:not([aria-busy="true"]) { justify-content: space-between; padding-left: var(--space-4-25); } } /* the label at the start, the price at the end on a phone, as v4 .v4c-go; moved in from the commit block at step 2, D-260; by its place since stage 10 step 4 (D-290): 35.5rem is the Commit's width at a 600 window; 18px, kit.css --commit-act-pad-s */
 .button__price { display: inline-flex; align-items: center; gap: var(--space-1-5); box-sizing: border-box; min-height: var(--button-price-h); padding: 0 var(--space-3) 0 var(--space-2); border-radius: var(--radius-button); background: var(--color-price-chip); color: var(--text-money-on-plate); font-size: var(--size-lead); font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-link); }
 .button__price > .icon--coin { width: var(--button-price-coin); height: var(--button-price-coin); }
 .button--priced[aria-busy="true"] { justify-content: center; padding-right: var(--space-4-25); }
-.button__dots { display: inline-flex; align-items: baseline; }
+.button__dots {
+  --button-dots-loop: 1.2s; /* the three dots after a busy act's word, one round; v4 case-page.css .v4c-roll i; a loop's length, not a duration of a job (D-301) */
+  --button-dot: 5px; /* v4 case-page.css: .v4c-roll i, a dot after Rolling; founder decision, D-209 (v4) carried by D-232 */
+  display: inline-flex; align-items: baseline;
+}
 .button__dots > i { width: var(--button-dot); height: var(--button-dot); margin-left: var(--space-1); border-radius: 50%; background: currentColor; animation: button-dot var(--button-dots-loop) ease-in-out infinite; }
 .button__dots > i:first-child { margin-left: var(--space-1-5); }
 .button__dots > i:nth-child(2) { animation-delay: calc(var(--button-dots-loop) / 6); } .button__dots > i:nth-child(3) { animation-delay: calc(var(--button-dots-loop) / 3); }

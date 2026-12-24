@@ -268,7 +268,7 @@
      refusal is a page of its own, drawn open. Closed before the answer, nothing follows */
   var then = null; /* where the sign in page itself goes once the check has passed: it has no layer to open (D-342) */
   function gate(l) { var next = l.getAttribute('data-gate-next'), from = back, go = then; then = null; if (!next) return;
-    setTimeout(function () { if (l.hidden) return; closeLayer(l); if (go) location.href = go; else openLayer(next, from, true); }, 700); }
+    setTimeout(function () { if (l.hidden) return; closeLayer(l); if (go) leave(go); else openLayer(next, from, true); }, 700); }
 
   /* COOKIE CONSENT (node 0.4, D-317): the region, its two forms and what is remembered, in one place for every page. A page that asks says which
      state it draws in body[data-cookie]; Cookie settings in the footer opens the purposes on any page. An answer given here is kept for the
@@ -321,6 +321,21 @@
     r.querySelector('button').addEventListener('click', function () { n += 1;
       say.textContent = 'Asked again just now. Still unavailable, and it is still us. ' + (n === 1 ? '' : n + ' attempts from here so far. ') + 'Nothing is reloading on its own.'; }); });
 
+  /* the way out to Steam and back (moment 39): the pressed act is busy and says where it goes, the line says the person comes back, a second press does
+     nothing, and closing the layer stays here. It never waits without an end (signin.md 6.3): past its limit it says Steam is not answering. Here the
+     trip is played, .9s; ?steam=down plays a Steam that does not answer, 3s, where the product waits 10 */
+  function leave(go) {
+    var s = go.closest('[data-signin]'), l = go.closest('.dialog__layer'), why = s.querySelector('.signin__why'), all = s.querySelectorAll('[data-go]');
+    var who = go.textContent.trim().replace(/^Sign in with /, ''), was = go.innerHTML, down = who === 'Steam' && /[?&]steam=down\b/.test(location.search);
+    s.setAttribute('data-leaving', ''); go.style.width = go.offsetWidth + 'px'; go.setAttribute('aria-busy', 'true');
+    go.innerHTML = '<span>' + (who === 'Steam' ? 'Opening Steam' : who) + '<span class="button__dots" aria-hidden="true"><i></i><i></i><i></i></span></span>';
+    all.forEach(function (a) { a.setAttribute('aria-disabled', 'true'); });
+    why.innerHTML = '<p class="note">You sign in on ' + (who === 'Steam' ? 'Steam' : who) + '\u2019s own page, then come back here.</p>'; KitAppear(why.firstChild);
+    function stay() { s.removeAttribute('data-leaving'); go.style.width = ''; go.removeAttribute('aria-busy'); go.innerHTML = was; all.forEach(function (a) { a.removeAttribute('aria-disabled'); }); why.innerHTML = ''; removeEventListener('pageshow', back2); }
+    function back2(e) { if (e.persisted) stay(); } addEventListener('pageshow', back2); /* Back from Steam finds the form as it was */
+    setTimeout(function () { if (l && l.hidden) return stay(); location.href = down ? 'signin-steam-unavailable.html' : go.href; }, down ? 3000 : 900);
+  }
+
   /* the sign in declarations, D-58 */
   var whyN = 0;
   d.querySelectorAll('[data-signin]').forEach(function (s) {
@@ -335,8 +350,9 @@
     /* both made: the line says so, the grey's wireAuth and microcopy 2.4-19 (D-251); it was left empty since D-232 */
     rows.forEach(function (r) { r.querySelector('input').addEventListener('change', function () { if (this.checked) r.classList.remove('is-missing'); var m = miss(); if (!m[0] && !m[1]) why.innerHTML = '<p class="note">' + DONE + '</p>'; else if (why.innerHTML.indexOf(DONE) > -1) why.innerHTML = ''; else if (why.innerHTML) say(m); tie(); }); });
     s.addEventListener('click', function (e) {
-      var go = e.target.closest('[data-go]'); if (!go) return; var m = miss();
-      if (!m[0] && !m[1]) { if (!s.closest('.dialog__layer') && checkLayer()) { e.preventDefault(); then = go.getAttribute('href'); openLayer('gate-layer', go); } return; } e.preventDefault();
+      var go = e.target.closest('[data-go]'); if (!go) return; if (s.hasAttribute('data-leaving')) { e.preventDefault(); return; } var m = miss();
+      if (!m[0] && !m[1]) { if (!s.closest('.dialog__layer') && checkLayer()) { e.preventDefault(); then = go; openLayer('gate-layer', go); return; }
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); leave(go); return; } e.preventDefault();
       rows.forEach(function (r, i) { if (m[i]) { r.classList.remove('is-missing'); void r.offsetWidth; r.classList.add('is-missing'); } });
       say(m); tie(); rows[m[0] ? 0 : 1].querySelector('input').focus({ preventScroll: true });
     });

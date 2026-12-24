@@ -63,10 +63,12 @@ Every page of the four nodes of this flow, 29 in all.
 | 1.4 | Pressed with nothing declared | Both Checkboxes marked, the line names both, `2.4-10` | The first Checkbox has the keyboard | `signin-blocked.html` |
 | 1.4 | One declared | The line names the missing one, `2.4-20` | The missing Checkbox | `signin-consent-partial.html` |
 | 1.4 | Both declared | The line says so, `2.4-19`; nothing else moves | Any provider | `signin-consent-given.html` |
+| 1.4 | On the way to the provider | The pressed button is busy, a line says the person comes back, `D357-4`, `D357-5` | None until the provider opens; closing the layer stays here. Past 10 seconds: Steam is down, below | `case.html`; `?steam=down` plays a Steam that does not answer; `kit.js`, `D-357` |
 | 1.5 | Steam answered and we could not confirm | Status notice, whose side it is on, a reference for support, `2.4-21` to `2.4-23` | Try again starts from the declarations; never a password field | `signin-steam-refused.html`; `signin.md` section 5 |
 | 1.5 | Steam is down | Status notice, no promised time, no spinner, no automatic retry, `2.4-24`, `2.4-25` | The cases, still readable | `signin-steam-unavailable.html`; `signin.md` section 6 |
 | 1.6 | Signed in, enough money | Commit block, state funded | Open | `case.html?account` |
 | 1.6 | Several chosen | The total for all, one hash for each | Open | `case.html?account&count=2`, `case.html?account&count=5` |
+| 1.6 | Open is off the screen, on a phone | A bar above the Bottom bar: the count, RTP, the total and the same act, `D357-1` to `D357-3` | A press brings the page to the stage and opens; a refusal goes to its reason | `case.html?account`, scrolled; `stage.js`, `D-357` |
 | 1.6 | Not enough money | Commit block, state short: both sums and Add funds beside the button, `3.3-71` | Flow 2, in a layer over this case | `case.html?case=nightfall&account&count=3`, `stage.js` |
 | 1.8 | A limit the person set is in force | Nothing is spent. The line under the button names the limit and its end, `D329-7` | The block of `6.1-54` on Responsible play | `case.html?account&session=over`, `kit.js` |
 | 1.9 | The reveal | Commit block, state open; the case, then the run of items | None until it stops | `stage.js` |
@@ -369,6 +371,7 @@ Six pages of nodes 1.2 to 1.4. The three answers on a public result, node 7.1, a
 |---|---|---|---|---|
 | 4.1 | Nothing filled | The explanation, then an empty form | Paste, or read the algorithm | `fair.html` |
 | 4.1 | Filled from a round | The four fields; nothing computed yet | Recompute | `fair-prefilled.html` |
+| 4.3 | The recount runs | Three steps ticked off, the ticket beside the last, `D357-6`, `D357-7`; the button is busy | None until the answer. The product adds no wait of its own | `fair-prefilled.html`, `fair.js`; `D-357` |
 | 4.3 | A field has the wrong shape | Each wrong field says what is wrong with it, `1.2-33`, `1.2-35`. Nothing is cleared | Correct it | `fair-malformed.html` |
 | 4.4 | It matches | Both numbers and the range | The result | `fair-matched.html` |
 | 4.4 | No proof yet | The seed has not been revealed; the round is complete, `1.2-59` | Come back later | `fair-unavailable.html` |

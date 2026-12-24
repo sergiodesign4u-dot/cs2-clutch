@@ -40,10 +40,25 @@
     }
   }
   function say(t) { var s = form.querySelector('[data-fair-say]'); if (!s) return; s.textContent = t; s.hidden = !t; if (t && window.KitAppear) KitAppear(s); }
+  /* the round recounted before the reader (moment 45): the act is busy, three steps are ticked off in the order the page explains them, then the answer.
+     The figures are samples (D-124): nothing is hashed here, the steps show what the product's verifier does and how long a reader needs to follow it */
+  var busy = false, STEPS = ['Server seed checked against its published hash', 'Client seed and nonce added', 'Ticket worked out'];
+  function recount(ticket, done) {
+    var go = form.querySelector('[data-fair-go]'), was = go.innerHTML, out = form.querySelector('.verify__out'), old = out && out.innerHTML, i = 0;
+    if (!out) { out = d.createElement('div'); out.className = 'verify__out'; out.setAttribute('role', 'status'); form.appendChild(out); }
+    busy = true; go.style.minWidth = go.offsetWidth + 'px'; go.setAttribute('aria-busy', 'true'); go.innerHTML = '<span>Recomputing<span class="button__dots" aria-hidden="true"><i></i><i></i><i></i></span></span>';
+    out.innerHTML = '<ol class="steps">' + STEPS.map(function (t) { return '<li class="steps__i"><span class="steps__n">' + t + '</span></li>'; }).join('') + '</ol>'; if (window.KitAppear) KitAppear(out);
+    var li = out.querySelectorAll('.steps__i'); li[0].className += ' is-now is-running';
+    function stay() { busy = false; go.style.minWidth = ''; go.removeAttribute('aria-busy'); go.innerHTML = was; if (old == null) out.remove(); else out.innerHTML = old; }
+    addEventListener('pageshow', function (e) { if (e.persisted) stay(); });
+    (function next() { setTimeout(function () { li[i].className = 'steps__i is-done'; i += 1;
+      if (i < li.length) { li[i].className += ' is-now is-running'; next(); return; }
+      li[i - 1].insertAdjacentHTML('beforeend', '<span class="steps__t">' + ticket + '</span>'); setTimeout(function () { done(stay); }, 500); }, 450); })();
+  }
   function hexMsg(x, what) { return !x ? 'Paste the ' + what + '.' : !/^[0-9a-f]*$/i.test(x) ? 'A ' + what + ' is 0 to 9 and a to f only.' : x.length !== 64 ? 'This is ' + x.length + ' characters. A ' + what + ' is 64.' : ''; }
 
   form.addEventListener('submit', function (e) {
-    e.preventDefault();
+    e.preventDefault(); if (busy) return;
     say('');
     /* what is wrong is said against what was typed, in place, all at once (round 15 of the grey) */
     var errs = {
@@ -57,7 +72,7 @@
     /* a page in a state answers as its state */
     var st = form.getAttribute('data-fair');
     if (st === 'unavailable') { say('Nothing to recompute yet: the server seed for this round is revealed when it rotates.'); return; }
-    if (st === 'failed') { say('Recomputed again: 30 211. It still does not match 79 124, and the report above stands.'); return; }
+    if (st === 'failed') { recount('30&#160;211', function (stay) { stay(); say('Recomputed again: 30 211. It still does not match 79 124, and the report above stands.'); }); return; }
     /* what was typed is compared with the round whose published hash it is (round 16 of the grey, D-152 answer 4) */
     var hk = Object.keys(ROUNDS).filter(function (k) { return ROUNDS[k].hash === v('v-hash').toLowerCase(); })[0];
     if (!hk) { say('No published round has this server seed hash. Check it was copied whole, from the round you mean.'); return; }
@@ -71,6 +86,6 @@
       say('Does not match this round, ' + RR.w + ' ' + RR.s + ', ' + RR.at + ': the ' + diff.join(' and the ') + (diff.length > 1 ? ' differ' : ' differs') + ' from its record. Nothing was recomputed from a mix of two rounds.');
       return;
     }
-    location.href = KitLink('fair-matched.html' + (hk === 'ak' ? '' : '?round=' + hk) + '#check');
+    recount(RR.ticket, function () { location.href = KitLink('fair-matched.html' + (hk === 'ak' ? '' : '?round=' + hk) + '#check'); });
   });
 })();

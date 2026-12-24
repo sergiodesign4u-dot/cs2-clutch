@@ -495,11 +495,11 @@ One row for each of the product's 19 screens, the grey ones too: stage 12 builds
 | 0.9 | Legal and policy | yes | Disclosure (contents, versions), Text link | 36 | an answer opens by the Disclosure | the text itself |
 | 0.10 | Support and contact | yes | Text field, Text area, Popover menu, Disclosure, File picker | 35, 36 | the appeal is a page of its own, there at once (`D-82`). A refusal: state 7 | the record after sending is a page of its own, there at once |
 | 1.0 | Home | yes | Hero, Event banner, Mode card, Daily ladder, Case tile, Favourite toggle, Money strip, Disclosure, Rare mark | 9, 17, 36 | nothing of the screen's own | the order of the blocks; numbers do not count up |
-| 1.2 | Provably fair | yes | How this case works, Text field, Text area, Disclosure | 15, 34 | a refusal: state 7 | the answer matched, failed or not ready arrives with its page, at once. The recount: needs a state, backlog row 30 |
+| 1.2 | Provably fair | yes | How this case works, Text field, Text area, Disclosure | 15, 34 | a refusal: state 7 | the answer matched, failed or not ready arrives with its page, at once. The recount: three Status steps, the running mark breathes, since `D-357` |
 | 2.1 | Geo gate | yes | Dialog | 1, 2 | the verdict takes the place of the check: it fades in, `--dur-base`, calm | a verdict that closes the door is not staged: each is a page, there at once. The check: a mark that breathes, 2s as a running step, still with less motion, `D-317` |
-| 2.4 | Sign in | yes | Dialog, Checkbox, Field, Text link | 1, 10, 11, 47 | a missed tick: the Field's nudge | Steam refused or unavailable: state 10, at once. The trip to Steam: needs a state, backlog row 28 |
+| 2.4 | Sign in | yes | Dialog, Checkbox, Field, Text link | 1, 10, 11, 47 | a missed tick: the Field's nudge | Steam refused or unavailable: state 10, at once. The trip to Steam: the busy button and its light, a loop with an end, since `D-357` |
 | 3.1 | Case catalogue | yes | Case tile, Favourite toggle, Daily ladder, Dialog as the filter drawer, Range, Checkbox, Segmented control, Popover menu | 3, 4, 9, 40 | states 1 and 2 | the count line changes at once; the counts being read: state 3, a loop |
-| 3.3 | Case screen | yes | Case stage, Outcome card, How this case works, Commit block, Drop card, Recent drop card, Favourite toggle, Money strip, Rare mark, Segmented control | 8, 12 to 15, 37, 41, 48 | the reveal, whole; a refused Open: state 7 | the money figures change at once. The bar that rises from the foot: needs a state, backlog row 25 |
+| 3.3 | Case screen | yes | Case stage, Outcome card, How this case works, Commit block, Drop card, Recent drop card, Favourite toggle, Money strip, Rare mark, Segmented control | 8, 12 to 15, 37, 41, 48 | the reveal, whole; a refused Open: state 7 | the money figures change at once. The bar that rises from the foot with Open, `--dur-fast`, since `D-357` |
 | 4.1 | Deposit | yes | Payment panel, Dialog, Segmented control, Text field, Radio, Field, Popover menu, Status steps | 26, 27, 29, 43, 44 | states 6 and 7; the offer plays once | declined and limit reached: state 10, at once; crediting: state 9, a loop. The payment leaving: the busy button and its light, a loop; landing: the notice fades in, state 7. On the screen since `D-323` |
 | 5.1 | My items | yes | Account head on its stage, Item card, Tabs, Segmented control, Checkbox, Dialog; the selection bar | 1, 5, 7, 8, 30 | states 4, 5 and 7 | the money figures change at once |
 | 5.3 | Send to Steam | yes | Range, Radio, Popover menu, Tabs, Status steps | 6, 30 to 33, 46 | the shelf narrowed by a range fades in, `--dur-fast`, as state 1; a refusal: state 7 | expired, restricted, not eligible: state 10, at once; the clock: state 9, a loop |
@@ -516,12 +516,12 @@ Seven rows of `backlog.md`, for stage 12. The state is drawn first, by the compo
 
 | Backlog row | What waits | Job | Whose |
 |---|---|---|---|
-| 25 | the bar that rises from the foot when Open leaves the view (moment 23) | connection | Commit block |
+| 25 | drawn, `D-357`: the bar that rises from the foot when Open leaves the view (moment 23) | connection | Commit block |
 | 26 | the payment lands and the balance rises (moment 28) | connection | Status notice |
 | 27 | drawn, `D-317`: the geo check runs (moment 38) | status | Dialog |
-| 28 | the trip to Steam and back (moment 39) | status | Sign-in block |
+| 28 | drawn, `D-357`: the trip to Steam and back (moment 39) | status | Sign-in block |
 | 29 | the payment is being sent (moment 42) | status | Deposit dock |
-| 30 | the verifier recounts a round (moment 45) | status | Verify form |
+| 30 | drawn, `D-357`: the verifier recounts a round (moment 45) | status | Verify form |
 | 31 | drawn, `D-317`: the cookie layer (moments 24, 25) | connection | a new component |
 
 ## A. The census: how it is

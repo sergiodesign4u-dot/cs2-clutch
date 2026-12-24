@@ -553,3 +553,5 @@ That is a genuine cross-node dependency and it runs both ways: if the probe is n
 | Row | Was | Now | Rule |
 |---|---|---|---|
 | `2.4-4` | Steam refused the sign in. CS{n} Clutch | The sign in did not go through. CS{n} Clutch | Principle 5 and the node's section 5.1 rule, the message names which side failed: the drawn cause says "This is on our side", and the causes include "We do not know", so a title blaming Steam is false for the drawn state and for two of four causes. The state is said without naming a side the page has not established |
+
+**Updated 24 December 2026, `D-357`:** "Redirecting to Steam" is drawn. The pressed button is busy and names where it goes, a line says the person comes back, a second press does nothing, closing the layer stays here. The wait has an end, section 6.3: past it the page of `2.6` stands. Ten seconds is a starting number of ours, the engineer's to change. Google, Discord and X have the wait and no refusal of their own yet, backlog row 71.

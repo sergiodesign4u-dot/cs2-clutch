@@ -1938,3 +1938,10 @@ The word "tested" leaves the product: nobody outside has tested the return. The 
 | D355-4 | Home, About Clutch | Every paid case shows the chance of each skin, its value and its average return before you spend, and every round leaves a proof you can recompute. | the same word |
 | D355-5 | Provably fair | The average return and the expected value at that price | replaces 1.2-12 |
 | D355-6 | Profile, a message | {case} and {case} are available from today, both with their chances and average return published on the case page. | replaces 5.10-22 |
+| D357-1 | Case screen, the bar at the foot | {n} case · RTP {rtp}; {n} cases · RTP {rtp} | over the total, beside Open or Sign in |
+| D357-2 | Case screen, the bar, short of coins | {n} coins short | in place of the line above |
+| D357-3 | Case screen, the bar, a daily case | Daily case. Costs nothing | the button says Open |
+| D357-4 | Sign in, on the way out | Opening Steam | the pressed button; for the others the name stands with the dots |
+| D357-5 | Sign in, on the way out | You sign in on {provider}'s own page, then come back here. | under the declarations |
+| D357-6 | Provably fair, the recount | Recomputing | the pressed button |
+| D357-7 | Provably fair, the recount | Server seed checked against its published hash. Client seed and nonce added. Ticket worked out | three steps, the ticket beside the last |

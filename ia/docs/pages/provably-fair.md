@@ -457,3 +457,5 @@ Everything structural is inherited from node `0.13`. What is below is this node'
 | **A citation drift, found while writing this node** | `0.14` cites the "we have PF against you can verify before you deposit" sentence and the 2026 auditor audit to `research.md` section 5b. Both live in section 4, "3 Common Patterns". The facts are unchanged and the pointers are wrong | **Finding for `0.14`**, not edited here |
 
 **And what belongs elsewhere.** Final copy, including every string in section 5.2 and 5.4: stage 05. How any of it looks: stages 06 and 07. Whether a mismatch pauses anything on the platform side: production, and it is not an interface decision. The wording of the algorithm once it is chosen: production, with this node holding the shape it has to arrive in.
+
+**Updated 24 December 2026, `D-357`:** the recount is drawn: three steps are ticked off, the server seed against its hash, the client seed and the nonce, the ticket, then the answer. The prototype hashes nothing, `D-124`; it plays the steps at a reader's pace, about 1.9s in all. The product shows the steps as they are really done and adds no wait of its own.

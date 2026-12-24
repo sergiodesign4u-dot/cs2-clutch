@@ -46,12 +46,12 @@ Moments the census named and stage 11 did not draw: the state does not exist, an
 
 | # | What is missing | Where | Level that closes it | Priority | Source |
 |---|---|---|---|---|---|
-| 25 | the bar that rises from the foot when Open leaves the view (moment 23) | Case screen, 3.3 | a state of the Commit block | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
+| 25 | **Closed by `D-357`.** the bar that rises from the foot when Open leaves the view (moment 23) | Case screen, 3.3 | a state of the Commit block | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
 | 26 | **Closed by `D-322` and `D-323`.** the payment lands and the balance rises (moment 28) | Deposit, 4.4 | a state of the Status notice | high | `motion.md`, part B; stage 11 step 6, `D-310` |
 | 27 | **Closed by `D-317`: the wait line of the Dialog, `.dialog__wait`.** the geo check runs (moment 38) | Geo gate, 2.1 | a state of the Dialog | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
-| 28 | the trip to Steam and back (moment 39) | Sign in, 2.4 | a state of the Sign-in block | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
+| 28 | **Closed by `D-357`.** the trip to Steam and back (moment 39) | Sign in, 2.4 | a state of the Sign-in block | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
 | 29 | **Closed by `D-322` and `D-323`.** the payment is being sent (moment 42) | Deposit, 4.1 | a state of the Deposit dock | high | `motion.md`, part B; stage 11 step 6, `D-310` |
-| 30 | the verifier recounts a round (moment 45) | Provably fair, 1.2 | a state of the Verify form | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
+| 30 | **Closed by `D-357`.** the verifier recounts a round (moment 45) | Provably fair, 1.2 | a state of the Verify form | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
 | 31 | **Closed by `D-317`: the component Cookie consent.** the cookie layer, not a component yet (moments 24, 25) | Cookie consent, 0.4 | a new component | medium | `motion.md`, part B; stage 11 step 6, `D-310` |
 | 32 | **Closed by `D-345`: one visit is one account, `KitSession` in `kit.js`.** Rounds opened and coins spent travel between the pages | the case screen, My items, History, the Header | in the grey one visit is one session (`WF_SESS`): an opened round enters History and the balance follows. In colour each page shows its own sample; only the country, the cookie answer, the limits and the item just sent travel | behaviour | the engineer: real data does it, a prototype's memory would be thrown away | `D-324`, question 20 of the builders |
 | 33 | **Closed by `D-348`: with no next event the banner leaves and Home opens on its title; one that ends in front of a person says Ended.** An event that has ended | Event banner, Home | the prototype's countdown always ends some days ahead (`D-326`); the build needs the state after it: what the banner says and where it leads | medium | the critique of stage 12, question 9 |
@@ -92,6 +92,7 @@ Moments the census named and stage 11 did not draw: the state does not exist, an
 | 68 | **Closed by `D-341`: the press area leaves the close alone.** The Account menu's close is a white diamond on a phone | Account menu on every signed-in page | the Header's press area, `header.css`, also lands on the menu's Close and is painted and turned with its cross; it still closes | high | stage 13 step 7, `D-339`: after the handoff, first in the small batch with 55 and 57 |
 | 69 | **Closed by `D-351`; the missing ring withdrawn on verification: it is drawn round the card.** **"See items and chances" on a daily case is faint, and its link shows no focus ring** | Home, the catalogue: `daily-ladder.css`, `.daily__go` | contrast 3.62 at the worst pixel against 4.5; Tab changes nothing that a person sees | medium | `D-350`, found by `a11y-check.js contrast` and `focus`; the next product batch |
 | 70 | **Closed by `D-356`.** **The stand's geometry page scrolls sideways on a phone** | `design/kit/geometry.html` | 28px at 375; the product is not touched | low | `stand-walk.js`, `D-355` |
+| 71 | **A sign in by Google, Discord or X that never answers has no page** | Sign in, 2.4 | the wait has an end for Steam, `2.6`; the other three share the wait and have no refusal of their own | medium | `D-357`: the words and the page before the build |
 
 ## Stage 12 step 1: what becomes of each row
 
@@ -107,4 +108,4 @@ Three rows are smaller than they read. **8 and 9:** the node already keeps the L
 
 **Closed so far: 15 of the 15** (5, 8, 9, 10, 14, 15, 18 by `D-313`; 7 and 23 by `D-315`; 27 and 31 by `D-317`; 1 to 4 by `D-319`).
 
-**Closed after the batches:** 6 with 11, 12, 13, 17, 19, 20, 21, 22, 26 and 29, by `D-322` and `D-323`. Left open: 16, 24, 25, 28 and 30, none in the way of the rollout.
+**Closed after the batches:** 6 with 11, 12, 13, 17, 19, 20, 21, 22, 26 and 29, by `D-322` and `D-323`. Left open: 16 and 24; 25, 28 and 30 closed by `D-357`.

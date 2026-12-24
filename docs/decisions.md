@@ -9656,3 +9656,17 @@ The atoms keep their places for their own reason: a component measures its neare
 **Principle 1 in `CLAUDE.md`** reads "published chance, current value and RTP", after `D-355`.
 
 **The stand's geometry page** no longer scrolls sideways on a phone: a long value wraps.
+
+## D-357. Three waits get their look: Open at hand on a phone, the trip to Steam, the recount
+
+24 December 2026. **The founder's yes to the batch, and to the bar after trying it** (translated). Backlog 25, 28 and 30, moments 23, 39 and 45; the last states `motion.md` was waiting for.
+
+**Open at hand.** On a phone the bar of `case.md` section 14 rises when Open leaves the view: the count, RTP, the total, the act. It is the Settlement's bar that Deposit's Pay already used, so Pay rises the same way now. One press opens, as the act itself does. On a wide screen there is none.
+
+**A bug found on the way.** In Safari's engine a case opened from afar opened out of sight: the browser dropped its smooth scroll when the run began. The page now brings itself to the stage.
+
+**The trip to Steam.** The button is busy, a line says where the person goes and that they come back. The wait ends: ten seconds is our starting number, then the page that says Steam is down.
+
+**The recount.** Three steps, then the answer. **Rejected:** a wait added in the product to look like work; only the prototype plays one, since it hashes nothing.
+
+**The Button's three dots** had a size only on a priced button, so any other busy act showed a blank. They carry their own size now.
