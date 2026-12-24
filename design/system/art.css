@@ -14,6 +14,11 @@
   --art-coin: url(../v4/art/brand/coin-6-small.svg); /* the coin, a bolt in a gold ring; rішення користувача, D-209, coin 6 of the brand lab, account-home.js and case-tiles.css */
   --art-logo: url(../v4/art/brand/logo2-10.svg); /* the logo; rішення користувача, D-209, v4 theme.css */
   --art-case-ironbound: url(../visuals/cases/ironbound-c.webp); /* a case's cover; rішення користувача, D-209, case-tiles.css */
+  --art-case-silver: url(../visuals/daily/silver.webp); /* the daily case Silver on its own screen, the ladder's picture (D-344) */
+  --art-case-nova: url(../visuals/daily/nova.webp); /* the daily case Nova on its own screen, the ladder's picture (D-344) */
+  --art-case-guardian: url(../visuals/daily/guardian.webp); /* the daily case Guardian on its own screen, the ladder's picture (D-344) */
+  --art-case-legend: url(../visuals/daily/legend.webp); /* the daily case Legend on its own screen, the ladder's picture (D-344) */
+  --art-case-elite: url(../visuals/daily/elite.webp); /* the daily case Elite on its own screen, the ladder's picture (D-344) */
   --art-case-warsteel: url(../visuals/cases/warsteel-c.webp); /* rішення користувача, D-209, case-tiles.css */
   --art-case-coldfront: url(../visuals/cases/coldfront-c.webp); /* rішення користувача, D-209, case-tiles.css */
   --art-case-nightfall: url(../visuals/cases/nightfall-c.webp); /* rішення користувача, D-209, case-tiles.css */
@@ -77,6 +82,11 @@
 @property --art-coin { syntax: '<url> | none'; inherits: true; initial-value: none; }
 @property --art-logo { syntax: '<url> | none'; inherits: true; initial-value: none; }
 @property --art-case-ironbound { syntax: '<url> | none'; inherits: true; initial-value: none; }
+@property --art-case-silver { syntax: '<url> | none'; inherits: true; initial-value: none; }
+@property --art-case-nova { syntax: '<url> | none'; inherits: true; initial-value: none; }
+@property --art-case-guardian { syntax: '<url> | none'; inherits: true; initial-value: none; }
+@property --art-case-legend { syntax: '<url> | none'; inherits: true; initial-value: none; }
+@property --art-case-elite { syntax: '<url> | none'; inherits: true; initial-value: none; }
 @property --art-case-warsteel { syntax: '<url> | none'; inherits: true; initial-value: none; }
 @property --art-case-coldfront { syntax: '<url> | none'; inherits: true; initial-value: none; }
 @property --art-case-nightfall { syntax: '<url> | none'; inherits: true; initial-value: none; }

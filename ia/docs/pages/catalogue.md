@@ -16,6 +16,18 @@
 
 ---
 
+## Amended 24 December 2026 by `D-344`. A tier of the ladder leads to its own case
+
+**Why.** The same ladder stands here, component `0.15`.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| Five tiers, `baseline.md` section 4 | The Daily section with the ladder and no tile, `D-68` | **The name of every tier leads to its items and chances**, node `3.3` |
+
+---
+
 ## Amended 4 October 2026 by `D-155`. A live filter names what is in force and each one comes off
 
 **Why.** Round 16 found a live filter down to nothing printing "Nothing matches" with no chips and no facet named, while Flow 1a promises a way to widen.

@@ -49,6 +49,8 @@ Every page of the four nodes of this flow, 29 in all.
 |---|---|---|---|---|
 | 1.2 | Guest | Price, risk, Sign in | Step 1.3 | `case.html` |
 | 1.2 | Another case | The same screen with its own table and rounds | The same | `case.html?case=warsteel` |
+| 1.2 | A daily case | The same screen with no price: the wager that opens it, one open a day, `D344-2` to `D344-9`. A guest sees all of it | Sign in | `case.html?case=nova`, one address for each of the five tiers; `samples.js` |
+| 1.2 | A daily case, signed in | Reached: Open, nothing is spent, and there is no Open again. Not reached: the wager it opens at and no Open. Opened: until when. With any limit in force the page does not say what was wagered | Open, or the ladder | `case.html?account&case=nova`, `case=guardian`, `case=silver`; `stage.js`, `KitDaily` in `kit.js` |
 | 1.2 | Values cannot be read | A Note line says when they were last read, `3.3-11`; the value column shows no old figure. Opening stays possible. No expected value is printed. An open says what was spent and what came out, each prize reads "Not available", and there is no Sell until values can be read, `D343-7` | Open, or wait | `case-degraded.html`; `case.md` section 12 |
 | 1.2 | No observed rate | The block of observed rates is replaced by one line with a link, `3.3-25` | Open, or Provably fair | `case-nocounter.html` |
 | 1.3 | The check runs | One line, no control. Escape closes it and nothing follows. In the build it must not flash when the answer is instant | Waits for the answer | `gate.html`; `gate.md` section 6 |
@@ -123,6 +125,7 @@ It starts on Cases and ends on a case screen, where Flow 1 takes over. Source of
 | Step | What the person does | What happens | Where it leads | Source |
 |---|---|---|---|---|
 | 1a.1 | Opens Home or Cases | The shelf stands in sections, and Daily is the first. Nothing asks for an account | Stays | `index.html`, `catalogue.html`; `catalogue.md` section 1 |
+| 1a.1a | Presses a tier of the Daily ladder, its name or Open case | The tier's own case screen: items, chances, and the open if it is reached | Flow 1, step 1.2 | `catalogue.html`, `index.html`; `D344-1` |
 | 1a.2 | Presses a category in the bar | The page moves to that section. The bar is a jump list: it never hides a case | Stays | `catalogue.js`; `catalogue.md` section 4 |
 | 1a.3 | Presses Search or Filters | One Filter drawer opens for both. Search puts the keyboard on the case name | Step 1a.4 | `catalogue-filter.html`, `catalogue.js` |
 | 1a.4 | Changes something in the drawer | Only the drawer's button changes: it says how many cases would be shown. The shelf stands still | Stays | `catalogue.js` |
@@ -593,7 +596,7 @@ Answers the screens do not show yet, `D-331`; rows 14 to 17, `D-333`. The produc
 | # | Question | What the prototype does | The answer |
 |---|---|---|---|
 | 3 | The source of the footer's figures, the domain, the social addresses | Samples and links that lead nowhere | Do not show a figure without a live source |
-| 4 | What is inside the ten daily cases? | A tier opens; its contents and chances are not shown | Publish the same table as a paid case before release |
+| 4 | What is inside the five daily cases? | As decided, since `D-344`: each tier has its own case screen with items, chances and values. The tables are samples | Publish the same table as a paid case before release. A tier and those under it together give back less than the wager that opens it costs on average |
 | 5 | What does the event banner say after the event? | The countdown never ends | The banner leaves when the event ends |
 | 6 | Several items to Steam: one trade offer or one each? Does one item without a copy hold the others? | One offer for all | One offer; an item without a copy is left out and stays in My items |
 | 7 | How long may each step of a withdrawal take, and what does the published time measure? | Samples | Publish nothing until there are real withdrawals to measure |

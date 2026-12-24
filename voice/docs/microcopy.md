@@ -1845,3 +1845,20 @@ Every wording each mark caught, counted over the unique strings of sections 1 an
 | D343-7 | Case screen, the outcome with values unread | Not available. It can be sold once values can be read again. | no figure is made of what is not known |
 | D343-8 | Public result and best drops, name hidden | Anonymous | the word the switch promises, 5.11-35 |
 | D343-9 | Public result, the owner looks | Only you see your name here. Others see Anonymous. | the owner is not left to guess |
+
+## Written for D-344, 24 December 2026
+
+| Key | Where | String | Why |
+|---|---|---|---|
+| D344-1 | Ladder, a tier | See items and chances | says what is behind the link |
+| D344-2 | Daily case, under the title | {n} items, one open a day. | 3.3 with its limit |
+| D344-3 | Daily case, a guest | {n} coins. Wagered in a day opens it. Costs nothing to open. Expected value {n} coins | what it takes and what it costs |
+| D344-4 | Daily case, ready | Open {tier}. Costs nothing: you wagered {n} coins since 00:00 UTC, and it opens at {n} coins. | with a limit in force: Costs nothing: it opens at {n} coins wagered in a day. |
+| D344-5 | Daily case, not reached | Not open yet: it opens at {n} coins wagered in a day. You wagered {n} coins since 00:00 UTC. See daily cases | two facts and no count of what is left, D-220; with a limit in force only the first |
+| D344-6 | Daily case, opened | Opened today. It can be opened again after 00:00 UTC, at {n} coins wagered. | what happened and when it works again |
+| D344-7 | Daily case, the outcome | Daily case, nothing spent | in place of Spent |
+| D344-8 | What this case pays, daily | Opens at. Coins wagered since 00:00 UTC. The open costs nothing. / Chance of {n} coins or more. The other opens give an item under {n} coins. | in place of RTP and the price back |
+| D344-9 | What this case pays, daily, the note | On average {n} coins wagered on cases give back {n}. The {n} daily cases it opens, this one included, add {n}. Wagering to reach it costs more than it returns. | the number that keeps the tier from reading as a way to win |
+| D344-10 | Published against observed, daily | More items from a tier whose average value is at least this case's expected value, {n} coins, is in your favor; more from a cheaper tier is not. | there is no price to compare with |
+| D344-11 | Daily case, small changes | Values in this case are set when the case is put together. One open is one round, and the round lands on one item. | no price is named |
+| D344-12 | Profile, the daily case opened | 0 available. See daily cases | the count follows what was opened |

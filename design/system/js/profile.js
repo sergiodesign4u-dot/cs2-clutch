@@ -25,6 +25,7 @@
     var day = d.querySelector('[aria-labelledby="h2-daily"]'), pro = root.querySelector('#p-promo'); if (day) day.hidden = true;
     if (pro) { pro.querySelectorAll('.msgs__i').forEach(function (i) { i.remove(); }); var pt = pro.querySelector('.empty__p'); if (pt) pt.textContent = 'No promotions are sent while a limit you set is in force.'; }
   }
+  if (window.KitDaily && KitDaily.opened('nova')) { var dn = d.querySelector('.daily-now'); if (dn) { dn.querySelector('.daily-now__now .fig__v').textContent = '0 available'; dn.parentNode.querySelector('.acts .button').textContent = 'See daily cases'; } } /* the one tier reached is opened (D-344) */
   function choose(t, focus) { tabs.forEach(function (o) { o.setAttribute('aria-selected', String(o === t)); }); draw(); if (focus) t.focus(); }
   root.addEventListener('click', function (e) {
     var t = e.target.closest('[role="tab"]'); if (t) { choose(t); return; }

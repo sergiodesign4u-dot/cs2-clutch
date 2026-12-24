@@ -28,6 +28,18 @@
 **Two obligations this node was handed, and both are honoured.** `sitemap.md`, "Free entry gets an obligation rather than a surface", makes `S-A1` carry the starter credit offer as a pre-login element: block B10. **Suspended by `D-126`: B10 left the page until its amount exists, so this obligation is carried as open, section 9.** `sitemap.md`, "Detailed node map", row 1.0, makes it carry the featured case grid directly on the page rather than behind a mode hub: block B5.
 
 
+## Amended 24 December 2026 by `D-344`. A tier of the ladder leads to its own case
+
+**Why.** The ladder opened a case and showed neither its contents nor its chances.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| Five tiers, `baseline.md` section 4 | The ladder, its order and its one open control | **The name of every tier leads to its items and chances, reached or not.** Open case leads there too, and the reveal runs there. Section 2.5, rule 2 holds on that page: with a limit in force it never says what the person wagered |
+
+---
+
 ## Amended 4 November 2026 by `D-209`. Two blocks after B11: Questions and answers, and About Clutch
 
 **Why.** The founder, on v4's Home, 2 November 2026: "После What opening a case here involves добавим секцию FAQ с коллапс пунктами 6-8 ... один пункт открыт, остальные закрыты", then "после FAQ нужна секция СЕО о нас Clutch c H2 и H3". Both were drawn on `design/v4/index.html` that day and this node did not list them, so the H2 list in section 8.B no longer matched the render and stage 04's mechanical check, "read the block order, read the H2 list", would have failed. **This amendment writes down what the screen already does. The screen does not change.**

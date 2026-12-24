@@ -2,10 +2,11 @@
 /* design/kit/tools/samples-check.js, stage 12 step 7 (D-326). Proves the samples of design/system/js/samples.js from outside, with node's own crypto:
    - a case: chances add to 100, ticket ranges follow each other to 100 000 and are as wide as the chance, expected value is 94.2 % of the price
      within 0.1, no Covert or Extraordinary item over 4 %, and a skin in a wear has one price in every case;
+   - a daily case has no price: it and every tier under it together give back less than the wager that opens it costs on average, 5.8 % of it (D-344);
    - a round: the hash is the SHA-256 of the printed seed, the ticket is the published recipe's, and it lies in the range of the item it names.
-   Usage: node design/kit/tools/samples-check.js      Clean at the close: 13 cases, every round, 0 errors. Reads one file, writes nothing. */
+   Usage: node design/kit/tools/samples-check.js      Clean at the close: 18 cases, 5 of them daily, every round, 0 errors. Reads one file, writes nothing. */
 const fs = require('fs'), cr = require('crypto'), vm = require('vm'), path = require('path');
-const src = fs.readFileSync(path.join(__dirname, '../../system/js/samples.js'), 'utf8'), bad = [], price = {};
+const src = fs.readFileSync(path.join(__dirname, '../../system/js/samples.js'), 'utf8'), bad = [], price = {}; let day = 0;
 function load(q) { const w = {}; vm.runInNewContext(src, { window: w, document: { querySelector: () => null }, location: { search: q, pathname: '/x.html' } }); return w; }
 const n = s => +String(s).replace(/\D/g, ''), base = load(''), C = base.KitCases, R = Object.assign({}, base.KitRounds);
 for (const k in C) { let at = 0, ev = 0;
@@ -14,7 +15,8 @@ for (const k in C) { let at = 0, ev = 0;
     if ((r[3] === 0 || r[3] === 5) && r[4] > 4) bad.push(k + ': ' + id + ' is rare and drops ' + r[4] + ' %');
     if (price[id] && price[id] !== r[5]) bad.push(k + ': two prices of ' + id); price[id] = r[5];
     ['n', 'b'].forEach(p => { const key = p + k + i; R[key] = load('?round=' + key).KitRounds[key]; }); });
-  if (at !== 100000) bad.push(k + ': ends at ' + at); if (Math.abs(ev / C[k].p * 100 - 94.2) > .1) bad.push(k + ': returns ' + (ev / C[k].p * 100).toFixed(2)); }
+  if (at !== 100000) bad.push(k + ': ends at ' + at); if (C[k].daily) { day += ev; if (day >= C[k].daily * .058) bad.push(k + ': the daily cases up to this one give back ' + day.toFixed(2) + ', the wager costs ' + (C[k].daily * .058).toFixed(2)); }
+  else if (Math.abs(ev / C[k].p * 100 - 94.2) > .1) bad.push(k + ': returns ' + (ev / C[k].p * 100).toFixed(2)); }
 for (const k in R) { const r = R[k], h = cr.createHmac('sha256', r.client + ':' + n(r.nonce)).update(r.seed).digest('hex'), t = parseInt(h.slice(0, 8), 16) % 100000 + 1;
   const row = C[r.kase.toLowerCase()].rows.find(x => x[0] === r.w && x[1] === r.s && x[2] === r.axes.slice(0, -1).join(' · ')), rg = r.range.split(' to ').map(n);
   if (cr.createHash('sha256').update(r.seed).digest('hex') !== r.hash) bad.push(k + ': hash'); if (t !== n(r.ticket)) bad.push(k + ': ticket ' + t + ', printed ' + r.ticket);

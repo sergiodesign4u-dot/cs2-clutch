@@ -87,6 +87,14 @@
 .daily__tier--elite { --tier-hue: var(--accent-gold); --tier-g: var(--gradient-daily-elite); --case-art: var(--art-daily-elite); }
 .daily__tier { position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: var(--space-2); min-width: 0; height: var(--daily-card); padding: var(--space-3-5) var(--space-3-5) var(--space-4); border-radius: var(--radius-m); background: var(--bg-act-stripes), var(--tier-g); box-shadow: var(--line-lit-top); color: var(--text-on-plate); transition: translate var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
 .daily__name { position: relative; font-size: var(--size-l); font-weight: 900; line-height: 1; text-transform: uppercase; text-shadow: var(--shadow-daily-name); }
+/* the way to a tier's own screen, its items and chances: the name, and the whole card with it; the open control stays above it (D-344) */
+.daily__go { color: inherit; text-decoration: none; }
+.daily__go::before { content: ''; position: absolute; inset: 0; border-radius: var(--radius-m); }
+.daily__go:focus-visible { outline: none; }
+.daily__go:focus-visible::before { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
+.daily__name:has(> .daily__go) { position: static; }
+.daily__go > .daily__in { display: block; margin-top: var(--space-1); font-size: var(--size-chip); font-weight: 700; line-height: 1.2; text-transform: none; text-decoration: underline; text-underline-offset: 2px; }
+.daily__tier > .button { z-index: 1; }
 /* the card whose case opens now: higher, an edge of its own hue, its open control inside it */
 .daily__tier.is-live { translate: 0 calc(-1 * var(--space-3)); box-shadow: var(--shadow-tile-lit-live), inset 0 0 0 var(--size-edge) color-mix(in srgb, var(--tier-hue) 70%, transparent), var(--shadow-daily-lift); }
 .daily__tier.is-live > .button { align-self: stretch; } /* row 9 of the rename map, D-260: the live act is the family's Button M, its sides and words as button.css draws them; kit.css's 10px sides and, on a phone, its 12px two-line words are not carried */

@@ -70,6 +70,7 @@
 .money-strip__p:last-child { border-radius: 0 var(--radius-card) var(--radius-card) 0; }
 .money-strip__k { position: relative; display: block; font-size: clamp(var(--size-unit), 1.02cqw, var(--size-chip)); font-weight: 900; letter-spacing: var(--tracking-caps); line-height: 1.25; text-transform: uppercase; color: var(--text-on-plate); }
 .money-strip__v { position: relative; display: block; margin-top: var(--space-2); font-size: var(--money-strip-fig); font-weight: 900; line-height: 1; letter-spacing: var(--tracking-score); white-space: nowrap; font-variant-numeric: tabular-nums; text-shadow: var(--depth-figure-text); }
+.money-strip__v--long { font-size: calc(var(--money-strip-fig) * .75); } /* a figure over 999.99 in the first panel, where the case stands beside it: Elite's 2 000.00 (D-344) */
 .money-strip__p--fee .money-strip__v { color: var(--text-money-on-plate); }
 .money-strip__say { position: relative; display: block; margin-top: var(--space-2); color: var(--text-on-plate-soft); font-size: clamp(var(--size-xs), 1.2cqw, var(--size-label)); line-height: 1.4; }
 .money-strip__money { color: var(--text-money-on-plate); font-weight: 700; white-space: nowrap; }

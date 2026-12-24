@@ -107,6 +107,10 @@ window.DESIGN_NAV = {
         { node: '3.3', label: 'Guest',                           file: 'case.html',                    grey: 'case.html' },
         { node: '3.3', label: 'Signed in, funded',               file: 'case.html?account',            grey: 'case-account.html', also: ['case-open.html'] },
         { node: '3.3', label: 'Another case, Warsteel', file: 'case.html?case=warsteel' }, // every case of the catalogue is this address, samples.js, D-325
+        { node: '3.3', label: 'A daily case, Nova',              file: 'case.html?case=nova',          grey: null }, // the five tiers are this address too, D-344
+        { node: '3.3', label: 'A daily case, ready to open',     file: 'case.html?account&case=nova',  grey: null },
+        { node: '3.3', label: 'A daily case, not reached',       file: 'case.html?account&case=guardian', grey: null },
+        { node: '3.3', label: 'A daily case, opened today',      file: 'case.html?account&case=silver', grey: null },
         { node: '3.3', label: 'Two at once, press Open',         file: 'case.html?account&count=2',    grey: 'case-account-2.html', also: ['case-open-2.html', 'case-outcome-2.html'] },
         { node: '3.5', label: 'Five at once, press Open',        file: 'case.html?account&count=5',    grey: 'case-account-5.html', also: ['case-open-5.html', 'case-outcome-5.html'] },
         { node: '3.6', label: 'A gain, press Open: the knife',   file: 'case.html?case=nightfall&account&land=k',     grey: 'case-outcome.html' },

@@ -48,6 +48,15 @@
     spent: function () { try { return parseFloat(sessionStorage.getItem('cs2-paid')) || 0; } catch (e) { return 0; } },
     paid: function (n) { try { if (n > 0) sessionStorage.setItem('cs2-paid', this.spent() + n); } catch (e) {} }
   };
+  /* the daily cases of this visit (D-344): what was wagered since 00:00 UTC and which are opened. The sample day begins with Silver opened, as the ladder,
+     the profile and the case screen print it */
+  window.KitDaily = {
+    wagered: 87.5,
+    list: function () { try { return ['silver'].concat(JSON.parse(sessionStorage.getItem('cs2-daily') || '[]')); } catch (e) { return ['silver']; } },
+    opened: function (k) { return this.list().indexOf(k) > -1; },
+    open: function (k) { try { sessionStorage.setItem('cs2-daily', JSON.stringify(this.list().slice(1).concat(k))); } catch (e) {} },
+    held: function () { var L = KitLimits.get(); return !!(KitLimits.shut() || L.dep || L.session); }
+  };
   if (account) d.addEventListener('click', function (e) {
     var S = KitLimits.shut(); if (!S) return;
     var pay = e.target.closest('.pay-panel__route .dock__act .button, .pay-panel__side .field__acts .button, .copy-value__row a[href*="deposit-crypto"], a[href*="deposit-crediting"]');
@@ -153,18 +162,18 @@
     setTimeout(arrive, 3000);
   }
 
-  /* the Daily ladder's one open control, as v4's daily-home.js answered it (D-220): the tier reads Opened today and the line says where the
-     reveal runs; it was left dead when Home was assembled, found and fixed at D-246 */
+  /* the Daily ladder's one open control leads to the tier's own screen, its items and chances above the open (D-344); a limit in force refuses it here
+     too, as any other open (D-329). A tier opened there reads Opened today on the ladder */
   function openTier(b) {
     var S = KitLimits.shut(), say0 = b.closest('.daily').querySelector('.daily__say');
-    if (S) { /* the daily case is an open like any other: a limit in force refuses it here too (D-329) */
+    if (S) {
       if (say0) { say0.innerHTML = '<span class="note note--refuse">Not opened: opening cases is closed until ' + S.until + ' by the ' + S.name + ' you set. <a class="link" href="' + S.route + '">What is in force</a></span>'; say0.setAttribute('role', 'status'); KitAppear(say0); }
       return; }
-    var li = b.closest('.daily__tier'), panel = li.closest('.daily'), name = li.querySelector('.daily__name').textContent, done = panel.querySelector('.daily__chip--opened'), say = panel.querySelector('.daily__say');
-    if (done) b.replaceWith(done.cloneNode(true)); else b.remove();
-    li.classList.remove('is-live');
-    if (say) { say.textContent = name + ' case opened. The reveal runs on the case screen.'; say.tabIndex = -1; say.focus({ preventScroll: true }); }
+    location.href = b.closest('.daily__tier').querySelector('.daily__go').href;
   }
+  d.querySelectorAll('.daily--acct .daily__tier.is-live .daily__go').forEach(function (a) {
+    if (!KitDaily.opened((/case=([a-z]+)/.exec(a.href) || [])[1])) return;
+    var li = a.closest('.daily__tier'), chip = li.closest('.daily').querySelector('.daily__chip--opened'), b = li.querySelector('.button'); if (b && chip) b.replaceWith(chip.cloneNode(true)); li.classList.remove('is-live'); });
 
   /* a state a press brought fades in where it stands (base.css, .is-appearing, D-307); how: '' an answer, 'calm' nothing found, 'soft' saved */
   window.KitAppear = function (el, how) {

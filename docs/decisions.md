@@ -9462,3 +9462,21 @@ The atoms keep their places for their own reason: a component measures its neare
 3. **44, values unread.** The case screen printed a zero for the expected value. An open there was worse: it valued the prize at zero and offered to sell it for zero. No figure is made of an unread value now, and nothing is sold until it can be read.
 
 **Assumptions, to be confirmed by the founder.** Canceling asks no second question, because nothing is lost by it. The settlement moves the balance at Send, as before, and a cancel moves it back; a build may hold the sum instead. The anonymous picture is the person's glyph.
+
+## D-344. After the handoff, the fourth batch: backlog 38, the five daily cases have contents and chances
+
+24 December 2026. **The founder: "everything as you recommend" (translated)**, to one tier shown as a sample, Nova, and to its three questions: the page, the rule that a daily case gives back less than its wager costs, and the line that says so.
+
+**Decided and built.**
+
+1. **Each tier has a case screen.** `case.html?case=silver`, `nova`, `guardian`, `legend`, `elite`: items, chances, values, ticket ranges and best drops, for a guest too. It is the paid case's screen with the price taken out: no risk band, no RTP, no count, no heart.
+2. **The rule.** A tier and every tier under it together give back less, on average, than the wager that opens it costs, 5.8% of it. The tiers add up because one wager opens all of them. `samples-check.js` refuses a table that breaks this.
+3. **The page says it.** "Wagering to reach it costs more than it returns", with both figures above it.
+4. **The ways in.** The name of a tier on the ladder is a link, on Home, the catalogue and the cookie pages. Open case leads to the tier's screen and the reveal runs there, once a day. A tier not reached says at what wager it opens and has no Open. A tier opened reads Opened today on the ladder, on its screen and in Profile.
+5. **With a limit in force** the page never says what the person has wagered, node `1.0`, section 2.5, rule 2.
+
+**Corrected.** The backlog and the handoff said ten daily cases. There are five: the ladder is drawn twice, for a guest and for an account.
+
+**Samples.** Every item, chance and count is a sample, `D-124`; MP9 Goo at 0.09 is new, because Silver needs an item under 0.31. The wager since 00:00 UTC stays 87.50 whatever is opened in the prototype.
+
+**Rejected.** Free as the word for it: the case costs nothing to open and the wager is not free. A count of what is left to the next tier: `D-220`.

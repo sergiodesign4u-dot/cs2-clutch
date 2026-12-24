@@ -17,6 +17,18 @@
 **Amended 23 August 2026 by `D-92`, in three places and no figure moved.** The market the settlement is struck against is named and the answer is us, so **the per-case gap in block 7 stops waiting on anybody and starts being a number we decline to publish**, section 5.3. **The outbound link on the top item keeps its target and loses its reason**, section 3: it points at Steam, Steam is the dearer place, and a control offered as the cheaper alternative can no longer be labelled that way. **And the risk band's hole is half answered**, section 1: the three bands are an input when a case is built rather than a label derived from its drop table, which is a different object from the one `D-24` specified, and the thresholds are still `[?]`.
 
 
+## Amended 24 December 2026 by `D-344`. A daily case is a case screen with no price
+
+**Why.** A daily case could be opened with no word on what is inside it or how likely each item is. SEO: title "{tier} daily case: items, chances and values"; description "Every item in the {tier} daily case with its chance, its value and its ticket range, and the wager that opens it once a day."; H1 the tier's name.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| Five daily tiers gated by a wager, `baseline.md` section 4; what a tier's own page shows was not walked, [?] | The case screen, its table, the open and the outcome | **No price, risk band, RTP, count or heart: the wager that opens it stands in their place.** One open a day. The page says that wagering to reach it costs more than it returns, design principle 3. The capability is `I2`, whose parent is empty, `D-15` |
+
+---
+
 ## Amended 24 December 2026 by `D-343`. Values unread, and no figure made of them
 
 **Why.** Signed in, the page printed a zero for the expected value, and an open valued the prize at zero and offered to sell it for zero.

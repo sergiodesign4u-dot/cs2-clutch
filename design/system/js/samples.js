@@ -131,7 +131,46 @@
         ["Glock-18", "Water Elemental", "Field-Tested", 2, 0.795, 4.2, 2201, 2995],
         ["USP-S", "Ticket to Hell", "Field-Tested", 2, 14, 0.9, 2996, 16995],
         ["AK-47", "Elite Build", "Field-Tested", 3, 28, 1.15, 16996, 44995],
-        ["P250", "Sand Dune", "Battle-Scarred", 4, 55.005, 0.31, 44996, 100000]] }
+        ["P250", "Sand Dune", "Battle-Scarred", 4, 55.005, 0.31, 44996, 100000]] },
+    /* THE FIVE DAILY CASES (D-344): no price, one open a day each once `daily` coins are wagered since 00:00 UTC. What a tier and every tier under it give
+       back together stays under what that wager costs on average, 5.8% of it, so reaching a tier is never a way to win; samples-check.js holds them to
+       that. `over` is the round figure the page gives a chance for, `n0` the opens counted so far */
+    silver: { n: 'Silver', p: 0, daily: 5, over: 1, n0: 48610,
+      rows: [["SG 553", "Cyrex", "Field-Tested", 2, 0.5, 1.4, 1, 500],
+        ["USP-S", "Ticket to Hell", "Field-Tested", 2, 1, 0.9, 501, 1500],
+        ["AK-47", "Elite Build", "Field-Tested", 3, 1, 1.15, 1501, 2500],
+        ["MP9", "Goo", "Battle-Scarred", 3, 80, 0.09, 2501, 82500],
+        ["P250", "Sand Dune", "Battle-Scarred", 4, 17.5, 0.31, 82501, 100000]] },
+    nova: { n: 'Nova', p: 0, daily: 25, over: 1, n0: 31270,
+      rows: [["AK-47", "Redline", "Field-Tested", 0, 0.05, 21.4, 1, 50, "22.81"],
+        ["USP-S", "Cortex", "Minimal Wear", 1, 0.3, 7.35, 51, 350],
+        ["Glock-18", "Water Elemental", "Field-Tested", 2, 1.5, 4.2, 351, 1850],
+        ["SG 553", "Cyrex", "Field-Tested", 2, 4, 1.4, 1851, 5850],
+        ["AK-47", "Elite Build", "Field-Tested", 3, 8, 1.15, 5851, 13850],
+        ["P250", "Sand Dune", "Battle-Scarred", 4, 86.15, 0.31, 13851, 100000]] },
+    guardian: { n: 'Guardian', p: 0, daily: 100, over: 4, n0: 24480,
+      rows: [["M4A1-S", "Hyper Beast", "Field-Tested", 1, 0.3, 29.9, 1, 300],
+        ["Five-SeveN", "Monkey Business", "Minimal Wear", 1, 3, 3.6, 301, 3300],
+        ["USP-S", "Kill Confirmed", "Minimal Wear", 2, 1, 14.2, 3301, 4300],
+        ["Glock-18", "Water Elemental", "Field-Tested", 2, 6, 4.2, 4301, 10300],
+        ["MP9", "Rose Iron", "Battle-Scarred", 3, 20, 1.86, 10301, 30300],
+        ["AK-47", "Elite Build", "Field-Tested", 3, 69.7, 1.15, 30301, 100000]] },
+    legend: { n: 'Legend', p: 0, daily: 500, over: 10, n0: 17905,
+      rows: [["AWP", "Asiimov", "Field-Tested", 0, 0.3, 66.05, 1, 300],
+        ["AK-47", "Vulcan", "Field-Tested", 0, 0.4, 52.4, 301, 700, "55.86"],
+        ["Desert Eagle", "Blaze", "Factory New", 1, 3, 21.8, 701, 3700],
+        ["USP-S", "Cortex", "Minimal Wear", 1, 8, 7.35, 3701, 11700],
+        ["Glock-18", "Water Elemental", "Minimal Wear", 2, 6, 12.9, 11701, 17700],
+        ["Five-SeveN", "Case Hardened", "Field-Tested", 2, 12, 8.4, 17701, 29700],
+        ["MP9", "Rose Iron", "Battle-Scarred", 3, 70.3, 1.86, 29701, 100000]] },
+    elite: { n: 'Elite', p: 0, daily: 2000, over: 20, n0: 12160,
+      rows: [["★ Karambit", "Tiger Tooth", "Factory New", 5, 0.2, 1940, 1, 200, "2068.04"],
+        ["AK-47", "Gold Arabesque", "Battle-Scarred", 0, 0.5, 240, 201, 700, "255.84"],
+        ["AWP", "Neo-Noir", "Field-Tested", 0, 2, 38.2, 701, 2700],
+        ["M4A4", "The Emperor", "Field-Tested", 0, 1.3, 33.6, 2701, 4000],
+        ["M4A1-S", "Hyper Beast", "Field-Tested", 1, 6, 29.9, 4001, 10000],
+        ["USP-S", "Kill Confirmed", "Minimal Wear", 2, 15, 14.2, 10001, 25000],
+        ["Nova", "Koi", "Minimal Wear", 3, 75, 7.1, 25001, 100000]] }
   };
   /* the risk band is counted, not typed (D-327): the chance that one open gives back its price or more. Under 15 in 100 is High, 15 to under 30 Medium, 30 and
      over Low; the rule is printed on Cases, and samples-check.js holds every tile to it */
@@ -238,7 +277,7 @@
   window.KitCases = CASES;
   window.KitRound = round; /* the case screen fixes its round before the open and prints that round's hash (D-327) */
   window.KitRounds = ROUNDS; /* the verifier and the support ticket read a round here */
-  window.KitCase = { key: CASE, items: NUM[rowsOf(CASE).length] + ' items, ' };
+  window.KitCase = { key: CASE, items: NUM[rowsOf(CASE).length] + ' items, ', daily: CASES[CASE].daily || 0 };
 
   function text(sel, v, root) { var e = (root || d).querySelector(sel); if (e) e.textContent = v; return e; }
   function meta(from, to) {
@@ -248,6 +287,23 @@
   function rung(tier) { var t = TIERS.filter(function (x) { return x[0] === tier; })[0]; return t ? t[1] : 5; }
 
   /* ---- the case screen ---- */
+  /* a daily case has no price, so everything the page says against a price is said against the wager that opens it */
+  function aDaily(main, C, ev, rows) {
+    var at = M2(C.daily) + '\u00a0coins', one = rows.reduce(function (a, r) { return a + (r[5] >= C.over ? r[4] : 0); }, 0), fav = main.querySelector('.case-head .fav'), from = Object.keys(CASES).filter(function (k) { return CASES[k].daily && CASES[k].daily <= C.daily; }), all = Math.round(from.reduce(function (a, k) { return a + rowsOf(k).reduce(function (b, r) { return b + r[4] / 100 * r[5]; }, 0); }, 0) * 100) / 100; if (fav) fav.hidden = true;
+    d.title = C.n + ' daily case: items, chances and values'; d.querySelectorAll('meta[name="description"], meta[property="og:description"]').forEach(function (m) { m.setAttribute('content', 'Every item in the ' + C.n + ' daily case with its chance, its value and its ticket range, and the wager that opens it once a day.'); }); d.querySelectorAll('meta[property="og:title"]').forEach(function (m) { m.setAttribute('content', d.title); });
+    text('.before__p--price .before__say', main.querySelector('.before__p--price .before__say').textContent.replace('when the case is priced', 'when the case is put together'), main);
+    main.querySelectorAll(':scope > .commit').forEach(function (c) { c.setAttribute('aria-label', 'Open this daily case'); c.querySelector('.commit__risk').remove();
+      var f = c.querySelector('.commit__act .fig'); if (f) { f.querySelector('.fig__v').textContent = at; f.querySelector('.fig__c').textContent = 'Wagered in a day opens it'; }
+      c.querySelector('.commit__line').innerHTML = 'Costs nothing to open · 1 coin = $1.00 · <a class="link" href="#h2-pays">Expected value ' + M2(ev) + '\u00a0coins</a>'; });
+    var p = main.querySelectorAll('.money-strip--pays .money-strip__p'), set = function (n, k, v, s) { text('.money-strip__k', k, p[n]); p[n].querySelector('.money-strip__v').innerHTML = v; text('.money-strip__say', s, p[n]); };
+    set(0, 'Opens at', '<span class="money-strip__money">' + M2(C.daily) + '</span>', 'Coins wagered since 00:00\u00a0UTC. The open costs nothing.');
+    if (C.daily > 999) p[0].querySelector('.money-strip__v').classList.add('money-strip__v--long');
+    set(2, 'Chance of ' + C.over + (C.over > 1 ? ' coins' : ' coin') + ' or more', (Math.round(one * 10 + 1e-6) / 10).toFixed(1) + '<small>%</small>', 'The other opens give an item under ' + C.over + '\u00a0' + (C.over > 1 ? 'coins.' : 'coin.'));
+    text('.money-strip__note', 'On average ' + at + ' wagered on cases give back ' + M2(C.daily * .942) + '. ' + (from.length > 1 ? 'The ' + NUM[from.length].toLowerCase() + ' daily cases it opens, this one included, add ' : 'This case adds ') + M2(all) + '. Wagering to reach it costs more than it returns.', main);
+    var why = main.querySelector('.observed__why'); if (why) why.innerHTML = 'More items from a tier whose average value is at least this case\'s expected value, ' + M2(ev) + '\u00a0coins, is in your favor; more from a cheaper tier is not. The arrow shows which way the rate moved.';
+    var how = main.querySelector('.case-how__prose p'); how.textContent = how.textContent.replace('The price buys one round, and the round lands on one item.', 'One open is one round, and the round lands on one item.');
+  }
+
   function aCase(k) {
     var main = d.querySelector('.shell__main'), C = CASES[k], rows = rowsOf(k), ID = 0;
     if (!main || !main.querySelector('.case-head')) return;
@@ -256,7 +312,7 @@
     function tiered(n, base, r) { n.className = n.className.replace(new RegExp(base + '--r\\d'), base + '--r' + TIERS[r[3]][1]); return n; }
     function coin(n, v) { [].some.call(n.childNodes, function (t) { if (t.nodeType === 3) { t.nodeValue = v; return true; } }); }
     meta('Ironbound', C.n);
-    text('.crumb [aria-current]', C.n, main); text('.case-head__name', C.n, main); text('.case-head__line', window.KitCase.items + 'one open.', main);
+    text('.crumb [aria-current]', C.n, main); text('.case-head__name', C.n, main); text('.case-head__line', window.KitCase.items + (C.daily ? 'one open a day.' : 'one open.'), main);
     main.querySelectorAll('.case-stage__case').forEach(function (c) { c.style.setProperty('--case-art', 'var(--art-case-' + k + ')'); });
     var run = main.querySelector('.case-stage__run'), card0 = run.firstElementChild.cloneNode(true), order = rows.concat(rows); run.textContent = '';
     order.forEach(function (r) { var c = tiered(fresh(card0.cloneNode(true)), 'case-stage__card', r); c.setAttribute('data-chance', r[4]); c.querySelector('img').src = art(r[0], r[1]);
@@ -309,14 +365,14 @@
 
     var ob = main.querySelector('.observed__t tbody'), o0 = ob.firstElementChild.cloneNode(true); ob.textContent = '';
     /* what came out moves a little between neighbours and still adds to 100 */
-    var shift = tiers.map(function () { return 0; }); tiers.forEach(function (t, i) { if (!i) return; var x = Math.round(Math.min(tiers[i - 1].ch, t.ch) * 2.2) / 100 * (i % 2 ? 1 : -1); shift[i - 1] -= x; shift[i] += x; });
+    var shift = tiers.map(function () { return 0; }); tiers.forEach(function (t, i) { if (!i) return; var x = Math.max(C.daily ? .01 : 0, Math.round(Math.min(tiers[i - 1].ch, t.ch) * 2.2) / 100) * (i % 2 ? 1 : -1); shift[i - 1] -= x; shift[i] += x; });
     tiers.forEach(function (t, i) {
-      var r = o0.cloneNode(true), seen = t.ch + shift[i], df = seen - t.ch, good = (df > 0) === (t.avg / t.ch >= C.p), dl = r.querySelector('.observed__dl');
+      var r = o0.cloneNode(true), seen = t.ch + shift[i], df = seen - t.ch, good = (df > 0) === (t.avg / t.ch >= (C.daily ? ev : C.p)), dl = r.querySelector('.observed__dl');
       r.className = 'observed__tier observed__tier--r' + t.r; r.querySelector('th').lastChild.nodeValue = t.n; text('.observed__pv', t.ch.toFixed(3) + '%', r);
       var bar = r.querySelector('.observed__bar'); bar.style.setProperty('--p', +t.ch.toFixed(2)); bar.style.setProperty('--o', +seen.toFixed(2));
       r.querySelector('.observed__ov').lastChild.nodeValue = seen.toFixed(2) + '%'; dl.className = 'observed__dl ' + (good ? 'is-up' : 'is-dn');
       dl.firstChild.textContent = df > 0 ? '▲' : '▼'; dl.childNodes[1].nodeValue = (df > 0 ? '+' : '−') + Math.abs(df).toFixed(2) + '%'; text('.observed__sr', good ? ', in your favor' : ', against you', dl);
-      text('.observed__n', sp(Math.round(60000 / C.p)), r); ob.appendChild(r);
+      text('.observed__n', sp(C.daily ? C.n0 : Math.round(60000 / C.p)), r); ob.appendChild(r);
     });
     var why = main.querySelector('.observed__why'); if (why) why.innerHTML = why.innerHTML.replace(/12\.40/g, price);
 
@@ -326,6 +382,7 @@
     rows.forEach(function (r, i) { var x = d.createElement('i'); x.className = 'case-how__seg case-how__seg--r' + TIERS[r[3]][1] + (i ? '' : ' is-hit'); x.style.setProperty('--a', +sum.toFixed(3)); x.style.setProperty('--w', r[4]); sum += r[4]; line.insertBefore(x, pin); });
     var no = pin.querySelector('.case-how__n'); no.setAttribute('data-to', tk); no.textContent = tk;
     ruler.querySelector('.case-how__art img').src = art(top[0], top[1]); text('.case-how__gn b', top[0] + ' ' + top[1], ruler); text('.case-how__gn span', sp(top[6]) + ' to ' + sp(top[7]), ruler);
+    if (C.daily) aDaily(main, C, ev, rows);
   }
 
   function face(n, size) {
@@ -343,7 +400,7 @@
     text('.result-prize__w', R.w, pz); text('.result-prize__s', R.s, pz);
     var ul = pz.querySelector('.result-prize__axes'), li = ul.firstElementChild; ul.textContent = ''; R.axes.forEach(function (a) { var x = li.cloneNode(true); x.firstElementChild.textContent = a; ul.appendChild(x); });
     var f = pz.querySelectorAll('.fig'); text('.fig__v', M2(+R.won) + '\u00a0coins', f[0]); text('.fig__c', 'Value when it was won, ' + nb(R.at), f[0]); text('.fig__v', M2(+R.now) + '\u00a0coins', f[1]);
-    var ln = box.querySelector('a.result-line'), to = 'case.html' + (ck === 'ironbound' ? '' : '?case=' + ck); ln.setAttribute('href', to); ln.querySelector('img').src = 'visuals/cases/' + ck + '-c.webp'; text('b', R.kase, ln); text('b + span', 'Opened ' + nb(R.at), ln);
+    var ln = box.querySelector('a.result-line'), to = 'case.html' + (ck === 'ironbound' ? '' : '?case=' + ck); ln.setAttribute('href', to); ln.querySelector('img').src = CASES[ck] && CASES[ck].daily ? 'visuals/daily/' + ck + '.webp' : 'visuals/cases/' + ck + '-c.webp'; text('b', R.kase, ln); text('b + span', 'Opened ' + nb(R.at), ln);
     var pr = box.querySelector('.proof'), cv = pr.querySelectorAll('.copy-value__v'), kv = pr.querySelectorAll('.kv__v'); cv[0].textContent = R.hash; cv[1].textContent = R.seed;
     [R.client, nb(R.nonce), nb(R.ticket), R.range + ', ' + R.w + ' ' + R.s].forEach(function (v, i) { kv[i].textContent = v; });
     pr.querySelector('.proof__scope a').setAttribute('href', to + '#h2-observed'); pr.querySelector('.proof__acts a').setAttribute('href', 'fair-prefilled.html?round=' + k);

@@ -25,6 +25,7 @@
   var head = stage.closest('.case-head'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var account = /[?&]account\b/.test(location.search) || d.body.hasAttribute('data-account');
   var commit = [].filter.call(d.querySelectorAll('.shell__main > .commit'), function (c) { return !c.hidden; })[0]; if (!commit) return;
+  var DAY = KitCase.daily; /* a daily case: no price, one open a day, reached by the wager (D-344); what is wagered and opened is kit.js's KitDaily */
   var PRICE = parseFloat(commit.getAttribute('data-price')) || 0;
   var band = stage.querySelector('.case-stage__band');
   var cols = [].slice.call(stage.querySelectorAll('.case-stage__col')), rest = stage.querySelector('.case-stage__rest');
@@ -252,6 +253,15 @@
     return '<div class="copy-value copy-value--inline commit__hash"><span class="copy-value__k">Server seed hash' + (count > 1 ? 'es' : '') + '</span>' + h.join('') + '</div>'; }
   function drawCommit() {
     if (!account) return;
+    if (DAY) {
+      var done = KitDaily.opened(KitCase.key), far = !done && KitDaily.wagered < DAY, own = !KitDaily.held(); /* with a limit in force the page never says what the person wagered or lacks (node 1.0, 2.5 rule 2) */
+      commit.setAttribute('data-state', done ? 'done' : far ? 'locked' : 'funded'); commit.setAttribute('aria-label', 'Open this daily case');
+      commit.innerHTML = '<div class="commit__plate"><div class="commit__act">' + (done || far ? '<a class="button button--ghost button--l commit__go" href="catalogue-account.html#cat-daily">See daily cases</a>'
+        : '<button class="button button--primary button--l commit__go" type="button">Open ' + esc(d.getElementById('h1').textContent) + '</button>') + '</div></div>' +
+        '<p class="commit__line">' + (done ? 'Opened today. It can be opened again after 00:00&#160;UTC, at ' + coins(DAY) + ' wagered.' : far ? 'Not open yet: it opens at ' + coins(DAY) + ' wagered in a day.' + (own ? ' You wagered ' + coins(KitDaily.wagered) + ' since 00:00&#160;UTC.' : '')
+          : 'Costs nothing: ' + (own ? 'you wagered ' + coins(KitDaily.wagered) + ' since 00:00&#160;UTC, and it opens at ' + coins(DAY) + '.' : 'it opens at ' + coins(DAY) + ' wagered in a day.')) + '</p>' +
+        '<p class="commit__line">1 coin = $1.00 · <a class="link" href="#h2-pays">Expected value ' + coins(EV) + '</a></p>' + (done || far ? '' : hashes());
+      return; }
     var total = PRICE * count, short = total > balance, w = 'Open ' + count + ' case' + (count > 1 ? 's' : '');
     commit.setAttribute('data-state', short ? 'short' : 'funded'); commit.setAttribute('aria-label', 'Open this case');
     commit.innerHTML = '<div class="commit__plate">' + seg() + '<div class="commit__act">' +
@@ -285,6 +295,7 @@
       no.innerHTML = '<span class="note note--refuse">Not opened: opening cases is closed until ' + shut.until + ' by the ' + shut.name + ' you set. <a class="link" href="' + shut.route + '">What is in force</a></span>';
       if (window.KitAppear) KitAppear(no); return; }
     if (total > balance) { var a = commit.querySelector('#commit-short a'); if (a) a.focus(); return; } // refuses; the reason and Add funds stand beside it
+    if (DAY) KitDaily.open(KitCase.key);
     busy = true; setBalance(balance - total);
     fix(); var results = next;
     var go = commit.querySelector('.commit__go'), wd = go.offsetWidth;
@@ -350,7 +361,7 @@
       '<span class="outcome__name"><span class="outcome__w">' + esc(x.w) + (wear ? '<span class="outcome__wear"><span class="outcome__sr">, wear </span>' + wear + '</span>' : '') + '</span><b class="outcome__s">' + esc(x.s) + '</b></span>' +
       (no ? '<span class="fig fig--missing outcome__v"><span class="fig__v"><span class="outcome__sr">Value </span>Not available</span></span></div>' :
       '<span class="fig fig--win outcome__v"><span class="fig__v"><span class="icon icon--coin"></span>' + money(x.v) + '<span class="outcome__sr">&#160;coins</span></span></span>' +
-      '<span class="outcome__x' + (up ? ' is-up' : '') + '">×' + (x.v / PRICE).toFixed(2) + '<span class="outcome__sr"> of the price</span></span></div>') +
+      (DAY ? '' : '<span class="outcome__x' + (up ? ' is-up' : '') + '">×' + (x.v / PRICE).toFixed(2) + '<span class="outcome__sr"> of the price</span></span>') + '</div>') +
       (n > 1 && !no ? '<button class="button button--ghost button--s outcome__sell" type="button">Sell<span class="outcome__sr"> for ' + coins(x.v) + '</span></button>' : '') + '</div>';
   }
   function round(x) { return '?round=' + x.key; } /* the round just struck, samples.js (D-325) */
@@ -369,9 +380,9 @@
       : '<details class="commit__rounds" id="commit-rounds"><summary>Round details, ' + n + ' rounds</summary><p>Every round, in the order of the row above, which is the order of the reels.</p><ol>' +
         rs.map(function (x) { return '<li>' + esc(x.w + ' ' + x.s) + ' · Float <b>' + x.float + '</b> · Pattern <b>' + x.pattern + '</b> · <a class="link" href="' + KitLink('fair-prefilled.html' + round(x)) + '">Check this round</a> · <a class="link" href="steam://rungame/730">Inspect in game</a></li>'; }).join('') + '</ol></details>';
     commit.setAttribute('data-state', 'outcome'); commit.setAttribute('aria-label', 'What you got');
-    commit.innerHTML = '<div class="fig fig--money fig--l commit__net">' + (net > 0 ? '<span class="fig__v">+<span class="icon icon--coin" aria-hidden="true"></span>' + money(net) + '<span class="commit__sr"> coins</span></span>' : '') +
-      '<span class="fig__c">Spent ' + coins(spent) + (dark ? '' : ' · items worth ' + coins(got)) + '</span></div>' +
-      '<div class="commit__acts">' + (dark ? '' : '<button class="button button--primary button--l button--priced commit__wide" type="button" data-sell></button>') + '<button class="button button--ghost button--l commit__wide" type="button" data-again>Open again</button></div>' + facts +
+    commit.innerHTML = '<div class="fig fig--money fig--l commit__net">' + (net > 0 && !DAY ? '<span class="fig__v">+<span class="icon icon--coin" aria-hidden="true"></span>' + money(net) + '<span class="commit__sr"> coins</span></span>' : '') +
+      '<span class="fig__c">' + (DAY ? 'Daily case, nothing spent' : 'Spent ' + coins(spent)) + (dark ? '' : ' · items worth ' + coins(got)) + '</span></div>' +
+      '<div class="commit__acts">' + (dark ? '' : '<button class="button button--primary button--l button--priced commit__wide" type="button" data-sell></button>') + (DAY ? '<a class="button button--ghost button--l commit__wide" href="catalogue-account.html#cat-daily">See daily cases</a>' : '<button class="button button--ghost button--l commit__wide" type="button" data-again>Open again</button>') + '</div>' + facts +
       '<p class="commit__saved">' + (n > 1 ? 'All ' + n + ' saved' : 'Saved') + ' to <a class="link" href="account.html">My items</a>, where ' + (n > 1 ? 'they' : 'it') + ' can be sent to Steam. ' + (dark ? (n > 1 ? 'They' : 'It') + ' can be sold once values can be read again.' : '<strong>Selling cannot be undone.</strong>') + '</p>' +
       '<p class="commit__links"><a class="link link--arrow" href="' + (n > 1 ? '#commit-rounds' : KitLink('fair-prefilled.html' + round(rs[0]))) + '"' + (n > 1 ? ' data-rounds' : '') + '>' + (n > 1 ? 'Check each of the ' + n + ' rounds' : 'Check this round') + '</a>' +
       '<a class="link link--arrow" href="' + KitLink('result.html' + round(best)) + '">' + (n > 1 ? 'Share a round' : 'Share this round') + '</a>' +
@@ -423,7 +434,7 @@
     count = boxes().length; stage.setAttribute('data-count', count);
     boxes().forEach(function (b) { b.getAnimations().forEach(function (a) { a.cancel(); }); b.style.opacity = '';
       if (!still) b.animate([{ transform: 'scale(.8)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2, 1.3, .4, 1)' }); });
-    if (line1) line1.textContent = KitCase.items + COUNT[count] + '.';
+    if (line1) line1.textContent = KitCase.items + COUNT[count] + (DAY ? ' a day.' : '.');
     drawCommit();
   }
 
@@ -440,6 +451,6 @@
     fillIdle(); stage.setAttribute('data-phase', 'won'); stage.classList.add('case-stage--' + tier); wire(); return;
   }
   fillIdle();
-  var start = /^[1-5]$/.test(Q.get('count') || '') ? +Q.get('count') : 1;
+  var start = DAY ? 1 : /^[1-5]$/.test(Q.get('count') || '') ? +Q.get('count') : 1;
   if (start !== 1) setCount(start); else drawCommit();
 })();
