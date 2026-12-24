@@ -19,7 +19,7 @@ Stage 13, step 3. **Written by `handoff/tools/build-map.js`, never by hand:** ru
 | What | There are | In the map | Left out on purpose |
 |---|---|---|---|
 | Screens of `design/_nav.js` | 19 | 19 | 0 |
-| Their states | 142 | 142 | 0 |
+| Their states | 147 | 147 | 0 |
 | Components of `design/kit/inventory.md` | 81 | 80 | Share card: on no screen |
 | Tokens, primitives | 532 | 486 | 46 |
 | Tokens, roles | 139 | 139 | 0 |
@@ -42,7 +42,7 @@ The shell and the layers that wait shut. They are written once here and not repe
 | `#deposit-layer` | every screen | Dialog, Button, Payment panel, Field, Text field, Popover menu, Section head, Icon, Badge, Chosen method, Radio, Amount field, Segmented control, Text link, Deposit dock, Figure, Key-value line, Note line, Checkbox, Copyable value, Disclosure | `2.4-7`, `4.1-12`, `4.1-13`, `4.1-16` to `4.1-23`, `4.1-25` to `4.1-29`, `4.1-31` to `4.1-33`, `4.1-36`, `4.1-66`, `4.1-70` to `4.1-75`, `4.1-80`, `4.1-83`, `4.1-84`, `4.1-86` to `4.1-95`, `4.1-97`, `4.1-98`, `4.1-100`, `4.1-102`, `4.1-104`, `4.1-114`, `5.1-2`, `5.1-47`, `5.10-17`, `5.11-7`, `5.11-8`, `5.9-40`, `5.9-59`, `6.1-19`, `6.1-21`, `D329-2`, `G57`, `G73` to `G75`, `G83`, `G138`, `G162` |
 | Ticker, `.ticker` | all but Responsible play, System pages | Ticker, Feed tile, Media slot, Avatar, Icon, Rare mark | `G41` to `G45` |
 | `#signin-layer` | all but My items, Withdrawal | Dialog, Button, Icon, Sign-in block, Field, Checkbox | `0.4-12`, `0.4-15`, `2.4-6`, `2.4-7`, `2.4-9`, `2.4-11` to `2.4-14`, `4.1-23`, `5.11-39`, `5.11-41`, `G34`, `G71`, `G75`, `G83` |
-| `#gate-layer` | Case screen, Geo gate | Dialog, Button, Text link | `2.1-2`, `2.1-3`, `2.1-5` to `2.1-18`, `D348-8`, `G72`, `G74` |
+| `#gate-layer` | Case screen, Geo gate | Dialog, Button, Text link | `2.1-2`, `2.1-3`, `2.1-5` to `2.1-18`, `5.9-108`, `D348-8`, `D358-4`, `G72`, `G74` |
 | `#cashout-layer` | My items, Withdrawal | Dialog, Button, Tabs, Badge, Note line, Field, Popover menu, Text field, Key-value line | `5.1-34`, `5.1-40`, `5.1-45` to `5.1-56`, `5.1-58` to `5.1-62`, `G83`, `G162` |
 | `#filter-layer` | Case catalogue | Dialog, Button, Field, Text field, Range, Checkbox, Icon, Popover menu | `3.1-5` to `3.1-7`, `3.1-24`, `3.1-37` to `3.1-56`, `5.1-7`, `G90` |
 | `#exclude-layer` | Responsible play | Dialog, Button, Key-value line, Note line | `6.1-10`, `6.1-11`, `6.1-33`, `6.1-39` to `6.1-46`, `6.1-52`, `G83` |
@@ -101,7 +101,7 @@ Page `design/responsible.html`. In search: yes, so its node has a full SEO block
 | `.rp-head` | all | Breadcrumb, Page title, Icon, Text link | `6.1-53`, `6.1-57`, `6.1-58`, `6.1-61`, `G20`, `G34`, `G84`, `G85` |
 | Limits panel, `.limits` | all | Limits panel, Section head, Icon, Prose, Field, Text field, Popover menu, Button, Key-value line, Text link, Note line | `5.9-32`, `6.1-3` to `6.1-23`, `6.1-26` to `6.1-29`, `6.1-31` to `6.1-38`, `6.1-44`, `6.1-47` to `6.1-51`, `6.1-54`, `6.1-56`, `D327-4`, `D329-5`, `G74`, `G158`, `G160` |
 
-### 2.4 Sign in, 7 states
+### 2.4 Sign in, 9 states
 
 Page `design/signin.html`. In search: no, `noindex, follow`, so its node owes no SEO text. Address: `ia/docs/pages/seo.md`, row `2.4`.
 
@@ -116,7 +116,7 @@ Page `design/signin.html`. In search: no, `noindex, follow`, so its node owes no
 | `.observed` | `signin-dialog.html` | Section head, Icon, Note line, Text link | `G72`, `G116`, `G118` to `G123`, `G125` |
 | How this case works, `.case-how` | `signin-dialog.html` | How this case works, Section head, Icon | `G101`, `G104`, `G109`, `G110` |
 | `.settle-bar` | `signin-dialog.html` | Figure, Icon, Button | `G34` |
-| Dialog, `.dialog` | 6 of 7 | Dialog, Icon, Sign-in block, Field, Checkbox, Button, Text link, Note line, Status notice, Copyable value | `2.4-6` to `2.4-22`, `2.4-24`, `2.4-25`, `5.11-39`, `5.11-41`, `G34`, `G72`, `G74`, `G138`, `G163` |
+| Dialog, `.dialog` | 8 of 9 | Dialog, Icon, Sign-in block, Field, Checkbox, Button, Text link, Note line, Status notice, Copyable value | `2.4-6` to `2.4-22`, `2.4-24`, `2.4-25`, `5.11-39`, `5.11-41`, `D358-1`, `G34`, `G72`, `G74`, `G138`, `G163` |
 
 ### 3.3 Case screen, 14 states
 
@@ -294,15 +294,15 @@ Page `design/legal.html`. In search: yes, so its node has a full SEO block. Addr
 | Acts row, `.acts` | all | Acts row, Button | `0.9-73`, `G55`, `G71`, `G73` |
 | Status notice, `.notice` | `legal-changed.html`, `legal-superseded.html?account`, `legal-unpublished.html?account` | Status notice, Icon, Button, Note line | `0.9-8` to `0.9-13`, `0.9-42`, `0.9-67`, `0.9-86` to `0.9-91` |
 
-### 0.10 Support and contact, 10 states
+### 0.10 Support and contact, 13 states
 
 Page `design/support.html`. In search: yes, so its node has a full SEO block. Address: `ia/docs/pages/seo.md`, row `0.10`.
 
 | Zone | On which states | Components | Texts |
 |---|---|---|---|
-| `.sup-head` | all | Breadcrumb, Page title | `0.10-42`, `0.10-43`, `0.10-104`, `G74`, `G84`, `G85` |
-| `.sup` | 9 of 10 | Section head, Icon, Disclosure, Text link, Field, Popover menu, Text field, Text area, Acts row, Button, Note line, Figure group, Figure, Copyable value, Status notice, Key-value line | `0.10-3` to `0.10-14`, `0.10-16` to `0.10-18`, `0.10-20` to `0.10-22`, `0.10-24` to `0.10-27`, `0.10-29` to `0.10-31`, `0.10-33` to `0.10-35`, `0.10-37` to `0.10-39`, `0.10-41`, `0.10-53`, `0.10-55`, `0.10-57` to `0.10-63`, `0.10-66`, `0.10-68` to `0.10-77`, `0.10-81` to `0.10-103`, `0.10-105`, `0.10-106`, `5.9-109`, `D327-9`, `G1`, `G20`, `G21`, `G34`, `G71`, `G72`, `G87` to `G89`, `G138` |
-| `.sup-form` | `support-appeal.html?account` | Field, Text field, Text link, Text area, File picker, Button, Acts row, Note line | `0.10-44` to `0.10-56`, `0.10-107`, `0.10-108`, `G164` |
+| `.sup-head` | all | Breadcrumb, Page title | `0.10-42`, `0.10-43`, `0.10-104`, `D358-7`, `G74`, `G84`, `G85` |
+| `.sup` | 10 of 13 | Section head, Icon, Disclosure, Text link, Field, Popover menu, Text field, Text area, Acts row, Button, Note line, Figure group, Figure, Copyable value, Status notice, Key-value line | `0.10-3` to `0.10-14`, `0.10-16` to `0.10-18`, `0.10-20` to `0.10-22`, `0.10-24` to `0.10-27`, `0.10-29` to `0.10-31`, `0.10-33` to `0.10-35`, `0.10-37` to `0.10-39`, `0.10-41`, `0.10-53`, `0.10-55`, `0.10-57` to `0.10-63`, `0.10-66`, `0.10-68` to `0.10-77`, `0.10-81` to `0.10-103`, `0.10-105`, `0.10-106`, `5.9-109`, `D327-9`, `D358-9`, `G1`, `G20`, `G21`, `G34`, `G71`, `G72`, `G87` to `G89`, `G138` |
+| `.sup-form` | `support-appeal.html?account`, `support-appeal.html?d=region`, `support-appeal.html?d=other` | Field, Text field, Text link, Text area, File picker, Button, Acts row, Note line | `0.10-44` to `0.10-56`, `0.10-107`, `0.10-108`, `D358-5`, `D358-6`, `G164` |
 | Status notice, `.notice` | `support-nodispute.html`, `support-notfound.html` | Status notice, Icon | `0.10-64`, `0.10-65`, `0.10-78` to `0.10-80` |
 
 ## Which rung is which rarity
@@ -321,9 +321,9 @@ The class ends in the rung: `--r1` the rarest, `--r7` the commonest. The names a
 
 ## Texts that wait for an act
 
-356 of the 1416 texts in use were not met when the pages opened: they come after a press or in a state that no address opens. When each comes is in `handoff/docs/behaviour.md`; a text removed from the product is not counted.
+359 of the 1425 texts in use were not met when the pages opened: they come after a press or in a state that no address opens. When each comes is in `handoff/docs/behaviour.md`; a text removed from the product is not counted.
 
-`0.10-15`, `0.10-19`, `0.10-23`, `0.10-28`, `0.10-32`, `0.10-36`, `0.10-40`, `0.10-67`, `0.10-109` to `0.10-111`, `0.3-13`, `0.3-14`, `0.4-24`, `0.4-26` to `0.4-29`, `0.4-31`, `0.4-33`, `0.4-35`, `0.4-37`, `0.4-41`, `0.4-58`, `0.9-27`, `0.9-37`, `0.9-50`, `0.9-68`, `0.9-79`, `0.9-85`, `1.0-6`, `1.0-8`, `1.0-15`, `1.0-24`, `1.0-25`, `1.0-34`, `1.0-38`, `1.0-40`, `1.0-47`, `1.2-10` to `1.2-12`, `1.2-44`, `1.2-58`, `2.1-1`, `2.1-4`, `2.4-23`, `3.1-10`, `3.1-11`, `3.1-16`, `3.1-18`, `3.1-20`, `3.1-22`, `3.1-23`, `3.1-28`, `3.1-30`, `3.1-57`, `3.3-5`, `3.3-6`, `3.3-9`, `3.3-10`, `3.3-12`, `3.3-17`, `3.3-19`, `3.3-20`, `3.3-23`, `3.3-24`, `3.3-26` to `3.3-34`, `3.3-36`, `3.3-41`, `3.3-42`, `3.3-45` to `3.3-49`, `3.3-52` to `3.3-69`, `3.3-71` to `3.3-73`, `4.1-10`, `4.1-14`, `4.1-15`, `4.1-30`, `4.1-46`, `4.1-51`, `4.1-52`, `4.1-54`, `4.1-58`, `4.1-65`, `4.1-79`, `4.1-81`, `4.1-82`, `4.1-85`, `4.1-96`, `4.1-99`, `4.1-101`, `4.1-103`, `4.1-105` to `4.1-111`, `5.1-3`, `5.1-4`, `5.1-6`, `5.1-18`, `5.1-20` to `5.1-23`, `5.1-30` to `5.1-33`, `5.1-41`, `5.1-43`, `5.1-44`, `5.1-57`, `5.10-18`, `5.10-22`, `5.10-23`, `5.10-25` to `5.10-28`, `5.10-33`, `5.10-38`, `5.11-27`, `5.11-29`, `5.11-63`, `5.3-4` to `5.3-9`, `5.3-12`, `5.3-13`, `5.3-18`, `5.3-19`, `5.3-21`, `5.3-24`, `5.3-26`, `5.3-28` to `5.3-30`, `5.3-34`, `5.3-35`, `5.3-44`, `5.3-46`, `5.3-48`, `5.3-49`, `5.3-51`, `5.3-54` to `5.3-56`, `5.3-68`, `5.3-70`, `5.3-71`, `5.3-73` to `5.3-75`, `5.3-78` to `5.3-80`, `5.3-82`, `5.3-88`, `5.3-91` to `5.3-93`, `5.3-99`, `5.3-101`, `5.3-103` to `5.3-105`, `5.3-109`, `5.3-110`, `5.3-112`, `5.3-116`, `5.3-117`, `5.3-126`, `5.3-129`, `5.3-130`, `5.9-24`, `5.9-26`, `5.9-27`, `5.9-34`, `5.9-37`, `5.9-42`, `5.9-43`, `5.9-45`, `5.9-49`, `5.9-50`, `5.9-60`, `5.9-69`, `5.9-96`, `5.9-98`, `5.9-100`, `5.9-105`, `5.9-111` to `5.9-113`, `6.1-24`, `6.1-25`, `6.1-30`, `6.1-55`, `6.1-59`, `6.1-60`, `7.1-5`, `7.1-7`, `7.1-11`, `7.1-13`, `7.1-29`, `D327-1` to `D327-3`, `D327-5` to `D327-8`, `D327-10`, `D327-11`, `D329-1`, `D329-4`, `D329-6` to `D329-11`, `D329-14`, `D342-1` to `D342-3`, `D343-1`, `D343-3`, `D343-4`, `D343-6` to `D343-9`, `D344-3` to `D344-5`, `D344-7`, `D344-8`, `D344-11`, `D344-12`, `D345-1` to `D345-5`, `D345-7`, `D348-3`, `D348-6`, `D350-1`, `D350-6`, `D350-9`, `D354-1` to `D354-10`, `D354-14` to `D354-17`, `D357-1` to `D357-7`, `G2`, `G4` to `G7`, `G11` to `G17`, `G29`, `G30`, `G46`, `G47`, `G51`, `G52`, `G54`, `G60`, `G80`, `G82`, `G86`, `G95`, `G98` to `G100`, `G103`, `G107`, `G108`, `G128`, `G130`, `G132`, `G134`, `G140`, `G144`, `G146`, `G148`, `G152`, `G155`, `G157`, `G166` to `G169`, `G171`, `G174`, `G175`.
+`0.10-15`, `0.10-19`, `0.10-23`, `0.10-28`, `0.10-32`, `0.10-36`, `0.10-40`, `0.10-67`, `0.10-109` to `0.10-111`, `0.3-13`, `0.3-14`, `0.4-24`, `0.4-26` to `0.4-29`, `0.4-31`, `0.4-33`, `0.4-35`, `0.4-37`, `0.4-41`, `0.4-58`, `0.9-27`, `0.9-37`, `0.9-50`, `0.9-68`, `0.9-79`, `0.9-85`, `1.0-6`, `1.0-8`, `1.0-15`, `1.0-24`, `1.0-25`, `1.0-34`, `1.0-38`, `1.0-40`, `1.0-47`, `1.2-10` to `1.2-12`, `1.2-44`, `1.2-58`, `2.1-1`, `2.1-4`, `2.4-23`, `3.1-10`, `3.1-11`, `3.1-16`, `3.1-18`, `3.1-20`, `3.1-22`, `3.1-23`, `3.1-28`, `3.1-30`, `3.1-57`, `3.3-5`, `3.3-6`, `3.3-9`, `3.3-10`, `3.3-12`, `3.3-17`, `3.3-19`, `3.3-20`, `3.3-23`, `3.3-24`, `3.3-26` to `3.3-34`, `3.3-36`, `3.3-41`, `3.3-42`, `3.3-45` to `3.3-49`, `3.3-52` to `3.3-69`, `3.3-71` to `3.3-73`, `4.1-10`, `4.1-14`, `4.1-15`, `4.1-30`, `4.1-46`, `4.1-51`, `4.1-52`, `4.1-54`, `4.1-58`, `4.1-65`, `4.1-79`, `4.1-81`, `4.1-82`, `4.1-85`, `4.1-96`, `4.1-99`, `4.1-101`, `4.1-103`, `4.1-105` to `4.1-111`, `5.1-3`, `5.1-4`, `5.1-6`, `5.1-18`, `5.1-20` to `5.1-23`, `5.1-30` to `5.1-33`, `5.1-41`, `5.1-43`, `5.1-44`, `5.1-57`, `5.10-18`, `5.10-22`, `5.10-23`, `5.10-25` to `5.10-28`, `5.10-33`, `5.10-38`, `5.11-27`, `5.11-29`, `5.11-63`, `5.3-4` to `5.3-9`, `5.3-12`, `5.3-13`, `5.3-18`, `5.3-19`, `5.3-21`, `5.3-24`, `5.3-26`, `5.3-28` to `5.3-30`, `5.3-34`, `5.3-35`, `5.3-44`, `5.3-46`, `5.3-48`, `5.3-49`, `5.3-51`, `5.3-54` to `5.3-56`, `5.3-68`, `5.3-70`, `5.3-71`, `5.3-73` to `5.3-75`, `5.3-78` to `5.3-80`, `5.3-82`, `5.3-88`, `5.3-91` to `5.3-93`, `5.3-99`, `5.3-101`, `5.3-103` to `5.3-105`, `5.3-109`, `5.3-110`, `5.3-112`, `5.3-116`, `5.3-117`, `5.3-126`, `5.3-129`, `5.3-130`, `5.9-24`, `5.9-26`, `5.9-27`, `5.9-34`, `5.9-37`, `5.9-42`, `5.9-43`, `5.9-45`, `5.9-49`, `5.9-50`, `5.9-60`, `5.9-69`, `5.9-96`, `5.9-98`, `5.9-100`, `5.9-105`, `5.9-111` to `5.9-113`, `6.1-24`, `6.1-25`, `6.1-30`, `6.1-55`, `6.1-59`, `6.1-60`, `7.1-5`, `7.1-7`, `7.1-11`, `7.1-13`, `7.1-29`, `D327-1` to `D327-3`, `D327-5` to `D327-8`, `D327-10`, `D327-11`, `D329-1`, `D329-4`, `D329-6` to `D329-11`, `D329-14`, `D342-1` to `D342-3`, `D343-1`, `D343-3`, `D343-4`, `D343-6` to `D343-9`, `D344-3` to `D344-5`, `D344-7`, `D344-8`, `D344-11`, `D344-12`, `D345-1` to `D345-5`, `D345-7`, `D348-3`, `D348-6`, `D350-1`, `D350-6`, `D350-9`, `D354-1` to `D354-10`, `D354-14` to `D354-17`, `D357-1` to `D357-7`, `D358-2`, `D358-3`, `D358-8`, `G2`, `G4` to `G7`, `G11` to `G17`, `G29`, `G30`, `G46`, `G47`, `G51`, `G52`, `G54`, `G60`, `G80`, `G82`, `G86`, `G95`, `G98` to `G100`, `G103`, `G107`, `G108`, `G128`, `G130`, `G132`, `G134`, `G140`, `G144`, `G146`, `G148`, `G152`, `G155`, `G157`, `G166` to `G169`, `G171`, `G174`, `G175`.
 
 ## What a component reads
 

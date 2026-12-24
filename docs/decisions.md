@@ -9670,3 +9670,15 @@ The atoms keep their places for their own reason: a component measures its neare
 **The recount.** Three steps, then the answer. **Rejected:** a wait added in the product to look like work; only the prototype plays one, since it hashes nothing.
 
 **The Button's three dots** had a size only on a priced button, so any other busy act showed a blank. They carry their own size now.
+
+## D-358. An appeal speaks of any decision, and every way in has its failure
+
+24 December 2026. **The founder's yes to the batch** (translated). Backlog 60 and 71.
+
+**The appeal.** It knew one decision, a paused withdrawal, and showed it to everybody: a guest who opened it read somebody else's restriction. Now it speaks of the decision it was opened from. A country closed by mistake arrives with the gate's reason and asks where the person is; the gate's button leads there, as `gate.md` 7.5 asked. A guest who comes by themselves names the decision. An account keeps its restriction.
+
+**The sign in.** Google, Discord and X get the two pages Steam had, with their names. Their owners are asked to wait, not sent to another door: an account opens by the way it was made. Whether a linked Steam may open it too is row 23 of "Not decided".
+
+**Rejected:** a list of decisions on the form, since `support.md` section 3 forbids a selector that rewrites the fields; four more pages that would repeat two.
+
+**Left as it is:** the pages of an answer speak of a restriction. A guest gets the answer by e-mail.

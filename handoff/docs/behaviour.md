@@ -55,7 +55,7 @@ Every page of the four nodes of this flow, 29 in all.
 | 1.2 | No observed rate | The block of observed rates is replaced by one line with a link, `3.3-25` | Open, or Provably fair | `case-nocounter.html` |
 | 1.3 | The check runs | One line, no control. Escape closes it and nothing follows. In the build it must not flash when the answer is instant | Waits for the answer | `gate.html`; `gate.md` section 6 |
 | 1.3 | Open, with a cap | The cap in words, Continue and Not now at equal weight | Sign in, or back to reading | `gate-staged.html` |
-| 1.3 | Closed by law | The refusal, its ground in one sentence, how to say the check is wrong, `2.1-1` to `2.1-4` | Support, Provably fair, Keep browsing | `gate-blocked.html` |
+| 1.3 | Closed by law | The refusal, its ground in one sentence, how to say the check is wrong, `2.1-1` to `2.1-3`, `D358-4` | Appeal, Provably fair, Keep browsing | `gate-blocked.html` |
 | 1.3 | Not launched | The default for every country with no signed row. It is our fact, not a verdict on the law, `2.1-7` | The same three | `gate-notlaunched.html`; `gate.md` section 7.1 |
 | 1.3 | The check failed | Says we could not check, not that the country is refused, `2.1-14`. Closed until the check works | The same three | `gate-unavailable.html`; `D-138` |
 | 1.4 | Dialog over the case | The Sign in block in a Dialog | Declarations | `signin-dialog.html` |
@@ -66,6 +66,7 @@ Every page of the four nodes of this flow, 29 in all.
 | 1.4 | On the way to the provider | The pressed button is busy, a line says the person comes back, `D357-4`, `D357-5` | None until the provider opens; closing the layer stays here. Past 10 seconds: Steam is down, below | `case.html`; `?steam=down` plays a Steam that does not answer; `kit.js`, `D-357` |
 | 1.5 | Steam answered and we could not confirm | Status notice, whose side it is on, a reference for support, `2.4-21` to `2.4-23` | Try again starts from the declarations; never a password field | `signin-steam-refused.html`; `signin.md` section 5 |
 | 1.5 | Steam is down | Status notice, no promised time, no spinner, no automatic retry, `2.4-24`, `2.4-25` | The cases, still readable | `signin-steam-unavailable.html`; `signin.md` section 6 |
+| 1.5 | Google, Discord or X is down, or its answer could not be confirmed | The same two pages with its name, `D358-1` to `D358-3` | Try again: an account opens by the way it was made | `signin-steam-unavailable.html?by=google`, `signin-steam-refused.html?by=google`; `?google=down` on a page with sign in plays the wait; `kit.js`, `D-358` |
 | 1.6 | Signed in, enough money | Commit block, state funded | Open | `case.html?account` |
 | 1.6 | Several chosen | The total for all, one hash for each | Open | `case.html?account&count=2`, `case.html?account&count=5` |
 | 1.6 | Open is off the screen, on a phone | A bar above the Bottom bar: the count, RTP, the total and the same act, `D357-1` to `D357-3` | A press brings the page to the stage and opens; a refusal goes to its reason | `case.html?account`, scrolled; `stage.js`, `D-357` |
@@ -513,6 +514,9 @@ Thirty three pages of nodes 0.3, 0.4, 0.9 and 0.10.
 | 6.6 | Not published yet | That there is nothing to read and nothing was agreed, `0.9-90`. Never placeholder law | Ask us | `legal-unpublished.html` |
 | 6.7 | Support | Questions and the form. **The list of the person's tickets, `0.10-105`, is shown to an account only** | Send | `support.html`; `support.md` section 7 |
 | 6.9 | The appeal | The decision, our reason, the terms it was taken under, the person's words, evidence | Send | `support-appeal.html` |
+| 6.9 | The appeal, a country closed by mistake | The gate's decision and reason; where the person is, `D358-5`, `D358-6` | Send; an empty field is refused in place | `support-appeal.html?d=region`, `support.js`, `D-358` |
+| 6.9 | The appeal, any decision | A guest names the decision, `D358-7`, `D358-8` | The same | `support-appeal.html` without an account |
+| 6.8 | Sent, about a country or another decision | The number, the deadline, `D358-9`; nothing about a balance | Waits for the answer by e-mail | `support-submitted.html?d=region`, `?d=other` |
 | 6.8 | Sent | The number to copy and the deadline | Waits | `support-submitted.html` |
 | 6.10 | Waiting on the person | What we asked for | Reply; the turn passes to us | `support-waiting.html` |
 | 6.10 | Answered | The answer with its reason | The account | `support-answered.html` |
@@ -595,6 +599,7 @@ Nothing here may be guessed by the person who builds. The founder accepted the d
 | 20 | How does an upgrade work: the chance and its return, the least and the most; does anything come back on a miss; which limits close it; what happens to it on a restricted account? | Nothing: node 8.3 is `LATER` | the founder; the restriction, a lawyer | None accepted. First walk the baseline's own page: nobody has, `research/docs/baseline.md` holds its address only. `research/docs/ux-patterns.md`, Pattern D: competitors give a small item back |
 | 21 | How does rakeback work: the rate, what it is counted from, the rounding, the start, the end? Is it a sum owed or a bonus, which node 4.1 may not show as a total built up? Does a limit or a restriction stop its move to the balance? Is the rate shown before a deposit? What is loyalty in the same node? | Nothing: node 8.5 is `LATER` | the founder; the restriction, a lawyer | None accepted. `research/docs/aarrr.md` holds competitors' rates only; `research/docs/personas.md` wants the rate before a deposit |
 | 22 | May the address given for a receipt or to Support be used for the letter about a late withdrawal? Must an address be confirmed by a link before we write to it? | Settings saves an address without confirming it; its line says which address is used, `D354-12` | a lawyer; the confirmation, the engineer | If the answer to the first is no, only the address in Settings is used and the second sentence of `D354-12` goes |
+| 23 | A person made an account with Google and linked Steam. May they sign in with Steam? | The pages say an account opens by the way it was made; no second way in is drawn, `D-137` | the founder, with the engineer | Yes for a linked Steam, once the build can prove it is the same person; then `D358-2` names it as the other way |
 
 ## Decided for the build
 

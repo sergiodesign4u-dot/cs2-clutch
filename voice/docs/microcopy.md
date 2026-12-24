@@ -1945,3 +1945,12 @@ The word "tested" leaves the product: nobody outside has tested the return. The 
 | D357-5 | Sign in, on the way out | You sign in on {provider}'s own page, then come back here. | under the declarations |
 | D357-6 | Provably fair, the recount | Recomputing | the pressed button |
 | D357-7 | Provably fair, the recount | Server seed checked against its published hash. Client seed and nonce added. Ticket worked out | three steps, the ticket beside the last |
+| D358-1 | Sign in, the provider does not answer | {provider} is not answering right now | the notice; Steam keeps `2.4-24` and `2.4-25` |
+| D358-2 | Sign in, the provider does not answer | This is on {provider}'s side. An account made with {provider} opens only with {provider}, so try again shortly. Everything public still works without an account. | Google, Discord, X |
+| D358-3 | Sign in, the identity was not confirmed | {provider} returned an identity we could not verify. We got an answer from {provider} and could not confirm it was you. | `2.4-21`, `2.4-22` with the name |
+| D358-4 | The country is closed by law | Not in this region? Appeal below, we answer within {n} hours. | replaces `2.1-4`; the button: Appeal this |
+| D358-5 | The appeal, about a country | Region closed to opening cases, {date}, {time} | the decision; the reason is the gate's own |
+| D358-6 | The appeal, about a country | The country and region you are in now | the field in place of the round |
+| D358-7 | The appeal, any decision | Name the decision. We find the rest of the record. | under the title |
+| D358-8 | The appeal, any decision | Our reason, if we gave one; The round or transaction, if there is one | two optional fields |
+| D358-9 | The appeal, sent | We answer at the address you gave, with what we decided and why. | about a country, also: You can still browse while the appeal is open. |

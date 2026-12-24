@@ -99,7 +99,9 @@ window.DESIGN_NAV = {
         { node: '2.4', label: 'Press refused, nothing declared',  file: 'signin-blocked.html',          grey: 'signin-blocked.html' },
         { node: '2.4', label: 'Consent given',                    file: 'signin-consent-given.html',    grey: 'signin-consent-given.html' },
         { node: '2.5', label: 'Steam refused',                    file: 'signin-steam-refused.html',    grey: 'signin-steam-refused.html' },
-        { node: '2.6', label: 'Steam unavailable',                file: 'signin-steam-unavailable.html', grey: 'signin-steam-unavailable.html' }
+        { node: '2.5', label: 'Google refused, or Discord, or X', file: 'signin-steam-refused.html?by=google' },
+        { node: '2.6', label: 'Steam unavailable',                file: 'signin-steam-unavailable.html', grey: 'signin-steam-unavailable.html' },
+        { node: '2.6', label: 'Google unavailable, or Discord, or X', file: 'signin-steam-unavailable.html?by=google' }
       ] },
     { node: '3.3', name: 'Case screen', page: 'design/case.html',
       about: 'The case, the open and the outcome on one page, assembled from the kit since D-236: the shell, the Case stage and the Commit block played by design/system/js/stage.js, the kit\'s drop table and best drops, and the case\'s four one-off blocks, compared beside the case screen v4, the founder\'s picks of D-213 and D-214, its motion carried whole. Press Open signed in; ?land= decides what lands. The three states D-215 owed are pages of their own. Passed its gate on 20 Nov 2026.',
@@ -275,7 +277,10 @@ window.DESIGN_NAV = {
       states: [
         { node: '0.10', label: 'Support', file: 'support.html?account', grey: 'support.html' },
         { node: '0.10', label: 'The appeal', file: 'support-appeal.html?account', grey: 'support-appeal.html' },
+        { node: '0.10', label: 'The appeal, a country closed by mistake', file: 'support-appeal.html?d=region' },
+        { node: '0.10', label: 'The appeal, any decision, no account', file: 'support-appeal.html?d=other' },
         { node: '0.10', label: 'Sent', file: 'support-submitted.html?account', grey: 'support-submitted.html' },
+        { node: '0.10', label: 'Sent, about a country', file: 'support-submitted.html?d=region' },
         { node: '0.10', label: 'Waiting on you', file: 'support-waiting.html', grey: 'support-waiting.html' },
         { node: '0.10', label: 'Answered', file: 'support-answered.html', grey: 'support-answered.html' },
         { node: '0.10', label: 'Past our deadline', file: 'support-deadline.html', grey: 'support-deadline.html' },

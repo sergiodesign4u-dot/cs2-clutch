@@ -424,3 +424,5 @@ From `markets.md` section 9, and they are the register's rules rather than this 
 | **The conversion cost of the gate** | Row `B3` says compliance rather than conversion, and the cost is measured separately with **target `[?]`**. It has had no target since the backlog was written | Founder. Carried in `CLAUDE.md` as one of the marks that travel with the backlog |
 
 **And what belongs elsewhere.** The wording of every message: stage 05, which takes the drafts in sections 7 and 8 as a requirement of what information must be present rather than as final copy. How the dialog looks: stages 06 and 07. ~~Where the market statement sits in the footer: `0.2`, already specified.~~ **The footer holds no market statement since `D-136`.** The register itself: `0.12`.
+
+**Updated 24 December 2026, `D-358`:** section 7.5 is wired: the blocked state's first button opens the appeal with this decision filled in, where it opened Support.

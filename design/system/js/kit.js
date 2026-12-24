@@ -323,18 +323,32 @@
 
   /* the way out to Steam and back (moment 39): the pressed act is busy and says where it goes, the line says the person comes back, a second press does
      nothing, and closing the layer stays here. It never waits without an end (signin.md 6.3): past its limit it says Steam is not answering. Here the
-     trip is played, .9s; ?steam=down plays a Steam that does not answer, 3s, where the product waits 10 */
+     trip is played, .9s; ?steam=down plays a Steam that does not answer, 3s, where the product waits 10; ?google=down, ?discord=down and ?x=down play
+     the other three */
   function leave(go) {
     var s = go.closest('[data-signin]'), l = go.closest('.dialog__layer'), why = s.querySelector('.signin__why'), all = s.querySelectorAll('[data-go]');
-    var who = go.textContent.trim().replace(/^Sign in with /, ''), was = go.innerHTML, down = who === 'Steam' && /[?&]steam=down\b/.test(location.search);
+    var who = go.textContent.trim().replace(/^Sign in with /, ''), was = go.innerHTML, by = who.toLowerCase(), down = new RegExp('[?&]' + by + '=down\\b').test(location.search);
     s.setAttribute('data-leaving', ''); go.style.width = go.offsetWidth + 'px'; go.setAttribute('aria-busy', 'true');
     go.innerHTML = '<span>' + (who === 'Steam' ? 'Opening Steam' : who) + '<span class="button__dots" aria-hidden="true"><i></i><i></i><i></i></span></span>';
     all.forEach(function (a) { a.setAttribute('aria-disabled', 'true'); });
     why.innerHTML = '<p class="note">You sign in on ' + (who === 'Steam' ? 'Steam' : who) + '\u2019s own page, then come back here.</p>'; KitAppear(why.firstChild);
     function stay() { s.removeAttribute('data-leaving'); go.style.width = ''; go.removeAttribute('aria-busy'); go.innerHTML = was; all.forEach(function (a) { a.removeAttribute('aria-disabled'); }); why.innerHTML = ''; removeEventListener('pageshow', back2); }
     function back2(e) { if (e.persisted) stay(); } addEventListener('pageshow', back2); /* Back from Steam finds the form as it was */
-    setTimeout(function () { if (l && l.hidden) return stay(); location.href = down ? 'signin-steam-unavailable.html' : go.href; }, down ? 3000 : 900);
+    setTimeout(function () { if (l && l.hidden) return stay(); location.href = down ? 'signin-steam-unavailable.html' + (by === 'steam' ? '' : '?by=' + by) : go.href; }, down ? 3000 : 900);
   }
+
+  /* the two pages of a sign in that failed name the provider it was: Steam as written, another by ?by= (D-358). An account made with Google, Discord or X
+     opens only with it, so this page asks to wait for that one and never sends its owner through another door */
+  (function () {
+    var by = { google: 'Google', discord: 'Discord', x: 'X' }[(/[?&]by=(\w+)/.exec(location.search) || [])[1]], n = d.querySelector('.signin__fail .notice'); if (!by || !n) return;
+    var h = n.querySelector('.notice__h'), p = n.querySelector('.notice__p'), key = by.toLowerCase();
+    d.title = d.title.replace('Steam', by); h.textContent = h.textContent.replace('Steam', by);
+    if (/unavailable/.test(location.pathname)) {
+      n.querySelector('.notice__mark .icon').className = 'icon icon--' + key;
+      p.innerHTML = '<b>This is on ' + by + '\u2019s side.</b> An account made with ' + by + ' opens only with ' + by + ', so try again shortly. Everything public still works without an account.';
+      n.querySelector('.notice__acts').innerHTML = '<a class="button button--primary button--m" href="signin.html">Try again</a><a class="button button--ghost button--m" href="catalogue.html">See the cases</a>';
+    } else p.innerHTML = p.innerHTML.replace('Steam', by);
+  })();
 
   /* the sign in declarations, D-58 */
   var whyN = 0;
