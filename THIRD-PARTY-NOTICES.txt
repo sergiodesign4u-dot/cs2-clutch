@@ -50,10 +50,11 @@ cover it.
    Their addresses were read from the dataset ByMykel/CSGO-API, MIT License.
 
 7. PICTURES MADE AFTER ANOTHER PRODUCT'S
-   Some case covers, daily case pictures, mode pictures and the page ground in
-   design/ were generated as variations of pictures on an existing case opening
-   site. The author claims no rights in what they take from those pictures.
-   They stand here as a design study and will be drawn again before any launch.
+   Early case covers and mode pictures, October 2026, were generated as
+   variations of pictures on an existing case opening site. The product no longer
+   draws them. The frozen studies in design/v4/ may still show some of them, and
+   the author claims no rights in what they take from those pictures. How each
+   picture the product draws was made stands in design/visuals/README.md.
 
 8. SCREENSHOTS AND QUOTES IN THE RESEARCH, research/ and docs that cite it
    Pages of other products, reviews and forum posts are shown as sources, for

@@ -46,7 +46,7 @@ python3 handoff/tools/serve.py
 
 **All thirteen stages are closed.** The whole product is in colour: 19 of 19 screens, 133 of 133 grey pages. [The last stage and its contract](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#contract) · [the last audit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/audit-close.html)
 
-**After the handoff:** six batches are done. `D-341`: backlog 55, 57, 67 and 68. `D-342`: 43, 45, 49 and 50. `D-343`: 44, 46 and 51. `D-344`: 38, the daily cases. `D-345`: 32 and 41, one visit is one account and a picture for a shared result. `D-346`: 34 in part, lighter pages.
+**After the handoff:** six batches are done. `D-341`: backlog 55, 57, 67 and 68. `D-342`: 43, 45, 49 and 50. `D-343`: 44, 46 and 51. `D-344`: 38, the daily cases. `D-345`: 32 and 41, one visit is one account and a picture for a shared result. `D-346`: 34 in part, lighter pages. `D-347`: 48, the case covers stay.
 
 **Next:** not chosen yet. The open rows stand in [the backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog).
 

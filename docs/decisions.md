@@ -9522,3 +9522,17 @@ The atoms keep their places for their own reason: a component measures its neare
 **Rejected.** Pressing the story harder: at 2.4 MB on a desktop the near snow began to soften. AV1 in its place: at the same likeness it came out larger. One style file: this repository is read without a build, and the published server already packs the text to about a quarter; it is the build's work.
 
 **New values.** 22 `--art-*` pictures in `art.css`; `--art-banner-plate`, `--art-banner-glow` and the five `--art-daily-*` point to the lighter copies.
+
+## D-347. The case covers stay, and backlog 48 closes: the pictures in the product are already ours
+
+24 December 2026. **The founder: "by no means, the cases are simply repulsive, we leave these ones, they look more or less like ours, all the more so since we generated them ourselves" (translated)**, over a row of today's Ironbound, Warsteel, Coldfront, Nightfall and Emberforge.
+
+**What was tried.** Three new forms for Ironbound, drawn by Codex from words alone: an iron strongbox from the front, a glossy box, an armoury cabinet. Then the strongbox in four themes beside today's four. All refused.
+
+**Decided.** The covers stay as they are: one long travel case, one angle, a theme and its own details in each. No new form is proposed for them unless the founder asks.
+
+**The premise was wrong, and it was mine.** Backlog 48 and `D-332` said the covers, daily tiers, mode pictures and ground began as variations of the baseline's (`D-194`, `D-196`). Those pictures were replaced on 1 and 2 November 2026. By the call records in `design/visuals/README.md`: the covers grew from the founder's own Welcome case and the base made after it (`D-230`); the mode pictures from this project's own comp A, or from words; the daily tiers from our own Silver, first drawn from words; the ground from words.
+
+**What the records do not settle.** Two things. The first Silver's prompt mentions a style reference, while the call lists no input picture. And nobody has compared the finished pictures with other sites by eye, one by one.
+
+**Changed.** Backlog 48 is closed. `THIRD-PARTY-NOTICES.txt`, section 7, now speaks of the early pictures only. `D-332`'s "drawn again before a real launch" no longer holds. The trial pictures and their page left for `_archive/`; the product did not change.
