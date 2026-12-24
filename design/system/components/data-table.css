@@ -3,8 +3,8 @@
  * beside it (never in a tooltip), a row whose proof does not check out marked mismatched. Design principle 1: every chance and every value is
  * printed where it can be checked.
  * Page: design/kit/data-table.html. The drop table stands on three coloured screens: the case screen, and Deposit and Sign in as the case shown in
- *   their dialogs (design/kit/inventory.md, Data table). The ledger stands on no coloured screen yet (grey only, wireframes/history-*.html and
- *   withdraw.html): it waits for the history, node 5.9, at the rollout.
+ *   their dialogs (design/kit/inventory.md, Data table). The ledger stands on History: Deposits, Withdrawals and
+ *   Cash out, node 5.9.
  * Holds: Drop card (.drop-card--fit, every row of the drop table), Note line (.note--stamp .note--soft, the stamp under it), Text link (.link, a
  *   way on in a ledger's reason), Empty state (where a ledger has no rows, the table gives way to it). It places them and never restyles them.
  * States: none of its own, it is not interactive. A row's state is data the product sets: data-state="mismatch" on a ledger row.
@@ -78,6 +78,9 @@
   .data-table--ledger tbody tr:has(.data-table__what) > td.data-table__num { grid-column: 2; grid-row: 1; align-self: center; align-items: center; flex-wrap: nowrap; gap: var(--space-1); font-size: var(--size-text); }
   .data-table--ledger tbody tr > td:has(> .data-table__state) { grid-row: 2; }
   .data-table--ledger tbody tr > td:has(> .data-table__state)::before, .data-table--ledger tbody tr > td:has(> .data-table__what)::before, .data-table--ledger tbody tr:has(.data-table__what) > td.data-table__num::before { content: none; }
+  /* the first figure is the row's sum; any other is a line with its label, as the rest of the card is (D-356) */
+  .data-table--ledger tbody tr:has(.data-table__what) > td.data-table__num ~ td.data-table__num { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; align-items: center; font-size: inherit; }
+  .data-table--ledger tbody tr:has(.data-table__what) > td.data-table__num ~ td.data-table__num::before { content: attr(data-l); }
 }
 
 /* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text. A ledger row's sum under what it is. */

@@ -58,7 +58,7 @@ Primary persona is The Opener. `primary` does work, it does not only label: when
 
 Design principles, in priority order:
 
-1. **Trust is the product.** Every visual and interaction decision answers first: does this help the user believe the drop is honest. Provable fairness is the brand, not a footnote, and since 11 August 2026 the word brand carries a stated limit: it means the product is built so that its own numbers are checkable, not that a verifier is what persuades a sceptic. What answers the doubt people actually record is published chance, current value and tested RTP at the moment of spending. Nothing is cut by this limit, one claim is. `docs/decisions.md` D-14.
+1. **Trust is the product.** Every visual and interaction decision answers first: does this help the user believe the drop is honest. Provable fairness is the brand, not a footnote, and since 11 August 2026 the word brand carries a stated limit: it means the product is built so that its own numbers are checkable, not that a verifier is what persuades a sceptic. What answers the doubt people actually record is published chance, current value and RTP at the moment of spending. Nothing is cut by this limit, one claim is. `docs/decisions.md` D-14.
 2. **Motion serves emotion, not decoration.** Animation amplifies the reveal, signals outcomes, keeps the platform alive. Motion without an emotional or informational job gets cut.
 3. **Clarity at every risk moment.** Where money is about to be spent, odds, cost and expected value are visible and legible. Cost never hides inside excitement.
 4. **Dark and electric, never heavy.** High energy, neon accented, premium dark. The main stage, not a back room.

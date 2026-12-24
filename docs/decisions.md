@@ -9646,3 +9646,13 @@ The atoms keep their places for their own reason: a component measures its neare
 **The rounds.** Fourteen is right and "ten" was old: four sold rounds of the morning of 21 August joined the ten of `D-142` on 23 December. The rounds stood in `samples.js` already, but nothing said which of them are this person's. `KitMine` says it now, with what became of each item, and `samples-check.js` holds every row of History, its Items, the public profile and My items to it, 132 rows, with the sum of what is held.
 
 **Left as they are.** The grey pages and the closed audits, which quote the old label. Principle 1 in `CLAUDE.md` still says "tested RTP": that file changes only on the founder's own word.
+
+## D-356. A ledger row takes a second figure on a phone, and principle 1 says RTP
+
+24 December 2026. **The founder's yes to all three** (translated). Backlog 66 and 70.
+
+**The ledger.** On a phone every figure of a row was put into the same corner, so a second one lay over the first. The first figure stays beside the item, any other is a line with its label. No page of today has two, so nothing on the screens moves; rakeback and upgrades will need it. The sample stands on `design/kit/data-table.html`, whose text also said the ledger is on no screen and turns at 600px: it stands on History and turns at 960px.
+
+**Principle 1 in `CLAUDE.md`** reads "published chance, current value and RTP", after `D-355`.
+
+**The stand's geometry page** no longer scrolls sideways on a phone: a long value wraps.

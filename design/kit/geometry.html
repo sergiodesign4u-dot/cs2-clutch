@@ -21,7 +21,7 @@
 <style>
   .ge-row { display: grid; grid-template-columns: 180px 64px minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line-soft); font-size: 12px; }
   @media (width < 37.5rem) { .ge-row { grid-template-columns: minmax(0, 1fr) 56px; } .ge-row > :last-child { grid-column: 1 / -1; } }
-  .ge-row > * { min-width: 0; }
+  .ge-row > * { min-width: 0; overflow-wrap: anywhere; } .ge-row > .n { white-space: normal; }
   .ge-row > div { overflow: hidden; }
   .ge-bar { height: 16px; border-radius: 3px; background: var(--bg-lit); max-width: 100%; }
   .ge-gap { display: flex; align-items: center; }
