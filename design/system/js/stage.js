@@ -144,7 +144,8 @@
     var lead = Math.min(nodes.length, Math.ceil((p0 + view) / size) + 1);
     while (nodes.length > lead) run.removeChild(run.lastChild);
     strip(res).slice(AT - LEAD).forEach(function (x) { run.appendChild(card(x)); });
-    var at = lead + LEAD, jitter = (Math.random() - .5) * cardSz * .44, end = at * size + cardSz / 2 - view / 2 + jitter;
+    var at = lead + LEAD, jitter = (Math.random() - .5) * cardSz * .44, from = axis === 'x' ? nodes[at].offsetLeft : nodes[at].offsetTop, end = from + cardSz / 2 - view / 2 + jitter;
+    size = from / at; /* the step read over the whole run: one step read alone is rounded, and forty of them drift off the line (D-349) */
     function set(v) { paint.forEach(function (n) { n.style.setProperty('--stage-charge', v); }); }
     function phase(v) { paint.forEach(function (n) { n.setAttribute('data-spin', v); }); }
     function mark(i) { for (var k = Math.max(0, i - 2); k < Math.min(nodes.length, i + 3); k++) nodes[k].classList.toggle('is-at', k === i); }

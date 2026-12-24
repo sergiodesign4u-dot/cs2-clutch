@@ -94,7 +94,7 @@
 .case-stage__band::before { top: 0; } .case-stage__band::after { bottom: 0; }
 .case-stage:not([data-count="1"]) .case-stage__band { opacity: 0; scale: 1 0; transition: opacity .2s, scale .24s var(--motion-ease-fold); }
 .case-stage__run { position: absolute; left: 0; top: 50%; display: flex; gap: var(--space-3); width: max-content; translate: 0 -50%; animation: case-stage-band 60s linear infinite; }
-.case-stage__run.is-driven { animation: none; } /* a run stage.js moves frame by frame stops its idle drift: a state of the run, not an inline style (stage 07 step 7, D-254, Codex SH-03) */
+:is(.case-stage__run, .case-stage__col-run).is-driven { animation: none; } /* a run stage.js moves frame by frame, the band or a column (D-349), stops its idle drift: a state of the run, not an inline style (stage 07 step 7, D-254, Codex SH-03) */
 @keyframes case-stage-band { to { transform: translateX(calc(-50% - var(--space-1-5))); } } /* half the run and half its gap: the second copy of the nine takes the first one's place */
 .case-stage__band .case-stage__card { flex: none; width: var(--stage-card-w); height: var(--stage-card-h); }
 
@@ -213,6 +213,7 @@
 @media (prefers-reduced-motion: reduce) {
   .case-stage__run { animation: none; translate: -25% -50%; }
   .case-stage__col-run { animation: none; translate: 0 -20%; }
+  .case-stage__run.is-driven { translate: 0 -50%; } .case-stage__col-run.is-driven { translate: none; } /* a landed run stands where stage.js puts it, without the still showcase's shift (D-349) */
   .case-stage__mark, .case-stage__mark::after, .case-stage__mark svg, .case-stage__ptr, .case-stage__line, .case-stage__cells { transition: none; animation: none; }
   .case-stage[data-count] :is(.case-stage__band, .case-stage__col:nth-child(n), .case-stage__cells > i, .case-stage__rest, .case-stage__card) { transition: none; } /* as strong as the count's own rules, which it lost to until D-305 */
   .case-stage[data-phase="won"] .case-stage__flood { animation: none; opacity: 1; scale: 1 1; }

@@ -9550,3 +9550,15 @@ The atoms keep their places for their own reason: a component measures its neare
 **Assumed, for the founder to overturn.** Send to Steam refuses beside Cash out. A banner that ended in view stays until the next visit.
 
 **Still open.** A lawyer reads 52 and 53 before release. Whether a case may be opened from a frozen balance is not decided: `behaviour.md`, "Not decided", row 1. The pages of an upheld restriction still lead to the usual My items, because what happens to the money there is the same open row.
+
+## D-349. Two to five cases stop on what they won
+
+24 December 2026. **The founder, from a real phone and a desktop: opening two cases or more, the reels "stop very strangely, crawl off somewhere and do not show what dropped" (translated)**, with a picture of four columns dimmed and no card lit.
+
+**What was wrong.** A column never moved the way the script told it to. The rule that stops the idle drift for a driven run named the band only, so in a column the drift's css animation won over the script's position. The columns crawled at rest speed, everything dimmed at the landing, and the won card stood 2 to 16 cards away from the line. The result itself was right, on the outcome and in My items. It had been so since stage 07 step 7, 25 November 2026 (`D-254`), when an inline style became a class.
+
+**Two more, found by the same measurement.** With less motion every open, one case included, landed off the line: the still showcase's shift stayed on the run. And the step between two cards was read from one rounded pair, which put a column up to about 15px off over forty cards.
+
+**Changed.** `case-stage.css`: a driven run, band or column, has no drift and no shift. `stage.js`: the stop is read from the won card itself. The curve, the durations and the small random offset inside the card stay as they were.
+
+**Why nobody saw it.** The checks read the outcome, which was right. `design/kit/tools/reel-check.js` now reads the landing: the won card under the line, and still there half a second later, with motion and without.
