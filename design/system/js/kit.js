@@ -48,10 +48,31 @@
     spent: function () { try { return parseFloat(sessionStorage.getItem('cs2-paid')) || 0; } catch (e) { return 0; } },
     paid: function (n) { try { if (n > 0) sessionStorage.setItem('cs2-paid', this.spent() + n); } catch (e) {} }
   };
+  /* ONE VISIT IS ONE ACCOUNT (D-345, the grey's WF_SESS): what was opened, sold, sent and paid is kept in this tab, and every page starts from it. The sample
+     balance and value held are the start; a page drawn at a state of its own prints other figures and keeps them. On the stand nothing is kept */
+  var BAL = 74.20, HELD = 140.95, LIVE = !d.documentElement.hasAttribute('data-design-base');
+  window.KitSession = {
+    get: function () { var v = null; try { v = LIVE && JSON.parse(sessionStorage.getItem('cs2-visit')); } catch (e) {} v = v || {};
+      return { bal: v.bal || 0, held: v.held || 0, wager: v.wager || 0, opens: v.opens || [], gone: v.gone || {}, wd: v.wd || [], dep: v.dep || [], co: v.co || [], pend: v.pend || null }; },
+    put: function (v) { if (LIVE) try { sessionStorage.setItem('cs2-visit', JSON.stringify(v)); } catch (e) {} },
+    change: function (f) { var v = this.get(), r = f(v); v.bal = Math.round(v.bal * 100) / 100; v.held = Math.round(v.held * 100) / 100; v.wager = Math.round(v.wager * 100) / 100; this.put(v); return r; },
+    balance: function () { return Math.round((BAL + this.get().bal) * 100) / 100; },
+    held: function () { return Math.round((HELD + this.get().held) * 100) / 100; },
+    /* an item leaves: sold brings its value to the balance, cashed does not, and neither can happen twice */
+    leave: function (k, v, how) { return this.change(function (s) { if (!k || s.gone[k]) return false; s.gone[k] = how; s.held -= v; if (how === 'sold') s.bal += v; return true; }); },
+    /* a card's payment lands once, on the page that shows it or on the next one opened */
+    land: function () { return this.change(function (s) { var p = s.pend; if (!p) return null; s.pend = null; var n = s.dep.length, sum = p.a + Math.min(p.a * .05, 100), was = Math.round((BAL + s.bal) * 100) / 100;
+      s.bal += sum; s.dep.push({ a: p.a, m: p.m, was: was, at: '09:32', ref: 'dep-4c1d' + (30 + n), pay: String(140012480 + n * 37) }); return s.dep[n]; }); },
+    draw: function () { var S = this; d.querySelectorAll('.header__fig .fig__v, [data-money]').forEach(function (e) {
+      var held = e.getAttribute('data-money') === 'held' || !!e.closest('.fig--soft'), t = e.lastChild; if (!t || t.nodeType !== 3 || t.nodeValue.trim() !== (held ? HELD : BAL).toFixed(2)) return;
+      var v = KitMoney(held ? S.held() : S.balance()), a = e.closest('[aria-label]'); t.nodeValue = v; if (a && a.classList.contains('header__fig')) a.setAttribute('aria-label', a.getAttribute('aria-label').replace(/[\d.\u00a0]+(?= coins)/, v)); }); }
+  };
+  if (!/deposit-crediting/.test(location.pathname) && KitSession.get().pend) KitSession.land();
+
   /* the daily cases of this visit (D-344): what was wagered since 00:00 UTC and which are opened. The sample day begins with Silver opened, as the ladder,
      the profile and the case screen print it */
   window.KitDaily = {
-    wagered: 87.5,
+    wagered: 87.5 + KitSession.get().wager, /* what this visit opens counts from the next page on (D-345) */
     list: function () { try { return ['silver'].concat(JSON.parse(sessionStorage.getItem('cs2-daily') || '[]')); } catch (e) { return ['silver']; } },
     opened: function (k) { return this.list().indexOf(k) > -1; },
     open: function (k) { try { sessionStorage.setItem('cs2-daily', JSON.stringify(this.list().slice(1).concat(k))); } catch (e) {} },
@@ -75,6 +96,7 @@
   var rail = shell && shell.querySelector('.rail'), toggle = rail && rail.querySelector('.rail__toggle'), menu = shell && shell.querySelector('.header__menu');
   var wide = matchMedia('(width >= 56.25rem)'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (shell && account) { var tp = d.getElementById('shell-account'), end = shell.querySelector('.header__end'); if (tp && end) end.innerHTML = tp.innerHTML; }
+  if (LIVE) KitSession.draw();
 
   function compact() { return wide.matches && shell.clientWidth <= 1440; }
   function isOpen() { return wide.matches ? !rail.classList.contains('is-closed') : rail.classList.contains('is-open'); }
@@ -171,6 +193,12 @@
       return; }
     location.href = b.closest('.daily__tier').querySelector('.daily__go').href;
   }
+  /* the wager of the visit moves the ladder and the profile's figure (D-345) */
+  d.querySelectorAll('.daily--acct').forEach(function (l) {
+    var w = KitDaily.wagered, f = l.querySelector('.daily__box--money .daily__box-v'), open = l.querySelector('.is-live > .button'); if (!LIVE || w === 87.5) return; if (f) f.firstChild.nodeValue = KitMoney(w);
+    l.querySelectorAll('.daily__tier.is-locked').forEach(function (t) { var c = t.querySelector('.daily__chip--locked'), m = c && c.querySelector('.daily__money'); if (!open || !m || parseFloat(m.childNodes[1].nodeValue.replace(/[^\d.]/g, '')) > w) return;
+      var b = open.cloneNode(true); b.setAttribute('aria-label', 'Open case, ' + t.querySelector('.daily__go').firstChild.nodeValue); c.replaceWith(b); t.classList.remove('is-locked'); t.classList.add('is-live'); });
+  });
   d.querySelectorAll('.daily--acct .daily__tier.is-live .daily__go').forEach(function (a) {
     if (!KitDaily.opened((/case=([a-z]+)/.exec(a.href) || [])[1])) return;
     var li = a.closest('.daily__tier'), chip = li.closest('.daily').querySelector('.daily__chip--opened'), b = li.querySelector('.button'); if (b && chip) b.replaceWith(chip.cloneNode(true)); li.classList.remove('is-live'); });

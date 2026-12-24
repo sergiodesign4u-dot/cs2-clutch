@@ -50,6 +50,7 @@
 @import "components/item-card.css";
 @import "components/mode-card.css";
 @import "components/outcome-card.css";
+@import "components/share-card.css"; /* the picture of a shared round, D-345 */
 @import "components/withdraw-item.css";
 @import "components/copy-card.css";
 @import "components/amount-field.css";

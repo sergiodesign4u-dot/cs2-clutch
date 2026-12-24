@@ -97,6 +97,7 @@
       locked = [].filter.call(pane.querySelectorAll('input, button'), function (x) { return !x.disabled; }); locked.forEach(function (x) { x.disabled = true; });
       note = d.createElement('p'); note.className = 'note'; note.setAttribute('role', 'status'); note.textContent = who + ' has your payment. Keep this page open, it takes a few seconds.'; go.after(note); if (window.KitAppear) KitAppear(note);
       if (LIM.paid) LIM.paid(parseFloat(amt.value) || 0);
+      KitSession.change(function (s) { s.pend = { a: v, m: method(pane) }; }); /* it lands on the next page (D-345) */
       setTimeout(function () { location.href = go.href; }, 2000);
     }
     window.addEventListener('pageshow', function (e) { if (!e.persisted || !note) return; note.remove(); note = null; go.removeAttribute('aria-busy'); go.textContent = words; if (dock) dock.classList.remove('is-sending'); locked.forEach(function (x) { x.disabled = false; }); });
@@ -298,12 +299,12 @@
        else for longer than a visit, so they stay crediting. The figures are samples (D-124). */
     var paid = parseFloat(a), seen = /[?&]landed\b/.test(location.search); if (seen && isNaN(paid)) paid = 40;
     if (!isNaN(paid) && !isCoin && cm !== 'CS2 skins' && cm !== 'Gift Cards') setTimeout(function () {
-      var bonus = Math.min(paid * .05, 100), sum = paid + bonus, was = 74.20, n = d.querySelector('.notice'), b = n.querySelector('.notice__body'), rec = d.querySelector('.payment-record__acts');
+      var bonus = Math.min(paid * .05, 100), sum = paid + bonus, dep = KitSession.get().dep, mine = KitSession.land() || dep.filter(function (x) { return x.a === paid && x.m === cm; }).pop(), was = mine ? mine.was : KitSession.balance(), n = d.querySelector('.notice'), b = n.querySelector('.notice__body'), rec = d.querySelector('.payment-record__acts');
       var line = function (k, v, more) { return '<div class="kv kv--m' + more + '"><span class="kv__k">' + k + '</span><span class="kv__v">' + v + ' coins</span></div>'; };
       n.classList.remove('notice--progress'); n.classList.add('notice--landed'); n.querySelector('.notice__mark').innerHTML = '<span class="icon icon--coin"></span>';
       b.innerHTML = '<h2 class="notice__h" id="h2-crediting">' + money(sum) + ' coins are on your balance</h2><p class="notice__p">' + money(paid) + ' from your payment and a ' + money(bonus) + ' bonus.</p><div class="settle__lines">' + line('Balance before', money(was), '') + line('Balance now', money(was + sum), ' kv--total kv--money') + '</div><ol class="steps"><li class="steps__i is-done"><span class="steps__n">Credited</span><span class="steps__t">in 2 min</span><span class="steps__who">21 Aug 2026, 09:32</span></li></ol><div class="notice__acts"><a class="button button--primary button--m" href="catalogue-account.html">Cases</a><a class="button button--ghost button--m" href="withdraw.html">Send to Steam</a></div>';
       if (rec) rec.hidden = true; if (nt) nt.hidden = true;
-      var bal = d.querySelector('[data-money="balance"]'); if (bal) { bal.lastChild.textContent = money(was + sum); var l = bal.closest('[aria-label]'); if (l) l.setAttribute('aria-label', 'Balance, ' + money(was + sum) + ' coins'); if (window.KitAppear) KitAppear(bal, 'soft'); }
+      var bal = d.querySelector('[data-money="balance"]'); if (bal) { bal.lastChild.textContent = money(mine ? KitSession.balance() : was + sum); var l = bal.closest('[aria-label]'); if (l) l.setAttribute('aria-label', 'Balance, ' + bal.lastChild.textContent + ' coins'); if (window.KitAppear) KitAppear(bal, 'soft'); }
       if (window.KitAppear) KitAppear(b);
     }, seen ? 0 : 5000);
   }

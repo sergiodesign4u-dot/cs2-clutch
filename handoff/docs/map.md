@@ -20,13 +20,13 @@ Stage 13, step 3. **Written by `handoff/tools/build-map.js`, never by hand:** ru
 |---|---|---|---|
 | Screens of `design/_nav.js` | 19 | 19 | 0 |
 | Their states | 140 | 140 | 0 |
-| Components of `design/kit/inventory.md` | 80 | 80 | 0 |
+| Components of `design/kit/inventory.md` | 81 | 80 | Share card: on no screen |
 | Tokens, primitives | 532 | 486 | 46 |
 | Tokens, roles | 139 | 139 | 0 |
 | Tokens of one component | 47 | 47 | 0 |
-| Scripts in `design/system/js/` | 16 | 16 | 0 |
+| Scripts in `design/system/js/` | 17 | 17 | 0 |
 
-**Tokens of the light theme alone,** 44: they stand under its values in `tokens.css`, and the product has no light theme, so no screen moves. **Tokens nobody reads:** `--bp-layer-float`, `--bp-shell-wide`. They are the two widths the layout switches at; css cannot read a variable there, so each rule writes the value beside the name, `design/system/CLAUDE.md`, rule 8. **Components on no screen:** none. **Screens missing from the coverage map:** none, `design/overview.html` reads the same registry.
+**Tokens of the light theme alone,** 44: they stand under its values in `tokens.css`, and the product has no light theme, so no screen moves. **Tokens nobody reads:** `--bp-layer-float`, `--bp-shell-wide`. They are the two widths the layout switches at; css cannot read a variable there, so each rule writes the value beside the name, `design/system/CLAUDE.md`, rule 8. **Components on no screen:** Share card. **Screens missing from the coverage map:** none, `design/overview.html` reads the same registry.
 
 ## On every screen
 
@@ -61,7 +61,7 @@ Page `design/index.html`. In search: yes, so its node has a full SEO block. Addr
 | Mode row, `.mode-row` | all | Mode row, Mode card, Button | `G1`, `G165` |
 | Case grid, `.case-grid` | all | Case grid, Section head, Icon, Case tile, Media slot, Favourite toggle, Button | `G49`, `G59`, `G127`, `G129`, `G133`, `G136` |
 | Daily ladder, `.daily` | all | Daily ladder, Button, Media slot, Icon | `1.0-13`, `1.0-16`, `1.0-17`, `1.0-22`, `1.0-48`, `D344-1`, `G58`, `G126`, `G145`, `G161` |
-| Money strip, `.money-strip` | all | Money strip, Icon, Button | `1.0-25` to `1.0-28`, `G114`, `G122`, `G141`, `G147` |
+| Money strip, `.money-strip` | all | Money strip, Icon, Button | `1.0-25` to `1.0-28`, `D345-6`, `G114`, `G122`, `G141`, `G147` |
 | `.involves` | all | Section head, Icon, Button, Text link | `1.0-29` to `1.0-31`, `D329-14`, `G72`, `G114` |
 | `.faq` | all | Section head, Icon, Button, Disclosure, Text link | `1.0-32` to `1.0-36`, `D327-9`, `G20`, `G21`, `G34`, `G71`, `G72`, `G74`, `G114` |
 | `.about` | all | Section head, Icon | `1.0-37`, `1.0-39`, `1.0-41` to `1.0-46` |
@@ -255,7 +255,7 @@ Page `design/cookie.html`. In search: no, `noindex`, so its node owes no SEO tex
 | Mode row, `.mode-row` | all | Mode row, Mode card, Button | `0.4-14` to `0.4-23`, `G1`, `G165` |
 | Case grid, `.case-grid` | all | Case grid, Section head, Icon, Case tile, Media slot, Favourite toggle, Button | `G49`, `G59`, `G127`, `G129`, `G133`, `G136` |
 | Daily ladder, `.daily` | all | Daily ladder, Button, Media slot, Icon | `0.4-11`, `D344-1`, `G58`, `G126`, `G145`, `G161` |
-| Money strip, `.money-strip` | all | Money strip, Icon, Button | `0.4-25`, `G114`, `G122`, `G141`, `G147` |
+| Money strip, `.money-strip` | all | Money strip, Icon, Button | `0.4-25`, `D345-6`, `G114`, `G122`, `G141`, `G147` |
 | `.involves` | all | Section head, Icon, Button, Text link | `0.4-30`, `D329-14`, `G72`, `G114` |
 | `.faq` | all | Section head, Icon, Button, Disclosure, Text link | `D327-9`, `G20`, `G21`, `G34`, `G71`, `G72`, `G74`, `G114` |
 | `.about` | all | Section head, Icon | none met |
@@ -317,9 +317,9 @@ The class ends in the rung: `--r1` the rarest, `--r7` the commonest. The names a
 
 ## Texts that wait for an act
 
-317 of the 1362 texts in use were not met when the pages opened: they come after a press or in a state that no address opens. When each comes is in `handoff/docs/behaviour.md`; a text removed from the product is not counted.
+323 of the 1369 texts in use were not met when the pages opened: they come after a press or in a state that no address opens. When each comes is in `handoff/docs/behaviour.md`; a text removed from the product is not counted.
 
-`0.10-15`, `0.10-19`, `0.10-23`, `0.10-28`, `0.10-32`, `0.10-36`, `0.10-40`, `0.10-67`, `0.10-109` to `0.10-111`, `0.3-13`, `0.3-14`, `0.4-24`, `0.4-26` to `0.4-29`, `0.4-31`, `0.4-33`, `0.4-35`, `0.4-37`, `0.4-41`, `0.4-58`, `0.9-27`, `0.9-37`, `0.9-50`, `0.9-68`, `0.9-79`, `0.9-85`, `1.0-6`, `1.0-8`, `1.0-15`, `1.0-24`, `1.0-38`, `1.0-40`, `1.0-47`, `1.2-10`, `1.2-11`, `1.2-44`, `1.2-58`, `2.1-1`, `2.1-4`, `2.4-23`, `3.1-10`, `3.1-11`, `3.1-16`, `3.1-18`, `3.1-20`, `3.1-22`, `3.1-23`, `3.1-28`, `3.1-30`, `3.1-57`, `3.3-5`, `3.3-6`, `3.3-9`, `3.3-10`, `3.3-12`, `3.3-17`, `3.3-19`, `3.3-20`, `3.3-23`, `3.3-24`, `3.3-26` to `3.3-34`, `3.3-36`, `3.3-41`, `3.3-42`, `3.3-45` to `3.3-49`, `3.3-52` to `3.3-69`, `3.3-71` to `3.3-73`, `4.1-10`, `4.1-14`, `4.1-15`, `4.1-30`, `4.1-46`, `4.1-51`, `4.1-52`, `4.1-54`, `4.1-58`, `4.1-65`, `4.1-79`, `4.1-81`, `4.1-82`, `4.1-85`, `4.1-96`, `4.1-99`, `4.1-101`, `4.1-103`, `4.1-105` to `4.1-111`, `5.1-3`, `5.1-4`, `5.1-18`, `5.1-20` to `5.1-23`, `5.1-30` to `5.1-33`, `5.1-41`, `5.1-43`, `5.1-44`, `5.1-57`, `5.10-18`, `5.10-23`, `5.10-25` to `5.10-28`, `5.10-33`, `5.10-38`, `5.11-27`, `5.11-29`, `5.11-63`, `5.3-4` to `5.3-9`, `5.3-12`, `5.3-13`, `5.3-18`, `5.3-19`, `5.3-21`, `5.3-24`, `5.3-26`, `5.3-28` to `5.3-30`, `5.3-34`, `5.3-35`, `5.3-44`, `5.3-46`, `5.3-48`, `5.3-49`, `5.3-51`, `5.3-54` to `5.3-56`, `5.3-68`, `5.3-70`, `5.3-71`, `5.3-73` to `5.3-75`, `5.3-78` to `5.3-80`, `5.3-82`, `5.3-88`, `5.3-91` to `5.3-93`, `5.3-99`, `5.3-101`, `5.3-103` to `5.3-105`, `5.3-109`, `5.3-110`, `5.3-112`, `5.3-116`, `5.3-117`, `5.3-126`, `5.3-129`, `5.3-130`, `5.9-24`, `5.9-26`, `5.9-27`, `5.9-34`, `5.9-37`, `5.9-42`, `5.9-43`, `5.9-45`, `5.9-49`, `5.9-50`, `5.9-60`, `5.9-96`, `5.9-98`, `5.9-100`, `5.9-105`, `5.9-111` to `5.9-113`, `6.1-24`, `6.1-25`, `6.1-30`, `6.1-55`, `6.1-59`, `6.1-60`, `7.1-5`, `7.1-7`, `7.1-11`, `7.1-13`, `7.1-29`, `D327-1` to `D327-3`, `D327-5` to `D327-8`, `D327-10`, `D327-11`, `D329-1`, `D329-4`, `D329-6` to `D329-11`, `D342-1` to `D342-3`, `D343-1`, `D343-3`, `D343-4`, `D343-6` to `D343-9`, `D344-3` to `D344-5`, `D344-7`, `D344-8`, `D344-11`, `D344-12`, `G2`, `G4` to `G7`, `G11` to `G17`, `G29`, `G30`, `G46`, `G47`, `G51`, `G52`, `G54`, `G60`, `G80`, `G82`, `G86`, `G95`, `G98` to `G100`, `G103`, `G107`, `G108`, `G128`, `G130`, `G132`, `G134`, `G140`, `G144`, `G146`, `G148`, `G152`, `G155`, `G157`, `G166` to `G169`, `G171`, `G174`, `G175`.
+`0.10-15`, `0.10-19`, `0.10-23`, `0.10-28`, `0.10-32`, `0.10-36`, `0.10-40`, `0.10-67`, `0.10-109` to `0.10-111`, `0.3-13`, `0.3-14`, `0.4-24`, `0.4-26` to `0.4-29`, `0.4-31`, `0.4-33`, `0.4-35`, `0.4-37`, `0.4-41`, `0.4-58`, `0.9-27`, `0.9-37`, `0.9-50`, `0.9-68`, `0.9-79`, `0.9-85`, `1.0-6`, `1.0-8`, `1.0-15`, `1.0-24`, `1.0-38`, `1.0-40`, `1.0-47`, `1.2-10`, `1.2-11`, `1.2-44`, `1.2-58`, `2.1-1`, `2.1-4`, `2.4-23`, `3.1-10`, `3.1-11`, `3.1-16`, `3.1-18`, `3.1-20`, `3.1-22`, `3.1-23`, `3.1-28`, `3.1-30`, `3.1-57`, `3.3-5`, `3.3-6`, `3.3-9`, `3.3-10`, `3.3-12`, `3.3-17`, `3.3-19`, `3.3-20`, `3.3-23`, `3.3-24`, `3.3-26` to `3.3-34`, `3.3-36`, `3.3-41`, `3.3-42`, `3.3-45` to `3.3-49`, `3.3-52` to `3.3-69`, `3.3-71` to `3.3-73`, `4.1-10`, `4.1-14`, `4.1-15`, `4.1-30`, `4.1-46`, `4.1-51`, `4.1-52`, `4.1-54`, `4.1-58`, `4.1-65`, `4.1-79`, `4.1-81`, `4.1-82`, `4.1-85`, `4.1-96`, `4.1-99`, `4.1-101`, `4.1-103`, `4.1-105` to `4.1-111`, `5.1-3`, `5.1-4`, `5.1-18`, `5.1-20` to `5.1-23`, `5.1-30` to `5.1-33`, `5.1-41`, `5.1-43`, `5.1-44`, `5.1-57`, `5.10-18`, `5.10-23`, `5.10-25` to `5.10-28`, `5.10-33`, `5.10-38`, `5.11-27`, `5.11-29`, `5.11-63`, `5.3-4` to `5.3-9`, `5.3-12`, `5.3-13`, `5.3-18`, `5.3-19`, `5.3-21`, `5.3-24`, `5.3-26`, `5.3-28` to `5.3-30`, `5.3-34`, `5.3-35`, `5.3-44`, `5.3-46`, `5.3-48`, `5.3-49`, `5.3-51`, `5.3-54` to `5.3-56`, `5.3-68`, `5.3-70`, `5.3-71`, `5.3-73` to `5.3-75`, `5.3-78` to `5.3-80`, `5.3-82`, `5.3-88`, `5.3-91` to `5.3-93`, `5.3-99`, `5.3-101`, `5.3-103` to `5.3-105`, `5.3-109`, `5.3-110`, `5.3-112`, `5.3-116`, `5.3-117`, `5.3-126`, `5.3-129`, `5.3-130`, `5.9-24`, `5.9-26`, `5.9-27`, `5.9-34`, `5.9-37`, `5.9-42`, `5.9-43`, `5.9-45`, `5.9-49`, `5.9-50`, `5.9-60`, `5.9-96`, `5.9-98`, `5.9-100`, `5.9-105`, `5.9-111` to `5.9-113`, `6.1-24`, `6.1-25`, `6.1-30`, `6.1-55`, `6.1-59`, `6.1-60`, `7.1-5`, `7.1-7`, `7.1-11`, `7.1-13`, `7.1-29`, `D327-1` to `D327-3`, `D327-5` to `D327-8`, `D327-10`, `D327-11`, `D329-1`, `D329-4`, `D329-6` to `D329-11`, `D342-1` to `D342-3`, `D343-1`, `D343-3`, `D343-4`, `D343-6` to `D343-9`, `D344-3` to `D344-5`, `D344-7`, `D344-8`, `D344-11`, `D344-12`, `D345-1` to `D345-5`, `D345-7`, `G2`, `G4` to `G7`, `G11` to `G17`, `G29`, `G30`, `G46`, `G47`, `G51`, `G52`, `G54`, `G60`, `G80`, `G82`, `G86`, `G95`, `G98` to `G100`, `G103`, `G107`, `G108`, `G128`, `G130`, `G132`, `G134`, `G140`, `G144`, `G146`, `G148`, `G152`, `G155`, `G157`, `G166` to `G169`, `G171`, `G174`, `G175`.
 
 ## What a component reads
 
@@ -380,6 +380,7 @@ Colour comes through a role; geometry, type and motion are read as primitives. T
 | Field | `components/field.css` | Provably fair, Responsible play, Sign in, Deposit, Withdrawal, Settings, Support and contact; in a layer: Home, Case catalogue, Case screen, My items, Profile, Public profile, History, Public result, System pages, Cookie consent, Geo gate, Legal and policy | `--text-body`, `--text-hi`, `--bg-row`, `--line-edge`, `--bg-tile`, `--line-error`, `--text-link`, `--line-focus` | `--space-2`, `--size-unit`, `--tracking-label`, `--size-chip`, `--size-field`, `--space-4`, `--size-text`, `--space-3`, `--space-1`, `--size-label`, `--size-row`, `--space-5`, `--radius-card`, `--size-tap`, `--space-2-5`, `--dur-fast`, `--ease-standard`, `--size-hairline`, `--color-pink-edge`, `--size-edge`, `--dur-base`, `--ease-enter`, `--radius-xs`, `--space-3-5`, `--size-s` |
 | Account head | `components/account-head.css` | My items, Profile, Settings, Public profile, History | `--text-hi`, `--bg-stripes`, `--bg-mode-cases-card`, `--line-lit-top`, `--text-on-plate`, `--depth-figure-text`, `--bg-veil`, `--text-body`, `--line-edge`, `--line-soft`, `--text-money`, `--line-focus`, `--bg-rarity-5`, `--bg-card`, `--bg-rarity-4`, `--text-on-accent`, `--account-head-contact-bg`, `--depth-skin-prize`, `--bg-foil` | `--space-4`, `--space-6`, `--font-family`, `--size-text`, `--space-3`, `--space-5`, `--radius-l`, `--space-2`, `--space-1`, `--size-block-title`, `--space-1-5`, `--size-button-s`, `--space-2-5`, `--radius-s`, `--size-chip`, `--tracking-link`, `--size-hairline`, `--radius-card`, `--size-unit`, `--tracking-label`, `--space-thin`, `--size-edge`, `--dur-slow`, `--ease-standard`, `--tracking-score`, `--motion-mode-float`, `--size-head-l` |
 | Copy card | `components/copy-card.css` | Withdrawal | `--bg-rarity-5`, `--bg-card`, `--line-edge`, `--text-body`, `--depth-skin-drop`, `--text-hi`, `--text-money`, `--line-edge-lit`, `--line-lit`, `--line-focus` | `--space-2`, `--space-3`, `--radius-card`, `--size-chip`, `--dur-fast`, `--ease-standard`, `--size-tap`, `--space-1`, `--space-1-5`, `--size-m`, `--size-edge` |
+| Share card | `components/share-card.css` | nowhere | `--bg-rarity-5`, `--text-body`, `--bg-page`, `--bg-card-deep`, `--text-hi`, `--depth-skin-prize` | `--tracking-label`, `--tracking-score`, `--shape-hex-fill`, `--shape-hex-inner` |
 | Figure group | `components/figure-group.css` | Withdrawal, Profile, History, Public result, Support and contact | `--line-soft` | `--space-3`, `--space-1-5`, `--size-hairline`, `--size-chip`, `--space-4` |
 | Bottom bar | `components/bottom-bar.css` | every screen | `--bottom-bar-edge`, `--bg-bar`, `--text-meta-on-plate`, `--text-on-plate`, `--text-link-on-plate`, `--line-focus-on-plate` | `--size-bar`, `--size-hairline`, `--font-family`, `--space-thin`, `--space-1`, `--space-2`, `--size-chip`, `--dur-fast`, `--ease-standard`, `--size-nav-mark`, `--size-edge`, `--radius-s` |
 | Case grid | `components/case-grid.css` | Home, Case catalogue, Cookie consent | `--text-base` | `--size-text`, `--grid-gap`, `--space-4`, `--space-5` |
@@ -434,9 +435,9 @@ Roles and the tokens of one component: the level where a colour is changed for a
 
 | Token | Carries | Read by | What may move |
 |---|---|---|---|
-| `--text-hi` | - | 68 files: Avatar, Button, Disclosure, Favourite toggle, Figure, File picker, Key-value line, Logo, Note line, Prose, Segmented control, Status steps and others | every screen |
+| `--text-hi` | - | 69 files: Avatar, Button, Disclosure, Favourite toggle, Figure, File picker, Key-value line, Logo, Note line, Prose, Segmented control, Status steps and others | every screen |
 | `--text-on-plate` | - | 44 files: Badge, Button, Checkbox, Icon, Key-value line, Note line, Segmented control, Text link, Breadcrumb, Hero, Page title, Case tile and others | every screen |
-| `--text-body` | - | 57 files: Badge, Button, Checkbox, Disclosure, Figure, File picker, Key-value line, Note line, Radio, Switch, Tabs, Text field and others | every screen |
+| `--text-body` | - | 58 files: Badge, Button, Checkbox, Disclosure, Figure, File picker, Key-value line, Note line, Radio, Switch, Tabs, Text field and others | every screen |
 | `--text-body-on-plate` | - | Key-value line, Breadcrumb, Hero, Copyable value, Event banner, Outcome card, Case stage, Footer, How this case works, Case head, Dialog | every screen |
 | `--text-base` | - | 20 files: Note line, Breadcrumb, Popover menu, Case tile, Drop card, Feed tile, Outcome card, Account menu, Case grid, Commit block, Data table, Header and others | every screen |
 | `--text-base-on-plate` | - | Breadcrumb, Event banner, Feed tile, Mode card, Case stage, Footer, Case head | every screen |
@@ -457,9 +458,9 @@ Roles and the tokens of one component: the level where a colour is changed for a
 | `--text-risk-mid` | - | Case tile, Commit block, `catalogue.css` | Home, Case catalogue, Sign in, Case screen, Deposit, Cookie consent, Geo gate |
 | `--text-risk-high` | - | Case tile, Commit block, `catalogue.css` | Home, Case catalogue, Sign in, Case screen, Deposit, Cookie consent, Geo gate |
 | `--text-risk-off` | - | Case tile, `catalogue.css` | Home, Case catalogue, Cookie consent |
-| `--bg-page` | - | Wear bar, Category bar, Item card, Withdraw item, Header, Ticker, Settlement, `base.css`, `history.css`, `result.css` | every screen |
+| `--bg-page` | - | Wear bar, Category bar, Item card, Withdraw item, Share card, Header, Ticker, Settlement, `base.css`, `history.css`, `result.css` | every screen |
 | `--bg-card` | - | Item card, Withdraw item, Account head, Copy card, How this case works, Copy picker, `fair.css`, `history.css` | Provably fair, Sign in, Case screen, Deposit, My items, Withdrawal, Profile, Settings, Public profile, History, Geo gate |
-| `--bg-card-deep` | - | Drop card, Outcome card, Recent drop card, Data table, Status notice, `case.css`, `history.css`, `legal.css`, `result.css`, `support.css`, `system.css` | Sign in, Case screen, Deposit, Withdrawal, Profile, Settings, History, Public result, System pages, Geo gate, Legal and policy, Support and contact |
+| `--bg-card-deep` | - | Drop card, Outcome card, Recent drop card, Share card, Data table, Status notice, `case.css`, `history.css`, `legal.css`, `result.css`, `support.css`, `system.css` | Sign in, Case screen, Deposit, Withdrawal, Profile, Settings, History, Public result, System pages, Geo gate, Legal and policy, Support and contact |
 | `--bg-before-plate` | - | `case.css` | Sign in, Case screen, Deposit, Geo gate |
 | `--bg-menu` | - | Media slot, Text field, Popover menu | every screen |
 | `--bg-tile` | - | 15 files: Badge, Button, Checkbox, File picker, Radio, Range, Switch, Text area, Text field, Popover menu, Case tile, Item card and others | every screen |
@@ -494,7 +495,7 @@ Roles and the tokens of one component: the level where a colour is changed for a
 | `--bg-rarity-3` | - | Drop card, Feed tile, Outcome card, Recent drop card, Case stage, How this case works, `case.css` | all but Responsible play, System pages |
 | `--bg-rarity-4` | - | Feed tile, Account head | all but Responsible play, System pages |
 | `--bg-rarity-4-lit` | - | Drop card, Outcome card, Recent drop card, Case stage, How this case works, `case.css` | Provably fair, Sign in, Case screen, Deposit, Geo gate |
-| `--bg-rarity-5` | - | Feed tile, Item card, Withdraw item, Account head, Copy card, Data table, Copy picker, `history.css`, `result.css` | all but Responsible play, System pages |
+| `--bg-rarity-5` | - | Feed tile, Item card, Withdraw item, Account head, Copy card, Share card, Data table, Copy picker, `history.css`, `result.css` | all but Responsible play, System pages |
 | `--bg-rarity-5-lit` | - | Drop card, Outcome card, Recent drop card, Case stage, How this case works, `case.css` | Provably fair, Sign in, Case screen, Deposit, Geo gate |
 | `--bg-rarity-6` | - | Drop card, Feed tile, Outcome card, Recent drop card, Case stage | all but Responsible play, System pages |
 | `--bg-rarity-7` | - | Drop card, Feed tile, Outcome card, Recent drop card, How this case works, `case.css` | all but Responsible play, System pages |
@@ -540,7 +541,7 @@ Roles and the tokens of one component: the level where a colour is changed for a
 | `--depth-act-glow` | - | Button, Range, Segmented control | every screen |
 | `--depth-skin-drop` | - | Media slot, Item card, Withdraw item, Copy card, `history.css` | all but Responsible play, System pages |
 | `--depth-skin-card` | - | Drop card, Recent drop card, Case stage, How this case works | Provably fair, Sign in, Case screen, Deposit, Geo gate |
-| `--depth-skin-prize` | - | Outcome card, Account head, `result.css` | Case screen, My items, Profile, Settings, Public profile, History, Public result |
+| `--depth-skin-prize` | - | Outcome card, Account head, Share card, `result.css` | Case screen, My items, Profile, Settings, Public profile, History, Public result |
 | `--depth-case-lift` | - | Money strip, `home.css` | Home, Sign in, Case screen, Deposit, Cookie consent, Geo gate |
 | `--depth-skin-lift` | - | Money strip, `home.css` | Home, Sign in, Case screen, Deposit, Cookie consent, Geo gate |
 | `--depth-figure-text` | - | Money strip, Account head, Payment panel, `account.css`, `player.css`, `system.css` | Home, Sign in, Case screen, Deposit, My items, Profile, Settings, Public profile, History, System pages, Cookie consent, Geo gate; in a layer: Provably fair, Case catalogue, Responsible play, Withdrawal, Public result, Legal and policy, Support and contact |
@@ -681,7 +682,7 @@ The raw values. A colour reaches the screens through the roles it carries; the r
 | `--color-risk-high` | `--text-risk-high` | through the tokens beside it | Home, Case catalogue, Sign in, Case screen, Deposit, Cookie consent, Geo gate |
 | `--color-skull-off` | `--text-risk-off` | through the tokens beside it | Home, Case catalogue, Cookie consent |
 | `--size-micro` | - | `case.css` | Sign in, Case screen, Deposit, Geo gate |
-| `--shape-hex-fill` | - | Drop card, Feed tile, Item card, Outcome card, Recent drop card, Withdraw item, Case stage, How this case works, `case.css`, `history.css`, `result.css` | all but Responsible play, System pages |
+| `--shape-hex-fill` | - | Drop card, Feed tile, Item card, Outcome card, Recent drop card, Withdraw item, Share card, Case stage, How this case works, `case.css`, `history.css`, `result.css` | all but Responsible play, System pages |
 | `--color-mode-light` | `--bg-prose-light` | through the tokens beside it | Provably fair, Sign in, Case screen, Deposit, Geo gate |
 | `--color-card-hover` | `--bg-active` | through the tokens beside it | every screen |
 | `--blur-mode` | - | Item card | My items, Public profile, History |
@@ -772,7 +773,7 @@ The raw values. A colour reaches the screens through the roles it carries; the r
 | `--gradient-button-sheen` | - | Button | every screen |
 | `--shape-arrow` | - | Text link | every screen |
 | `--shape-tick` | - | Verify form | Provably fair |
-| `--shape-hex-inner` | - | Drop card, Feed tile, Item card, Outcome card, Recent drop card, Withdraw item, Case stage, Data table, How this case works, `history.css`, `result.css` | all but Responsible play, System pages |
+| `--shape-hex-inner` | - | Drop card, Feed tile, Item card, Outcome card, Recent drop card, Withdraw item, Share card, Case stage, Data table, How this case works, `history.css`, `result.css` | all but Responsible play, System pages |
 | `--shape-feed-ring` | - | Feed tile | all but Responsible play, System pages |
 | `--shape-ring-mask` | - | Rare mark | all but Responsible play, System pages |
 | `--shape-hex-glow` | - | Case stage | Sign in, Case screen, Deposit, Geo gate |
@@ -799,7 +800,7 @@ The raw values. A colour reaches the screens through the roles it carries; the r
 | `--shadow-avatar-s` | - | Avatar | every screen |
 | `--size-hairline` | `--shadow-rail-drawer` | 51 files: Checkbox, Disclosure, Favourite toggle, Key-value line, Note line, Radio, Tabs, Hero, Popover menu, Case tile, Category bar, Daily ladder and others | every screen |
 | `--tracking-caps` | - | Badge, Button, Breadcrumb, Feed tile, Money strip, Rail, Proof fields, Proof block, Payment panel | every screen |
-| `--tracking-label` | - | 33 files: Key-value line, Amount field, Category bar, Chosen method, Copyable value, Drop card, Event banner, Feed tile, Item card, Outcome card, Recent drop card, Withdraw item and others | every screen |
+| `--tracking-label` | - | 34 files: Key-value line, Amount field, Category bar, Chosen method, Copyable value, Drop card, Event banner, Feed tile, Item card, Outcome card, Recent drop card, Withdraw item and others | every screen |
 | `--size-button-l-pad` | - | Button | every screen |
 | `--size-button-m-pad` | - | Button | every screen |
 | `--size-button-s-pad` | - | Button, Segmented control, Mode card | every screen |
@@ -853,7 +854,7 @@ The raw values. A colour reaches the screens through the roles it carries; the r
 | `--size-card-art-s` | - | Item card, Outcome card, Recent drop card | Sign in, Case screen, Deposit, My items, Public profile, History, Geo gate |
 | `--tracking-title` | - | Hero, Footer | every screen |
 | `--tracking-case-name` | - | Case tile | Home, Case catalogue, Cookie consent |
-| `--tracking-score` | - | Hero, Page title, Money strip, Account head, `catalogue.css`, `result.css`, `system.css` | all but Withdrawal |
+| `--tracking-score` | - | Hero, Page title, Money strip, Account head, Share card, `catalogue.css`, `result.css`, `system.css` | all but Withdrawal |
 | `--color-head-upgrade` | - | Section head | all but Public result, System pages; in a layer: Public result, System pages |
 | `--color-head-battles` | `--gradient-edge-blue` | Section head | every screen |
 | `--color-head-showdowns` | - | Section head | all but Public result, System pages; in a layer: Public result, System pages |

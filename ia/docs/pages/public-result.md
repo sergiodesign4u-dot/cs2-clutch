@@ -25,6 +25,18 @@
 
 ---
 
+## Amended 24 December 2026 by `D-345`. The picture that travels with the link
+
+**Why.** The head named no picture, so a shared link showed words alone.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| `[?]`, not walked | The refusals of block 5: no value, no multiplier, no verified mark | **The Share card is the picture**: the skin, its marks, the case and the logo, 1200 by 630. The prototype has one, the build makes one for each round |
+
+---
+
 ## Amended 24 December 2026 by `D-343`. The winner may be Anonymous
 
 **Why.** Block 6 always printed the name, whatever the switch in Settings said.

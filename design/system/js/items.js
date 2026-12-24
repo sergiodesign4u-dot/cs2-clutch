@@ -68,7 +68,7 @@
   function show() {
     if (!sh) return;
     var best = picks().filter(function (i) { return !blind(cardOf(i)); }).sort(function (a, b) { return val(b) - val(a); })[0];
-    sh.hidden = !best; if (!best) return;
+    sh.hidden = !best; band.querySelector('[data-show-word]').hidden = !best; if (!best) return;
     var c = cardOf(best), img = c.querySelector('.item-card__art img'), w = c.querySelector('.item-card__w').textContent, s = c.querySelector('.item-card__s').textContent,
         src = img.getAttribute('src');
     band.style.setProperty('--item-tier', c.style.getPropertyValue('--item-tier'));
@@ -88,7 +88,7 @@
     var band = d.createElement('span'); band.className = 'item-card__band'; band.textContent = words;
     c.insertBefore(band, c.firstChild); c.classList.add('is-sold'); if (window.KitAppear) KitAppear(band);
   }
-  function sell(c) { var v = parseFloat(c.closest('li').getAttribute('data-v') || '0'); receipt(c, 'Sold, +' + f2(v) + ' coins'); money(v, -v); return v; }
+  function sell(c) { var v = parseFloat(c.closest('li').getAttribute('data-v') || '0'); KitSession.leave(keyOf(c), v, 'sold'); receipt(c, 'Sold, +' + f2(v) + ' coins'); money(v, -v); return v; }
   function armed(b) {
     if (b.getAttribute('data-armed') === '1') { b.removeAttribute('data-armed'); b.textContent = b.getAttribute('data-was'); return true; }
     var was = b.textContent; b.setAttribute('data-armed', '1'); b.setAttribute('data-was', was);
@@ -150,7 +150,9 @@
       if (m) { if (bad) inp.focus(); s.className = 'note note--refuse'; s.textContent = m; s.hidden = false; if (window.KitAppear) KitAppear(s); return; }
       s.className = 'note note--soft'; s.hidden = false; if (window.KitAppear) KitAppear(s, 'soft');
       s.textContent = 'Requested. ' + ((v - n.fee) / n.rate).toFixed(n.dp) + ' ' + n.tick + ' goes to ' + addr.slice(0, 6) + '…' + addr.slice(-4) + '. It is in History under Cash out.';
-      t.forEach(function (i) { receipt(cardOf(i), 'Cash out requested'); });
+      t.forEach(function (i) { var c = cardOf(i), x = function (q) { return c.querySelector(q).textContent; }; /* one row an item, as the ledger has it (D-345) */
+        if (KitSession.leave(keyOf(c), val(i), 'cashed')) KitSession.change(function (z) { z.co.push({ n: x('.item-card__w') + ' ' + x('.item-card__s'), wear: x('.item-card__wear'), art: c.querySelector('.item-card__art img').getAttribute('src'), tier: c.style.getPropertyValue('--item-tier'), v: val(i), net: n.name, to: addr.slice(0, 6) + '\u2026' + addr.slice(-4), at: '09:31' }); });
+        receipt(c, 'Cash out requested'); });
       money(0, -v); paint(); q('[data-co-go]').disabled = true; co.querySelector('.dialog__close').focus();
     });
     q('[data-co-saved]').addEventListener('pick', function (e) {

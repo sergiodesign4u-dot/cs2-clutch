@@ -1,0 +1,33 @@
+/* SHARE CARD, level 2 (molecule). The picture a chat or a feed draws for a shared round: the skin in its grade's ring, its name and marks, the case it came
+ * from and the logo. No value, no multiplier and no verified mark (ia/docs/pages/public-result.md, block 5 and SEO block A).
+ * Page: design/kit/share-card.html. Never drawn on a screen: design/kit/tools/shoot-share.js shoots it at 1200 by 630 and the result pages name the file in og:image.
+ * Holds: Media slot (.media--skin), Logo (.logo__mark, the art alone: nothing in a picture is a link).
+ * Reads: --text-hi, --text-body, --bg-page, --bg-card-deep, --bg-rarity-5 as the start of the grade, --depth-skin-prize, --shape-hex-fill, --shape-hex-inner, --tracking-label, --tracking-score.
+ * Every length is a share of the card's own width, so the picture and the stand's smaller view are one drawing. New at D-345, the parent is question 21 of the builders. */
+.share-card {
+  --item-tier: var(--bg-rarity-5); /* the grade, set in the markup from the ladder */
+  --share-pad: 5cqi; /* 60 of 1200 */
+  --share-art: 47cqi; /* the ring's band, the right half */
+  --share-name: 7.4cqi; /* 89: read at a chat's 300px preview */
+  --share-name-long: 5.4cqi; /* 65: a name of 14 letters or more */
+  --share-line: 2.7cqi; /* 32: the smallest words, 8px in a 300px preview, so the name carries it there */
+}
+.share-frame { container-type: inline-size; }
+.share-card { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) var(--share-art); align-items: center; width: 100%; aspect-ratio: 1200 / 630; box-sizing: border-box; padding: var(--share-pad); padding-right: 0; color: var(--text-body); font-size: var(--share-line); line-height: 1.25;
+  background: radial-gradient(52% 78% at 74% 50%, color-mix(in srgb, var(--item-tier) 42%, transparent), transparent), linear-gradient(115deg, var(--bg-page) 30%, color-mix(in srgb, var(--item-tier) 16%, var(--bg-card-deep))); }
+.share-card__t { display: grid; align-content: space-between; justify-items: start; height: 100%; min-width: 0; }
+.share-card .logo__mark { width: 21cqi; height: auto; }
+.share-card__name { display: grid; gap: .7cqi; min-width: 0; }
+.share-card__w { font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.share-card__s { color: var(--text-hi); font-size: var(--share-name); font-style: italic; font-weight: 900; letter-spacing: var(--tracking-score); line-height: 1; text-transform: uppercase; }
+.share-card__s--long { font-size: var(--share-name-long); }
+.share-card__marks { padding-top: .8cqi; }
+.share-card__case { display: flex; align-items: center; gap: 1.6cqi; }
+.share-card__case .media { flex: none; width: 10cqi; aspect-ratio: 3 / 2; }
+.share-card__case b { color: var(--text-hi); }
+.share-card__art { position: relative; width: 100%; height: 100%; }
+.share-card__art::before, .share-card__art::after { content: ''; position: absolute; left: 50%; top: 50%; height: 104%; aspect-ratio: 136 / 118; translate: -50% -50%; }
+.share-card__art::before { background: linear-gradient(135deg, transparent 12%, color-mix(in srgb, var(--item-tier) 60%, transparent)); -webkit-mask: var(--shape-hex-fill) center / contain no-repeat; mask: var(--shape-hex-fill) center / contain no-repeat; }
+.share-card__art::after { background: linear-gradient(135deg, color-mix(in srgb, var(--item-tier) 62%, var(--text-hi)), var(--item-tier) 50%, color-mix(in srgb, var(--item-tier) 72%, var(--bg-page))); -webkit-mask: var(--shape-hex-inner) center / contain no-repeat; mask: var(--shape-hex-inner) center / contain no-repeat; }
+.share-card__art > .media { position: absolute; inset: 4% 2%; z-index: 1; }
+.share-card__art > .media > img { filter: var(--depth-skin-prize); }

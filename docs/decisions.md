@@ -9480,3 +9480,22 @@ The atoms keep their places for their own reason: a component measures its neare
 **Samples.** Every item, chance and count is a sample, `D-124`; MP9 Goo at 0.09 is new, because Silver needs an item under 0.31. The wager since 00:00 UTC stays 87.50 whatever is opened in the prototype.
 
 **Rejected.** Free as the word for it: the case costs nothing to open and the wager is not free. A count of what is left to the next tier: `D-220`.
+
+## D-345. After the handoff, the fifth batch: backlog 32 and 41, one visit is one account, and a shared result has a picture
+
+24 December 2026. **The founder: "everything as you recommend" (translated)**, to the two rows proposed next.
+
+**Decided and built.**
+
+1. **32, one visit is one account.** What was opened, sold, sent, cashed out and paid is kept in the tab, `KitSession` in `kit.js`, and every page starts from it: the two figures of the header, My items, History with its five lists, Send to Steam, the daily ladder and Profile. The grey prototype did this (`WF_SESS`, `D-155`); the colour one did not.
+2. **An open counts from the press.** The coins, the item and the round are on the account before the reveal ends, so leaving the page loses nothing. That is what node `3.3`, section 9, asks of the build.
+3. **Nothing happens twice.** An item sold, sent or cashed out leaves once. A card's payment lands once, on the page that shows it or on the next one opened. A canceled withdrawal goes back once.
+4. **An item that is gone says where it went.** Send to Steam opened for it reads "was sold", "is already on its way to Steam" or "was cashed out", with the way back to My items.
+5. **The wager of the day grows with what is opened**, so Guardian can be reached in a visit. This closes the limit `D-344` printed.
+6. **41, the picture of a shared result.** The Share card, a new component, level 2: the skin in its grade's ring, its name and marks, the case and the logo, 1200 by 630. No value, no multiplier, no verified mark: node `7.1` had already decided that. `shoot-share.js` makes the file, and five result pages name it in `og:image`.
+
+**What stays a sample.** A page drawn at a state of its own (an empty list, a declined payment, the interrupted open) prints its own figures. Every act of the visit is stamped 21 August 2026, 09:31, the prototype's now. The public profile does not follow.
+
+**One picture for now.** A chat reads the page's head and runs no script, so any round shared from the prototype shows the AK-47 Redline of `result.html`. The build makes one for each round. The address is the published one; it changes with the real domain, backlog 40.
+
+**Rejected.** A total of what the visit won or lost: a session score, node `5.9`. A picture with the value on it: it goes out of date where nobody can correct it.

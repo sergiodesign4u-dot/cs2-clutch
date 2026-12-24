@@ -17,6 +17,18 @@
 **Amended 23 August 2026 by `D-92`, and the largest remaining `[?]` on this node closed into a smaller and sharper one.** The founder named the market the settlement price is read from: **it is us.** The prices are ours, taken from Steam, and the market for these items is this product. **So both columns of the four column table are ours**, our credited value and our price for a copy, **and the outbound route this node kept asking for cannot exist**, because a link to our own listing confirms nothing. **What block `1b` renders instead is the relation to Steam and the hole inside it**, section 1b.1: the price is ours, it is set against the Steam market, and how far under Steam we set it is not published. ~~**The founder's own hedge travels with all of it**, section 9b: the wording was "in principle", and if a third party supplies the copy at withdrawal time one word changes on every line above.~~ **The hedge was spent by `D-93` the next day, section 0c: our market, we sell the copy.**
 
 
+## Amended 24 December 2026 by `D-345`. An item that is gone says so
+
+**Why.** An address of an item already sold or sent showed it as if it could still go.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| Not seen: it needs an account | One screen for one item or several | **An item that is gone says where it went** and leads back to My items, `D345-1` and `D345-2` |
+
+---
+
 ## Amended 24 December 2026 by `D-343`. It can be canceled until the copy is bought
 
 **Why.** The clock had no way back, and `D-333` had already said until when there is one.

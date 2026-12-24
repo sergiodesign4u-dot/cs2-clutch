@@ -25,7 +25,9 @@
     var day = d.querySelector('[aria-labelledby="h2-daily"]'), pro = root.querySelector('#p-promo'); if (day) day.hidden = true;
     if (pro) { pro.querySelectorAll('.msgs__i').forEach(function (i) { i.remove(); }); var pt = pro.querySelector('.empty__p'); if (pt) pt.textContent = 'No promotions are sent while a limit you set is in force.'; }
   }
-  if (window.KitDaily && KitDaily.opened('nova')) { var dn = d.querySelector('.daily-now'); if (dn) { dn.querySelector('.daily-now__now .fig__v').textContent = '0 available'; dn.parentNode.querySelector('.acts .button').textContent = 'See daily cases'; } } /* the one tier reached is opened (D-344) */
+  /* what the wager of the visit has opened and is not opened yet (D-344, D-345) */
+  var dn = d.querySelector('.daily-now'), ready = [['silver', 5], ['nova', 25], ['guardian', 100], ['legend', 500], ['elite', 2000]].filter(function (t) { return KitDaily.wagered >= t[1] && !KitDaily.opened(t[0]); }).length;
+  if (dn) { dn.querySelector('.daily-now__now .fig__v').textContent = ready + ' available'; dn.querySelector('.figs .fig__v').textContent = KitMoney(KitDaily.wagered) + '\u00a0coins'; if (ready !== 1) dn.parentNode.querySelector('.acts .button').textContent = 'See daily cases'; }
   function choose(t, focus) { tabs.forEach(function (o) { o.setAttribute('aria-selected', String(o === t)); }); draw(); if (focus) t.focus(); }
   root.addEventListener('click', function (e) {
     var t = e.target.closest('[role="tab"]'); if (t) { choose(t); return; }

@@ -242,6 +242,20 @@
      Check this round shows the same one. A changed count keeps the rounds already printed and adds to them */
   var next = [], spare = [], seq = 0, KEY = 'cs2-seq';
   try { seq = +sessionStorage.getItem(KEY) || 0; } catch (e) {}
+  /* what the press spent and won is the account's from the press on, whatever happens to the page while the run plays (D-345). The offers are the copies on
+     sale Send to Steam will show for it, the first the one printed beside the prize */
+  var mine = null;
+  function keep(rs, total) {
+    mine = rs.map(function (x) { return x.key; });
+    KitSession.change(function (s) {
+      s.bal -= total; s.wager += total;
+      rs.forEach(function (x) { var R = KitRound(x.key), v = +R.won, f = SPAN[x.wear.split(' \u00b7 ')[0]] || [0, 1];
+        x.copy = Math.max(.01, Math.round(v * (.9 + Math.random() * .25) * 100) / 100);
+        s.held += v; s.opens.push({ k: x.key, w: x.w, s: x.s, wear: x.wear, tier: +x.r.replace(/\D/g, ''), art: x.art, v: v, ch: x.ch, hash: R.hash, price: PRICE, ck: KitCase.key, kase: R.kase, day: !!DAY,
+          of: [1, 1.03, 1.07, 1.12, 1.2].map(function (m, i) { return [Math.round(x.copy * m * 100) / 100 + (x.copy < 1 ? i / 100 : 0), +(f[0] + (f[1] - f[0]) * Math.random()).toFixed(7), i % 2 ? i : 0]; }) }); });
+    });
+    try { sessionStorage.setItem(KEY, seq + rs.length); } catch (e) {}
+  }
   var first = Q.get('land');
   function fix() {
     while (spare.length < count) { var x = roll(1)[0], at = seq + spare.length;
@@ -297,7 +311,7 @@
     if (total > balance) { var a = commit.querySelector('#commit-short a'); if (a) a.focus(); return; } // refuses; the reason and Add funds stand beside it
     if (DAY) KitDaily.open(KitCase.key);
     busy = true; setBalance(balance - total);
-    fix(); var results = next;
+    fix(); var results = next; keep(results, total);
     var go = commit.querySelector('.commit__go'), wd = go.offsetWidth;
     commit.setAttribute('data-state', 'open'); commit.tabIndex = -1; commit.focus({ preventScroll: true }); /* the act that was pressed goes, so the keyboard stays in the block that answers (D-329) */
     commit.querySelectorAll('.seg__opt').forEach(function (b) { b.disabled = true; });
@@ -372,7 +386,6 @@
     row.innerHTML = rs.map(function (x, i) { return prize(x, n, i); }).join('');
     requestAnimationFrame(function () { requestAnimationFrame(function () { row.querySelectorAll('.outcome').forEach(function (o) { o.classList.add('is-on'); }); }); });
     live.textContent = rs.map(function (x) { return x.w + ' ' + x.s + (isNaN(x.v) ? '' : ', ' + money(x.v) + ' coins'); }).join('; ') + '.';
-    rs.forEach(function (x) { x.copy = Math.round(x.v * (0.9 + Math.random() * 0.25) * 100) / 100; });
     var spent = PRICE * n, got = rs.reduce(function (a, x) { return a + x.v; }, 0), net = Math.round((got - spent) * 100) / 100;
     var facts = n === 1
       ? '<p class="commit__inst">As of ' + when() + ' · Float <b>' + rs[0].float + '</b> · Pattern <b>' + rs[0].pattern + '</b> · <a class="link" href="steam://rungame/730">Inspect in game</a></p>' +
@@ -387,7 +400,7 @@
       '<p class="commit__links"><a class="link link--arrow" href="' + (n > 1 ? '#commit-rounds' : KitLink('fair-prefilled.html' + round(rs[0]))) + '"' + (n > 1 ? ' data-rounds' : '') + '>' + (n > 1 ? 'Check each of the ' + n + ' rounds' : 'Check this round') + '</a>' +
       '<a class="link link--arrow" href="' + KitLink('result.html' + round(best)) + '">' + (n > 1 ? 'Share a round' : 'Share this round') + '</a>' +
       '<a class="link link--arrow" href="https://steamcommunity.com/market/" rel="external nofollow">See it on the Steam Market</a></p>';
-    if (!dark) setHeld(held + got); seq += n; spare.splice(0, n); try { sessionStorage.setItem(KEY, seq); } catch (e) {}
+    if (!dark) setHeld(held + got); seq += n; spare.splice(0, n);
     busy = false; wire(); if (!d.activeElement || d.activeElement === d.body || commit.contains(d.activeElement) || d.activeElement === commit) { var sb = commit.querySelector('[data-sell]') || commit.querySelector('[data-again]'); if (sb) sb.focus({ preventScroll: true }); }
     /* on a phone the acts are brought over the bottom bar where the prize pushed them under it; the prize stays whole (D-326) */
     var ac = commit.querySelector('.commit__acts'), over = ac.getBoundingClientRect().bottom - (innerHeight - 80);
@@ -395,7 +408,7 @@
   }
   /* Sell, Sell all and Open again, read from the outcome's markup, so a page drawn at its outcome answers the same way */
   function wire() {
-    var prizes = [].slice.call(row.querySelectorAll('.outcome')), sold = prizes.map(function () { return false; });
+    var keys = mine, prizes = [].slice.call(row.querySelectorAll('.outcome')), sold = prizes.map(function () { return false; });
     var vals = prizes.map(function (o) { return num(o.getAttribute('data-v') || (o.querySelector('.outcome__v') || {}).textContent); });
     var sell = commit.querySelector('[data-sell]') || commit.querySelector('.commit__acts .button--primary');
     var again = commit.querySelector('[data-again]') || commit.querySelector('.commit__acts .button--ghost');
@@ -415,7 +428,7 @@
       saved.innerHTML = k + ' of ' + vals.length + ' saved to <a class="link" href="account.html">My items</a>, where ' + (k > 1 ? 'they' : 'it') + ' can be sent to Steam. <strong>Selling cannot be undone.</strong>'; }
     /* a sold button cannot hold the keyboard: it goes to the next thing to press (D-329) */
     function after(l) { var n = l.concat([sell, again]).filter(function (b) { return b && !b.disabled; })[0]; if (n) n.focus({ preventScroll: true }); }
-    function sellOne(i) { sold[i] = true; live.textContent = 'Sold for ' + money(vals[i]) + ' coins.'; setBalance(balance + vals[i]); setHeld(held - vals[i]); var b = prizes[i].querySelector('.outcome__sell'); if (b) { b.disabled = true; b.innerHTML = 'Sold, +' + coins(vals[i]); } }
+    function sellOne(i) { sold[i] = true; if (keys) KitSession.leave(keys[i], vals[i], 'sold'); live.textContent = 'Sold for ' + money(vals[i]) + ' coins.'; setBalance(balance + vals[i]); setHeld(held - vals[i]); var b = prizes[i].querySelector('.outcome__sell'); if (b) { b.disabled = true; b.innerHTML = 'Sold, +' + coins(vals[i]); } }
     // one press sells (founder of 6 Nov 2026); the line under the acts says it cannot be undone
     if (sell) sell.addEventListener('click', function () { var back = sum(left()); if (!back) return; vals.forEach(function (v, i) { if (!sold[i]) sellOne(i); });
       sell.disabled = true; sell.innerHTML = 'Sold, +' + coins(back); sell.removeAttribute('aria-label'); live.textContent = 'Sold for ' + money(back) + ' coins.'; drawSaved(); after([]); });

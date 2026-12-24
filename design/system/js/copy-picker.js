@@ -25,6 +25,8 @@
       [61.20, 0.2214378, 0], [62.75, 0.3011462, 4], [64.10, 0.1893350, 0], [66.90, 0.2650014, 0], [69.40, 0.3377921, 5]] }
   };
 
+  /* what this visit opened can be sent too (D-345) */
+  var S = window.KitSession; S.get().opens.forEach(function (o) { SHELF[o.k] = { w: o.w, s: o.s, wear: o.wear, ours: o.v, total: o.of.length, tier: o.tier, img: o.art.replace(/^.*\/|\.png$/g, ''), offers: o.of }; });
   var fmt = KitMoney;
   function signed(n) { return (n >= 0 ? '+' : '\u2212') + fmt(Math.abs(n)); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -34,20 +36,23 @@
   function button(cls, text) { var b = el('button', 'button ' + cls, text); b.type = 'button'; return b; }
   var base = document.documentElement.getAttribute('data-design-base') || '', seq = 0;
 
+  var WENT = { sold: 'was sold', sending: 'is already on its way to Steam', cashed: 'was cashed out' };
   function noTrade() { try { return sessionStorage.getItem('cs2-trade') === 'none'; } catch (e) { return false; } } /* settings.js says so */
   var NO_TRADE = 'Nothing was sent: your account has no Steam trade URL yet. <a class="link" href="settings-no-trade.html#cfg-url">Add it in Settings</a>';
+  var OVER = +(/[?&]balance=([\d.]+)/.exec(location.search) || [])[1] || 0; /* a balance named in the address is a state to look at: nothing it does is kept */
   var HERE = location.pathname.split('/').pop() + location.search;
 
   function mount(root) {
     var uid = 'wd' + (++seq), host = root.querySelector('[data-wd-items]'), q = root.hasAttribute('data-wd-fixed') ? '' : location.search;
     var one = (/[?&]item=([a-z0-9]+)/.exec(q) || [])[1], many = (/[?&]items=([a-z0-9,]+)/.exec(q) || [])[1];
-    var rows = (many ? many.split(',') : one ? [one] : root.getAttribute('data-wd-keys').split(',')).filter(function (k) { return SHELF[k]; }).map(function (k, i) {
+    var asked = (many ? many.split(',') : one ? [one] : root.getAttribute('data-wd-keys').split(',')).filter(function (k) { return SHELF[k]; }), gone = root.hasAttribute('data-wd-fixed') ? {} : S.get().gone;
+    var rows = asked.filter(function (k) { return !gone[k]; }).map(function (k, i) {
       var s = SHELF[k], o = s.offers.map(function (x) { return { p: x[0], f: x[1], stk: x[2] }; });
       var lo = o.length ? Math.min.apply(null, o.map(function (x) { return x.p; })) : s.ours;
       return { key: k, id: uid + '-' + i, s: s, name: s.w + ' ' + s.s, offers: o, steam: Math.round(lo * 112) / 100, pick: o.length ? 0 : -1 }; });
-    var start = +(/[?&]balance=([\d.]+)/.exec(location.search) || [])[1] || (root.hasAttribute('data-wd-balance') ? +root.getAttribute('data-wd-balance') : 74.20), lack = null; /* ?balance= shows the refusal when the coins do not cover the copy (D-329) */
+    var start = OVER || (root.hasAttribute('data-wd-balance') ? +root.getAttribute('data-wd-balance') : S.balance()), lack = null; /* ?balance= shows the refusal when the coins do not cover the copy (D-329) */
     var sold = 0, kept = null;
-    if (!root.hasAttribute('data-wd-fixed')) try { kept = JSON.parse(sessionStorage.getItem('wd-kept') || 'null'); if (kept && kept.at === HERE) { sessionStorage.removeItem('wd-kept'); sold = kept.sold; rows.forEach(function (r, i) { var k = kept.rows[i]; if (!k || k.k !== r.key) return; r.removed = k.gone; if (r.offers[k.pick]) r.pick = k.pick; }); } } catch (e) {}
+    if (!root.hasAttribute('data-wd-fixed')) try { kept = JSON.parse(sessionStorage.getItem('wd-kept') || 'null'); if (kept && kept.at === HERE) { sessionStorage.removeItem('wd-kept'); sold = OVER ? kept.sold : 0; rows.forEach(function (r) { var k = kept.rows.filter(function (x) { return x.k === r.key; })[0]; if (!k) return; r.removed = k.gone; if (r.offers[k.pick]) r.pick = k.pick; }); } } catch (e) {}
     var all = function (a) { return [].slice.call(root.querySelectorAll('[data-settle-' + a + ']')); };
 
     function badge(b, p, steam) { var pct = Math.round((p / steam - 1) * 100); b.className = 'badge' + (pct < 0 ? ' badge--good' : ' badge--status'); b.textContent = (pct > 0 ? '+' : '') + pct + '% vs Steam'; return b; }
@@ -111,7 +116,7 @@
       keep.href = 'account.html'; add(acts, sell, keep);
       var h = el('p', 'empty__h', 'There is no copy of this to buy'), p1 = el('p', 'empty__p', 'Sending a skin out means buying a real copy of it, and right now there is none on sale at any price. It cannot go to Steam today.'),
         p2 = el('p', 'empty__p', 'What still works is selling it to us for its value, your skin price rather than a market price, so no copy has to exist for it to happen.');
-      sell.addEventListener('click', function () { r.removed = true; sold += r.s.ours; h.textContent = 'Sold for ' + fmt(r.s.ours) + ' coins. It has left this basket.'; h.tabIndex = -1; [p1, p2, acts, r.rm].forEach(function (x) { x.remove(); }); h.focus(); paint(); });
+      sell.addEventListener('click', function () { r.removed = true; sold += r.s.ours; if (!OVER && !root.hasAttribute('data-wd-fixed') && S.leave(r.key, r.s.ours, 'sold')) money(S.balance(), S.held()); h.textContent = 'Sold for ' + fmt(r.s.ours) + ' coins. It has left this basket.'; h.tabIndex = -1; [p1, p2, acts, r.rm].forEach(function (x) { x.remove(); }); h.focus(); paint(); });
       return add(w, add(e, add(b, h, p1, p2, acts)));
     }
 
@@ -134,6 +139,8 @@
       return going;
     }
 
+    asked.forEach(function (k) { if (!gone[k]) return; var e = el('div', 'empty'), b = el('div', 'empty__body'), acts = el('div', 'empty__acts'), a = el('a', 'button button--ghost button--m', 'Back to My items'); a.href = 'account.html';
+      add(host, add(e, add(b, el('p', 'empty__h', SHELF[k].w + ' ' + SHELF[k].s + ' ' + WENT[gone[k]]), el('p', 'empty__p', 'It is no longer in My items, so it cannot be sent from here.'), add(acts, a)))); });
     rows.forEach(function (r) { add(host, build(r)); if (r.removed) r.box.remove(); });
     rows.forEach(function (r) { if (r.narrow) r.narrow(); });
     paint();
@@ -149,18 +156,25 @@
   }
   /* what the press settled travels to the clock in this tab's own store, the grey's mountClockStruck (D-155): which copies, at what price, and on a
      second send what the first one had already added. With no store the clock shows its own sample. */
-  var KEY = 'wd-struck';
-  function strike(items, prior, hist) { try { sessionStorage.setItem(KEY, JSON.stringify({ items: items, prior: prior || 0, hist: hist || '', bal: +(/[?&]balance=([\d.]+)/.exec(location.search) || [])[1] || 74.20 })); } catch (e) {} location.href = hist ? 'withdraw-clock.html' : 'withdraw-checks.html'; } /* our checks come first, and until they end it can be canceled (D-333, D-343); an offer sent again has passed them */
+  function strike(items, prior, hist) {
+    var d = -(prior || 0), ours = 0, i; items.forEach(function (x) { d += SHELF[x.k].ours - x.p; ours += SHELF[x.k].ours; });
+    i = S.change(function (s) { s.wd.push({ items: items, prior: prior || 0, hist: hist || '', over: OVER, ref: 'wd-8840c' + (s.wd.length + 1) });
+      if (!OVER) { s.bal += d; s.held -= ours; items.forEach(function (x) { s.gone[x.k] = 'sending'; }); } return s.wd.length - 1; });
+    location.href = (hist ? 'withdraw-clock.html' : 'withdraw-checks.html') + (i ? '?wd=' + i : ''); } /* our checks come first, and until they end it can be canceled (D-333, D-343); an offer sent again has passed them */
   var again = document.querySelector('[data-wd-again]');
   if (again) again.addEventListener('click', function (e) { e.preventDefault();
     if (noTrade()) { var n = document.querySelector('[data-again-refuse]'); if (!n) { n = el('p', 'note note--refuse'); n.setAttribute('role', 'status'); n.setAttribute('data-again-refuse', ''); again.parentNode.after(n); } n.innerHTML = NO_TRADE + ', then send it again.'; if (window.KitAppear) KitAppear(n); return; }
     var h = document.querySelector('[data-wd-record]'), k = again.getAttribute('data-wd-again'), o = SHELF[k].offers[0]; strike([{ k: k, p: o[0], f: o[1] }], +again.getAttribute('data-wd-prior'), h ? h.innerHTML : ''); });
 
-  function record() { var st = null; try { st = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {} return st && st.items && st.items.length && st.items.every(function (i) { return SHELF[i.k]; }) ? st : null; }
+  function good(st) { return st && st.items && st.items.length && st.items.every(function (i) { return SHELF[i.k]; }) ? st : null; }
+  var AT = (/[?&]wd=(\d+)/.exec(location.search) || [])[1]; function which() { return AT === undefined ? S.get().wd.length - 1 : +AT; }
+  function record() { return good(S.get().wd[which()]); }
   /* canceled before the copy was bought: the record says so in place, what was settled goes back and the figures in the header with it (D-343) */
   function cancel(host, press) {
-    var st = record() || { items: [{ k: 'wak', p: 18.90, f: 0.2544283 }], bal: 74.20 }, q = function (s) { return document.querySelector(s); }, d = 0;
-    st.items.forEach(function (i) { d += SHELF[i.k].ours - i.p; }); st.off = true; try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+    var kept = record(), st = kept || { items: [{ k: 'wak', p: 18.90, f: 0.2544283 }] }, q = function (s) { return document.querySelector(s); }, d = 0;
+    st.items.forEach(function (i) { d += SHELF[i.k].ours - i.p; });
+    if (press && kept) S.change(function (s) { var w = s.wd[which()]; if (w.off) return; w.off = true; if (w.over) return; s.bal -= d; w.items.forEach(function (i) { s.held += SHELF[i.k].ours; delete s.gone[i.k]; }); w.was = 74.20 + s.bal; });
+    st = record() || st; var bal = st.over || S.balance(), was0 = st.over || st.was || bal;
     q('#h1').lastChild.textContent = 'Withdrawal canceled'; document.title = 'Withdrawal canceled';
     var li = host.querySelectorAll('.steps__i'); [].slice.call(li, 2).forEach(function (n) { n.remove(); });
     li[1].className = 'steps__i is-done'; li[1].querySelector('.steps__n').textContent = 'Canceled by you'; li[1].querySelector('.steps__t').textContent = '21 Aug 2026, 09:31'; li[1].querySelector('.steps__who').textContent = 'closed';
@@ -168,20 +182,20 @@
     go.href = one ? 'withdraw.html?item=' + st.items[0].k : 'withdraw-many.html?items=' + st.items.map(function (i) { return i.k; }).join(','); was.replaceWith(go);
     var say = host.querySelector('[data-wd-say]'); say.textContent = 'Canceled. No copy was bought, and ' + (one ? 'the item is' : 'the items are') + ' back in My items. Sending again settles at the price of that moment.'; host.querySelector('.figs').remove();
     q('#h2-settle').textContent = 'What went back'; q('[data-struck-way]').textContent = d >= 0 ? 'Taken back from your balance' : 'Returned to your balance'; q('[data-struck-sum]').textContent = fmt(Math.abs(d));
-    var set = q('.settle'); set.querySelector('.settle__lines').remove(); [].forEach.call(set.querySelectorAll('.note'), function (n) { n.remove(); }); add(set, el('p', 'note note--hi', 'Your balance is what it was before you asked, ' + fmt(st.bal || 74.20) + ' coins.'));
+    var set = q('.settle'); set.querySelector('.settle__lines').remove(); [].forEach.call(set.querySelectorAll('.note'), function (n) { n.remove(); }); add(set, el('p', 'note note--hi', 'Your balance is what it was before you asked, ' + fmt(was0) + ' coins.'));
     [].forEach.call(host.querySelectorAll('.withdraw-item .kv'), function (n) { n.remove(); });
-    money(st.bal || 74.20, 140.95);
+    money(bal, S.held());
     if (press) { go.focus({ preventScroll: true }); if (window.KitAppear) { KitAppear(say); KitAppear(set.querySelector('.note')); } }
   }
   function money(bal, held) { [['balance', bal], ['held', held]].forEach(function (m) { var n = document.querySelector('[data-money="' + m[0] + '"]'); if (!n) return; var v = fmt(m[1]), a = n.closest('[aria-label]'); n.lastChild.textContent = v; if (a) a.setAttribute('aria-label', a.getAttribute('aria-label').replace(/[\d.\u00a0]+(?= coins)/, v)); }); }
   /* the ledger of withdrawals holds what this visit sent, while our checks run or after it was canceled */
   function ledger() {
-    var body = document.querySelector('[aria-labelledby="h2-withdrawals"] tbody'), st = record(); if (!body || !st || st.hist || !body.rows.length) return;
-    var first = body.rows[0]; st.items.forEach(function (i) {
+    var body = document.querySelector('[aria-labelledby="h2-withdrawals"] tbody'), all = S.get().wd; if (!body || !all.length || !body.rows.length) return;
+    var first = body.rows[0]; all.map(function (st, n) { return [st, n]; }).reverse().forEach(function (z) { var st = z[0]; if (!good(st)) return; st.items.forEach(function (i) {
       var s = SHELF[i.k], r = first.cloneNode(true), c = r.cells; c[0].textContent = '21\u00a0Aug\u00a02026, 09:31'; r.querySelector('.data-table__pic').style.setProperty('--item-tier', 'var(--bg-rarity-' + s.tier + ')'); r.querySelector('img').src = base + 'concept/assets/skins/' + s.img + '.png';
       var n = r.querySelector('.data-table__what > span:last-child'); n.firstChild.textContent = s.w + ' ' + s.s; n.querySelector('small').textContent = s.wear; c[2].lastChild.textContent = fmt(s.ours);
-      var t = r.querySelector('.data-table__state'), a = el('a', 'link', 'Open the record'); a.href = 'withdraw-checks.html'; t.textContent = st.off ? 'Canceled by you' : 'Our checks'; if (!st.off) add(t, el('span', 'data-table__why', 'You can cancel until the copy is bought.')); add(t, a);
-      c[4].textContent = st.off ? 'Nobody' : 'Us'; c[5].textContent = 'wd-8840c1'; body.insertBefore(r, first); });
+      var t = r.querySelector('.data-table__state'), a = el('a', 'link', 'Open the record'); a.href = (st.hist ? 'withdraw-clock.html' : 'withdraw-checks.html') + '?wd=' + z[1]; t.textContent = st.off ? 'Canceled by you' : st.hist ? 'Offer sent' : 'Our checks'; if (!st.off && !st.hist) add(t, el('span', 'data-table__why', 'You can cancel until the copy is bought.')); add(t, a);
+      c[4].textContent = st.off ? 'Nobody' : st.hist ? 'You' : 'Us'; c[5].textContent = st.ref; body.insertBefore(r, first); }); });
     var sub = document.querySelector('[aria-labelledby="h2-withdrawals"] .sec-head__sub'); if (sub) sub.textContent = body.rows.length + ' withdrawals';
   }
 
@@ -201,7 +215,7 @@
     put('ours', fmt(ours)); put('cost', fmt(cost)); put('sum', fmt(Math.abs(d))); put('way', d >= 0 ? 'Added to your balance' : 'Taken from your balance');
     if (st.prior) { var p = document.querySelector('[data-struck-prior]'); p.hidden = false; p.querySelector('.kv__v').textContent = fmt(st.prior) + ' coins'; }
     if (st.hist) { var h = document.querySelector('[data-struck-hist]'); h.hidden = false; h.querySelector('ol').innerHTML = st.hist + '<li class="steps__i is-done"><span class="steps__n">Trade offer sent again</span><span class="steps__t">21 Aug 2026, 09:31</span><span class="steps__who">waiting on you</span></li>'; }
-    money((st.bal || 74.20) + d, 140.95 - ours); if (checks && st.off) cancel(host);
+    money(st.over ? st.over + d : S.balance(), st.over ? 140.95 - ours : S.held()); if (checks && st.off) cancel(host);
   }
   [].forEach.call(document.querySelectorAll('[data-wd-root]'), mount);
   [].forEach.call(document.querySelectorAll('[data-wd-clock]'), clock);

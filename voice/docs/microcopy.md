@@ -1862,3 +1862,15 @@ Every wording each mark caught, counted over the unique strings of sections 1 an
 | D344-10 | Published against observed, daily | More items from a tier whose average value is at least this case's expected value, {n} coins, is in your favor; more from a cheaper tier is not. | there is no price to compare with |
 | D344-11 | Daily case, small changes | Values in this case are set when the case is put together. One open is one round, and the round lands on one item. | no price is named |
 | D344-12 | Profile, the daily case opened | 0 available. See daily cases | the count follows what was opened |
+
+## Written for D-345, 24 December 2026
+
+| Key | Where | String | Why |
+|---|---|---|---|
+| D345-1 | Send to Steam, an item that is gone | {item} was sold / is already on its way to Steam / was cashed out | what happened to it |
+| D345-2 | Send to Steam, an item that is gone, under it | It is no longer in My items, so it cannot be sent from here. Back to My items | why, and the way on |
+| D345-3 | History, a round of a daily case | {tier} daily case. Nothing spent | in place of the price |
+| D345-4 | History, Rounds and Items, an item cashed out | Cash out requested, {date} | beside Sold and Sending to Steam |
+| D345-5 | History, Withdrawals, an offer sent again | Offer sent. Waiting on: You | whom the wait is on |
+| D345-6 | The picture of a shared result | Won from {case} | the one line on it that is not a name |
+| D345-7 | The picture of a shared result, its alt | {item}, {wear}, won from the {case} case | for whoever cannot see it |

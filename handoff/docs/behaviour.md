@@ -96,7 +96,7 @@ Every page of the four nodes of this flow, 29 in all.
 | What can go wrong | What must happen | Drawn? | Source |
 |---|---|---|---|
 | Open is pressed twice | One round, one charge | drawn | `stage.js` |
-| The connection drops, or the page is reloaded, during the reveal | The round is settled and the item is credited. The person meets the interrupted page with the result, and finds the item in My items | the page is drawn. A reload in the prototype returns the case to rest, because nothing is stored | `case-interrupted.html`; `case.md` section 9 |
+| The connection drops, or the page is reloaded, during the reveal | The round is settled and the item is credited. The person meets the interrupted page with the result, and finds the item in My items | the page is drawn. A reload in the prototype returns the case to rest; the spend, the round and the item are kept from the press, `D-345` | `case-interrupted.html`; `case.md` section 9 |
 | The person asks the system for less motion | The same result in the same order with the run stilled. Price, chances and result do not change | drawn | `stage.js`; `case.md` section 7.3; `design/kit/docs/motion.md` |
 | Escape | Closes an open layer. On an outcome with no layer open it returns the case to rest; the items stay | drawn | `kit.js`, `stage.js` |
 | The country check is closed before it answers | Nothing follows, nothing is remembered, and the next press checks again | drawn | `kit.js`; `gate.md` section 4 |
@@ -550,10 +550,11 @@ The prototype has no server. What it remembers lives in the browser tab and is g
 | The country chosen in Settings | `wf-country` | `settings.js` |
 | Whether there is a trade URL, as the last Settings page seen showed it | `cs2-trade` | `settings.js` |
 | What was chosen on Send to Steam when it refused for want of a trade URL | `wd-kept` | `copy-picker.js` |
-| The item just sent to Steam, and whether it was canceled | `wd-struck` | `copy-picker.js` |
+| Everything the account did in this visit: the balance and the value held, the rounds opened, what was sold, sent and cashed out, withdrawals with a cancel, payments, the wager of the day | `cs2-visit`, read and written through `KitSession` | `kit.js`; `stage.js`, `items.js`, `copy-picker.js`, `pay.js` write it, `session.js` puts it into the lists; `D-345` |
+| The daily cases opened today | `cs2-daily` | `kit.js`, `stage.js` |
 | Make me anonymous | `cs2-anon` | `settings.js`, `samples.js` |
 
-**What does not travel:** the balance after an open, the items won and the rounds opened. Each page shows its own sample. In the build one open changes the header, My items and History together (backlog 32).
+**What does not travel:** a page drawn at a state of its own, such as an empty list, a declined payment or the interrupted open, prints its own figures. The public profile does not follow the visit. In the build one open changes the header, My items and History together, as it does here.
 
 ## Figures that are samples
 

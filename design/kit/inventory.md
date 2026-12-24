@@ -570,6 +570,7 @@ Eight components of stage 12 stood only in "Stage 08 step 5: the components buil
 | Field | `.field` | 2 | Content: a label over a control, a row, a declaration. Size: M, roomy. | 28: Catalogue, Deposit, My items, Provably fair, Responsible play, Sign in | 29 | Text field, Popover menu, Text area, Checkbox, Switch, Button, Note line | kept; rises from 2 to 3: its select is now the Popover menu, a molecule; D-265: level 2 by the recount |
 | Account head | `.account-head` | 2 | Content: plain (the other account pages), stage (My items, D-242). | 4: My items | 28 | Breadcrumb, Avatar, Figure, Button, Badge, Tabs, Media slot | kept; D-265: level 2 by the recount |
 | Copy card | `.copy-card` | 2 | One form; chosen is a state | not counted then: see "Stage 08 step 5" for where it stands | not counted | Radio, Badge, Media slot, Wear bar, Icon | new, `D-322` |
+| Share card | `.share-card` | 2 | One form; a long name is smaller | none: it is a picture, `og:image` of Public result | none | Media slot, Logo | new, `D-345` |
 | Figure group | `.figs` | 2 | Two or three figures | not counted then: see "Stage 08 step 5" for where it stands | not counted | Figure | new, `D-313` |
 
 #### Level 3, organisms (23 since `D-265`; 25 at step 2)
@@ -775,6 +776,7 @@ One row per component as each is built, in the order of its round: its level, it
 | Copy card | 2 | stage 12, after the batches (`D-322`) | `design/system/components/copy-card.css` | `design/kit/copy-card.html` | hover, chosen, focus-visible | waits hidden, in a dialog or a panel, on Withdrawal | hover, chosen, focus-visible |
 | Copy picker | 3 | stage 12, after the batches (`D-322`) | `design/system/components/copy-picker.css` | `design/kit/copy-picker.html` | shut, open, narrowed, no copy on sale, sold | Withdrawal | none: its controls' own states |
 | Settlement | 3 | stage 12, after the batches (`D-322`) | `design/system/components/settlement.css` | `design/kit/settlement.html` | onto the balance, taken from it, nothing to send | Withdrawal | none: the Button's own |
+| Share card | 2 | after the handoff (`D-345`) | `design/system/components/share-card.css` | `design/kit/share-card.html` | none, not interactive | none: it is shot into the picture Public result names in `og:image` | none |
 
 ## Stage 09 step 2: the patterns
 
