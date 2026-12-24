@@ -21,8 +21,8 @@
 .fav[aria-pressed="true"] { color: var(--text-link); box-shadow: inset 0 0 0 var(--size-edge) var(--line-lit); }
 .fav:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }
 
-/* its burst, D-235, v4 case-tiles.js and case-tiles.css .v4-burst, founder of 2 Nov 2026: "сердечки полосочки звездочки разних размеров и
-   рандомно ... аккуратной и симпотичной". Turning on, the heart pops and nine small pieces of three kinds and three sizes leave it in random
+/* its burst, D-235, v4 case-tiles.js and case-tiles.css .v4-burst, founder of 2 Nov 2026: "hearts, little stripes, stars of different sizes and
+   at random ... neat and pretty". Turning on, the heart pops and nine small pieces of three kinds and three sizes leave it in random
    directions and fade within .7s; motion.js lays them in .fav__burst at the heart's centre and takes them away. Not for less motion */
 .fav__burst { position: absolute; z-index: 3; width: 0; height: 0; pointer-events: none; }
 .fav__burst > i { position: absolute; left: 0; top: 0; display: block; background: var(--bc); }

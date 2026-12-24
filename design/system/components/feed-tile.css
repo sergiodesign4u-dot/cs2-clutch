@@ -139,8 +139,8 @@ a.feed-tile__who .feed-tile__whon { text-decoration: underline; text-underline-o
 .feed-tile.is-mark-c { z-index: 31; } /* over the sticky header, z-index 30, while the page is at its top */
 .is-scrolled .feed-tile.is-mark-c { z-index: auto; }
 
-/* A RARE DROP, D-235, v4 rare.css and rare.js, founder of 1 Nov 2026 after rare-drops.html: "да отлично давай их на хоум пейдж ... 4-5 обычных,
-   а потом одна редкая". Three tiers in turn, lightning (--volt), the golden orbit (--orbit) and plasma (--plasma), each a tile with its chance
+/* A RARE DROP, D-235, v4 rare.css and rare.js, founder of 1 Nov 2026 after rare-drops.html: "yes, great, let's have them on the home page ... 4-5 ordinary ones,
+   then one rare". Three tiers in turn, lightning (--volt), the golden orbit (--orbit) and plasma (--plasma), each a tile with its chance
    large and faint in its corner and, the rarest, a crown; the plasma's frame is an equalizer in its tier's colour. It lands once as its arrival
    settles (.is-hit): the tile punches up, a flash, a wave in the tier's colour, the next two tiles shoved aside (.is-shoved); then it is the live
    one (.is-live), lit, until the next rare drop calms it (.is-calm). Its mark is its chance's, as any drop's. motion.js plays the landing. */

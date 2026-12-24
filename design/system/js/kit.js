@@ -138,7 +138,7 @@
      slides one place to make room, the oldest leaving past the far edge, 24 kept. The arrivals replay the sample rows oldest first, D-124, in
      runs of one to three close together (450 to 800ms), then a pause (1.6 to 3.8s); after four to six of them a held breath (2.6 to 3.5s)
      and one of the three rare drops in turn (template.ticker__rare), which keeps the strip to itself for 4.2 to 5.4s, founder of 1 Nov 2026:
-     "4-5 обычных, а потом одна редкая ... темп сделать не прям такой одинаковый". Nothing arrives while the strip is held, pointed at or
+     "4-5 ordinary ones, then one rare ... make the pace not quite so even". Nothing arrives while the strip is held, pointed at or
      holds focus. motion.js marks each arrival by its chance and lands a rare one */
   var ticker = shell && shell.querySelector('.ticker'), pause = ticker && ticker.querySelector('.ticker__pause'), run = ticker && ticker.querySelector('.ticker__run');
   // the control says what a press does, Pause or Resume, so it carries no pressed state as well (stage 07 step 7, D-254, audit N13)

@@ -10,7 +10,7 @@
  *   .record__lines > .kv). One-off of wireframes/deposit-crediting.html .wf-total; the lines stand on the Deposit dock's plate as its total does. */
 
 .payment-record {
-  --payment-record-w: 520px; /* .dialog --dialog-w-card, the one-column card: a record reads at a card's width, not across the column; технічне рішення */
+  --payment-record-w: 520px; /* .dialog --dialog-w-card, the one-column card: a record reads at a card's width, not across the column; technical decision */
 }
 .payment-record { min-width: 0; }
 .payment-record__lines { display: grid; gap: var(--space-3); max-width: var(--payment-record-w); box-sizing: border-box; padding: var(--space-5); border-radius: var(--radius-m); background: var(--bg-plate); box-shadow: var(--line-plate-edge); }

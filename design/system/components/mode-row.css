@@ -12,7 +12,7 @@
 
 /* its own geometry, read inside .mode-row only */
 .mode-row {
-  --mode-row-gap: 40px; /* v4 modes.css: .wf-grid.wf-modes row-gap, 40px from one row of side cards to the next, room for what breaks their top edge; рішення користувача, D-209 (v4) carried by D-232 */
+  --mode-row-gap: 40px; /* v4 modes.css: .wf-grid.wf-modes row-gap, 40px from one row of side cards to the next, room for what breaks their top edge; founder decision, D-209 (v4) carried by D-232 */
 }
 .mode-row { container: mode-row / inline-size; min-width: 0; color: var(--text-base); font-size: var(--size-text); line-height: 1.2; }
 .mode-row__h { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -20,16 +20,16 @@
  *   (.shell__main > :is(.daily ...)) stays in kit.css. */
 /* its own geometry, read inside .daily only, D-231 */
 .daily {
-  --daily-space-4-5: 20px; /* рішення користувача, D-209; the Daily head's column gap, the panel's inset on a phone, the least air over the cards; design/v4/daily-home.css: .dc-head, .dc (phone), .dc-cards */
-  --daily-money-gap: 3px; /* рішення користувача, D-209; the coin to its figure inside a line of text; design/v4/daily-home.css: .dc-m gap */
-  --daily-heading: var(--size-head-l); /* 26px, the size of every large section title; it was 36, over the page's own title; рішення користувача, D-327 */
+  --daily-space-4-5: 20px; /* founder decision, D-209; the Daily head's column gap, the panel's inset on a phone, the least air over the cards; design/v4/daily-home.css: .dc-head, .dc (phone), .dc-cards */
+  --daily-money-gap: 3px; /* founder decision, D-209; the coin to its figure inside a line of text; design/v4/daily-home.css: .dc-m gap */
+  --daily-heading: var(--size-head-l); /* 26px, the size of every large section title; it was 36, over the page's own title; founder decision, D-327 */
   --daily-heading-s: 1.3125rem; /* 21px, the large Section head on a phone (--sec-head-l-s); D-327 */
   --daily-name-s: 1.1875rem; /* the tier name on a phone; design/v4/daily-home.css: @container dc (max-width: 760px) .dc-name, 18 to 19 for large text, stage 06 critique row 7 */
   --daily-foot-shade: color-mix(in srgb, var(--color-ticker-chip) 28%, transparent); /* the shade under a tier's words: the 12px link reads 4.5:1 on Elite's lightest stripe; D-351 */
-  --daily-mark: 46px; /* рішення користувача, D-209; the striped calendar tile before the title; design/v4/heading-home.css: .dc-t::before */
+  --daily-mark: 46px; /* founder decision, D-209; the striped calendar tile before the title; design/v4/heading-home.css: .dc-t::before */
   --daily-mark-s: 36px; /* the same tile on a panel under 761px; design/v4/heading-home.css: @container dc (max-width: 760px) .dc-t::before */
   --daily-title: 320px; /* the title column's basis before it wraps; design/v4/daily-home.css: .dc-title flex */
-  --daily-card: 182px; /* 166 and the link's line that D-344 added, D-351; рішення користувача, D-209; a tier card's height on a wide panel; design/v4/daily-home.css: .dc-card height */
+  --daily-card: 182px; /* 166 and the link's line that D-344 added, D-351; founder decision, D-209; a tier card's height on a wide panel; design/v4/daily-home.css: .dc-card height */
   --daily-art-foot: 92px; /* 76 and the same line, D-351; how far above a card's foot its case stands; design/v4/daily-home.css: .dc-art bottom */
   --daily-art-foot-live: 108px; /* 92 and the same line, D-351; the same over the card with the open control, and on every card from 761 to 1199px; design/v4/daily-home.css: .dc-card.is-hero .dc-art */
   --daily-reach: 70px; /* the fitted reach of the highest picture pixel above the cards, subtracted from the row's top margin; design/v4/daily-home.css: .dc-cards margin */

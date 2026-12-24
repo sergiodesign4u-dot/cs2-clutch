@@ -25,7 +25,7 @@
 .fig--m .fig__v { font-size: var(--size-m); } /* 18: a drop's price on a phone and on a row */
 .fig--title .fig__v { font-size: var(--size-title); font-weight: 900; } /* 20: the price on a drop card and an item, the selection's sum (D-239), the account head's figures */
 .fig--l { /* 22: the money figure standing beside an act */
-  --fig-l: 1.375rem; /* v4 case-page.css: .v4c-cost b and .v4c-net b, a money figure standing beside an act (the guest's price, the net of an open); on the modifier, not in :root: one component reads it, D-231 point 1; рішення користувача, D-209 (v4) carried by D-232 */
+  --fig-l: 1.375rem; /* v4 case-page.css: .v4c-cost b and .v4c-net b, a money figure standing beside an act (the guest's price, the net of an open); on the modifier, not in :root: one component reads it, D-231 point 1; founder decision, D-209 (v4) carried by D-232 */
 }
 .fig--l { gap: var(--space-hair); }
 .fig--l .fig__v { gap: var(--space-1-5); font-size: var(--fig-l); line-height: 1.2; }

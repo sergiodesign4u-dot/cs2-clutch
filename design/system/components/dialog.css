@@ -25,8 +25,8 @@
 .dialog {
   --dialog-w: 900px; /* v4 signin-home.css .sd max-width: the sign in dialog in two columns */
   --dialog-w-card: 520px; /* v4 signin-home.css .wf-auth-host .wf-dlg.sd from 600px while its host is under 760px: the one-column card; the plain dialog's width, wireframes/_wf.css .wf-dlg--plain */
-  --dialog-w-pay: 940px; /* wireframes/_wf.css .wf-dlg--pay from 600px: Add funds holds the form and the dock side by side; технічне рішення carried from the grey */
-  --dialog-w-drawer: 420px; /* kit.css .filter-drawer --filter-drawer-w: wireframes/_wf.css .wf-drawer drew 360px; two steppers with a 44px press each side want 420; технічне рішення */
+  --dialog-w-pay: 940px; /* wireframes/_wf.css .wf-dlg--pay from 600px: Add funds holds the form and the dock side by side; technical decision carried from the grey */
+  --dialog-w-drawer: 420px; /* kit.css .filter-drawer --filter-drawer-w: wireframes/_wf.css .wf-drawer drew 360px; two steppers with a 44px press each side want 420; technical decision */
   --dialog-art-w: 400px; /* v4 signin-home.css .sd--e: the art column, grid-template-columns minmax(0, 400px) */
   --dialog-min-h: 600px; /* v4 signin-home.css .sd--e min-height in two columns */
   --dialog-art-h: 168px; /* v4 signin-home.css .sd--e .sd-art min-height: the art band over the sheet on a phone */
@@ -116,7 +116,7 @@
 /* the layer: the scrim and the frame that centres the dialog; at 360 the sheet takes the window */
 .dialog__layer {
   --dialog-rise: var(--move-md); /* how far it rises; its whole height under 600px, where it is a sheet from the foot */
-  --dialog-layer-z: 81; /* kit.css part 2 .wf-dlg-wrap z-index, the scrim at 80 under it in the grey; технічне рішення */
+  --dialog-layer-z: 81; /* kit.css part 2 .wf-dlg-wrap z-index, the scrim at 80 under it in the grey; technical decision */
 }
 .dialog__layer { container: layer / inline-size; /* the frame a sign-in card measures, D-295 */ position: fixed; inset: 0; z-index: var(--dialog-layer-z); display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: var(--space-5); overflow-y: auto; background: var(--bg-scrim); } /* .wf-dlg-scrim and .wf-dlg-wrap in one: the ground at 72 % */
 .dialog__layer[hidden] { display: none; opacity: 0; pointer-events: none; } /* a layer waits hidden until a data-layer opens it, kit.js, D-234 */

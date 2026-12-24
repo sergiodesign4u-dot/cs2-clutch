@@ -18,7 +18,7 @@
  * Every pixel literal of kit.css that no primitive equals is a custom property of the block below, with its origin: the rules hold no px. */
 
 .data-table {
-  --data-table-card: 176px; /* v4 case-body.css: .wf-drops[data-v="f"] grid-template-columns minmax(176px, 1fr), the narrowest a drop card stands in the grid; рішення користувача, D-209 (v4) carried by D-232 */
+  --data-table-card: 176px; /* v4 case-body.css: .wf-drops[data-v="f"] grid-template-columns minmax(176px, 1fr), the narrowest a drop card stands in the grid; founder decision, D-209 (v4) carried by D-232 */
 }
 
 /* One anatomy: a real table (.data-table__t) with its caption and its heads kept for a screen reader, then the stamp that says as of when. */

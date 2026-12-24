@@ -17,10 +17,10 @@
  *   the cell's flex) and on its acts (their least width) are its own placing and are carried. The rules Responsible play writes on the panel
  *   (.rp-head > .limits__say, .shell__main > .limits, .shell__main > .rp-head + .limits) stay in kit.css for design/system/screens/. */
 .limits {
-  --limits-measure: 720px; /* wireframes/_wf.css .wf-rp: the page's one readable measure; технічне рішення */
-  --limits-amount: 128px; /* the amount box in a limit's row, wide enough for 10 000.00; технічне рішення */
-  --limits-period: max(136px, 8.5rem); /* the period select beside it, wide enough for "per month" and its caret; технічне рішення */
-  --limits-act: 184px; /* a limit's act, as wide as the widest of the four, Start a cool down, so the four acts stand as one column (D-248); технічне рішення */
+  --limits-measure: 720px; /* wireframes/_wf.css .wf-rp: the page's one readable measure; technical decision */
+  --limits-amount: 128px; /* the amount box in a limit's row, wide enough for 10 000.00; technical decision */
+  --limits-period: max(136px, 8.5rem); /* the period select beside it, wide enough for "per month" and its caret; technical decision */
+  --limits-act: 184px; /* a limit's act, as wide as the widest of the four, Start a cool down, so the four acts stand as one column (D-248); technical decision */
 }
 .limits { display: grid; gap: var(--space-5); min-width: 0; max-width: var(--limits-measure); }
 .limits__say { margin: 0; color: var(--text-body); font-size: var(--size-label); line-height: 1.5; }

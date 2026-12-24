@@ -25,8 +25,8 @@
    .5s after .9s; the number shows, .3s after 1.1s; the item lands, .4s and .5s after 2.1s. With less motion it stands at its end (.is-still). */
 
 .case-how {
-  --case-how-gap: 48px; /* v4 .wf-prose[data-how="i"] column-gap, the prose and the ruler apart; рішення користувача, D-213 carried by D-236 */
-  --case-how-side-min: 300px; /* v4 how-lab.html row I, the ruler's column at its narrowest beside the prose; рішення користувача, D-213 carried by D-236 */
+  --case-how-gap: 48px; /* v4 .wf-prose[data-how="i"] column-gap, the prose and the ruler apart; founder decision, D-213 carried by D-236 */
+  --case-how-side-min: 300px; /* v4 how-lab.html row I, the ruler's column at its narrowest beside the prose; founder decision, D-213 carried by D-236 */
   --case-how-side-max: 480px; /* the same, at its widest */
   --case-how-ruler-top: 64px; /* v4 .v4u.is-i, .v4t padding-top: the room over the line for the pin's figure */
   --case-how-ruler-foot: 22px; /* the same, padding-bottom */

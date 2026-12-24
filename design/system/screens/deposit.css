@@ -14,8 +14,8 @@
    with no mark anywhere carry a plate with their kind's glyph). The tile is the Payment panel's provider option as a link, lifted with
    its edge in the button's colour under the pointer. Contains Section head, Badge. */
 .methods {
-  --methods-tile: 124px; /* wireframes/_wf.css .wf-pay-g grid-template-columns minmax(124px, 1fr): the narrowest tile; технічне рішення carried from the grey */
-  --methods-mark: 40px; /* a method's mark, half the 80px of its source's plate, so a badge reads at its own proportion; технічне рішення, D-238 */
+  --methods-tile: 124px; /* wireframes/_wf.css .wf-pay-g grid-template-columns minmax(124px, 1fr): the narrowest tile; technical decision carried from the grey */
+  --methods-mark: 40px; /* a method's mark, half the 80px of its source's plate, so a badge reads at its own proportion; technical decision, D-238 */
 }
 .methods { min-width: 0; }
 .methods__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--methods-tile), 1fr)); gap: var(--space-2); }

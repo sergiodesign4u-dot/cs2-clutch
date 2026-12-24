@@ -12,7 +12,7 @@
 
 /* its own geometry, read inside .case-grid only */
 .case-grid {
-  --case-grid-all-w: 140px; /* v4 kit.css part 3: .wf-sec-foot .wf-btn min-width, All cases never narrower than this; рішення користувача, D-209 (v4) carried by D-232 */
+  --case-grid-all-w: 140px; /* v4 kit.css part 3: .wf-sec-foot .wf-btn min-width, All cases never narrower than this; founder decision, D-209 (v4) carried by D-232 */
 }
 .case-grid { display: block; min-width: 0; color: var(--text-base); font-size: var(--size-text); line-height: 1.2; }
 /* how it places the tiles: one cell per case; the tile is the cell's one grid item and fills it both ways, so a row's tiles stand one height */

@@ -10,8 +10,8 @@
 /* THE PAGE'S HEAD: the crumb and the one H1, nothing more (D-127), its first words the title and the rest under them, the mode's object
    breathing at the band's end */
 .shelf-head {
-  --shelf-head-art: 250px; /* the Cases card's object at the band's end, the card draws it at about 70% of itself; технічне рішення */
-  --shelf-head-art-s: 124px; /* the same under 600px, the H1 keeping 200px of a 360px window; технічне рішення */
+  --shelf-head-art: 250px; /* the Cases card's object at the band's end, the card draws it at about 70% of itself; technical decision */
+  --shelf-head-art-s: 124px; /* the same under 600px, the H1 keeping 200px of a 360px window; technical decision */
 }
 .shelf-head { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: center; gap: var(--space-4); box-sizing: border-box; min-width: 0; min-height: calc(var(--shelf-head-art) * .72); padding: var(--space-5) calc(var(--shelf-head-art) + var(--space-4)) var(--space-5) var(--space-6); border-radius: var(--radius-m); background: var(--bg-act-stripes), var(--bg-mode-cases-card); box-shadow: var(--depth-mode-card); color: var(--text-on-plate); }
 .shelf-head__h { display: grid; gap: var(--space-2); margin: 0; color: var(--text-on-plate); font-weight: 900; text-transform: uppercase; }
@@ -43,7 +43,7 @@
 
 /* THE FILTER DRAWER: the Dialog at the right edge, the whole window on a phone; its head and its one act stay while the controls scroll */
 .filter-drawer {
-  --filter-drawer-w: 420px; /* wireframes/_wf.css .wf-drawer drew 360px; two steppers with a 44px press each side want 420; технічне рішення */
+  --filter-drawer-w: 420px; /* wireframes/_wf.css .wf-drawer drew 360px; two steppers with a 44px press each side want 420; technical decision */
 }
 .filter-drawer__head { display: flex; flex: none; align-items: center; gap: var(--space-3); padding: var(--space-3-5) var(--space-4) var(--space-3-5) var(--dialog-drawer-pad); border-bottom: var(--size-hairline) solid var(--line-soft); }
 .filter-drawer__h { flex: 1; min-width: 0; margin: 0; color: var(--text-hi); font-size: var(--size-title); font-weight: 900; line-height: 1.1; text-transform: uppercase; }

@@ -9608,3 +9608,17 @@ The atoms keep their places for their own reason: a component measures its neare
 **Left as it is.** On a reel card a long skin's name and, with five columns, its value run past the card by up to 8px, as they do at the ordinary size: a reel passes, and the won card shows both whole.
 
 **Not checked.** Safari and Firefox with their own text setting, and a real phone. In Safari's engine the text was enlarged by a style.
+
+## D-353. The comments of the system are in English
+
+24 December 2026. **The founder's yes to backlog 64 and 42** ("we take it and do it", translated).
+
+**What changed.** Comments alone, in 34 files of `design/system/`: `tokens.css` first, and with it `art.css`, 29 component and screen sheets, `base.css`, `kit.js` and `stage.js`, because the row named one file and the same words stood in the rest. Where a value comes from now reads "existing brand", "founder decision", "fitted to the character", "structure" or "technical decision". The founder's words in quotes are translated; the originals stay in the history before this commit.
+
+**The head of `tokens.css`** says who reads the file, where the frozen `kit.css` stands, and what those five origins mean.
+
+**The stand** had a table that translated these comments as it showed them (`D-297`). Its work is done, so it left `design/kit/_tokens.js`.
+
+**Proved.** The code outside comments is the same letter for letter, and the browser reads the same rules in Chrome's and Safari's engines. The stand's 89 pages that read the tokens show the same words and values as before.
+
+**Left as it is.** `DESIGN.md`, `DESIGN-artifacts.md`, `design/concept/docs/concept.md` and the frozen `design/v4/` keep the Ukrainian origin labels: they are records and archives, and the head of `tokens.css` names the English pair.

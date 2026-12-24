@@ -12,7 +12,7 @@
 
 /* WHAT OPENING A CASE HERE INVOLVES, Home's SEO block: the paragraph whole under its heading, Nightfall on its striped plate beside it with
    three quotes. Two columns, even under 1000px of its own width, one under 720px, the quotes stacked inside the plate under 560px.
-   Carried from v4 seo-home.css (R1, founder of 2 Nov 2026, "давай r1 поставим на главную"; the case's size, founder of 4 Nov 2026).
+   Carried from v4 seo-home.css (R1, founder of 2 Nov 2026, "let's put R1 on the home page"; the case's size, founder of 4 Nov 2026).
    Contains Section head, Button, Text link, Icon. */
 .involves { container: involves / inline-size; color: var(--text-hi); font-size: var(--size-text); line-height: 1.2; } /* the grey body's 16px at 1.2, inherited in v4 */
 .involves__in {

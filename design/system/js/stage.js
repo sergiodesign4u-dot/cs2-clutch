@@ -299,7 +299,7 @@
   }
 
   /* ---- the open: each case draws back, lunges to the stage's middle and hits, a flash and a wave, the stage jolts once, the case bursts
-     toward the reader and its run takes off; two to five lock one after another (founder of 5 Nov 2026, "такой типа бамс") ---- */
+     toward the reader and its run takes off; two to five lock one after another (founder of 5 Nov 2026, "a sort of bam") ---- */
   var HIT = 390;
   function open() {
     var total = PRICE * count;

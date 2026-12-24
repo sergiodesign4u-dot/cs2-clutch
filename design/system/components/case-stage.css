@@ -37,45 +37,45 @@
    run, 4.6s and .6s more per case (stage.js). The landing: the card swells .45s, the pointers strike .55s, the flood .8s, the ring 1s, the odds
    and Sell .4s after .55s, 90ms apart. With less motion nothing moves (the rules at the foot of each part, and stage.js). */
 .case-stage {
-  --stage-h: 340px; /* v4 case-stage.css: .v4c-top[data-v="m"] .v4c-stage .v4c-frame[data-count], one height for the stage whatever the count and the phase; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-inset: 22px; /* v4 case-page.css: .v4c-frame margin 0 22px, the stage's inset from the block's edge; the band runs back out through it; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-reach: 103px; /* v4 case-stage.css: .v4c-top[data-v="m"] .v4c-frame --bh, half the band: where the pointers stop and the run's line ends; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-band-h: 206px; /* v4 case-stage.css: .v4c-band height, the band the nine run through; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-band-fade: linear-gradient(90deg, transparent, black 22%, black 78%, transparent); /* a mask; v4 case-stage.css: .v4c-band, the band fading to nothing at both ends; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-band-fade-run: linear-gradient(90deg, transparent, black 14%, black 86%, transparent); /* a mask; v4 case-stage.css: .v4c-band[data-spin], the band opened wider while it runs; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-col-fade: linear-gradient(180deg, transparent, black 18%, black 82%, transparent); /* a mask; v4 case-stage.css: .v4c-col, a column fading at its top and foot; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-card-w: 146px; /* v4 case-stage.css: .v4c-band .v4o-card width, a card in the band; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-card-h: 170px; /* v4 case-stage.css: .v4c-band .v4o-card height; its ratio is the column card's aspect too; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-col-w: 168px; /* v4 case-stage.css: .v4c-col width min(168px, ...), the widest a column grows; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-col-room: 18px; /* v4 case-stage.css: .v4c-col .v4o-card width calc(100% - 18px), the air either side of a column's cards; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-case: 420px; /* v4 case-stage.css: .v4c-top[data-v="m"] .v4c-box width, one case at rest; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-case-2: 330px; /* v4 case-stage.css: .v4c-frame[data-count="2"] .v4c-box, each of two; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-case-3: 290px; /* v4 case-stage.css: .v4c-frame[data-count="3"] .v4c-box; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-case-4: 250px; /* v4 case-stage.css: .v4c-frame[data-count="4"] .v4c-box; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-case-5: 220px; /* v4 case-stage.css: .v4c-frame[data-count="5"] .v4c-box; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-mark-w: 38px; /* v4 case-stage.css: .v4c-ptr-a width, a pointer; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-mark-h: 32px; /* v4 case-stage.css: .v4c-ptr-a height; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-mark-glow: 150px; /* v4 case-stage.css: .v4c-ptr-a::after width, the light where a pointer's tip meets the band; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-mark-in: 30px; /* v4 case-stage.css: .v4c-frame:not([data-count="1"])[data-spin] .v4c-ptr-a.is-a left, a side pointer stepped in over the columns while they run; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-line-in: 26px; /* v4 case-stage.css: .v4c-frame:not([data-count="1"]) .v4c-ptr-line left and right, the line across the columns stopping short of the edges; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-flood-h: 220px; /* v4 case-stage.css: .v4c-top[data-v="m"] .v4c-flood height, the light the prizes land on; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-card-bar: 36px; /* v4 case-stage.css: .v4o-card::after width (cards N to W7), the tier's bar at a run card's foot; рішення користувача, D-209 (v4) carried by D-232 */
+  --stage-h: 340px; /* v4 case-stage.css: .v4c-top[data-v="m"] .v4c-stage .v4c-frame[data-count], one height for the stage whatever the count and the phase; founder decision, D-209 (v4) carried by D-232 */
+  --stage-inset: 22px; /* v4 case-page.css: .v4c-frame margin 0 22px, the stage's inset from the block's edge; the band runs back out through it; founder decision, D-209 (v4) carried by D-232 */
+  --stage-reach: 103px; /* v4 case-stage.css: .v4c-top[data-v="m"] .v4c-frame --bh, half the band: where the pointers stop and the run's line ends; founder decision, D-209 (v4) carried by D-232 */
+  --stage-band-h: 206px; /* v4 case-stage.css: .v4c-band height, the band the nine run through; founder decision, D-209 (v4) carried by D-232 */
+  --stage-band-fade: linear-gradient(90deg, transparent, black 22%, black 78%, transparent); /* a mask; v4 case-stage.css: .v4c-band, the band fading to nothing at both ends; founder decision, D-209 (v4) carried by D-232 */
+  --stage-band-fade-run: linear-gradient(90deg, transparent, black 14%, black 86%, transparent); /* a mask; v4 case-stage.css: .v4c-band[data-spin], the band opened wider while it runs; founder decision, D-209 (v4) carried by D-232 */
+  --stage-col-fade: linear-gradient(180deg, transparent, black 18%, black 82%, transparent); /* a mask; v4 case-stage.css: .v4c-col, a column fading at its top and foot; founder decision, D-209 (v4) carried by D-232 */
+  --stage-card-w: 146px; /* v4 case-stage.css: .v4c-band .v4o-card width, a card in the band; founder decision, D-209 (v4) carried by D-232 */
+  --stage-card-h: 170px; /* v4 case-stage.css: .v4c-band .v4o-card height; its ratio is the column card's aspect too; founder decision, D-209 (v4) carried by D-232 */
+  --stage-col-w: 168px; /* v4 case-stage.css: .v4c-col width min(168px, ...), the widest a column grows; founder decision, D-209 (v4) carried by D-232 */
+  --stage-col-room: 18px; /* v4 case-stage.css: .v4c-col .v4o-card width calc(100% - 18px), the air either side of a column's cards; founder decision, D-209 (v4) carried by D-232 */
+  --stage-case: 420px; /* v4 case-stage.css: .v4c-top[data-v="m"] .v4c-box width, one case at rest; founder decision, D-209 (v4) carried by D-232 */
+  --stage-case-2: 330px; /* v4 case-stage.css: .v4c-frame[data-count="2"] .v4c-box, each of two; founder decision, D-209 (v4) carried by D-232 */
+  --stage-case-3: 290px; /* v4 case-stage.css: .v4c-frame[data-count="3"] .v4c-box; founder decision, D-209 (v4) carried by D-232 */
+  --stage-case-4: 250px; /* v4 case-stage.css: .v4c-frame[data-count="4"] .v4c-box; founder decision, D-209 (v4) carried by D-232 */
+  --stage-case-5: 220px; /* v4 case-stage.css: .v4c-frame[data-count="5"] .v4c-box; founder decision, D-209 (v4) carried by D-232 */
+  --stage-mark-w: 38px; /* v4 case-stage.css: .v4c-ptr-a width, a pointer; founder decision, D-209 (v4) carried by D-232 */
+  --stage-mark-h: 32px; /* v4 case-stage.css: .v4c-ptr-a height; founder decision, D-209 (v4) carried by D-232 */
+  --stage-mark-glow: 150px; /* v4 case-stage.css: .v4c-ptr-a::after width, the light where a pointer's tip meets the band; founder decision, D-209 (v4) carried by D-232 */
+  --stage-mark-in: 30px; /* v4 case-stage.css: .v4c-frame:not([data-count="1"])[data-spin] .v4c-ptr-a.is-a left, a side pointer stepped in over the columns while they run; founder decision, D-209 (v4) carried by D-232 */
+  --stage-line-in: 26px; /* v4 case-stage.css: .v4c-frame:not([data-count="1"]) .v4c-ptr-line left and right, the line across the columns stopping short of the edges; founder decision, D-209 (v4) carried by D-232 */
+  --stage-flood-h: 220px; /* v4 case-stage.css: .v4c-top[data-v="m"] .v4c-flood height, the light the prizes land on; founder decision, D-209 (v4) carried by D-232 */
+  --stage-card-bar: 36px; /* v4 case-stage.css: .v4o-card::after width (cards N to W7), the tier's bar at a run card's foot; founder decision, D-209 (v4) carried by D-232 */
   --stage-card-price: min(clamp(.75rem, 13cqi, 1.25rem), max(12px, 13cqi));
   --stage-card-name: min(var(--size-s), max(15px, 11cqi)); /* a run card keeps its size, so its words have a ceiling by its width under a larger text, D-352: the ordinary 15px or more, never less; the outcome says the name again whole */
   --stage-card-gun: min(var(--size-unit), max(11px, 9cqi)); /* the same for the gun over it */
-  /* its ends in rem since D-295 */ /* v4 case-stage.css: .v4o-price font-size, a run card's value by the card's own width; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-mark-tip: 13px; /* v4 case-stage.css: .v4c-ptr-a::after top calc(100% - 13px), where the pointer's tip stands in its own drawing, so the light sits at the tip; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-won-glow: 34px; /* v4 case-stage.css: :is(.v4c-band, .v4c-col)[data-spin="land"] .v4o-card.is-won box-shadow, the light round the card a run lands on; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-ease-flood: cubic-bezier(.2, .8, .3, 1); /* v4 case-stage.css: .v4c-win.is-on .v4c-flood animation, the prizes' light running out along the band's axis; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-mark-drop: drop-shadow(0 4px 8px color-mix(in srgb, var(--pointer) 45%, transparent)); /* a filter; v4 case-stage.css: .v4c-ptr:not(.is-gem) .v4c-ptr-a svg, a pointer's soft light in its own pink (--pointer is declared on the stage beside it); рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-charge: 0; /* v4 case-stage.css: .v4c-frame --v4o-charge, 0 at rest and through the run, raised to 1 by the page's script as a run slows onto its landing (with .case-stage--rN, the landing tier): how far the pointers' pink has turned to that tier; рішення користувача, D-209 (v4) carried by D-232 */
+  /* its ends in rem since D-295 */ /* v4 case-stage.css: .v4o-price font-size, a run card's value by the card's own width; founder decision, D-209 (v4) carried by D-232 */
+  --stage-mark-tip: 13px; /* v4 case-stage.css: .v4c-ptr-a::after top calc(100% - 13px), where the pointer's tip stands in its own drawing, so the light sits at the tip; founder decision, D-209 (v4) carried by D-232 */
+  --stage-won-glow: 34px; /* v4 case-stage.css: :is(.v4c-band, .v4c-col)[data-spin="land"] .v4o-card.is-won box-shadow, the light round the card a run lands on; founder decision, D-209 (v4) carried by D-232 */
+  --stage-ease-flood: cubic-bezier(.2, .8, .3, 1); /* v4 case-stage.css: .v4c-win.is-on .v4c-flood animation, the prizes' light running out along the band's axis; founder decision, D-209 (v4) carried by D-232 */
+  --stage-mark-drop: drop-shadow(0 4px 8px color-mix(in srgb, var(--pointer) 45%, transparent)); /* a filter; v4 case-stage.css: .v4c-ptr:not(.is-gem) .v4c-ptr-a svg, a pointer's soft light in its own pink (--pointer is declared on the stage beside it); founder decision, D-209 (v4) carried by D-232 */
+  --stage-charge: 0; /* v4 case-stage.css: .v4c-frame --v4o-charge, 0 at rest and through the run, raised to 1 by the page's script as a run slows onto its landing (with .case-stage--rN, the landing tier): how far the pointers' pink has turned to that tier; founder decision, D-209 (v4) carried by D-232 */
 }
-@container page (width < 51.875rem) { .case-stage { --stage-inset: var(--space-2-5); --stage-band-h: 170px; --stage-case: 320px; --stage-card-w: 120px; --stage-card-h: 136px; } } /* v4 case-page.css .v4c-frame margin 0 10px; case-stage.css @media (max-width: 899px) .v4c-band, .v4c-band .v4o-card, .v4c-box; рішення користувача, D-209 (v4) carried by D-232 */
-@container page (35.5rem <= width < 51.875rem) { .case-stage { --stage-reach: 85px; } } /* v4 case-stage.css @media (max-width: 899px) and (min-width: 600px) .v4c-frame --bh; рішення користувача, D-209 (v4) carried by D-232 */
+@container page (width < 51.875rem) { .case-stage { --stage-inset: var(--space-2-5); --stage-band-h: 170px; --stage-case: 320px; --stage-card-w: 120px; --stage-card-h: 136px; } } /* v4 case-page.css .v4c-frame margin 0 10px; case-stage.css @media (max-width: 899px) .v4c-band, .v4c-band .v4o-card, .v4c-box; founder decision, D-209 (v4) carried by D-232 */
+@container page (35.5rem <= width < 51.875rem) { .case-stage { --stage-reach: 85px; } } /* v4 case-stage.css @media (max-width: 899px) and (min-width: 600px) .v4c-frame --bh; founder decision, D-209 (v4) carried by D-232 */
 @container page (width < 35.5rem) {
   .case-stage { --stage-h: 250px; --stage-reach: 70px; --stage-band-h: 140px; --stage-case: 260px; --stage-card-w: 96px; --stage-card-h: 112px; --stage-mark-w: 28px; --stage-mark-h: 24px;
     --stage-band-fade: linear-gradient(90deg, transparent, black 15%, black 85%, transparent); --stage-col-room: var(--space-2);
-    --stage-won-1: 348px; --stage-won-3: 320px; --stage-won-5: 520px; } /* v4 case-stage.css @media (max-width: 599px): the frame 250px and, at the outcome, 348 for one prize (its foot tab ran 10px under), 320 for two or three, 520 for four or five in two rows; the band 140, its fade 15 to 85 %; the pointers 28 by 24; a column's cards 8px narrower; рішення користувача, D-209 (v4) carried by D-232 */
+    --stage-won-1: 348px; --stage-won-3: 320px; --stage-won-5: 520px; } /* v4 case-stage.css @media (max-width: 599px): the frame 250px and, at the outcome, 348 for one prize (its foot tab ran 10px under), 320 for two or three, 520 for four or five in two rows; the band 140, its fade 15 to 85 %; the pointers 28 by 24; a column's cards 8px narrower; founder decision, D-209 (v4) carried by D-232 */
 }
 .case-stage[data-count="1"] { --count: 1; } .case-stage[data-count="2"] { --count: 2; } .case-stage[data-count="3"] { --count: 3; }
 .case-stage[data-count="4"] { --count: 4; } .case-stage[data-count="5"] { --count: 5; }

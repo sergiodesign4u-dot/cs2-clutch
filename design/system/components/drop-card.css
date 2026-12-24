@@ -82,9 +82,9 @@
 /* as a row (the value over the skin on the left, the name, the chance and the tickets on the right) the card is drawn by its container's form, --fit
    below; the explicit .drop-card--row, which no page or script set, was deleted at stage 08 step 6 (D-269, Q4) */
 /* RARE MARKS ON THE CASE'S CARDS, D-236, the card's side: D-214's marks (the Rare mark atom, laid on by motion.js by the card's data-chance) on an
-   item of What is in this case only while it is hovered or holds focus, founder of 10 Nov 2026: "давай тут при ховере показивать анимации редких
-   скинов"; A's ring where the card draws its ring, B's lightning past the card's edge, C, the rarest, burning outside the card, "по самому редкому
-   скину пламя должно бути снаружи", behind its own ground. kit.css lent the card's ground to ::before, which is already the 3px chance line, so under
+   item of What is in this case only while it is hovered or holds focus, founder of 10 Nov 2026: "let's show the rare skins' animations
+   here on hover"; A's ring where the card draws its ring, B's lightning past the card's edge, C, the rarest, burning outside the card, "on the rarest
+   skin the flame should be outside", behind its own ground. kit.css lent the card's ground to ::before, which is already the 3px chance line, so under
    the pointer only that line was drawn (round 3, Q2); the card now keeps its ground and the flame is masked off the card's box, so it still shows
    only round it (D-266, Q2). The tier reaches the mark as --rarity, which A's arc reads (D-266, Q2: until then only the Feed tile set it). */
 .drop-card {

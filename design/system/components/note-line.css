@@ -21,7 +21,7 @@
 /* A saved answer in white (rename map row 25): a saved limit is said at the row's size, 14, so the tone carries that size; line height stays the note's. */
 .note--hi { color: var(--text-hi); font-size: var(--size-label); }
 
-/* the refusal: one line in a light error red led by a round "!" mark, no box and no side stripe; рішення користувача, D-231, "carried from v4's sign in",
+/* the refusal: one line in a light error red led by a round "!" mark, no box and no side stripe; founder decision, D-231, "carried from v4's sign in",
    design/v4/signin-home.css .sd--e.is-asked .sd-why and its ::before; the line is as tall as the mark with a hairline over and under it */
 .note--refuse { position: relative; padding-left: calc(var(--size-refuse-mark) + var(--space-2)); color: var(--text-fail); font-size: var(--size-label); font-weight: 400; line-height: calc(var(--size-refuse-mark) + 2 * var(--size-hairline)); }
 .note--refuse :is(b, strong) { font-weight: 700; }

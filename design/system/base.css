@@ -32,7 +32,7 @@ html { text-size-adjust: 100%; color-scheme: dark; } /* the browser's own parts,
 .is-appearing.is-appearing { animation-play-state: running !important; } /* never held by .is-idle below: a state held at its first frame would stay unseen */
 
 /* kit.css lines 5824 to 5827 */
-/* A BLOCK OFF THE SCREEN PAUSES ITS LOOPS, D-235, v4 idle.js, performance pass of 4 Nov 2026, the founder: "если откріть в нескольких
-   браузерах одноверменно на разних єкранах то начинает подлагивать". motion.js marks a block of the screen .is-idle while no part of it is
+/* A BLOCK OFF THE SCREEN PAUSES ITS LOOPS, D-235, v4 idle.js, performance pass of 4 Nov 2026, the founder: "if it is open in several
+   browsers at once on different screens, it starts to lag a little". motion.js marks a block of the screen .is-idle while no part of it is
    within 120px of the window, and its animations wait until it scrolls back; what is on screen never changes. The banner's story pauses too. */
 .is-idle, .is-idle *, .is-idle::before, .is-idle::after, .is-idle *::before, .is-idle *::after { animation-play-state: paused !important; }

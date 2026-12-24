@@ -17,8 +17,8 @@
 
 /* One anatomy: top (tick and share), art, gun, skin, wear, value, then the acts (my items) or the facts. The block's own geometry. */
 .item-card {
-  --item-card-tilt: -10deg; /* the skin's turn on its card, D-241: the Jetskins grid lays its skins on a slant; технічне рішення */
-  --item-card-skin: 1.18; /* the skin's scale over its hexagon at rest, D-241: it overlaps the hexagon's points as a drop tile's skin does; технічне рішення */
+  --item-card-tilt: -10deg; /* the skin's turn on its card, D-241: the Jetskins grid lays its skins on a slant; technical decision */
+  --item-card-skin: 1.18; /* the skin's scale over its hexagon at rest, D-241: it overlaps the hexagon's points as a drop tile's skin does; technical decision */
 }
 .item-card { --item-tier: var(--bg-rarity-5); position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; padding: var(--space-4) var(--space-3); border-radius: var(--radius-m); text-align: center;
   background: linear-gradient(to top, color-mix(in srgb, var(--item-tier) var(--item-card-wash), transparent), transparent 62%), linear-gradient(160deg, color-mix(in srgb, var(--item-tier) 14%, var(--bg-card)), var(--bg-card) 55%);
@@ -32,10 +32,10 @@
 .item-card:has(.item-card__top input:checked) { box-shadow: inset 0 0 0 var(--size-edge) var(--line-lit), var(--depth-card); } /* selected: the pressed edge of .fav */
 
 .item-card:has(> .item-card__top input:enabled) { cursor: pointer; -webkit-tap-highlight-color: transparent; } /* the whole card is the tick's press, items.js (D-350); Share and the acts stay their own */
-.item-card__top { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: var(--size-button-s); } /* centred on one line, D-243: the founder, the tick and the share "не выровнено, странно выглядит" (not aligned, looks odd) */
+.item-card__top { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: var(--size-button-s); } /* centred on one line, D-243: the founder, the tick and the share "not aligned, looks odd" */
 .item-card__top > .check { position: relative; }
 .item-card__top > .check::before { content: ''; position: absolute; left: 50%; top: 50%; width: var(--size-button-s); height: var(--size-button-s); translate: -50% -50%; } /* the tick's press at the small button's 32, a small control inside content (D-144), nothing drawn (stage 08 step 9, D-278, C12) */
-.item-card__share { position: relative; display: inline-grid; place-items: center; width: var(--size-button-s); height: var(--size-button-s); margin-right: calc((var(--size-check) - var(--size-button-s)) / 2); border-radius: var(--radius-s); color: var(--text-body); font-size: var(--size-check); transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); visibility: hidden; } /* Share this round shows with the acts, D-128; a Text link at D-243, since D-244 the share glyph alone at the tick's size, its words its name (aria-label and title): the founder, "просто иконку share поставим" (just put a share icon). The glyph's edge stands on the card's padding as the tick's does; the colours are the icon button's */
+.item-card__share { position: relative; display: inline-grid; place-items: center; width: var(--size-button-s); height: var(--size-button-s); margin-right: calc((var(--size-check) - var(--size-button-s)) / 2); border-radius: var(--radius-s); color: var(--text-body); font-size: var(--size-check); transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); visibility: hidden; } /* Share this round shows with the acts, D-128; a Text link at D-243, since D-244 the share glyph alone at the tick's size, its words its name (aria-label and title): the founder, "just put a share icon". The glyph's edge stands on the card's padding as the tick's does; the colours are the icon button's */
 .item-card__share::after { content: ''; position: absolute; inset: calc((var(--size-button-s) - var(--size-tap)) / 2); } /* the 44px target around the 32px box */
 @media (hover: hover) { .item-card__share:hover { background: var(--bg-tile); color: var(--text-hi); } }
 .item-card__share:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: var(--size-edge); }

@@ -28,12 +28,12 @@
 /* its own geometry, read inside .account-head only */
 .account-head {
   --account-head-pad: var(--space-4); /* the account menu's 12px padding stepped up a rung for a page band, as the header strip pads its row; 24px from 900px */
-  --account-head-avatar: 88px; /* the picture on the account's own band, D-240: the menu's 64 (.avatar--xl since D-260) a step up so it holds the band's height beside a 26px name; технічне рішення */
-  --account-head-art: 240px; /* the operators' width at the band's right from 1200px, D-240: at 3:2 they stand 160px, the band's height and the rise over it; технічне рішення */
+  --account-head-avatar: 88px; /* the picture on the account's own band, D-240: the menu's 64 (.avatar--xl since D-260) a step up so it holds the band's height beside a 26px name; technical decision */
+  --account-head-art: 240px; /* the operators' width at the band's right from 1200px, D-240: at 3:2 they stand 160px, the band's height and the rise over it; technical decision */
   --account-head-rise: var(--space-6); /* how far the operators stand over the band's top, into the breadcrumb's row, D-240 */
   /* the stage form's, D-242: each the founder's pick B1 as drawn in design/v4/myitems-lab.html, read only under .account-head--stage */
-  --account-head-skin: 92%; /* the skin's box across its cell, D-242: B1 after the founder's "пушку надо будет меньше сделать" (the gun smaller), from 112%; 380px under 900px, 260px under 600px */
-  --account-head-lift: 72px; /* how far that box stands over the band's top, D-242: B1 after the founder's "отступ можно сделать меньше" (less room over it); 48px under 900px, 30px under 600px */
+  --account-head-skin: 92%; /* the skin's box across its cell, D-242: B1 after the founder's "the gun should be made smaller", from 112%; 380px under 900px, 260px under 600px */
+  --account-head-lift: 72px; /* how far that box stands over the band's top, D-242: B1 after the founder's "the gap can be made smaller"; 48px under 900px, 30px under 600px */
   --account-head-tilt: -12deg; /* the skin's turn, D-242: B1, the Jetskins showcase's slant (D-241's -14 eased so a long rifle stays inside its cell) */
   --account-head-short: .62; /* a pistol's skin against a rifle's, D-242: a pistol fills its picture as a rifle does, so it is drawn at this to stand the size a pistol is; B1's switch */
   --account-head-hero: 240px; /* the skin's cell at its least, D-242: B1; 210px under 900px, 180px under 600px */
@@ -115,7 +115,7 @@
 @property --skin { syntax: '<url> | none'; inherits: true; initial-value: none; }
 .account-head__foil { position: absolute; inset: 0; overflow: hidden; rotate: var(--account-head-tilt); -webkit-mask: var(--skin) center / contain no-repeat; mask: var(--skin) center / contain no-repeat; }
 .account-head__foil::after { content: ''; position: absolute; inset: -30%; opacity: 0; background: linear-gradient(115deg, transparent 42%, var(--bg-foil) 49%, color-mix(in srgb, var(--item-tier) 55%, var(--text-hi)) 51%, transparent 58%); --foil-loop: 4.2s; animation: outcome-foil var(--foil-loop) ease-in-out 1s infinite; } /* the outcome card's foil (.outcome__card::after), on the skin's own shape and again every 4.2s */
-.account-head__cap { position: absolute; z-index: 3; right: 0; bottom: 0; display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1-5) var(--space-2-5); border-radius: var(--radius-s); background: var(--bg-veil); box-shadow: var(--line-edge); color: var(--text-hi); font-size: var(--size-chip); font-weight: 700; white-space: nowrap; } /* over the skin, never under it: the founder, "что бы цена была сверху" (the price on top) */
+.account-head__cap { position: absolute; z-index: 3; right: 0; bottom: 0; display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1-5) var(--space-2-5); border-radius: var(--radius-s); background: var(--bg-veil); box-shadow: var(--line-edge); color: var(--text-hi); font-size: var(--size-chip); font-weight: 700; white-space: nowrap; } /* over the skin, never under it: the founder, "so that the price is on top" */
 .account-head__k { color: var(--text-body); font-size: var(--size-unit); letter-spacing: var(--tracking-label); text-transform: uppercase; }
 .account-head__cap .fig__v { font-size: var(--size-chip); } /* the cap's price at the chip's 12px, under the Figure's smallest step (13) */
 /* nothing readable held: the Cases pink again, the operators where the skin stood */

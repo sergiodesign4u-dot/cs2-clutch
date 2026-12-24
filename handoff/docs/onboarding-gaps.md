@@ -37,8 +37,8 @@ Verdicts: **absent**, no file answers; **open**, the repository says itself that
 | N17 | Who is the founder, and how are they reached? | README, AGENTS, CLAUDE | absent | question 2, then 5 | `handoff.html`, "Who decides"; README |
 | N18 | Does the order of `motion.js` and `pay.js` matter? 27 pages load one first, 91 the other | the pages, the heads of the scripts | absent. Read in the source: neither calls the other, both need `kit.js` before them | 7, `one-shot.md` | `one-shot.md`, "The file and its registration" |
 | N19 | README says stage 13 has not begun, `_nav.js` says it has | README, _nav.js | out of date for an hour: the flag was set as the reader started | 1 | README, "Where we are", this step |
-| N20 | The head of `tokens.css` says it is linked to nothing yet | tokens.css, index.css | out of date: every screen reads it since `D-274` | the product's code is closed to this stage: a row in `backlog.md` | backlog 42 |
-| N21 | The same head names `design/kit/kit.css`, which now stands in `design/v4/` | tokens.css, CLAUDE | out of date | with N20 | backlog 42 |
+| N20 | The head of `tokens.css` says it is linked to nothing yet | tokens.css, index.css | out of date: every screen reads it since `D-274` | the product's code is closed to this stage: a row in `backlog.md` | backlog 42, closed by `D-353` |
+| N21 | The same head names `design/kit/kit.css`, which now stands in `design/v4/` | tokens.css, CLAUDE | out of date | with N20 | backlog 42, closed by `D-353` |
 | N22 | 515 primitives and 132 roles in `architecture.md`, 532 and 139 in the file | architecture, tokens.css | out of date: a count of 2 December that reads as today's | 3, beside the map's own count | `architecture.md`: both counts with their dates; `map.md`, "The count" |
 | N23 | "Eleven scripts" in `architecture.md`, 16 in the folder | architecture, design/system/js | out of date | 3 | `architecture.md`: eleven at `D-313`, sixteen since stage 12 |
 | N24 | `architecture.md` says Send to Steam has no file of its own; `index.css` loads `screens/withdraw.css` | architecture, index.css | withdrawn on verification: no such sentence stands in `architecture.md`; it says one file a screen, and Send to Steam has one | none | `map.md`, "What a component reads" |
@@ -162,7 +162,7 @@ Step 7, 23 December 2026, `D-338`. A third agent, on the mended documents, built
 | U23 | `less-motion.js` takes no single screen | `one-shot.md`, "Check your own work" |
 | U24 | The documents are very long | `one-shot.md`, "Read first": search, do not read whole |
 | U25 | Decisions are cited by number | `one-shot.md`, "Read first": the command that opens one |
-| U26 | Comments in Ukrainian in `tokens.css` | backlog 64 |
+| U26 | Comments in Ukrainian in `tokens.css` | backlog 64, closed by `D-353` |
 | U27 | Home says "trade", and a miss gives nothing back | with the upgrade itself |
 | U28 | `handoff.html` asks for a missing file | withdrawn: a condition of the exam |
 | U29 | Does a feature write a decision and take a number? | `one-shot.md`, "Do not guess" |

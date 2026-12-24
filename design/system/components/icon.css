@@ -35,8 +35,8 @@
 .icon--youtube { --i: var(--icon-youtube); } .icon--instagram { --i: var(--icon-instagram); } .icon--tiktok { --i: var(--icon-tiktok); } .icon--telegram { --i: var(--icon-telegram); }
 .icon--coin { background: var(--art-coin) center / contain no-repeat; -webkit-mask: none; mask: none; }
 
-/* ICON STORY, D-235. A mark that plays a small story under the pointer or the keyboard's focus, founder of 1 Nov 2026: "давай теперь
-   сделаем анимационные иконки ... думаю можно все анимировать", and of 3 Nov 2026 for the footer's counters. A mark is a mask, one flat
+/* ICON STORY, D-235. A mark that plays a small story under the pointer or the keyboard's focus, founder of 1 Nov 2026: "now let's
+   make animated icons ... I think all of them can be animated", and of 3 Nov 2026 for the footer's counters. A mark is a mask, one flat
    shape with no parts to move, so motion.js redraws the marks of the rail, the footer's counters and its round plate as inline SVG from the
    same paths, split into parts, inside the icon's own box (.icon.is-story), and marks the row, counter or plate as its host (.has-story).
    At rest the parts a story adds are out of sight, so the mark is the set's plain glyph; it plays on its host's hover and focus and nowhere

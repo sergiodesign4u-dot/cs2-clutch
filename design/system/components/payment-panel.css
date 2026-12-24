@@ -25,11 +25,11 @@
 .pay-panel {
   --pay-dock: 320px; /* wireframes/_wf.css .wf-fund-grid: the dock's column from 900px */
   --pay-head: 260px; /* wireframes/_wf.css .wf-pay-head > *: the code and the country each take at least this, so the pair stacks on a phone */
-  --pay-offer: 96px; /* the bonus strip's height, a banner cut to a strip, the founder's correction of 20 Nov 2026 (D-238); технічне рішення */
-  --pay-offer-art: 168px; /* the coins' room at the strip's right, three of the brand's coin 6; технічне рішення, D-238 */
-  --pay-offer-art-narrow: 96px; /* the same on a phone, so the words keep 232px at 360; технічне рішення, D-238 */
-  --pay-prov: 136px; /* a provider tile's least width, two to a row at 360 (2 by 136 and the 12px gap in 296); технічне рішення, D-238 */
-  --pay-prov-wide: 180px; /* the same from 600px, three to the form's row at 1440, near the reference's tile; технічне рішення, D-238 */
+  --pay-offer: 96px; /* the bonus strip's height, a banner cut to a strip, the founder's correction of 20 Nov 2026 (D-238); technical decision */
+  --pay-offer-art: 168px; /* the coins' room at the strip's right, three of the brand's coin 6; technical decision, D-238 */
+  --pay-offer-art-narrow: 96px; /* the same on a phone, so the words keep 232px at 360; technical decision, D-238 */
+  --pay-prov: 136px; /* a provider tile's least width, two to a row at 360 (2 by 136 and the 12px gap in 296); technical decision, D-238 */
+  --pay-prov-wide: 180px; /* the same from 600px, three to the form's row at 1440, near the reference's tile; technical decision, D-238 */
   --pay-prov-h: 104px; /* a provider tile's height, the baseline's SELECT PROVIDER tile of the founder's reference of 20 Nov 2026 read at the panel's scale; D-238 */
 }
 .pay-panel { container: pay-panel / inline-size; /* the place the Chosen method measures, stage 10 step 4 round 2 (D-291) */ display: grid; gap: var(--space-5); min-width: 0; }

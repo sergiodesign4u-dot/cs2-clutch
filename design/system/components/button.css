@@ -18,7 +18,7 @@
 .button--l { min-height: var(--size-button-l); padding: 0 var(--size-button-l-pad); font-size: var(--size-text); }
 .button--m { min-height: var(--size-button-m); padding: 0 var(--size-button-m-pad); font-size: var(--size-xs); }
 .button--s { min-height: var(--size-button-s); padding: 0 var(--size-button-s-pad); font-size: var(--size-chip); }
-.button--s:not(.button--close)::after { content: ''; position: absolute; inset: calc((var(--size-button-s) - var(--size-tap)) / 2); } /* технічне рішення, D-232: press area 44px as v4 gave Add funds (account-home.css .ac2-dep::after, inset -6px); transparent, nothing is drawn; the close keeps its own ::after */
+.button--s:not(.button--close)::after { content: ''; position: absolute; inset: calc((var(--size-button-s) - var(--size-tap)) / 2); } /* technical decision, D-232: press area 44px as v4 gave Add funds (account-home.css .ac2-dep::after, inset -6px); transparent, nothing is drawn; the close keeps its own ::after */
 .button--tap { min-height: var(--size-tap); } /* the 44px press at every width, for a row of acts a thumb works as a toolbar (the catalogue's bar, D-246) */
 /* .button--s-tap: the small button at the 44px floor on a phone, in a row of chips or a drawer's head (D-246). Its holder sets it, since stage 10
    step 4 (D-290): the page column and its layers measure the window, so the rule stands in layout.css under the layer point */
@@ -70,10 +70,10 @@
 .button--name { padding-inline: var(--space-2); font-size: var(--size-label); letter-spacing: var(--tracking-link); text-transform: none; }
 /* the price rides in the act, the coins in a chip at its end (the commit, D-232); busy, the act says Rolling with three dots */
 .button--priced {
-  --button-price-h: 36px; /* v4 case-stage.css: .v4c-go-price min-height, the chip inside a large button; рішення користувача, D-209 (v4) carried by D-232 */
-  --button-price-coin: 20px; /* v4 case-stage.css: .v4c-go-price img, the coin in the chip; рішення користувача, D-209 (v4) carried by D-232 */
+  --button-price-h: 36px; /* v4 case-stage.css: .v4c-go-price min-height, the chip inside a large button; founder decision, D-209 (v4) carried by D-232 */
+  --button-price-coin: 20px; /* v4 case-stage.css: .v4c-go-price img, the coin in the chip; founder decision, D-209 (v4) carried by D-232 */
   --button-dots-loop: 1.2s; /* the three dots after Rolling, one round; v4 case-page.css .v4c-roll i; a loop's length, not a duration of a job (D-301) */
-  --button-dot: 5px; /* v4 case-page.css: .v4c-roll i, a dot after Rolling; рішення користувача, D-209 (v4) carried by D-232 */
+  --button-dot: 5px; /* v4 case-page.css: .v4c-roll i, a dot after Rolling; founder decision, D-209 (v4) carried by D-232 */
 }
 .button--priced { gap: var(--space-3-5); padding-right: var(--space-2); }
 @container commit (width < 35.5rem) { .button--priced:not([aria-busy="true"]) { justify-content: space-between; padding-left: var(--space-4-25); } } /* the label at the start, the price at the end on a phone, as v4 .v4c-go; moved in from the commit block at step 2, D-260; by its place since stage 10 step 4 (D-290): 35.5rem is the Commit's width at a 600 window; 18px, kit.css --commit-act-pad-s */

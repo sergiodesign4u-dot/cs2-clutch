@@ -9,8 +9,8 @@
  * Colours only through roles; geometry, type and motion from the primitives. No token of its own colour.
  * A component since D-317 (backlog row 31): it was a one-off of node 0.4, and the Footer opens it on every page. */
 .consent {
-  --consent-w: 1100px; /* asked: the words and the two decisions on one band; технічне рішення, D-317 */
-  --consent-w-choose: 720px; /* the purposes: a line of 14px stays within its measure; технічне рішення, D-317 */
+  --consent-w: 1100px; /* asked: the words and the two decisions on one band; technical decision, D-317 */
+  --consent-w-choose: 720px; /* the purposes: a line of 14px stays within its measure; technical decision, D-317 */
   --consent-choice: 9.5rem; /* one decision, the same for both */
   --consent-top: 7rem; /* what stays visible of the page over the purposes */
 }

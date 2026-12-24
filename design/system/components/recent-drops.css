@@ -11,8 +11,8 @@
 
 /* its own geometry, read inside .recent-drops only */
 .recent-drops {
-  --recent-drops-col: 150px; /* v4 case-blocks.css: .v4d-w7 grid-auto-columns minmax(150px, 1fr), the narrowest card in the strip; рішення користувача, D-209 (v4) carried by D-232 */
-  --recent-drops-col-s: 140px; /* v4 case-blocks.css: @media (max-width: 599px) .v4d-w7 grid-auto-columns, a card on a phone, the next one cut by the edge; рішення користувача, D-209 (v4) carried by D-232 */
+  --recent-drops-col: 150px; /* v4 case-blocks.css: .v4d-w7 grid-auto-columns minmax(150px, 1fr), the narrowest card in the strip; founder decision, D-209 (v4) carried by D-232 */
+  --recent-drops-col-s: 140px; /* v4 case-blocks.css: @media (max-width: 599px) .v4d-w7 grid-auto-columns, a card on a phone, the next one cut by the edge; founder decision, D-209 (v4) carried by D-232 */
 }
 .recent-drops { display: flow-root; min-width: 0; color: var(--text-base); font-size: var(--size-text); line-height: 1.2; }
 /* how it places the cards: one column per card, sideways, snapping to a card's start; the negative margin gives back the room the cards' lift
