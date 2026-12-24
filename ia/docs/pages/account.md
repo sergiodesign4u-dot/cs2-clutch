@@ -21,6 +21,18 @@
 | Four tabs as peers on one page, `INVENTORY`, `HISTORY`, `PROFILE`, `SETTINGS`. The inventory grid has two sorts, no filters and no search, and a sticky bar carrying a count, a sum and **four exits**: send to Steam, sell to site, cash out, exchange. History is **five separate histories**, three of which are empty and all three say only `History is empty...`. `baseline-account.md` sections 2 to 4. | The count and the sum of the selection, which are the same pair the header carries, and the per-item action set. | **Our map gives this node one exit and the canon has four**, and the gap narrowed twice since this row was written. **`D-38` put selling a skin back for coins in round 1**, so the second exit exists as a capability ~~and has no placement on this page~~ **and is placed on this page since `D-85`, Sell for coins on each card and in the bar, and it sells since `D-135`**; `D-60` recorded that **the exchange for a real skin does not exist at all**, and in-platform skin-for-skin exchange stays LATER by scope. ~~**What is still true is the shape of the finding:** the live product answers what a person does with a skin they do not want, and this node answers only what they do with one they do want. **Open item, section 8, not a divergence.**~~ **Closed by `D-85` and `D-135`, section 8.** And `History is empty...` with no route is the empty state `3.2` refuses. **The four tabs are four nodes on our map since `D-36`**, `5.1`, `5.9`, `5.10` and `5.11`, ~~so the tab strip is not inherited either~~ **and `D-84` inherited the strip as a carrier between them, section 0.5**. |
 
 
+## Amended 24 December 2026 by `D-348`. A restricted account closes Cash out
+
+**Why.** `D-333` closed Cash out under a restriction and no page showed it: My items offered every exit while withdrawals were paused.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| Not walked: a restriction stands behind a login | Nothing to keep | **`account-restricted.html`.** The notice gives the recorded reason and the appeal. Send to Steam and Cash out stay live and refuse with the reason; selling for coins stays open and pays into the frozen balance. The item in the paused withdrawal says so and has no tick. A lawyer reads this before release |
+
+---
+
 ## Amended 24 December 2026 by `D-345`. What was opened is here
 
 **Why.** An item opened on the case screen never reached the coloured My items.

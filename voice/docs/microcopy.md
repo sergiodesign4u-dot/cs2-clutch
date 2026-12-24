@@ -1874,3 +1874,16 @@ Every wording each mark caught, counted over the unique strings of sections 1 an
 | D345-5 | History, Withdrawals, an offer sent again | Offer sent. Waiting on: You | whom the wait is on |
 | D345-6 | The picture of a shared result | Won from {case} | the one line on it that is not a name |
 | D345-7 | The picture of a shared result, its alt | {item}, {wear}, won from the {case} case | for whoever cannot see it |
+
+## Written for D-348, 24 December 2026
+
+| Key | Where | String | Why |
+|---|---|---|---|
+| D348-1 | My items, withdrawals paused, the notice | Send to Steam and Cash out are closed until the review ends. Your balance is frozen, not reduced. | what is closed and until when |
+| D348-2 | My items, withdrawals paused, the notice | You can still sell an item for coins. They go to the frozen balance. | what still works, and where the money lands |
+| D348-3 | My items, withdrawals paused, the selection bar | {act} is closed while withdrawals are paused. The reason is at the top of this page. | a refusal with its reason |
+| D348-4 | My items, withdrawals paused, the balance | Balance, frozen | the words of 5.3-85 |
+| D348-5 | My items, the item of the paused withdrawal | Held while withdrawals are paused | the words of History |
+| D348-6 | Home, an event that ended in front of the person | Ended {date}, {time} UTC | what happened, in place of the clock |
+| D348-7 | Settings, Country | This sets your payment methods. What is open to you is decided by where you are when you sign in. | which country decides what |
+| D348-8 | Geo gate, blocked and not launched | We go by where you are now. The country in an account's Settings does not change it. | the same, where the refusal stands |

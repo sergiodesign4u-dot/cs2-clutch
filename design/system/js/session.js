@@ -16,7 +16,7 @@
   /* My items */
   var grid = d.querySelector('[data-items]'), first = grid && grid.querySelector('li[data-key]');
   if (first) {
-    var top = grid.firstChild, tpl = grid.querySelector('li[data-key="awp"]') || first;
+    var top = grid.firstChild, share = grid.querySelector('.item-card__share'), tpl = share ? share.closest('li') : first; /* a card with its tick and acts: one in a paused withdrawal has none (D-348) */
     V.opens.slice().reverse().forEach(function (o, i) {
       if (V.gone[o.k]) return;
       var li = tpl.cloneNode(true), c = li.querySelector('.item-card'), n = o.w + ' ' + o.s, box = c.querySelector('input'), kv = c.querySelectorAll('.item-card__facts .kv__v'), out = o.v - o.of[0][0];

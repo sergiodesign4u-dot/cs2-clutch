@@ -192,14 +192,28 @@
   /* 5. THE EVENT COUNTDOWN: computed from its published end every second, never restarted per visit, and it stops at zero; days, hours,
      minutes, seconds in the order the clock draws them. The end is a sample, D-124 */
   function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function tick() {
+  function utc(t) { var D = new Date(t); return D.getUTCDate() + '\u00a0' + 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[D.getUTCMonth()] + '\u00a0' + D.getUTCFullYear() + ',\u00a0' + pad(D.getUTCHours()) + ':' + pad(D.getUTCMinutes()) + '\u00a0UTC'; }
+  /* once, on arrival. An event that has ended has no banner: Home opens on its own title (D-331, D-348). A prototype is opened on any day, so a sample end that
+     has passed moves on by whole weeks until it is two days off or more, and the printed date with it (D-326). ?event=ended shows the page after the event,
+     ?event=ending the last fifteen seconds of it */
+  function events() {
+    var force = (/[?&]event=(ended|ending)\b/.exec(location.search) || [])[1];
     d.querySelectorAll('.banner__clock[data-ends]').forEach(function (c) {
-      /* a prototype is opened on any day: an end that has passed moves on by whole weeks until it is two days off or more, and the printed date with it (D-326) */
-      var end = Date.parse(c.getAttribute('data-ends')), was = end; while (end - Date.now() < 2 * 864e5) end += 7 * 864e5;
-      if (end !== was) { var D = new Date(end), p = c.querySelector('.banner__end'); c.setAttribute('data-ends', D.toISOString()); if (p) p.textContent = 'Ends ' + D.getUTCDate() + '\u00a0' + 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[D.getUTCMonth()] + '\u00a0' + D.getUTCFullYear() + ',\u00a018:00\u00a0UTC'; }
-      var left = Math.max(0, Math.floor((Date.parse(c.getAttribute('data-ends')) - Date.now()) / 1000));
+      if (force === 'ended') { c.closest('.banner').remove(); return; }
+      var end = Date.parse(c.getAttribute('data-ends')), was = end, p = c.querySelector('.banner__end');
+      if (force) end = Date.now() + 15e3; else while (end - Date.now() < 2 * 864e5) end += 7 * 864e5;
+      if (end !== was) { c.setAttribute('data-ends', new Date(end).toISOString()); if (p) p.textContent = 'Ends ' + utc(end); }
+    });
+  }
+  function tick() {
+    d.querySelectorAll('.banner:not(.is-over) .banner__clock[data-ends]').forEach(function (c) {
+      var end = Date.parse(c.getAttribute('data-ends')), left = Math.max(0, Math.floor((end - Date.now()) / 1000));
       var v = [Math.floor(left / 86400), Math.floor(left % 86400 / 3600), Math.floor(left % 3600 / 60), left % 60];
       c.querySelectorAll('.banner__cell > b').forEach(function (b, k) { if (k < 4) b.textContent = pad(v[k]); });
+      if (end > Date.now()) return;
+      /* it ended in front of the person: the page does not jump, the clock gives way to one line, and the banner is gone on the next visit (D-348) */
+      var b = c.closest('.banner'), t = b.querySelector('.banner__title'), p = c.querySelector('.banner__end');
+      b.classList.add('is-over'); c.removeAttribute('role'); c.removeAttribute('aria-label'); if (p) p.textContent = 'Ended ' + utc(end); if (t) b.setAttribute('aria-label', 'Event, ended');
     });
   }
 
@@ -245,7 +259,7 @@
   }
 
   function start() {
-    stories(d); d.querySelectorAll('.feed-tile[data-chance], .case-stage__card[data-chance], .drop-card[data-chance]').forEach(mark); rulers(d); groups(d); idle(d); tick(); setInterval(tick, 1000);
+    events(); stories(d); d.querySelectorAll('.feed-tile[data-chance], .case-stage__card[data-chance], .drop-card[data-chance]').forEach(mark); rulers(d); groups(d); idle(d); tick(); setInterval(tick, 1000);
     var again = d.getElementById('m-rare-hit'); /* the kit page's demo: land the three rare drops again */
     if (again) again.addEventListener('click', function () { d.querySelectorAll('#m-rare .feed-tile--rare').forEach(function (t) { t.classList.remove('is-live', 'is-calm'); land(t); }); });
   }

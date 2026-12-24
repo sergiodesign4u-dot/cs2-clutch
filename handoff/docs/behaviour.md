@@ -312,6 +312,7 @@ Twelve pages of node 5.
 |---|---|---|---|---|
 | 3.1 | Items held | The grid and the bar | Tick, or sort | `account.html` |
 | 3.1 | Some values cannot be read | That line, `5.1-10`; the item says so and shows no figure. It is not sold while its value is unknown | Everything else | `account-degraded.html` |
+| 3.1 | Withdrawals are paused | The reason in words the person can copy. Send to Steam and Cash out refuse and say why, `D348-3`; the balance is frozen, `D348-1` | Appeal, or sell for coins, `D348-2` | `account-restricted.html` |
 | 3.1 | Nothing held | Why it is empty, `5.1-36` | The cases | `account-empty.html` |
 | 3.4 | The Cash out layer | Networks, address, sums, what happens after, `5.1-60` | Request, or close | `cashout-dialog.html` |
 | 3.6 | One item | The copy, the sum, what can stop it, `5.3-49` | Send, or cancel | `withdraw.html` |
@@ -580,7 +581,7 @@ Nothing here may be guessed by the person who builds. The founder accepted the d
 
 | # | Question | Meanwhile | Who closes it | The direction |
 |---|---|---|---|---|
-| 1 | What happens to money and items when a restriction is upheld? | The page says the check is over and that both stay the person's, and shows no way to take them out | the founder and a lawyer | Everything not in dispute can be withdrawn; no release before this is written |
+| 1 | What happens to money and items when a restriction is upheld? May a case be opened from a frozen balance while the review runs? | The page says the check is over and that both stay the person's, and shows no way to take them out | the founder and a lawyer | Everything not in dispute can be withdrawn; no release before this is written |
 | 2 | Who tests the return of the cases, and when? | Every page says it is tested | the founder | Name the tester and the date beside the figure, or drop the word "tested" |
 | 8 | Which countries are open? | None is signed, so every one is closed by default | a lawyer | Keep it closed by default |
 | 11 | How is an interrupted reveal noticed? | A page by its address | the engineer | The server knows the round was not seen to its end; show it on the next visit |
@@ -598,7 +599,7 @@ Answers the screens do not show yet, `D-331`; rows 14 to 17, `D-333`. The produc
 |---|---|---|---|
 | 3 | The source of the footer's figures, the domain, the social addresses | Samples and links that lead nowhere | Do not show a figure without a live source |
 | 4 | What is inside the five daily cases? | As decided, since `D-344`: each tier has its own case screen with items, chances and values. The tables are samples | Publish the same table as a paid case before release. A tier and those under it together give back less than the wager that opens it costs on average |
-| 5 | What does the event banner say after the event? | The countdown never ends | The banner leaves when the event ends |
+| 5 | What does the event banner say after the event? | As decided, since `D-348`: `index.html?event=ended` has no banner; `?event=ending` shows an event ending in front of a person: Ended, the time and the link stay until the next visit | The banner leaves when the event ends |
 | 6 | Several items to Steam: one trade offer or one each? Does one item without a copy hold the others? | One offer for all | One offer; an item without a copy is left out and stays in My items |
 | 7 | How long may each step of a withdrawal take, and what does the published time measure? | Samples | Publish nothing until there are real withdrawals to measure |
 | 9 | Is a person told outside the site that a withdrawal is late? | Only on the site | An e-mail, if the person gave one |
@@ -606,8 +607,8 @@ Answers the screens do not show yet, `D-331`; rows 14 to 17, `D-333`. The produc
 | 12 | Which rounds get a public page, and may an owner hide their name? | As decided, since `D-343`: Make me anonymous in Settings hides the name in best drops and on the public result, and takes the link to the profile away. The owner still sees it | A page for every round; the name is hidden by a switch in Settings |
 | 14 | **What does Send to Steam do without a trade link?** It sent, until `D-342` | It refuses, as decided | Refuse beside the button and lead to the trade link in Settings, keeping the chosen items |
 | 15 | May a person cancel a withdrawal that is on its way? | As decided, since `D-343`: the button stands while our checks run and is gone after | Yes, until the copy is bought; after that, no |
-| 16 | What does a restriction, or a limit, do to selling and Cash out? | Both stay open; the pages speak only of Send to Steam and of a frozen balance | A limit closes neither. A restriction closes Cash out and holds the balance; selling for coins may stay. A lawyer reads it before release |
-| 17 | Which country counts when the one in Settings differs from the one the check found? | Two answers that never meet | The check decides what is open; the choice in Settings only lists payment methods. A lawyer reads it before release |
+| 16 | What does a restriction, or a limit, do to selling and Cash out? | As decided, since `D-348`: `account-restricted.html` refuses Send to Steam and Cash out with the reason, and sells | A limit closes neither. A restriction closes Cash out and holds the balance; selling for coins may stay. A lawyer reads it before release |
+| 17 | Which country counts when the one in Settings differs from the one the check found? | As decided, since `D-348`: Settings and both refusals of the check say it | The check decides what is open; the choice in Settings only lists payment methods. A lawyer reads it before release |
 
 ## Roll call
 

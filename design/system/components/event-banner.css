@@ -82,6 +82,10 @@
 .banner__cell > b { display: block; color: var(--text-on-plate); font-size: var(--size-head-l); font-weight: 900; line-height: 1; }
 .banner__cell > span { display: block; margin-top: var(--space-1); color: var(--text-body-on-plate); font-size: var(--size-unit); letter-spacing: var(--tracking-label); text-transform: uppercase; }
 .banner__end { grid-row: 1; grid-column: 1 / -1; padding-bottom: var(--space-2); border-bottom: var(--size-hairline) solid var(--color-banner-rule); color: var(--text-body-on-plate); font-size: var(--size-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+/* ended in front of the person (motion.js, D-348): the cells leave and the end line stands alone */
+.banner.is-over .banner__clock { grid-template-columns: auto; }
+.banner.is-over .banner__cell { display: none; }
+.banner.is-over .banner__end { padding-bottom: 0; border-bottom: 0; }
 /* the act, a .button: a light crosses it every few seconds, and at once under the pointer */
 .banner__act { position: absolute; z-index: 2; bottom: var(--space-5-5); left: max(var(--space-5), (100% - var(--size-content)) / 2); min-width: var(--banner-act); overflow: hidden; isolation: isolate; }
 .banner__act::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--gradient-banner-sweep); transform: translateX(-110%); animation: banner-sweep var(--motion-banner-sweep) ease-in-out infinite; }

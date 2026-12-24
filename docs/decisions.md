@@ -9536,3 +9536,17 @@ The atoms keep their places for their own reason: a component measures its neare
 **What the records do not settle.** Two things. The first Silver's prompt mentions a style reference, while the call lists no input picture. And nobody has compared the finished pictures with other sites by eye, one by one.
 
 **Changed.** Backlog 48 is closed. `THIRD-PARTY-NOTICES.txt`, section 7, now speaks of the early pictures only. `D-332`'s "drawn again before a real launch" no longer holds. The trial pictures and their page left for `_archive/`; the product did not change.
+
+## D-348. What ends an event, closes Cash out and decides a country is now on the screens
+
+24 December 2026. **The founder: "we take them" (translated)** to backlog 52, 33 and 53, the first and the last built by the answers of `D-333`.
+
+**Cash out under a restriction.** `account-restricted.html` is My items while withdrawals are paused: the recorded reason to copy, the appeal, the balance named frozen. Send to Steam and Cash out stay live and refuse with the reason; selling for coins stays open and pays into the frozen balance. The item in the paused withdrawal has no tick. The restriction, the withdrawals ledger and the open appeals lead back here, not to the usual My items.
+
+**After the event.** `D-331` said the banner leaves; `D-169` that the next event takes its place. Both hold: with no next event Home opens on its title. When the time runs out in front of a person the picture and the link stay, and one line says Ended, so the page does not jump. `?event=ended` and `?event=ending` show both.
+
+**Two countries.** Settings says that its country sets the payment methods. Settings and both refusals of the check say that where the person is decides what is open.
+
+**Assumed, for the founder to overturn.** Send to Steam refuses beside Cash out. A banner that ended in view stays until the next visit.
+
+**Still open.** A lawyer reads 52 and 53 before release. Whether a case may be opened from a frozen balance is not decided: `behaviour.md`, "Not decided", row 1. The pages of an upheld restriction still lead to the usual My items, because what happens to the money there is the same open row.

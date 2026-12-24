@@ -17,6 +17,8 @@
      WCAG 2.4.11): kit.css reads --selbar-room into the page's scroll-padding-bottom */
   function room() { if (bar) d.documentElement.style.setProperty('--selbar-room', bar.offsetHeight + 'px'); }
   if (bar) { room(); addEventListener('resize', room); if (window.ResizeObserver) new ResizeObserver(room).observe(bar); }
+  /* a restricted account (D-333, D-348): what would leave the account refuses with its reason, selling for coins stays */
+  var PAUSED = list.hasAttribute('data-paused');
   var NETS = [
     { name: 'Ethereum', tick: 'ETH', chain: 'Ethereum', fee: 2.40, rate: 2450, dp: 6, min: 10, re: /^0x[0-9a-fA-F]{40}$/, saved: '0x7a1f4c2e9b0d5583a17c4e2f9b6d0c8a3e51f742' },
     { name: 'Litecoin', tick: 'LTC', chain: 'Litecoin', fee: 0.05, rate: 84.20, dp: 6, min: 2, re: /^(ltc1[0-9a-z]{25,60}|[LM][1-9A-HJ-NP-Za-km-z]{26,33})$/, saved: '' },
@@ -26,6 +28,8 @@
   function sp(s) { return s.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
   function an(n) { return /^[AEIOU]/.test(n) ? 'an ' : 'a '; }
   function picks() { return [].slice.call(list.querySelectorAll('.item-card__top input[type="checkbox"]')).filter(function (i) { return !i.disabled; }); }
+  /* everything held, an item in a paused withdrawal too, which has no tick */
+  function held() { return [].slice.call(list.querySelectorAll('li[data-key] .item-card:not(.is-sold)')); }
   function on() { return picks().filter(function (i) { return i.checked; }); }
   function cardOf(i) { return i.closest('.item-card'); }
   function blind(c) { return c && c.hasAttribute('data-blind'); }
@@ -56,7 +60,7 @@
     vOut.textContent = f2(sum);
     bar.classList.toggle('is-picking', ticked.length > 0); /* lights the sum; no edge since D-240 */
     if (none) none.hidden = !ticked.length;
-    d.querySelectorAll('[data-held-n]').forEach(function (e) { e.textContent = picks().length; }); /* the inventory head's count, D-240 */
+    d.querySelectorAll('[data-held-n]').forEach(function (e) { e.textContent = held().length; }); /* the inventory head's count, D-240 */
     show();
   }
 
@@ -67,16 +71,17 @@
       PISTOL = /^(Glock-18|USP-S|P2000|P250|Five-SeveN|Tec-9|CZ75-Auto|Desert Eagle|Dual Berettas|R8 Revolver)$/;
   function show() {
     if (!sh) return;
-    var best = picks().filter(function (i) { return !blind(cardOf(i)); }).sort(function (a, b) { return val(b) - val(a); })[0];
+    function worth(c) { return parseFloat(c.closest('li').getAttribute('data-v') || '0'); }
+    var best = held().filter(function (c) { return !blind(c); }).sort(function (a, b) { return worth(b) - worth(a); })[0];
     sh.hidden = !best; band.querySelector('[data-show-word]').hidden = !best; if (!best) return;
-    var c = cardOf(best), img = c.querySelector('.item-card__art img'), w = c.querySelector('.item-card__w').textContent, s = c.querySelector('.item-card__s').textContent,
+    var c = best, img = c.querySelector('.item-card__art img'), w = c.querySelector('.item-card__w').textContent, s = c.querySelector('.item-card__s').textContent,
         src = img.getAttribute('src');
     band.style.setProperty('--item-tier', c.style.getPropertyValue('--item-tier'));
     sh.querySelector('[data-show-img]').setAttribute('src', src);
     if (shSkin) { shSkin.style.setProperty('--skin', 'url("' + img.src + '")'); /* absolute: a url() in a custom property resolves where kit.css reads it */ shSkin.classList.toggle('is-short', PISTOL.test(w)); }
     band.querySelector('[data-show-word]').textContent = s;
     sh.querySelector('[data-show-name]').textContent = w + ' ' + s;
-    sh.querySelector('[data-show-v]').textContent = f2(val(best));
+    sh.querySelector('[data-show-v]').textContent = f2(worth(best));
   }
   list.addEventListener('change', function (e) { if (e.target.matches('.item-card__top input')) { tell(''); paint(); } });
 
@@ -170,6 +175,9 @@
       return;
     }
     if (!bar) return;
+    var out = PAUSED && e.target.closest('[data-sel-act="steam"], [data-sel-act="cash"], .item-card__acts a[href^="withdraw.html"]');
+    if (out) { e.preventDefault(); e.stopPropagation(); say.classList.add('note--refuse');
+      tell((out.getAttribute('data-sel-act') === 'cash' ? 'Cash out' : 'Send to Steam') + ' is closed while withdrawals are paused. The reason is at the top of this page.'); return; }
     if (e.target.closest('[data-sel-all]')) { picks().forEach(function (i) { i.checked = true; }); tell(''); paint(); return; }
     if (e.target.closest('[data-sel-none]')) { picks().forEach(function (i) { i.checked = false; }); tell(''); paint(); return; }
     var a = e.target.closest('[data-sel-act]'); if (!a) return;

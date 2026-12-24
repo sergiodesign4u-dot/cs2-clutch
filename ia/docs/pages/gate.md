@@ -19,6 +19,18 @@
 **Cluster 2 is three screens nobody chooses to visit.** This is the one that arrives uninvited, in the middle of somebody else's intention.
 
 
+## Amended 24 December 2026 by `D-348`. The refusal says which country it means
+
+**Why.** `D-333` settled that the check decides, and a person with another country in Settings could not know it.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| A self-selected country | Nothing | **Blocked and not launched both say that the check goes by where the person is now and that Settings does not change it.** A lawyer reads this before release |
+
+---
+
 ## Amended 23 December 2026 by `D-331`. Every sign in passes the check
 
 **Why.** The behaviour spec of stage 13 found the check on one door only: Sign in on the case screen. Sign in in the header led past it, and an account's Open asks nothing, because `D-146` item 7 assumed the door had asked.

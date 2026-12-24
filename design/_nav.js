@@ -52,7 +52,8 @@ window.DESIGN_NAV = {
       labsOf: ['design/v4/index.html'],
       states: [
         { node: '1.0', label: 'Guest',     file: 'index.html',         grey: 'index.html' },
-        { node: '1.1', label: 'Signed in', file: 'index.html?account', grey: 'index-account.html' }
+        { node: '1.1', label: 'Signed in', file: 'index.html?account', grey: 'index-account.html' },
+        { node: '1.0', label: 'No event running', file: 'index.html?event=ended', grey: null }
       ] },
     { node: '1.2', name: 'Provably fair', page: 'design/fair.html',
       about: 'The public page that says what a proof proves and what it does not, then lets anyone recompute a round, in colour since D-245, assembled from the kit: the Verify form in its six states, the case screen ruler in How a round is fixed, and four one-off blocks of 1.2 on the provably fair blue of the Proof block, played by design/system/js/fair.js. No verified mark in any state. Accepted at its gate, 22 Nov 2026.',
@@ -141,6 +142,7 @@ window.DESIGN_NAV = {
       states: [
         { node: '5.1', label: 'Items held',              file: 'account.html',          grey: 'account.html' },
         { node: '5.1', label: 'Values degraded',         file: 'account-degraded.html', grey: 'account-degraded.html' },
+        { node: '5.1', label: 'Withdrawals paused',      file: 'account-restricted.html', grey: null },
         { node: '5.1', label: 'Cash out, the layer',     file: 'cashout-dialog.html',   grey: 'cashout-dialog.html' },
         { node: '5.2', label: 'Inventory empty',         file: 'account-empty.html',    grey: 'account-empty.html' }
       ] },

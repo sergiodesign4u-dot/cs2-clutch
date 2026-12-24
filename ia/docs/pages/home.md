@@ -28,6 +28,18 @@
 **Two obligations this node was handed, and both are honoured.** `sitemap.md`, "Free entry gets an obligation rather than a surface", makes `S-A1` carry the starter credit offer as a pre-login element: block B10. **Suspended by `D-126`: B10 left the page until its amount exists, so this obligation is carried as open, section 9.** `sitemap.md`, "Detailed node map", row 1.0, makes it carry the featured case grid directly on the page rather than behind a mode hub: block B5.
 
 
+## Amended 24 December 2026 by `D-348`. After the event the banner leaves
+
+**Why.** The countdown of the prototype never ended, so nobody had drawn what follows it (`D-326`, question 9).
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| One event always runs; the end of one was not walked | The next event takes its place, rule 5 of `D-169` | **With no next event the block does not render and Home opens on its H1**, `?event=ended`. An event that ends in front of a person keeps its picture and its link, and one line, Ended and the time, takes the place of the clock, `?event=ending`; the next visit has no banner |
+
+---
+
 ## Amended 24 December 2026 by `D-344`. A tier of the ladder leads to its own case
 
 **Why.** The ladder opened a case and showed neither its contents nor its chances.
