@@ -146,6 +146,7 @@ The instruments stage 08 used to prove a change moved nothing it did not name, k
 | `stand-walk.js` | every page of the stand's registry at 375 and 1440: errors, sideways scroll, text under 11px or at a half pixel, every token named on a page | before a stand change is published |
 | `census.js <out> [base]`, then `census-fold.py <out> [jobs|drift|missing|classes]` | the forms of every control on every coloured state at two widths, beside its grey page; what no screen wears | after a change that adds or renames a class, and before a stage closes |
 | `registry-walk.js [base]` | every record of `design/_nav.js` opens, and so does every address the coloured pages lead to; none leads to `wireframes/` | on every new page and every new link |
+| `page-weight.js [base]` | what eight product pages cost on a phone and on a desktop, by kind, the banner's story apart (`D-346`) | after a picture, a font or a script is added |
 | `shoot-share.js <base>` | makes the picture of a shared round from the Share card, 1200 by 630 (`D-345`) | after a change to the Share card, the logo or the art it holds |
 | `less-motion.js [base] [--use]` | less motion stops everything: every page at 360 and 1440 with and without the setting, and with `--use` twelve acts in Chromium and WebKit | on every batch of stage 12, and after any change to motion; it stands in place of a safety net on `*` (`D-309`) |
 

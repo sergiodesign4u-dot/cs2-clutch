@@ -9499,3 +9499,26 @@ The atoms keep their places for their own reason: a component measures its neare
 **One picture for now.** A chat reads the page's head and runs no script, so any round shared from the prototype shows the AK-47 Redline of `result.html`. The build makes one for each round. The address is the published one; it changes with the real domain, backlog 40.
 
 **Rejected.** A total of what the visit won or lost: a session score, node `5.9`. A picture with the value on it: it goes out of date where nobody can correct it.
+
+## D-346. After the handoff, the sixth batch: backlog 34 in part, the pages are lighter and look the same
+
+24 December 2026. **The founder: "yes" (translated)**, to backlog 34 with the look left alone.
+
+**Measured first.** Eight pages, 360 and 1440, bytes over the network on the local server, no gzip. Home on a phone 8 991 KB, of it 5 453 pictures and 2 132 the banner's story; the case screen 4 001; the catalogue 5 234; every other page about 3 600, of it 2 200 pictures, because the ticker and the rail stand on each.
+
+**Decided and built.**
+
+1. **The skins are read as WebP**, 23 files, 1.9 MB as PNG and 0.5 MB now. The PNG stay: the frozen `design/v4/` and the concept pages read them.
+2. **A picture has the size of its place.** The ticker's case is 60 to 76px wide and took the 900px cover; it and the rail read a 240px copy (`-s`). The shelf's tile reads 660px, a Daily tier 540px (`-m`). The case stage keeps the full file.
+3. **The banner.** On a phone the plate lost the part that never enters the window; the light is 1536px wide instead of 2304.
+4. **The story waits for the page.** `motion.js` asks for the video after the page has loaded. A person who asked for less motion no longer downloads it: they never saw it before either. The file itself is pressed again with the same encoder: 1.5 MB on a phone, was 2.1, and 2.9 on a desktop, was 3.4.
+5. **The agents of a closed dialog** are asked for when it opens.
+6. **`page-weight.js`** measures the eight pages again whenever something is added.
+
+**After, on the same measure.** Home on a phone 6 502 KB, of it 4 978 before the story; the case screen 2 525; the catalogue 3 344; the others about 2 200.
+
+**Proof that the look held.** Nine pages at 360, 600 and 1440, two or three device pixels, clock stopped, before and after: two records before the change were identical to the bit; after it the furthest pair, the catalogue at 600, stands at 39 dB and Home at 45. Those, the banner and a frame of each story were read by eye side by side.
+
+**Rejected.** Pressing the story harder: at 2.4 MB on a desktop the near snow began to soften. AV1 in its place: at the same likeness it came out larger. One style file: this repository is read without a build, and the published server already packs the text to about a quarter; it is the build's work.
+
+**New values.** 22 `--art-*` pictures in `art.css`; `--art-banner-plate`, `--art-banner-glow` and the five `--art-daily-*` point to the lighter copies.

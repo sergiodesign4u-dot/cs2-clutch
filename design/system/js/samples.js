@@ -224,7 +224,7 @@
   var SKINS = 'concept/assets/skins/', AV = 'visuals/avatars/';
 
   function q(k) { var m = new RegExp('[?&]' + k + '=([^&#]+)').exec(location.search); return m ? decodeURIComponent(m[1]) : null; }
-  function art(w, s) { return SKINS + (w + ' ' + s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-/, '') + '.png'; }
+  function art(w, s) { return SKINS + (w + ' ' + s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-/, '') + '.webp'; }
   function nb(s) { return String(s).replace(/ /g, '\u00a0'); }
   function sp(n) { return String(n).replace(/(\d)(\d{3})$/, '$1\u00a0$2').replace(/^(\d+)(\d{3})\u00a0/, '$1\u00a0$2\u00a0'); }
   function keyOf(name) { return String(name).toLowerCase(); }

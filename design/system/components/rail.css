@@ -16,7 +16,7 @@
  *   --bg-mode-cases, --bg-mode-battles, --bg-mode-showdowns, --bg-case-gold, --bg-track, --bg-panel, --depth-shell, --bg-toggle,
  *   --bg-burger-bars, --bg-mark (the burger's lines drawn white under the pointer), --bg-scrim, --line-edge, --line-focus, the state token
  *   --bg-toggle-hover (shared with the Header's burger, D-266 Q1); its own --rail-foot-line and --rail-drawer-depth-open (tokens.css, COMPONENT TOKENS); geometry, type and motion from the
- *   primitives; the pictures --art-case-coldfront, --art-mode-battles-crossed, --art-mode-showdowns, --art-mode-upgrade of art.css.
+ *   primitives; the pictures --art-case-coldfront-s, --art-mode-battles-crossed, --art-mode-showdowns-s, --art-mode-upgrade-s of art.css.
  *   Read directly, kept as primitives at step 9 as the block's own picture (D-278): --gradient-rail-giveaways, --shadow-rail-peek, --shadow-rail-chip, --color-rail-chip-sub,
  *   --color-rail-tile-chip, --shadow-rail-drawer, read in this block only; --color-blue (a row's focus ring, kit.css's own look) and
  *   --color-ticker (mixed into the social marks), two of the six with one reader per surface (tokens-audit.md, "What the semantic level does
@@ -60,10 +60,10 @@
 }
 /* the rows' fills and the objects that rise out of them, by destination; with none named a row takes the Cases pink */
 .rail__item { --rail-fill: var(--bg-mode-cases); --rail-peek-art: none; }
-.rail__item--cases { --rail-peek-art: var(--art-case-coldfront); }
+.rail__item--cases { --rail-peek-art: var(--art-case-coldfront-s); }
 .rail__item--battles { --rail-fill: var(--bg-mode-battles); --rail-peek-art: var(--art-mode-battles-crossed); }
-.rail__item--showdowns { --rail-fill: var(--bg-mode-showdowns); --rail-peek-art: var(--art-mode-showdowns); }
-.rail__item--upgrade { --rail-fill: var(--bg-case-gold); --rail-peek-art: var(--art-mode-upgrade); }
+.rail__item--showdowns { --rail-fill: var(--bg-mode-showdowns); --rail-peek-art: var(--art-mode-showdowns-s); }
+.rail__item--upgrade { --rail-fill: var(--bg-case-gold); --rail-peek-art: var(--art-mode-upgrade-s); }
 .rail__item--giveaways { --rail-fill: var(--gradient-rail-giveaways); }
 .rail__item--wins, .rail__item--affiliate { --rail-fill: var(--bg-case-gold); }
 .rail__item--exchange { --rail-fill: var(--bg-mode-battles); }

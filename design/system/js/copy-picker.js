@@ -31,7 +31,7 @@
   function signed(n) { return (n >= 0 ? '+' : '\u2212') + fmt(Math.abs(n)); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function add(p) { for (var i = 1; i < arguments.length; i++) p.appendChild(arguments[i]); return p; }
-  function skin(img) { var m = el('span', 'media media--skin'), i = el('img'); i.src = base + 'concept/assets/skins/' + img + '.png'; i.alt = ''; return add(m, i); }
+  function skin(img) { var m = el('span', 'media media--skin'), i = el('img'); i.src = base + 'concept/assets/skins/' + img + '.webp'; i.alt = ''; return add(m, i); }
   function coin() { var c = el('span', 'icon icon--coin'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'coins'); return c; }
   function button(cls, text) { var b = el('button', 'button ' + cls, text); b.type = 'button'; return b; }
   var base = document.documentElement.getAttribute('data-design-base') || '', seq = 0;
@@ -192,7 +192,7 @@
   function ledger() {
     var body = document.querySelector('[aria-labelledby="h2-withdrawals"] tbody'), all = S.get().wd; if (!body || !all.length || !body.rows.length) return;
     var first = body.rows[0]; all.map(function (st, n) { return [st, n]; }).reverse().forEach(function (z) { var st = z[0]; if (!good(st)) return; st.items.forEach(function (i) {
-      var s = SHELF[i.k], r = first.cloneNode(true), c = r.cells; c[0].textContent = '21\u00a0Aug\u00a02026, 09:31'; r.querySelector('.data-table__pic').style.setProperty('--item-tier', 'var(--bg-rarity-' + s.tier + ')'); r.querySelector('img').src = base + 'concept/assets/skins/' + s.img + '.png';
+      var s = SHELF[i.k], r = first.cloneNode(true), c = r.cells; c[0].textContent = '21\u00a0Aug\u00a02026, 09:31'; r.querySelector('.data-table__pic').style.setProperty('--item-tier', 'var(--bg-rarity-' + s.tier + ')'); r.querySelector('img').src = base + 'concept/assets/skins/' + s.img + '.webp';
       var n = r.querySelector('.data-table__what > span:last-child'); n.firstChild.textContent = s.w + ' ' + s.s; n.querySelector('small').textContent = s.wear; c[2].lastChild.textContent = fmt(s.ours);
       var t = r.querySelector('.data-table__state'), a = el('a', 'link', 'Open the record'); a.href = (st.hist ? 'withdraw-clock.html' : 'withdraw-checks.html') + '?wd=' + z[1]; t.textContent = st.off ? 'Canceled by you' : st.hist ? 'Offer sent' : 'Our checks'; if (!st.off && !st.hist) add(t, el('span', 'data-table__why', 'You can cancel until the copy is bought.')); add(t, a);
       c[4].textContent = st.off ? 'Nobody' : st.hist ? 'You' : 'Us'; c[5].textContent = st.ref; body.insertBefore(r, first); }); });
@@ -207,7 +207,7 @@
     var tpl = host.querySelector('.withdraw-item'), ours = 0, cost = 0, put = function (a, t) { document.querySelector('[data-struck-' + a + ']').textContent = t; };
     st.items.forEach(function (i) {
       var s = SHELF[i.k], c = tpl.cloneNode(true), q = function (x) { return c.querySelector(x); }; ours += s.ours; cost += i.p;
-      c.style.setProperty('--item-tier', 'var(--bg-rarity-' + s.tier + ')'); q('img').src = base + 'concept/assets/skins/' + s.img + '.png';
+      c.style.setProperty('--item-tier', 'var(--bg-rarity-' + s.tier + ')'); q('img').src = base + 'concept/assets/skins/' + s.img + '.webp';
       q('.withdraw-item__w').textContent = s.w; q('.withdraw-item__s').textContent = s.s; q('.withdraw-item__wear').textContent = s.wear;
       q('.fig__v').lastChild.textContent = fmt(s.ours); q('[data-struck-float]').textContent = i.f.toFixed(7); host.insertBefore(c, tpl); });
     tpl.remove();

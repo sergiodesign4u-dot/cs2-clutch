@@ -205,11 +205,18 @@
 
   /* 6. IDLE: a block of the screen with looping decoration is .is-idle while none of it is within 120px of the window, and kit.css pauses its
      animations; the banner's story pauses with it and plays again on its way back */
+  /* the story is the page's heaviest file and lies over a still picture, so it is asked for once the page itself has loaded, and never for
+     less motion (preload="none" in the markup, D-346) */
+  function story(v, on) {
+    v._on = on; if (!on) { v.pause(); return; }
+    if (d.readyState === 'complete') v.play().catch(function () {});
+    else if (!v._wait) { v._wait = true; addEventListener('load', function () { if (v._on) v.play().catch(function () {}); }, { once: true }); }
+  }
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       e.target.classList.toggle('is-idle', !e.isIntersecting);
       var v = e.target.querySelector && e.target.querySelector('.banner__story video');
-      if (v) { if (e.isIntersecting && !still) v.play().catch(function () {}); else v.pause(); }
+      if (v) story(v, e.isIntersecting && !still);
     });
   }, { rootMargin: '120px 0px' }) : null;
   function idle(r) { if (io) r.querySelectorAll('.shell__main > *, .mode-card, .footer').forEach(function (n) { if (!n._idle) { n._idle = true; io.observe(n); } }); }
