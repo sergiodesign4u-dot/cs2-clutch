@@ -23,3 +23,6 @@
 .owner-strip__t { display: grid; flex: 1 1 calc(5 * var(--size-tap)); gap: var(--space-hair); min-width: 0; color: var(--text-body); font-size: var(--size-label); line-height: 1.45; }
 .owner-strip__t > b { color: var(--text-hi); font-size: var(--size-text); font-weight: 900; line-height: 1.3; }
 @container page (width < 35.5rem) { .owner-strip > .button { flex: 1 1 100%; } }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text. The name goes under its picture. */
+@container page (width < 18rem) { .player-head { flex-wrap: wrap; } .player-head__t { flex: 1 1 100%; } }

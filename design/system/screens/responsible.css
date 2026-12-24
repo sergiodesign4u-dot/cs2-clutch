@@ -27,3 +27,6 @@
 .rp-sec { display: grid; gap: var(--space-4); min-width: 0; }
 .rp-sec > .prose > p { margin: 0; }
 .rp-sec > .prose > p + p { margin-top: var(--space-3); }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text. The shield over the title, so its longest word stands whole. */
+@container page (width < 18rem) { .rp-head { padding: var(--space-4); } .rp-head__h { flex-wrap: wrap; } }

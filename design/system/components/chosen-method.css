@@ -25,3 +25,6 @@
 .chosen__k { color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.2; text-transform: uppercase; }
 .chosen__v { margin: 0; color: var(--text-hi); font-size: var(--size-block-title); font-weight: 900; line-height: 1.1; text-transform: uppercase; overflow-wrap: anywhere; } /* the large Section head's title, .sec-head--l */
 @container pay-panel (width < 35.5rem) { .chosen { --chosen-mark: var(--space-6); } } /* the figure's size is fluid on the panel since D-295, --size-block-title */ /* on a phone the mark steps down to 32px so the name keeps its room */
+
+/* VERY NARROW IN LETTERS, D-352: under 20rem here: at a 320 window of the ordinary text the longest name, Mastercard, broke in two. The name under Back and the mark. */
+@container page (width < 20rem) { .chosen { flex-wrap: wrap; } .chosen__t { flex: 1 1 100%; } }

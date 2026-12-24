@@ -92,3 +92,6 @@
 .commit__rounds ol { margin: 0; padding-left: var(--commit-rounds-indent); }
 .commit__rounds li { margin: var(--space-thin) 0; }
 .commit__rounds b { color: var(--text-hi); }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text. The five counts share the row. */
+@container page (width < 18rem) { .commit__count.seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; gap: var(--space-1); } .commit__count > .seg__opt { min-width: 0; padding: 0; } }

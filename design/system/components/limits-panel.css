@@ -19,7 +19,7 @@
 .limits {
   --limits-measure: 720px; /* wireframes/_wf.css .wf-rp: the page's one readable measure; технічне рішення */
   --limits-amount: 128px; /* the amount box in a limit's row, wide enough for 10 000.00; технічне рішення */
-  --limits-period: 136px; /* the period select beside it, wide enough for "per month" and its caret; технічне рішення */
+  --limits-period: max(136px, 8.5rem); /* the period select beside it, wide enough for "per month" and its caret; технічне рішення */
   --limits-act: 184px; /* a limit's act, as wide as the widest of the four, Start a cool down, so the four acts stand as one column (D-248); технічне рішення */
 }
 .limits { display: grid; gap: var(--space-5); min-width: 0; max-width: var(--limits-measure); }

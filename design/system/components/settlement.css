@@ -23,3 +23,6 @@ html:has(.settle-bar) { scroll-padding-bottom: calc(var(--size-bar) + var(--size
 .settle-bar--pay { margin-top: var(--space-4); }
 .settle-bar--pay.is-off { visibility: hidden; } /* Deposit's Pay: the bar steps aside while the dock's own act is on the screen (D-326) */
 @container page (width >= 51.875rem) { .settle-bar--pay { display: none; } }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text (18rem is 288px at the ordinary size, and no window we check is narrower). The bar's act has a line of its own. */
+@container page (width < 18rem) { .settle-bar { grid-template-columns: minmax(0, 1fr); padding: var(--space-3); } .settle-bar__sum { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; } }

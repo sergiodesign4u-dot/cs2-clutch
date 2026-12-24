@@ -55,7 +55,7 @@
 
 /* the words: the gun, the skin, the wear in a step of its tier, then the value (the Figure, centred) and the line that names it in the ledger */
 .item-card__w { margin: 0; color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.3; text-transform: uppercase; }
-.item-card__s { margin: 0; overflow: hidden; color: var(--text-hi); font-size: var(--size-text); font-weight: 900; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+.item-card__s { margin: 0; color: var(--text-hi); font-size: var(--size-text); font-weight: 900; line-height: 1.25; overflow-wrap: anywhere; } /* takes a second line instead of dots, D-352 */
 .item-card__wear { margin: 0; color: color-mix(in srgb, var(--item-tier) 35%, var(--text-hi)); font-size: var(--size-chip); line-height: 1.3; }
 .item-card > .fig { align-self: center; align-items: center; margin-top: var(--space-2); }
 .item-card__k { margin: 0; color: var(--text-body); font-size: var(--size-unit); }
@@ -99,4 +99,15 @@
   .item-card > .item-card__facts > .item-card__out { grid-column: 1 / -1; visibility: visible; }
   .item-card > .button { grid-column: 1 / -1; }
   .item-card > .item-card__acts { display: none; }
+}
+
+/* a 320 window: the two market lines ran into each other (found with D-352), one to a line */
+@container page (width < 20rem) { .item-card > .item-card__facts { grid-template-columns: minmax(0, 1fr); } }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text (18rem is 288px at the ordinary size, and no window we check is narrower). The picture over the words. */
+@container page (width < 18rem) {
+  .item-card { grid-template-columns: minmax(0, 1fr); }
+  .item-card > *, .item-card > .item-card__facts > .item-card__out { grid-column: 1; }
+  .item-card > .item-card__art, .item-card:has(> .item-card__top) > .item-card__art { grid-row: auto; width: 100%; margin-bottom: var(--space-2); }
+  .item-card > .item-card__facts .kv__k { white-space: normal; }
 }

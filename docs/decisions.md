@@ -9592,3 +9592,19 @@ The atoms keep their places for their own reason: a component measures its neare
 **Found on the way: at a 1200 window the case covered its tier's name.** `D-344` added the link's line and the card kept its height. The card and the case's foot are 16px higher, and 28px on the narrowest row of five, where the lock of a closed tier leaves to give the sum its line.
 
 **Backlog 56.** On a phone the white grade's ring fades under the gun's name and the skin's name is a step whiter; the scope line of a Proof block is plain white. `a11y-check.js contrast`: 284 loads, 39 056 lines, none under the threshold.
+
+## D-352. A very narrow form, 18rem, for a person who enlarged the text
+
+24 December 2026. **The founder's yes to both questions of `design/kit/large-text.html`: the new width of the page's column, and all 12 places** ("Yes to everything you recommend", translated). `D-288` leaves a new width to the founder, so it is recorded as one.
+
+**The form.** Where the page's column holds less than 18rem, the parts of a block stand one under another. The browser counts rem from the person's own text size, so the form comes with a larger text and not with a device: at the ordinary size 18rem is 288px, and the narrowest window we check, 320, holds exactly that. It is a container threshold, `@container page (width < 18rem)`, in each component's own file, and not a third point of the window: `--bp-layer-float` and `--bp-shell-wide` stay the only two.
+
+**What else changed, at every width.** A skin's name takes a second line where it ended in dots. Where a card keeps its size, on the reel, in Best drops and on the won card, its letters have a ceiling in px, above their ordinary size. The bottom bar grows with its words, `--size-bar`.
+
+**Found on the way.** At a 320 window with the ordinary text, a round's value and chance lay over the skin's name in History, and two market lines of a chosen item ran together: both blocks turn at 20rem. After two to five opens at a larger text the multiple's tab covered the value of each card. No check opens a case, so it was found by opening one.
+
+**The check sees more.** `a11y-check.js size` looked for cut text at 200 %. It now reads 150 % too, and reports a text or a button over another text and an ordinary word broken in the middle.
+
+**Left as it is.** On a reel card a long skin's name and, with five columns, its value run past the card by up to 8px, as they do at the ordinary size: a reel passes, and the won card shows both whole.
+
+**Not checked.** Safari and Firefox with their own text setting, and a real phone. In Safari's engine the text was enlarged by a style.

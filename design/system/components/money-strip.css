@@ -201,3 +201,11 @@
   .money-strip--pays .money-strip__p { min-height: 0; border-radius: 0; }
   .money-strip--pays .money-strip__p:last-child { border-radius: 0 0 var(--radius-card) var(--radius-card); }
 }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text. The figure takes the panel's width, the name more
+   of its card, the hash wraps. */
+@container page (width < 18rem) {
+  .money-strip__p--rtp > .money-strip__k, .money-strip__p--rtp > .money-strip__v { max-width: none; }
+  .money-strip__s { max-width: 78%; font-size: min(var(--money-strip-round-s), 10cqi); }
+  .money-strip__hash-t code { white-space: normal; overflow-wrap: anywhere; }
+}

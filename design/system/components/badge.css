@@ -17,3 +17,6 @@
    ink, as .badge--good is green with it; one badge shape, the colour only (D-230). The failure wash of Not copied was tried first and read
    at 3.5:1 on the blue plate; this reads 6.1:1. Stands on no coloured state yet: kept, wired or deleted at step 6 (inventory.md, "To verify") */
 .badge--bad { background: var(--bg-error); color: var(--text-on-error); } /* --text-on-error since step 7 (D-271, Q2): the red under it turns deep in light, so its words turn white */
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text (18rem is 288px at the ordinary size, and no window we check is narrower). A badge of several words wraps. */
+@container page (width < 18rem) { .badge { height: auto; min-height: var(--size-badge); white-space: normal; } }

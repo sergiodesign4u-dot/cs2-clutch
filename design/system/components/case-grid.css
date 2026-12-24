@@ -28,3 +28,6 @@
 @container case-grid (width >= 60rem) { .case-grid--shelf .case-grid__cell { flex-basis: calc((100% - 4 * var(--space-4)) / 5); } } /* five in a row, as Home's (D-327) */
 .case-grid__foot { display: flex; justify-content: center; margin-top: var(--space-5); }
 .case-grid__all { min-width: var(--case-grid-all-w); }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text (18rem is 288px at the ordinary size, and no window we check is narrower). One case in a row. */
+@container case-grid (width < 18rem) { .case-grid__cell, .case-grid--shelf .case-grid__cell { flex-basis: 100%; } }

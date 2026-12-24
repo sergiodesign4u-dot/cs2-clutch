@@ -11,7 +11,7 @@
 .settings__sub { margin: var(--space-2) 0 0; color: var(--text-meta); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); line-height: 1.3; text-transform: uppercase; } /* what we send you, about your own account: a key over the rows it names */
 .settings .field__k { margin: 0; }
 .settings .field__t > .note { margin-top: var(--space-1); }
-.settings .field__c > .popover { width: calc(3 * var(--size-tap)); } /* one word and its caret; the list drops at the same width */
+.settings .field__c > .popover { width: max(3 * var(--size-tap), 8.25rem); max-width: 100%; } /* one word and its caret; the list drops at the same width */
 
 /* typed and saved: the Field stacked on the row's own plate, so the group reads as one column of rows */
 .settings__form { display: grid; gap: var(--space-3); min-width: 0; box-sizing: border-box; padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5); border-radius: var(--radius-card); background: var(--bg-row); box-shadow: var(--line-edge); }

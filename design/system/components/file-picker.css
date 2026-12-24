@@ -16,3 +16,6 @@
 @media (hover: hover) { .file:hover > .button { background-color: var(--button-ghost-bg-hover); background-position: 0 0; } }
 .file:has(> .file__in:focus-visible) { box-shadow: inset 0 0 0 var(--size-edge) var(--line-lit); }
 .file:has(> .file__in[aria-invalid="true"]) { box-shadow: inset 0 0 0 var(--size-edge) var(--line-error); }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text. The file's name is read whole. */
+@container page (width < 18rem) { .file { flex-wrap: wrap; } .file__name { overflow: visible; white-space: normal; overflow-wrap: anywhere; } }

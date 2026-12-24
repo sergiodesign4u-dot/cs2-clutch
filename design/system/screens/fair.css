@@ -64,3 +64,6 @@
 
 /* QUESTIONS: the kit's Disclosure, one open at a time by their shared name */
 .fair-q__list { display: grid; gap: var(--space-2-5); }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text. The title stands inside a plate, so its ceiling is lower. */
+@container page (width < 18rem) { .fair-algo__head > .sec-head .sec-head__title { font-size: min(var(--size-title), 8cqi); } }

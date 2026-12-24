@@ -147,3 +147,12 @@
   .account-head--stage > .account-head__row:not(:has(> .account-head__show:not([hidden])))::after { position: absolute; inset: auto 0 0 auto; width: var(--account-head-side); height: 100%; min-height: 0; background-size: contain; }
 }
 @media (prefers-reduced-motion: reduce) { .account-head__skin, .account-head__foil::after { animation: none; } }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text (18rem is 288px at the ordinary size, and no window we check is narrower). The skin leaves the band
+   and the name has it whole. */
+@container page (width < 18rem) {
+  .account-head--stage .account-head__show { display: none; }
+  .account-head--stage > .account-head__row:not(:has(> .account-head__show:not([hidden])))::after { content: none; }
+  .account-head--stage .account-head__who { max-width: 100%; }
+  .account-head .account-head__name { min-width: 0; overflow: visible; font-size: min(var(--size-block-title), 7cqi); white-space: normal; overflow-wrap: anywhere; }
+}

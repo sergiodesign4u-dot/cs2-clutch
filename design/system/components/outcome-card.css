@@ -28,9 +28,10 @@
 
 /* its own geometry, read inside .outcome only, D-231 */
 .outcome {
+  --outcome-cap-s: 14px; --outcome-cap-m: 18px; --outcome-cap-win: 34px; /* the card keeps its size, so under a larger text its words have a ceiling and the value they stand over stays in sight, D-352; all three over the ordinary sizes */
   --outcome-foot: 40px; /* v4 case-stage.css: z6/z7 .v4c-won-card padding-bottom, the room the multiple's tab stands in. Outcome card */
   --outcome-dot: .45em; /* v4 case-stage.css: z7 .v4c-won-wear::before margin, the dot between the gun and its wear, in the line's own em. Outcome card */
-  --outcome-name: 1.375rem; /* v4 case-stage.css: x3/y/z .v4c-won-name b, the won skin's name. Outcome card */
+  --outcome-name: min(1.375rem, 26px); /* v4 case-stage.css: x3/y/z .v4c-won-name b, the won skin's name. Outcome card */
   --outcome-w: 300px; /* v4 case-stage.css: x3/y/z .v4c-won-card width. Outcome card */
   --outcome-h: 330px; /* v4 case-stage.css: x3/y/z .v4c-won-card height. Outcome card */
   --outcome-art-s: 220px; /* v4 case-page.css: .v4c-frame[data-phase="won"][data-count="1"] .v4c-won-art width at 599px. Outcome card */
@@ -43,7 +44,7 @@
 }
 .outcome { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); color: var(--text-base); font-size: var(--size-text); line-height: 1.2; text-align: center; }
 .outcome__card { position: relative; display: grid; grid-template: 'odds odds' auto 'art art' 1fr 'name name' auto 'v v' auto / 1fr auto; align-items: center; gap: var(--space-1) var(--space-2-5);
-  box-sizing: border-box; width: var(--outcome-w); max-width: 100%; height: var(--outcome-h); padding: var(--space-4) var(--space-4-25) var(--outcome-foot); border-radius: var(--radius-m); overflow: hidden; text-align: left;
+  box-sizing: border-box; width: var(--outcome-w); max-width: 100%; height: var(--outcome-h); padding: min(var(--space-4), 20px) var(--space-4-25) var(--outcome-foot); border-radius: var(--radius-m); overflow: hidden; text-align: left;
   background: radial-gradient(70% 34% at 50% 100%, color-mix(in srgb, var(--tier) 18%, transparent), transparent), linear-gradient(100deg, color-mix(in srgb, var(--tier) 12%, var(--bg-card-deep)), var(--bg-card-deep) 60%);
   box-shadow: var(--line-edge), 0 0 var(--blur-outcome) color-mix(in srgb, var(--tier) 22%, transparent), var(--outcome-card-depth); }
 .outcome__card::before { content: ''; position: absolute; z-index: 2; left: 50%; top: 0; width: var(--size-tier-bar-w); height: var(--size-tier-bar); margin-left: calc(var(--size-tier-bar-w) / -2); border-radius: 0 0 var(--radius-xs) var(--radius-xs); background: var(--tier); box-shadow: 0 0 var(--blur-tier-bar) var(--size-hairline) var(--tier); }
@@ -66,17 +67,17 @@
 .outcome__sr { position: absolute; width: var(--size-hairline); height: var(--size-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* the chance over the skin, the skin in its ring (a Media slot, the picture a little larger than its frame), the gun with its wear, the skin's name */
-.outcome__odds { grid-area: odds; justify-self: center; align-self: start; display: flex; flex-direction: column; align-items: center; color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); text-align: center; text-transform: uppercase; white-space: nowrap; }
-.outcome__odds > b { order: 2; color: color-mix(in srgb, var(--tier) 70%, var(--text-hi)); font-size: var(--size-s); font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 0; text-transform: none; }
+.outcome__odds { grid-area: odds; justify-self: center; align-self: start; display: flex; flex-direction: column; align-items: center; color: var(--text-body); font-size: min(var(--size-unit), var(--outcome-cap-s)); font-weight: 700; letter-spacing: var(--tracking-label); text-align: center; text-transform: uppercase; white-space: nowrap; }
+.outcome__odds > b { order: 2; color: color-mix(in srgb, var(--tier) 70%, var(--text-hi)); font-size: min(var(--size-s), var(--outcome-cap-m)); font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 0; text-transform: none; }
 .outcome__art { grid-area: art; width: 100%; height: 100%; min-height: 0; }
 .outcome__art .outcome__plate { height: 67%; }
 .outcome__art .outcome__ring { height: 88%; }
 .outcome__art > img { position: absolute; inset: 0; z-index: 1; transform: scale(1.12); filter: var(--depth-skin-prize); }
 .outcome__name { grid-area: name; justify-self: stretch; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 0; line-height: 1.15; text-align: center; }
-.outcome__w { max-width: 100%; overflow: hidden; color: var(--text-body); font-size: var(--size-chip); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
+.outcome__w { max-width: 100%; color: var(--text-body); font-size: min(var(--size-chip), var(--outcome-cap-s)); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; overflow-wrap: anywhere; } /* takes a second line instead of dots, D-352 */
 .outcome__wear { color: var(--text-hi); }
 .outcome__wear::before { content: '\00B7'; margin: 0 var(--outcome-dot); color: var(--text-body); }
-.outcome__s { max-width: 100%; overflow: hidden; color: var(--text-hi); font-size: var(--outcome-name); font-weight: 900; line-height: 1.05; white-space: nowrap; text-overflow: ellipsis; }
+.outcome__s { max-width: 100%; color: var(--text-hi); font-size: var(--outcome-name); font-weight: 900; line-height: 1.05; overflow-wrap: anywhere; } /* takes a second line instead of dots, D-352 */
 
 /* the value: the Figure (.fig--win, its size) placed on the grid, its coin at the skin's name size; the gap between the coin and the figure is the
    Figure's 8px, 6px in a batch and 4px in a batch on a phone */
@@ -84,28 +85,29 @@
 .outcome__v .icon--coin { font-size: var(--outcome-name); }
 
 /* the multiple of the open's price on a tab at the foot; green when the item is worth more than the open (.is-up, the product's own class) */
-.outcome__x { position: absolute; z-index: 3; left: 50%; bottom: 0; translate: -50%; box-sizing: border-box; min-width: var(--outcome-x-tab); padding: var(--space-1-75) var(--space-5) var(--space-1-5); border-radius: var(--radius-card) var(--radius-card) 0 0;
-  background: var(--color-tab); box-shadow: inset 0 0 0 var(--size-hairline) var(--outcome-tab-edge); color: var(--text-body-on-plate); font-size: var(--size-s); font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-link); text-align: center; white-space: nowrap; }
+.outcome__x { position: absolute; z-index: 3; left: 50%; bottom: 0; translate: -50%; box-sizing: border-box; min-width: var(--outcome-x-tab); padding: min(var(--space-1-75), 8px) var(--space-5) min(var(--space-1-5), 6px); border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--color-tab); box-shadow: inset 0 0 0 var(--size-hairline) var(--outcome-tab-edge); color: var(--text-body-on-plate); font-size: min(var(--size-s), var(--outcome-cap-m)); font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-link); text-align: center; white-space: nowrap; }
 .outcome__x.is-up { background: var(--color-up-tab); box-shadow: var(--shadow-up-tab); color: var(--outcome-tab-up-ink); }
 .outcome__sell { margin-top: var(--size-edge); }
 
+.outcome__v .fig__v { font-size: min(var(--size-stat), var(--outcome-cap-win)); }
 /* two to five in a row: a smaller card, the chance over it, the multiple's tab smaller, its own Sell under it */
-.outcome--batch .outcome__card { width: min(var(--outcome-batch-w), 92%); height: var(--outcome-batch-h); padding: var(--space-3) var(--space-3) var(--outcome-foot); }
-.outcome--batch .outcome__w { font-size: var(--size-unit); }
-.outcome--batch .outcome__s { font-size: var(--size-text); }
+.outcome--batch .outcome__card { width: min(var(--outcome-batch-w), 92%); height: var(--outcome-batch-h); padding: min(var(--space-3), 12px) min(var(--space-3), 12px) var(--outcome-foot); }
+.outcome--batch .outcome__w { font-size: min(var(--size-unit), var(--outcome-cap-s)); }
+.outcome--batch .outcome__s { font-size: min(var(--size-text), var(--outcome-cap-m)); }
 .outcome--batch .outcome__v .fig__v { gap: var(--space-1-5); font-size: var(--outcome-name); }
-.outcome--batch .outcome__v .icon--coin { font-size: var(--size-text); }
-.outcome--batch .outcome__x { min-width: var(--outcome-x-tab-s); padding: calc(var(--space-1) + var(--size-hairline)) var(--space-4-25) var(--space-1); font-size: var(--size-xs); }
+.outcome--batch .outcome__v .icon--coin { font-size: min(var(--size-text), var(--outcome-cap-m)); }
+.outcome--batch .outcome__x { min-width: var(--outcome-x-tab-s); padding: calc(var(--space-1) + var(--size-hairline)) var(--space-4-25) var(--space-1); font-size: min(var(--size-xs), var(--outcome-cap-s)); }
 @container stage-row (width < 36.25rem) {
   .outcome:not(.outcome--batch) .outcome__art { justify-self: center; width: var(--outcome-art-s); }
-  .outcome--batch .outcome__card { height: var(--outcome-batch-h-s); padding: var(--space-3) var(--space-2) calc(var(--outcome-foot) - var(--space-3)); }
+  .outcome--batch .outcome__card { height: var(--outcome-batch-h-s); padding: min(var(--space-3), 12px) min(var(--space-2), 8px) calc(var(--outcome-foot) - min(var(--space-3), 12px)); }
   .outcome--batch .outcome__odds { display: none; }
   .outcome--batch .outcome__art { justify-self: center; width: min(var(--size-card-art-s), 100%); height: var(--outcome-batch-art-s); }
   .outcome--batch .outcome__name { min-width: 0; max-width: 100%; overflow: hidden; }
-  .outcome--batch .outcome__s { font-size: var(--size-xs); line-height: 1.1; white-space: normal; overflow: visible; text-overflow: clip; text-wrap: balance; }
-  .outcome--batch .outcome__v .fig__v { gap: var(--space-1); font-size: var(--size-xs); }
-  .outcome--batch .outcome__v .icon--coin { font-size: var(--size-xs); }
-  .outcome--batch .outcome__x { min-width: 0; padding: calc(var(--space-1) - var(--size-hairline)) var(--space-3) var(--size-edge); font-size: var(--size-unit); }
+  .outcome--batch .outcome__s { font-size: min(var(--size-xs), var(--outcome-cap-s)); line-height: 1.1; white-space: normal; overflow: visible; text-overflow: clip; text-wrap: balance; }
+  .outcome--batch .outcome__v .fig__v { gap: var(--space-1); font-size: min(var(--size-xs), var(--outcome-cap-s)); }
+  .outcome--batch .outcome__v .icon--coin { font-size: min(var(--size-xs), var(--outcome-cap-s)); }
+  .outcome--batch .outcome__x { min-width: 0; padding: calc(var(--space-1) - var(--size-hairline)) var(--space-3) var(--size-edge); font-size: min(var(--size-unit), var(--outcome-cap-s)); }
 }
 
 @media (prefers-reduced-motion: reduce) { .outcome.is-on .outcome__card::after { animation: none; } }

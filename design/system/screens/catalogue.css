@@ -70,3 +70,7 @@
 .risk-marks[data-risk="medium"] { --rc: var(--text-risk-mid); }
 .risk-marks[data-risk="high"] { --rc: var(--text-risk-high); }
 .risk-marks > .icon.is-on { color: var(--rc); }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text. The drawer's title keeps its
+   line with Close, Clear all goes under it; one stepper to a line. */
+@container dialog (width < 18rem) { .filter-drawer__head { flex-wrap: wrap; } .filter-drawer__h { flex: 1 0 auto; } .filter-drawer__head > .button:not(.dialog__close) { order: 3; } .filter-drawer__steps { grid-template-columns: minmax(0, 1fr); } }

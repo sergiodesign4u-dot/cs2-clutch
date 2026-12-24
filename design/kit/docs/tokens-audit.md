@@ -1988,3 +1988,13 @@ Live and unworn references counted as in finding 6; the surfaces of live referen
 | `--daily-art-foot`, `--daily-art-foot-live` | 76px, 92px | 92px, 108px; 120px on the narrowest row of five | the case rises with the card |
 | `--daily-foot-shade` | none | the ticker chip's navy at 28% of itself | a 12px link on Elite's lightest stripe read 3.62:1 |
 | `.proof__scope`, its ink | `--text-lead-on-plate` | `--text-on-plate` | under 4.5:1 on the light stripe |
+
+**24 December 2026, `D-352`, a larger text.** Variable, was, becomes, why. At the ordinary text no value moves.
+
+| Variable | Was | Becomes | Why |
+|---|---|---|---|
+| `--size-bar` | 64px | `max(64px, 3.1rem)` | the bar's word was cut at a larger text |
+| `--stage-card-price`, `--stage-card-name`, `--stage-card-gun` | rem | the same with a ceiling | the reel's card keeps its size, and its letters ran past it |
+| `--outcome-cap-s`, `--outcome-cap-m`, `--outcome-cap-win` | none | 14px, 18px, 34px | the won card keeps its size, and the multiple's tab covered the value |
+| `--outcome-name` | 1.375rem | `min(1.375rem, 26px)` | the same card |
+| `--limits-period` | 136px | `max(136px, 8.5rem)` | "per week" broke in two at a larger text |

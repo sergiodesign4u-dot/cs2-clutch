@@ -41,3 +41,6 @@
 }
 .tabs__t:is(a, button):not([aria-current="page"], [aria-selected="true"], [aria-pressed="true"]):active { background: var(--bg-active); color: var(--text-hi); }
 .tabs__t:focus-visible { outline: var(--size-edge) solid var(--line-focus); outline-offset: calc(-1 * var(--size-edge)); }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text (18rem is 288px at the ordinary size, and no window we check is narrower). Two by two. */
+@container account-head (width < 18rem) { .tabs--plate { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } }

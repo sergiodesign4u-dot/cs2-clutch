@@ -76,7 +76,7 @@
 .banner__title { position: absolute; z-index: 2; top: var(--space-5-5); left: max(var(--space-5), (100% - var(--size-content)) / 2); width: min(var(--banner-title), 100% - var(--banner-title-room)); aspect-ratio: 1100 / 454; margin: 0;
   background: var(--art-banner-title) left center / contain no-repeat; color: transparent; font-size: 0; filter: var(--shadow-banner-title); }
 /* the countdown: the end line over four cells */
-.banner__clock { position: absolute; z-index: 2; top: var(--space-5-5); right: max(var(--space-5), (100% - var(--size-content)) / 2); display: grid; grid-template-columns: repeat(4, var(--banner-cell)); gap: var(--space-2);
+.banner__clock { position: absolute; z-index: 2; top: var(--space-5-5); right: max(var(--space-5), (100% - var(--size-content)) / 2); display: grid; grid-template-columns: repeat(4, minmax(var(--banner-cell), auto)); gap: var(--space-2);
   padding: var(--space-2-5); border-radius: var(--radius-card); background: var(--bg-scrim); box-shadow: var(--shadow-banner-clock); -webkit-backdrop-filter: blur(var(--blur-banner-clock)); backdrop-filter: blur(var(--blur-banner-clock)); text-align: center; }
 .banner__cell { grid-row: 2; padding: var(--banner-cell-top) 0 var(--banner-cell-foot); border-radius: var(--radius-s); background: var(--color-banner-cell); box-shadow: var(--banner-edge); }
 .banner__cell > b { display: block; color: var(--text-on-plate); font-size: var(--size-head-l); font-weight: 900; line-height: 1; }
@@ -108,7 +108,7 @@
 /* a block from 900px, inset in its column with the header strip's corner: the shell's, with the bleed under 900, so it stands in layout.css since stage 10 step 4 round 2 (D-291) */
 /* a narrow desktop, 900 to 1099px: 60px cells give the title room */
 @container page (51.875rem <= width < 64.375rem) {
-  .banner__clock { grid-template-columns: repeat(4, var(--banner-cell-narrow)); }
+  .banner__clock { grid-template-columns: repeat(4, minmax(var(--banner-cell-narrow), auto)); }
   .banner__title { width: min(var(--banner-title), 100% - var(--banner-title-room-narrow)); }
 }
 /* a wide screen: the title and the act keep v4's column; the countdown keeps the kit's (v4's theme.css rule for it loses to banner.css) */
@@ -147,4 +147,13 @@
   .banner__story { display: none; }
   .banner:hover::after, .banner:has(.banner__act:focus-visible)::after { filter: var(--filter-banner-flare-still); }
   .banner:hover .banner__art::after, .banner:has(.banner__act:focus-visible) .banner__art::after { translate: none; }
+}
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text (18rem is 288px at the ordinary size, and no window we check is narrower). The countdown is two by
+   two and stands with the act under the picture, so the banner grows with its text. */
+@container page (width < 18rem) {
+  .banner__clock { position: relative; inset: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: calc(-1 * var(--space-5)) var(--space-4) var(--space-2); }
+  .banner__cell { grid-row: auto; }
+  .banner__end { font-size: min(var(--banner-end-narrow), 6cqi); letter-spacing: normal; }
+  .banner__act { position: relative; inset: auto; display: flex; width: auto; margin: 0 var(--space-4) var(--space-3); }
 }

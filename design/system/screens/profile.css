@@ -40,3 +40,6 @@
 .public-entry { display: grid; justify-items: start; gap: var(--space-4); box-sizing: border-box; padding: var(--space-5); border-radius: var(--radius-m); background: var(--bg-row); box-shadow: var(--line-edge); color: var(--text-body); font-size: var(--size-label); line-height: 1.5; }
 .public-entry > p { margin: 0; }
 @container page (width < 35.5rem) { .public-entry { padding: var(--space-4); } }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text. The count under the chest. */
+@container page (width < 18rem) { .daily-now__now { flex-wrap: wrap; } .daily-now__now > .fig { flex: 1 1 100%; } }

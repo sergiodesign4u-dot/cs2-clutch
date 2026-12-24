@@ -21,3 +21,6 @@
 .empty__widen strong { color: var(--text-money); font-variant-numeric: tabular-nums; }
 .empty__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-2); }
 .empty--gone .empty__h { font-size: var(--size-l); line-height: 1.1; text-transform: uppercase; }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text (18rem is 288px at the ordinary size, and no window we check is narrower). The mark over the words. */
+@container page (width < 18rem) { .empty { flex-direction: column; padding: var(--space-4); } .empty__body { width: 100%; } .empty--gone .empty__h { font-size: min(var(--size-l), 10cqi); } }

@@ -150,3 +150,6 @@
 
 /* standing in a page, not as a sheet on the window, the card keeps its corners on a phone (D-327) */
 .shell__main > .dialog--signin { border-radius: var(--radius-m); }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text. The art's title has the band whole. */
+@container dialog (width < 18rem) { .dialog .dialog__art-h { max-width: none; font-size: min(var(--size-title), 10cqi); } }

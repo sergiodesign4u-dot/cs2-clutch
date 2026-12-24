@@ -40,3 +40,12 @@
   .picker__filters > .seg { grid-column: auto; }
   .picker__none { padding: var(--space-5); }
 }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text (18rem is 288px at the ordinary size, and no window we check is narrower). The three sums one
+   under another, each under its name; the copy over its act; one filter to a line. */
+@container page (width < 18rem) {
+  .picker__sum, .picker__copy, .picker__filters { grid-template-columns: minmax(0, 1fr); }
+  .picker__sum > div { gap: var(--space-1); }
+  .picker__sum dt { order: 0; }
+  .picker__copy > .button { justify-self: start; }
+}

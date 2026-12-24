@@ -62,3 +62,6 @@
   .signin__provs { margin-bottom: var(--space-5); }
   .signin__note { margin-top: auto; }
 }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text. One way in to a line. */
+@container page (width < 18rem) { .signin__provs { grid-template-columns: minmax(0, 1fr); } }

@@ -42,3 +42,6 @@
 .kv--on-plate .kv__v--missing { color: var(--text-meta-on-plate); }
 .kv--on-plate.kv--money .kv__v { color: var(--text-money-on-plate); }
 .kv--on-plate.kv--rule .kv__v { color: var(--text-body-on-plate); }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text (18rem is 288px at the ordinary size, and no window we check is narrower). The key over its value, both across the whole line. */
+@container page (width < 18rem) { .kv { flex-wrap: wrap; justify-content: flex-start; gap: var(--space-1) var(--space-3); } .kv__k { flex-basis: 100%; } .kv__v { text-align: left; } .kv.kv--fact { justify-content: flex-start; white-space: normal; } .kv.kv--fact .kv__k { flex: 1 1 100%; text-align: left; } }

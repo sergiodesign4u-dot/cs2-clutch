@@ -60,7 +60,10 @@
   --stage-line-in: 26px; /* v4 case-stage.css: .v4c-frame:not([data-count="1"]) .v4c-ptr-line left and right, the line across the columns stopping short of the edges; рішення користувача, D-209 (v4) carried by D-232 */
   --stage-flood-h: 220px; /* v4 case-stage.css: .v4c-top[data-v="m"] .v4c-flood height, the light the prizes land on; рішення користувача, D-209 (v4) carried by D-232 */
   --stage-card-bar: 36px; /* v4 case-stage.css: .v4o-card::after width (cards N to W7), the tier's bar at a run card's foot; рішення користувача, D-209 (v4) carried by D-232 */
-  --stage-card-price: clamp(.75rem, 13cqi, 1.25rem); /* its ends in rem since D-295 */ /* v4 case-stage.css: .v4o-price font-size, a run card's value by the card's own width; рішення користувача, D-209 (v4) carried by D-232 */
+  --stage-card-price: min(clamp(.75rem, 13cqi, 1.25rem), max(12px, 13cqi));
+  --stage-card-name: min(var(--size-s), max(15px, 11cqi)); /* a run card keeps its size, so its words have a ceiling by its width under a larger text, D-352: the ordinary 15px or more, never less; the outcome says the name again whole */
+  --stage-card-gun: min(var(--size-unit), max(11px, 9cqi)); /* the same for the gun over it */
+  /* its ends in rem since D-295 */ /* v4 case-stage.css: .v4o-price font-size, a run card's value by the card's own width; рішення користувача, D-209 (v4) carried by D-232 */
   --stage-mark-tip: 13px; /* v4 case-stage.css: .v4c-ptr-a::after top calc(100% - 13px), where the pointer's tip stands in its own drawing, so the light sits at the tip; рішення користувача, D-209 (v4) carried by D-232 */
   --stage-won-glow: 34px; /* v4 case-stage.css: :is(.v4c-band, .v4c-col)[data-spin="land"] .v4o-card.is-won box-shadow, the light round the card a run lands on; рішення користувача, D-209 (v4) carried by D-232 */
   --stage-ease-flood: cubic-bezier(.2, .8, .3, 1); /* v4 case-stage.css: .v4c-win.is-on .v4c-flood animation, the prizes' light running out along the band's axis; рішення користувача, D-209 (v4) carried by D-232 */
@@ -135,8 +138,8 @@
 .case-stage__card > img { position: absolute; z-index: 1; left: 0; top: 25%; width: 100%; height: 43%; object-fit: contain; transform: scale(1.12); filter: var(--depth-skin-card); }
 /* a name wider than the card runs on centred and is cut by the card, never ended with an ellipsis: v4 case-stage.css .v4o-name span */
 .case-stage__card-name { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; width: 100%; line-height: 1.15; }
-.case-stage__card-w { overflow: hidden; color: var(--text-body-on-plate); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
-.case-stage__card-s { overflow: hidden; color: var(--text-on-plate); font-size: var(--size-s); font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
+.case-stage__card-w { overflow: hidden; color: var(--text-body-on-plate); font-size: var(--stage-card-gun); font-weight: 700; letter-spacing: var(--tracking-label); text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+.case-stage__card-s { overflow: hidden; color: var(--text-on-plate); font-size: var(--stage-card-name); font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
 
 /* the pointers: a parted triangle over the band and one under it, in the primary button's pink, bobbing toward the case at rest; for two to
    five both turn a quarter and stand at the stage's two sides. Markup: two .case-stage__mark, each holding the triangle's svg */

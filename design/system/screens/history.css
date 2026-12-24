@@ -79,3 +79,17 @@
   .round { grid-template-columns: minmax(0, 10fr) minmax(0, 13fr) minmax(0, 11fr) minmax(0, 13fr); align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-4); }
   .round__proof { min-height: var(--size-button-l); padding: 0 0 0 var(--space-4); border-top: 0; border-left: var(--size-hairline) solid var(--line-soft); }
 }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text (18rem is 288px at the ordinary size, and no window we check is narrower). The figures under the
+   name, one below the other; one filter to a line. */
+@container page (width < 18rem) {
+  .hist-filters { grid-template-columns: minmax(0, 1fr); }
+  .round__item { flex-wrap: wrap; } .round__item > .round__t { flex: 1 1 5.5rem; } /* at twice the size the words go under the picture */
+}
+/* and from a 320 window at the ordinary size, where the value and the chance lay over the skin's name (found with D-352): two halves under the name */
+@container page (width < 20rem) {
+  .rounds.is-folded .round { grid-template-columns: minmax(0, 1fr); }
+  .rounds.is-folded .round > :is(.round__item, .figs) { grid-area: auto; }
+  .rounds.is-folded .round > .figs { grid-auto-flow: column; }
+}
+@container page (width < 18rem) { .rounds.is-folded .round > .figs { grid-auto-flow: row; } }

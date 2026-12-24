@@ -79,3 +79,10 @@
   .data-table--ledger tbody tr > td:has(> .data-table__state) { grid-row: 2; }
   .data-table--ledger tbody tr > td:has(> .data-table__state)::before, .data-table--ledger tbody tr > td:has(> .data-table__what)::before, .data-table--ledger tbody tr:has(.data-table__what) > td.data-table__num::before { content: none; }
 }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text. A ledger row's sum under what it is. */
+@container page (width < 18rem) {
+  .data-table--ledger tbody tr:has(.data-table__what) { grid-template-columns: minmax(0, 1fr); }
+  .data-table--ledger tbody tr:has(.data-table__what) > td.data-table__num { grid-column: 1; grid-row: 2; justify-self: start; }
+  .data-table--ledger tbody tr:has(.data-table__what) > td:has(> .data-table__state) { grid-row: 3; }
+}

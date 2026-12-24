@@ -117,3 +117,6 @@
 }
 /* the same for less motion without the script's word (D-305) */
 @media (prefers-reduced-motion: reduce) { .case-how__ruler, .case-how__ruler * { transition: none !important; animation: none !important; } }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text. What the round got stands under its picture. */
+@container page (width < 18rem) { .case-how__got { flex-wrap: wrap; } .case-how__gn { flex: 1 1 100%; min-width: 0; } .case-how__gn b { font-size: min(var(--size-text), 8cqi); } }

@@ -194,3 +194,6 @@
 }
 @keyframes footer-spin { 0% { rotate: 0deg; scale: 1; } 60% { rotate: 380deg; scale: 1.08; } 100% { rotate: 360deg; scale: 1; } }
 @container footer (width < 15rem) { .footer__stats { grid-template-columns: minmax(0, 1fr); } } /* only when the reader enlarges the text (D-326, layout.css "Large text") */
+
+/* a counter that cannot be read says so on two lines where its cell is narrow in letters, D-352 */
+.footer__stat .fig--missing .fig__v { white-space: normal; }

@@ -53,7 +53,7 @@ Written into `design/system/tokens.css`, block "Width", at step 2 (`D-288`). `@m
 - **1200.** It moves 9 conditions today. The shell's gutter (32 to 56px) turns fluid at step 3, and the components' 1200 turn into `@container` at step 4.
 - **760, 808, 1100 and 360.** These are strays, one or two conditions each: the case screen's blocks, the Dialog's width, the Event banner and the Popover menu. They become container or fluid at step 4.
 
-A third point would be a founder decision named out loud, not a side effect.
+A third point would be a founder decision named out loud, not a side effect. The very narrow form of `D-352`, 18rem, is such a decision and is not a point of the window: it is a threshold of the page's column, listed under "Container thresholds".
 
 **Other values of width, also in `tokens.css`:**
 - `--container-page: 97.5rem` (1560px): the widest product column, read by `layout.css` as `--shell-column`.
@@ -195,6 +195,18 @@ Written at step 4, level by level (`D-290` onwards). A container threshold is th
 | Involves, FAQ, About, `home.css` | their own containers, thresholds rewritten from px to rem | as before | themselves | none |
 
 **Q4, why the drawer reads a variable.** The drawer is the whole window under 600 and 420px from 600, so no container width tells the two forms apart: a 420 drawer and a 420 window are the same box. The Dialog sets `--dialog-drawer-pad` at its own point, 20px and 16px under 600, and the drawer's head, body and foot read it.
+
+### The very narrow form (`D-352`, the founder's decision)
+
+One number for the whole system: the page's column under 18rem. At the ordinary text it is 288px, and a 320 window holds exactly 288, so nobody meets it there; at 150 % it is a window under about 464px, at 200 % under about 608px. A block that needs the form writes it at the end of its own file, headed "VERY NARROW IN LETTERS".
+
+| Component or block | Query | px | Its place | What it does |
+|---|---|---|---|---|
+| Account head, Badge, Button, Case head, Case how, Commit block, Copy picker, Data table (ledger), Empty state, Event banner, Figure, File picker, Item card, Key-value line, Money strip, Settlement, Page title, Popover menu (select), Section head, Segmented control, Sign-in block, Withdraw item; the blocks of `catalogue.css`, `fair.css`, `history.css`, `player.css`, `profile.css`, `responsible.css`, `result.css`, `support.css`; the column itself, `layout.css` | `@container page (width < 18rem)` | 288 | the column, or the Dialog, which carries the same name | the parts stand one under another, words wrap, a large heading takes a ceiling in `cqi` |
+| Dialog's art title, the filter drawer | `@container dialog (width < 18rem)` | 288 | the layer | the title takes the band whole; the steppers one to a line |
+| Tabs in the Account head; Case grid | the same width on `account-head` and on `case-grid` | see the file | their own container | two by two; one in a row |
+| A round in History, a chosen Item card, Chosen method | `@container page (width < 20rem)` | 320 | the column | a 320 window of the ordinary text needs it: the figures lay over the name, two market lines ran together, Mastercard broke in two |
+| Drop card | `@container drop-card (width < 8rem)` | 128 | the card | the facts stand key over value; at the ordinary size a card's inside is never under 8.5rem |
 
 ## What moved, and from where
 

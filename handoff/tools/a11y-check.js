@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* handoff/tools/a11y-check.js: the runs behind handoff/docs/a11y.md, stage 13 step 4. It changes nothing.
  *
- *   node handoff/tools/a11y-check.js <contrast | light | focus | keys | size | names> [base] [--only=part of a file name] [--hands=4]
+ *   node handoff/tools/a11y-check.js <contrast | light | focus | keys | size | names> [base] [--only=part of a file name, several by commas] [--hands=4] [--at=part of a view's name, size only]
  *
  * contrast  every text of every state in design/_nav.js at 360 and 1440, against the pixels under it with the text hidden (CLAUDE.md: the worst pixel).
  *           4.5:1, or 3:1 from 24px or from 18.66px bold. A disabled control is left out, as WCAG 1.4.3 leaves it out.
@@ -9,8 +9,8 @@
  * focus     Tab through every state at 360 and 1440: does every stop show, is it covered, does it draw a ring; the ring of each kind of control is
  *           read in pixels, with the focus and without, 3:1. Then the kinds of the stand in the light theme.
  * keys      each layer and menu opened from the keyboard: the focus goes in, Tab stays in, Escape closes, the focus comes back.
- * size      the browser's text at 200 % (its own setting, not a style), the page at 200 % zoom, and 320px (WCAG 1.4.4, 1.4.10):
- *           a page that scrolls sideways, a text that is cut.
+ * size      the browser's text at 200 % and at 150 % (its own setting, not a style), the page at 200 % zoom, and 320px (WCAG 1.4.4, 1.4.10):
+ *           a page that scrolls sideways, a text that is cut, a text or a button that stands over another text, a word broken in the middle (D-352).
  * names     the accessibility tree of the browser: a control or a picture with no name, a page with no title, language, main or h1, an id used twice, a target
  *           under 24px (WCAG 2.5.8).
  * A run takes two to four minutes with four hands; alone on the machine give it --hands=8.
@@ -21,12 +21,13 @@ const path = require('path'), fs = require('fs'), os = require('os');
 let pw; try { pw = require('playwright'); } catch (e) { pw = require('/opt/homebrew/lib/node_modules/playwright'); }
 const ROOT = path.resolve(__dirname, '../..'), args = process.argv.slice(2), RUN = args[0], BASE = args.find(a => /^http/.test(a)) || 'http://127.0.0.1:8765/';
 const HANDS = +(args.find(a => /^--hands=/.test(a)) || '--hands=4').slice(8);
+const AT = (args.find(a => /^--at=/.test(a)) || '').slice(5); /* size alone: which of its views, a pattern, '150|200 % at 360' */
 const ONLY = (args.find(a => /^--only=/.test(a)) || '').slice(7), OUT = path.join(ROOT, '.playwright-mcp/tools-out');
 global.window = {}; global.document = { getElementById: () => null, addEventListener: () => {} };
 require(path.join(ROOT, 'design/_nav.js'));
 const STATES = []; window.DESIGN_NAV.screens.forEach(s => s.states.forEach(t => STATES.push('design/' + t.file)));
 const KIT = fs.readdirSync(path.join(ROOT, 'design/kit')).filter(f => f.endsWith('.html') && fs.readFileSync(path.join(ROOT, 'design/kit', f), 'utf8').includes('kt-scene')).map(f => 'design/kit/' + f);
-const pick = l => l.filter(u => !ONLY || u.includes(ONLY));
+const pick = l => l.filter(u => !ONLY || ONLY.split(',').some(o => u.includes(o)));
 const save = (n, d) => { fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, 'a11y-' + n + '.json'), JSON.stringify(d, null, 1)); };
 
 /* the web fonts are asked for once a run and handed to every page from memory: each page opens clean, and no page waits for the network */
@@ -231,12 +232,38 @@ function cut() { /* in the page */
       if (dx > 2 || dy > 4) { out.push({ by: '.' + (x.classList[0] || x.tagName), at: '.' + (e.classList[0] || e.tagName), t: n.textContent.trim().slice(0, 40), dx: Math.round(dx), dy: Math.round(dy), dots: s.textOverflow === 'ellipsis' }); break; }
     }
   }
+  /* one text over another, or a button over a text beside it (D-352): each line's own letters, clipped to what its boxes show; what is fixed or sticky stands over the page by design */
+  const L = [], over = [], tw2 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while ((n = tw2.nextNode())) {
+    const e = n.parentElement; if (!n.textContent.trim() || !e || e.closest('#sidebar, .nav-mobile, .nav-grip, script, style, noscript, [hidden], .ticker, .case-stage__band, .case-stage__col, .case-stage__cells, .account-head__word, .case-how__line, .case-how__qs, .recent-drop__who, .case-tile__tip, .item-card__acts, .item-card:has(input:checked)')) continue;
+    if (!e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) || parseFloat(getComputedStyle(e).fontSize) < 5) continue; let c = [-1e6, -1e6, 1e6, 1e6], skip = false;
+    for (let x = e; x && x !== document.body; x = x.parentElement) { const s = getComputedStyle(x); if (/fixed|sticky/.test(s.position) || s.clipPath !== 'none' || s.opacity === '0') { skip = true; break; } if (s.overflowX !== 'visible' || s.overflowY !== 'visible') { const b = x.getBoundingClientRect(); c = [Math.max(c[0], b.left), Math.max(c[1], b.top), Math.min(c[2], b.right), Math.min(c[3], b.bottom)]; } }
+    if (skip) continue; const g = document.createRange(); g.selectNodeContents(n);
+    for (const q of g.getClientRects()) { const m = q.height * .22, b = [Math.max(q.left, c[0]), Math.max(q.top + m, c[1]), Math.min(q.right, c[2]), Math.min(q.bottom - m, c[3])]; if (b[2] - b[0] > 2 && b[3] - b[1] > 2) L.push({ b, e, t: n.textContent.trim().slice(0, 24) }); }
+  }
+  /* an ordinary word broken in the middle: its letters stand on two lines (D-352); a hash, an address and a word over 14 letters may break */
+  const torn = [], tw3 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while ((n = tw3.nextNode())) {
+    const e = n.parentElement; if (!n.textContent.trim() || !e || e.closest('#sidebar, .nav-mobile, .nav-grip, script, style, noscript, code, [hidden], .ticker, [class$="__sr"], .data-table__ref, .data-table--drops th, .data-table__head, .data-table__cap, .data-table__tier') || !e.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+    let hid = false; for (let x = e; x && x !== document.body; x = x.parentElement) if (getComputedStyle(x).clipPath !== 'none') { hid = true; break; } if (hid) continue; /* words kept for a screen reader alone */
+    const g = document.createRange(); g.selectNodeContents(n); const q = g.getBoundingClientRect(); if (q.width < 3 || q.height < parseFloat(getComputedStyle(e).fontSize) * 1.7) continue;
+    for (const m of n.textContent.matchAll(/[\p{L}\p{N}.,:]{2,14}(?![\p{L}\p{N}@])/gu)) { if (/[@]/.test(n.textContent)) break; g.setStart(n, m.index); g.setEnd(n, m.index + m[0].length); const y = new Set([...g.getClientRects()].filter(z => z.width > .5).map(z => Math.round(z.top / 4))); if (y.size > 1 && !(y.size === 2 && Math.abs([...y][0] - [...y][1]) < 2)) { torn.push({ at: '.' + (e.classList[0] || e.tagName), t: m[0] }); break; } }
+  }
+  document.querySelectorAll('.button').forEach(e => { if (e.closest('#sidebar, .item-card__acts') || !e.checkVisibility({ visibilityProperty: true, opacityProperty: true })) return; for (let x = e; x && x !== document.body; x = x.parentElement) if (/fixed|sticky/.test(getComputedStyle(x).position)) return; const q = e.getBoundingClientRect(); L.push({ b: [q.left, q.top, q.right, q.bottom], e, t: 'the button ' + e.textContent.trim().slice(0, 14), box: true }); });
+  document.querySelectorAll('.settle-bar, .selbar').forEach(h => { if (!h.checkVisibility()) return; const act = [...h.querySelectorAll('.button')].filter(x => x.checkVisibility()).map(x => x.getBoundingClientRect()), w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let k; /* inside a bar that floats, its own act over its own words */
+    while ((k = w.nextNode())) { if (!k.textContent.trim() || k.parentElement.closest('.button, [hidden]') || !k.parentElement.checkVisibility({ visibilityProperty: true })) continue; const g = document.createRange(); g.selectNodeContents(k); const q = g.getBoundingClientRect(); act.forEach(a => { const x = Math.min(a.right, q.right) - Math.max(a.left, q.left), y = Math.min(a.bottom, q.bottom) - Math.max(a.top, q.top); if (x > 2 && y > 3) over.push({ a: '.' + h.classList[0], b: '.button', t: k.textContent.trim().slice(0, 24), u: 'its act', x: Math.round(x), y: Math.round(y) }); }); } });
+  L.sort((p, q) => p.b[1] - q.b[1]);
+  for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length && L[j].b[1] < L[i].b[3]; j++) {
+    const p = L[i], q = L[j]; if (p.e === q.e || (p.box && q.box) || (p.box && p.e.contains(q.e)) || (q.box && q.e.contains(p.e))) continue;
+    const x = Math.min(p.b[2], q.b[2]) - Math.max(p.b[0], q.b[0]), y = Math.min(p.b[3], q.b[3]) - Math.max(p.b[1], q.b[1]); if (x > 2 && y > 2) over.push({ a: '.' + (p.e.classList[0] || p.e.tagName), b: '.' + (q.e.classList[0] || q.e.tagName), t: p.t, u: q.t, x: Math.round(x), y: Math.round(y) });
+  }
   const wide = []; if (d.scrollWidth > d.clientWidth) for (const e of document.querySelectorAll('.page *')) { const b = e.getBoundingClientRect(); if (b.right > d.clientWidth + 1 && b.width > 0 && !e.closest('#sidebar')) { wide.push('.' + (e.classList[0] || e.tagName)); if (wide.length > 3) break; } }
-  return { cw: d.clientWidth, sw: d.scrollWidth, out, wide, rem: parseFloat(getComputedStyle(d).fontSize) };
+  return { cw: d.clientWidth, sw: d.scrollWidth, out, over, torn, wide, rem: parseFloat(getComputedStyle(d).fontSize) };
 }
 async function size() {
   const all = []; let loads = 0;
-  for (const g of [{ big: 32, at: [['text 200 % at 1440', 1440], ['text 200 % at 360', 360]] }, { big: 0, at: [['as set, 1440', 1440], ['zoom 200 % at 1440', 720], ['as set, 360', 360], ['zoom 400 % at 1280', 320]] }]) {
+  for (const g of [{ big: 32, at: [['text 200 % at 1440', 1440], ['text 200 % at 360', 360]] }, { big: 24, at: [['text 150 % at 1440', 1440], ['text 150 % at 360', 360]] }, { big: 0, at: [['as set, 1440', 1440], ['zoom 200 % at 1440', 720], ['as set, 360', 360], ['zoom 400 % at 1280', 320]] }]) {
+    if (AT) g.at = g.at.filter(x => new RegExp(AT).test(x[0])); if (!g.at.length) continue;
     const jobs = pick(STATES).slice(); /* one load a page, then the window changes, as it does when a person zooms */
     await Promise.all(Array.from({ length: HANDS }, async () => {
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'a11y-')); fs.mkdirSync(path.join(dir, 'Default'), { recursive: true }); if (g.big) fs.writeFileSync(path.join(dir, 'Default/Preferences'), JSON.stringify({ webkit: { webprefs: { default_font_size: g.big } } }));
@@ -249,10 +276,14 @@ async function size() {
   }
   save('size', all); console.log(loads + ' loads'); let bad = 0;
   for (const m of [...new Set(all.map(x => x.m))]) {
+    const rip = {}; all.filter(x => x.m === m).forEach(x => (x.torn || []).forEach(o => { (rip[o.at] = rip[o.at] || { n: 0, t: o.t, u: x.u }).n++; }));
+    const lap = {}; all.filter(x => x.m === m).forEach(x => (x.over || []).forEach(o => { const k = o.a + ' and ' + o.b; (lap[k] = lap[k] || { n: 0, p: new Set(), o, u: x.u }).n++; lap[k].p.add(x.u); }));
     const g = all.filter(x => x.m === m), side = g.filter(x => x.sw > x.cw), err = g.filter(x => x.err), by = {};
     g.forEach(x => (x.out || []).forEach(o => { const k = o.at + ' cut by ' + o.by + (o.dots ? ' (dots)' : ''); (by[k] = by[k] || { n: 0, p: new Set(), o, u: x.u }).n++; by[k].p.add(x.u); if (o.dx + o.dy > by[k].o.dx + by[k].o.dy) { by[k].o = o; by[k].u = x.u; } }));
-    console.log(m + ': ' + g.length + ' pages, sideways ' + side.length + ', not read ' + err.length + ', kinds of cut text ' + Object.keys(by).length); if (!/as set/.test(m)) bad += side.length + err.length + Object.keys(by).length;
+    console.log(m + ': ' + g.length + ' pages, sideways ' + side.length + ', not read ' + err.length + ', kinds of cut text ' + Object.keys(by).length + ', kinds of text over text ' + Object.keys(lap).length + ', kinds of broken words ' + Object.keys(rip).length); if (!/as set/.test(m)) bad += side.length + err.length + Object.keys(by).length + Object.keys(lap).length + Object.keys(rip).length;
     err.slice(0, 3).forEach(x => console.log('    ' + x.u + ' ' + x.err)); side.slice(0, 200).forEach(x => console.log('    SIDEWAYS ' + x.u + ' ' + x.sw + ' of ' + x.cw + ' by ' + x.wide.join(' ')));
+    Object.keys(rip).forEach(k => console.log('    BROKEN ' + k + ' "' + rip[k].t + '", ' + rip[k].n + ', ' + rip[k].u));
+    Object.keys(lap).forEach(k => console.log('    OVER ' + k + ' "' + lap[k].o.t + '" and "' + lap[k].o.u + '" by ' + lap[k].o.x + 'x' + lap[k].o.y + ', ' + lap[k].n + ' on ' + lap[k].p.size + ' pages, ' + lap[k].u));
     Object.keys(by).forEach(k => console.log('    CUT ' + k + ' "' + by[k].o.t + '" by ' + by[k].o.dx + 'x' + by[k].o.dy + ', ' + by[k].n + ' on ' + by[k].p.size + ' pages, ' + by[k].u));
   }
   return !bad;

@@ -8,3 +8,6 @@
 .page-title { margin: 0; color: var(--text-hi); font-size: var(--size-page-title); font-weight: 900; letter-spacing: var(--tracking-score); line-height: 1.05; overflow-wrap: anywhere; text-transform: uppercase; }
 .page-title--plate { color: var(--text-on-plate); }
 .page-title--slant { font-style: italic; }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text (18rem is 288px at the ordinary size, and no window we check is narrower). The same ceiling. */
+@container page (width < 18rem) { .page-title { font-size: min(var(--size-page-title), 10cqi); } }

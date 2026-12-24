@@ -119,3 +119,7 @@ html { scroll-padding-block: var(--space-4) calc(var(--size-bar) + var(--space-4
   .involves__pin { position: static; }
   .involves__pins { position: relative; z-index: 3; display: grid; justify-items: start; gap: var(--space-2); padding: var(--space-4); }
 }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text (18rem is 288px at the ordinary size, and no window we check is narrower). A word too long
+   for its line breaks instead of running off the page; the rest of the form is in each component. */
+@container page (width < 18rem) { .shell__main > *, .dialog > * { min-width: 0; overflow-wrap: break-word; } }

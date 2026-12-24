@@ -128,7 +128,7 @@
   --size-rail-collapsed: 70px; /* the rail, closed to icons; наявний бренд, baseline.md 13, the rail measured at 1440 and below; структура, wireframes/_wf.css, stage 04 drew 64 */
   --size-header: 64px; /* the header strip; наявний бренд, baseline walk of 20 Oct 2026, main-header, D-192; D-191 drew 72 */
   --size-content: 1298px; /* the content column at the 1440 reference; наявний бренд, deep walk of the baseline site on 20 Oct 2026, ul.game-previews and the section heads, 1298 wide at 1440, D-194; структура, wireframes/_wf.css, stage 04 drew 1220 */
-  --size-bar: 64px; /* the bottom bar on mobile; рішення користувача, D-191, an icon over a 13px label; структура, wireframes/_wf.css, stage 04 drew 56 */
+  --size-bar: max(64px, 3.1rem); /* 64px at the ordinary text; grows with a larger one, whose mark and word need 3.1rem, D-352 */ /* the bottom bar on mobile; рішення користувача, D-191, an icon over a 13px label; структура, wireframes/_wf.css, stage 04 drew 56 */
   --size-measure: 68ch; /* the longest line of prose; структура, wireframes/_wf.css, stage 04 */
   --size-tap: 44px; /* the smallest target, WCAG 2.5.5; структура, wireframes/_wf.css, stage 04 */
 

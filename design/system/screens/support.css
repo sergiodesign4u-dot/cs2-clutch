@@ -46,3 +46,6 @@
 .ticket--late .ticket__mark { background: var(--bg-fail-wash); box-shadow: none; color: var(--text-fail); }
 .ticket > .figs, .ticket > .copy-value { justify-self: stretch; }
 @container page (width < 35.5rem) { .sup-head { padding: var(--space-4); } .sup-form, .ticket { padding: var(--space-4); } }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text. */
+@container page (width < 18rem) { .sup-said { padding-inline: var(--space-2); } }

@@ -96,3 +96,6 @@
   .button__dots > i { animation: none; opacity: .7; }
   .button[aria-busy="true"]::after { display: none; animation: none; }
 }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text (18rem is 288px at the ordinary size, and no window we check is narrower). The label takes a second line. */
+@container page (width < 18rem) { .button { flex-wrap: wrap; max-width: 100%; padding-block: var(--space-1); text-align: center; white-space: normal; } }

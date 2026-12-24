@@ -61,7 +61,7 @@
 .drop-card__art > img { position: absolute; inset: 0; z-index: 1; transform: scale(1.06); filter: var(--depth-skin-card); transition: transform var(--dur-slow) var(--motion-ease-pop); }
 .drop-card__name { grid-area: name; display: flex; font-size: inherit; font-weight: 400; flex-direction: column; align-items: center; gap: var(--size-hairline); min-width: 0; margin: 0 0 var(--space-3-5); }
 .drop-card__w { color: var(--text-body); font-size: var(--size-unit); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; }
-.drop-card__s { max-width: 100%; overflow: hidden; color: var(--text-hi); font-size: var(--size-text); font-weight: 900; white-space: nowrap; text-overflow: ellipsis; }
+.drop-card__s { max-width: 100%; color: var(--text-hi); font-size: var(--size-text); font-weight: 900; overflow-wrap: anywhere; } /* takes a second line instead of dots, D-352 */
 .drop-card__ax { margin-top: var(--size-edge); color: color-mix(in srgb, var(--tier) 65%, var(--text-hi)); font-size: var(--size-unit); text-wrap: balance; }
 /* the market line: a quiet Text link, placed and sized by the card; its colour, underline and hover are the link's */
 .drop-card__mkt { position: relative; margin-top: var(--size-edge); font-size: var(--size-unit); letter-spacing: normal; }
@@ -122,3 +122,6 @@
   .drop-card--fit .kv--fact { flex-wrap: nowrap; gap: var(--space-1-5); font-size: var(--size-chip); }
   .drop-card--fit .drop-card__t { font-size: var(--size-chip); }
 }
+
+/* a card narrow in letters, a larger text on a computer (D-352): the ticket range and a missing value wrap; at the ordinary size a card's inside is never under 8.5rem */
+@container drop-card (width < 8rem) { .drop-card__v .fig__v { flex-wrap: wrap; justify-content: center; font-size: min(var(--size-title), 20cqi); white-space: normal; } .drop-card .kv--fact { flex-direction: column; align-items: flex-start; white-space: normal; } .drop-card__s { font-size: min(var(--size-text), 18cqi); } }

@@ -54,3 +54,11 @@
   .case-head__flank { grid-area: fav; }
 }
 @container page (width < 35.5rem) { .case-head__line { margin-top: var(--space-1); } }
+
+/* VERY NARROW IN LETTERS, D-352: under 18rem, a phone whose person set a larger text (18rem is 288px at the ordinary size, and no window we check is narrower). The name keeps to the width it has and the favourite stands on the line below. */
+@container page (width < 18rem) {
+  .case-head__head { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'nav' 'title' 'fav'; }
+  .case-head__nav { flex-wrap: wrap; }
+  .case-head__name { font-size: min(var(--case-head-name), 12cqi); }
+  .case-head__flank { justify-content: flex-start; }
+}
