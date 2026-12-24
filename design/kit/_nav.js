@@ -325,6 +325,7 @@
         { file: 'audit-12.html', label: 'Everything so far, the audit', about: 'Stage 12, before the close: the look, the behaviour, the research, the system and the words, checked after the corrections.' },
         { file: 'audit-close.html', label: 'After the close, the last audit', about: 'Stage 12, after the close: the look, the behaviour, a new reader and the source, before stage 13.' },
         { file: 'account-review.html', label: 'The account on a phone, a critique', about: 'After the handoff: My items, History, Profile and Settings on a phone, 15 findings, before and after.' },
+        { file: 'large-text.html', label: 'Large text, what breaks', about: 'Backlog 54: the text enlarged in the browser, 12 places on a phone and a computer, with pictures and a proposal.' },
         { file: 'whole-product.html', label: 'The whole product, counted', about: 'The third census, the first over all 19 screens: one job in several forms, a control without a form, and what the system draws and no screen wears, with what waits for the founder.' },
         { file: 'pixel-proof.html', label: 'The proof', about: 'Every screen of the sample before the move onto the system and after it, each difference with the row that explains it; the critique by class, the audit, the consolidation and the census in numbers.' } ] }
     ]

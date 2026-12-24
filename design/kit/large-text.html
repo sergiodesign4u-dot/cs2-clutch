@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-design-base="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>CS2 Clutch - Design system, Large text, what breaks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,900&display=swap">
+<link rel="stylesheet" href="../system/index.css">
+<link rel="stylesheet" href="../../_nav.css">
+<link rel="stylesheet" href="_page.css">
+<script>window.KIT_SECTIONS = [{ id: 'see', label: 'Ten places' }, { id: 'found', label: 'The list' }, { id: 'how-to', label: 'How to fix it' }, { id: 'how', label: 'How it was looked at' }];</script>
+<script src="_nav.js"></script>
+<style>
+  .ph { display: flex; gap: 24px; overflow-x: auto; padding: 4px 4px 16px; }
+  .ph figure { flex: none; width: min(360px, 100%); margin: 0; }
+  .ph figcaption { min-height: 128px; margin: 0 0 12px; }
+  .ph figcaption b { display: block; font-size: 18px; }
+  .ph img { display: block; max-width: 100%; height: auto; border-radius: 24px; }
+</style>
+</head>
+<body class="kt">
+<main class="kt-main"><div class="kt-wrap">
+<header class="kt-head">
+  <span class="kt-eyebrow">After the handoff &middot; backlog 54 &middot; 24 December 2026</span>
+  <h1>Large text, what breaks</h1>
+  <p class="kt-lead">A person sets a larger text in the browser's own settings. The letters grow and some boxes do not. Nothing in the product is changed yet.</p>
+</header>
+<section class="kt-sec" id="see"><h2>Ten places</h2><p>A phone 360px wide. The first four break already at 150 %, the rest at 200 %.</p>
+<div class="ph">
+<figure><figcaption><b>1. History, a round</b>Text at 150 %. The value and the chance are printed over the name of the skin. Neither can be read.</figcaption><img loading="lazy" src="screens/large-text/hist-24.jpg" width="360" height="800" alt="History, a round with the text at 150 percent"></figure>
+<figure><figcaption><b>2. Send to Steam, a chosen item</b>Text at 150 %. Three sums run into each other, and Send covers the sum that goes onto the balance.</figcaption><img loading="lazy" src="screens/large-text/picker-24.jpg" width="360" height="800" alt="Send to Steam, a chosen item with the text at 150 percent"></figure>
+<figure><figcaption><b>3. My items, the head</b>Text at 150 %. The name is cut to NIGHT..., and at twice the size to one letter. The words of the tabs touch.</figcaption><img loading="lazy" src="screens/large-text/account-24.jpg" width="360" height="800" alt="My items, the head with the text at 150 percent"></figure>
+<figure><figcaption><b>4. A withdrawal, its item</b>Text at 150 %. The account and the float run past the edge of the card.</figcaption><img loading="lazy" src="screens/large-text/send-24.jpg" width="360" height="800" alt="A withdrawal, its item with the text at 150 percent"></figure>
+<figure><figcaption><b>5. My items, a card</b>Text at 200 %. The sum is cut to 66.0, and the names end in dots.</figcaption><img loading="lazy" src="screens/large-text/items-32.jpg" width="360" height="800" alt="My items, a card with the text at 200 percent"></figure>
+<figure><figcaption><b>6. Case screen, the name</b>Text at 200 %. IRONBOUND loses its last letter, and Favourite lies on the word.</figcaption><img loading="lazy" src="screens/large-text/head-32.jpg" width="360" height="800" alt="Case screen, the name with the text at 200 percent"></figure>
+<figure><figcaption><b>7. The catalogue</b>Text at 200 %. Two columns do not hold their names: they run into each other and off the screen.</figcaption><img loading="lazy" src="screens/large-text/tiles-32.jpg" width="360" height="800" alt="The catalogue with the text at 200 percent"></figure>
+<figure><figcaption><b>8. Home, the event</b>Text at 200 %. The countdown is cut at the seconds, and the button covers its words.</figcaption><img loading="lazy" src="screens/large-text/banner-32.jpg" width="360" height="800" alt="Home, the event with the text at 200 percent"></figure>
+<figure><figcaption><b>9. Headings</b>Text at 200 %. WITHDRAWALS ARE PAUSED runs off the screen. The same on six more pages.</figcaption><img loading="lazy" src="screens/large-text/paused-32.jpg" width="360" height="800" alt="Headings with the text at 200 percent"></figure>
+<figure><figcaption><b>10. Plates with text</b>Text at 200 %. The text and the buttons run past the plate: a round that does not match, a page that is gone, a deposit, the algorithm.</figcaption><img loading="lazy" src="screens/large-text/mism-32.jpg" width="360" height="800" alt="Plates with text with the text at 200 percent"></figure>
+</div></section>
+<section class="kt-sec" id="found"><h2>The list</h2><p>The most harmful first. P1 hides a sum or a name at 150 %, P2 at 200 %, P3 shortens a word and leaves the page usable.</p>
+<div class="kt-tbl"><table style="min-width:900px"><thead><tr><th>#</th><th>Weight</th><th>Where</th><th>What is wrong</th><th>Proposed</th></tr></thead><tbody><tr><td>1</td><td>P1</td><td>History, a round</td><td>The value and the chance are printed over the name of the skin. Neither can be read.</td><td>The figures go under the name, one below the other.</td></tr><tr><td>2</td><td>P1</td><td>Send to Steam, a chosen item</td><td>Three sums run into each other, and Send covers the sum that goes onto the balance.</td><td>The three sums stand one under another. Send takes a line of its own under the balance.</td></tr><tr><td>3</td><td>P1</td><td>My items, the head</td><td>The name is cut to NIGHT..., and at twice the size to one letter. The words of the tabs touch.</td><td>The skin leaves the band, the name takes its place and wraps. The tabs stand two by two.</td></tr><tr><td>4</td><td>P1</td><td>A withdrawal, its item</td><td>The account and the float run past the edge of the card.</td><td>The label stands over its value, both across the whole card.</td></tr><tr><td>5</td><td>P2</td><td>My items, a card</td><td>The sum is cut to 66.0, and the names end in dots.</td><td>The picture goes above the words, the name wraps, the sum has the whole width.</td></tr><tr><td>6</td><td>P2</td><td>Case screen, the name</td><td>IRONBOUND loses its last letter, and Favourite lies on the word.</td><td>The name shrinks to the width it has. Favourite stands on the line below.</td></tr><tr><td>7</td><td>P2</td><td>The catalogue</td><td>Two columns do not hold their names: they run into each other and off the screen.</td><td>One case in a row.</td></tr><tr><td>8</td><td>P2</td><td>Home, the event</td><td>The countdown is cut at the seconds, and the button covers its words.</td><td>The countdown is two by two, the banner grows with its text.</td></tr><tr><td>9</td><td>P2</td><td>Headings</td><td>WITHDRAWALS ARE PAUSED runs off the screen. The same on six more pages.</td><td>A long word breaks, and a large heading has a ceiling on a narrow place.</td></tr><tr><td>10</td><td>P2</td><td>Plates with text</td><td>The text and the buttons run past the plate: a round that does not match, a page that is gone, a deposit, the algorithm.</td><td>The text wraps inside its plate and the button takes two lines.</td></tr><tr><td>11</td><td>P3</td><td>Case screen on a computer, text at 200 %</td><td>Names of the drops end in dots: Monkey Business, Water Elemental. The sums and tickets of some cards are cut.</td><td>The name takes two lines, the ticket range stands under its label.</td></tr><tr><td>12</td><td>P3</td><td>The bottom bar and the filters</td><td>Home and Cases lose their foot, and a filter shows only its first letter.</td><td>The bar grows with its words. The filters stand one under another.</td></tr></tbody></table></div></section>
+<section class="kt-sec" id="how-to"><h2>How to fix it</h2><ul>
+<li><b>One new form, very narrow.</b> When the page holds less than 18rem, the parts of its blocks stand one under another. The browser counts rem from the person's setting, so the form comes by itself with large text.</li>
+<li><b>Nobody else sees it.</b> At the usual text size 18rem is 288px, and the narrowest screen we check is 320px.</li>
+<li><b>It needs the founder's word.</b> The system has two width points of the page, and a new one is the founder's decision (<code>D-288</code>).</li>
+<li><b>It lives in the components,</b> so every screen gets it at once, and no screen's own file changes for it.</li>
+</ul></section>
+<section class="kt-sec" id="how"><h2>How it was looked at</h2><ul>
+<li><b>Measured:</b> 142 states in Chrome with the text at 200 %, at 360 and 1440. 53 kinds of cut text on the phone, 9 on the computer. They come down to the 12 rows above.</li>
+<li><b>Looked at:</b> 16 places on a phone at 150 % and at 200 %. The collisions in rows 1 and 2 were found by eye: the check looks for cut text and does not see one text over another.</li>
+<li><b>Clean:</b> no page scrolls sideways, and zoom of the page to 200 % holds. At 400 % two names in the case's reel run past their card.</li>
+<li><b>Not checked:</b> Safari and Firefox with their own text settings, a real phone.</li>
+</ul></section>
+</div></main>
+</body>
+</html>
