@@ -16,7 +16,7 @@ New to the project? Open **[the handoff page](https://sergiodesign4u-dot.github.
 | Which component do I take, and what may I not do? | [System guide](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html) and [Architecture](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/architecture.html) |
 | How does it behave on a computer, and how does it move? | [Responsive](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/responsive.html) and [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
 | Which words stand on the screen? | [Voice](https://sergiodesign4u-dot.github.io/cs2-clutch/voice/voice.html), every string in `voice/docs/microcopy.md` |
-| Why is it so? | [Decision records](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html), 354 so far |
+| Why is it so? | [Decision records](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html), 355 so far |
 | What is left undone on purpose? | [The backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog), source `design/kit/docs/backlog.md` |
 
 ## What this package is
@@ -46,11 +46,11 @@ python3 handoff/tools/serve.py
 
 **All thirteen stages are closed.** The whole product is in colour: 19 of 19 screens, 133 of 133 grey pages. [The last stage and its contract](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#contract) · [the last audit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/audit-close.html)
 
-**After the handoff:** thirteen batches are done. `D-341`: backlog 55, 57, 67 and 68. `D-342`: 43, 45, 49 and 50. `D-343`: 44, 46 and 51. `D-344`: 38, the daily cases. `D-345`: 32 and 41, one visit is one account and a picture for a shared result. `D-346`: 34 in part, lighter pages. `D-347`: 48, the case covers stay. `D-348`: 33, 52 and 53. `D-349`: two to five cases stop on what they won. `D-350`: the account on a phone, 15 findings. `D-351`: 56 and 69, contrast, and the founder's two notes on the account. `D-352`: 54, text enlarged in the browser. `D-353`: 42 and 64, the comments of the system in English. `D-354`: 47, the letter about a late withdrawal and an address for it in Settings.
+**After the handoff:** fourteen batches are done. `D-341`: backlog 55, 57, 67 and 68. `D-342`: 43, 45, 49 and 50. `D-343`: 44, 46 and 51. `D-344`: 38, the daily cases. `D-345`: 32 and 41, one visit is one account and a picture for a shared result. `D-346`: 34 in part, lighter pages. `D-347`: 48, the case covers stay. `D-348`: 33, 52 and 53. `D-349`: two to five cases stop on what they won. `D-350`: the account on a phone, 15 findings. `D-351`: 56 and 69, contrast, and the founder's two notes on the account. `D-352`: 54, text enlarged in the browser. `D-353`: 42 and 64, the comments of the system in English. `D-354`: 47, the letter about a late withdrawal and an address for it in Settings. `D-355`: 39 and 65, no return is called tested, and the sample person has one list of rounds.
 
 **Next:** not chosen yet. The open rows stand in [the backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog).
 
-**Waiting for the founder:** with a lawyer, what happens to money and items when a restriction is upheld, which countries open and where an appeal goes after a refusal; who tests the RTP and when, the real domain, a live source for the footer's figures; how upgrades and rakeback work. Nine questions in all, in [Not decided](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#open).
+**Waiting for the founder:** with a lawyer, what happens to money and items when a restriction is upheld, which countries open and where an appeal goes after a refusal; the real domain, a live source for the footer's figures; how upgrades and rakeback work. Nine questions in all, in [Not decided](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#open).
 
 **Not checked yet:** a real iPhone, Firefox and a screen reader.
 

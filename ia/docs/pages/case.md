@@ -17,6 +17,18 @@
 **Amended 23 August 2026 by `D-92`, in three places and no figure moved.** The market the settlement is struck against is named and the answer is us, so **the per-case gap in block 7 stops waiting on anybody and starts being a number we decline to publish**, section 5.3. **The outbound link on the top item keeps its target and loses its reason**, section 3: it points at Steam, Steam is the dearer place, and a control offered as the cheaper alternative can no longer be labelled that way. **And the risk band's hole is half answered**, section 1: the three bands are an input when a case is built rather than a label derived from its drop table, which is a different object from the one `D-24` specified, and the thresholds are still `[?]`.
 
 
+## Amended 24 December 2026 by `D-355`. The return is counted, and no longer called tested
+
+**Why.** Nobody outside has tested the return, and the pages said somebody had.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| Not seen: no return on its public case page | The figure, the expected value beside it, the chances and values both are counted from | **The word "tested" goes: RTP in a figure and in the SEO lines, "average return" in a sentence.** This reverses the label `D-93` kept. The word may come back with a tester and a date beside it |
+
+---
+
 ## Amended 24 December 2026 by `D-344`. A daily case is a case screen with no price
 
 **Why.** A daily case could be opened with no word on what is inside it or how likely each item is. SEO: title "{tier} daily case: items, chances and values"; description "Every item in the {tier} daily case with its chance, its value and its ticket range, and the wager that opens it once a day."; H1 the tier's name.
@@ -819,8 +831,8 @@ Inherited from `0.13`. Nothing below re-decides a row of that register.
 
 | Field | Value |
 |---|---|
-| **Title**, pattern, 37 characters plus the case name | `<Case name>: drop chances, values and tested RTP` |
-| **Description**, pattern, 129 characters plus the case name | `Every item in <Case name> with its chance, its current value and its ticket range, plus the tested RTP and the expected value at this price.` |
+| **Title**, pattern, 37 characters plus the case name | `<Case name>: drop chances, values and RTP` |
+| **Description**, pattern, 129 characters plus the case name | `Every item in <Case name> with its chance, its current value and its ticket range, plus the RTP and the expected value at this price.` |
 | **Canonical** | Self, `/cases/<case-slug>` |
 | **hreflang** | None. One language, `0.13` section 1 |
 | **Robots** | `index, follow` |

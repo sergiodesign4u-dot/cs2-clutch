@@ -4,6 +4,7 @@
      within 0.1, no Covert or Extraordinary item over 4 %, and a skin in a wear has one price in every case;
    - a daily case has no price: it and every tier under it together give back less than the wager that opens it costs on average, 5.8 % of it (D-344);
    - a round: the hash is the SHA-256 of the printed seed, the ticket is the published recipe's, and it lies in the range of the item it names.
+   - the sample person: History, its Items, the public profile and My items print the rounds of KitMine and no others (D-355).
    Usage: node design/kit/tools/samples-check.js      Clean at the close: 18 cases, 5 of them daily, every round, 0 errors. Reads one file, writes nothing. */
 const fs = require('fs'), cr = require('crypto'), vm = require('vm'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, '../../system/js/samples.js'), 'utf8'), bad = [], price = {}; let day = 0;
@@ -29,4 +30,25 @@ let tiles = 0; const dir = path.join(__dirname, '../..');
 fs.readdirSync(dir).filter(f => f.endsWith('.html')).forEach(f => { const h = fs.readFileSync(path.join(dir, f), 'utf8'), re = /data-name="([^"]+)"[^>]*data-band="(\w+)"|data-band="(\w+)"[^>]*data-name="([^"]+)"/g; let m;
   while (m = re.exec(h)) { const c = C[(m[1] || m[4]).toLowerCase().replace(/ case$/, '')], b = m[2] || m[3]; if (!c) continue; tiles++;
     const back = c.rows.reduce((a, r) => a + (r[5] >= c.p ? r[4] : 0), 0), want = back < 15 ? 'High' : back < 30 ? 'Medium' : 'Low'; if (b !== want) bad.push(f + ': ' + (m[1] || m[4]) + ' says ' + b + ', the table ' + want); } });
+/* the sample person's rounds are declared once (D-355): History, its Items, the public profile and My items print that list, in that order, with those figures */
+const mine = base.KitMine, page = f => fs.readFileSync(path.join(dir, f), 'utf8'), plain = x => x.replace(/<[^>]*>/g, ' ').replace(/&#160;/g, ' ').replace(/\s+/g, ' ').trim();
+const rec = k => k === 'old' ? mine.old : R[k], wearOf = r => r.axes.slice(0, -1).join(', '), chance = r => C[r.kase.toLowerCase()].rows.find(x => x[0] === r.w && x[1] === r.s && x[2] === r.axes.slice(0, -1).join(' · '))[4].toFixed(2) + '%';
+let rows = 0; const cut = (h, re) => h.slice(h.indexOf('<main'), h.indexOf('</main>')).split(re).slice(1), dateOf = a => a.split(',')[0];
+function hold(f, list, got, want) { if (got.length !== list.length) bad.push(f + ': ' + got.length + ' rows, declared ' + list.length);
+  list.forEach(([k, st], i) => { if (!got[i]) return; rows++; want(rec(k), st, k).forEach(w => { if (!plain(got[i]).includes(w) && !got[i].includes(w)) bad.push(f + ', row ' + (i + 1) + ': no "' + w + '", ' + k); }); }); }
+const sold = { sold: 'Sold, ', sending: 'Sending to Steam', held: '' };
+['history.html', 'history-mismatch.html', 'history-unfinished.html'].forEach(f => { hold(f, mine.rounds, cut(page(f), /(?=<li class="round[ "])/), (r, st, k) => {
+    const half = f === 'history-unfinished.html' && k === 'glock';
+    return [r.w + ' ' + r.s + ' ' + wearOf(r), r.kase + ' Case', 'Price ' + C[r.kase.toLowerCase()].p.toFixed(2) + ' coins', r.at, r.won + ' Value when won', chance(r)].concat(half ? [] : ['data-state="' + st + '"', sold[st]], r.hash ? [r.hash.slice(0, 8)] : []); });
+  if (!page(f).includes('data-count>' + mine.rounds.length + ' rounds<')) bad.push(f + ': the count beside the title'); });
+/* the same account before the ledger began: the last ten, with no proof and other dates */
+hold('history-no-seed.html', mine.rounds.slice(4), cut(page('history-no-seed.html'), /(?=<li class="round[ "])/), () => []);
+{ const got = cut(page('history-no-seed.html'), /(?=<li class="round[ "])/).map(plain); mine.rounds.slice(4).forEach(([k]) => { const r = rec(k), w = r.w + ' ' + r.s + ' ' + wearOf(r) + ' '; if (!got.some(g => g.includes(w) && g.includes(r.won + ' Value when won') && g.includes(chance(r)))) bad.push('history-no-seed.html: no row of ' + w + r.won); }); }
+['history-items.html', 'player.html', 'player-owner.html', 'player-hidden.html'].forEach(f => hold(f, mine.rounds, cut(page(f), /(?=<(?:article|div)[^>]*class="item-card[ "])/), (r, st) =>
+  [r.w + ' ' + r.s + ' ' + r.axes.slice(0, -1).join(' · '), r.won + ' Value when won', 'From ' + r.kase, 'Won ' + dateOf(r.at), st === 'held' ? 'Still held' : sold[st]]));
+const held = mine.rounds.filter(m => m[1] === 'held');
+['account.html', 'account-restricted.html', 'account-degraded.html', 'cashout-dialog.html'].forEach(f => hold(f, held, page(f).split(/(?=<li[^>]*data-key=)/).slice(1), (r, st, k) =>
+  ['data-key="' + k + '"', r.w + ' ' + r.s + ' ' + wearOf(r)].concat(f === 'account-degraded.html' && k === 'awp' ? [] : [r.now + ' Value now', 'data-v="' + r.now + '"'])));
+const sum = held.reduce((a, m) => a + +rec(m[0]).now, 0).toFixed(2), head = /data-money="held"[\s\S]*?<\/span>([\d.]+)</.exec(page('account.html')); if (!head || head[1] !== sum) bad.push('account.html: value of items held ' + (head && head[1]) + ', the list ' + sum);
+console.log(rows + ' rows of the sample person, ' + mine.rounds.length + ' rounds declared, ' + sum + ' held');
 console.log(tiles + ' tiles, ' + Object.keys(C).length + ' cases, ' + Object.keys(R).length + ' rounds, ' + bad.length + ' errors'); bad.forEach(b => console.log('  ' + b)); process.exit(bad.length ? 1 : 0);

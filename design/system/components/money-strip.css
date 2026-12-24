@@ -172,7 +172,7 @@
 .money-strip__skin--whole { right: 4%; top: calc(-1 * var(--money-strip-skin-rise-whole)); width: 58%; transform: rotate(-8deg); } /* the AK larger and whole inside the card, founder of 2 Nov 2026 */
 @container money-strip (width <= 29.9375rem) { .money-strip__skin--low { right: 3%; } } /* on a phone the Glock stays inside the screen */
 
-/* WHAT THIS CASE PAYS, --pays: the strip with the stub's dollar and title and four panels, the tested RTP beside the case, the expected value, the
+/* WHAT THIS CASE PAYS, --pays: the strip with the stub's dollar and title and four panels, the RTP beside the case, the expected value, the
    chance to get the price back, the value against a real copy; two panels a row under 980px of its own width, one under 480px. v4 case-blocks.css
    .v4p-b and .v4p-strip on proof-home.css .x6, the same specificity over the strip's own rules */
 .money-strip--pays .money-strip__in { --money-strip-case-h: clamp(80px, 11cqw, 150px); --money-strip-pays-title: clamp(1.1875rem, 2cqw, 1.5rem); --money-strip-pays-mark: 2rem; --money-strip-pays-min: 150px; } /* v4 .v4p-ic 32px; the 150px floor of a two-a-row panel */

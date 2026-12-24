@@ -28,6 +28,18 @@
 **Two obligations this node was handed, and both are honoured.** `sitemap.md`, "Free entry gets an obligation rather than a surface", makes `S-A1` carry the starter credit offer as a pre-login element: block B10. **Suspended by `D-126`: B10 left the page until its amount exists, so this obligation is carried as open, section 9.** `sitemap.md`, "Detailed node map", row 1.0, makes it carry the featured case grid directly on the page rather than behind a mode hub: block B5.
 
 
+## Amended 24 December 2026 by `D-355`. The return is counted, and no longer called tested
+
+**Why.** Nobody outside has tested the return, and the pages said somebody had.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| Not seen: no return on its public Home | The figure in Before you spend and the sentences about it | **"RTP, Ironbound" in the strip, RTP in the description, "average return" in the text.** Section 8 had said the phrase changes if nobody answers who tests |
+
+---
+
 ## Amended 24 December 2026 by `D-348`. After the event the banner leaves
 
 **Why.** The countdown of the prototype never ended, so nobody had drawn what follows it (`D-326`, question 9).
@@ -611,7 +623,7 @@ Not sign in, not deposit, not claim the credit. The route is the main job's tap 
 | Tag | Value |
 |---|---|
 | **title**, 51 characters | `Open CS2 cases with published odds and payout times` |
-| **description**, 150 characters | `Every case shows the chance and current value of each item, plus tested RTP and expected value at that cost. Withdrawals go to Steam, commission free.` |
+| **description**, 143 characters | `Every case shows the chance and current value of each item, plus RTP and expected value at that cost. Withdrawals go to Steam, commission free.` |
 | **canonical** | `https://<host>/`. The host is `[?]`: apex against `www` and the domain itself are open in `0.13` section 11 |
 | **robots** | `index, follow` |
 | **hreflang** | **None.** One language, English, locked in `CLAUDE.md`, and `0.13` section 1 makes the absence a rule rather than an omission |
@@ -650,7 +662,7 @@ Not sign in, not deposit, not claim the credit. The route is the main job's tap 
 
 Rendered in block B11, under the H2 `What opening a case here involves`.
 
-> A case is a fixed set of CS2 skins with a published chance on each one. You pay its price in coins, one round decides the item, and you can keep it, sell it or send it to your Steam inventory. Every case shows its chances, its item values and its tested return before you open it, and every round can be checked afterwards.
+> A case is a fixed set of CS2 skins with a published chance on each one. You pay its price in coins, one round decides the item, and you can keep it, sell it or send it to your Steam inventory. Every case shows its chances, its item values and its average return before you open it, and every round can be checked afterwards.
 
 **Aligned by stage 05 step 6, 17 October 2026, words only:** "the entry cost" became "its price", glossary S4; "one roll" became "one round", C9; "sell it back" became "sell it", S1. The paragraph was ~~"You pay the entry cost in coins, one roll decides the item, and you can keep it, sell it back or send it to your Steam inventory."~~ Nothing it claims changed, and the dependency below still holds.
 

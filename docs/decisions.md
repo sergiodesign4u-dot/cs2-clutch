@@ -9636,3 +9636,13 @@ The atoms keep their places for their own reason: a component measures its neare
 **Rejected.** An empty field that silently means "no letter": the line under it says which address is used instead.
 
 **Open, row 22 of "Not decided".** Whether a receipt's address may be used so, a lawyer; whether an address is confirmed by a link first, the engineer. The prototype sends nothing.
+
+## D-355. No return is called tested, and the sample person has one list of rounds
+
+24 December 2026. **The founder's yes to both** (translated). Backlog 39 and 65.
+
+**The word.** Nobody outside has tested the return, and every page said somebody had. A figure is now "RTP, Ironbound", a sentence says "average return". The figure stays: it is counted from the published chances and values, 94.2 % of the price in every paid case. The label `D-93` kept is reversed. "Tested" may come back only with a tester's name and a date beside it. Backlog capability `D4` reads "published RTP" from here on.
+
+**The rounds.** Fourteen is right and "ten" was old: four sold rounds of the morning of 21 August joined the ten of `D-142` on 23 December. The rounds stood in `samples.js` already, but nothing said which of them are this person's. `KitMine` says it now, with what became of each item, and `samples-check.js` holds every row of History, its Items, the public profile and My items to it, 132 rows, with the sum of what is held.
+
+**Left as they are.** The grey pages and the closed audits, which quote the old label. Principle 1 in `CLAUDE.md` still says "tested RTP": that file changes only on the founder's own word.

@@ -23,6 +23,18 @@
 | **A public profile with four history tabs**, Inventory history, Case battle history, Gunfights history and Upgrades history, each a grid of item cards carrying the mode icon, the image, the weapon, the skin, the wear and a value in coins. Founder capture, 21 August 2026, `baseline.md` section 9.9. | **The idea that history is a first-class surface**, and the split by mode, which arrives when a second mode does. | **Everything about what a row is.** The baseline's history is an **inventory** history: it lists items, and an item is the outcome of a roll with the roll removed. Ours lists **rolls**, and the item is one column of a row. `baseline.md` section 9.9 records the same thing from the other side: that page is a trophy shelf, and `public-result.md` was written to replace the shelf with something checkable. **A history of items is the shelf again, one screen deeper.** And it is private: the baseline's is public and this one is the account's own. |
 
 
+## Amended 24 December 2026 by `D-355`. Fourteen rounds, declared once
+
+**Why.** The node says ten, the page shows fourteen, and no file said which is right.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| A roll history | The ten rounds of `D-142` | **Fourteen: four sold rounds of 21 August, 08:38 to 08:49, joined them on 23 December 2026.** `samples.js` declares the list, and `samples-check.js` holds History, its Items, the public profile and My items to it. With no seed on record the page shows the ten older ones |
+
+---
+
 ## Amended 24 December 2026 by `D-350`. A round is two lines on a phone
 
 **Why.** Fourteen rounds took 4 345px on a phone, and the last ledger stood off the screen.

@@ -61,10 +61,10 @@ Page `design/index.html`. In search: yes, so its node has a full SEO block. Addr
 | Mode row, `.mode-row` | all | Mode row, Mode card, Button | `G1`, `G165` |
 | Case grid, `.case-grid` | all | Case grid, Section head, Icon, Case tile, Media slot, Favourite toggle, Button | `G49`, `G59`, `G127`, `G129`, `G133`, `G136` |
 | Daily ladder, `.daily` | all | Daily ladder, Button, Media slot, Icon | `1.0-13`, `1.0-16`, `1.0-17`, `1.0-22`, `1.0-48`, `D344-1`, `G58`, `G126`, `G145`, `G161` |
-| Money strip, `.money-strip` | all | Money strip, Icon, Button | `1.0-25` to `1.0-28`, `D345-6`, `G114`, `G122`, `G141`, `G147` |
-| `.involves` | all | Section head, Icon, Button, Text link | `1.0-29` to `1.0-31`, `D329-14`, `G72`, `G114` |
-| `.faq` | all | Section head, Icon, Button, Disclosure, Text link | `1.0-32` to `1.0-36`, `D327-9`, `G20`, `G21`, `G34`, `G71`, `G72`, `G74`, `G114` |
-| `.about` | all | Section head, Icon | `1.0-37`, `1.0-39`, `1.0-41` to `1.0-46` |
+| Money strip, `.money-strip` | all | Money strip, Icon, Button | `1.0-26` to `1.0-28`, `D345-6`, `D355-1`, `G114`, `G122`, `G141`, `G147` |
+| `.involves` | all | Section head, Icon, Button, Text link | `1.0-29` to `1.0-31`, `D355-2`, `G72`, `G114` |
+| `.faq` | all | Section head, Icon, Button, Disclosure, Text link | `1.0-32`, `1.0-33`, `1.0-35`, `1.0-36`, `D327-9`, `D355-3`, `G20`, `G21`, `G34`, `G71`, `G72`, `G74`, `G114` |
+| `.about` | all | Section head, Icon | `1.0-37`, `1.0-39`, `1.0-41` to `1.0-46`, `D355-4` |
 
 ### 1.2 Provably fair, 6 states
 
@@ -72,7 +72,7 @@ Page `design/fair.html`. In search: yes, so its node has a full SEO block. Addre
 
 | Zone | On which states | Components | Texts |
 |---|---|---|---|
-| `.fair-head` | all | Breadcrumb, Page title, Button | `1.2-3` to `1.2-9`, `1.2-12` to `1.2-14`, `D329-13`, `G72`, `G84`, `G85` |
+| `.fair-head` | all | Breadcrumb, Page title, Button | `1.2-3` to `1.2-9`, `1.2-13`, `1.2-14`, `D329-13`, `D355-5`, `G72`, `G84`, `G85` |
 | How this case works, `.case-how` | all | How this case works, Section head, Icon, Note line | `1.2-15` to `1.2-20` |
 | `.fair-check` | all | Proof fields, Section head, Icon, Verify form, Field, Text area, Text field, Button, Note line, Key-value line, Copyable value | `1.2-13`, `1.2-21` to `1.2-38`, `1.2-52` to `1.2-57`, `1.2-59`, `1.2-60`, `G138`, `G151`, `G153`, `G154`, `G159` |
 | `.fair-algo` | all | Section head, Icon, Badge, Text link | `1.2-39` to `1.2-43`, `1.2-45`, `1.2-46`, `1.2-61`, `G147`, `G149` |
@@ -112,7 +112,7 @@ Page `design/signin.html`. In search: no, `noindex, follow`, so its node owes no
 | `.before` | `signin-dialog.html` | Icon, Text link | `D329-15`, `G91`, `G96`, `G141` |
 | Recent drops, `.recent-drops` | `signin-dialog.html` | Recent drops, Section head, Icon, Text link, Recent drop card, Figure, Media slot, Avatar | `G92`, `G115`, `G124` |
 | `.contents` | `signin-dialog.html` | Section head, Icon, Data table, Drop card, Rare mark, Figure, Media slot, Text link, Key-value line, Note line | `G94`, `G97`, `G105`, `G106`, `G111` to `G113`, `G117` |
-| Money strip, `.money-strip` | `signin-dialog.html` | Money strip, Icon, Note line | `G93`, `G114`, `G142` |
+| Money strip, `.money-strip` | `signin-dialog.html` | Money strip, Icon, Note line | `D355-1`, `G93`, `G114`, `G142` |
 | `.observed` | `signin-dialog.html` | Section head, Icon, Note line, Text link | `G72`, `G116`, `G118` to `G123`, `G125` |
 | How this case works, `.case-how` | `signin-dialog.html` | How this case works, Section head, Icon | `G101`, `G104`, `G109`, `G110` |
 | Dialog, `.dialog` | 6 of 7 | Dialog, Icon, Sign-in block, Field, Checkbox, Button, Text link, Note line, Status notice, Copyable value | `2.4-6` to `2.4-22`, `2.4-24`, `2.4-25`, `5.11-39`, `5.11-41`, `G34`, `G72`, `G74`, `G138`, `G163` |
@@ -128,7 +128,7 @@ Page `design/case.html`. In search: yes, so its node has a full SEO block. Addre
 | `.before` | all | Icon, Text link | `D329-15`, `G91`, `G96`, `G141` |
 | Recent drops, `.recent-drops` | all | Recent drops, Section head, Icon, Text link, Recent drop card, Figure, Media slot, Avatar | `G92`, `G115`, `G124` |
 | `.contents` | all | Section head, Icon, Data table, Drop card, Rare mark, Figure, Media slot, Text link, Key-value line, Note line | `3.3-11`, `G35`, `G94`, `G97`, `G105`, `G106`, `G111` to `G113`, `G117` |
-| Money strip, `.money-strip` | all | Money strip, Icon, Note line | `D344-9`, `G35`, `G93`, `G114`, `G142` |
+| Money strip, `.money-strip` | all | Money strip, Icon, Note line | `D344-9`, `D355-1`, `G35`, `G93`, `G114`, `G142` |
 | `.observed` | all | Section head, Icon, Note line, Text link | `3.3-25`, `D344-10`, `G72`, `G116`, `G118` to `G123`, `G125` |
 | How this case works, `.case-how` | all | How this case works, Section head, Icon | `G101`, `G104`, `G109`, `G110` |
 
@@ -143,7 +143,7 @@ Page `design/deposit-dialog.html`. In search: no, `noindex, follow`, so its node
 | `.before` | `deposit-dialog.html` | Icon, Text link | `D329-15`, `G91`, `G96`, `G141` |
 | Recent drops, `.recent-drops` | `deposit-dialog.html` | Recent drops, Section head, Icon, Text link, Recent drop card, Figure, Media slot, Avatar | `G92`, `G115`, `G124` |
 | `.contents` | `deposit-dialog.html` | Section head, Icon, Data table, Drop card, Rare mark, Figure, Media slot, Text link, Key-value line, Note line | `G94`, `G97`, `G105`, `G106`, `G111` to `G113`, `G117` |
-| Money strip, `.money-strip` | `deposit-dialog.html` | Money strip, Icon, Note line | `G93`, `G114`, `G142` |
+| Money strip, `.money-strip` | `deposit-dialog.html` | Money strip, Icon, Note line | `D355-1`, `G93`, `G114`, `G142` |
 | `.observed` | `deposit-dialog.html` | Section head, Icon, Note line, Text link | `G72`, `G116`, `G118` to `G123`, `G125` |
 | How this case works, `.case-how` | `deposit-dialog.html` | How this case works, Section head, Icon | `G101`, `G104`, `G109`, `G110` |
 | Section head, `.sec-head` | `deposit.html`, `deposit-ceiling-reached.html`, `deposit-crediting.html` | Section head, Icon | none met |
@@ -187,7 +187,7 @@ Page `design/profile.html`. In search: no, `noindex, follow`, so its node owes n
 | Zone | On which states | Components | Texts |
 |---|---|---|---|
 | Account head, `.account-head` | all | Account head, Breadcrumb, Avatar, Icon, Text link, Figure, Button, Badge, Tabs | `5.10-16`, `G21` to `G25`, `G33`, `G40`, `G84`, `G85`, `G87` to `G89` |
-| `.profile` | all | Section head, Icon, Figure, Figure group, Acts row, Button, Tabs, Badge, Text link, Empty state, Note line, Status notice | `5.10-3` to `5.10-15`, `5.10-19` to `5.10-22`, `5.10-24`, `5.10-29` to `5.10-32`, `5.10-34` to `5.10-37`, `5.10-39` to `5.10-42`, `G21`, `G25`, `G74`, `G126`, `G161` |
+| `.profile` | all | Section head, Icon, Figure, Figure group, Acts row, Button, Tabs, Badge, Text link, Empty state, Note line, Status notice | `5.10-3` to `5.10-15`, `5.10-19` to `5.10-21`, `5.10-24`, `5.10-29` to `5.10-32`, `5.10-34` to `5.10-37`, `5.10-39` to `5.10-42`, `D355-6`, `G21`, `G25`, `G74`, `G126`, `G161` |
 
 ### 5.11 Settings, 4 states
 
@@ -256,10 +256,10 @@ Page `design/cookie.html`. In search: no, `noindex`, so its node owes no SEO tex
 | Mode row, `.mode-row` | all | Mode row, Mode card, Button | `0.4-14` to `0.4-23`, `G1`, `G165` |
 | Case grid, `.case-grid` | all | Case grid, Section head, Icon, Case tile, Media slot, Favourite toggle, Button | `G49`, `G59`, `G127`, `G129`, `G133`, `G136` |
 | Daily ladder, `.daily` | all | Daily ladder, Button, Media slot, Icon | `0.4-11`, `D344-1`, `G58`, `G126`, `G145`, `G161` |
-| Money strip, `.money-strip` | all | Money strip, Icon, Button | `0.4-25`, `D345-6`, `G114`, `G122`, `G141`, `G147` |
-| `.involves` | all | Section head, Icon, Button, Text link | `0.4-30`, `D329-14`, `G72`, `G114` |
-| `.faq` | all | Section head, Icon, Button, Disclosure, Text link | `D327-9`, `G20`, `G21`, `G34`, `G71`, `G72`, `G74`, `G114` |
-| `.about` | all | Section head, Icon | none met |
+| Money strip, `.money-strip` | all | Money strip, Icon, Button | `0.4-25`, `D345-6`, `D355-1`, `G114`, `G122`, `G141`, `G147` |
+| `.involves` | all | Section head, Icon, Button, Text link | `0.4-30`, `D355-2`, `G72`, `G114` |
+| `.faq` | all | Section head, Icon, Button, Disclosure, Text link | `D327-9`, `D355-3`, `G20`, `G21`, `G34`, `G71`, `G72`, `G74`, `G114` |
+| `.about` | all | Section head, Icon | `D355-4` |
 
 ### 2.1 Geo gate, 5 states
 
@@ -272,7 +272,7 @@ Page `design/gate.html`. In search: no, `noindex, follow`, so its node owes no S
 | `.before` | all | Icon, Text link | `D329-15`, `G91`, `G96`, `G141` |
 | Recent drops, `.recent-drops` | all | Recent drops, Section head, Icon, Text link, Recent drop card, Figure, Media slot, Avatar | `G92`, `G115`, `G124` |
 | `.contents` | all | Section head, Icon, Data table, Drop card, Rare mark, Figure, Media slot, Text link, Key-value line, Note line | `G94`, `G97`, `G105`, `G106`, `G111` to `G113`, `G117` |
-| Money strip, `.money-strip` | all | Money strip, Icon, Note line | `G93`, `G114`, `G142` |
+| Money strip, `.money-strip` | all | Money strip, Icon, Note line | `D355-1`, `G93`, `G114`, `G142` |
 | `.observed` | all | Section head, Icon, Note line, Text link | `2.1-6`, `G116`, `G118` to `G123`, `G125` |
 | How this case works, `.case-how` | all | How this case works, Section head, Icon | `G101`, `G104`, `G109`, `G110` |
 
@@ -318,9 +318,9 @@ The class ends in the rung: `--r1` the rarest, `--r7` the commonest. The names a
 
 ## Texts that wait for an act
 
-341 of the 1403 texts in use were not met when the pages opened: they come after a press or in a state that no address opens. When each comes is in `handoff/docs/behaviour.md`; a text removed from the product is not counted.
+346 of the 1409 texts in use were not met when the pages opened: they come after a press or in a state that no address opens. When each comes is in `handoff/docs/behaviour.md`; a text removed from the product is not counted.
 
-`0.10-15`, `0.10-19`, `0.10-23`, `0.10-28`, `0.10-32`, `0.10-36`, `0.10-40`, `0.10-67`, `0.10-109` to `0.10-111`, `0.3-13`, `0.3-14`, `0.4-24`, `0.4-26` to `0.4-29`, `0.4-31`, `0.4-33`, `0.4-35`, `0.4-37`, `0.4-41`, `0.4-58`, `0.9-27`, `0.9-37`, `0.9-50`, `0.9-68`, `0.9-79`, `0.9-85`, `1.0-6`, `1.0-8`, `1.0-15`, `1.0-24`, `1.0-38`, `1.0-40`, `1.0-47`, `1.2-10`, `1.2-11`, `1.2-44`, `1.2-58`, `2.1-1`, `2.1-4`, `2.4-23`, `3.1-10`, `3.1-11`, `3.1-16`, `3.1-18`, `3.1-20`, `3.1-22`, `3.1-23`, `3.1-28`, `3.1-30`, `3.1-57`, `3.3-5`, `3.3-6`, `3.3-9`, `3.3-10`, `3.3-12`, `3.3-17`, `3.3-19`, `3.3-20`, `3.3-23`, `3.3-24`, `3.3-26`, `3.3-28` to `3.3-34`, `3.3-36`, `3.3-41`, `3.3-42`, `3.3-45` to `3.3-49`, `3.3-53` to `3.3-66`, `3.3-68`, `3.3-69`, `3.3-71` to `3.3-73`, `4.1-10`, `4.1-14`, `4.1-15`, `4.1-30`, `4.1-46`, `4.1-51`, `4.1-52`, `4.1-54`, `4.1-58`, `4.1-65`, `4.1-79`, `4.1-81`, `4.1-82`, `4.1-85`, `4.1-96`, `4.1-99`, `4.1-101`, `4.1-103`, `4.1-105` to `4.1-111`, `5.1-3`, `5.1-4`, `5.1-6`, `5.1-18`, `5.1-20` to `5.1-23`, `5.1-30` to `5.1-33`, `5.1-41`, `5.1-43`, `5.1-44`, `5.1-57`, `5.10-18`, `5.10-23`, `5.10-25` to `5.10-28`, `5.10-33`, `5.10-38`, `5.11-27`, `5.11-29`, `5.11-63`, `5.3-4` to `5.3-9`, `5.3-12`, `5.3-13`, `5.3-18`, `5.3-19`, `5.3-21`, `5.3-24`, `5.3-26`, `5.3-28` to `5.3-30`, `5.3-34`, `5.3-35`, `5.3-44`, `5.3-46`, `5.3-48`, `5.3-49`, `5.3-51`, `5.3-54` to `5.3-56`, `5.3-68`, `5.3-70`, `5.3-71`, `5.3-73` to `5.3-75`, `5.3-78` to `5.3-80`, `5.3-82`, `5.3-88`, `5.3-91` to `5.3-93`, `5.3-99`, `5.3-101`, `5.3-103` to `5.3-105`, `5.3-109`, `5.3-110`, `5.3-112`, `5.3-116`, `5.3-117`, `5.3-126`, `5.3-129`, `5.3-130`, `5.9-24`, `5.9-26`, `5.9-27`, `5.9-34`, `5.9-37`, `5.9-42`, `5.9-43`, `5.9-45`, `5.9-49`, `5.9-50`, `5.9-60`, `5.9-69`, `5.9-96`, `5.9-98`, `5.9-100`, `5.9-105`, `5.9-111` to `5.9-113`, `6.1-24`, `6.1-25`, `6.1-30`, `6.1-55`, `6.1-59`, `6.1-60`, `7.1-5`, `7.1-7`, `7.1-11`, `7.1-13`, `7.1-29`, `D327-1` to `D327-3`, `D327-5` to `D327-8`, `D327-10`, `D327-11`, `D329-1`, `D329-4`, `D329-6` to `D329-11`, `D342-1` to `D342-3`, `D343-1`, `D343-3`, `D343-4`, `D343-6` to `D343-9`, `D344-3` to `D344-5`, `D344-7`, `D344-8`, `D344-11`, `D344-12`, `D345-1` to `D345-5`, `D345-7`, `D348-3`, `D348-6`, `D350-1`, `D350-6`, `D350-9`, `D354-1` to `D354-10`, `D354-14` to `D354-17`, `G2`, `G4` to `G7`, `G11` to `G17`, `G29`, `G30`, `G46`, `G47`, `G51`, `G52`, `G54`, `G60`, `G80`, `G82`, `G86`, `G95`, `G98` to `G100`, `G103`, `G107`, `G108`, `G128`, `G130`, `G132`, `G134`, `G140`, `G144`, `G146`, `G148`, `G152`, `G155`, `G157`, `G166` to `G169`, `G171`, `G174`, `G175`.
+`0.10-15`, `0.10-19`, `0.10-23`, `0.10-28`, `0.10-32`, `0.10-36`, `0.10-40`, `0.10-67`, `0.10-109` to `0.10-111`, `0.3-13`, `0.3-14`, `0.4-24`, `0.4-26` to `0.4-29`, `0.4-31`, `0.4-33`, `0.4-35`, `0.4-37`, `0.4-41`, `0.4-58`, `0.9-27`, `0.9-37`, `0.9-50`, `0.9-68`, `0.9-79`, `0.9-85`, `1.0-6`, `1.0-8`, `1.0-15`, `1.0-24`, `1.0-25`, `1.0-34`, `1.0-38`, `1.0-40`, `1.0-47`, `1.2-10` to `1.2-12`, `1.2-44`, `1.2-58`, `2.1-1`, `2.1-4`, `2.4-23`, `3.1-10`, `3.1-11`, `3.1-16`, `3.1-18`, `3.1-20`, `3.1-22`, `3.1-23`, `3.1-28`, `3.1-30`, `3.1-57`, `3.3-5`, `3.3-6`, `3.3-9`, `3.3-10`, `3.3-12`, `3.3-17`, `3.3-19`, `3.3-20`, `3.3-23`, `3.3-24`, `3.3-26`, `3.3-28` to `3.3-34`, `3.3-36`, `3.3-41`, `3.3-42`, `3.3-45` to `3.3-49`, `3.3-53` to `3.3-66`, `3.3-68`, `3.3-69`, `3.3-71` to `3.3-73`, `4.1-10`, `4.1-14`, `4.1-15`, `4.1-30`, `4.1-46`, `4.1-51`, `4.1-52`, `4.1-54`, `4.1-58`, `4.1-65`, `4.1-79`, `4.1-81`, `4.1-82`, `4.1-85`, `4.1-96`, `4.1-99`, `4.1-101`, `4.1-103`, `4.1-105` to `4.1-111`, `5.1-3`, `5.1-4`, `5.1-6`, `5.1-18`, `5.1-20` to `5.1-23`, `5.1-30` to `5.1-33`, `5.1-41`, `5.1-43`, `5.1-44`, `5.1-57`, `5.10-18`, `5.10-22`, `5.10-23`, `5.10-25` to `5.10-28`, `5.10-33`, `5.10-38`, `5.11-27`, `5.11-29`, `5.11-63`, `5.3-4` to `5.3-9`, `5.3-12`, `5.3-13`, `5.3-18`, `5.3-19`, `5.3-21`, `5.3-24`, `5.3-26`, `5.3-28` to `5.3-30`, `5.3-34`, `5.3-35`, `5.3-44`, `5.3-46`, `5.3-48`, `5.3-49`, `5.3-51`, `5.3-54` to `5.3-56`, `5.3-68`, `5.3-70`, `5.3-71`, `5.3-73` to `5.3-75`, `5.3-78` to `5.3-80`, `5.3-82`, `5.3-88`, `5.3-91` to `5.3-93`, `5.3-99`, `5.3-101`, `5.3-103` to `5.3-105`, `5.3-109`, `5.3-110`, `5.3-112`, `5.3-116`, `5.3-117`, `5.3-126`, `5.3-129`, `5.3-130`, `5.9-24`, `5.9-26`, `5.9-27`, `5.9-34`, `5.9-37`, `5.9-42`, `5.9-43`, `5.9-45`, `5.9-49`, `5.9-50`, `5.9-60`, `5.9-69`, `5.9-96`, `5.9-98`, `5.9-100`, `5.9-105`, `5.9-111` to `5.9-113`, `6.1-24`, `6.1-25`, `6.1-30`, `6.1-55`, `6.1-59`, `6.1-60`, `7.1-5`, `7.1-7`, `7.1-11`, `7.1-13`, `7.1-29`, `D327-1` to `D327-3`, `D327-5` to `D327-8`, `D327-10`, `D327-11`, `D329-1`, `D329-4`, `D329-6` to `D329-11`, `D329-14`, `D342-1` to `D342-3`, `D343-1`, `D343-3`, `D343-4`, `D343-6` to `D343-9`, `D344-3` to `D344-5`, `D344-7`, `D344-8`, `D344-11`, `D344-12`, `D345-1` to `D345-5`, `D345-7`, `D348-3`, `D348-6`, `D350-1`, `D350-6`, `D350-9`, `D354-1` to `D354-10`, `D354-14` to `D354-17`, `G2`, `G4` to `G7`, `G11` to `G17`, `G29`, `G30`, `G46`, `G47`, `G51`, `G52`, `G54`, `G60`, `G80`, `G82`, `G86`, `G95`, `G98` to `G100`, `G103`, `G107`, `G108`, `G128`, `G130`, `G132`, `G134`, `G140`, `G144`, `G146`, `G148`, `G152`, `G155`, `G157`, `G166` to `G169`, `G171`, `G174`, `G175`.
 
 ## What a component reads
 

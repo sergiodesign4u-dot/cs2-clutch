@@ -323,7 +323,7 @@ The product is dark and ships dark only (`D-276`, Q7): the light theme is the sy
 Measured on the screens at 1440, with the 375 value after the slash where it changes.
 
 - **Display** (900, 46px / 30px, line 1, uppercase, +0.01em): the case's name on the case screen. Home's own h1, the SEO line, runs 28px / 24.9px.
-- **Figure** (900, 44.44px / 38px, line 1, -0.01em): the published figures before spending, tested RTP, median time to Steam, the round's figures; white, or gold where the figure is money.
+- **Figure** (900, 44.44px / 38px, line 1, -0.01em): the published figures before spending, RTP, median time to Steam, the round's figures; white, or gold where the figure is money.
 - **Headline** (900, 20px, line 1.4, uppercase): a section heading, "Ways to play", "Best drops", "What is in this case". Three other heading sizes stand beside it today: 26px / 21px for the prose sections and the FAQ, 22.2px / 20px for "Before you spend", 36px / 28px for "Daily cases".
 - **Title** (900, 15px to 16px, line 1.15 to 1.2): a skin's name, a case's name on its tile (16px, uppercase, +0.04em), a mode's name (20px, uppercase).
 - **Price** (900, gold): 20px on a case tile, 18px and 16.4px in the tables, 12px in a row.

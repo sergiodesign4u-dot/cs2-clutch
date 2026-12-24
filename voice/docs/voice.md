@@ -53,7 +53,7 @@
 
 **Rule:** where the category says best, trusted or fair, we print the figure or the check that would prove it, and nothing in its place.
 
-**Example:** "RTP 94.2 %, tested. Expected value 11.68 coins at this cost." · "Median time to Steam 1 h 40 m. Nine in ten arrive within 6 h 15 m." · "Check this round"
+**Example:** "RTP 94.2 %. Expected value 11.68 coins at this cost." · "Median time to Steam 1 h 40 m. Nine in ten arrive within 6 h 15 m." · "Check this round"
 
 **Anti-example:** "The most trusted CS2 case opening site" (the baseline's own meta description) · "a provably fair system that ensures transparency" · "fast withdrawals"
 
@@ -146,7 +146,7 @@
 | Allowed, as the people and the baseline say them | Not used |
 |---|---|
 | CS2, skin, float, pattern, StatTrak, the five wear names, "Inspect in game", Steam, trade offer, trade URL | CS:GO and CSGO in the interface (SEO lines may carry them where a node's query needs it, and the node owns that) |
-| RTP, always with "tested" beside it the first time on a screen; "expected value" written out | EV as an abbreviation; "ROI"; "house edge" as a selling point |
+| RTP beside a figure, "average return" in a sentence; "expected value" written out | "tested" beside a return until a tester and a date stand there, `D-355`; EV as an abbreviation; "ROI"; "house edge" as a selling point |
 | "drops" for what comes out of a case in the social sense: "Live drops", "Best drops" | loot, lootbox, unbox, winnings, prize, jackpot |
 | | GG, W, rip, any slang in a system line |
 

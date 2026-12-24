@@ -1925,3 +1925,16 @@ The letter about a late withdrawal, drawn in `design/kit/late-letter.html`, and 
 | D354-15 | Settings, Save email, not an address | Not saved: this is not a whole email address. It looks like name@example.com. | what to fix |
 | D354-16 | Settings, Save email | Saved. We write here if a withdrawal is late. | what happens now |
 | D354-17 | Settings, Save email, a saved address emptied | Removed. We no longer write to this address. | how to take it back |
+
+## Written for D-355, 24 December 2026
+
+The word "tested" leaves the product: nobody outside has tested the return. The head lines of the case screen and Home stand in their nodes, block C.
+
+| Key | Where | String | Why |
+|---|---|---|---|
+| D355-1 | Home and the case screen, the money strip | RTP, {case} | replaces "Tested RTP, {case}", G108, 0.4-26, 1.0-25 |
+| D355-2 | Home, what a case is | Every paid case shows its chances, its item values and its average return before you open it, and every round can be checked afterwards. | replaces 0.4-31, D329-14 |
+| D355-3 | Home, a question | On the case itself, before you open it: every item with its chance and its value, and the case's average return. | the same word |
+| D355-4 | Home, About Clutch | Every paid case shows the chance of each skin, its value and its average return before you spend, and every round leaves a proof you can recompute. | the same word |
+| D355-5 | Provably fair | The average return and the expected value at that price | replaces 1.2-12 |
+| D355-6 | Profile, a message | {case} and {case} are available from today, both with their chances and average return published on the case page. | replaces 5.10-22 |

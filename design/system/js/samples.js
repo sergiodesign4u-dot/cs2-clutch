@@ -217,6 +217,11 @@
     fkoi: {"w": "Nova", "s": "Koi", "axes": ["Minimal Wear", "Mil-Spec"], "won": "7.10", "now": "7.10", "at": "21 Aug 2026, 09:13", "hash": "1815ddc4651f64ce85064b96723659c9f5d9e1605f7b0056a301b9e754a0f995", "seed": "0f07cb6b3c9c5e6aa4132ab14b2348450fd68495f7a611a9d3061a5d766ed1c9", "client": "5b366554", "nonce": "45 091", "ticket": "92 483", "range": "65 562 to 100 000", "kase": "Tinderbox"},
     iawp: {"w": "AWP", "s": "Asiimov", "axes": ["Well-Worn", "Covert"], "won": "38.90", "now": "38.90", "at": "19 Aug 2026, 11:07", "hash": "3a030dc5de21fefc26704f2f8b5d40330e9dcd7195d630176400a1fb76ad663f", "seed": "9c1ab3df5a6d3d1abcfe20632913ec656d184f25a5aa1cc65829b6339b040a12", "client": "c41e90aa", "nonce": "18 092", "ticket": "1 204", "range": "641 to 1 790", "kase": "Ironbound"}
   };
+  /* the sample person's rounds, newest first, and what became of each item (D-355): the source of History, My items and the public profile, whose rows stand in the
+     markup. samples-check.js holds every row to it. OLD is the one round from before the ledger: it has no seed, so it is not among the rounds above */
+  var MINE = [['tmp9', 'sold'], ['tp250', 'sold'], ['tglock', 'sold'], ['tkoi', 'sold'], ['mp9n', 'sending'], ['awp', 'held'], ['glockfn', 'held'], ['wak', 'held'],
+    ['glock', 'sold'], ['ak', 'sold'], ['uspc', 'held'], ['m4ft', 'held'], ['deagle', 'held'], ['old', 'sold']];
+  var OLD = { w: 'P250', s: 'Sand Dune', axes: ['Battle-Scarred', 'Consumer Grade'], won: '0.31', now: '0.31', at: '9 Jan 2026, 22:57', kase: 'Nightfall' };
   var WHO = { ex: 'tallowcs', iawp: 'saltyfox', m4: 'duskrunner', usp: 'tallowcs', nova: 'kovalskii', mp9: 'mira_fps', p250: 'deadeye_ua', fawp: 'kestrel', fglock: 'quill', fusp: 'mira_cs', fm4: 'vandal88', fdeagle: 'frostbyte', fmp9: 'okapi', fp250: 'lynx_cs', fawpnn: 'duskrunner', fvulcan: 'saltyfox', ffive: 'emberjay', fsg: 'ghostline', fbuild: 'okapi', fsand: 'kestrel', fkoi: 'duskrunner' }; /* a round not named here is the account's own */
   var PEOPLE = { "tallowcs": ["a1"], "kovalskii": ["a2"], "mira_fps": ["a4"], "deadeye_ua": ["a6"], "kestrel": ["a6", "p-e254b9"], "quill": ["bot"], "mira_cs": ["a1"], "vandal88": ["a2", "p-51cb45"], "frostbyte": ["a3", "p-cbf447"], "okapi": ["a4", "p-dddc36"], "lynx_cs": ["a6", "p-34519a"], "duskrunner": ["a1"], "saltyfox": ["a2", "p-7ef1ee"], "emberjay": ["a3", "p-efa00a"], "ghostline": ["bot"] }; /* the picture, and the ID of whoever has a public page */
   var ME = 'nightjar_cs', TIERS = [['Covert', 2], ['Classified', 3], ['Restricted', 4], ['Mil-Spec', 5], ['Consumer Grade', 7], ['Extraordinary', 1]];
@@ -276,6 +281,7 @@
   round(q('round')); round(q('r'));
   window.KitCases = CASES;
   window.KitRound = round; /* the case screen fixes its round before the open and prints that round's hash (D-327) */
+  window.KitMine = { rounds: MINE, old: OLD };
   window.KitRounds = ROUNDS; /* the verifier and the support ticket read a round here */
   window.KitCase = { key: CASE, items: NUM[rowsOf(CASE).length] + ' items, ', daily: CASES[CASE].daily || 0 };
 
@@ -360,7 +366,7 @@
 
     var pays = main.querySelector('.money-strip--pays');
     pays.querySelectorAll('.money-strip__case-b, .money-strip__case-f').forEach(function (x) { x.style.setProperty('--case-art', 'var(--art-case-' + k + ')'); }); pays.querySelector('.money-strip__case-sk').src = art(rows[0][0], rows[0][1]);
-    text('.money-strip__p--rtp .money-strip__k', 'Tested RTP, ' + C.n, pays); text('.money-strip__money', M2(ev), pays);
+    text('.money-strip__p--rtp .money-strip__k', 'RTP, ' + C.n, pays); text('.money-strip__money', M2(ev), pays);
     var bk = pays.querySelectorAll('.money-strip__p')[2]; bk.querySelector('.money-strip__v').firstChild.nodeValue = back.toFixed(1); text('.money-strip__say', 'At least ' + price + '\u00a0coins back.', bk);
 
     var ob = main.querySelector('.observed__t tbody'), o0 = ob.firstElementChild.cloneNode(true); ob.textContent = '';

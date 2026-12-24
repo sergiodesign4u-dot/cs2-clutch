@@ -23,7 +23,7 @@ The main job. It starts on Home and ends when the person has the item, has sold 
 | Step | What the person does | What happens | Where it leads | Source |
 |---|---|---|---|---|
 | 1.1 | Opens Home or Cases, presses a case tile | Nothing is asked. Every public page is readable without an account and without the country check | The case screen of that case, named in the address by `?case=` | `index.html`, `catalogue.html`; `gate.md` section 1 |
-| 1.2 | Reads the case: chances, values, tested return, best drops | Nothing is spent. A guest sees the price and Sign in in the Commit block | Stays | `case.html`; `case.md` section 12 |
+| 1.2 | Reads the case: chances, values, the return, best drops | Nothing is spent. A guest sees the price and Sign in in the Commit block | Stays | `case.html`; `case.md` section 12 |
 | 1.3 | A guest presses Sign in in the Commit block, or any other control that opens sign in: the header, the heart, a link into an account | A Dialog opens and checks the country, `2.1-16`. An open country passes on by itself, with no press | Step 1.4, or a refusal below | `case.html`, `kit.js`, which adds the check on a page that does not draw it; `gate.md` section 1, `D-342` |
 | 1.4 | Makes the two declarations and chooses Steam, Google, Discord or X | The provider's button is live from the start. A press with a declaration missing signs nobody in: see "Checks" | The provider | `signin-dialog.html`, `signin.html`; `signin.md` section 0.10.6 |
 | 1.5 | Confirms at the provider and returns | The session starts. It returns to the page the sign in was opened over, with its address: the same case, the same round. A sign in opened by its own address lands on Home. | The case screen, signed in | `signin.md`, amendments `D-138` and `D-161` |
@@ -568,7 +568,7 @@ A figure on a screen is not a promise. These stand in for numbers nobody has set
 | How fast we answer someone who says the country check is wrong, or appeals | `2.1-4`; Support; an upheld restriction | No deadline is set. Owner: `ia/docs/pages/support.md` |
 | The weekly cap in a country that is open with a limit | `2.1-11` | Comes from the country's row, once a lawyer signs it |
 | The law quoted on the closed page | `2.1-3` | One row of `ia/docs/pages/markets.md`; no verdict there is signed |
-| The tested return of a case | every case, Home | Nobody has tested it: row 2 of "Not decided" |
+| The return of a case | every case, Home | Counted from the chances and values of its table, 94.2 % of the price in every paid case; `samples-check.js` recounts it. No outside test, and no page claims one, `D-355` |
 | Prices, chances, values, observed rates, rounds, seeds, balances, names of winners | `design/system/js/samples.js` | The build's data |
 | The support reference | `2.4-23` | The format is the build's |
 | Deposit minimum, bonus, crediting time, cash out fees, rates and minimums, the smallest sum for Steam | Flow 2, Flow 3 | `ia/docs/pages/deposit.md` section 12, `account.md` section 8 |
@@ -584,7 +584,6 @@ Nothing here may be guessed by the person who builds. The founder accepted the d
 | # | Question | Meanwhile | Who closes it | The direction |
 |---|---|---|---|---|
 | 1 | What happens to money and items when a restriction is upheld? May a case be opened from a frozen balance while the review runs? | The page says the check is over and that both stay the person's, and shows no way to take them out | the founder and a lawyer | Everything not in dispute can be withdrawn; no release before this is written |
-| 2 | Who tests the return of the cases, and when? | Every page says it is tested | the founder | Name the tester and the date beside the figure, or drop the word "tested" |
 | 8 | Which countries are open? | None is signed, so every one is closed by default | a lawyer | Keep it closed by default |
 | 11 | How is an interrupted reveal noticed? | A page by its address | the engineer | The server knows the round was not seen to its end; show it on the next visit |
 | 13 | What does the address of a result look like? | A short word | the engineer | A random one: a running number tells a stranger how many rounds were played |
@@ -600,6 +599,7 @@ Answers the screens do not show yet, `D-331`; rows 14 to 17, `D-333`. The produc
 
 | # | Question | What the prototype does | The answer |
 |---|---|---|---|
+| 2 | Who tests the return of the cases, and when? | No page says it is tested, `D-355` | Nobody yet. The word may come back only with the tester's name and the date beside the figure |
 | 3 | The source of the footer's figures, the domain, the social addresses | Samples and links that lead nowhere | Do not show a figure without a live source |
 | 4 | What is inside the five daily cases? | As decided, since `D-344`: each tier has its own case screen with items, chances and values. The tables are samples | Publish the same table as a paid case before release. A tier and those under it together give back less than the wager that opens it costs on average |
 | 5 | What does the event banner say after the event? | As decided, since `D-348`: `index.html?event=ended` has no banner; `?event=ending` shows an event ending in front of a person: Ended, the time and the link stay until the next visit | The banner leaves when the event ends |
