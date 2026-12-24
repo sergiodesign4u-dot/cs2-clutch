@@ -9622,3 +9622,17 @@ The atoms keep their places for their own reason: a component measures its neare
 **Proved.** The code outside comments is the same letter for letter, and the browser reads the same rules in Chrome's and Safari's engines. The stand's 89 pages that read the tokens show the same words and values as before.
 
 **Left as it is.** `DESIGN.md`, `DESIGN-artifacts.md`, `design/concept/docs/concept.md` and the frozen `design/v4/` keep the Ukrainian origin labels: they are records and archives, and the head of `tokens.css` names the English pair.
+
+## D-354. A late withdrawal is told by one letter, and Settings takes an address for it
+
+24 December 2026. **The founder's yes to the three questions of `design/kit/late-letter.html`** ("yes", translated). Backlog 47.
+
+**The letter.** One, in two forms: Steam has not finished, or we have not. It names the item, says who the wait is on, promises no hour, and shows how to find the same reference on the site without pressing anything. Its words are `D354-1` to `D354-10`.
+
+**When.** After 24 hours, a starting figure of ours, because `D-331` publishes no time before there are real withdrawals. When there is one, the letter waits for it and says it. Hours spent waiting for the person to accept the trade offer do not count, and that person gets no letter.
+
+**The address.** Settings has an optional Email under Notifications, for this letter alone. With none there, the address given for a card receipt or to Support is used.
+
+**Rejected.** An empty field that silently means "no letter": the line under it says which address is used instead.
+
+**Open, row 22 of "Not decided".** Whether a receipt's address may be used so, a lawyer; whether an address is confirmed by a link first, the engineer. The prototype sends nothing.

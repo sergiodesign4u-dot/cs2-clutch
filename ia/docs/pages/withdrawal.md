@@ -17,6 +17,18 @@
 **Amended 23 August 2026 by `D-92`, and the largest remaining `[?]` on this node closed into a smaller and sharper one.** The founder named the market the settlement price is read from: **it is us.** The prices are ours, taken from Steam, and the market for these items is this product. **So both columns of the four column table are ours**, our credited value and our price for a copy, **and the outbound route this node kept asking for cannot exist**, because a link to our own listing confirms nothing. **What block `1b` renders instead is the relation to Steam and the hole inside it**, section 1b.1: the price is ours, it is set against the Steam market, and how far under Steam we set it is not published. ~~**The founder's own hedge travels with all of it**, section 9b: the wording was "in principle", and if a third party supplies the copy at withdrawal time one word changes on every line above.~~ **The hedge was spent by `D-93` the next day, section 0c: our market, we sell the copy.**
 
 
+## Amended 24 December 2026 by `D-354`. A late withdrawal is told by e-mail
+
+**Why.** Only a person who opened History learned that a withdrawal was late.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| Not seen: it needs an account | The state in History, its reference and its words | **One letter, after 24 hours, and later after the published time.** It says who the wait is on and names no hour. It is not sent while the trade offer waits for the person |
+
+---
+
 ## Amended 24 December 2026 by `D-345`. An item that is gone says so
 
 **Why.** An address of an item already sold or sent showed it as if it could still go.
@@ -895,7 +907,7 @@ Five, all numbered in the map, all specified here under their own anchors.
 | **The blocked market list** | `[?]` until re-verified against current law. `0.12` owns the register and counsel owns the verdicts under `D-A` | Counsel, under `D-A` |
 | **What happens to a frozen balance and held items on an upheld restriction** | `5.7`. The largest hole in this cluster. Decided: never silently zeroed, and stated in the notice. Undecided: everything else | Founder and counsel |
 | ~~**Whether a balance can leave the platform at all**~~ **Closed 2 September 2026 by `D-118`** | `G6` withdraws an item to Steam. ~~Nothing withdraws a balance.~~ **A balance leaves as crypto, from `5.1`'s cash out layer.** It decides how strong "frozen, not zeroed" actually is. Carried from `5.1` | Founder, answered |
-| **An out-of-product signal** | A withdrawal that runs for hours implies a message that reaches the person off the page, and **no notification, email or push row exists anywhere in `cjm-to-be.md`**. No parent, so no node. Recorded, not invented | Founder. One backlog row if yes |
+| ~~**An out-of-product signal**~~ **Closed 24 December 2026 by `D-354`: one letter about a late withdrawal** | A withdrawal that runs for hours implies a message that reaches the person off the page, and **no notification, email or push row exists anywhere in `cjm-to-be.md`**. No parent, so no node. Recorded, not invented | Founder. One backlog row if yes |
 | **The identity hole on the free-entry path** | ~~`B1` gates funding~~ **`B1` was parked with `2.7` by `D-26`**, `B2` forbids the check at the exit, and a person who only ever used free entry meets neither. The proposed shape raises it at the outcome, with the item in hand. **Proposed and not drawn** | Counsel, under `D-A` |
 
 **And what belongs elsewhere.** The words on every state and every control: stage 05. How a state, a ceiling or an owner label looks: stages 06 and 07. The values of every published figure: `0.11`, and `D-C` above all of them, which decides whether this class of number is published at all. The legal ground behind a blocked market: `0.12`. The appeal's own surface: `0.10`.

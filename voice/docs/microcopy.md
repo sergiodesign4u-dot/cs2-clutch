@@ -1901,3 +1901,27 @@ Every wording each mark caught, counted over the unique strings of sections 1 an
 | D350-7 | History, a round on a phone | Details | opens the case, the price, the time and the public page |
 | D350-8 | History, a round | Value when won | was Value; the words of 5.9-58 |
 | D350-9 | Profile, Promo, switched off | You switched promotions off in Settings. | why it is empty |
+
+## Written for D-354, 24 December 2026
+
+The letter about a late withdrawal, drawn in `design/kit/late-letter.html`, and the address it goes to.
+
+| Key | Where | String | Why |
+|---|---|---|---|
+| D354-1 | The letter, its subject and its heading | Your {item} is late · Your {n} items are late | names the item in the inbox |
+| D354-2 | The letter, the preview line | It is still with {Steam or us}. Nothing is lost, and you do not need to do anything. | who the wait is on, before it is opened |
+| D354-3 | The letter, until there is a published time | You sent it to Steam on {date} at {time} UTC. It has not arrived in 24 hours, and that is on us. | `D-331`: no time is published before real withdrawals |
+| D354-4 | The letter, once there is a published time | You sent it to Steam on {date} at {time} UTC. Nine in ten withdrawals arrive within {n} h {n} m. This one has not, and that is on us. | the words of 5.9-89 and 5.9-88 |
+| D354-5 | The letter, Steam has not finished | Waiting on Steam. You accepted the trade offer, and Steam has not completed the trade yet. Steam sets that time, so we cannot name an hour. | no promise nobody can keep |
+| D354-6 | The letter, we have not finished | Waiting on us. Our checks are not finished, so we have not sent you a trade offer yet. While we check, you can still cancel, and the item goes back to My items. | `D-333`: until the copy is bought |
+| D354-7 | The letter | Nothing is lost, and you do not need to do anything. Support already has this withdrawal. | 5.9-90 |
+| D354-8 | The letter, its button | See this withdrawal | opens History, Withdrawals |
+| D354-9 | The letter | We never ask for your password, in a letter or anywhere else. Not sure this one is from us? Open CS2 Clutch yourself and go to History, Withdrawals. The reference there is the same. | a way to check it without pressing anything |
+| D354-10 | The letter, its foot | We write once about a late withdrawal, to the address {from your Settings, or you gave for a receipt, or you gave to Support}. Questions: Support. | where we have the address from |
+| D354-11 | Settings, Notifications | Email, optional | field label |
+| D354-12 | Settings, Notifications | We write here if a withdrawal is late, and about nothing else. If this is empty, we use the address you gave for a receipt or to Support. | what it is for |
+| D354-13 | Settings, Notifications | Save email | names its object |
+| D354-14 | Settings, Save email, an empty field | Nothing to save yet: the field is empty. | a refusal with its reason |
+| D354-15 | Settings, Save email, not an address | Not saved: this is not a whole email address. It looks like name@example.com. | what to fix |
+| D354-16 | Settings, Save email | Saved. We write here if a withdrawal is late. | what happens now |
+| D354-17 | Settings, Save email, a saved address emptied | Removed. We no longer write to this address. | how to take it back |

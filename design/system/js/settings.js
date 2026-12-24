@@ -3,7 +3,8 @@
    - A switch says what it did: its value line is one of the two sentences the row carries (data-on, data-off), D-130.
    - Sound is one setting with the rail's: either moves the other (D-136).
    - Save country keeps the country for Add funds and answers with the date; Save trade URL checks the link when it is offered, never at the exit: what is missing is named under the field
-     and the field keeps the ring (D-58). Nothing saves without a press. Words: microcopy.md 5.11, R153, R154. */
+     and the field keeps the ring (D-58). Nothing saves without a press. Words: microcopy.md 5.11, R153, R154.
+   - Save email keeps the address for the letter about a late withdrawal (D-354); its words are D354-11 to D354-17. */
 (function () {
   var d = document, root = d.querySelector('[data-settings]');
   if (!root) return;
@@ -42,6 +43,28 @@
     var pick = country.closest('.set__group, section').querySelector('.popover--select'), opts = [].slice.call(pick.querySelectorAll('.popover__opt')), nameOf = function (o) { return o.textContent.trim(); };
     try { var was = sessionStorage.getItem('wf-country'), at = opts.filter(function (o) { return nameOf(o) === was; })[0]; if (at && at.getAttribute('aria-selected') !== 'true') at.click(); } catch (e) {}
     country.addEventListener('click', function () { var on = pick.querySelector('.popover__opt[aria-selected="true"]'); try { if (on) sessionStorage.setItem('wf-country', nameOf(on)); } catch (e) {} stamp(country); var t = country.parentNode.querySelector('[data-stamp]'); if (t) { t.setAttribute('role', 'status'); t.textContent = 'Saved. ' + TODAY; } });
+  }
+
+  /* the address for one letter, a late withdrawal (D-354): optional, so emptying a saved one removes it. Kept for the visit */
+  var mail = root.querySelector('[data-mail]'), mailSave = root.querySelector('[data-save-mail]'), mailSay = root.querySelector('[data-mail-say]');
+  if (mail && mailSave && mailSay) {
+    var had = ''; try { had = sessionStorage.getItem('cs2-mail') || ''; } catch (e) {}
+    mail.value = had;
+    var mailLit = function () { var on = mail.value.trim() !== had; mailSave.classList.toggle('button--primary', on); mailSave.classList.toggle('button--ghost', !on); };
+    var mailTell = function (text, bad) {
+      mailSay.className = 'note ' + (bad ? 'note--refuse' : 'note--hi'); mailSay.textContent = text; mailSay.hidden = false;
+      if (bad) { mail.setAttribute('aria-invalid', 'true'); mail.focus(); } else mail.removeAttribute('aria-invalid');
+      if (window.KitAppear) KitAppear(mailSay, bad ? '' : 'soft');
+    };
+    mail.addEventListener('input', mailLit);
+    mail.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); mailSave.click(); } });
+    mailSave.addEventListener('click', function () {
+      var v = mail.value.trim();
+      if (!v && !had) { mailTell('Nothing to save yet: the field is empty.', true); return; }
+      if (v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { mailTell('Not saved: this is not a whole email address. It looks like name@example.com.', true); return; }
+      had = v; try { if (v) sessionStorage.setItem('cs2-mail', v); else sessionStorage.removeItem('cs2-mail'); } catch (e) {}
+      mailTell(v ? 'Saved. We write here if a withdrawal is late.' : 'Removed. We no longer write to this address.'); mailLit();
+    });
   }
 
   var save = root.querySelector('[data-save-url]'), url = root.querySelector('[data-url]'), say = root.querySelector('[data-url-say]');

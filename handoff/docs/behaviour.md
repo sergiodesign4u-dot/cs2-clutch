@@ -437,7 +437,7 @@ Twenty nine pages of nodes 5.9, 5.10, 5.11 and 7.3.
 | 5.5 | Messages waiting | Unread ones are marked and counted on their tab; System opens first while it has any. Promotions switched off in Settings are not listed, `D350-9` | Read, delete, follow | `profile.html` |
 | 5.5 | No messages | Why it is empty, `5.10-11` | Settings | `profile-quiet.html` |
 | 5.5 | Steam cannot be read | The name and picture are missing and everything else works, `5.10-30` | The same | `profile-steam-down.html` |
-| 5.7 | Everything set | Trade link, its Save lit after a change, country, language, sound, limits, public profile, linked accounts, messages | Any of them | `settings.html` |
+| 5.7 | Everything set | Trade link, its Save lit after a change, country, language, sound, limits, public profile, linked accounts, messages, an optional e-mail | Any of them | `settings.html` |
 | 5.7 | No trade link | What it stops right now, `5.11-58` | Paste it | `settings-no-trade.html` |
 | 5.7 | The trade link is refused | What is missing in it, `5.11-60` | A fresh link | `settings-refused.html` |
 | 5.7 | No Steam account | Items cannot leave; the rest works, `5.11-13`, `5.11-15` | Link Steam | `settings-no-steam.html` |
@@ -452,6 +452,7 @@ Twenty nine pages of nodes 5.9, 5.10, 5.11 and 7.3.
 | What is checked | When | What a failure does | Source |
 |---|---|---|---|
 | The trade link: Steam's address, the partner number, the token | On Save, never while typing | Not saved; the line names everything missing; the field is marked and has the keyboard | `settings.js` |
+| The e-mail for a late withdrawal: a whole address, or an empty field to remove a saved one | On Save email or Enter | Not saved; the line says why, `D354-14`, `D354-15`; the field is marked and has the keyboard | `settings.js` |
 | The language | On choosing | English is the only live one; the choice stays and the line beside it says why | `settings.js` |
 | The name in the address of a public profile | On load | An unknown one opens the page of `7.3-13` | `player-gone.html`; `public-profile.md` section 6 |
 
@@ -553,6 +554,7 @@ The prototype has no server. What it remembers lives in the browser tab and is g
 | What was chosen on Send to Steam when it refused for want of a trade URL | `wd-kept` | `copy-picker.js` |
 | Everything the account did in this visit: the balance and the value held, the rounds opened, what was sold, sent and cashed out, withdrawals with a cancel, payments, the wager of the day | `cs2-visit`, read and written through `KitSession` | `kit.js`; `stage.js`, `items.js`, `copy-picker.js`, `pay.js` write it, `session.js` puts it into the lists; `D-345` |
 | The daily cases opened today | `cs2-daily` | `kit.js`, `stage.js` |
+| The e-mail for a late withdrawal | `cs2-mail` | `settings.js` |
 | Make me anonymous | `cs2-anon` | `settings.js`, `samples.js` |
 
 **What does not travel:** a page drawn at a state of its own, such as an empty list, a declined payment or the interrupted open, prints its own figures. The public profile does not follow the visit. In the build one open changes the header, My items and History together, as it does here.
@@ -577,7 +579,7 @@ A figure on a screen is not a promise. These stand in for numbers nobody has set
 
 ## Not decided
 
-Nothing here may be guessed by the person who builds. The founder accepted the direction of each on 23 December 2026 (`D-331`); what is missing stands in its row. Row 18 was found with the other seven flows, `D-333`. Row 19 was found by the first exam, `D-337`, and no direction is accepted for it. "Meanwhile" is what the screens do today. Numbers do not change when a row moves to the next table.
+Nothing here may be guessed by the person who builds. The founder accepted the direction of each on 23 December 2026 (`D-331`); what is missing stands in its row. Row 18 was found with the other seven flows, `D-333`. Row 22 came with the letter, `D-354`. Row 19 was found by the first exam, `D-337`, and no direction is accepted for it. "Meanwhile" is what the screens do today. Numbers do not change when a row moves to the next table.
 
 | # | Question | Meanwhile | Who closes it | The direction |
 |---|---|---|---|---|
@@ -590,6 +592,7 @@ Nothing here may be guessed by the person who builds. The founder accepted the d
 | 19 | When is identity checked, from which page does a person enter the check, and what closes while it runs? With it: the method, how long the documents are kept, the time for an answer, a second attempt | No page asks for identity: the nodes 2.7 to 2.9 are `LATER` | the founder and a lawyer | None accepted. `D-26` puts it before the first withdrawal, and row `B2` of node 2.7 forbids it as a step of that withdrawal; both must hold |
 | 20 | How does an upgrade work: the chance and its return, the least and the most; does anything come back on a miss; which limits close it; what happens to it on a restricted account? | Nothing: node 8.3 is `LATER` | the founder; the restriction, a lawyer | None accepted. First walk the baseline's own page: nobody has, `research/docs/baseline.md` holds its address only. `research/docs/ux-patterns.md`, Pattern D: competitors give a small item back |
 | 21 | How does rakeback work: the rate, what it is counted from, the rounding, the start, the end? Is it a sum owed or a bonus, which node 4.1 may not show as a total built up? Does a limit or a restriction stop its move to the balance? Is the rate shown before a deposit? What is loyalty in the same node? | Nothing: node 8.5 is `LATER` | the founder; the restriction, a lawyer | None accepted. `research/docs/aarrr.md` holds competitors' rates only; `research/docs/personas.md` wants the rate before a deposit |
+| 22 | May the address given for a receipt or to Support be used for the letter about a late withdrawal? Must an address be confirmed by a link before we write to it? | Settings saves an address without confirming it; its line says which address is used, `D354-12` | a lawyer; the confirmation, the engineer | If the answer to the first is no, only the address in Settings is used and the second sentence of `D354-12` goes |
 
 ## Decided for the build
 
@@ -602,7 +605,7 @@ Answers the screens do not show yet, `D-331`; rows 14 to 17, `D-333`. The produc
 | 5 | What does the event banner say after the event? | As decided, since `D-348`: `index.html?event=ended` has no banner; `?event=ending` shows an event ending in front of a person: Ended, the time and the link stay until the next visit | The banner leaves when the event ends |
 | 6 | Several items to Steam: one trade offer or one each? Does one item without a copy hold the others? | One offer for all | One offer; an item without a copy is left out and stays in My items |
 | 7 | How long may each step of a withdrawal take, and what does the published time measure? | Samples | Publish nothing until there are real withdrawals to measure |
-| 9 | Is a person told outside the site that a withdrawal is late? | Only on the site | An e-mail, if the person gave one |
+| 9 | Is a person told outside the site that a withdrawal is late? | Only on the site. The letter is drawn in `design/kit/late-letter.html`, and Settings takes an address, `D-354` | One e-mail, `D354-1` to `D354-10`: after 24 hours, later after the published time; hours waiting for the person do not count. None when the offer waits for the person, or is canceled, expired or held by a restriction. To the address in Settings, or else the one given for a receipt or to Support |
 | 10 | **Which doors to an account check the country?** Only Sign in on the case screen did, until `D-342` | Every sign in checks. An account's Open does not check again: that is the server's | Check at every sign in, and once more on the server when Open is pressed |
 | 12 | Which rounds get a public page, and may an owner hide their name? | As decided, since `D-343`: Make me anonymous in Settings hides the name in best drops and on the public result, and takes the link to the profile away. The owner still sees it | A page for every round; the name is hidden by a switch in Settings |
 | 14 | **What does Send to Steam do without a trade link?** It sent, until `D-342` | It refuses, as decided | Refuse beside the button and lead to the trade link in Settings, keeping the chosen items |
