@@ -25,12 +25,13 @@
   --daily-heading: var(--size-head-l); /* 26px, the size of every large section title; it was 36, over the page's own title; рішення користувача, D-327 */
   --daily-heading-s: 1.3125rem; /* 21px, the large Section head on a phone (--sec-head-l-s); D-327 */
   --daily-name-s: 1.1875rem; /* the tier name on a phone; design/v4/daily-home.css: @container dc (max-width: 760px) .dc-name, 18 to 19 for large text, stage 06 critique row 7 */
+  --daily-foot-shade: color-mix(in srgb, var(--color-ticker-chip) 28%, transparent); /* the shade under a tier's words: the 12px link reads 4.5:1 on Elite's lightest stripe; D-351 */
   --daily-mark: 46px; /* рішення користувача, D-209; the striped calendar tile before the title; design/v4/heading-home.css: .dc-t::before */
   --daily-mark-s: 36px; /* the same tile on a panel under 761px; design/v4/heading-home.css: @container dc (max-width: 760px) .dc-t::before */
   --daily-title: 320px; /* the title column's basis before it wraps; design/v4/daily-home.css: .dc-title flex */
-  --daily-card: 166px; /* рішення користувача, D-209; a tier card's height on a wide panel; design/v4/daily-home.css: .dc-card height */
-  --daily-art-foot: 76px; /* how far above a card's foot its case stands; design/v4/daily-home.css: .dc-art bottom */
-  --daily-art-foot-live: 92px; /* the same over the card with the open control, and on every card from 761 to 1199px; design/v4/daily-home.css: .dc-card.is-hero .dc-art */
+  --daily-card: 182px; /* 166 and the link's line that D-344 added, D-351; рішення користувача, D-209; a tier card's height on a wide panel; design/v4/daily-home.css: .dc-card height */
+  --daily-art-foot: 92px; /* 76 and the same line, D-351; how far above a card's foot its case stands; design/v4/daily-home.css: .dc-art bottom */
+  --daily-art-foot-live: 108px; /* 92 and the same line, D-351; the same over the card with the open control, and on every card from 761 to 1199px; design/v4/daily-home.css: .dc-card.is-hero .dc-art */
   --daily-reach: 70px; /* the fitted reach of the highest picture pixel above the cards, subtracted from the row's top margin; design/v4/daily-home.css: .dc-cards margin */
   --daily-reach-mid: 54px; /* the same between 761 and 1199px of panel; design/v4/daily-home.css: @container dc (min-width: 761px) and (max-width: 1199px) .dc-cards */
   --daily-art-s: 210px; /* a tier's picture on a phone, never wider; design/v4/daily-home.css: @container dc (max-width: 760px) .dc-art */
@@ -85,7 +86,7 @@
 .daily__tier--guardian { --tier-hue: var(--bg-case-violet); --tier-g: var(--gradient-daily-guardian); --case-art: var(--art-daily-guardian); }
 .daily__tier--legend { --tier-hue: var(--daily-hue-legend); --tier-g: var(--gradient-daily-legend); --case-art: var(--art-daily-legend); }
 .daily__tier--elite { --tier-hue: var(--accent-gold); --tier-g: var(--gradient-daily-elite); --case-art: var(--art-daily-elite); }
-.daily__tier { position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: var(--space-2); min-width: 0; height: var(--daily-card); padding: var(--space-3-5) var(--space-3-5) var(--space-4); border-radius: var(--radius-m); background: var(--bg-act-stripes), var(--tier-g); box-shadow: var(--line-lit-top); color: var(--text-on-plate); transition: translate var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
+.daily__tier { position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: var(--space-2); min-width: 0; height: var(--daily-card); padding: var(--space-3-5) var(--space-3-5) var(--space-4); border-radius: var(--radius-m); background: linear-gradient(to top, var(--daily-foot-shade) 58%, transparent 84%), var(--bg-act-stripes), var(--tier-g); box-shadow: var(--line-lit-top); color: var(--text-on-plate); transition: translate var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
 .daily__name { position: relative; font-size: var(--size-l); font-weight: 900; line-height: 1; text-transform: uppercase; text-shadow: var(--shadow-daily-name); }
 /* the way to a tier's own screen, its items and chances: the name, and the whole card with it; the open control stays above it (D-344) */
 .daily__go { color: inherit; text-decoration: none; }
@@ -201,5 +202,11 @@
   .daily--guest .daily__head--titled { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--space-5); }
   .daily--guest .daily__head--titled .daily__row { grid-column: 2; grid-row: 1; display: grid; gap: var(--space-2-5); width: auto; flex: none; }
   .daily--guest .daily__head--titled :is(.daily__boxes, .daily__box) { display: flex; width: 100%; }
+}
+/* the narrowest row of five: the link and the status take two lines each, so the card grows with them and the case stands clear of the name; the lock
+   gives its place to the sum, the darkened case says the same (D-351) */
+@container daily (width >= 47.5625rem) and (width <= 56.1875rem) {
+  .daily__tier { --daily-card: 194px; --daily-art-foot-live: 120px; }
+  .daily__chip--locked > svg { display: none; }
 }
 @container daily (width >= 47.5625rem) { .daily__name { font-size: min(var(--size-l), 2.5cqw); } }

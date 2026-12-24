@@ -119,7 +119,9 @@ function stop() { /* in the page: what has the keyboard now */
   let e = document.activeElement; if (!e || e === document.body || e === document.documentElement) return null;
   const c = getComputedStyle(e), r = e.getBoundingClientRect(), cl = [...e.classList].filter(x => !/^(is|has|js)-/.test(x)).join('.');
   if (e.closest('#sidebar, .nav-mobile, .nav-grip')) return { panel: true };
-  const host = e.tagName === 'INPUT' && e.closest('label, .file'), hb = host && host.getBoundingClientRect(); /* a tick or a file field may draw its ring on the plate that holds it */
+  let host = e.tagName === 'INPUT' && e.closest('label, .file'); const bf = getComputedStyle(e, '::before'); /* a link that covers its card draws the ring on ::before, round the card (.daily__go) */
+  if (!host && bf.content !== 'none' && bf.position === 'absolute' && bf.outlineStyle !== 'none' && parseFloat(bf.outlineWidth) > 0) for (host = e; host.parentElement && getComputedStyle(host).position === 'static';) host = host.parentElement;
+  const hb = host && host.getBoundingClientRect(); /* a tick or a file field may draw its ring on the plate that holds it */
   if (!e.__n) { window.__c = (window.__c || 0) + 1; e.__n = window.__c; }
   let seen = r.width > 0 && r.height > 0 && c.visibility === 'visible', op = 1; for (let x = host || e; x; x = x.parentElement) op *= +getComputedStyle(x).opacity;
   const pts = [[.5, .5], [.15, .5], [.85, .5], [.5, .2], [.5, .8]].map(q => [r.left + r.width * q[0], r.top + r.height * q[1]]);

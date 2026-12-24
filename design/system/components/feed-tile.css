@@ -82,7 +82,13 @@
 .feed-tile__w, .feed-tile__s { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: var(--shadow-feed-text); }
 .feed-tile__w { font-size: var(--feed-name); font-weight: 700; line-height: 1; }
 .feed-tile__s { margin-top: var(--feed-sub-gap); font-size: var(--feed-sub); line-height: 1; letter-spacing: var(--tracking-feed-sub); opacity: .85; }
-@container ticker (width < 37.5rem) { .feed-tile__w, .feed-tile__s { line-height: 1.2; } }
+@container ticker (width < 37.5rem) {
+  .feed-tile__w, .feed-tile__s { line-height: 1.2; }
+  .feed-tile__s { opacity: .95; } /* on the small tile the foot's light lies right under it: 4.5:1 at the worst pixel (D-351) */
+  /* the white grade's ring crosses the gun's name here: its foot fades to a third under the word, 4.5:1 (D-351) */
+  .feed-tile--consumer .feed-tile__hit::after { --feed-ring-fade: linear-gradient(to bottom, var(--color-text-hi) 70%, color-mix(in srgb, var(--color-text-hi) 32%, transparent) 80%);
+    -webkit-mask: var(--shape-feed-ring) center / 100% 100% no-repeat, var(--feed-ring-fade); mask: var(--shape-feed-ring) center / 100% 100% no-repeat, var(--feed-ring-fade); -webkit-mask-composite: source-in; mask-composite: intersect; }
+}
 /* the mode mark, an Icon in the gold */
 .feed-tile__mode { position: absolute; z-index: 2; top: var(--space-2); right: var(--space-2); color: var(--accent-gold); font-size: var(--feed-mark); opacity: .9; pointer-events: none; }
 /* the back face: the case it came from, its name, then who won it, on one centred column; hidden behind a slanted edge until it wipes in. Its plate is navy

@@ -1979,3 +1979,12 @@ Live and unworn references counted as in finding 6; the surfaces of live referen
 | `--size-field` | a form's field read `--size-button-m`, 40px, or a sum of its own | 48px | one height for every field of a form, the founder's answer to question 7; the amount stays `--size-button-l`, a filter `--size-button-m` |
 | `--shape-arrow`, `--shape-tick` | a character of the font on some pages, a drawing on others | the Money strip's arrow and Home's round tick, as masks | one thing, one look |
 | `--money-strip-row-stack-gap`, `--money-strip-row-fold-gap` | 48px; 46 to 54px | `--space-3` | blocks of one group stood 12 and 48px apart |
+
+**24 December 2026, `D-351`.** Variable, was, becomes, why.
+
+| Variable | Was | Becomes | Why |
+|---|---|---|---|
+| `--daily-card` | 166px | 182px; 194px on the narrowest row of five | the link's line of `D-344` stood under the case |
+| `--daily-art-foot`, `--daily-art-foot-live` | 76px, 92px | 92px, 108px; 120px on the narrowest row of five | the case rises with the card |
+| `--daily-foot-shade` | none | the ticker chip's navy at 28% of itself | a 12px link on Elite's lightest stripe read 3.62:1 |
+| `.proof__scope`, its ink | `--text-lead-on-plate` | `--text-on-plate` | under 4.5:1 on the light stripe |

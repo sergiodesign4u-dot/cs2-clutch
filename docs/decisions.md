@@ -9578,3 +9578,17 @@ The atoms keep their places for their own reason: a component measures its neare
 **One proposal was changed on verification.** The critique asked for words that name Steam on the market lines. By `D-92` that price is our own, so they read Cheapest copy and Copies on sale. On a wide screen they stay visible on every card; on a phone they show on a chosen one.
 
 **Seen on a real phone by the founder, 24 December 2026:** Home, the case screen, the refusal of Sign in, My items and Send to Steam, before these changes.
+
+## D-351. The current tab clears the corner, a button gets its air, and the small texts reach 4.5:1
+
+24 December 2026. **The founder, on two pictures from the phone: the glow under the current tab "is eaten by the rounding, it does not look good", and on the cards in History the text stands "very close to the button" (translated).** And a yes to backlog 69 and 56.
+
+**The tab.** On a phone the current cell is lit from the middle of its foot and marked by a short bar, the form an Item card's grade already has. A line from edge to edge met the plate's 24px corner in the first and the last cell. The wide row keeps its full line: its tabs start clear of the corner.
+
+**The button.** An Item card keeps 12px over its button on every width. The rule that lines the buttons of a row up (`D-329`) had taken the margin away, and a phone's row had none.
+
+**Backlog 69, half of it withdrawn on verification.** The faint link was real, 3.62 at the worst pixel: the daily cards take a shade at their foot. The missing focus ring was not: the ring is drawn round the whole card, and `a11y-check.js` looked only at the words. The tool now looks where the ring is.
+
+**Found on the way: at a 1200 window the case covered its tier's name.** `D-344` added the link's line and the card kept its height. The card and the case's foot are 16px higher, and 28px on the narrowest row of five, where the lock of a closed tier leaves to give the sum its line.
+
+**Backlog 56.** On a phone the white grade's ring fades under the gun's name and the skin's name is a step whiter; the scope line of a Proof block is plain white. `a11y-check.js contrast`: 284 loads, 39 056 lines, none under the threshold.

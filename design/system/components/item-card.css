@@ -69,6 +69,7 @@
 .item-card__acts { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: var(--space-2); padding: var(--space-3); background: var(--bg-veil); -webkit-backdrop-filter: blur(var(--blur-mode)); backdrop-filter: blur(var(--blur-mode)); visibility: hidden; } /* the grey's dim: the header's veil, and the card behind it blurred so its words do not read through (--blur-mode reused for its value, see report) */
 .item-card__acts > .button { width: 100%; }
 .item-card > .button { margin-top: auto; } /* one line of buttons along a row, however long the band's words (D-329) */
+.item-card > :has(+ .button) { margin-bottom: var(--space-3); } /* the air over the button, which the line above gives only to the shorter cards of a row and a phone's row not at all (D-351) */
 .item-card__acts > .note { text-align: center; }
 .item-card:focus-within .item-card__acts, .item-card:has(.item-card__top input:checked) .item-card__acts,
 .item-card:focus-within .item-card__share, .item-card:has(.item-card__top input:checked) .item-card__share,

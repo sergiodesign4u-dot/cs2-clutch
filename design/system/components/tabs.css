@@ -27,6 +27,10 @@
   .tabs--plate { --tabs-plate-tall: 64px; /* a glyph of 24, a word of 13 and air; D-350 */ display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; padding: 0; overflow: hidden; }
   .tabs--plate .tabs__t { flex-direction: column; justify-content: center; gap: var(--space-1); min-height: var(--tabs-plate-tall); padding: var(--space-1); font-size: var(--size-s); line-height: 1.2; text-align: center; white-space: normal; }
   .tabs--plate .tabs__t > .icon { font-size: var(--size-l); }
+  /* the current cell is lit from the middle of its foot and marked by a short bar, as an Item card's grade is: the first and the last cell stand in the
+     plate's rounded corner, which ate a line drawn from edge to edge (D-351, the founder) */
+  .tabs--plate .tabs__t[aria-current="page"] { position: relative; background: radial-gradient(50% 92% at 50% 100%, color-mix(in srgb, var(--bg-lit) 34%, transparent), transparent); box-shadow: none; }
+  .tabs--plate .tabs__t[aria-current="page"]::after { content: ''; position: absolute; left: 50%; bottom: 0; width: var(--size-tap); height: calc(var(--size-edge) + var(--size-hairline)); translate: -50% 0; border-radius: var(--radius-xs) var(--radius-xs) 0 0; background: var(--bg-lit); }
 }
 @container page (width < 35.5rem) { .tabs:not(.tabs--plate) { flex-wrap: wrap; overflow: visible; } }
 

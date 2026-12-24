@@ -985,7 +985,7 @@
      (D-266, Q3). Line; no value moved. Read by 4 rules in 3 blocks (Case stage, Footer, Before you open). */
 
   /* Roles the organisms that hold another brought at step 5 (D-267, Q2) */
-  --text-lead-on-plate: var(--color-text-lead); /* the lead white at .9 on the fair blue plate that keeps its colour in both themes: a field's key in the Proof fields' well, the Proof block's scope
+  --text-lead-on-plate: var(--color-text-lead); /* the lead white at .9 on the fair blue plate that keeps its colour in both themes: a field's key in the Proof fields' well, until D-351 the Proof block's scope
      line. Two blocks; it took the place of --proof-fields-key and --proof-scope-ink, no value moved (D-267, Q2). Ink; --text-lead turns to the dark ink
      for paper, this plate does not. Read by 4 rules in 3 blocks (The page's head, Proof block, Proof fields). */
 
