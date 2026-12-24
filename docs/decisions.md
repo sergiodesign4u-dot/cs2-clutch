@@ -9562,3 +9562,19 @@ The atoms keep their places for their own reason: a component measures its neare
 **Changed.** `case-stage.css`: a driven run, band or column, has no drift and no shift. `stage.js`: the stop is read from the won card itself. The curve, the durations and the small random offset inside the card stay as they were.
 
 **Why nobody saw it.** The checks read the outcome, which was right. `design/kit/tools/reel-check.js` now reads the landing: the won card under the line, and still there half a second later, with motion and without.
+
+## D-350. The account on a phone: the person first, the whole card selects, and a sale asks about what it sells
+
+24 December 2026. **The founder, from a real phone: on mobile "first about the account, then the skin", the tabs are "very small", and "I would make the whole card active as the choice" (translated).** Then "do everything as you recommend" (translated) to variant B and to all 15 findings of the critique, `design/kit/account-review.html`.
+
+**The one that cost money.** Sell asked, then Select all, then Sell again sold everything held: 140.95 coins on a question about 4.20. The question now names the count and the sum, and any change of the selection or another act takes it back.
+
+**The head, variant B.** On a phone one band: the picture and the name at the left, the most valuable skin at the right. This amends `D-242` on a phone only. The money, the ID and the Steam account leave the band there, as on the other account pages (`D-326`). Rejected: A, the skin in a place of its own under the name, because the items start 92px lower.
+
+**The rest.** Four equal tabs, 64px high. The bar is one row until something is chosen, which `D-128` had decided and the coloured page had lost; it alone holds the acts on a phone. A round in History is two lines and opens on a press. System messages come first when unread. The trade URL leads Settings and its Save lights up after a change. My items is the one name of the place.
+
+**Two switches were not real.** Public profile now decides which page answers; promotions off empties the Promo tab.
+
+**One proposal was changed on verification.** The critique asked for words that name Steam on the market lines. By `D-92` that price is our own, so they read Cheapest copy and Copies on sale. On a wide screen they stay visible on every card; on a phone they show on a chosen one.
+
+**Seen on a real phone by the founder, 24 December 2026:** Home, the case screen, the refusal of Sign in, My items and Send to Steam, before these changes.

@@ -13,6 +13,12 @@
   var anon = root.querySelector('[data-anon]');
   if (anon) { try { anon.checked = sessionStorage.getItem('cs2-anon') === '1'; } catch (e) {}
     anon.addEventListener('change', function () { try { sessionStorage.setItem('cs2-anon', anon.checked ? '1' : '0'); } catch (e) {} }); }
+  /* Public profile and promotions are kept for the visit: the first decides which public page answers (kit.js), the second what Profile lists (profile.js), D-350 */
+  [['[data-public]', 'cs2-public'], ['[data-promo]', 'cs2-promo']].forEach(function (p) {
+    var i = root.querySelector(p[0]); if (!i) return;
+    try { i.checked = sessionStorage.getItem(p[1]) !== '0'; } catch (e) {}
+    i.addEventListener('change', function () { try { sessionStorage.setItem(p[1], i.checked ? '1' : '0'); } catch (e) {} });
+  });
   root.querySelectorAll('.switch > input').forEach(function (i) {
     var v = i.closest('.field').querySelector('[data-on]');
     function paint() { if (v) v.textContent = v.getAttribute(i.checked ? 'data-on' : 'data-off'); }
@@ -48,6 +54,10 @@
     if (bad) { url.setAttribute('aria-invalid', 'true'); url.focus(); } else url.removeAttribute('aria-invalid');
     if (window.KitAppear) KitAppear(say, bad ? '' : 'soft');
   }
+  /* Save lights up once there is something to save (D-350); quiet, it still answers */
+  var kept = url.value;
+  function lit() { var on = url.value !== kept; save.classList.toggle('button--primary', on); save.classList.toggle('button--ghost', !on); }
+  url.addEventListener('input', lit); lit();
   save.addEventListener('click', function () {
     var v = url.value.trim(), miss = [];
     if (!v) { answer('Nothing to save yet. Until this is filled in, nothing can be sent to Steam.', true); return; }
@@ -56,7 +66,7 @@
     var no = [who ? '' : 'no partner number', key ? '' : 'no token'].filter(Boolean).join(' and ');
     if (no) miss.push((path ? 'It' : 'it') + ' has ' + no);
     if (miss.length) { answer('Not saved: Steam will not accept this link. ' + miss.join(', and ') + '. Get a fresh link from Steam and paste it whole.', true); return; }
-    answer('Saved. Withdrawals go to this address.'); stamp(save); keep('set');
+    answer('Saved. Withdrawals go to this address.'); stamp(save); keep('set'); kept = url.value; lit();
     var stop = url.closest('section').querySelector('.notice--stopped'); if (stop) stop.hidden = true; /* it said nothing can be sent until this is set */
     /* a person sent here by a refused Send goes back to the items they chose */
     try { var was = JSON.parse(sessionStorage.getItem('wd-kept') || 'null'); if (was && /^withdraw[\w-]*\.html/.test(was.at)) { var a = d.createElement('a'); a.className = 'link'; a.href = was.at; a.textContent = 'Back to the items you chose'; say.append(' ', a); } } catch (e) {}

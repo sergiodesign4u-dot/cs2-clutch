@@ -21,6 +21,18 @@
 | Four tabs as peers on one page, `INVENTORY`, `HISTORY`, `PROFILE`, `SETTINGS`. The inventory grid has two sorts, no filters and no search, and a sticky bar carrying a count, a sum and **four exits**: send to Steam, sell to site, cash out, exchange. History is **five separate histories**, three of which are empty and all three say only `History is empty...`. `baseline-account.md` sections 2 to 4. | The count and the sum of the selection, which are the same pair the header carries, and the per-item action set. | **Our map gives this node one exit and the canon has four**, and the gap narrowed twice since this row was written. **`D-38` put selling a skin back for coins in round 1**, so the second exit exists as a capability ~~and has no placement on this page~~ **and is placed on this page since `D-85`, Sell for coins on each card and in the bar, and it sells since `D-135`**; `D-60` recorded that **the exchange for a real skin does not exist at all**, and in-platform skin-for-skin exchange stays LATER by scope. ~~**What is still true is the shape of the finding:** the live product answers what a person does with a skin they do not want, and this node answers only what they do with one they do want. **Open item, section 8, not a divergence.**~~ **Closed by `D-85` and `D-135`, section 8.** And `History is empty...` with no route is the empty state `3.2` refuses. **The four tabs are four nodes on our map since `D-36`**, `5.1`, `5.9`, `5.10` and `5.11`, ~~so the tab strip is not inherited either~~ **and `D-84` inherited the strip as a carrier between them, section 0.5**. |
 
 
+## Amended 24 December 2026 by `D-350`. My items on a phone starts with the account
+
+**Why.** The founder walked it on a phone: the skin stood above the account, the tabs were small, and only the tick selected. The critique added the rest, `design/kit/account-review.html`.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| Four tabs, a head with the account, a grid and a sticky bar with four exits | The grid, the bar and its exits, the four tabs | **On a phone the head is one band, the account at the left and the best skin at its right**, so an item stands on the first screen; `D-242` holds from a tablet up. The four tabs are equal cells. The whole card selects. The bar is one row until something is chosen, as `D-128` said, and it alone holds the acts; Exchange is not drawn there until it exists. **Sell names the count and the sum, and any change of the selection takes the question back.** The title is My items; Value now stands under the figure; `Starting at` and Offers read Cheapest copy and Copies on sale, our own shelf by `D-92` |
+
+---
+
 ## Amended 24 December 2026 by `D-348`. A restricted account closes Cash out
 
 **Why.** `D-333` closed Cash out under a restriction and no page showed it: My items offered every exit while withdrawals were paused.

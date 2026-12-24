@@ -395,3 +395,11 @@
     r.scrollLeft += c.getBoundingClientRect().left - r.getBoundingClientRect().left - (r.clientWidth - c.offsetWidth) / 2;
   });
 })();
+
+/* the public profile switched off in Settings (node 5.11, D-93, D-350): its owner gets the hidden page, a stranger the one that says there is no page */
+(function () {
+  var f = location.pathname.split('/').pop(), u = (location.search.match(/[?&]u=([^&]*)/) || [])[1], off = false;
+  try { off = sessionStorage.getItem('cs2-public') === '0'; } catch (e) {}
+  if (off && f === 'player-owner.html') location.replace('player-hidden.html' + location.search);
+  if (off && f === 'player.html' && (!u || u === 'nightjar_cs')) location.replace('player-gone.html' + (/[?&]account\b/.test(location.search) ? '?account' : ''));
+})();

@@ -19,6 +19,18 @@
 | A two column settings tab with **twenty rows** in four groups: `GENERAL` five, `SECURITY` three, `LINKED PROFILES` four, `NOTIFICATIONS` eight. Founder captures of 18 August 2026, `baseline-account.md` section 7, and of 22 August 2026, `research/screens/baseline-account/acct_settings_top_22aug.png` and `acct_settings_linked_22aug.png`. | **One row: the Steam trade URL**, with its helper line, because the exit needs it and nothing else on the map holds it. | ~~**Nineteen of twenty do not survive, and almost none of them for a reason about settings.** Eleven configure modes that are `LATER` or channels that have no backlog row at all. Five already live somewhere else on our map and would be second homes. Two are refused on a rule. One is `[?]` and belongs to the founder.~~ **As first derived. Today, `D-150`: fifteen of the twenty are on the page, five are `LATER`, and none is refused whole; section 1's current table gives every row.** **Section 1 gives the verdict on every row with its reason, because a settings page that quietly drops nineteen rows is a settings page nobody can audit against its own baseline.** **Since `D-86`, `D-89`, `D-93` and `D-124` the page renders four groups and sixteen rows**, the baseline's shape, and section 1 is the record of the first derivation |
 
 
+## Amended 24 December 2026 by `D-350`. The switches do what they say
+
+**Why.** Public profile and the promotions switch changed their own words and nothing else.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| Switches behind a login | Both switches, the trade URL and its Save | **Public profile decides which page answers: off, a stranger gets the page that says there is none, and the owner the hidden one.** Promotions off empties the Promo tab. The trade URL stands first, before a name that cannot be changed, and Save lights up only after a change |
+
+---
+
 ## Amended 24 December 2026 by `D-348`. The country says what it decides
 
 **Why.** `D-333` settled which country counts and no text said it.

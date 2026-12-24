@@ -9,6 +9,18 @@
   var NOW = Date.parse('2026-08-21T09:31:00Z'), HOURS = [Infinity, 24, 168];
   var rows = [].slice.call(root.querySelectorAll('.round')), list = root.querySelector('.rounds'), none = root.querySelector('[data-none]'), count = root.querySelector('[data-count]');
   var kase = root.querySelector('[data-f="case"]'), date = root.querySelector('[data-f="date"]'), held = root.querySelector('[data-f="held"]');
+  /* on a phone a round opens on a press, on its Details or on the row itself (D-350); the css shows the button there only */
+  list.classList.add('is-folded');
+  rows.forEach(function (r) {
+    var p = r.querySelector('.round__proof'), a = p.querySelector('.acts'), b = d.createElement('button');
+    if (!a) { a = d.createElement('div'); a.className = 'acts'; p.appendChild(a); }
+    b.type = 'button'; b.className = 'button button--ghost button--s round__more'; b.textContent = 'Details'; b.setAttribute('aria-expanded', 'false');
+    var id = r.querySelector('.round__id'); b.setAttribute('aria-label', 'Details, ' + (id ? 'round ' + id.textContent.trim() : r.querySelector('.round__s').textContent.trim())); a.appendChild(b);
+  });
+  list.addEventListener('click', function (e) {
+    var r = e.target.closest('.round'), b = r && r.querySelector('.round__more'); if (!b || (e.target.closest('a, button, code') && !b.contains(e.target)) || !b.offsetParent) return;
+    b.setAttribute('aria-expanded', String(r.classList.toggle('is-open')));
+  });
   var F = { kase: '', hours: Infinity, held: false };
   function apply(quiet) {
     var n = 0;

@@ -25,6 +25,12 @@
     var day = d.querySelector('[aria-labelledby="h2-daily"]'), pro = root.querySelector('#p-promo'); if (day) day.hidden = true;
     if (pro) { pro.querySelectorAll('.msgs__i').forEach(function (i) { i.remove(); }); var pt = pro.querySelector('.empty__p'); if (pt) pt.textContent = 'No promotions are sent while a limit you set is in force.'; }
   }
+  /* switched off in Settings, promotions are not listed here either (D-350) */
+  if ((function () { try { return sessionStorage.getItem('cs2-promo') === '0'; } catch (e) { return false; } })()) {
+    var off = root.querySelector('#p-promo'), op = off && off.querySelector('.empty__p');
+    if (off) off.querySelectorAll('.msgs__i').forEach(function (i) { i.remove(); });
+    if (op) op.textContent = 'You switched promotions off in Settings.';
+  }
   /* what the wager of the visit has opened and is not opened yet (D-344, D-345) */
   var dn = d.querySelector('.daily-now'), ready = [['silver', 5], ['nova', 25], ['guardian', 100], ['legend', 500], ['elite', 2000]].filter(function (t) { return KitDaily.wagered >= t[1] && !KitDaily.opened(t[0]); }).length;
   if (dn) { dn.querySelector('.daily-now__now .fig__v').textContent = ready + ' available'; dn.querySelector('.figs .fig__v').textContent = KitMoney(KitDaily.wagered) + '\u00a0coins'; if (ready !== 1) dn.parentNode.querySelector('.acts .button').textContent = 'See daily cases'; }
@@ -49,5 +55,6 @@
     var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
     e.preventDefault(); choose(tabs[(i + k + tabs.length) % tabs.length], true);
   });
-  draw();
+  /* what happened to the person's own money and items is read before what we want to sell (D-350) */
+  var sys = root.querySelector('#t-system'); if (sys && paneOf(sys).querySelector('.is-unread')) choose(sys); else draw();
 })();

@@ -19,6 +19,18 @@
 **States specified inside this node:** the owner reading their own page, the page hidden with the owner looking at it, `D-93`, nothing won yet, and no page to show.
 
 
+## Amended 24 December 2026 by `D-350`. Hidden is hidden
+
+**Why.** The switch in Settings did not reach this page.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| Not walked: a switch behind a login | `D-93`: a stranger is never told that a page is hidden | **With the switch off `player.html` answers with `player-gone.html`, and the owner's view with `player-hidden.html`.** Other people's pages are untouched |
+
+---
+
 ## Amended 18 October 2026 by `D-177`. Every feed winner has a page
 
 **Why.** The founder, on the turned tile: the click goes to the case, and the small row with the player goes to that player's profile. `D-156` had drawn one profile, the account's, and kept every other name as text.

@@ -54,6 +54,22 @@
 /* our own failure, said so: the row in the refusal's wash with its edge, as a ledger row whose proof does not check out */
 .round.is-bad { background: linear-gradient(var(--bg-error-wash), var(--bg-error-wash)), var(--bg-card-deep); box-shadow: inset 0 0 0 var(--size-hairline) var(--line-error), var(--depth-card); }
 
+/* on a phone a round is two lines: the skin with its value and chance, the number with Check it. Details opens the case, its price, the time and
+   the public page (D-350, played by history.js, which marks the list; without it every line shows) */
+.round__more { display: none; }
+.round__kase { position: relative; }
+.round__kase::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: var(--size-tap); translate: 0 -50%; }
+@container page (width < 35.5rem) {
+  .rounds.is-folded .round { grid-template-columns: minmax(0, 1fr) auto; padding: var(--space-3) var(--space-4); }
+  .rounds.is-folded .round__item { grid-area: 1 / 1; }
+  .rounds.is-folded .round > .figs { grid-area: 1 / 2; grid-auto-flow: row; gap: var(--space-2); }
+  .rounds.is-folded .round > .figs > .fig + .fig { padding-left: 0; border-left: 0; }
+  .rounds.is-folded .round > :is(.round__from, .round__proof) { grid-column: 1 / -1; }
+  .rounds.is-folded .round__proof { justify-content: space-between; }
+  .rounds.is-folded .round:not(.is-open) > .round__from, .rounds.is-folded .round:not(.is-open) .round__proof .acts > a + a { display: none; }
+  .round__more { display: inline-flex; }
+}
+
 /* a tablet: the case beside the skin, the figures beside the proof, two rows instead of a phone's four (D-329) */
 @container page (35.5rem <= width < 51.875rem) {
   .round { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--space-3) var(--space-5); }

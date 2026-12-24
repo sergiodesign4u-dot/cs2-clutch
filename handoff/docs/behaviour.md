@@ -294,8 +294,8 @@ It starts in My items and ends when the item is in the Steam inventory, sold or 
 | Step | What the person does | What happens | Where it leads | Source |
 |---|---|---|---|---|
 | 3.1 | Opens My items | Every item with its value and the price of a copy on sale | Stays | `account.html`; `account.md` section 1 |
-| 3.2 | Ticks one item or several, or all | The bar counts them and adds their value | One of 3.3 to 3.5 | `items.js` |
-| 3.3 | Presses Sell for coins | The first press asks, the second within a few seconds sells. This differs from the outcome, where one press sells | Stays; the items leave, the balance grows, `D329-9` | `items.js`; `settings.md`, Confirmation switches |
+| 3.2 | Presses a card, or its tick, or Select all | The bar counts them and adds their value. On a phone it is one row until then, and it alone holds the acts, `D-350` | One of 3.3 to 3.5 | `items.js` |
+| 3.3 | Presses Sell for coins | The first press asks and names the count and the sum, `D350-1`; the second within a few seconds sells. A change of the selection or another act takes the question back. This differs from the outcome, where one press sells | Stays; the items leave, the balance grows, `D329-9` | `items.js`; `settings.md`, Confirmation switches |
 | 3.4 | Presses Cash out | A Dialog: the network, the address, the fee, what arrives. The request takes the items out of the grid | History, Cash out | `cashout-dialog.html`, `items.js` |
 | 3.5 | Presses Send to Steam | Each item is matched with its cheapest copy on sale. Sending means buying a real copy | Step 3.6 | `withdraw.html`, `copy-picker.js`; `withdrawal.md` section 1 |
 | 3.6 | Changes the copy, or takes an item out | The shelf of copies can be narrowed by float and stickers. The difference between the item's value and the copy's price goes onto the balance or is taken from it, and the sum follows | Stays | `copy-picker.js` |
@@ -418,7 +418,7 @@ Twenty nine pages of nodes 5.9, 5.10, 5.11 and 7.3.
 
 | Step | State | What stands on the screen | The way on | Page |
 |---|---|---|---|---|
-| 5.2 | Rounds | Case, price, item, its chance and value then, its proof | Check it, the public page | `history.html` |
+| 5.2 | Rounds | Case, price, item, its chance and value then, its proof. On a phone the item, its figures and Check it; Details or a press on the row opens the rest, `D-350` | Check it, the public page | `history.html` |
 | 5.2 | No rounds yet | What will be listed here | The cases | `history-empty.html` |
 | 5.2 | One proof does not match | A Status notice above the list: it is our failure and already reported, `5.9-65` | The round | `history-mismatch.html` |
 | 5.2 | Nothing to check | Old rounds without a seed, `5.9-73` | None needed | `history-no-seed.html` |
@@ -434,10 +434,10 @@ Twenty nine pages of nodes 5.9, 5.10, 5.11 and 7.3.
 | 5.2 | Withdrawals are paused | The reason to copy; the row is held, nothing is lost, `5.9-107`, `5.9-111` | Appeal | `history-withdrawals-restricted.html` |
 | 5.2 | Cash out | Network, wallet, amount, state: requested, blocked or sent | None needed | `history-cashout.html` |
 | 5.2 | No cash out yet | What will be listed | My items | `history-cashout-empty.html` |
-| 5.5 | Messages waiting | Unread ones are marked and counted on their tab | Read, delete, follow | `profile.html` |
+| 5.5 | Messages waiting | Unread ones are marked and counted on their tab; System opens first while it has any. Promotions switched off in Settings are not listed, `D350-9` | Read, delete, follow | `profile.html` |
 | 5.5 | No messages | Why it is empty, `5.10-11` | Settings | `profile-quiet.html` |
 | 5.5 | Steam cannot be read | The name and picture are missing and everything else works, `5.10-30` | The same | `profile-steam-down.html` |
-| 5.7 | Everything set | Country, trade link, language, sound, limits, public profile, linked accounts, messages | Any of them | `settings.html` |
+| 5.7 | Everything set | Trade link, its Save lit after a change, country, language, sound, limits, public profile, linked accounts, messages | Any of them | `settings.html` |
 | 5.7 | No trade link | What it stops right now, `5.11-58` | Paste it | `settings-no-trade.html` |
 | 5.7 | The trade link is refused | What is missing in it, `5.11-60` | A fresh link | `settings-refused.html` |
 | 5.7 | No Steam account | Items cannot leave; the rest works, `5.11-13`, `5.11-15` | Link Steam | `settings-no-steam.html` |
@@ -459,7 +459,7 @@ Twenty nine pages of nodes 5.9, 5.10, 5.11 and 7.3.
 
 | What can go wrong | What must happen | Drawn? | Source |
 |---|---|---|---|
-| The profile is hidden | Rounds already shared stay up, and the name stays in the live drops until Make me anonymous is on, `5.11-33` | drawn | `settings.html`, `player-hidden.html` |
+| The profile is hidden | A stranger gets the page that says there is none, its owner the hidden one, for the visit in the prototype, `D-350`. Rounds already shared stay up, and the name stays in the live drops until Make me anonymous is on, `5.11-33` | drawn | `settings.html`, `player-hidden.html` |
 | Sound is switched in the rail and in Settings | One setting: either moves the other | drawn | `settings.js` |
 | Delete all is pressed once and left | The question is taken back | drawn | `profile.js` |
 | The filters of Rounds and the length of the list | Paging is not drawn; no size is set | for the build | `history.md` section 9 |

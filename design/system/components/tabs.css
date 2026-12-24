@@ -21,6 +21,15 @@
 .tabs--plate .tabs__t[aria-current="page"] { background: linear-gradient(to top, color-mix(in srgb, var(--bg-lit) 22%, transparent), transparent); } /* the current one lit from its foot in pink */
 .tabs--plate .tabs__t[aria-current="page"] > .icon { color: var(--text-link); }
 
+/* ON A PHONE: the account's four stand in equal cells, the glyph over the word, 64px high and nothing to scroll; any other row of tabs wraps
+   to a second line instead of hiding its last ones past the edge (D-350, the founder: the tabs are very small) */
+@container account-head (width < 35.5rem) {
+  .tabs--plate { --tabs-plate-tall: 64px; /* a glyph of 24, a word of 13 and air; D-350 */ display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; padding: 0; overflow: hidden; }
+  .tabs--plate .tabs__t { flex-direction: column; justify-content: center; gap: var(--space-1); min-height: var(--tabs-plate-tall); padding: var(--space-1); font-size: var(--size-s); line-height: 1.2; text-align: center; white-space: normal; }
+  .tabs--plate .tabs__t > .icon { font-size: var(--size-l); }
+}
+@container page (width < 35.5rem) { .tabs:not(.tabs--plate) { flex-wrap: wrap; overflow: visible; } }
+
 /* STATES. A tab that is a link or a button lifts its ground under the pointer and its words turn white; the current one is already lit and
    keeps its face. The ring is on :focus-visible only, drawn inside the tab as kit.css draws it, because the row scrolls and an outer ring is cut. */
 @media (hover: hover) {

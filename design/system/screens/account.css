@@ -27,6 +27,7 @@ html:has(.selbar) { scroll-padding-bottom: calc(var(--selbar-room, 0px) + var(--
 .selbar__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-4); }
 .selbar__pk { position: relative; padding: 0; border: 0; background: none; font-family: inherit; font-size: var(--size-chip); cursor: pointer; } /* Select all and Deselect all as Text links beside the count, so the four acts keep one row */
 .selbar__pk::after { content: ''; position: absolute; inset: calc(-1 * var(--space-2)) calc(-1 * var(--space-1)); } /* a press area past its words, as .button--s draws one; nothing is drawn */
+.selbar__hint { display: none; color: var(--text-body); font-size: var(--size-label); font-weight: 700; line-height: 1.3; }
 .selbar__acts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-left: auto; }
 .selbar__a > .icon { font-size: var(--size-m); }
 .selbar__a > .icon--coin { width: 1em; height: 1em; }
@@ -37,6 +38,15 @@ html:has(.selbar) { scroll-padding-bottom: calc(var(--selbar-room, 0px) + var(--
   .selbar__acts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); flex-basis: 100%; margin-left: 0; }
   .selbar__s { display: block; }
   .selbar__f { display: none; }
+  /* nothing chosen: one row, what to do and Select all, as D-128 said it (D-350); chosen, the count, the sum and the acts that work */
+  .selbar__acts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .selbar__a[disabled] { display: none; }
+  .selbar:not(.is-picking) :is(.selbar__acts, .selbar__n, .selbar__sum > .fig) { display: none; }
+  .selbar:not(.is-picking) .selbar__sum { flex-basis: 100%; }
+  .selbar:not(.is-picking) .selbar__top { align-items: center; justify-content: space-between; }
+  .selbar:not(.is-picking) .selbar__hint { display: block; }
+  .selbar:not(.is-picking) .selbar__pk { min-height: var(--size-button-s); font-size: var(--size-label); }
+  .sec-head:has(> .steam-state) > :is(.sec-head__sub, .steam-state) { display: none; } /* the bar says the first, the Settings tab holds the second */
 }
 /* from 900 the bottom bar is gone and the bar stops 8px off the window's foot: --shell-sticky-bottom, layout.css (D-293) */
 

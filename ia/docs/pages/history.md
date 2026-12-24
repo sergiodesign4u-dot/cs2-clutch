@@ -23,6 +23,18 @@
 | **A public profile with four history tabs**, Inventory history, Case battle history, Gunfights history and Upgrades history, each a grid of item cards carrying the mode icon, the image, the weapon, the skin, the wear and a value in coins. Founder capture, 21 August 2026, `baseline.md` section 9.9. | **The idea that history is a first-class surface**, and the split by mode, which arrives when a second mode does. | **Everything about what a row is.** The baseline's history is an **inventory** history: it lists items, and an item is the outcome of a roll with the roll removed. Ours lists **rolls**, and the item is one column of a row. `baseline.md` section 9.9 records the same thing from the other side: that page is a trophy shelf, and `public-result.md` was written to replace the shelf with something checkable. **A history of items is the shelf again, one screen deeper.** And it is private: the baseline's is public and this one is the account's own. |
 
 
+## Amended 24 December 2026 by `D-350`. A round is two lines on a phone
+
+**Why.** Fourteen rounds took 4 345px on a phone, and the last ledger stood off the screen.
+
+**Baseline row for this amendment.**
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| Rows of rounds behind a login | Every field of a round, and Check it in sight | **On a phone the row shows the skin, its value when won, its chance, its number and Check it.** Details, or a press on the row, opens the case, the price, the time and the public page. The ledgers wrap to a second line. The figure is named Value when won, because My items shows the value now |
+
+---
+
 ## Amended 24 December 2026 by `D-345`. The visit is in the lists
 
 **Why.** The coloured History printed one sample whatever was opened, against `D-155`.

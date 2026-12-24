@@ -89,8 +89,8 @@
   .account-head__money { padding: var(--space-3); }
   .account-head__add { flex-basis: 100%; }
   /* on a phone the head is the picture, the name and the tabs: the ID, the Steam account and the money are in the header and on Settings, and the page's
-     own subject starts on the first screen (D-326). My items keeps the whole stage */
-  .account-head:not(.account-head--stage) :is(.account-head__id, .account-head__steam, .account-head__money) { display: none; }
+     own subject starts on the first screen (D-326), on My items too since D-350 */
+  .account-head :is(.account-head__id, .account-head__steam, .account-head__money) { display: none; }
   .account-head:not(.account-head--stage) .account-head__name { margin: 0; }
 }
 
@@ -132,8 +132,18 @@
   .account-head--stage > .account-head__row:not(:has(> .account-head__show:not([hidden])))::after { align-self: auto; margin-bottom: 0; }
 }
 @container page (width < 35.5rem) {
-  .account-head--stage { --account-head-skin: 260px; --account-head-lift: 30px; --account-head-hero: 180px; --account-head-title: var(--size-head-l); }
-  .account-head--stage .account-head__money { width: auto; } /* the plate takes the band's width on a phone, as the plain form's does */
-  .account-head__cap { left: 0; right: auto; }
+  /* one band, D-350, the founder: on a phone the account first, then the skin. The picture and the name at the left, the best item's skin at the right of the
+     same band; its name, its price and the money are on its own card and in the header, so the items start on the first screen */
+  .account-head--stage { --account-head-title: var(--size-block-title); --account-head-side: clamp(4.5rem, 100% - 14.5rem, 36%); /* the skin's share of the band, D-350: what a name of eleven letters leaves, never under 72px */ }
+  .account-head { --account-head-band: 104px; /* the band's height on a phone, D-350: the 64 picture with its pad and air for the skin */ }
+  .account-head__row { min-height: var(--account-head-band); box-sizing: border-box; }
+  .account-head--stage > .account-head__row { display: flex; align-items: center; padding: var(--account-head-pad); }
+  .account-head--stage .account-head__who { display: flex; align-items: center; max-width: calc(100% - var(--account-head-side) + var(--space-5)); }
+  .account-head--stage .account-head__names { display: none; }
+  .account-head--stage .account-head__name { flex: 0 1 auto; min-width: 0; overflow: hidden; line-height: 1.2; white-space: nowrap; }
+  .account-head--stage .account-head__show { position: absolute; inset: 0 0 0 auto; width: var(--account-head-side); min-height: 0; }
+  .account-head--stage :is(.account-head__cap, .account-head__word), .account-head--stage .account-head__show::before { display: none; }
+  .account-head--stage .account-head__skin { left: 0; top: var(--space-1); width: 100%; }
+  .account-head--stage > .account-head__row:not(:has(> .account-head__show:not([hidden])))::after { position: absolute; inset: auto 0 0 auto; width: var(--account-head-side); height: 100%; min-height: 0; background-size: contain; }
 }
 @media (prefers-reduced-motion: reduce) { .account-head__skin, .account-head__foil::after { animation: none; } }

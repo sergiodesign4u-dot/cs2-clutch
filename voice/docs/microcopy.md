@@ -1887,3 +1887,17 @@ Every wording each mark caught, counted over the unique strings of sections 1 an
 | D348-6 | Home, an event that ended in front of the person | Ended {date}, {time} UTC | what happened, in place of the clock |
 | D348-7 | Settings, Country | This sets your payment methods. What is open to you is decided by where you are when you sign in. | which country decides what |
 | D348-8 | Geo gate, blocked and not launched | We go by where you are now. The country in an account's Settings does not change it. | the same, where the refusal stands |
+
+## Written for D-350, 24 December 2026
+
+| Key | Where | String | Why |
+|---|---|---|---|
+| D350-1 | My items, the selection bar, Sell pressed once | Press Sell again to sell {n} items for {n} coins. | the count and the sum of what will be sold |
+| D350-2 | My items, the title | My items | one name for one place; retires 5.1-3 and 5.1-6 |
+| D350-3 | My items, a card, under its figure | Value now | beside Value when won in History |
+| D350-4 | My items, a card | Cheapest copy | our price for a copy, `D-92`; replaces Starting at, 5.1-22 |
+| D350-5 | My items, a card | Copies on sale | replaces On sale, 5.1-20 |
+| D350-6 | My items, a card | Send to Steam {+ or −}{n} coins | the act's own name; replaces Out to Steam, 5.1-18, 5.1-21, 5.1-23 |
+| D350-7 | History, a round on a phone | Details | opens the case, the price, the time and the public page |
+| D350-8 | History, a round | Value when won | was Value; the words of 5.9-58 |
+| D350-9 | Profile, Promo, switched off | You switched promotions off in Settings. | why it is empty |

@@ -51,6 +51,9 @@
   /* the Selection bar */
   var nOut = bar && bar.querySelector('[data-selbar-n]'), vOut = bar && bar.querySelector('[data-selbar-v]'), say = bar && bar.querySelector('[data-selbar-say]'),
       none = bar && bar.querySelector('[data-sel-none]');
+  /* Sell's question stands for the items it named: any other act or a change of what is ticked takes it back (D-350) */
+  var asking = 0;
+  function drop() { clearTimeout(asking); if (say) say.removeAttribute('data-armed'); }
   function tell(m) { if (!say) return; say.textContent = m; say.hidden = !m; if (m && window.KitAppear) KitAppear(say); }
   function paint() {
     if (!bar) return;
@@ -83,13 +86,18 @@
     sh.querySelector('[data-show-name]').textContent = w + ' ' + s;
     sh.querySelector('[data-show-v]').textContent = f2(worth(best));
   }
-  list.addEventListener('change', function (e) { if (e.target.matches('.item-card__top input')) { tell(''); paint(); } });
+  list.addEventListener('change', function (e) { if (e.target.matches('.item-card__top input')) { drop(); tell(''); paint(); } });
+  /* the whole card is the tick's press; what has an act of its own keeps it (D-350, the founder) */
+  list.addEventListener('click', function (e) {
+    if (e.target.closest('a, button, label, input')) return;
+    var c = e.target.closest('.item-card'), i = c && c.querySelector('.item-card__top input'); if (i && !i.disabled) i.click();
+  });
 
   /* a sold card is its receipt: no tick, no acts, its band says what happened */
   function receipt(c, words) {
     var top = c.querySelector('.item-card__top'), acts = c.querySelector('.item-card__acts'), out = c.querySelector('.item-card__out');
     var i = top && top.querySelector('input'); if (i) { i.checked = false; i.disabled = true; }
-    if (top) top.remove(); if (acts) acts.remove(); if (out) out.remove();
+    if (top) top.remove(); if (acts) acts.remove(); if (out) out.remove(); c.querySelectorAll('.item-card__facts, .item-card__k').forEach(function (x) { x.remove(); });
     var band = d.createElement('span'); band.className = 'item-card__band'; band.textContent = words;
     c.insertBefore(band, c.firstChild); c.classList.add('is-sold'); if (window.KitAppear) KitAppear(band);
   }
@@ -169,7 +177,7 @@
   d.addEventListener('click', function (e) {
     var one = e.target.closest('[data-item-sell]');
     if (one) {
-      var c = one.closest('.item-card');
+      drop(); var c = one.closest('.item-card');
       if (blind(c)) { one.textContent = 'Not sold: its value cannot be read right now'; return; }
       if (armed(one)) { var got1 = sell(c), nx = picks()[0]; paint(); tell('Sold, +' + f2(got1) + ' coins.'); if (say) say.classList.remove('note--refuse'); (nx || d.querySelector('[data-sel-all]') || list).focus({ preventScroll: true }); }
       return;
@@ -178,16 +186,16 @@
     var out = PAUSED && e.target.closest('[data-sel-act="steam"], [data-sel-act="cash"], .item-card__acts a[href^="withdraw.html"]');
     if (out) { e.preventDefault(); e.stopPropagation(); say.classList.add('note--refuse');
       tell((out.getAttribute('data-sel-act') === 'cash' ? 'Cash out' : 'Send to Steam') + ' is closed while withdrawals are paused. The reason is at the top of this page.'); return; }
-    if (e.target.closest('[data-sel-all]')) { picks().forEach(function (i) { i.checked = true; }); tell(''); paint(); return; }
-    if (e.target.closest('[data-sel-none]')) { picks().forEach(function (i) { i.checked = false; }); tell(''); paint(); return; }
+    if (e.target.closest('[data-sel-all]')) { picks().forEach(function (i) { i.checked = true; }); drop(); tell(''); paint(); return; }
+    if (e.target.closest('[data-sel-none]')) { picks().forEach(function (i) { i.checked = false; }); drop(); tell(''); paint(); return; }
     var a = e.target.closest('[data-sel-act]'); if (!a) return;
-    var t = on(), kind = a.getAttribute('data-sel-act'); say.classList.add('note--refuse');
+    var t = on(), kind = a.getAttribute('data-sel-act'); if (kind !== 'sell') drop(); say.classList.add('note--refuse');
     if (!t.length) { e.preventDefault(); e.stopPropagation(); tell('Tick an item first.'); return; }
     if (kind === 'sell') {
-      if (!say.hasAttribute('data-armed')) { say.setAttribute('data-armed', '1'); tell('Press Sell for coins again to sell ' + t.length + (t.length === 1 ? ' item.' : ' items.'));
-        setTimeout(function () { say.removeAttribute('data-armed'); }, 5000); return; }
-      say.removeAttribute('data-armed');
-      if (t.some(function (i) { return blind(cardOf(i)); })) { tell('Not sold: one item has a value that cannot be read right now. Untick it to sell the rest.'); return; }
+      if (t.some(function (i) { return blind(cardOf(i)); })) { drop(); tell('Not sold: one item has a value that cannot be read right now. Untick it to sell the rest.'); return; }
+      if (!say.hasAttribute('data-armed')) { say.setAttribute('data-armed', '1'); tell('Press Sell again to sell ' + t.length + (t.length === 1 ? ' item' : ' items') + ' for ' + f2(t.reduce(function (n, i) { return n + val(i); }, 0)) + ' coins.');
+        asking = setTimeout(function () { drop(); tell(''); }, 5000); return; }
+      drop();
       var got = 0; t.forEach(function (i) { got += sell(cardOf(i)); });
       paint(); tell('Sold ' + t.length + (t.length === 1 ? ' item' : ' items') + ', +' + f2(got) + ' coins.'); say.classList.remove('note--refuse'); return;
     }
