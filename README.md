@@ -46,13 +46,19 @@ python3 handoff/tools/serve.py
 
 **All thirteen stages are closed.** The whole product is in colour: 19 of 19 screens, 133 of 133 grey pages. [The last stage and its contract](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#contract) · [the last audit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/audit-close.html)
 
-**After the handoff:** seventeen batches are done. `D-341`: backlog 55, 57, 67 and 68. `D-342`: 43, 45, 49 and 50. `D-343`: 44, 46 and 51. `D-344`: 38, the daily cases. `D-345`: 32 and 41, one visit is one account and a picture for a shared result. `D-346`: 34 in part, lighter pages. `D-347`: 48, the case covers stay. `D-348`: 33, 52 and 53. `D-349`: two to five cases stop on what they won. `D-350`: the account on a phone, 15 findings. `D-351`: 56 and 69, contrast, and the founder's two notes on the account. `D-352`: 54, text enlarged in the browser. `D-353`: 42 and 64, the comments of the system in English. `D-354`: 47, the letter about a late withdrawal and an address for it in Settings. `D-355`: 39 and 65, no return is called tested, and the sample person has one list of rounds. `D-356`: 66 and 70, a ledger row on a phone has room for a second figure. `D-357`: 25, 28 and 30, Open stays at hand on a phone, the trip to Steam and the recount of a round are seen. `D-358`: 60 and 71, an appeal speaks of any decision, and a sign in by Google, Discord or X that fails has its page.
+**After the handoff, 23 to 25 December 2026:** seventeen small batches are done and published. They corrected what the handoff had left as debts, on a phone above all: the account, opening several cases, withdrawals, signing in, appeals, larger text, lighter pages. Each has its record, `D-341` to `D-358`, in [the decisions](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html).
 
-**Next:** not chosen yet. The open rows stand in [the backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog).
+**Next, proposed and not yet agreed:** walk the product in Firefox and list what breaks before anything is changed; then Home on a 1920 screen, where nine drops stand eight and one and the ticker ends early (backlog 37). The rest is in [the backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog).
 
-**Waiting for the founder:** with a lawyer, what happens to money and items when a restriction is upheld, which countries open and where an appeal goes after a refusal; the real domain, a live source for the footer's figures; how upgrades and rakeback work. Nine questions in all, in [Not decided](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#open).
+**Waiting for the founder:**
+- the real domain (40), a live source for the footer's figures (35), the social addresses (37);
+- whether an account made with Google may open with a linked Steam;
+- how upgrades and rakeback work;
+- with a lawyer: money and items when a restriction is upheld (36), which countries open, the identity check, where an appeal goes after a refusal, which address a letter may use.
 
-**Not checked yet:** a real iPhone, Firefox and a screen reader.
+Ten questions in all, two of them for the engineer alone, in [Not decided](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#open).
+
+**Not checked yet:** Firefox and a screen reader. On a real iPhone the founder walked a part of the screens on 24 December 2026; the rest is open.
 
 ## Status
 
