@@ -982,3 +982,5 @@ Inherited from `0.13`. Nothing below re-decides a row of that register.
 **Updated 23 December 2026, `D-327`:** Open reads the limits set on Responsible play and refuses with the reason and the end date; the hash shown before an open is that round's own; the value of items held moves with a win and a sale.
 
 **Updated 24 December 2026, `D-357`:** the bar of section 14 is drawn. Under 830px of the page's column, while Open is off the screen, a bar above the mobile bar carries the count, RTP, the total and the act. A press brings the page to the stage first, then opens; an open that would be refused goes to its reason. It is gone while a case rolls and over an outcome.
+
+**Updated 26 December 2026, `D-359`:** the card grid of the drop table never leaves one card alone in its last row from four a row up; the row takes fewer instead.

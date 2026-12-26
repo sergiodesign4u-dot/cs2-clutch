@@ -135,7 +135,7 @@
     try { navigator.clipboard.writeText(v.replace(/^ID\s+/, '')).then(function () { said('Copied', true); }, function () { said('Not copied, select it by hand', false); }); } catch (e) { said('Not copied, select it by hand', false); } }
 
   /* the ticker, D-235 as v4 has it (wireframes/_nav.js arrive, rare.js pace, idle.js slide): a new drop arrives at the front and the row
-     slides one place to make room, the oldest leaving past the far edge, 24 kept. The arrivals replay the sample rows oldest first, D-124, in
+     slides one place to make room, the oldest leaving past the far edge, 24 kept, and more where the strip is wider than they are (D-359). The arrivals replay the sample rows oldest first, D-124, in
      runs of one to three close together (450 to 800ms), then a pause (1.6 to 3.8s); after four to six of them a held breath (2.6 to 3.5s)
      and one of the three rare drops in turn (template.ticker__rare), which keeps the strip to itself for 4.2 to 5.4s, founder of 1 Nov 2026:
      "4-5 ordinary ones, then one rare ... make the pace not quite so even". Nothing arrives while the strip is held, pointed at or
@@ -150,8 +150,11 @@
     [].forEach.call(run.querySelectorAll('a'), function (a) { var r = a.getBoundingClientRect(); if (r.right > clip.right + 1 || r.left < clip.left - 1) a.setAttribute('tabindex', '-1'); else a.removeAttribute('tabindex'); });
   }
   if (ticker && run) {
-    hold(reduce); reach(); addEventListener('resize', reach);
     var KEEP = 24, SAMPLE = [].slice.call(run.children).map(function (n) { return n.cloneNode(true); }), next = SAMPLE.length - 1;
+    function past(l) { return !l || l.getBoundingClientRect().right >= (run.parentElement || run).getBoundingClientRect().right; }
+    function fill() { for (var i = 0; SAMPLE.length && i < 60 && !past(run.lastElementChild); i++) run.appendChild(SAMPLE[run.children.length % SAMPLE.length].cloneNode(true)); } // on a wide screen the row reaches the strip's end from the first moment, D-359
+    function fit() { fill(); reach(); }
+    hold(reduce); fit(); addEventListener('resize', fit);
     var tpl = ticker.querySelector('template.ticker__rare'), RARE = tpl ? [].slice.call(tpl.content.children) : [];
     var left = 4 + Math.floor(Math.random() * 3), burst = 0, turn = 0;
     function between(a, b) { return a + Math.random() * (b - a); }
@@ -175,7 +178,7 @@
         li.classList.add('is-new');
         li.addEventListener('animationend', function f(e) { if (e.target === li) { li.classList.remove('is-new'); li.removeEventListener('animationend', f); } });
         run.insertBefore(li, run.firstChild);
-        while (run.children.length > KEEP) run.removeChild(run.lastChild);
+        while (run.children.length > KEEP && past(run.lastElementChild.previousElementSibling)) run.removeChild(run.lastElementChild);
         if (M) { M.mark(tile); if (p.rare) M.land(tile); }
         slide(li); wait = p.wait; setTimeout(reach, 450);
       }

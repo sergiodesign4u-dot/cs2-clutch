@@ -50,5 +50,8 @@ const held = mine.rounds.filter(m => m[1] === 'held');
 ['account.html', 'account-restricted.html', 'account-degraded.html', 'cashout-dialog.html'].forEach(f => hold(f, held, page(f).split(/(?=<li[^>]*data-key=)/).slice(1), (r, st, k) =>
   ['data-key="' + k + '"', r.w + ' ' + r.s + ' ' + wearOf(r)].concat(f === 'account-degraded.html' && k === 'awp' ? [] : [r.now + ' Value now', 'data-v="' + r.now + '"'])));
 const sum = held.reduce((a, m) => a + +rec(m[0]).now, 0).toFixed(2), head = /data-money="held"[\s\S]*?<\/span>([\d.]+)</.exec(page('account.html')); if (!head || head[1] !== sum) bad.push('account.html: value of items held ' + (head && head[1]) + ', the list ' + sum);
+/* the table of a case says how many cards it holds, so its last row never keeps one alone (D-359, data-table.css) */
+fs.readdirSync(dir).filter(f => f.endsWith('.html')).forEach(f => page(f).split('<div class="data-table data-table--drops">').slice(1).forEach(t => { t = t.slice(0, t.indexOf('</table>'));
+  const has = (t.match(/class="drop-card[ "]/g) || []).length, says = +(/data-items="(\d+)"/.exec(t) || [])[1]; if (has !== says) bad.push(f + ': the table says ' + says + ' items and holds ' + has); }));
 console.log(rows + ' rows of the sample person, ' + mine.rounds.length + ' rounds declared, ' + sum + ' held');
 console.log(tiles + ' tiles, ' + Object.keys(C).length + ' cases, ' + Object.keys(R).length + ' rounds, ' + bad.length + ' errors'); bad.forEach(b => console.log('  ' + b)); process.exit(bad.length ? 1 : 0);

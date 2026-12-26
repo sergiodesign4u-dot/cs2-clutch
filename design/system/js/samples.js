@@ -349,7 +349,7 @@
 
     var tbl = main.querySelector('.data-table--drops table'), g0 = tbl.querySelector('tbody').cloneNode(true), row0 = g0.querySelectorAll('.drop-card'), mk = g0.querySelector('.drop-card__mkt').cloneNode(true), at = 0;
     row0 = row0[row0.length - 1].cloneNode(true); tbl.querySelectorAll('tbody').forEach(function (b) { b.remove(); });
-    text('caption', 'Every item in ' + C.n + ' with its chance, value and ticket range', tbl);
+    text('caption', 'Every item in ' + C.n + ' with its chance, value and ticket range', tbl); tbl.setAttribute('data-items', rows.length);
     var tiers = [5, 0, 1, 2, 3, 4].map(function (i) { var t = TIERS[i]; var of = rows.filter(function (r) { return r[3] === i; }); return { n: t[0], r: t[1], of: of, ch: of.reduce(function (a, r) { return a + r[4]; }, 0), avg: of.reduce(function (a, r) { return a + r[4] * r[5]; }, 0) }; }).filter(function (t) { return t.of.length; });
     tiers.forEach(function (t) {
       var b = g0.cloneNode(true); b.querySelectorAll('.drop-card').forEach(function (x) { x.remove(); });

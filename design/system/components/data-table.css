@@ -34,6 +34,16 @@
 .data-table--drops .data-table__group { display: contents; }
 .data-table--drops .data-table__tier { display: none; }
 @container page (width < 35.5rem) { .data-table--drops .data-table__t { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); } }
+.data-table--drops { container: drops / inline-size; }
+/* no card alone in the last row, D-359: where as many cards as fit would leave one over, the row takes fewer. The count is the table's own
+   data-items, written in the page and by samples.js; each threshold is the width where one more card of 176px and its 12px gap fits, 4 to 8 a row,
+   and it is read from the grid's own box (drops), not the page column, whose padding changes with the window.
+   Under four a row a count of seven leaves one whatever is done, so the grid is left as it is there. */
+@container drops (46.25rem <= width < 58rem) { .data-table--drops .data-table__t:is([data-items="5"], [data-items="9"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container drops (58rem <= width < 69.75rem) { .data-table--drops .data-table__t:is([data-items="6"], [data-items="11"]) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container drops (69.75rem <= width < 81.5rem) { .data-table--drops .data-table__t[data-items="7"] { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@container drops (81.5rem <= width < 93.25rem) { .data-table--drops .data-table__t[data-items="8"] { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@container drops (width >= 93.25rem) { .data-table--drops .data-table__t[data-items="9"] { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
 /* the ledger: the keys over the columns, each row a band of the drop card's ground, figures at the end */
 .data-table--ledger .data-table__t { border-spacing: 0 var(--space-2); }

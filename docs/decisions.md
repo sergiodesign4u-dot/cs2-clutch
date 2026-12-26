@@ -9682,3 +9682,17 @@ The atoms keep their places for their own reason: a component measures its neare
 **Rejected:** a list of decisions on the form, since `support.md` section 3 forbids a selector that rewrites the fields; four more pages that would repeat two.
 
 **Left as it is:** the pages of an answer speak of a restriction. A guest gets the answer by e-mail.
+
+## D-359. Firefox walked, and three things on a wide screen
+
+26 December 2026. **The founder's yes to the recommendations** (translated): the title and backlog 37 in one batch, the third finding into the backlog. Backlog 37 in part, 59 in part, 72 new.
+
+**The walk.** Firefox 153 beside Chromium, on the local copy: 147 states at six widths, 20 opens, 17 acts, 26 keyboard runs. No page and no act is broken. Fewer frames were counted at 1440 than in Chromium, but the browser ran without a window and perhaps without the graphics card, so it is a suspicion until a person looks at an ordinary Firefox. It stands in row 59.
+
+**No card alone in the last row.** Row 37 said nine drops stand eight and one. It is the case screen's "What is in this case", not Home, and the same happened at ordinary widths: four, four and one at 1280, five and one at 1440. The table now says how many items it holds, and where one card would be left over the row takes fewer. Under four a row nothing changes: a count of seven leaves one whatever is done.
+
+**The live drops reach the strip's end.** Twelve samples ended early at 1920. The row fills itself from the same samples to the end of the strip, at the start and when the window widens.
+
+**"What this case pays" keeps two lines.** In Firefox it broke in three at 1440; from 1680 it did so in every browser. The size grows a little slower and stops at 22px, not 24.
+
+**Rejected.** A cap on the number of columns: it cures nine and leaves seven and eight with one alone. A script that counts the columns: the grid would jump after the page is drawn.

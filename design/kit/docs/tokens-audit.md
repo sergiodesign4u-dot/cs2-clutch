@@ -1998,3 +1998,9 @@ Live and unworn references counted as in finding 6; the surfaces of live referen
 | `--outcome-cap-s`, `--outcome-cap-m`, `--outcome-cap-win` | none | 14px, 18px, 34px | the won card keeps its size, and the multiple's tab covered the value |
 | `--outcome-name` | 1.375rem | `min(1.375rem, 26px)` | the same card |
 | `--limits-period` | 136px | `max(136px, 8.5rem)` | "per week" broke in two at a larger text |
+
+**26 December 2026, `D-359`.** Variable, was, becomes, why.
+
+| Variable | Was | Becomes | Why |
+|---|---|---|---|
+| `--money-strip-pays-title` | `clamp(1.1875rem, 2cqw, 1.5rem)` | `clamp(1.1875rem, 1.9cqw, 1.375rem)` | the title broke in three lines in its stub: at 1440 in Firefox, from 1680 in every browser |
