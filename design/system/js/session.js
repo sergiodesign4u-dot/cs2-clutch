@@ -77,7 +77,12 @@
     var top = body.rows[0]; rows.slice().reverse().forEach(function (x) { var r = top.cloneNode(true); r.cells[0].textContent = DAY + ', ' + x.at; fill(r, r.cells, x); body.insertBefore(r, top); });
     counted(id, body.rows.length, one);
   }
-  ledger('h2-deposits', V.dep, 'deposit', function (r, c, x) {
+  ledger('h2-deposits', V.dep, 'payment', function (r, c, x) {
+    if (x.why) { /* it waits on the network, the reseller or Steam (D-361) */
+      if (x.none) c[1].textContent = x.none; else c[1].lastChild.nodeValue = M(x.a);
+      var pic = r.querySelector('.data-table__pic'), st = r.querySelector('.data-table__state'), nm = r.querySelector('.data-table__what > span:last-child'), y = d.createElement('span'); if (x.skin) pic.classList.remove('data-table__pic--mark'); pic.querySelector('img').src = x.pic; nm.textContent = x.m;
+      if (x.sub) { var sm = d.createElement('small'); sm.textContent = x.sub; nm.appendChild(sm); }
+      st.textContent = 'Crediting'; y.className = 'data-table__why'; y.textContent = x.why + ' Nothing is lost.'; st.appendChild(y); c[4].textContent = x.ref; c[5].textContent = 'Not available'; return; }
     c[1].lastChild.nodeValue = M(x.a); r.querySelector('.data-table__pic img').src = 'system/marks/' + x.m.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.svg'; r.querySelector('.data-table__what > span:last-child').textContent = x.m;
     r.querySelector('.data-table__state').textContent = 'Complete'; c[4].textContent = x.ref; c[5].textContent = x.pay;
   });

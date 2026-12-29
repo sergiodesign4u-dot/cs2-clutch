@@ -144,7 +144,7 @@
 .footer__legal { flex: 1 1 var(--footer-legal-basis); text-align: left; }
 .footer__legal > p { margin: 0; color: var(--text-meta-on-plate); font-size: var(--footer-legal); line-height: 1.5; }
 .footer__legal > p + p { margin-top: var(--space-1); }
-.footer__lang { position: relative; z-index: 3; flex: 0 0 auto; }
+.footer__lang { position: relative; z-index: 3; flex: 0 0 auto; margin-left: auto; } /* at the end of its line when the row wraps too, so its list, which opens from its end, stays on the page (D-361) */
 .footer__fine { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1-5) var(--space-5-5); color: var(--text-meta-on-plate); font-size: var(--size-chip); letter-spacing: var(--tracking-snug); text-transform: uppercase; }
 
 /* narrower: the footer's own width decides. The block's own custom properties take the values their declarations above name for each width */
@@ -173,6 +173,9 @@
   .footer__pay { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer__row { justify-content: center; }
   .footer__legal { text-align: center; }
+  /* centred, the list is centred with it: from its end it ran past the left edge of a phone (D-361). Not by translate, which the lift moves */
+  .footer__lang { margin-left: 0; }
+  .footer__lang .popover__panel { left: calc(50% - min(var(--popover-lang-menu), 100vw - 2 * var(--space-4)) / 2); right: auto; }
 }
 @media (width < 56.25rem) {
   .footer { --footer-light-inset: 0; --footer-light-h: 140px; padding: 0 0 var(--space-4); }

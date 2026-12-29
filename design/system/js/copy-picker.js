@@ -156,15 +156,20 @@
   }
   /* what the press settled travels to the clock in this tab's own store, the grey's mountClockStruck (D-155): which copies, at what price, and on a
      second send what the first one had already added. With no store the clock shows its own sample. */
+  var sent = false; /* one press is one withdrawal (D-361): a second one while the page leaves does nothing, and a page come back to from the cache is read anew */
+  window.addEventListener('pageshow', function (e) { if (e.persisted && sent) location.reload(); });
   function strike(items, prior, hist) {
+    if (sent) return; sent = true;
     var d = -(prior || 0), ours = 0, i; items.forEach(function (x) { d += SHELF[x.k].ours - x.p; ours += SHELF[x.k].ours; });
     i = S.change(function (s) { s.wd.push({ items: items, prior: prior || 0, hist: hist || '', over: OVER, ref: 'wd-8840c' + (s.wd.length + 1) });
       if (!OVER) { s.bal += d; s.held -= ours; items.forEach(function (x) { s.gone[x.k] = 'sending'; }); } return s.wd.length - 1; });
     location.href = (hist ? 'withdraw-clock.html' : 'withdraw-checks.html') + (i ? '?wd=' + i : ''); } /* our checks come first, and until they end it can be canceled (D-333, D-343); an offer sent again has passed them */
   var again = document.querySelector('[data-wd-again]');
   if (again) again.addEventListener('click', function (e) { e.preventDefault();
-    if (noTrade()) { var n = document.querySelector('[data-again-refuse]'); if (!n) { n = el('p', 'note note--refuse'); n.setAttribute('role', 'status'); n.setAttribute('data-again-refuse', ''); again.parentNode.after(n); } n.innerHTML = NO_TRADE + ', then send it again.'; if (window.KitAppear) KitAppear(n); return; }
-    var h = document.querySelector('[data-wd-record]'), k = again.getAttribute('data-wd-again'), o = SHELF[k].offers[0]; strike([{ k: k, p: o[0], f: o[1] }], +again.getAttribute('data-wd-prior'), h ? h.innerHTML : ''); });
+    if (sent) return;
+    var k = again.getAttribute('data-wd-again'), went = S.get().gone[k], no = went ? SHELF[k].w + ' ' + SHELF[k].s + ' ' + WENT[went] + '. It is no longer in My items, so it cannot be sent from here.' : noTrade() ? NO_TRADE + ', then send it again.' : ''; /* what has left My items is not sent twice (D-361) */
+    if (no) { var n = document.querySelector('[data-again-refuse]'); if (!n) { n = el('p', 'note note--refuse'); n.setAttribute('role', 'status'); n.setAttribute('data-again-refuse', ''); again.parentNode.after(n); } n.innerHTML = no; if (window.KitAppear) KitAppear(n); return; }
+    var h = document.querySelector('[data-wd-record]'), o = SHELF[k].offers[0]; strike([{ k: k, p: o[0], f: o[1] }], +again.getAttribute('data-wd-prior'), h ? h.innerHTML : ''); });
 
   function good(st) { return st && st.items && st.items.length && st.items.every(function (i) { return SHELF[i.k]; }) ? st : null; }
   var AT = (/[?&]wd=(\d+)/.exec(location.search) || [])[1]; function which() { return AT === undefined ? S.get().wd.length - 1 : +AT; }
@@ -191,11 +196,14 @@
   /* the ledger of withdrawals holds what this visit sent, while our checks run or after it was canceled */
   function ledger() {
     var body = document.querySelector('[aria-labelledby="h2-withdrawals"] tbody'), all = S.get().wd; if (!body || !all.length || !body.rows.length) return;
+    /* an offer sent again is the same withdrawal going on: its new row takes the place and the reference of the expired one (D-361) */
+    var past = body.querySelector('a[href^="withdraw-offer-expired"]'), pastRow = past && past.closest('tr'), pastRef = pastRow && all.some(function (st) { return st.hist && good(st); }) ? pastRow.cells[5].textContent : '';
     var first = body.rows[0]; all.map(function (st, n) { return [st, n]; }).reverse().forEach(function (z) { var st = z[0]; if (!good(st)) return; st.items.forEach(function (i) {
       var s = SHELF[i.k], r = first.cloneNode(true), c = r.cells; c[0].textContent = '21\u00a0Aug\u00a02026, 09:31'; r.querySelector('.data-table__pic').style.setProperty('--item-tier', 'var(--bg-rarity-' + s.tier + ')'); r.querySelector('img').src = base + 'concept/assets/skins/' + s.img + '.webp';
       var n = r.querySelector('.data-table__what > span:last-child'); n.firstChild.textContent = s.w + ' ' + s.s; n.querySelector('small').textContent = s.wear; c[2].lastChild.textContent = fmt(s.ours);
       var t = r.querySelector('.data-table__state'), a = el('a', 'link', 'Open the record'); a.href = (st.hist ? 'withdraw-clock.html' : 'withdraw-checks.html') + '?wd=' + z[1]; t.textContent = st.off ? 'Canceled by you' : st.hist ? 'Offer sent' : 'Our checks'; if (!st.off && !st.hist) add(t, el('span', 'data-table__why', 'You can cancel until the copy is bought.')); add(t, a);
-      c[4].textContent = st.off ? 'Nobody' : st.hist ? 'You' : 'Us'; c[5].textContent = st.ref; body.insertBefore(r, first); }); });
+      c[4].textContent = st.off ? 'Nobody' : st.hist ? 'You' : 'Us'; c[5].textContent = st.hist && pastRef ? pastRef : st.ref; body.insertBefore(r, first); }); });
+    if (pastRef) pastRow.remove();
     var sub = document.querySelector('[aria-labelledby="h2-withdrawals"] .sec-head__sub'); if (sub) sub.textContent = body.rows.length + ' withdrawals';
   }
 

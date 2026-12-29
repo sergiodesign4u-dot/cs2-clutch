@@ -23,11 +23,11 @@
     return { cell: c, order: i, name: c.getAttribute('data-name'), cost: p ? parseFloat(p) : null, risk: c.getAttribute('data-band'), type: c.closest('.shelf-sec').getAttribute('data-type') };
   });
   /* the balance is the header's own figure, the one declaration */
-  var tpl = d.getElementById('shell-account'), fig = tpl && tpl.content.querySelector('.header__fig .fig__v');
+  var tpl = d.getElementById('shell-account'), fig = (account && d.querySelector('.header__end .header__fig .fig__v')) || (tpl && tpl.content.querySelector('.header__fig .fig__v')); /* as the header shows it now, after what this visit opened and paid (D-361) */
   var BAL = fig ? parseFloat(fig.textContent.replace(/[^\d.]/g, '')) : 0;
   var TYPES = ['All', 'Featured', 'Community', 'Classic'], SORTS = ['', 'low', 'high'];
 
-  if (account) all('.fav[data-liked]').forEach(function (b) { b.setAttribute('aria-pressed', 'true'); }); /* signed in by ?account, the account's favourites are marked as on catalogue-account */
+  /* the account's favourites are marked by kit.js, on every screen alike (D-361) */
 
   function none() { return { risk: [], q: '', min: 0, max: TOP, liked: false, funds: false, type: 'All', sort: '' }; }
   function copyOf(f) { return JSON.parse(JSON.stringify(f)); }
@@ -35,7 +35,7 @@
     var u = new URLSearchParams(s), f = none();
     function num(k, was) { var n = parseFloat(u.get(k)); return isNaN(n) ? was : Math.max(0, Math.min(TOP, n)); }
     f.risk = (u.get('risk') || '').split(',').filter(function (r) { return /^(Low|Medium|High)$/.test(r); });
-    f.q = (u.get('q') || '').trim(); f.min = num('min', 0); f.max = num('max', TOP);
+    f.q = (u.get('q') || '').trim(); f.min = num('min', 0); f.max = num('max', TOP); if (f.min > f.max) { var hi0 = f.min; f.min = f.max; f.max = hi0; }
     f.liked = account && u.get('liked') === '1'; f.funds = account && u.get('funds') === '1';
     if (TYPES.indexOf(u.get('type')) > 0) f.type = u.get('type');
     if (SORTS.indexOf(u.get('sort')) > 0) f.sort = u.get('sort');
@@ -171,7 +171,8 @@
   function ticked(sel) { var i = $(sel, layer); return !!(i && i.checked); }
   function numOf(input, was) { var n = parseFloat(String(input.value).replace(',', '.')); return isNaN(n) ? was : Math.max(0, Math.min(TOP, n)); }
   function draft() {
-    return { risk: all('[data-risk-pick]:checked', layer).map(function (i) { return i.value; }), q: name.value.trim(), min: numOf(lo, 0), max: numOf(hi, TOP),
+    var a = numOf(lo, 0), b = numOf(hi, TOP); /* the two ends in either order are one range (D-361) */
+    return { risk: all('[data-risk-pick]:checked', layer).map(function (i) { return i.value; }), q: name.value.trim(), min: Math.min(a, b), max: Math.max(a, b),
       liked: account && ticked('[data-f-liked]'), funds: account && ticked('[data-f-funds]'), type: TYPES[chosen('type')], sort: SORTS[chosen('sort')] };
   }
   function tint() { range.style.setProperty('--fill', (range.value / TOP * 100) + '%'); }

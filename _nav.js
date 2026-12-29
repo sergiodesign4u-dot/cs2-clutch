@@ -409,6 +409,11 @@ window.NAV = [
     return a;
   }
 
+  // An old version of the product says so and leads to the current one, D-361.
+  if (/\/design\/(v\d[\w-]*|archive)\//.test(location.pathname)) {
+    var old = document.createElement('script'); old.src = BASE + 'design/_old.js'; document.body.appendChild(old);
+  }
+
   var root = el('div', 'nav-roadmap');
 
   var brand = el('div', 'nav-brand');

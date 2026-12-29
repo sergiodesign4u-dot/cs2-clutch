@@ -16,7 +16,7 @@ New to the project? Open **[the handoff page](https://sergiodesign4u-dot.github.
 | Which component do I take, and what may I not do? | [System guide](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html) and [Architecture](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/architecture.html) |
 | How does it behave on a computer, and how does it move? | [Responsive](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/responsive.html) and [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
 | Which words stand on the screen? | [Voice](https://sergiodesign4u-dot.github.io/cs2-clutch/voice/voice.html), every string in `voice/docs/microcopy.md` |
-| Why is it so? | [Decision records](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html), 359 so far |
+| Why is it so? | [Decision records](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html), 361 so far |
 | What is left undone on purpose? | [The backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog), source `design/kit/docs/backlog.md` |
 
 ## What this package is
@@ -46,7 +46,7 @@ python3 handoff/tools/serve.py
 
 **All thirteen stages are closed.** The whole product is in colour: 19 of 19 screens, 133 of 133 grey pages. [The last stage and its contract](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#contract) · [the last audit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/audit-close.html)
 
-**After the handoff, 23 to 26 December 2026:** eighteen small batches are done and published. They corrected what the handoff had left as debts, on a phone above all: the account, opening several cases, withdrawals, signing in, appeals, larger text, lighter pages, wide screens. Each has its record, `D-341` to `D-359`, in [the decisions](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html).
+**After the handoff, 23 to 29 December 2026:** twenty small batches are done and published. They corrected what the handoff had left as debts, on a phone above all: the account, opening several cases, withdrawals, signing in, appeals, larger text, lighter pages, wide screens. Each has its record, `D-341` to `D-361`, in [the decisions](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html).
 
 **Next, proposed and not yet agreed:** the questions for a lawyer in one document. Before it, one look by the founder: does Home and the opening of a case move smoothly in an ordinary Firefox? The rest is in [the backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog).
 
@@ -54,9 +54,10 @@ python3 handoff/tools/serve.py
 - the real domain (40), a live source for the footer's figures (35), the social addresses (37);
 - whether an account made with Google may open with a linked Steam;
 - how upgrades and rakeback work;
-- with a lawyer: money and items when a restriction is upheld (36), which countries open, the identity check, where an appeal goes after a refusal, which address a letter may use.
+- with a lawyer: money and items when a restriction is upheld (36), which countries open, the identity check, where an appeal goes after a refusal, which address a letter may use;
+- the largest deposit by card in one payment.
 
-Ten questions in all, two of them for the engineer alone, in [Not decided](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#open).
+Eleven questions in all, two of them for the engineer alone, in [Not decided](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#open).
 
 **Not checked yet:** a screen reader, and how smoothly Firefox moves; its pages and acts were walked on 26 December 2026 and hold. On a real iPhone the founder walked a part of the screens on 24 December 2026; the rest is open.
 
@@ -72,7 +73,7 @@ This table and `_nav.js` are the only places where status is kept.
 | 03 | Information architecture | Done | the site map, the flows, a spec for every screen | [Sitemap](https://sergiodesign4u-dot.github.io/cs2-clutch/ia/sitemap.html) · [Flows](https://sergiodesign4u-dot.github.io/cs2-clutch/ia/flows.html) |
 | 04 | Wireframes | Done, 4 October 2026 | 133 grey pages, every screen and state of round 1 | [Overview](https://sergiodesign4u-dot.github.io/cs2-clutch/wireframes/overview.html) |
 | 05 | Voice | Done, 19 October 2026 | the voice, the glossary, every product string | [Voice](https://sergiodesign4u-dot.github.io/cs2-clutch/voice/voice.html) |
-| 06 | Concept | Done, 11 November 2026 | the logo, the brand pink, Home and the case screen in colour | [Concept](https://sergiodesign4u-dot.github.io/cs2-clutch/design/concept/concept.html) · [Home v4](https://sergiodesign4u-dot.github.io/cs2-clutch/design/v4/index.html) |
+| 06 | Concept | Done, 11 November 2026 | the logo, the brand pink, Home and the case screen in colour | [Concept](https://sergiodesign4u-dot.github.io/cs2-clutch/design/concept/concept.html) · [Home v4, an old version](https://sergiodesign4u-dot.github.io/cs2-clutch/design/v4/index.html) |
 | 07 | UI + Visual | Done, 25 November 2026 | `DESIGN.md`, eight sample screens in colour | [Screens in colour](https://sergiodesign4u-dot.github.io/cs2-clutch/design/overview.html) |
 | 08 | Tokens + Components | Done, 2 December 2026 | `design/system/`: tokens in two themes, 73 components at that stage, 81 today | [Stand](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/overview.html) |
 | 09 | Design system | Done, 4 December 2026 | one pattern, the rules of use, the guide to the system | [System guide](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html) |

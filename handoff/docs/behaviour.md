@@ -36,7 +36,7 @@ The main job. It starts on Home and ends when the person has the item, has sold 
 | 1.12 | Presses Sell, or Sell on one card of several | Sold at once, with no second question; the line beside it says it cannot be undone. The button turns into the sum received, `3.3-69`, and the balance grows | Stays | `stage.js`; `D-219` |
 | 1.13 | Presses Open again | Spends nothing. The case returns to rest with the same count and new hashes; the price must be pressed again | Step 1.6 | `stage.js`; `D-219` |
 | 1.14 | Presses Check this round | The verifier opens with this round's fields filled in and nothing computed yet. With several cases the link opens the list of rounds, each with its own link | Provably fair, Flow 4 | `stage.js`, `fair-prefilled.html`; `case.md` section 8.2 |
-| 1.15 | Presses Share this round | Opens the public page of that round. With several cases it is the round of the dearest item | The public result | `stage.js`, `result.html` |
+| 1.15 | Presses Share this round | Opens the page of that round as its owner sees it, with Copy the link and the take down (`D-361`). With several cases it is the round of the dearest item | Step 1.16 | `stage.js`, `result-owner.html` |
 | 1.16 | The owner copies the link or takes the page down | Copy answers in words under the button, also when the browser refuses. After a take down every copy of the link opens the page of `7.1-19`; publishing again restores the same address | `result-gone.html` | `result-owner.html`, `result.js`; `public-result.md` section 4 |
 
 Sending to Steam is not on the outcome. It left in `D-219`; the saved line, `3.3-73`, leads to My items, where Flow 3 starts. Section 8 of `case.md` still lists it.
@@ -134,7 +134,7 @@ It starts on Cases and ends on a case screen, where Flow 1 takes over. Source of
 | 1a.4 | Changes something in the drawer | Only the drawer's button changes: it says how many cases would be shown. The shelf stands still | Stays | `catalogue.js` |
 | 1a.5 | Presses that button | The shelf narrows. Every filter in force stands above it as a Chip with its own way off, and the address keeps the filter, so the link can be sent | Stays | `catalogue-filtered.html`, `catalogue.js` |
 | 1a.6 | A guest presses the heart on a case | Sign in opens over the shelf | Flow 1, step 1.4 | `catalogue.html`, `kit.js` |
-| 1a.7 | A signed in person presses the heart | The case joins the favorites, and the drawer can show favorites alone | Stays | `catalogue-account.html`, `catalogue.js` |
+| 1a.7 | A signed in person presses the heart | The case joins the favorites, on the shelf, on Home and on its own screen alike, and the drawer can show favorites alone | Stays | `catalogue-account.html`, `catalogue.js`, `kit.js` |
 | 1a.8 | Presses a tile | The case opens | Flow 1, step 1.2 | `catalogue.html` |
 
 ### The states of each step
@@ -186,7 +186,7 @@ It starts at Add funds in the header or at a balance that is too small, and ends
 | 2.6 | By crypto: chooses the network, copies the address, sends from their own wallet | Nothing is paid here. The network changes the address, the rate and the minimum. The bonus is counted when the coins arrive | Step 2.9 | `deposit-crypto.html`, `pay.js` |
 | 2.7 | By gift card: buys a code from a reseller, types it here | The reseller is an outside page. The code is redeemed here | Step 2.9 | `deposit-giftcards.html`, `pay.js` |
 | 2.8 | By skins: ticks items from their Steam inventory | The sum follows the ticks. Each item is credited at our value once Steam completes the trade | Step 2.9 | `deposit-skins.html`, `pay.js` |
-| 2.9 | Waits | The deposit is listed with its amount, its method and who the wait is on: the provider, the network, the reseller or Steam. It can be left and found in History, Deposits | Step 2.10 | `deposit-crediting.html`, `pay.js` |
+| 2.9 | Waits | The deposit is listed with its amount, its method and who the wait is on: the provider, the network, the reseller or Steam. It stands in History, Deposits, from the press on, as Crediting; a sum nobody knows yet reads `D361-2`. A second press while the page leaves adds nothing | Step 2.10 | `deposit-crediting.html`, `pay.js`, `session.js` |
 | 2.10 | The coins arrive | The same page says so and shows the balance, `4.1-107` | Cases, Send to Steam | `deposit-crediting.html?landed`, `pay.js` |
 
 ### The states of each step
@@ -241,7 +241,7 @@ It starts in the footer or in the account menu and ends when the limit is in for
 | 2a.2 | Sets a deposit limit or a session limit and presses Save | A first or a tighter limit applies at once. A looser one waits a day and the present one holds until then, `D329-6` | Stays; the line answers under its own row | `rp.js`; `responsible.md` section 3 |
 | 2a.3 | Starts a cool down | It applies at once. It can be made longer and never shorter, `6.1-25` | Step 2a.6 | `rp.js` |
 | 2a.4 | Presses Self exclude | A Dialog asks once: when it ends, what closes, what stays open, that nobody can end it early, `6.1-40`, `6.1-44` | Step 2a.5, or back with nothing changed | `responsible-confirm.html`; `responsible.md` section 4 |
-| 2a.5 | Starts the self exclusion | It applies at once | Step 2a.6 | `rp.js` |
+| 2a.5 | Starts the self exclusion | It applies at once, and a raise of a limit that was waiting for its day falls away (`D-361`) | Step 2a.6 | `rp.js` |
 | 2a.6 | Reads what is in force | Each limit with its end as a date. Nothing counts down | Send to Steam, Support, reading | `responsible-in-force.html`; `responsible.md` section 5 |
 
 ### The states of each step
@@ -326,7 +326,7 @@ Twelve pages of node 5.
 | 3.8 | Steam is not working | The withdrawal keeps its place, the wait is Steam's, our time limit is off meanwhile, `5.3-95`, `5.3-97` | Waits | `withdraw-steam-degraded.html` |
 | 3.8 | Withdrawals are paused | The reason in words the person can copy; the balance is frozen and not reduced, `5.3-87` | Appeal, Flow 6 | `withdraw-restricted.html` |
 | 3.8 | The restriction stays | The appeal and its answer on the record | Support. What happens to the money: row 1 below | `withdraw-restriction-upheld.html` |
-| 3.9 | The trade offer expired | The item is still theirs. Sending again settles again at today's price, and the difference is said before the press, `5.3-65`, `5.3-67` | Send again, in the same record | `withdraw-offer-expired.html` |
+| 3.9 | The trade offer expired | The item is still theirs. Sending again settles again at today's price, and the difference is said before the press, `5.3-65`, `5.3-67`. It is sent once: an item already on its way is refused beside the button, `5.3-110` | Send again, in the same record | `withdraw-offer-expired.html` |
 
 ### Checks
 
@@ -337,6 +337,7 @@ Twelve pages of node 5.
 | Cash out: something is ticked, an address is there, it fits the network, the sum reaches the smallest | On Request, in this order | The reason stands in the layer and the address field is marked | `items.js` |
 | Something is going out | On Send | Refused, `5.3-110` | `copy-picker.js` |
 | The balance covers the difference | On Send | Refused with both sums and two ways out, `D329-1` | `copy-picker.js` |
+| One press is one withdrawal | On Send and on Send again | A second press while the page leaves does nothing (`D-361`) | `copy-picker.js` |
 | The price of the copy | Read again on Send | What is shown at the press is what settles | `withdraw-offer-expired.html`; `withdrawal.md` section 1 |
 | The Steam trade link | Settings says nothing can be sent without it | Send to Steam refuses beside the button and leads to the field; the copies chosen and the items removed are kept for the way back, `D342-1` to `D342-3`. Open `settings-no-trade.html` first to see it | `settings-no-trade.html`, `withdraw.html`, `copy-picker.js`, `settings.js` |
 
@@ -465,7 +466,7 @@ Twenty nine pages of nodes 5.9, 5.10, 5.11 and 7.3.
 | What can go wrong | What must happen | Drawn? | Source |
 |---|---|---|---|
 | The profile is hidden | A stranger gets the page that says there is none, its owner the hidden one, for the visit in the prototype, `D-350`. Rounds already shared stay up, and the name stays in the live drops until Make me anonymous is on, `5.11-33` | drawn | `settings.html`, `player-hidden.html` |
-| Sound is switched in the rail and in Settings | One setting: either moves the other | drawn | `settings.js` |
+| Sound is switched in the rail and in Settings | One setting: either moves the other, and the next page keeps it | drawn | `settings.js` |
 | Delete all is pressed once and left | The question is taken back | drawn | `profile.js` |
 | The filters of Rounds and the length of the list | Paging is not drawn; no size is set | for the build | `history.md` section 9 |
 
@@ -586,7 +587,7 @@ A figure on a screen is not a promise. These stand in for numbers nobody has set
 
 ## Not decided
 
-Nothing here may be guessed by the person who builds. The founder accepted the direction of each on 23 December 2026 (`D-331`); what is missing stands in its row. Row 18 was found with the other seven flows, `D-333`. Row 22 came with the letter, `D-354`. Row 19 was found by the first exam, `D-337`, and no direction is accepted for it. "Meanwhile" is what the screens do today. Numbers do not change when a row moves to the next table.
+Nothing here may be guessed by the person who builds. The founder accepted the direction of each on 23 December 2026 (`D-331`); what is missing stands in its row. Row 18 was found with the other seven flows, `D-333`. Row 22 came with the letter, `D-354`. Row 24 came with the audit of 29 December 2026, `D-361`. Row 19 was found by the first exam, `D-337`, and no direction is accepted for it. "Meanwhile" is what the screens do today. Numbers do not change when a row moves to the next table.
 
 | # | Question | Meanwhile | Who closes it | The direction |
 |---|---|---|---|---|
@@ -600,6 +601,7 @@ Nothing here may be guessed by the person who builds. The founder accepted the d
 | 21 | How does rakeback work: the rate, what it is counted from, the rounding, the start, the end? Is it a sum owed or a bonus, which node 4.1 may not show as a total built up? Does a limit or a restriction stop its move to the balance? Is the rate shown before a deposit? What is loyalty in the same node? | Nothing: node 8.5 is `LATER` | the founder; the restriction, a lawyer | None accepted. `research/docs/aarrr.md` holds competitors' rates only; `research/docs/personas.md` wants the rate before a deposit |
 | 22 | May the address given for a receipt or to Support be used for the letter about a late withdrawal? Must an address be confirmed by a link before we write to it? | Settings saves an address without confirming it; its line says which address is used, `D354-12` | a lawyer; the confirmation, the engineer | If the answer to the first is no, only the address in Settings is used and the second sentence of `D354-12` goes |
 | 23 | A person made an account with Google and linked Steam. May they sign in with Steam? | The pages say an account opens by the way it was made; no second way in is drawn, `D-137` | the founder, with the engineer | Yes for a linked Steam, once the build can prove it is the same person; then `D358-2` names it as the other way |
+| 24 | What is the largest deposit by card or wallet in one payment? | The page names the smallest and no largest, so any sum above it goes on to the provider, `D-361` | the founder, with the payment provider | None accepted. The provider sets its own ceiling; ours, if lower, needs a figure and a line beside the amount |
 
 ## Decided for the build
 

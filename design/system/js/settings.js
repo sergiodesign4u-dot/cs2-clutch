@@ -28,6 +28,7 @@
   var snd = root.querySelector('[data-sound]'), rail = d.querySelector('.rail__amb .button[aria-pressed]');
   if (snd && rail) {
     var isOn = function () { return rail.getAttribute('aria-pressed') === 'true'; };
+    if (snd.checked !== isOn()) { snd.checked = isOn(); snd.dispatchEvent(new Event('change')); }
     snd.addEventListener('change', function () { if (isOn() !== snd.checked) rail.click(); });
     new MutationObserver(function () { if (isOn() !== snd.checked) { snd.checked = isOn(); snd.dispatchEvent(new Event('change')); } }).observe(rail, { attributes: true, attributeFilter: ['aria-pressed'] });
   }
@@ -70,6 +71,8 @@
   var save = root.querySelector('[data-save-url]'), url = root.querySelector('[data-url]'), say = root.querySelector('[data-url-say]');
   if (!save || !url || !say) return;
   /* what this page shows is what Send to Steam asks about: with no trade URL nothing is sent (D-333, D-342). A link refused is neither */
+  /* the link saved in this visit is the one shown again (D-361) */
+  if (url.value.trim() && url.getAttribute('aria-invalid') !== 'true') try { url.value = sessionStorage.getItem('cs2-trade-url') || url.value; } catch (e) {}
   function keep(v) { try { sessionStorage.setItem('cs2-trade', v); } catch (e) {} }
   if (d.querySelector('.shell') && url.getAttribute('aria-invalid') !== 'true') keep(url.value.trim() ? 'set' : 'none');
   function answer(text, bad) {
@@ -81,6 +84,7 @@
   var kept = url.value;
   function lit() { var on = url.value !== kept; save.classList.toggle('button--primary', on); save.classList.toggle('button--ghost', !on); }
   url.addEventListener('input', lit); lit();
+  url.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); save.click(); } });
   save.addEventListener('click', function () {
     var v = url.value.trim(), miss = [];
     if (!v) { answer('Nothing to save yet. Until this is filled in, nothing can be sent to Steam.', true); return; }
@@ -89,7 +93,7 @@
     var no = [who ? '' : 'no partner number', key ? '' : 'no token'].filter(Boolean).join(' and ');
     if (no) miss.push((path ? 'It' : 'it') + ' has ' + no);
     if (miss.length) { answer('Not saved: Steam will not accept this link. ' + miss.join(', and ') + '. Get a fresh link from Steam and paste it whole.', true); return; }
-    answer('Saved. Withdrawals go to this address.'); stamp(save); keep('set'); kept = url.value; lit();
+    answer('Saved. Withdrawals go to this address.'); stamp(save); keep('set'); try { sessionStorage.setItem('cs2-trade-url', v); } catch (e) {} kept = url.value; lit();
     var stop = url.closest('section').querySelector('.notice--stopped'); if (stop) stop.hidden = true; /* it said nothing can be sent until this is set */
     /* a person sent here by a refused Send goes back to the items they chose */
     try { var was = JSON.parse(sessionStorage.getItem('wd-kept') || 'null'); if (was && /^withdraw[\w-]*\.html/.test(was.at)) { var a = d.createElement('a'); a.className = 'link'; a.href = was.at; a.textContent = 'Back to the items you chose'; say.append(' ', a); } } catch (e) {}

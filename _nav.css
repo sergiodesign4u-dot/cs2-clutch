@@ -164,6 +164,11 @@ a.nav-sibling:hover { opacity: 1; background: rgba(255, 255, 255, 0.05); }
 .nav-scrim { position: fixed; inset: 0; z-index: 199; display: none; background: rgba(0, 0, 0, 0.6); }
 .nav-scrim.is-open { display: block; }
 
+/* the line on top of an old version of the product, design/_old.js, D-361 */
+.old-note { position: relative; z-index: 90; box-sizing: border-box; width: auto; max-width: none; margin: 0; padding: 10px 16px 10px calc(var(--nav-w) + 16px); background: var(--nav-badge); color: #1a1500; font: 500 14px/1.45 Roboto, system-ui, sans-serif; text-align: center; }
+.old-note a { color: inherit; font-weight: 700; text-decoration: underline; }
+@media (max-width: 899px) { .old-note { padding: 10px 56px 10px 16px; } }
+
 @media (max-width: 899px) {
   /* the open panel covers the strip, so its brand plate starts at the top */
   #sidebar { padding-top: 16px; transform: translateX(-100%); visibility: hidden; transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0.22s; }

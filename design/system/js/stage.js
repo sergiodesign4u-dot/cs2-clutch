@@ -409,7 +409,7 @@
       '<div class="commit__acts">' + (dark ? '' : '<button class="button button--primary button--l button--priced commit__wide" type="button" data-sell></button>') + (DAY ? '<a class="button button--ghost button--l commit__wide" href="catalogue-account.html#cat-daily">See daily cases</a>' : '<button class="button button--ghost button--l commit__wide" type="button" data-again>Open again</button>') + '</div>' + facts +
       '<p class="commit__saved">' + (n > 1 ? 'All ' + n + ' saved' : 'Saved') + ' to <a class="link" href="account.html">My items</a>, where ' + (n > 1 ? 'they' : 'it') + ' can be sent to Steam. ' + (dark ? (n > 1 ? 'They' : 'It') + ' can be sold once values can be read again.' : '<strong>Selling cannot be undone.</strong>') + '</p>' +
       '<p class="commit__links"><a class="link link--arrow" href="' + (n > 1 ? '#commit-rounds' : KitLink('fair-prefilled.html' + round(rs[0]))) + '"' + (n > 1 ? ' data-rounds' : '') + '>' + (n > 1 ? 'Check each of the ' + n + ' rounds' : 'Check this round') + '</a>' +
-      '<a class="link link--arrow" href="' + KitLink('result.html' + round(best)) + '">' + (n > 1 ? 'Share a round' : 'Share this round') + '</a>' +
+      '<a class="link link--arrow" href="' + KitLink('result-owner.html' + round(best)) + '">' + (n > 1 ? 'Share a round' : 'Share this round') + '</a>' +
       '<a class="link link--arrow" href="https://steamcommunity.com/market/" rel="external nofollow">See it on the Steam Market</a></p>';
     if (!dark) setHeld(held + got); seq += n; spare.splice(0, n);
     busy = false; wire(); if (!d.activeElement || d.activeElement === d.body || commit.contains(d.activeElement) || d.activeElement === commit) { var sb = commit.querySelector('[data-sell]') || commit.querySelector('[data-again]'); if (sb) sb.focus({ preventScroll: true }); }
@@ -442,7 +442,7 @@
     function sellOne(i) { sold[i] = true; if (keys) KitSession.leave(keys[i], vals[i], 'sold'); live.textContent = 'Sold for ' + money(vals[i]) + ' coins.'; setBalance(balance + vals[i]); setHeld(held - vals[i]); var b = prizes[i].querySelector('.outcome__sell'); if (b) { b.disabled = true; b.innerHTML = 'Sold, +' + coins(vals[i]); } }
     // one press sells (founder of 6 Nov 2026); the line under the acts says it cannot be undone
     if (sell) sell.addEventListener('click', function () { var back = sum(left()); if (!back) return; vals.forEach(function (v, i) { if (!sold[i]) sellOne(i); });
-      sell.disabled = true; sell.innerHTML = 'Sold, +' + coins(back); sell.removeAttribute('aria-label'); live.textContent = 'Sold for ' + money(back) + ' coins.'; drawSaved(); after([]); });
+      sell.disabled = true; sell.classList.remove('button--priced'); sell.innerHTML = 'Sold, +' + coins(back); sell.removeAttribute('aria-label'); live.textContent = 'Sold for ' + money(back) + ' coins.'; drawSaved(); after([]); });
     prizes.forEach(function (o, i) { var b = o.querySelector('.outcome__sell'); if (b) b.addEventListener('click', function () { if (sold[i]) return; sellOne(i); drawSell(); drawSaved(); after(prizes.map(function (p) { return p.querySelector('.outcome__sell'); })); }); });
     /* each round has its own check, in Round details: the link opens them and goes there (D-329) */
     var many = commit.querySelector('[data-rounds]');

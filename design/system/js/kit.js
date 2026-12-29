@@ -97,6 +97,22 @@
   var wide = matchMedia('(width >= 56.25rem)'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (shell && account) { var tp = d.getElementById('shell-account'), end = shell.querySelector('.header__end'); if (tp && end) end.innerHTML = tp.innerHTML; }
   if (LIVE) KitSession.draw();
+  /* sound is one setting for the visit (D-136), so the next page keeps it (D-361) */
+  var amb = rail && rail.querySelector('.rail__amb .button[aria-pressed]');
+  if (amb && LIVE) try { if (sessionStorage.getItem('cs2-sound') === '0') sound(amb, false); } catch (e) {}
+  /* the account's favourites, one list for the shelf, Home and the case screen, kept for the visit (D-361) */
+  var LIKED = ['Warsteel', 'Blacklight'];
+  function favs() { try { return LIVE && JSON.parse(sessionStorage.getItem('cs2-fav')) || {}; } catch (e) { return {}; } }
+  function favName(b) { var t = b.closest('.case-tile'), n = t ? t.querySelector('.case-tile__name') : LIVE && d.querySelector('.case-head__name'); return n ? n.textContent.trim() : ''; }
+  function drawFavs() {
+    var F = favs();
+    d.querySelectorAll('.fav:not([disabled])').forEach(function (b) {
+      var n = favName(b); if (!n) return;
+      var was = LIKED.indexOf(n) > -1, on = n in F ? F[n] : was, c = b.querySelector('.case-tile__count, .fav__count'); b.setAttribute('aria-pressed', String(on)); if (!c) return;
+      if (!b.hasAttribute('data-n')) b.setAttribute('data-n', c.textContent.replace(/\D/g, '')); c.textContent = String(+b.getAttribute('data-n') + on - was).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
+    });
+  }
+  if (account) drawFavs();
 
   function compact() { return wide.matches && shell.clientWidth <= 1440; }
   function isOpen() { return wide.matches ? !rail.classList.contains('is-closed') : rail.classList.contains('is-open'); }
@@ -393,7 +409,9 @@
     x = e.target.closest('.dialog__layer'); if (x && (e.target === x || e.target.closest('.dialog__close'))) { closeLayer(x); return; }
     x = e.target.closest('.daily__tier.is-live > .button'); if (x) { openTier(x); return; }
     x = e.target.closest('.fav'); if (x) { if (!account) { openLayer('signin-layer', x); return; }
-      var on = x.getAttribute('aria-pressed') !== 'true', c = x.querySelector('.case-tile__count, .fav__count'); x.setAttribute('aria-pressed', String(on));
+      var on = x.getAttribute('aria-pressed') !== 'true', c = x.querySelector('.case-tile__count, .fav__count'), nm = favName(x);
+      if (nm && LIVE) { var F = favs(); F[nm] = on; try { sessionStorage.setItem('cs2-fav', JSON.stringify(F)); drawFavs(); return; } catch (err) {} }
+      x.setAttribute('aria-pressed', String(on));
       if (c) { var n = parseInt(c.textContent.replace(/\D/g, ''), 10) || 0; c.textContent = String(n + (on ? 1 : -1)); } return; }
     /* a list opens on a page with no rail too, the kit's own pages among them (D-315) */
     x = rail && e.target.closest('.rail__toggle, .header__menu'); if (x) { setRail(!isOpen()); return; }
@@ -404,7 +422,7 @@
     x = e.target.closest('.popover__scrim, .popover__x, .account-menu__scrim, .account-menu__x'); if (x) { var t = x.closest('.popover, .account-menu').querySelector('.popover__trigger, .account-menu__trigger'); t.setAttribute('aria-expanded', 'false'); t.focus(); return; }
     x = e.target.closest('.popover__copy, .account-menu__copy'); if (x) { copy(x); return; }
     x = e.target.closest('.ticker__pause'); if (x) { hold(!ticker.classList.contains('is-held')); return; }
-    x = e.target.closest('.rail__amb .button'); if (x) { sound(x, x.getAttribute('aria-pressed') !== 'true'); return; }
+    x = e.target.closest('.rail__amb .button'); if (x) { var so = x.getAttribute('aria-pressed') !== 'true'; sound(x, so); if (LIVE) try { sessionStorage.setItem('cs2-sound', so ? '1' : '0'); } catch (err) {} return; }
     if (!e.target.closest('.popover__panel, .account-menu__panel')) closePops();
     if (rail && e.target.closest('.rail a[href]') && rail.classList.contains('is-open')) setRail(false);
   });

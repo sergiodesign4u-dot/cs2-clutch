@@ -150,7 +150,7 @@ The Marks column flags where screens say the same thing in different words, or w
 | G74 | footer | Support | button (link) | `WF_STR.support` | 133 pages, 19 screens | C6 | kept |
 | G75 | footer | Terms of use | link | `WF_STR.termsOfUse`, page | 133 pages, 19 screens | C8 K | kept |
 | G76 | footer | Total users | text | `_nav.js renderFooter` | 133 pages, 19 screens |  | kept |
-| G77 | footer | Upgrades | text | `_nav.js renderFooter` | 133 pages, 19 screens |  | kept |
+| G77 | footer | Upgrades | text | `_nav.js renderFooter` | 133 pages, 19 screens |  | kept in the grey; left the coloured footer with `D-327` |
 | G78 | footer | Wallet | text | `_nav.js HIST_COLS/renderFooter` | 133 pages, 19 screens |  | kept |
 | G79 | footer | © {n} CS{n} Clutch. All rights reserved | text | `_nav.js renderFooter` | 133 pages, 19 screens |  | kept |
 | G80 | footer | {n} Cases opened | link | `_nav.js renderFooter` | 129 pages, 19 screens |  | kept |
@@ -1359,7 +1359,7 @@ Grouped by node in the registry order. Pages lists every page of the screen fami
 | 5.10-35 | main | The MP9 Rose Iron you sent this morning has not been accepted yet. The page shows how long it has been. | text | page script | profile, profile-steam-down |  | kept; drawn by the grey, missed by the inventory, added by `D-314` |
 | 5.10-36 | main | Open the withdrawal | link | page script | profile, profile-steam-down |  | kept; drawn by the grey, missed by the inventory, added by `D-314` |
 | 5.10-37 | main | An open did not finish | text | page script | profile, profile-steam-down |  | kept; drawn by the grey, missed by the inventory, added by `D-314` |
-| 5.10-38 | main | Round a3f91c stopped part way. The Glock-18 is in your items and the round is checkable, so the result stands whatever the animation did. | text | page script | profile, profile-steam-down |  | kept; drawn by the grey, missed by the inventory, added by `D-314` |
+| 5.10-38 | main | Round a3f91c stopped part way. The Glock-18 is in your items and the round is checkable, so the result stands whatever the animation did. | text | page script | profile, profile-steam-down |  | kept; drawn by the grey, missed by the inventory, added by `D-314`; now `D361-4` |
 | 5.10-39 | main | Check the round | link | page script | profile, profile-steam-down |  | kept; drawn by the grey, missed by the inventory, added by `D-314` |
 | 5.10-40 | main | A payment was declined | text | page script | profile, profile-steam-down |  | kept; drawn by the grey, missed by the inventory, added by `D-314` |
 | 5.10-41 | main | Your bank refused a $20.00 deposit at 08:40. Nothing left your account and nothing was charged. | text | page script | profile, profile-steam-down |  | kept; drawn by the grey, missed by the inventory, added by `D-314` |
@@ -1954,3 +1954,7 @@ The word "tested" leaves the product: nobody outside has tested the return. The 
 | D358-7 | The appeal, any decision | Name the decision. We find the rest of the record. | under the title |
 | D358-8 | The appeal, any decision | Our reason, if we gave one; The round or transaction, if there is one | two optional fields |
 | D358-9 | The appeal, sent | We answer at the address you gave, with what we decided and why. | about a country, also: You can still browse while the appeal is open. |
+| D361-1 | My items, nothing left to tick | Nothing left to sell or send. | empty state; the line under it is `5.1-37`, the button `5.1-38` |
+| D361-2 | History, Deposits, a payment whose sum is not known | Not known yet | crypto and gift cards while they credit |
+| D361-3 | History, Deposits, who the wait is on | Waiting on Steam to complete the trade. Nothing is lost. Waiting on the reseller to confirm the code. Nothing is lost. | beside `5.9-43`, for skins and gift cards |
+| D361-4 | Profile, a message | The {item} was in your items and the round is checkable | "is" became "was" in `5.10-38`: the sample item is sold since |

@@ -105,7 +105,7 @@
     if (!layer.hidden) { d.documentElement.classList.add('has-layer'); var f0 = focusables()[0]; if (f0) f0.focus({ preventScroll: true }); }
     layer.addEventListener('click', function (e) {
       if (e.target === layer || e.target.closest('.dialog__close, [data-ex-cancel]')) { e.preventDefault(); e.stopPropagation(); closeExcl(); return; }
-      if (e.target.closest('[data-ex-go]')) { var L = get(), per = layer.querySelector('[data-ex-per]').textContent; L.excl = { per: per, until: EX_END[per] }; put(L); }
+      if (e.target.closest('[data-ex-go]')) { var L = get(), per = layer.querySelector('[data-ex-per]').textContent; L.excl = { per: per, until: EX_END[per] }; delete L.depNext; delete L.sessionNext; /* nothing loosens under an exclusion, so a raise that waits falls away (D-361) */ put(L); }
     }, true);
     d.addEventListener('keydown', function (e) {
       if (layer.hidden) return;

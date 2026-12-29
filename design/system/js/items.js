@@ -131,8 +131,9 @@
   });
 
   /* the cash out layer */
-  var co = d.getElementById('cashout-layer'), st = { net: 0 };
+  var co = d.getElementById('cashout-layer'), st = { net: 0, own: {} };
   function q(s) { return co.querySelector(s); }
+  function coList(at) { var o = q('[data-co-saved]').querySelectorAll('.popover__opt'); [].forEach.call(o, function (x, i) { x.setAttribute('aria-selected', String(i === at)); }); q('[data-co-saved] .popover__val').textContent = o[at].textContent.trim(); }
   function coPaint() {
     if (!co) return;
     var n = NETS[st.net], t = on(), v = t.reduce(function (a, i) { return a + val(i); }, 0), rec = Math.max(0, v - n.fee);
@@ -141,7 +142,8 @@
     q('[data-co-lab]').textContent = n.name + ' address';
     q('[data-co-saved]').hidden = !n.saved; q('[data-co-none]').hidden = !!n.saved;
     q('[data-co-none]').textContent = 'No saved ' + n.name + ' address on this account yet.';
-    var inp = q('[data-co-in]'); inp.value = n.saved;
+    /* the address typed for a network is that network's until the page is left; the list above the field says the same as the field (D-361) */
+    var own = st.own[st.net]; q('[data-co-in]').value = own === undefined ? n.saved : own; coList(own === undefined ? 0 : 1);
     var set = function (k, s) { q('[data-co="' + k + '"]').textContent = s; };
     set('n', t.length + (t.length === 1 ? ' item' : ' items')); set('v', f2(v) + ' coins'); set('fee', '−' + f2(n.fee) + ' coins'); set('min', f2(n.min) + ' coins');
     set('rec', f2(rec) + ' coins, $' + f2(rec) + ' at 1 coin = $1.00'); set('tick', 'In ' + n.tick);
@@ -169,8 +171,9 @@
       money(0, -v); paint(); q('[data-co-go]').disabled = true; co.querySelector('.dialog__close').focus();
     });
     q('[data-co-saved]').addEventListener('pick', function (e) {
-      var inp = q('[data-co-in]'); inp.value = e.detail.index === 0 ? NETS[st.net].saved : ''; if (e.detail.index !== 0) inp.focus();
+      var inp = q('[data-co-in]'); if (e.detail.index === 0) { delete st.own[st.net]; inp.value = NETS[st.net].saved; } else { st.own[st.net] = st.own[st.net] || ''; inp.value = st.own[st.net]; inp.focus(); }
     });
+    q('[data-co-in]').addEventListener('input', function (e) { if (e.target.value === NETS[st.net].saved) delete st.own[st.net]; else st.own[st.net] = e.target.value; coList(st.own[st.net] === undefined ? 0 : 1); });
   }
 
   /* the bar's acts and a card's Sell, before kit.js opens a layer: nothing ticked, nothing opens */
@@ -205,5 +208,11 @@
   }, true);
 
   sort(); paint();
+  /* arrived at with nothing left to tick (all sold, sent or cashed out): the empty state takes the sorting's and the bar's place, above what is still on its way (D-361) */
+  if (bar && !PAUSED && !picks().length) {
+    var none0 = d.createElement('div'); none0.className = 'empty'; none0.innerHTML = '<span class="empty__art" aria-hidden="true"><span class="icon icon--box"></span></span><div class="empty__body"><p class="empty__h">Nothing left to sell or send.</p><p class="empty__p">Open a case and the item is listed here, with its value and the price of a copy on sale.</p><div class="empty__acts"><a class="button button--primary button--m" href="catalogue-account.html">See the cases</a></div></div>';
+    list.parentNode.insertBefore(none0, list); bar.hidden = true;
+    var sb = d.querySelector('.item-grid__sort'), hint = d.getElementById('h2-items'); if (sb) sb.hidden = true; hint = hint && hint.closest('.sec-head').querySelector('.sec-head__sub'); if (hint) hint.hidden = true;
+  }
   if (co && !co.hidden) coPaint(); /* the pinned page, cashout-dialog.html: the layer open on arrival */
 })();

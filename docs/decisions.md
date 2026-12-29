@@ -9710,3 +9710,19 @@ The atoms keep their places for their own reason: a component measures its neare
 **What changes in the product:** nothing drawn. Every market is closed by default (`D-23`), and all three stay blocked. Older records and critique logs keep their wording; this record corrects them.
 
 **Rejected.** Deleting the Online Safety Act claim without a word: a later reader would bring it back from the same blog.
+
+## D-361. The audit of the whole interface: money, broken acts, and the old versions
+
+29 December 2026. **The founder's yes to the recommendations** (translated): three batches in order, a line on the old versions, Share opens the owner's page, a self exclusion cancels a waiting raise. The largest card deposit got no figure and stays open, row 24 of Not decided.
+
+**What was reported.** Add funds opened without a look, and links led to the grey pages. Both were on Home v4, a closed version from stage 06 that the roadmap and README still open. It draws itself through `wireframes/_nav.js`, which went on growing after it. The current product had neither fault: 147 states and 286 further addresses, no link into `wireframes/`.
+
+**The old versions.** The pages of `design/v2-*`, `v3`, `v4` and `archive` carry a line on top, "Old version, kept as a record", with the way to the current product. Their grey links lead to the coloured screens, and Add funds goes to its page. One file, `design/_old.js`, loaded by `/_nav.js`; the pages themselves are not edited.
+
+**Money.** One press is one withdrawal, and an expired offer is sent again once: its row in History becomes the new one, with the same reference. Cash out keeps the address typed for each network until the page is left. A deposit by skins, crypto or gift card stands in History as Crediting from the press on.
+
+**Acts that broke.** Recompute answers a second press, and a refusal never stands beside an old match. The filter "I can afford" reads the balance of the header. The language list in the footer stays on the page at every width. The Upgrades counter left four system pages, as `D-327` had it leave the others. Sound is kept from page to page.
+
+**Small things.** Enter works in the promo code, the gift code, the amount and the trade link; the saved trade link is shown again; favorites are one list for the visit; a price range typed backwards is turned round; My items has an empty state when all is sold; the rail's tooltip leaves an open language list; a message in Profile opens the check of its own round; "Sold" is centred.
+
+**Rejected.** Deleting the old versions: they are the record of how the concept was chosen. Repairing their Add funds layer: a second look for a layer nobody uses. A maximum deposit of our own making: a figure of money is the founder's.

@@ -46,6 +46,7 @@
   function recount(ticket, done) {
     var go = form.querySelector('[data-fair-go]'), was = go.innerHTML, out = form.querySelector('.verify__out'), old = out && out.innerHTML, i = 0;
     if (!out) { out = d.createElement('div'); out.className = 'verify__out'; out.setAttribute('role', 'status'); form.appendChild(out); }
+    out.hidden = false;
     busy = true; go.style.minWidth = go.offsetWidth + 'px'; go.setAttribute('aria-busy', 'true'); go.innerHTML = '<span>Recomputing<span class="button__dots" aria-hidden="true"><i></i><i></i><i></i></span></span>';
     out.innerHTML = '<ol class="steps">' + STEPS.map(function (t) { return '<li class="steps__i"><span class="steps__n">' + t + '</span></li>'; }).join('') + '</ol>'; if (window.KitAppear) KitAppear(out);
     var li = out.querySelectorAll('.steps__i'); li[0].className += ' is-now is-running';
@@ -55,6 +56,8 @@
       if (i < li.length) { li[i].className += ' is-now is-running'; next(); return; }
       li[i - 1].insertAdjacentHTML('beforeend', '<span class="steps__t">' + ticket + '</span>'); setTimeout(function () { done(stay); }, 500); }, 450); })();
   }
+  /* a verdict stands for the figures it was worked out from: once others are refused it goes, so two answers never stand together (D-361) */
+  function drop() { var o = form.querySelector('.verify__out'); if (o) o.hidden = true; }
   function hexMsg(x, what) { return !x ? 'Paste the ' + what + '.' : !/^[0-9a-f]*$/i.test(x) ? 'A ' + what + ' is 0 to 9 and a to f only.' : x.length !== 64 ? 'This is ' + x.length + ' characters. A ' + what + ' is 64.' : ''; }
 
   form.addEventListener('submit', function (e) {
@@ -68,24 +71,26 @@
       'v-nonce': !v('v-nonce') ? 'Enter the nonce.' : /^\d+$/.test(v('v-nonce').replace(/,/g, '')) ? '' : 'A nonce is a whole number.'
     }, bad = false;
     Object.keys(errs).forEach(function (id) { mark(id, errs[id]); if (errs[id]) bad = true; });
-    if (bad) { var first = form.querySelector('[aria-invalid="true"]'); if (first) first.focus(); return; }
+    if (bad) { drop(); var first = form.querySelector('[aria-invalid="true"]'); if (first) first.focus(); return; }
     /* a page in a state answers as its state */
     var st = form.getAttribute('data-fair');
     if (st === 'unavailable') { say('Nothing to recompute yet: the server seed for this round is revealed when it rotates.'); return; }
     if (st === 'failed') { recount('30&#160;211', function (stay) { stay(); say('Recomputed again: 30 211. It still does not match 79 124, and the report above stands.'); }); return; }
     /* what was typed is compared with the round whose published hash it is (round 16 of the grey, D-152 answer 4) */
     var hk = Object.keys(ROUNDS).filter(function (k) { return ROUNDS[k].hash === v('v-hash').toLowerCase(); })[0];
-    if (!hk) { say('No published round has this server seed hash. Check it was copied whole, from the round you mean.'); return; }
+    if (!hk) { drop(); say('No published round has this server seed hash. Check it was copied whole, from the round you mean.'); return; }
     var RR = ROUNDS[hk], diff = [];
     [['v-seed', RR.seed, 'server seed'], ['v-client', RR.client, 'client seed'], ['v-nonce', RR.nonce.replace(/\s+/g, ''), 'nonce']].forEach(function (c) {
       var got = c[0] === 'v-nonce' ? v(c[0]).replace(/,/g, '') : v(c[0]).toLowerCase();
       if (got === c[1].toLowerCase()) return;
       diff.push(c[2]); mark(c[0], 'Not the ' + c[2] + ' published for this round.');
     });
-    if (diff.length) {
+    if (diff.length) { drop();
       say('Does not match this round, ' + RR.w + ' ' + RR.s + ', ' + RR.at + ': the ' + diff.join(' and the ') + (diff.length > 1 ? ' differ' : ' differs') + ' from its record. Nothing was recomputed from a mix of two rounds.');
       return;
     }
-    recount(RR.ticket, function () { location.href = KitLink('fair-matched.html' + (hk === 'ak' ? '' : '?round=' + hk) + '#check'); });
+    recount(RR.ticket, function (stay) {
+      if (/fair-matched\.html$/.test(location.pathname) && hk === key) { stay(); if (window.KitAppear) KitAppear(form.querySelector('.verify__out')); return; } /* the answer is this page already: the same address does not load again (D-361) */
+      location.href = KitLink('fair-matched.html' + (hk === 'ak' ? '' : '?round=' + hk) + '#check'); });
   });
 })();

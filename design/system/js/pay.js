@@ -46,6 +46,13 @@
   }
   function unsay(at) { var id = at.getAttribute('data-say-for'), p = id && at.parentNode.querySelector(':scope > [data-said="' + id + '"]'); if (p) p.hidden = true; }
   function figV(fig, text) { var v = fig && fig.querySelector('.fig__v'); if (!v) return; var t = v.lastChild; if (t && t.nodeType === 3) t.textContent = text; else v.appendChild(d.createTextNode(text)); }
+  /* a deposit that waits on somebody else stands in History from the press on, with whom it waits for (D-361); a second press while the page leaves adds nothing */
+  var away = false; window.addEventListener('pageshow', function (e) { if (e.persisted) away = false; });
+  function waits(e, rec) {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return false;
+    if (away) { e.preventDefault(); return false; } away = true;
+    KitSession.change(function (s) { var n = s.dep.length; rec.at = '09:31'; rec.ref = 'dep-4c1d' + (30 + n); s.dep.push(rec); }); return true;
+  }
   function method(pane) { var c = pane.querySelector('.chosen__v'); return c ? c.textContent : ''; }
   /* the figure of a money line whose text sits after its coin mark, a Bonus word after it (.dock__bonus-v) */
   function numAt(el, text) { if (!el) return; for (var k = el.firstChild; k; k = k.nextSibling) if (k.nodeType === 3 && k.textContent.trim()) { k.textContent = text; return; } el.insertBefore(d.createTextNode(text), el.querySelector('small')); }
@@ -157,6 +164,8 @@
   function crypto(pane) {
     var sel = pane.querySelector('.pay-panel__form .popover--select');
     if (sel) sel.addEventListener('pick', function () { net(pane, method(pane)); });
+    var done = pane.querySelector('.dock__act .button');
+    if (done) done.addEventListener('click', function (e) { var C = COINS[method(pane)]; if (C && /deposit-crediting/.test(done.getAttribute('href') || '')) waits(e, { m: 'Crypto', sub: C.tick, pic: 'system/marks/' + slug(method(pane)) + '.svg', none: 'Not known yet', why: 'Waiting on the network to confirm it.' }); });
   }
 
   /* the gift card route: Redeem refuses an empty or short code, round 14 */
@@ -165,7 +174,7 @@
     go.addEventListener('click', function (e) {
       var v = inp.value.trim();
       if (v.length >= 8 && LIM.left() === 0) { e.preventDefault(); say(acts, 'Nothing went through: your deposit limit is reached for this period.', true, true); return; }
-      if (v.length >= 8) { go.setAttribute('href', 'deposit-crediting.html?m=' + encodeURIComponent('Gift Cards')); return; }
+      if (v.length >= 8) { go.setAttribute('href', 'deposit-crediting.html?m=' + encodeURIComponent('Gift Cards')); waits(e, { m: 'Gift Cards', pic: 'system/marks/gift-cards.svg', none: 'Not known yet', why: 'Waiting on the reseller to confirm the code.' }); return; }
       e.preventDefault();
       say(acts, v ? 'That is not a whole card code. Paste it as printed on the card.' : 'Nothing went through: paste the code from the card first.', true, true);
       inp.focus();
@@ -193,7 +202,7 @@
       var on = picks.filter(function (i) { return i.checked; }), sum = on.reduce(function (a, i) { return a + val(i); }, 0), left = LIM.left();
       var why = !on.length ? 'Nothing went through: no skin is ticked.' : left === null || sum <= left ? '' : left ? 'Nothing went through: your deposit limit leaves $' + money(left) + ' this period.' : 'Nothing went through: your deposit limit is reached for this period.';
       if (why) { e.preventDefault(); say(act, why, true, true); return; }
-      if (LIM.paid && !(e.metaKey || e.ctrlKey || e.shiftKey)) LIM.paid(sum); /* skins count toward the limit as a card does (D-329) */ });
+      if (waits(e, { m: 'CS2 skins', a: sum, pic: 'concept/assets/skins/glock-18-vogue.webp', skin: true, why: 'Waiting on Steam to complete the trade.' }) && LIM.paid) LIM.paid(sum); /* skins count toward the limit as a card does (D-329) */ });
     paint();
   }
 
@@ -215,6 +224,13 @@
       cr.closest('.notice__body').innerHTML = '<h3 class="notice__h">Raise cancelled</h3><p class="notice__p"><strong>$40.00</strong> stays in force for the period.</p>';
     });
   }
+
+  /* Enter in a field presses the act beside it, as Save email does in Settings (D-361) */
+  d.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.isComposing || !e.target.matches || !e.target.matches('.pay-panel input:not([type="checkbox"]):not([type="radio"])')) return;
+    var f = e.target.closest('.pay-panel__code'), pane = e.target.closest('.pay-panel__route'), b = f ? f.querySelector('.button') : pane && (pane.querySelector('.dock__act .button') || pane.querySelector('.field__acts .button'));
+    if (b) { e.preventDefault(); if (!b.hasAttribute('aria-busy')) b.click(); }
+  });
 
   /* Copy: the value to the clipboard, the line under it says so, or says it could not */
   d.addEventListener('click', function (e) {
