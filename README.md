@@ -48,7 +48,7 @@ python3 handoff/tools/serve.py
 
 **After the handoff, 23 to 29 December 2026:** twenty-one small batches are done and published. They corrected what the handoff had left as debts, on a phone above all: the account, opening several cases, withdrawals, signing in, appeals, larger text, lighter pages, wide screens. Each has its record, `D-341` to `D-362`, in [the decisions](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html).
 
-**Next, proposed and not yet agreed:** the questions for a lawyer in one document. Before it, one look by the founder: does Home and the opening of a case move smoothly in an ordinary Firefox? The rest is in [the backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog).
+**Next:** the questions for a lawyer are written, thirteen of them, and wait for the founder to send them; the document is private and is not in this repository. One look by the founder is still open: does Home and the opening of a case move smoothly in an ordinary Firefox? The rest is in [the backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog).
 
 **Waiting for the founder:**
 - the real domain (40), a live source for the footer's figures (35), the social addresses (37);
@@ -58,7 +58,7 @@ python3 handoff/tools/serve.py
 
 Ten questions in all, two of them for the engineer alone, in [Not decided](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#open).
 
-**Not checked yet:** a screen reader, and how smoothly Firefox moves; its pages and acts were walked on 26 December 2026 and hold. On a real iPhone the founder walked a part of the screens on 24 December 2026; the rest is open.
+**Not checked yet:** a screen reader, and how smoothly Firefox moves; its pages and acts were walked on 26 December 2026 and held, and the fixes of 29 December (`D-361`, `D-362`) were checked in Chromium and WebKit only. On a real iPhone the founder walked a part of the screens on 24 December 2026; the rest is open.
 
 ## Status
 
