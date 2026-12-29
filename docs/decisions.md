@@ -9726,3 +9726,17 @@ The atoms keep their places for their own reason: a component measures its neare
 **Small things.** Enter works in the promo code, the gift code, the amount and the trade link; the saved trade link is shown again; favorites are one list for the visit; a price range typed backwards is turned round; My items has an empty state when all is sold; the rail's tooltip leaves an open language list; a message in Profile opens the check of its own round; "Sold" is centred.
 
 **Rejected.** Deleting the old versions: they are the record of how the concept was chosen. Repairing their Add funds layer: a second look for a layer nobody uses. A maximum deposit of our own making: a figure of money is the founder's.
+
+## D-362. The largest deposit by card is $1,000 in one payment
+
+29 December 2026. **The founder's yes to the recommendation** (translated). It answers row 24 of Not decided, opened by `D-361`. The founder's first guess was $49,999.
+
+**What a person sees.** Under the amount: "From $5 to $1 000 per payment". Above that Pay refuses, says the largest and says a person can pay again. A deposit limit lower than $1,000 answers first with its own words, so nobody is sent to a figure their limit would refuse.
+
+**Why this figure.** The presets run from $5 to $200, so it leaves room and does not look like a mistake beside them. A typing slip, a stolen card or a refund costs at most $1,000. It fits a product that carries limits and self exclusion (`CLAUDE.md`, compliance as a constraint).
+
+**What is not known.** No case site publishes its figure that we found. Reviews of US casinos seem to name $1,000 to $2,500 by card, read in search extracts only, so `[?]`. The provider's own ceiling is unknown: if it is lower, the lower one stands.
+
+**Where it lives.** `data-max` on the Payment panel, read by `pay.js`; the line is `D362-1`, the refusal `D362-2`. On the screen the figure is written as every sum of the product is, with a space: $1 000.
+
+**Rejected.** $49,999: it invites a very large spend in one press. No maximum of our own: the person would meet the provider's refusal after leaving us. A cap for the day: that is the deposit limit's work, and the person sets it.

@@ -1,7 +1,7 @@
 /* AMOUNT FIELD, level 2 (molecule). A label, the amount with its unit, and the presets that set it; a preset is pressed while the amount is its figure.
  * Page: design/kit/amount-field.html. Stands on Deposit: the card route's amount in the Add funds dialog and its step pages (design/kit/inventory.md,
  *   Amount field).
- * Holds: Text field (.input-unit with .input--l), Segmented control (.seg, as .amount__presets). The molecule's own part is its label, the weight of the
+ * Holds: Text field (.input-unit with .input--l), Note line (.note, the smallest and the largest payment, D-362), Segmented control (.seg, as .amount__presets). The molecule's own part is its label, the weight of the
  *   amount and the wrap of the presets; the Text field and the Segmented control keep every rule and every state they have (text-field.css,
  *   segmented-control.css).
  * Reads: --text-body (the label); geometry and type from the primitives. No component token, no colour primitive read directly.

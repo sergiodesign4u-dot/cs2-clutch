@@ -182,7 +182,7 @@ It starts at Add funds in the header or at a balance that is too small, and ends
 | 2.2 | Chooses the country | The methods of that country are listed, and Settings keeps the same country, `4.1-101` | Stays | `pay.js`, `settings.js` |
 | 2.3 | Types a promo or partner code | An empty field is refused beside the button. No code exists yet, so every code answers that it was not issued | Stays | `deposit.html`, `pay.js` |
 | 2.4 | Chooses a method | Its form replaces the list in the same place, with a way back | One of 2.5 to 2.8 | `pay.js` |
-| 2.5 | By card or wallet: provider, amount, email, one declaration, then Pay | Coins, bonus and the charge follow the amount. After Pay the button waits, names the provider and locks the fields, `4.1-106` | Step 2.9 | `deposit-card.html`, `pay.js` |
+| 2.5 | By card or wallet: provider, amount, email, one declaration, then Pay | Coins, bonus and the charge follow the amount. One payment is from $5 to $1,000, `D-362`; a lower deposit limit answers first. After Pay the button waits, names the provider and locks the fields, `4.1-106` | Step 2.9 | `deposit-card.html`, `pay.js` |
 | 2.6 | By crypto: chooses the network, copies the address, sends from their own wallet | Nothing is paid here. The network changes the address, the rate and the minimum. The bonus is counted when the coins arrive | Step 2.9 | `deposit-crypto.html`, `pay.js` |
 | 2.7 | By gift card: buys a code from a reseller, types it here | The reseller is an outside page. The code is redeemed here | Step 2.9 | `deposit-giftcards.html`, `pay.js` |
 | 2.8 | By skins: ticks items from their Steam inventory | The sum follows the ticks. Each item is credited at our value once Steam completes the trade | Step 2.9 | `deposit-skins.html`, `pay.js` |
@@ -587,7 +587,7 @@ A figure on a screen is not a promise. These stand in for numbers nobody has set
 
 ## Not decided
 
-Nothing here may be guessed by the person who builds. The founder accepted the direction of each on 23 December 2026 (`D-331`); what is missing stands in its row. Row 18 was found with the other seven flows, `D-333`. Row 22 came with the letter, `D-354`. Row 24 came with the audit of 29 December 2026, `D-361`. Row 19 was found by the first exam, `D-337`, and no direction is accepted for it. "Meanwhile" is what the screens do today. Numbers do not change when a row moves to the next table.
+Nothing here may be guessed by the person who builds. The founder accepted the direction of each on 23 December 2026 (`D-331`); what is missing stands in its row. Row 18 was found with the other seven flows, `D-333`. Row 22 came with the letter, `D-354`. Row 24 came with the audit of 29 December 2026, `D-361`, and was answered the same day, `D-362`. Row 19 was found by the first exam, `D-337`, and no direction is accepted for it. "Meanwhile" is what the screens do today. Numbers do not change when a row moves to the next table.
 
 | # | Question | Meanwhile | Who closes it | The direction |
 |---|---|---|---|---|
@@ -601,7 +601,6 @@ Nothing here may be guessed by the person who builds. The founder accepted the d
 | 21 | How does rakeback work: the rate, what it is counted from, the rounding, the start, the end? Is it a sum owed or a bonus, which node 4.1 may not show as a total built up? Does a limit or a restriction stop its move to the balance? Is the rate shown before a deposit? What is loyalty in the same node? | Nothing: node 8.5 is `LATER` | the founder; the restriction, a lawyer | None accepted. `research/docs/aarrr.md` holds competitors' rates only; `research/docs/personas.md` wants the rate before a deposit |
 | 22 | May the address given for a receipt or to Support be used for the letter about a late withdrawal? Must an address be confirmed by a link before we write to it? | Settings saves an address without confirming it; its line says which address is used, `D354-12` | a lawyer; the confirmation, the engineer | If the answer to the first is no, only the address in Settings is used and the second sentence of `D354-12` goes |
 | 23 | A person made an account with Google and linked Steam. May they sign in with Steam? | The pages say an account opens by the way it was made; no second way in is drawn, `D-137` | the founder, with the engineer | Yes for a linked Steam, once the build can prove it is the same person; then `D358-2` names it as the other way |
-| 24 | What is the largest deposit by card or wallet in one payment? | The page names the smallest and no largest, so any sum above it goes on to the provider, `D-361` | the founder, with the payment provider | None accepted. The provider sets its own ceiling; ours, if lower, needs a figure and a line beside the amount |
 
 ## Decided for the build
 
@@ -622,6 +621,7 @@ Answers the screens do not show yet, `D-331`; rows 14 to 17, `D-333`. The produc
 | 15 | May a person cancel a withdrawal that is on its way? | As decided, since `D-343`: the button stands while our checks run and is gone after | Yes, until the copy is bought; after that, no |
 | 16 | What does a restriction, or a limit, do to selling and Cash out? | As decided, since `D-348`: `account-restricted.html` refuses Send to Steam and Cash out with the reason, and sells | A limit closes neither. A restriction closes Cash out and holds the balance; selling for coins may stay. A lawyer reads it before release |
 | 17 | Which country counts when the one in Settings differs from the one the check found? | As decided, since `D-348`: Settings and both refusals of the check say it | The check decides what is open; the choice in Settings only lists payment methods. A lawyer reads it before release |
+| 24 | What is the largest deposit by card or wallet in one payment? | As decided, since `D-362`: the line under the amount says it, and Pay refuses more, `D362-1`, `D362-2`. The figure is one attribute, `data-max` on the Payment panel | $1,000 in one payment, and a person may pay again. It is ours and provisional: if the payment provider's own ceiling is lower, the lower one stands in both places |
 
 ## Roll call
 

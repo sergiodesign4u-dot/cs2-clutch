@@ -1958,3 +1958,5 @@ The word "tested" leaves the product: nobody outside has tested the return. The 
 | D361-2 | History, Deposits, a payment whose sum is not known | Not known yet | crypto and gift cards while they credit |
 | D361-3 | History, Deposits, who the wait is on | Waiting on Steam to complete the trade. Nothing is lost. Waiting on the reseller to confirm the code. Nothing is lost. | beside `5.9-43`, for skins and gift cards |
 | D361-4 | Profile, a message | The {item} was in your items and the round is checkable | "is" became "was" in `5.10-38`: the sample item is sold since |
+| D362-1 | Add funds, card or wallet, under the amount | From $5 to $1 000 per payment | the field is described by it |
+| D362-2 | Add funds, card or wallet, an amount above the largest | Nothing went through: the largest single payment is $1 000. You can pay again after it. | beside Pay, as `R13`; a deposit limit lower than that answers first, `R15` |

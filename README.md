@@ -16,7 +16,7 @@ New to the project? Open **[the handoff page](https://sergiodesign4u-dot.github.
 | Which component do I take, and what may I not do? | [System guide](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html) and [Architecture](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/architecture.html) |
 | How does it behave on a computer, and how does it move? | [Responsive](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/responsive.html) and [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
 | Which words stand on the screen? | [Voice](https://sergiodesign4u-dot.github.io/cs2-clutch/voice/voice.html), every string in `voice/docs/microcopy.md` |
-| Why is it so? | [Decision records](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html), 361 so far |
+| Why is it so? | [Decision records](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html), 362 so far |
 | What is left undone on purpose? | [The backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog), source `design/kit/docs/backlog.md` |
 
 ## What this package is
@@ -46,7 +46,7 @@ python3 handoff/tools/serve.py
 
 **All thirteen stages are closed.** The whole product is in colour: 19 of 19 screens, 133 of 133 grey pages. [The last stage and its contract](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#contract) · [the last audit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/audit-close.html)
 
-**After the handoff, 23 to 29 December 2026:** twenty small batches are done and published. They corrected what the handoff had left as debts, on a phone above all: the account, opening several cases, withdrawals, signing in, appeals, larger text, lighter pages, wide screens. Each has its record, `D-341` to `D-361`, in [the decisions](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html).
+**After the handoff, 23 to 29 December 2026:** twenty-one small batches are done and published. They corrected what the handoff had left as debts, on a phone above all: the account, opening several cases, withdrawals, signing in, appeals, larger text, lighter pages, wide screens. Each has its record, `D-341` to `D-362`, in [the decisions](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html).
 
 **Next, proposed and not yet agreed:** the questions for a lawyer in one document. Before it, one look by the founder: does Home and the opening of a case move smoothly in an ordinary Firefox? The rest is in [the backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog).
 
@@ -54,10 +54,9 @@ python3 handoff/tools/serve.py
 - the real domain (40), a live source for the footer's figures (35), the social addresses (37);
 - whether an account made with Google may open with a linked Steam;
 - how upgrades and rakeback work;
-- with a lawyer: money and items when a restriction is upheld (36), which countries open, the identity check, where an appeal goes after a refusal, which address a letter may use;
-- the largest deposit by card in one payment.
+- with a lawyer: money and items when a restriction is upheld (36), which countries open, the identity check, where an appeal goes after a refusal, which address a letter may use.
 
-Eleven questions in all, two of them for the engineer alone, in [Not decided](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#open).
+Ten questions in all, two of them for the engineer alone, in [Not decided](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#open).
 
 **Not checked yet:** a screen reader, and how smoothly Firefox moves; its pages and acts were walked on 26 December 2026 and hold. On a real iPhone the founder walked a part of the screens on 24 December 2026; the rest is open.
 

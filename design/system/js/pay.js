@@ -85,6 +85,7 @@
     var go = pane.querySelector('.dock__act .button'), act = pane.querySelector('.dock__act'), terms = pane.querySelector('.field--declare'), mail = pane.querySelector('input[type="email"]');
     var box = terms && terms.querySelector('input');
     var rate = parseFloat(panel.getAttribute('data-bonus') || '5') / 100, cap = parseFloat(panel.getAttribute('data-cap') || '100');
+    var most = parseFloat(panel.getAttribute('data-max') || '1000'), range = amt.getAttribute('aria-describedby'); /* the largest single payment, and the line that says it (D-362) */
     var label = /^Pay\b/.test(go.textContent.trim()) ? null : go.textContent; // Try again keeps its words, the declined page
     function clean(v) { v = String(v).replace(/,/g, '.').replace(/[^0-9.]/g, ''); var i = v.indexOf('.'); return i > -1 ? v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, '') : v; }
     function paint() {
@@ -109,7 +110,7 @@
     }
     window.addEventListener('pageshow', function (e) { if (!e.persisted || !note) return; note.remove(); note = null; go.removeAttribute('aria-busy'); go.textContent = words; if (dock) dock.classList.remove('is-sending'); locked.forEach(function (x) { x.disabled = false; }); });
     /* the field a refusal is about is marked and tied to its reason, until it is typed in (D-329) */
-    function wrong(f, id) { [amt, mail].forEach(function (x) { if (!x) return; if (x === f) { x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-describedby', id); } else { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); } }); }
+    function wrong(f, id) { [amt, mail].forEach(function (x) { if (!x) return; if (x === f) { x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-describedby', id); } else { x.removeAttribute('aria-invalid'); if (x === amt && range) x.setAttribute('aria-describedby', range); else x.removeAttribute('aria-describedby'); } }); }
     if (mail) mail.addEventListener('input', function () { wrong(null); unsay(act); });
     amt.addEventListener('input', function () { wrong(null); var c = clean(amt.value); if (c !== amt.value) amt.value = c; unsay(act); paint(); });
     presets.forEach(function (o) { o.addEventListener('click', function () { amt.value = raw(parseFloat(o.textContent.replace(/[^0-9.]/g, ''))); wrong(null); unsay(act); paint(); amt.focus(); }); });
@@ -118,6 +119,7 @@
       var v = parseFloat(amt.value) || 0, ceil = go.hasAttribute('data-ceiling') ? parseFloat(go.getAttribute('data-ceiling')) : LIM.left();
       var why = v < 5 ? 'Nothing went through: the smallest deposit is $5.00.'
               : ceil !== null && ceil <= 0 ? 'Nothing went through: your deposit limit is reached for this period.'
+              : v > most && (ceil === null || ceil >= most) ? 'Nothing went through: the largest single payment is $' + money(most).replace(/\.00$/, '') + '. You can pay again after it.'
               : ceil !== null && v > ceil ? 'Nothing went through: your deposit limit leaves $' + money(ceil) + ' this period.'
               : mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim()) ? 'Nothing went through: the receipt needs an email address it can reach.' : '';
       var needTerms = box && !box.checked;

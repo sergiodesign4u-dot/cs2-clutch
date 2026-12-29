@@ -547,7 +547,7 @@ Eight components of stage 12 stood only in "Stage 08 step 5: the components buil
 
 | Component | Class | Level | Axes and values | Coloured | Grey pages | Contains | Since step 2 |
 |---|---|---|---|---|---|---|---|
-| Amount field | `.amount` | 2 | One form. | 3: Deposit | 3 | Text field, Segmented control | kept; D-265: Contains read from the coloured markup |
+| Amount field | `.amount` | 2 | One form. | 3: Deposit | 3 | Text field, Note line, Segmented control | kept; D-265: Contains read from the coloured markup; the line, `D-362` |
 | Case tile | `.case-tile` | 2 | Data: the case's colour (pink, blue, violet, gold, ember). | 8: Catalogue, Home | 8 | Media slot, Favourite toggle, Icon | kept; D-265: Contains read from the coloured markup |
 | Category bar | `.catbar` | 2 | One form, sticky. Its run is a Segmented control; its two glyph acts are the Button's tile at the 44px floor. | 7: Catalogue | 7 | Button, Icon, Badge, Segmented control | kept |
 | Chosen method | `.chosen` | 2 | One form. | 7: Deposit | 7 | Button | kept; D-265: Contains read from the coloured markup |

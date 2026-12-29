@@ -939,3 +939,11 @@ The caption under the headline read "200.00 for the money, 10.00 the bonus, at 1
 | `4.1-81` | {d} Best choice | {d} No fee | principle 2: a fact, not a superlative; the card total equals the amount, `D-180` |
 
 **Updated 23 December 2026, `D-327`:** Pay and Add funds read the deposit limit, a cool down and self exclusion.
+
+## Amended 29 December 2026 by `D-362`. One payment by card has a largest amount
+
+The line under the amount says "From $5 to $1 000 per payment", and Pay refuses more. A lower deposit limit answers first.
+
+| The live product | What we keep | What we change, and why |
+|---|---|---|
+| Its largest card payment is `[?]`: not recorded in `research/docs/baseline.md` | The amount field and its presets | **A largest single payment, said before the press.** Design principle 3, clarity at every risk moment, and compliance as a constraint |
