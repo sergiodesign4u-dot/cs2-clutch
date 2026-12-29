@@ -102,7 +102,7 @@ The primary activation event is the first case open. Every competitor's design c
 
 **Alternatives considered and discarded:**
 - 100% first-deposit match as a differentiator - discarded. Market actual is 5-20%; 100% would be a 5-20x outlier requiring explicit LTV modeling to justify. The v1 assumption that this was "market standard" was wrong.
-- Age-gate as optional/soft UX - discarded. UK Online Safety Act (July 2025) requires robust identity-based age verification. Age-gate must be non-optional and must be built as a compliance feature from day one.
+- Age-gate as optional/soft UX - discarded. A UK licence requires verified identity before a customer may gamble (UKGC condition 17.1.1; until `D-360` this line cited the Online Safety Act, which is `[?]` for gambling sites). Age-gate must be non-optional and must be built as a compliance feature from day one.
 
 ### What is unknown
 

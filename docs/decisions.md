@@ -9696,3 +9696,17 @@ The atoms keep their places for their own reason: a component measures its neare
 **"What this case pays" keeps two lines.** In Firefox it broke in three at 1440; from 1680 it did so in every browser. The size grows a little slower and stops at 22px, not 24.
 
 **Rejected.** A cap on the number of columns: it cures nine and leaves seven and eight with one alone. A script that counts the columns: the grid would jump after the page is drawn.
+
+## D-360. The legal research corrected against the regulators' own documents
+
+29 December 2026. **The founder's yes to the recommendations** (translated): correct both inaccuracies and add Sweden to the blocked markets.
+
+**The Netherlands.** Our files called EUR 280,000 a week a fine of November 2025. The [order](https://kansspelautoriteit.nl/sites/default/files/2024-09-03_ksa_17806_01-325-420_rust_clash_lod_1a.pdf) is of 3 September 2024: stop, or pay that sum for each week, EUR 840,000 at most. The [objection](https://kansspelautoriteit.nl/sites/default/files/2025-05-20_18821_01-359-689_rustclash_bob.pdf) was rejected on 20 May 2025. An appeal is reported; its outcome, and whether any sum was paid, are `[?]`.
+
+**The UK age check.** Our files said the Online Safety Act made checkbox age confirmation unlawful for gambling sites from 25 July 2025. The only source is a verification vendor's blog, so the claim is `[?]`. The conclusion stands on a better ground: the Gambling Commission's [licence condition 17.1.1](https://www.gamblingcommission.gov.uk/licensees-and-businesses/lccp/condition/17-1-1-customer-identity-verification) asks for verified identity before a customer may gamble.
+
+**Sweden.** The regulator [banned](https://www.spelinspektionen.se/globalassets/dokument/tillsynsbeslut/forbud/rust-clash-entertainment-ltd-forbud-att-tillhandahalla-spel-2026-04-27.pdf) the operator of Clash.gg on 27 April 2026 after examining its cases. It is the eleventh row of the register, blocked.
+
+**What changes in the product:** nothing drawn. Every market is closed by default (`D-23`), and all three stay blocked. Older records and critique logs keep their wording; this record corrects them.
+
+**Rejected.** Deleting the Online Safety Act claim without a word: a later reader would bring it back from the same blog.

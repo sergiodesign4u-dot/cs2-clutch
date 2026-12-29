@@ -18,7 +18,7 @@ Date: June 2026. Reviewer: automated self-review against Phase 6.5 criteria.
 | Key-Drop: 4.8/5 Trustpilot from 22,000+ reviews | https://cs2pulse.com/skins-gambling-guide/best-websites/keydrop-review/ | VERIFIED |
 | Hellcase: ~2M MAU, 150,000+ daily opens | https://esports.gg/news/counter-strike-2/what-is-hellcase/ | VERIFIED |
 | Hellcase withdrawal fees 4-7% total | https://cyber-sport.io/game_reviews/hellcase-withdrawal | VERIFIED |
-| KSA penalty: EUR 280,000/week against Clash.gg | https://tribuna.com/en/casino/news/2025-11-13-ksa-forces-unlicensed-skinbased-gambling-sites-to-block-dutch-players/ | VERIFIED |
+| KSA penalty: EUR 280,000/week against Clash.gg | https://kansspelautoriteit.nl/sites/default/files/2024-09-03_ksa_17806_01-325-420_rust_clash_lod_1a.pdf | CORRECTED 29 December 2026, `D-360`: a conditional order of 3 September 2024, up to EUR 840,000 |
 | Belgium: 101 unlicensed operators investigated in 2024 | https://iclg.com/practice-areas/gambling-laws-and-regulations/belgium/ | VERIFIED |
 | DCMS: 6.9M global visits to skins gambling sites in Feb 2025 | https://cms.law/en/gbr/legal-updates/inside-the-skins-gambling-surge-dcms-review-exposes-risks-and-regulatory-gaps-in-skins-gambling | VERIFIED |
 | DCMS: None of 20 audited sites implemented robust age checks | https://cms.law/en/gbr/legal-updates/inside-the-skins-gambling-surge-dcms-review-exposes-risks-and-regulatory-gaps-in-skins-gambling | VERIFIED |

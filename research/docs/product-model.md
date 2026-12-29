@@ -218,7 +218,7 @@ UKGC classification: platforms that accept real-money deposits and allow withdra
 
 ### Netherlands
 
-KSA enforcement: Clash.gg was fined EUR 280,000/week for operating without a Netherlands gambling license as of November 2025. Source: KSA enforcement decision (https://www.kansspelautoriteit.nl/actueel/nieuws/2025/november/clash-gg-boete).
+KSA enforcement: the operator of Clash.gg was ordered on 3 September 2024 to stop offering games without a Netherlands license or pay EUR 280,000 a week, up to EUR 840,000. Source: the KSA order (https://kansspelautoriteit.nl/sites/default/files/2024-09-03_ksa_17806_01-325-420_rust_clash_lod_1a.pdf). Corrected 29 December 2026, `D-360`.
 
 ### Belgium
 

@@ -50,7 +50,7 @@ Eleven fields. Each one is a field rather than a sentence because something in t
 | **Source** | The named source and its date | A ground with no source is an opinion. `CLAUDE.md`: a fact from memory or from an undated article is `[?]`, not a fact |
 | **Confidence** | Cited, inferred, or inherited with no ground | **The field that makes the audit in section 2 possible.** Without it, a row copied from a competitor reads exactly like a row read out of a statute |
 | **Minimum age** | The age that market requires | Not universally 18. Belgium raised it to 21 with effect from 1 September 2024, `research.md` section 7 |
-| **Age method** | Declaration, identity-based verification, or a stricter local requirement | The UK Online Safety Act 2023 made checkbox age confirmation unlawful for gambling sites from 25 July 2025, `research.md` section 7. A market can be open and still forbid the method our gate uses |
+| **Age method** | Declaration, identity-based verification, or a stricter local requirement | Under a UKGC licence identity is verified before a customer may gamble, condition 17.1.1, so a tick box is not enough, `research.md` section 7. A market can be open and still forbid the method our gate uses |
 | **Last verified** | The date a human last checked this row | A register with no decay date is a snapshot that reads as current forever, section 8 |
 | **Re-verification trigger** | The named event that invalidates this row early | Two are already known and dated, section 8 |
 | **Signed by** | The name of the person who took the verdict | Added 12 August 2026 by the second research pass. **The register recorded what was decided and not who is accountable for it**, and under an allowlist the whole point is that somebody chose |
@@ -65,8 +65,8 @@ The starting list is inherited from `lean-ux-canvas.md`: **Belgium, Netherlands,
 | Market | Verdict in our research | Ground, and its source in `research.md` section 7 | Confidence |
 |---|---|---|---|
 | **Belgium** | Effectively blocked. Strictest jurisdiction in the file | Belgian Gaming Commission 2018, CS:GO case opening characterised as "identical to roulette machines"; Valve disabled case opening and Market trading for Belgian users and that persists in 2026; since June 2024 court orders can compel ISPs and platforms to block; fines EUR 208 to 960,000, doubled where minors are involved. **Minimum age 21 from 1 September 2024** | **Cited** |
-| **Netherlands** | Restricted, active enforcement | KSA treats skin gambling with real-world value as illegal gambling. **EUR 280,000 per week penalty against Clash.gg and Rustclash.com, November 2025.** The Dutch Council of State 2022 loot-box ruling is recorded there as **not** applying to third-party withdrawal-capable sites | **Cited** |
-| **United Kingdom** | Restricted. Requires a UKGC licence, and the UKGC actively blocks unlicensed sites | UKGC classification turns on whether skins are tradable and act as a de facto virtual currency, Gov.uk Rapid Evidence Review. **Online Safety Act 2023: from 25 July 2025 checkbox age confirmation is no longer lawful.** DCMS review October 2025 on the category's age-check failure | **Cited** |
+| **Netherlands** | Restricted, active enforcement | KSA treats skin gambling with real-world value as illegal gambling. **KSA order of 3 September 2024 against the operator of Clash.gg and Rustclash.com: stop, or pay EUR 280,000 a week up to EUR 840,000. Objection rejected 20 May 2025.** The Dutch Council of State 2022 loot-box ruling is recorded there as **not** applying to third-party withdrawal-capable sites | **Cited** |
+| **United Kingdom** | Restricted. Requires a UKGC licence, and the UKGC actively blocks unlicensed sites | UKGC classification turns on whether skins are tradable and act as a de facto virtual currency, Gov.uk Rapid Evidence Review. **Under a UKGC licence identity is verified before a customer may gamble, condition 17.1.1, so a tick box is not enough.** That the Online Safety Act 2023 forbids the tick box to gambling sites is `[?]`, `D-360`. DCMS review October 2025 on the category's age-check failure | **Cited** |
 | **Germany** | Restricted, de facto | Interstate Treaty on Gambling 2021, plus Valve's CS X-Ray Scanner mandate for native case opening from 16 March 2026. Our own file says third-party platforms are **"expected to face"** increased geo-blocking under the same framework | **Cited, and the mechanism is a projection.** The scanner mandate is dated; the consequence for third-party platforms is an expectation in our source, not an order addressed to us |
 | **Washington** | Blocked. The most direct enforcement history in the file | Washington State Gambling Commission ordered Valve to stop allowing skin transfers for gambling, October 2016 | **Cited** |
 | **Nevada** | In the inherited list, and in our own research's recommended minimum | **None of its own.** Nevada appears in `research.md` section 7 twice: skin.club blocks Washington and Nevada, and Clash.gg blocks Idaho, Michigan, Nevada, Washington, Lithuania and the Netherlands. The Implications subsection then recommends "Washington, Nevada minimum" | **Inherited with no ground.** `[?]` |
@@ -77,11 +77,11 @@ The starting list is inherited from `lean-ux-canvas.md`: **Belgium, Netherlands,
 
 **2. The list is a partial copy of a competitor blocklist, and the copy is inconsistent.** Clash.gg blocks Idaho, Michigan, Lithuania, Nevada, Washington and the Netherlands. Our list takes Nevada from that set and leaves Idaho, Michigan and Lithuania out. **Our file holds no ground for those three either**, so their absence is exactly as unsourced as Nevada's presence. A list assembled this way cannot be audited, in either direction.
 
-**3. The operator we partly copied is the one being fined.** `research.md` records the KSA penalty against Clash.gg at EUR 280,000 per week, November 2025, and records the industry pattern in as many words: register in a permissive jurisdiction, block reactively after enforcement, do not proactively block where enforcement is less certain. **Copying a blocklist from an operator currently being penalised for where it operated is not a compliance method.** Our own research already recommends the opposite: document every jurisdiction access decision with a legal basis, not with IP-block convenience.
+**3. The operator we partly copied is the one two regulators have ruled against.** `research.md` records the KSA order against the operator of Clash.gg and the Swedish ban of 27 April 2026, and records the industry pattern in as many words: register in a permissive jurisdiction, block reactively after enforcement, do not proactively block where enforcement is less certain. **Copying a blocklist from an operator that regulators have ordered out of their countries is not a compliance method.** Our own research already recommends the opposite: document every jurisdiction access decision with a legal basis, not with IP-block convenience.
 
 ### And one finding that is about our own gate rather than the list
 
-**The gate asks for an 18+ declaration everywhere, and this register is what would tell it otherwise.** Node `2.1` carries the declaration, by `D-17`, which is correct for the markets round 1 opens. But Belgium is 21 and the UK has forbidden the checkbox since July 2025. Both are blocked at launch, so nothing is broken today. **What would break is the day a market opens without the gate asking the register what that market requires.** That is why minimum age and age method are fields here rather than a constant in `2.1`.
+**The gate asks for an 18+ declaration everywhere, and this register is what would tell it otherwise.** Node `2.1` carries the declaration, by `D-17`, which is correct for the markets round 1 opens. But Belgium is 21 and a UK licence asks for verified identity before the first game. Both are blocked at launch, so nothing is broken today. **What would break is the day a market opens without the gate asking the register what that market requires.** That is why minimum age and age method are fields here rather than a constant in `2.1`.
 
 ---
 
@@ -131,13 +131,13 @@ Verdict: **blocked, and no longer a copied row.** `[?] text not opened`, citatio
 
 **Michigan is the finding that changes the shape of the list.** Forty five orders in four months, from an official source, dated four months ago. Our inherited list carries neither Michigan nor the two beside it, and the audit above showed why: the list was assembled from a competitor's blocklist rather than from law, so it inherited that competitor's blind spots along with its verdicts.
 
-### 3.4 The recommended register: ten rows, every one with a ground
+### 3.4 The recommended register: eleven rows, every one with a ground
 
 | Market | Verdict | Ground, in one line | How obtained |
 |---|---|---|---|
 | **Belgium** | Blocked | Gaming Commission 2018, case opening "identical to roulette machines"; minimum age 21 since 1 September 2024; ISP and platform blocking orders since June 2024 | `research.md` section 7, cited there |
-| **Netherlands** | Blocked | KSA treats convertible skin gambling as illegal gambling; EUR 280,000 per week penalty against Clash.gg and Rustclash.com, November 2025 | `research.md` section 7, cited there |
-| **United Kingdom** | Blocked absent a UKGC licence | Tradable skins act as a de facto virtual currency and bring the platform inside the Gambling Act 2005; checkbox age confirmation unlawful since 25 July 2025 | `research.md` section 7, cited there |
+| **Netherlands** | Blocked | KSA treats convertible skin gambling as illegal gambling. KSA order of 3 September 2024 against the operator of Clash.gg and Rustclash.com: stop, or pay EUR 280,000 a week up to EUR 840,000. Objection rejected 20 May 2025 | **Order and decision opened**, 29 December 2026: [order](https://kansspelautoriteit.nl/sites/default/files/2024-09-03_ksa_17806_01-325-420_rust_clash_lod_1a.pdf), [objection](https://kansspelautoriteit.nl/sites/default/files/2025-05-20_18821_01-359-689_rustclash_bob.pdf) |
+| **United Kingdom** | Blocked absent a UKGC licence | Tradable skins act as a de facto virtual currency and bring the platform inside the Gambling Act 2005; identity verified before a customer may gamble, licence condition 17.1.1 | `research.md` section 7, cited there |
 | **Germany** | Blocked | Interstate Treaty on Gambling 2021, plus the CS X-Ray Scanner mandate from 16 March 2026. The consequence for third-party platforms is an expectation in our source rather than an order addressed to us | `research.md` section 7, cited there |
 | **Washington** | Blocked | Washington State Gambling Commission order to Valve, October 2016 | `research.md` section 7, cited there |
 | **Nevada** | Blocked | NRS 463.0152 with NRS 463.01862: a representative of value is an instrumentality used in a game **whether or not it may be redeemed for cash** | Search results. `[?] text not opened` |
@@ -145,14 +145,15 @@ Verdict: **blocked, and no longer a copied row.** `[?] text not opened`, citatio
 | **Idaho** | **Blocked. New** | Idaho Code 18-3801 plus a constitutional prohibition with three narrow exceptions | Search results. `[?] text not opened` |
 | **Lithuania** | **Blocked. New** | Permit required for remote gambling; regulator blacklist with DNS and payment blocking | Search results. `[?] text not opened` |
 | **Cyprus** | **Blocked. New: Cyprus issues no licence for a game of chance** | Betting Law class B excludes online casino games of chance; the NBA blocks operators offering them | **Opened live** |
+| **Sweden** | **Blocked. Added 29 December 2026, `D-360`** | Spelinspektionen banned the operator of Clash.gg from offering games in Sweden without a licence, 27 April 2026. It examined the site's cases: the payment is a stake, the prize has economic value, the result is a lottery | **Decision opened**, 29 December 2026: [decision](https://www.spelinspektionen.se/globalassets/dokument/tillsynsbeslut/forbud/rust-clash-entertainment-ltd-forbud-att-tillhandahalla-spel-2026-04-27.pdf) |
 
-**Six became ten, and the shape of the change is the point.** Not one row was added by copying anyone. Three came from law, one came from reading our own footer, and the one row that was a copy turned out to have a stronger ground than the copy knew.
+**Six became ten on 12 August 2026, Sweden made eleven on 29 December, and the shape of the change is the point.** Not one row was added by copying anyone. Three came from law, one from reading our own footer, Sweden from a regulator's decision, and the one row that was a copy turned out to have a stronger ground than the copy knew.
 
 ### 3.5 What still needs a signature, and it is a narrower question now
 
 1. **The classification question, per market.** Is this product a game of chance where we intend to operate. It is legal judgment rather than research, and every row above rests on it.
 2. **The licensing route and its cost.** Curacao under the new ordinance is the category's route and it now demands local substance from 1 January 2026. That is an operating decision with a real budget, not a filing.
-3. **Whether the category's posture survives at all.** Licence in one permissive place, block the loud jurisdictions, is exactly the model the Netherlands fined and Michigan is writing to. Our own research already recorded it as what competitors do rather than as advice.
+3. **Whether the category's posture survives at all.** Licence in one permissive place, block the loud jurisdictions, is exactly the model the Netherlands and Sweden ruled against and Michigan is writing to. Our own research already recorded it as what competitors do rather than as advice.
 4. **The operating entity.** Node `0.2` carries it as an open item with every value unresolved. This pass turns that from a form field into a decision with a legal consequence attached.
 
 
@@ -178,7 +179,7 @@ Verdict: **blocked, and no longer a copied row.** `[?] text not opened`, citatio
 
 **Three consequences, and the third one is the one nobody expects.**
 
-1. **A licence does not open a blocked market.** Not one of the ten rows in 3.4 opens under any licence in that table. The UK needs a UKGC licence, the Netherlands a KSA licence, the four US states license individually, and **Cyprus has no licence to obtain at all**. A licence decides where we may operate **from**, and which unlisted markets we may serve.
+1. **A licence does not open a blocked market.** Not one of the eleven rows in 3.4 opens under any licence in that table. The UK needs a UKGC licence, the Netherlands a KSA licence, Sweden a Swedish one, the four US states license individually, and **Cyprus has no licence to obtain at all**. A licence decides where we may operate **from**, and which unlisted markets we may serve.
 2. **Cyprus can stay in the group, but not as the operator.** Nothing in the NBA finding stops a Cypriot holding, intellectual property or employment company existing, **provided the licensed entity is the one that contracts with players, holds balances and runs the games**. Whether a Cypriot contracting entity attracts Cypriot exposure for gambling offered outside Cyprus is `[?]` and is the first question for Cypriot counsel.
 3. **A tier one licence makes the allowlist close to compulsory.** A top tier regulator supervises which markets its licensees serve. **So the licence decision and the fork in section 4 are one decision, not two**, and they should be taken in one sitting.
 
@@ -226,7 +227,7 @@ How a market moves, mapped onto the six verdict values already in section 11 so 
 **And the second pass found the property that actually decides it, which is not caution.** **Under a blocklist, a missing row grants access.** So "we have never looked at this market" and "we looked and it is fine" produce identical behaviour in the product, and the confidence field specified in section 1 becomes decoration: nothing reads it, because absence already decided. **Under an allowlist, a missing row denies access, so ignorance is free and only knowledge costs money.** That is the correct direction for a liability that is criminal in at least two of the rows we already hold.
 
 - **Michigan issued 45 cease-and-desist orders in four months to 7 April 2026**, and the release says non-compliance escalates to civil and criminal measures.
-- **The Netherlands is fining at EUR 280,000 per week**, and the operator being fined is the one whose blocklist ours was partly copied from.
+- **The Netherlands ordered the operator of Clash.gg to stop or pay EUR 280,000 a week, up to EUR 840,000, and Sweden banned it on 27 April 2026.** It is the one whose blocklist ours was partly copied from.
 - **Lithuania blocks by DNS and by payments**, and the only exit from its blacklist is a local licence.
 - **Belgium can compel ISPs, Google, Meta and Apple to block**, since June 2024.
 - **India banned real-money online games outright** from 1 May 2026, skill or chance alike, with payment blocking and a reported 7,800 platforms shut down. Search summary.

@@ -261,7 +261,7 @@
     <ol>
       <li>Trust is the only unsolved market-wide gap. Every competitor claims provably fair; none has a named third-party RNG auditor, none has robust age verification, and all have visible bot activity. The platform that builds real trust infrastructure occupies an uncontested position.</li>
       <li>The house edge hypothesis was materially wrong <strong>for mini-games</strong>, and remains untested for cases. v1 assumed a 25-40% edge across the board. Clash.gg published RTP data (90-92.8% on mini-games) shows the sustainable mini-game margin is 7-10%. Cases are a different surface and no competitor discloses their RTP, so case economics stay unknown. Round 1 ships case opening and no mini-games, which makes the untested half the half that matters.</li>
-      <li>Regulatory exposure is active and severe. UK, Netherlands, and Belgium classify this product as gambling. KSA levied EUR 280,000/week against Clash.gg in November 2025. NY AG sued Valve in February 2026.</li>
+      <li>Regulatory exposure is active and severe. UK, Netherlands, and Belgium classify this product as gambling. The KSA ordered the operator of Clash.gg to stop or pay EUR 280,000 a week, up to EUR 840,000 (3 September 2024; objection rejected 20 May 2025), and Sweden banned it on 27 April 2026. NY AG sued Valve in February 2026.</li>
       <li>The Collector segment does not drive platform design at scale. No platform in the studied set leads with odds tables or EV calculators; all lead with win animations. Source: direct observation of six landing pages, June 2026, screenshots below. This argues against a dedicated Collector feature track, not against odds transparency, which stays in the top three MVP mechanisms as table stakes.</li>
       <li>Reveal animation quality is the most direct competitive surface available. The category uses the linear reveal universally, but execution varies enormously. The baseline is flat. Key-Drop's rarity-tiered animations and Clash.gg's Champion mode set the quality bar.</li>
     </ol>
@@ -443,7 +443,7 @@
   <div class="aarrr-block">
     <div class="aarrr-left"><div class="aarrr-stage-name">Activation</div><div class="aarrr-metric">First open completion [?] 40-60%</div></div>
     <div class="aarrr-right">
-      <p><strong style="color:var(--text-primary)">Mechanics:</strong> No-deposit starter credit ($0.50-$0.70 matching market). First-deposit 10-15% match with explicit wagering terms. Age-gate as compliance requirement (UK Online Safety Act July 2025 - identity-based, not checkbox). Under 3 clicks from landing to first open.</p>
+      <p><strong style="color:var(--text-primary)">Mechanics:</strong> No-deposit starter credit ($0.50-$0.70 matching market). First-deposit 10-15% match with explicit wagering terms. Age-gate as compliance requirement (UKGC licence condition 17.1.1 - verified identity, not a checkbox). Under 3 clicks from landing to first open.</p>
       <p><strong style="color:var(--text-primary)">v_refresh update:</strong> Clash.gg's Rain system (free gems to active chat every 30 min, no deposit) raises the activation bar above a one-time starter credit. A persistent ambient free-to-play pathway is the emerging category frontier. Rain-style mechanic is Phase 2.</p>
       <p><strong style="color:var(--text-primary)">MVP decision:</strong> Build full opening experience first. Age-gate non-optional ($0.50-$0.70 starter credit in MVP). Rain-style ambient mechanic is Phase 2.</p>
     </div>
@@ -585,7 +585,7 @@
     <div class="card">
       <h4>3 Key Differences</h4>
       <p><strong style="color:var(--text-primary)">1. Withdrawal architecture.</strong> skin.club and the baseline: skins to Steam only. Hellcase: indirect fiat via ShadowPay (4-7% fees, 3-5 days). Clash.gg and CSGORoll: crypto withdrawal. The architecture determines who can use the platform beyond casual players.</p>
-      <p><strong style="color:var(--text-primary)">2. Licensing creates geo stability.</strong> Key-Drop and CSGORoll hold Curaçao licenses. Clash.gg, skin.club, Hellcase use Cyprus registration or sweepstakes framing. KSA fined Clash.gg EUR 280,000/week in Nov 2025. Licensed platforms have more stable geo-coverage under scrutiny.</p>
+      <p><strong style="color:var(--text-primary)">2. Licensing creates geo stability.</strong> Key-Drop and CSGORoll hold Curaçao licenses. Clash.gg, skin.club, Hellcase use Cyprus registration or sweepstakes framing. The KSA ordered the operator of Clash.gg to stop or pay EUR 280,000 a week, up to EUR 840,000 (3 September 2024; objection rejected 20 May 2025), and Sweden banned it on 27 April 2026. Licensed platforms have more stable geo-coverage under scrutiny.</p>
       <p><strong style="color:var(--text-primary)">3. Community features are rare and differentiated.</strong> skin.club's Community Cases is unique in the hard competitor set. Clash.gg's Champion mode is the most design-invested battle mechanic. These are the most-cited reasons users prefer specific platforms in review aggregators.</p>
     </div>
     <div class="card">
@@ -957,16 +957,25 @@
       <br><br>
       DCMS review (October 2025): 6.9 million global visits in February 2025 alone, approximately 3.93% from UK users. None of 20 audited skin gambling sites implemented robust age checks. 60% relied solely on Steam's age gate (minimum age 13, self-verified). Eight policy recommendations issued. Source: <a href="https://cms.law/en/gbr/legal-updates/inside-the-skins-gambling-surge-dcms-review-exposes-risks-and-regulatory-gaps-in-skins-gambling">CMS Law DCMS alert</a>.
       <br><br>
-      Online Safety Act 2023: from July 25, 2025, checkbox age confirmation is no longer lawful. Robust identity-based age verification required. Source: <a href="https://shuftipro.com/blog/age-verification-laws-2025-update/">Shuftipro 2025</a>.
+      UKGC licence condition 17.1.1: identity is verified before a customer may gamble, so a tick box is not enough under that licence. Source: <a href="https://www.gamblingcommission.gov.uk/licensees-and-businesses/lccp/condition/17-1-1-customer-identity-verification">Gambling Commission</a>.
+      <br><br>
+      Corrected 29 December 2026, D-360. That the Online Safety Act 2023 forbids checkbox age confirmation to gambling sites from July 2025: [?], a verification vendor's blog is the only source (<a href="https://shuftipro.com/blog/age-verification-laws-2025-update/">Shuftipro 2025</a>).
     </div>
   </div>
 
   <div class="compliance-block">
     <div class="compliance-header"><div class="compliance-name">Netherlands</div><span class="compliance-status s-restricted">Restricted - Active Enforcement</span></div>
     <div class="compliance-body">
-      KSA classification: skin gambling is illegal gambling when skins have real-world monetary value. Active enforcement: EUR 280,000/week penalty against Clash.gg and Rustclash.com (November 2025) for operating without a license. KSA inspectors created accounts, deposited funds, and participated in games to document the violation. Source: <a href="https://tribuna.com/en/casino/news/2025-11-13-ksa-forces-unlicensed-skinbased-gambling-sites-to-block-dutch-players/">Tribuna.com KSA report</a>.
+      KSA classification: skin gambling is illegal gambling when skins have real-world monetary value. Active enforcement: an order of 3 September 2024 against the operator of Clash.gg and Rustclash.com: stop, or pay EUR 280,000 a week up to EUR 840,000 (<a href="https://kansspelautoriteit.nl/sites/default/files/2024-09-03_ksa_17806_01-325-420_rust_clash_lod_1a.pdf">order</a>). The objection was rejected on 20 May 2025 (<a href="https://kansspelautoriteit.nl/sites/default/files/2025-05-20_18821_01-359-689_rustclash_bob.pdf">decision</a>). An appeal is reported and its outcome was not found. Corrected 29 December 2026, D-360: this page called it a penalty of November 2025, the month it was made public. KSA inspectors created accounts, deposited funds, and participated in games to document the violation. Source: <a href="https://tribuna.com/en/casino/news/2025-11-13-ksa-forces-unlicensed-skinbased-gambling-sites-to-block-dutch-players/">Tribuna.com KSA report</a>.
       <br><br>
       Note: Dutch Council of State (2022) ruled in-game loot boxes alone are not gambling. This ruling does NOT apply to third-party sites where items can be withdrawn and sold. The convertibility distinction is decisive.
+    </div>
+  </div>
+
+  <div class="compliance-block">
+    <div class="compliance-header"><div class="compliance-name">Sweden</div><span class="compliance-status s-restricted">Restricted - Active Enforcement</span></div>
+    <div class="compliance-body">
+      Added 29 December 2026, D-360. On 27 April 2026 Spelinspektionen banned the same operator from offering games in Sweden without a licence. It examined the cases on clash.gg: the payment is a stake, the prize has economic value, and the result is a lottery. Withdrawal in crypto is part of the reasoning. Source: <a href="https://www.spelinspektionen.se/globalassets/dokument/tillsynsbeslut/forbud/rust-clash-entertainment-ltd-forbud-att-tillhandahalla-spel-2026-04-27.pdf">the decision</a>.
     </div>
   </div>
 
@@ -1019,7 +1028,7 @@
     </div>
     <div class="card">
       <h4>Age gate (industry failure)</h4>
-      <p>DCMS review: none of 20 audited sites implemented robust age checks. 60% relied solely on Steam's age gate (minimum age 13, self-verified). Sites typically require ID only for withdrawals, not deposits - trapping underage users' winnings. UK now requires identity-based verification (Online Safety Act, July 2025). Belgium requires age 21 verification. Any serious compliance posture requires identity-based age verification at account creation.</p>
+      <p>DCMS review: none of 20 audited sites implemented robust age checks. 60% relied solely on Steam's age gate (minimum age 13, self-verified). Sites typically require ID only for withdrawals, not deposits - trapping underage users' winnings. A UK licence requires verified identity before a customer may gamble (condition 17.1.1). Belgium requires age 21 verification. Any serious compliance posture requires identity-based age verification at account creation.</p>
     </div>
     <div class="card">
       <h4>Staged rollout recommendation</h4>
@@ -1099,7 +1108,7 @@
     <div class="gap-row">
       <div class="gap-cell">Regulatory exposure in UK, Netherlands, Belgium, Germany requires legal strategy before launch</div>
       <div class="gap-cell"><span class="p-critical">Critical</span></div>
-      <div class="gap-cell">KSA enforcement Nov 2025 (Netherlands); UKGC classification; Belgian Gaming Commission 2024; Germany X-Ray Scanner mandate March 2026</div>
+      <div class="gap-cell">KSA order made public Nov 2025 (Netherlands); UKGC classification; Belgian Gaming Commission 2024; Germany X-Ray Scanner mandate March 2026</div>
     </div>
     <div class="gap-row">
       <div class="gap-cell">Free-to-play pathway bar raised by Clash.gg Rain system - one-time starter credit is no longer sufficient to match category leader</div>
@@ -1162,7 +1171,7 @@
       <div class="hyp-label hyp-then">Then</div>
       <div class="hyp-text">this serves as both a compliance mechanism and a trust differentiator, converting skeptical adult visitors who see age verification as evidence of a legitimate operation</div>
       <div class="hyp-label hyp-because">Because</div>
-      <div class="hyp-text">DCMS review found none of 20 competitors implemented this. Being first to do so is both a regulatory necessity and a market-differentiation claim no competitor currently makes. UK Online Safety Act now requires it legally.</div>
+      <div class="hyp-text">DCMS review found none of 20 competitors implemented this. Being first to do so is both a regulatory necessity and a market-differentiation claim no competitor currently makes. A UK licence requires it, condition 17.1.1.</div>
     </div>
     <div class="hyp-card" style="border-color:rgba(233,77,139,0.4);background:rgba(233,77,139,0.03)">
       <div class="hyp-label" style="color:var(--accent-pink);font-size:11px;margin-bottom:6px;">TEST OF THE RISKIEST ASSUMPTION (Hypothesis 7)</div>

@@ -71,7 +71,7 @@ The five most relevant direct competitors evaluated across five axes. All data f
 
 | Platform | Scale and geo signals |
 |---|---|
-| **Clash.gg** | English-language primary. Cyprus-registered. Blocked: Idaho, Michigan, Nevada, Washington (US); Lithuania; Netherlands (KSA enforcement Nov 2025, EUR 280,000/week penalty). KYC required for crypto withdrawals and free-to-play access. |
+| **Clash.gg** | English-language primary. Cyprus-registered. Blocked: Idaho, Michigan, Nevada, Washington (US); Lithuania; Netherlands (KSA order of 3 September 2024: stop, or pay EUR 280,000 a week up to EUR 840,000). KYC required for crypto withdrawals and free-to-play access. |
 | **Key-Drop** | Brazil, Spain, Argentina are top visitor demographics (Latin American focus). 2.4M monthly visitors (Dec 2025). 100+ deposit methods suggests broad regional coverage. Curaçao licensed (Alpha Entertainment B.V.). Age gate: 18+. |
 | **CSGORoll** | Australia: regulatory action taken, platform adapted access. Operating since 2016, large established base. Curaçao licensed (Feral Holdings Limited, Belize). CS2 team sponsorships suggest esports-native audience. UI noted outdated by reviewers in 2026. |
 | **skin.club** | Washington and Nevada (US) explicitly blocked. Cyprus corporate (Moontain Limited, HE410299). Community Cases system targets creators within the CS2 playerbase, broadening beyond pure gamblers. Age gate: 18+. |
@@ -107,7 +107,7 @@ The five most relevant direct competitors evaluated across five axes. All data f
 
 | Platform | Provably fair, odds disclosure, licensing |
 |---|---|
-| **Clash.gg** | PF via Random.org. RTP per mode public (Upgrader 92.7%, Plinko 92.8%, Mines 90%, Champion 7.5% edge). Every case shows drop rates before opening. Nov 2025 roulette payout incident (attributed to technical glitch). No formal gambling license. Sweepstakes framing. KSA fined EUR 280,000/week for Netherlands access. |
+| **Clash.gg** | PF via Random.org. RTP per mode public (Upgrader 92.7%, Plinko 92.8%, Mines 90%, Champion 7.5% edge). Every case shows drop rates before opening. Nov 2025 roulette payout incident (attributed to technical glitch). No formal gambling license. Sweepstakes framing. KSA order over Netherlands access; banned in Sweden on 27 April 2026. |
 | **Key-Drop** | SHA-256 server/client seed. Some odds pre-login. Curaçao licensed. 4.8/5 Trustpilot from 22,000+ reviews. Incomplete odds disclosure in some modes flagged by reviewers (cs2pulse.com). |
 | **CSGORoll** | Best in category: full per-game-mode PF documentation at /info/provably-fair/ (public, no login). RTP per mode public. Curaçao licensed. "Certified software fairness" claimed. |
 | **skin.club** | PF with complete roll history publicly viewable for all users. Per-item odds shown (1-100,000 scale). No formal gambling license. Cyprus entity. No third-party audit mentioned. |
@@ -155,7 +155,7 @@ skin.club and the baseline are skins-to-Steam only, with no crypto or fiat path.
 
 **Difference 2: Licensing creates a clear trust and geo divide.**
 
-Key-Drop (Curaçao via Alpha Entertainment B.V.) and CSGORoll (Curaçao via Feral Holdings Limited) hold formal gambling licenses. Clash.gg, skin.club, and Hellcase do not and use Cyprus corporate registration or sweepstakes framing instead. The KSA levied EUR 280,000/week against Clash.gg (Nov 2025, https://tribuna.com/en/casino/news/2025-11-13-ksa-forces-unlicensed-skinbased-gambling-sites-to-block-dutch-players/) specifically because it lacked licensing. Licensed platforms have more stable geo-coverage under scrutiny. Germany joined Netherlands in restricting access for third-party case-opening sites; Valve itself mandated the X-Ray Scanner for native CS2 case opening in Germany from March 16, 2026 (https://pirateswap.com/blog/article/cs2-case-opening-changes-germany-2026).
+Key-Drop (Curaçao via Alpha Entertainment B.V.) and CSGORoll (Curaçao via Feral Holdings Limited) hold formal gambling licenses. Clash.gg, skin.club, and Hellcase do not and use Cyprus corporate registration or sweepstakes framing instead. The KSA ordered the operator of Clash.gg to stop or pay EUR 280,000 a week, up to EUR 840,000 (3 September 2024, https://kansspelautoriteit.nl/sites/default/files/2024-09-03_ksa_17806_01-325-420_rust_clash_lod_1a.pdf), because it lacked a licence. Licensed platforms have more stable geo-coverage under scrutiny. Germany joined Netherlands in restricting access for third-party case-opening sites; Valve itself mandated the X-Ray Scanner for native CS2 case opening in Germany from March 16, 2026 (https://pirateswap.com/blog/article/cs2-case-opening-changes-germany-2026).
 
 **Difference 3: Community and creation features are rare and differentiated.**
 
@@ -167,7 +167,7 @@ skin.club's Community Cases system is unique in allowing users to build cases, p
 
 **Gap 1: Responsible gambling is structurally absent, not just weak.**
 
-The UK DCMS review (Oct 2025, https://cms.law/en/gbr/legal-updates/inside-the-skins-gambling-surge-dcms-review-exposes-risks-and-regulatory-gaps-in-skins-gambling) audited 20 skin gambling sites and found none implemented robust age checks beyond self-declaration. 60% relied solely on Steam's age gate (minimum age 13, self-verified). None of the five hard competitors reviewed show deposit limits, self-exclusion tools, or links to GamCare/BeGambleAware on public pages. Belgium raised its gambling age to 21 (Sept 2024). The UK's Online Safety Act requires robust identity-based age verification from July 2025. Germany mandated the X-Ray Scanner for native CS2 case opening from March 2026. The regulatory direction is unambiguous. A platform that builds responsible play infrastructure proactively - visible self-exclusion, deposit caps, problem gambling resources, genuine age verification - would be first in category and would have a structural compliance advantage as enforcement tightens.
+The UK DCMS review (Oct 2025, https://cms.law/en/gbr/legal-updates/inside-the-skins-gambling-surge-dcms-review-exposes-risks-and-regulatory-gaps-in-skins-gambling) audited 20 skin gambling sites and found none implemented robust age checks beyond self-declaration. 60% relied solely on Steam's age gate (minimum age 13, self-verified). None of the five hard competitors reviewed show deposit limits, self-exclusion tools, or links to GamCare/BeGambleAware on public pages. Belgium raised its gambling age to 21 (Sept 2024). A UK licence requires verified identity before a customer may gamble (condition 17.1.1). Germany mandated the X-Ray Scanner for native CS2 case opening from March 2026. The regulatory direction is unambiguous. A platform that builds responsible play infrastructure proactively - visible self-exclusion, deposit caps, problem gambling resources, genuine age verification - would be first in category and would have a structural compliance advantage as enforcement tightens.
 
 **Gap 2: Withdrawal transparency is pre-login invisible.**
 
@@ -222,7 +222,7 @@ The single highest-leverage fix remains: make the Provably Fair page public. It 
 
 | Claim | Source |
 |---|---|
-| Clash.gg KSA enforcement Nov 2025, EUR 280,000/week penalty | https://tribuna.com/en/casino/news/2025-11-13-ksa-forces-unlicensed-skinbased-gambling-sites-to-block-dutch-players/ |
+| Clash.gg KSA order of 3 September 2024, EUR 280,000 a week up to EUR 840,000 (corrected, `D-360`) | https://kansspelautoriteit.nl/sites/default/files/2024-09-03_ksa_17806_01-325-420_rust_clash_lod_1a.pdf |
 | Clash.gg RTP values (Upgrader 92.7%, Plinko 92.8%, Mines 90%) | https://clash.gg (public landing, pre-login) |
 | Clash.gg Champion house edge 7.5%, case battles ~10% | https://skincasereviewer.com/reviews/clashgg (May 2026) |
 | Clash.gg Rain system, custom case creation, Surveys section | https://cs2wh.com/review/clashgg (2026) and https://sweepskings.com/reviews/clash-gg/ |
