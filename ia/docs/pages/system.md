@@ -30,7 +30,7 @@ Steps: `handoff/docs/behaviour.md`, Flow 6, 6.4 and 6.5.
 | Act | What it does | When it refuses |
 |---|---|---|
 | Home; All cases | Opens the page | Never |
-| Copy, on the 500 | Copies the reference and says Copied, or Not copied. Select the address and copy it | Never |
+| Copy, on the 500 | Copies the reference and says Copied, or Not copied, select it by hand | Never |
 | Try again, on a 503 | Says it asked just now, that it is still us, and counts the attempts | Never. Nothing reloads by itself |
 | Support, on the 500 | Opens Support | Never |
 
@@ -62,7 +62,6 @@ Steps: `handoff/docs/behaviour.md`, Flow 6, 6.4 and 6.5.
 
 ### Open
 
-- **To be repaired:** a refused copy calls the reference an address.
 - **A retired case, 404 or 410:** the founder, on whether a case can return. No row in `handoff/docs/behaviour.md`.
 - **Where the three answers are served from, and whether a 500 can draw the shell:** production.
 - **The format of the reference:** production.

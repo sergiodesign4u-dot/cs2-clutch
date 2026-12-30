@@ -227,6 +227,8 @@
       return; }
     location.href = b.closest('.daily__tier').querySelector('.daily__go').href;
   }
+  /* with a limit in force no page says what the person wagered today (node 1.0, 2.5 rule 2): the case screen's rule, on Home and the catalogue too (D-366) */
+  if (account && LIVE && KitDaily.held()) d.querySelectorAll('.daily--acct .daily__box--money').forEach(function (b) { b.hidden = true; });
   /* the wager of the visit moves the ladder and the profile's figure (D-345) */
   d.querySelectorAll('.daily--acct').forEach(function (l) {
     var w = KitDaily.wagered, f = l.querySelector('.daily__box--money .daily__box-v'), open = l.querySelector('.is-live > .button'); if (!LIVE || w === 87.5) return; if (f) f.firstChild.nodeValue = KitMoney(w);
@@ -245,6 +247,18 @@
     function done(e) { if (e.target !== el || e.animationName !== 'state-appear') return; el.removeEventListener('animationend', done); el.removeEventListener('animationcancel', done); el.classList.remove('is-appearing', 'is-appearing--calm', 'is-appearing--soft'); }
     el.addEventListener('animationend', done); el.addEventListener('animationcancel', done);
   };
+
+  /* the grade of an item in words, for a screen reader (D-366): sighted, it is the card's colour, and the look does not change. Read from the colour the card
+     already wears, so the two never differ. samples.js, session.js and copy-picker.js ask again for the cards they add; stage.js takes the word for the outcome */
+  var GRADE = { 1: 'Extraordinary', 2: 'Covert', 3: 'Classified', 4: 'Restricted', 5: 'Mil-Spec', 7: 'Consumer Grade' };
+  window.KitGrade = function () {
+    d.querySelectorAll('.item-card, .recent-drop, .withdraw-item').forEach(function (c) {
+      var own = ['item-card', 'recent-drop', 'withdraw-item'].filter(function (k) { return c.classList.contains(k); })[0], n = (own !== 'recent-drop' ? /rarity-(\d)/.exec(c.style.getPropertyValue('--item-tier')) || [] : /recent-drop--r(\d)/.exec(c.className) || [])[1], at = c.querySelector('.' + own + '__s'), was = c.querySelector('[data-grade]');
+      if (!at || !GRADE[n]) return; if (!was) { was = d.createElement('span'); was.className = own + '__sr'; was.setAttribute('data-grade', ''); at.after(was); }
+      was.textContent = ', ' + GRADE[n] + ', '; });
+  };
+  KitGrade.word = function (n) { return GRADE[n] || ''; };
+  KitGrade();
 
   /* a link into an account's own page, on a page a guest reads: Sign in, not someone's account (D-326) */
   if (!account && d.getElementById('signin-layer')) d.querySelectorAll('[data-account-link]').forEach(function (a) { a.setAttribute('data-layer', 'signin-layer'); });
@@ -285,7 +299,7 @@
      under it says Copied, or what to do, microcopy R155 and R34 */
   d.addEventListener('click', function (e) {
     var b = e.target.closest('[data-copy] .copy-value__row button'); if (!b) return;
-    var box = b.closest('.copy-value'), s = box.querySelector('.copy-value__said'), v = box.querySelector('.copy-value__v').textContent;
+    var box = b.closest('.copy-value'), s = box.querySelector('.copy-value__said'), v = [].map.call(box.querySelectorAll('.copy-value__v'), function (x) { return x.title || x.textContent; }).join('\n'); /* a hash shown short is copied whole (D-366) */
     function said(t) { if (s) s.textContent = t; }
     try { navigator.clipboard.writeText(v).then(function () { said('Copied'); }, function () { said('Not copied, select it by hand'); }); }
     catch (x) { said('Not copied, select it by hand'); }
@@ -306,7 +320,7 @@
 
   /* COOKIE CONSENT (node 0.4, D-317): the region, its two forms and what is remembered, in one place for every page. A page that asks says which
      state it draws in body[data-cookie]; Cookie settings in the footer opens the purposes on any page. An answer given here is kept for the
-     visit; a page's own state wins over it. It never holds the keyboard and Escape is not an answer */
+     visit; a page's own state wins over it. It never holds the keyboard. Escape is not an answer: it closes the purposes only where one already stands (D-366) */
   var CK = { pending: { ask: 1 }, expired: { ask: 1, why: ['You answered this before and that answer has run out, so we are asking again. Nothing beyond the strictly necessary set has been stored since it ran out.', 'We ask again after 12 months.'] },
     nostore: { ask: 1, why: ['We could not save your last answer because this browser does not let the site store it, so we are asking again. Only the strictly necessary set runs meanwhile.'] },
     manage: {}, accepted: { a: true, m: true, at: '20 Aug 2026 at 14:02' }, rejected: { a: false, m: false, at: '20 Aug 2026 at 14:02' }, partial: { a: true, m: false, at: '20 Aug 2026 at 14:02' },
@@ -328,7 +342,7 @@
       row('a', 'Analytics', 'Counting how many people use each part of the site, so we can tell what is working. Nothing here identifies you to anyone outside this company.') + row('m', 'Marketing', 'Measuring whether an advert brought you here.') + '</ul>' +
       '<div class="consent__rec">' + (s.at ? kv('Your answer, as we have it', 'Analytics ' + (s.a ? 'on' : 'off') + ', marketing ' + (s.m ? 'on' : 'off')) + kv('Saved', s.at) + kv('Under', 'Cookie policy v1') :
         '<span class="kv kv--m"><span class="kv__k">Your answer, as we have it</span></span><p class="note">Nothing recorded yet. Until you answer, only the strictly necessary set is stored.</p>') + '</div></div>' +
-      '<div class="consent__foot">' + acts + '<div class="consent__more"><button class="button button--ghost button--s" type="button" data-ck="save">Save my choices</button>' + link + '</div></div></div>';
+      '<div class="consent__foot">' + acts + '<div class="consent__more"><button class="button button--ghost button--s" type="button" data-ck="save">Save my choices</button>' + (s.at ? '<button class="button button--ghost button--s" type="button" data-ck="close">Close</button>' : '') + link + '</div></div></div>';
   }
   function ckRoom() { d.documentElement.style.setProperty('--consent-room', (ckBox && !ckBox.hidden ? ckBox.offsetHeight : 0) + 'px'); }
   function ckDraw(ask) {
@@ -339,11 +353,20 @@
   function ckAct(b) {
     var w = b.getAttribute('data-ck');
     if (w === 'manage') { ckOpen(null); return; }
+    if (w === 'close') { ckShut(); return; }
     var on = function (k) { return w === 'all' || (w === 'save' && ckBox.querySelector('[data-ck-p="' + k + '"]').checked); };
     var kept = d.body.getAttribute('data-cookie') !== 'nostore'; ck = { a: on('a'), m: on('m'), at: 'just now' };
     try { if (kept) sessionStorage.setItem('cs2-cookie', JSON.stringify(ck)); } catch (e) { kept = false; }
     if (!kept) ck = {}; /* a browser that stores nothing is never told its answer was saved (D-318, audit) */
-    ckBox.hidden = true; ckRoom(); ckLive.textContent = kept ? 'Your choice is saved. You can change it from Cookie settings at the foot of any page.' : 'This browser does not let the site store your choice, so we will ask again. Only the strictly necessary set runs meanwhile.';
+    ckLive.textContent = kept ? 'Your choice is saved. You can change it from Cookie settings at the foot of any page.' : 'This browser does not let the site store your choice, so we will ask again. Only the strictly necessary set runs meanwhile.';
+    if (!kept) { /* and it is told so where it can be read, not only aloud (D-366) */
+      ckBox.className = 'consent'; ckBox.innerHTML = '<div class="consent__in"><div class="consent__t"><p class="consent__h" id="consent-h">Your choice was not saved</p><p class="consent__p">This browser does not let the site store it, so we will ask again. Only the strictly necessary set runs meanwhile.</p></div><div class="consent__acts"><button class="button button--ghost button--m button--tap" type="button" data-ck="close">Close</button></div></div>';
+      ckRoom(); KitAppear(ckBox); ckBox.querySelector('button').focus({ preventScroll: true }); return; }
+    ckShut();
+  }
+  /* closed with nothing changed: only once an answer exists, so it is never a way around the question (D-366) */
+  function ckShut() {
+    ckBox.hidden = true; ckRoom();
     var to = ckFrom && ckFrom.isConnected ? ckFrom : d.querySelector('.shell__main'); if (to) { if (to !== ckFrom && !to.hasAttribute('tabindex')) to.tabIndex = -1; to.focus({ preventScroll: true }); } ckFrom = null; /* never to the top of the page (D-329) */
   }
   window.KitConsent = { html: function (state) { return ckBody(CK[state], CK[state].ask); } }; /* the stand draws every state from here, cookie-consent.html */
@@ -418,6 +441,9 @@
   d.addEventListener('click', function (e) {
     var x = e.target.closest('[data-layer]'), lid = x && (!account && x.hasAttribute('data-account-only') ? 'signin-layer' : x.getAttribute('data-layer')); /* a layer for an account asks a guest to sign in first, D-237 */
     if (x && d.getElementById(lid)) { e.preventDefault(); var under = x.closest('.dialog__layer'); if (under) { var f0 = back; closeLayer(under); openLayer(lid, f0 || x, under.id === 'gate-layer'); } else openLayer(lid, x); return; }
+    x = e.target.closest('.footer__social a[href="#"]'); if (x) { e.preventDefault(); /* no page of ours stands there yet: it says so and the screen stays where it is (D-366) */
+      var sb = x.closest('.footer__social'), st = sb.parentNode.querySelector('[data-social-say]'); if (!st) { st = d.createElement('p'); st.className = 'note'; st.setAttribute('role', 'status'); st.setAttribute('data-social-say', ''); sb.after(st); }
+      st.textContent = 'We have no page on ' + x.getAttribute('aria-label') + ' yet.'; KitAppear(st); return; }
     x = e.target.closest('.dialog [data-close]'); if (x) { closeLayer(x.closest('.dialog__layer')); return; } /* Not now, D-317 */
     x = e.target.closest('.consent [data-ck]'); if (x && ckBox && ckBox.contains(x)) { ckAct(x); return; }
     x = shell && e.target.closest('.footer__link--button'); if (x) { ckOpen(x); return; }
@@ -452,6 +478,7 @@
     var l = d.querySelector('.dialog__layer:not([hidden])'), open = d.querySelector('.popover__trigger[aria-expanded="true"], .account-menu__trigger[aria-expanded="true"]');
     if (open && (!l || l.contains(open))) { closePops(); open.focus(); return; } /* a list open inside a layer closes before the layer */
     if (l) { closeLayer(l); return; }
+    if (ckBox && !ckBox.hidden && ck && ck.at && ckBox.classList.contains('consent--choose')) { ckShut(); return; }
     if (rail && (rail.classList.contains('is-open') || rail.classList.contains('is-overlay'))) shut();
   });
 
@@ -465,7 +492,7 @@
 /* the public profile switched off in Settings (node 5.11, D-93, D-350): its owner gets the hidden page, a stranger the one that says there is no page */
 (function () {
   var f = location.pathname.split('/').pop(), u = (location.search.match(/[?&]u=([^&]*)/) || [])[1], off = false;
-  try { off = sessionStorage.getItem('cs2-public') === '0'; } catch (e) {}
+  try { off = sessionStorage.getItem('cs2-public') === '0' || sessionStorage.getItem('cs2-anon') === '1'; } catch (e) {} /* anonymous switches it off too (D-366) */
   if (off && f === 'player-owner.html') location.replace('player-hidden.html' + location.search);
   if (off && f === 'player.html' && (!u || u === 'nightjar_cs')) location.replace('player-gone.html' + (/[?&]account\b/.test(location.search) ? '?account' : ''));
 })();

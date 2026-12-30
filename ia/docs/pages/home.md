@@ -42,11 +42,11 @@ The footer closes the page.
 | Sign in to see your tier | Sign in over the page | Never; a guest's act only |
 | Open case on a reached tier | Leads to the tier's screen, where it opens (`D-344`) | A self exclusion, a cool down or an ended session: a line under the tiers names it and its end |
 | What this case pays | The list of the case's items on its screen | Never |
-| How a withdrawal settles, What this settles at | Sign in over the page, signed in too; it ends on Home (to be repaired) | Never |
-| Check, beside the hash | The verifier, with nothing filled in | Never |
+| How a withdrawal settles, What this settles at | My items, where the sum stands for each item (`D-364`) | A guest gets sign in |
+| Check, beside the hash | The verifier with that round filled in | Never |
 | Check this round, on a won item | That round's public page | Never |
 | Open a question | Shows its answer and closes the other | Never |
-| Every round, Provably fair, Support, links in the answers | The page they name, or sign in | Never |
+| Every round, Provably fair, Support, links in the answers | The page they name. Sign in, in the last answer, stands for a guest only | My items in two answers: a guest gets sign in |
 
 Steps: `handoff/docs/behaviour.md`, Flow 1 and Flow 1a.
 
@@ -71,16 +71,12 @@ No strip of the person's status stands above the page (`D-169`).
 - **No figure needs an account to be read.**
 - **One event at a time,** never a carousel. The next one takes its place.
 - **No RTP claims an outside check** (`D-355`). The strip says whose RTP it prints.
-- **The Daily cases are a table of tiers** (`D-220`): no track, no sum left to the next tier.
+- **The Daily cases are a table of tiers** (`D-220`): no track, no sum left to the next tier. With any limit in force the sum wagered today is not shown (`D-366`).
 - **The peg of the coin is not printed beside the tiles.**
 
 ### Open
 
 - **The canonical link and the schema** are for the build.
-- **To be repaired: both settlement panels open sign in,** signed in too, and reach neither page. `D-364` sends them to My items; the second still links to `withdraw.html`.
-- **To be repaired: Sign in in the last answer** opens sign in again for a signed in person, and **a guest's My items** in two answers opens an account's page.
-- **To be repaired: Check, beside the hash, fills nothing in** the verifier.
-- **To be repaired: with a limit set, the tiers here and on the catalogue still print the sum wagered.** The case screen withholds it, and Profile hides the daily case.
 - **The starter credit offer** is off the page until its amount exists: the founder.
 
 ---

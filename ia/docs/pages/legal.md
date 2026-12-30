@@ -10,7 +10,7 @@
 |---|---|
 | Address | `/legal/terms`, `/legal/privacy`, `/legal/cookies`, `/legal/refunds`, all read without an account |
 | Index | `index, follow` for a current document. Changed, earlier and unpublished: `noindex, follow` |
-| Title | Terms of use - CS2 Clutch; Privacy policy - CS2 Clutch; Cookie policy - CS2 Clutch; Refund and payments policy - CS2 Clutch. Two states: Terms of use, changed since you agreed; Terms of use, an earlier version |
+| Title | Terms of use \| CS2 Clutch; Privacy policy \| CS2 Clutch; Cookie policy \| CS2 Clutch; Refund and payments policy \| CS2 Clutch. Two states: Terms of use, changed since you agreed; Terms of use, an earlier version |
 | Description, Terms | The rules between you and CS2 Clutch, in plain words above the full text, with every past version and the date each one took effect. |
 | Description, Privacy | What data CS2 Clutch collects, why, and what you can ask us to do with it. A plain summary above the full policy, and every past version kept. |
 | Description, Cookie | Which cookies CS2 Clutch sets, what each one is for, and how to change your choices at any time. A plain summary above the full policy. |
@@ -71,8 +71,7 @@ Every version and date is a sample.
 - **The text of the clauses:** counsel. The short versions of Privacy and Cookie state the product's own facts, and counsel confirms them (`D-329`).
 - **Who we are:** every value. The founder and counsel.
 - **Where a new agreement is asked** is not drawn, and whether it is recorded per version is the engineer's.
-- **To be repaired:** the short version of the Privacy policy speaks of Steam alone, while Google, Discord and X open an account too.
-- **The newest line of the Terms history** speaks of a published deadline for an appeal. Screens print 72 hours, a sample; none is set (`handoff/docs/behaviour.md`, samples).
+- **The deadline for an appeal:** screens print 72 hours, a sample; none is set (`handoff/docs/behaviour.md`, samples). The Terms history promises an answer with its reason and no deadline (`D-366`).
 
 ---
 

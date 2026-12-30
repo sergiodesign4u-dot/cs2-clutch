@@ -58,6 +58,8 @@
   });
 
   var what = root.querySelector('[data-what]'), q = /[?&]q=1/.test(location.search), r = (/[?&]r=([a-z0-9]+)/.exec(location.search) || [])[1], R = window.KitRounds && KitRounds[r];
+  /* only an account whose withdrawals are paused has My items paused: any other ticket leads to the person's own (D-366) */
+  if (q || R || D) d.querySelectorAll('a[href^="account-restricted.html"]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href').replace('account-restricted.html', 'account.html')); });
   if (!what || !(q || R || D)) return;
   var id = root.querySelector('.ticket .copy-value__v'), at = root.querySelector('[data-at]'), fz = root.querySelector('[data-frozen]'), acts = root.querySelector('[data-what-acts]');
   if (fz) fz.remove();
@@ -66,7 +68,7 @@
     what.textContent = 'We answer at the address you gave, with what we decided and why.' + (D === 'region' ? ' You can still browse while the appeal is open.' : '');
     if (D === 'region') acts.innerHTML = '<a class="button button--ghost button--m" href="' + KitLink('gate-blocked.html') + '">The decision</a>'; else acts.remove();
   } else if (R) {
-    id.textContent = 'rp-2026-08-21-0041'; at.textContent = 'Round reported, 21 Aug 2026, 09:31';
+    id.textContent = r === 'mp9n' ? 'rp-2026-08-21-0007' : 'rp-2026-08-21-0041' /* the failed proof page names its own reference (D-366) */; at.textContent = 'Round reported, 21 Aug 2026, 09:31';
     what.innerHTML = 'Our recomputation of this round did not match what we published, and the round is attached: <strong>' + R.w + ' ' + R.s + '</strong>, ' + R.at + ', nonce ' + R.nonce + '. We answer with what we found and what we do about it.';
     acts.innerHTML = '<a class="button button--ghost button--m" href="fair-prefilled.html?round=' + r + (KitLink('index.html') === 'index.html' ? '' : '&account') + '">The round</a>';
   } else { id.textContent = 'sp-2026-08-21-0032'; at.textContent = 'Question sent, 21 Aug 2026, 09:31'; what.textContent = 'We answer at the address you gave.'; acts.remove(); }

@@ -1,6 +1,6 @@
 # Brief: Upgrade
 
-Node `8.3`. Draft of 30 December 2026, by the form in `docs/roadmap.md`. **It is a proposal:** nothing here is a rule until the founder answers part 10. Every figure is a sample.
+Node `8.3`. 30 December 2026, by the form in `docs/roadmap.md`. **Accepted by the founder** the same day (`D-366`), with every recommendation of part 10. The node made from it is `ia/docs/pages/upgrade.md`; where the two differ, the node is right. Every figure is a sample.
 
 ## 1. In one sentence
 
@@ -67,7 +67,7 @@ The Accumulator first, then The Opener. Related Job 4: "When I have opened a cas
 | Where | What changes |
 |---|---|
 | The rail, `0.1` | Upgrade becomes a link beside Cases, above the heading Not launched yet |
-| The bottom bar, `0.1` | Question 6 |
+| The bottom bar, `0.1` | Home, Cases, Upgrade |
 | Home, `1.0` | Its card of the four becomes live, in the form Cases has |
 | The outcome of a case, `3.6`, and My items, `5.1` | One act more: Upgrade, with the item already chosen |
 | History, `5.9` | Its rounds stand in Rounds, with a filter for the way to play; the item put in reads Upgraded in Items |
@@ -82,15 +82,17 @@ Several items at once, coins added to raise the chance, something back on a miss
 
 ## 10. Questions
 
-| # | Question | Recommendation | Who answers |
+The founder said yes to rows 1 to 6 as they stand. Row 7 waits.
+
+| # | Question | Answer | Who |
 |---|---|---|---|
-| 1 | The return | The same 94.2% as the cases: one number to publish and to explain | the founder |
-| 2 | The least and the most chance | 1% and 75%. Under 1% it is close to never; over 75% it is a swap with a fee | the founder |
-| 3 | Does anything come back on a miss? | Nothing, as on the baseline, and it is said before the press. Our research notes that others give a small item back (`research/docs/ux-patterns.md`, Pattern D). A small item back would have to be paid for by a lower chance | the founder |
-| 4 | One item, or several and coins? | One item and no coins. Coins would make it a purchase, and every rule of the balance would come with them | the founder |
-| 5 | What can be chosen? | Any item with a copy on sale, so that what is won can be sent to Steam | the founder |
-| 6 | Does it take a third place in the bottom bar? | Yes: Home, Cases, Upgrade. Two places are under the usual three, and it is the second way to play | the founder |
-| 7 | A restricted account | Closed until the answer | a lawyer |
+| 1 | The return | The same 94.2% as the cases: one number to publish and to explain | the founder, `D-366` |
+| 2 | The least and the most chance | 1% and 75%. Under 1% it is close to never; over 75% it is a swap with a fee | the founder, `D-366` |
+| 3 | Does anything come back on a miss? | Nothing, as on the baseline, and it is said before the press. Our research notes that others give a small item back (`research/docs/ux-patterns.md`, Pattern D). A small item back would have to be paid for by a lower chance | the founder, `D-366` |
+| 4 | One item, or several and coins? | One item and no coins. Coins would make it a purchase, and every rule of the balance would come with them | the founder, `D-366` |
+| 5 | What can be chosen? | Any item with a copy on sale, so that what is won can be sent to Steam | the founder, `D-366` |
+| 6 | Does it take a third place in the bottom bar? | Yes: Home, Cases, Upgrade. Two places are under the usual three, and it is the second way to play | the founder, `D-366` |
+| 7 | A restricted account | Closed until the answer | a lawyer, not answered |
 
 ## 11. Ready when
 

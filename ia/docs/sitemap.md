@@ -100,12 +100,12 @@ The map of the finished product, 30 December 2026 (`D-364`): nine clusters by in
 
 ### Cluster 8. LATER
 
-Thirteen places with a number and no screen. A parent is the reason a person would want it; seven have none.
+Thirteen places with a number and no screen; one of them, `8.3`, has its node. A parent is the reason a person would want it; seven have none.
 
 | No | Node | Parent |
 |---|---|---|
 | 8.1, 8.2 | Battle list, battle lobby | Social Job 1 |
-| 8.3 | Upgrade | Related Job 4. **The first to be made** (`D-363`) |
+| 8.3 | Upgrade | Related Job 4. **The first to be made** (`D-363`). Described in `ia/docs/pages/upgrade.md` (`D-366`), not drawn |
 | 8.4 | Exchange | Hypothesis Job A |
 | 8.5 | Rakeback and loyalty | Emotional Job 3 |
 | 8.6 | Leaderboard | Hypothesis Job C |

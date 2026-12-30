@@ -23,7 +23,7 @@ In this order at every width. The live drops stand under the header; under 900 p
 
 1. **The head:** breadcrumb, How it works, name, number of items, heart.
 2. **The Case stage:** the case over a strip of its items, each with its value and no chance (`D-220`). Two to five cases stand side by side.
-3. **The Commit block.** A guest: price, Sign in, risk, 1 coin = $1.00, RTP, expected value. Signed in: the count from 1 to 5, Open with the total, risk, the balance after, the same three figures, and a server seed hash for each case.
+3. **The Commit block.** A guest: price, Sign in, risk, 1 coin = $1.00, RTP, expected value. Signed in: the count from 1 to 5, Open with the total, risk, the balance after, the same three figures, and a server seed hash for each case, with Copy and the line on what it proves.
 4. **Before you open:** how values settle against a real copy, and what Steam must have set.
 5. **Best drops:** up to six of its dearest items, each leading to its round. Winner and time show on hover or focus; on touch, the time.
 6. **What is in this case:** every item by rarity, with value, chance, wear and tickets, and the date of the values. The dearest links to the Steam Market.

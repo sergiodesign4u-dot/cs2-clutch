@@ -15,7 +15,7 @@
 | `0.10`, a report's ticket | The link | The round |
 | `7.1`, the public result | The panel | Every field, with Copy on the long ones |
 | `1.2`, Provably fair | The list and the form | What each field is; four of them as fields to fill |
-| `1.0`, Home, Every round | The hash and a link | A sample round's hash, Recomputed: matches with a tick, and Check |
+| `1.0`, Home, Every round | The hash and a link | A sample round's hash, Recomputed: matches in words, and Check |
 
 On the stand: `design/kit/proof-block.html`, `design/kit/proof-fields.html`, `design/kit/verify-form.html`.
 
@@ -35,7 +35,7 @@ The fields, in one order. The list on Provably fair names the last two Ticket ra
 
 A mismatch adds the recomputed result to the panel.
 
-**The scope line** stands on the settled panel: "Proves the round was fixed before the click. Whether the chances hold is on the case screen, published against observed." Provably fair says both halves at its head.
+**The scope line** stands on the settled panel: "Proves the round was fixed before the click. Whether the chances hold is on the case screen, published against observed." Under the hash on the case screen it says the same of a round that is fixed before the click, beside Copy, which takes the whole hash of every case counted (`D-366`). Provably fair says both halves at its head.
 
 ### Acts
 
@@ -43,7 +43,7 @@ A mismatch adds the recomputed result to the panel.
 |---|---|---|
 | Check this round, Check it | On the case screen, History Rounds and Profile, opens the verifier with the round filled in; nothing is computed. In History Items and on a public profile, opens the public result | A History round with no proof, or whose proof does not match, has no Check it |
 | Recompute it yourself | On the panel, opens the verifier; in the form, runs the recount | The form's refusals: `1.2`, Provably fair |
-| Copy | Copies the whole value | When the browser refuses, it says Not copied. Select the address and copy it |
+| Copy | Copies the whole value | When the browser refuses, it says Not copied, select it by hand |
 | published against observed | The case's table of both rates | Never |
 | Report this round | Sends the report and opens its ticket; stands where our proof failed | Never |
 
@@ -51,7 +51,7 @@ A mismatch adds the recomputed result to the panel.
 
 | State | What is particular | Page |
 |---|---|---|
-| Before the press | The hash alone, no result | `case.html?account` |
+| Before the press | The hash, shown short and copied whole, and the scope line; no result | `case.html?account` |
 | Settled | Every field, Settled, the scope line | `result.html` |
 | Matches | The two numbers agree | `result-checked.html`, `fair-matched.html` |
 | Does not match | Said as our failure, with Report this round | `result-mismatched.html`, `fair-proof-failed.html` |
@@ -77,8 +77,6 @@ A mismatch adds the recomputed result to the panel.
 
 ### Open
 
-- **To be repaired:** the case screen cuts the hash, has no Copy and carries no scope line beside it. The whole value shows only under a pointer, so on a phone it cannot be kept before the press.
-- **To be repaired:** Home shows Recomputed: matches with a tick, the mark that `D-245` leaves off Provably fair, and its Check opens the verifier without that round.
 - **The scheme and who sets the client seed** are not decided; `1.2`, Open. No row in `handoff/docs/behaviour.md` yet.
 - **A round names no algorithm version.** One version is published; a second one needs the field.
 

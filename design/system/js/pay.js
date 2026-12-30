@@ -242,11 +242,11 @@
 
   /* Copy: the value to the clipboard, the line under it says so, or says it could not */
   d.addEventListener('click', function (e) {
-    var b = e.target.closest('.copy-value__row button'); if (!b) return;
+    var b = e.target.closest('.copy-value__row button'); if (!b || b.closest('[data-copy]')) return; /* a value marked data-copy is kit.js's own (D-366) */
     var box = b.closest('.copy-value'), v = box.querySelector('.copy-value__v'), s = box.querySelector('.copy-value__said');
     function said(t) { if (s) s.textContent = t; }
-    try { navigator.clipboard.writeText(v.textContent).then(function () { said('Copied'); }, function () { said('Not copied. Select the address and copy it.'); }); }
-    catch (x) { said('Not copied. Select the address and copy it.'); }
+    try { navigator.clipboard.writeText(v.textContent).then(function () { said('Copied'); }, function () { said('Not copied, select it by hand'); }); }
+    catch (x) { said('Not copied, select it by hand'); }
   });
 
   function wire(panel) {

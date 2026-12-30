@@ -10,7 +10,7 @@
 |---|---|
 | Address | `/my-items`, signed in; no state has its own |
 | Index | `noindex, follow` on every state |
-| Title | My items; My items, values degraded; My items, withdrawals paused. The layer: Cash out from My items. CS2 Clutch |
+| Title | My items; My items, values degraded; My items, withdrawals paused. The layer: Cash out from My items \| CS2 Clutch |
 | Description | None |
 | H1 | My items, not drawn: the open tab names the page |
 | Breadcrumb and schema | Home, My account, My items; no schema |
@@ -37,7 +37,7 @@ Steps: `handoff/docs/behaviour.md`, Flow 3, 3.1 to 3.5.
 | Press a card, its tick, Select all | The bar counts and sums | Never |
 | Sell for coins, in the bar | The first press names the count and the sum, the second sells. Five seconds, a changed selection or another act takes the question back (`D-350`) | Nothing ticked; a ticked item whose value cannot be read |
 | Sell for coins, on a card | The second press sells | Its value cannot be read |
-| Send to Steam, Cash out | Open node 5.3 with the ticked items or the card's; open the layer | Nothing ticked; withdrawals paused |
+| Send to Steam, Cash out | Open node 5.3 with the ticked items or the card's; open the layer | Nothing ticked; withdrawals paused; for Send to Steam, an item whose value cannot be read: it says so and the item stays (`D-366`) |
 | Request cash out | The ticked items are sold to us, the money goes to the person's wallet. Each is a row in History, Cash out | A ticked item whose value cannot be read, already at the press on Cash out; no address; one that does not fit the network; a sum under the smallest |
 
 **The Cash out layer** offers Ethereum, Litecoin and Tether on Tron (TRC-20). It shows the value, the blockchain fee, the smallest cash out and what arrives. The sum is read from the ticks, never typed. A typed address is kept for its network until the page is left (`D-361`). We review a request before sending. Fees, rates and minimums are samples.
@@ -68,7 +68,7 @@ Steps: `handoff/docs/behaviour.md`, Flow 3, 3.1 to 3.5.
 
 ### Open
 
-- **An item whose value cannot be read.** Cash out and Sell refuse it (`D-364`). Not decided what Send to Steam does with it: today it takes it at a value it can read. No row in `handoff/docs/behaviour.md` yet.
+- **Send to Steam reached by an address,** for an item whose value cannot be read: the refusal stands on My items; the server repeats it in the build.
 - **An account with no Steam linked** has no state here; it is owed (`D-150`).
 - **A deadline for holding an item; whether a cash out costs the deposit bonus:** the founder.
 - **Selling and Cash out under a restriction:** a lawyer reads it before release: `handoff/docs/behaviour.md`, row 16.

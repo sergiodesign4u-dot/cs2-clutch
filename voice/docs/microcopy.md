@@ -1976,3 +1976,29 @@ The word "tested" leaves the product: nobody outside has tested the return. The 
 | D364-9 | Case screen, values cannot be read | Risk not available. RTP not available, expected value not available. | the stamp under the table: "so this table shows none." |
 | D364-10 | Withdrawal paused, the step Our checks | Paused since {date}, the 2 h does not apply | waiting on us |
 | D364-11 | Withdrawal, Steam degraded | You accepted it in Steam. No cap while Steam is degraded. The copy is bought, so this can no longer be canceled. | two steps and the note under them |
+
+## Written for D-366, 30 December 2026
+
+| Id | Where | String | Note |
+|---|---|---|---|
+| D366-1 | Provably fair, a round nobody knows | We found no round at this address. Paste the four values from its page and check them here. | fields empty |
+| D366-2 | Provably fair, a matched answer | The page of this round | leads to the public result |
+| D366-3 | Public result, the owner | Revoking takes the page down for good, for every copy of its link: it cannot be published again. | replaces the first sentence of the note |
+| D366-4 | Provably fair, no proof yet | Not revealed yet. It is published when the seed rotates. | under the empty seed field |
+| D366-5 | Settings, no Steam linked | Link Steam | the button; pressed, `D357-4` |
+| D366-6 | Settings, on the way to Steam | You confirm on Steam's own page, then come back here. |  |
+| D366-7 | Settings, Steam does not answer | Not linked: Steam is not answering right now, and that is on Steam's side. Try again shortly. |  |
+| D366-8 | Settings, Make me anonymous, on | On. Live drops and shared results show Anonymous instead of your name, and your public profile is off. | replaces the shorter line |
+| D366-9 | Settings, Public profile, while anonymous | Off while Make me anonymous is on. Turn that off first to show your profile. | in place of the note |
+| D366-10 | Settings, Country | Add funds shows this country, and the ways to pay are the same for every one. What is open to you is decided by where you are when you sign in. | replaces "This sets your payment methods" |
+| D366-11 | Settings, Confirmations | Right after an open, Sell sells on one press, and so does the sale on Send to Steam of an item with no copy to buy. | second sentence |
+| D366-12 | My items, Send to Steam on a card whose value cannot be read | Not sent: the value of this item cannot be read right now, and that is on us. It stays in My items. |  |
+| D366-13 | My items, Send to Steam, one of several | Not sent: one item has a value that cannot be read right now. Untick it to send the rest. | as Sell answers |
+| D366-14 | Case screen, under the hash | Proves the round is fixed before the click. Whether the chances hold is below, published against observed. | Copy beside the hash takes it whole |
+| D366-15 | Cookie purposes, an answer exists | Close |  |
+| D366-16 | Cookie, a browser that stores nothing | Your choice was not saved. This browser does not let the site store it, so we will ask again. Only the strictly necessary set runs meanwhile. | shown, with Close |
+| D366-17 | Footer, a social mark | We have no page on {name} yet. |  |
+| D366-18 | Privacy policy, in short | If you sign in with Google, Discord or X, we read your name, your picture and your ID there. We never see that password either. |  |
+| D366-19 | Terms, version history, v4 | The appeal route is written out: how to appeal, and that every appeal gets an answer with its reason. | replaces the line about a deadline |
+| D366-20 | Copy that the browser refused, anywhere | Not copied, select it by hand | `R155`; replaces "Select the address and copy it" |
+| D366-21 | Item cards, Best drops, the outcome, the item on Send to Steam, for a screen reader | {rarity} | after the skin's name; Mil-Spec, Restricted, Classified, Covert, Extraordinary, Consumer Grade |

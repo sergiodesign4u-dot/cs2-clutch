@@ -9796,3 +9796,23 @@ The atoms keep their places for their own reason: a component measures its neare
 **Found.** Sixteen places where the product breaks its own rule and five questions with no rule: `ia/docs/ui-audit.md`, "Second round". None is repaired.
 
 **Rejected.** Filling the unknowns of Upgrade from the baseline: its chance, return and bounds stand behind a sign in, and they are marked `[?]`. Repairing the sixteen in this step: the founder chooses first.
+
+## D-366. Sixteen repairs, five answers, and Upgrade accepted
+
+30 December 2026. **The founder's yes to all fourteen recommendations** (translated: yes, everything as you recommend).
+
+**Upgrade, node `8.3`.** The return is 94.2%, as the cases have. The chance is from 1% to 75%. Nothing comes back on a miss, and it is said before the press. One item, no coins added. Only an item with a copy on sale can be chosen. On a phone it takes the third place of the bottom bar: Home, Cases, Upgrade. A restricted account stays closed until a lawyer answers. The brief is accepted, the node is written, `ia/docs/pages/upgrade.md`; **the founder accepted the node the same day** (translated: yes, everything as you recommend), with its seven additions, "Beyond the brief", and with no x20 button.
+
+**The order of new modes:** Upgrade, Case battles, Rakeback. `docs/roadmap.md`.
+
+**Five answers on the product.**
+
+1. **Make me anonymous switches the public profile off too,** and both rows say so. The person's own choice comes back when anonymous is off.
+2. **An account with no Steam linked has Link Steam** in Settings. This amends `D-137` for that one row: the other linked accounts have no act.
+3. **Send to Steam refuses an item whose value cannot be read,** as Sell and Cash out do, and the item stays.
+4. **Rarity is said in words for a screen reader** on every card. The look does not change.
+5. **A round page taken down cannot be published again.** The line beside Revoke says it before the press. The rule that publishing again restores the same address is withdrawn.
+
+**Repaired.** The sixteen of `ia/docs/ui-audit.md`, "Second round": the verifier no longer fills in another round than the one asked for, a proof that is not revealed shows no seed, a failed proof speaks of one round; a guest is asked to sign in before an account's page and a signed in person is not asked again; the hash on the case screen can be copied whole; the sum wagered is hidden under any limit; the purposes of the cookie band close; a hidden profile is nowhere a link; the Privacy policy names Google, Discord and X; a refused copy has one answer; titles join the brand one way.
+
+**Rejected.** A small item back on a miss: it would be paid for by a lower chance. Coins added to raise the chance: it would become a purchase. A visible word of rarity on every card. A link that comes back after it was revoked.

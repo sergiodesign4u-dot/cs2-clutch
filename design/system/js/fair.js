@@ -13,17 +13,27 @@
   var d = document, form = d.querySelector('form.verify[data-fair]');
   var ROUNDS = window.KitRounds; /* samples.js, loaded first (D-325) */
   if (!form) return;
-  var asked = /[?&]round=([a-z0-9]+)/.exec(location.search), key = asked && ROUNDS[asked[1]] ? asked[1] : 'ak', R = ROUNDS[key];
+  var asked = /[?&]round=([^&]*)/.exec(location.search), miss = !!asked && !ROUNDS[asked[1]], key = asked && !miss ? asked[1] : 'ak', R = ROUNDS[key], st = form.getAttribute('data-fair');
+
+  /* a round nobody here knows fills nothing and shows nobody's figures (D-366): the fields are empty and the line says why */
+  if (miss) {
+    ['v-hash', 'v-seed', 'v-client', 'v-nonce'].forEach(function (id) { var x = d.getElementById(id); if (x) x.value = ''; });
+    var o0 = form.querySelector('.verify__out'); if (o0) o0.hidden = true;
+    say('We found no round at this address. Paste the four values from its page and check them here.');
+  }
 
   /* the round the page stands on: its figures, and with ?round= its fields */
   d.querySelectorAll('[data-round]').forEach(function (e) {
     var k = e.getAttribute('data-round');
     e.textContent = k === 'range' ? R.range + ', ' + R.w + ' ' + R.s : R[k];
   });
-  if (asked) {
-    [['v-hash', R.hash], ['v-seed', R.seed], ['v-client', R.client], ['v-nonce', R.nonce]].forEach(function (f) { var x = d.getElementById(f[0]); if (x) x.value = f[1]; });
+  if (asked && !miss) {
+    [['v-hash', R.hash], ['v-seed', st === 'unavailable' ? '' : R.seed], ['v-client', R.client], ['v-nonce', R.nonce]].forEach(function (f) { var x = d.getElementById(f[0]); if (x) x.value = f[1]; });
     d.querySelectorAll('a[href*="support-submitted.html?r="]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href').replace(/\?r=[a-z0-9]+/, '?r=' + key)); });
   }
+
+  /* a matched answer leads on to the round's own page (D-366) */
+  var on = form.querySelector('[data-fair-result]'); if (on) on.setAttribute('href', KitLink('result.html' + (key === 'ak' ? '' : '?round=' + key)));
 
   function v(id) { var x = d.getElementById(id); return x ? x.value.replace(/\s+/g, '') : ''; }
   /* a field's refusal under itself, named for its control (aria-describedby), or gone when it is right again */
@@ -60,10 +70,13 @@
   function drop() { var o = form.querySelector('.verify__out'); if (o) o.hidden = true; }
   function hexMsg(x, what) { return !x ? 'Paste the ' + what + '.' : !/^[0-9a-f]*$/i.test(x) ? 'A ' + what + ' is 0 to 9 and a to f only.' : x.length !== 64 ? 'This is ' + x.length + ' characters. A ' + what + ' is 64.' : ''; }
 
+  var NOSEED = 'Nothing to recompute yet: the server seed for this round is revealed when it rotates.';
+  function drop0() { ['v-hash', 'v-seed', 'v-client', 'v-nonce'].forEach(function (id) { mark(id, ''); }); }
   form.addEventListener('submit', function (e) {
     e.preventDefault(); if (busy) return;
     say('');
     /* what is wrong is said against what was typed, in place, all at once (round 15 of the grey) */
+    if (st === 'unavailable' && !v('v-seed')) { drop0(); say(NOSEED); return; } /* the page itself says the seed is not out, so its empty field is not a mistake (D-366) */
     var errs = {
       'v-hash': hexMsg(v('v-hash'), 'server seed hash'),
       'v-seed': hexMsg(v('v-seed'), 'server seed'),
@@ -73,8 +86,7 @@
     Object.keys(errs).forEach(function (id) { mark(id, errs[id]); if (errs[id]) bad = true; });
     if (bad) { drop(); var first = form.querySelector('[aria-invalid="true"]'); if (first) first.focus(); return; }
     /* a page in a state answers as its state */
-    var st = form.getAttribute('data-fair');
-    if (st === 'unavailable') { say('Nothing to recompute yet: the server seed for this round is revealed when it rotates.'); return; }
+    if (st === 'unavailable') { say(NOSEED); return; }
     if (st === 'failed') { recount('30&#160;211', function (stay) { stay(); say('Recomputed again: 30 211. It still does not match 79 124, and the report above stands.'); }); return; }
     /* what was typed is compared with the round whose published hash it is (round 16 of the grey, D-152 answer 4) */
     var hk = Object.keys(ROUNDS).filter(function (k) { return ROUNDS[k].hash === v('v-hash').toLowerCase(); })[0];

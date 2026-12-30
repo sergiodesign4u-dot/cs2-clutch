@@ -28,7 +28,7 @@ In order:
 | Cookie settings | Opens the cookie purposes on the same page | Never |
 | A payment mark | Signed in, each of the six opens Add funds at its list of ways to pay. Under a deposit limit used up, a self exclusion, a cool down or a session that has ended, it leads to what is in force | A guest is asked to sign in first |
 | The language control | Opens nine languages; English is the live one and the list says so (`D-42`) | The other eight choose nothing |
-| A social mark | No address yet: the press only jumps to the top of the page | Not applicable |
+| A social mark | Nothing opens yet | Always: a line under the marks says we have no page there yet (`D-366`) |
 
 ### States
 

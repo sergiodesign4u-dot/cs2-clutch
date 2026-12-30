@@ -10,7 +10,7 @@
 |---|---|
 | Address | `/support`. The appeal has a page of its own, with no public address set |
 | Index | Support and the appeal: yes. Tickets, answers and the rest: `noindex, follow` |
-| Title | Support and appeals - CS2 Clutch, on every state |
+| Title | Support and appeals \| CS2 Clutch, on every state |
 | Description | Contact us or appeal a decision, with a published deadline for an answer. Every restriction comes with a written reason and a way to appeal it. |
 | H1 | Support; on the appeal, Appeal a decision |
 | Breadcrumb and schema | Home, Support, and on the appeal its name; `WebPage` and `ContactPage` |
@@ -78,8 +78,7 @@ Steps: `handoff/docs/behaviour.md`, Flow 6, 6.7 to 6.10.
 
 ### Open
 
-- **To be repaired:** on the ticket of a question, a round report, or an appeal about a country or another named decision, My items in the answers leads to the page of paused withdrawals.
-- **To be repaired:** the appeal is indexed with the title and description of Support and has no row in the URL map.
+- **The address of the appeal** has no row in the URL map: the build. It is not indexed (`D-366`).
 - **The deadline, and whether it runs on non-working days:** the founder.
 - **After a refused appeal:** `handoff/docs/behaviour.md`, row 18. **An upheld restriction:** row 1.
 - **Evidence size and kind, and how long a ticket is kept:** production and a lawyer.

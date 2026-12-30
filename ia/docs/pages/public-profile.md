@@ -59,7 +59,7 @@ Steps: `handoff/docs/behaviour.md`, Flow 5, 5.8 and 5.9.
 ### Rules it keeps
 
 - **A stranger is never told that a page is hidden** (`D-93`, `D-350`).
-- **On by default.** Switched off, the name stays in the live drops unless Make me anonymous is on, and pages for rounds already shared stay up.
+- **On by default.** Make me anonymous switches it off too (`D-366`). Switched off, the name stays in the live drops unless Make me anonymous is on, and pages for rounds already shared stay up.
 - **No total, no count and no rank** (`D-142`).
 - **No money of the account:** no balance, no value held, no Steam account on the stranger's page.
 - **Every item carries its round,** or says there is no proof to check.
@@ -67,7 +67,6 @@ Steps: `handoff/docs/behaviour.md`, Flow 5, 5.8 and 5.9.
 
 ### Open
 
-- **Make me anonymous and a public profile that is on.** The profile names the account and lists its rounds, while each of those results says Anonymous. Not decided whether one switch closes the other: the founder. No row in `handoff/docs/behaviour.md`.
 - **The public page does not follow the visit:** what the visit opens or sells is not added. `handoff/docs/behaviour.md`, What travels between the pages, records what does not.
 - **The format of the public ID, and whether a long shelf is split into pages:** production.
 

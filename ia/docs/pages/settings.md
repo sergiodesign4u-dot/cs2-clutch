@@ -10,7 +10,7 @@
 |---|---|
 | Address | `/settings`, signed in; no state has its own |
 | Index | `noindex, follow` on every state |
-| Title | Settings. CS2 Clutch |
+| Title | Settings \| CS2 Clutch |
 | Description | None |
 | H1 | Settings, read out and not drawn |
 | Breadcrumb and schema | Home, My account, Settings; no schema |
@@ -21,7 +21,7 @@ The account head and the four tabs, as on `5.10`, Profile. Then four groups, in 
 
 1. **General:** Steam trade URL, with where to get it, Save trade URL and the date of the last change; Username, from the sign in account and not editable; Country with Save country; Language; Sound.
 2. **Security:** Your limits with Set limits; Public profile; Make me anonymous; Sign out.
-3. **Linked accounts:** Steam, Discord, X and Google, each Linked or Not linked. No row has an act.
+3. **Linked accounts:** Steam, Discord, X and Google, each Linked or Not linked. Only Steam has an act, Link Steam, while it is not linked.
 4. **Notifications:** the switch for promotions with Read your messages; messages about the person's own account, always on; Email, optional, with Save email; Confirmations, which says when a press is asked twice.
 
 The countries offered, Ukraine and Poland, are samples. So are the live drops, which hold no round of this account.
@@ -36,8 +36,9 @@ Steps: `handoff/docs/behaviour.md`, Flow 5, 5.7.
 | Save country | Saves it, for Add funds too, and says Saved with the date | Never |
 | Language | Lists nine; English is live | The other eight leave English chosen, and the line beside answers |
 | Sound | One setting with the rail's | Never |
-| Public profile | Off: a stranger gets the page that is not available, the owner the hidden view | Never |
-| Make me anonymous | Shows Anonymous for the name in live drops, Best drops and public results, without the profile link. The owner still sees the name | Never |
+| Public profile | Off: a stranger gets the page that is not available, the owner the hidden view | While Make me anonymous is on: it stays off and the line says why (`D-366`) |
+| Make me anonymous | Shows Anonymous for the name in live drops, Best drops and public results, without the profile link. The owner still sees the name. It switches the public profile off too, and the choice made there comes back with the name (`D-366`) | Never |
+| Link Steam, with no Steam linked | Opens Steam and comes back; what is still missing is the trade URL (`D-366`) | Steam does not answer: it says so, and that it is on Steam's side |
 | Promotions | Off: Profile lists none | Never |
 | Save email, or Enter | Saves the address; an emptied field removes a saved one | Nothing saved and nothing typed; not a whole address |
 | Set limits; Sign out | Responsible play; Home as a guest | Never |
@@ -51,7 +52,7 @@ A switch acts at once. Sound, Public profile and Make me anonymous say in words 
 | Everything set | The saved trade URL and Steam linked | `settings.html` |
 | No trade URL | Never set, and a notice: nothing can be sent to Steam, everything else works | `settings-no-trade.html` |
 | Trade URL refused | The field is marked; the line under it says what is missing | `settings-refused.html` |
-| No Steam account | The head says none is linked. No trade URL field: a notice and Go to My items. The sample signs in with Google | `settings-no-steam.html` |
+| No Steam account | The head says none is linked. No trade URL field: a notice, Go to My items and Link Steam. The sample signs in with Google | `settings-no-steam.html` |
 
 ### Ways in and out
 
@@ -68,11 +69,8 @@ A switch acts at once. Sound, Public profile and Make me anonymous say in words 
 
 ### Open
 
-- **To be repaired:** Country says it sets the payment methods; Add funds answers that the ways to pay are the same for every country (`D-364`).
-- **To be repaired:** with no Steam linked the page asks to link one and nothing links it. `D-137` leaves linking out of round 1; `handoff/docs/behaviour.md`, 5.7, names Link Steam as the way on.
-- **To be repaired:** Confirmations names the one press sale after an open and not the one on Send to Steam, for an item with no copy on sale.
 - **May a receipt address serve for the letter, and is an address confirmed first:** `handoff/docs/behaviour.md`, row 22. The prototype sends nothing.
-- **May a linked Steam open a Google account:** row 23.
+- **May a linked Steam open a Google account:** row 23. **A Steam account already linked to another account:** no answer is drawn; the engineer and the founder.
 - **The country and the check:** a lawyer reads it before release, row 17.
 
 ---

@@ -35,10 +35,10 @@ Steps: `handoff/docs/behaviour.md`, Flow 1, 1.15 and 1.16.
 
 | Act | What it does | When it refuses |
 |---|---|---|
-| Copy, on the hash and the seed | Copies the whole value and says Copied | When the browser refuses, it says Not copied. Select the address and copy it |
+| Copy, on the hash and the seed | Copies the whole value and says Copied | When the browser refuses, it says Not copied, select it by hand |
 | Copy the link | Copies this round's address | When the browser refuses, it says to select it by hand |
-| Revoke this page | One press opens the page of `7.2`. The prototype stores nothing, so the link still opens the round; in the build every copy leads to `7.2` | Never |
-| Recompute it yourself | Opens the verifier with the round filled in; on a mismatch, the empty verifier | Never |
+| Revoke this page | One press takes it down for good; the line beside it says so before the press (`D-366`). Every copy of the link then opens `7.2`; the prototype keeps that for the visit | Never |
+| Recompute it yourself | Opens the verifier with the round filled in | Never |
 | published against observed | The case's table of both rates | Never |
 | Report this round, on a mismatch | Sends the report at once and opens its ticket in Support | Never |
 
@@ -54,7 +54,7 @@ Steps: `handoff/docs/behaviour.md`, Flow 1, 1.15 and 1.16.
 | The owner looks | Yours stands under the case | `result-owner.html` |
 | Not available, `7.2` | Taken down, or the link never pointed at one, and we do not say which. No name, no skin. Check a round, and what it needs | `result-gone.html` |
 
-**Make me anonymous,** in Settings, puts Anonymous in Won by, with no picture and no link. The owner still reads the name, with a line that says what others see (`D-343`). A winner with no public page is a name in plain text.
+**Make me anonymous,** in Settings, puts Anonymous in Won by, with no picture and no link. The owner still reads the name, with a line that says what others see (`D-343`). A winner with no public page, or who switched it off, is a name in plain text (`D-366`).
 
 ### Ways in and out
 
@@ -72,8 +72,6 @@ Steps: `handoff/docs/behaviour.md`, Flow 1, 1.15 and 1.16.
 
 ### Open
 
-- **To be repaired:** on a mismatch, Recompute it yourself opens the verifier empty, without this round.
-- **Publishing a revoked page again** restores the same address by `handoff/docs/behaviour.md`, 1.16; no act for it is drawn.
 - **A proof that cannot be read this minute** is drawn in History and not on this page.
 - **The share picture:** the prototype has one for all rounds; the build makes one for each.
 - **The form of the address:** the engineer. `handoff/docs/behaviour.md`, Not decided, row 13.

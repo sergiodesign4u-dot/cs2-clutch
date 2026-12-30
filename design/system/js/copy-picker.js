@@ -227,5 +227,6 @@
   }
   [].forEach.call(document.querySelectorAll('[data-wd-root]'), mount);
   [].forEach.call(document.querySelectorAll('[data-wd-clock]'), clock);
+  if (window.KitGrade) KitGrade(); /* the items drawn here say their grade too (D-366) */
   ledger();
 })();

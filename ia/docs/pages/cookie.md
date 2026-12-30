@@ -21,18 +21,19 @@ A card at the foot of the window: above the bottom bar on a phone, in the page's
 1. **Strictly necessary,** marked ON and stated, not a switch: signing in, staying signed in, security, remembering this answer.
 2. **Analytics** and **Marketing,** a box each, empty until the person ticks it.
 3. **The record:** the answer as we have it, the time it is saved and under which version of the Cookie policy; or that nothing is recorded yet.
-4. Accept all, Reject all, Save my choices, Cookie policy. The rows scroll and these stay at the foot.
+4. Accept all, Reject all, Save my choices, Close once an answer exists, Cookie policy. The rows scroll and these stay at the foot.
 
 ### Acts
 
 | Act | What it does | When it refuses |
 |---|---|---|
-| Accept all, Reject all | Saves at once and the card leaves. A line read aloud says the choice is saved; the keyboard goes back to Cookie settings or to the page | Never. In a browser that stores nothing the line read aloud says we will ask again (`D-318`); nothing is shown |
+| Accept all, Reject all | Saves at once and the card leaves. A line read aloud says the choice is saved; the keyboard goes back to Cookie settings or to the page | Never. In a browser that stores nothing the card says so, with Close: the choice was not saved and we will ask again (`D-318`, `D-366`) |
 | Manage purposes | Shows the purposes in the same card | Never |
 | Save my choices | Saves what is ticked | The same as Accept all |
 | Cookie settings, in the footer | Opens the purposes with the answer we have | Never |
 | Cookie policy | Opens the document, before an answer or after | Never |
-| Escape, a press outside | Nothing: neither is an answer. There is no close button | Always |
+| Close, Escape | Leave the purposes as they were. Offered only once an answer exists (`D-366`) | Before an answer: no Close, and Escape does nothing |
+| A press outside | Nothing: it is not an answer | Always |
 
 The prototype keeps an answer for the visit.
 
@@ -65,8 +66,7 @@ The prototype keeps an answer for the visit.
 
 ### Open
 
-- **To be repaired:** the purposes opened from the footer, with an answer saved, close only by saving again or by leaving the page.
-- **How long an answer lasts.** 12 months is a sample. A lawyer: `cookie.md` section 9.
+- **How long an answer lasts:** 12 months is a sample (`D-124`), here and in the Cookie policy. Counsel sets it.
 - **Which law applies in each market,** and whether the 18+ declaration counts as strictly necessary: a lawyer.
 - **Whether any marketing tool exists at launch,** and the names of the vendors. The card offers Marketing already. The founder.
 - **A new version of the Cookie policy** has no state that asks again.

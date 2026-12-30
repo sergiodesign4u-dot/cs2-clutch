@@ -100,6 +100,9 @@ window.IA_NAV = [
   // numbered states. Three corrected to four in round 16 by D-158, against wireframes/_nav.js, which
   // registers four 7.3 states.
   { node: '7.3', label: 'Public profile',          file: 'public-profile.html', group: 'pages', type: 'page',         states: 0, done: true  },
+
+  // Cluster 8. The first mode described before it is drawn, D-366. done: the node is written, no screen exists.
+  { node: '8.3', label: 'Upgrade, planned',        file: 'upgrade.html',    group: 'pages',  type: 'page',           states: 0, done: true  },
 ];
 
 (function () {

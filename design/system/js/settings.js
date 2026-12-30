@@ -14,16 +14,35 @@
   var anon = root.querySelector('[data-anon]');
   if (anon) { try { anon.checked = sessionStorage.getItem('cs2-anon') === '1'; } catch (e) {}
     anon.addEventListener('change', function () { try { sessionStorage.setItem('cs2-anon', anon.checked ? '1' : '0'); } catch (e) {} }); }
+  /* Make me anonymous switches the public profile off and says so (D-366): the person's own choice for it is kept underneath and comes back with the name */
+  var pub = root.querySelector('[data-public]'), pubNote = root.querySelector('[data-public-note]'), pubWas = pubNote && pubNote.textContent;
+  function hush(pressed) {
+    var on = !!anon && anon.checked, own = true; try { own = sessionStorage.getItem('cs2-public') !== '0'; } catch (e) {}
+    if (!pub) return; pub.checked = own && !on; pub.dispatchEvent(new Event('change'));
+    if (pubNote) { pubNote.textContent = on ? 'Off while Make me anonymous is on. Turn that off first to show your profile.' : pubWas; pubNote.setAttribute('role', 'status'); pubNote.classList.toggle('note--hi', on && !!pressed); if (pressed && window.KitAppear) KitAppear(pubNote); }
+  }
   /* Public profile and promotions are kept for the visit: the first decides which public page answers (kit.js), the second what Profile lists (profile.js), D-350 */
   [['[data-public]', 'cs2-public'], ['[data-promo]', 'cs2-promo']].forEach(function (p) {
     var i = root.querySelector(p[0]); if (!i) return;
     try { i.checked = sessionStorage.getItem(p[1]) !== '0'; } catch (e) {}
-    i.addEventListener('change', function () { try { sessionStorage.setItem(p[1], i.checked ? '1' : '0'); } catch (e) {} });
+    i.addEventListener('change', function (e) { if (i === pub && !e.isTrusted) return; if (i === pub && anon && anon.checked) { hush(true); return; } try { sessionStorage.setItem(p[1], i.checked ? '1' : '0'); } catch (e) {} });
   });
   root.querySelectorAll('.switch > input').forEach(function (i) {
     var v = i.closest('.field').querySelector('[data-on]');
     function paint() { if (v) v.textContent = v.getAttribute(i.checked ? 'data-on' : 'data-off'); }
     i.addEventListener('change', paint); paint();
+  });
+  hush(); if (anon) anon.addEventListener('change', function () { hush(); });
+  /* Link Steam (D-366): the way out to Steam and back, as a sign in goes; ?steam=down plays a Steam that does not answer. Linked, what is still missing is the trade URL */
+  var link = root.querySelector('[data-link-steam]'), linkSay = root.querySelector('[data-steam-say]');
+  if (link) link.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (link.hasAttribute('aria-busy')) return;
+    var was = link.innerHTML, down = /[?&]steam=down\b/.test(location.search);
+    link.style.minWidth = link.offsetWidth + 'px'; link.setAttribute('aria-busy', 'true'); link.innerHTML = '<span>Opening Steam<span class="button__dots" aria-hidden="true"><i></i><i></i><i></i></span></span>';
+    function tell(t, bad) { linkSay.className = 'note' + (bad ? ' note--refuse' : ''); linkSay.textContent = t; linkSay.hidden = false; if (window.KitAppear) KitAppear(linkSay); }
+    function stay() { link.removeAttribute('aria-busy'); link.style.minWidth = ''; link.innerHTML = was; }
+    tell('You confirm on Steam\u2019s own page, then come back here.'); addEventListener('pageshow', function (p) { if (p.persisted) { stay(); linkSay.hidden = true; } });
+    setTimeout(function () { if (!down) { location.href = link.href; return; } stay(); tell('Not linked: Steam is not answering right now, and that is on Steam\u2019s side. Try again shortly.', true); }, down ? 3000 : 900);
   });
   var snd = root.querySelector('[data-sound]'), rail = d.querySelector('.rail__amb .button[aria-pressed]');
   if (snd && rail) {

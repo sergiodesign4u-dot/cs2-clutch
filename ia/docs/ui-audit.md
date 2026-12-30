@@ -57,7 +57,7 @@
 
 ### Second round: found while the other 23 nodes were checked
 
-30 December 2026. Four more readers who had not written the blocks compared about 1,100 statements with the product. 47 were wrong and are corrected in the blocks. The places below are the product's own. **None is repaired yet: the founder chooses first.**
+30 December 2026. Four more readers who had not written the blocks compared about 1,100 statements with the product. 47 were wrong and are corrected in the blocks. The places below are the product's own. **All sixteen are repaired, `D-366`,** and each was replayed in Chromium and WebKit.
 
 | # | Weight | What a person meets | What it should do |
 |---|---|---|---|
@@ -80,6 +80,8 @@
 
 ### Second round: no rule, or two that differ
 
+The founder took all five recommendations, 30 December 2026, `D-366`.
+
 | # | Question | Recommendation |
 |---|---|---|
 | V1 | Make me anonymous is on and the public profile is on: the profile names the person and lists the rounds that say Anonymous | Anonymous switches the public profile off, and says so |
@@ -95,8 +97,8 @@
 | 1 | "As it is now" in the nodes a new mode touches first: case, My items, Send to Steam, Add funds, History, navigation, Responsible play | Each line against the code by a reader who did not write it | done |
 | 2 | The other nodes, the map, and the three diagrams redrawn | The same; the diagrams against `handoff/docs/behaviour.md` | done, 30 December 2026 |
 | 3 | The small product batch of Q2 | In a browser, at six widths | done, `D-364` |
-| 4 | The roadmap, one page, and the form of a feature brief, one page | The founder reads both | written: `docs/roadmap.md`, waits for the founder |
-| 5 | The brief of Upgrade. Before it, the live product's own Upgrade page is walked | The founder answers its open questions | a draft: `docs/brief-upgrade.md`, waits for its answers |
+| 4 | The roadmap, one page, and the form of a feature brief, one page | The founder reads both | accepted, `D-366` |
+| 5 | The brief of Upgrade. Before it, the live product's own Upgrade page is walked | The founder answers its open questions | answered, `D-366`; the node is `ia/docs/pages/upgrade.md` |
 
 ## How it was taken
 

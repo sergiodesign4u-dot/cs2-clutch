@@ -37,7 +37,7 @@ The main job. It starts on Home and ends when the person has the item, has sold 
 | 1.13 | Presses Open again | Spends nothing. The case returns to rest with the same count and new hashes; the price must be pressed again | Step 1.6 | `stage.js`; `D-219` |
 | 1.14 | Presses Check this round | The verifier opens with this round's fields filled in and nothing computed yet. With several cases the link opens the list of rounds, each with its own link | Provably fair, Flow 4 | `stage.js`, `fair-prefilled.html`; `case.md` section 8.2 |
 | 1.15 | Presses Share this round | Opens the page of that round as its owner sees it, with Copy the link and the take down (`D-361`). With several cases it is the round of the dearest item | Step 1.16 | `stage.js`, `result-owner.html` |
-| 1.16 | The owner copies the link or takes the page down | Copy answers in words under the button, also when the browser refuses. After a take down every copy of the link opens the page of `7.1-19`; publishing again restores the same address | `result-gone.html` | `result-owner.html`, `result.js`; `public-result.md` section 4 |
+| 1.16 | The owner copies the link or takes the page down | Copy answers in words under the button, also when the browser refuses. A take down is for good, `D366-3`, and the line beside it says so before the press: every copy of the link then opens the page of `7.1-19` | `result-gone.html` | `result-owner.html`, `result.js`; `public-result.md` section 4 |
 
 Sending to Steam is not on the outcome. It left in `D-219`; the saved line, `3.3-73`, leads to My items, where Flow 3 starts. Section 8 of `case.md` still lists it.
 
@@ -314,7 +314,7 @@ Twelve pages of node 5.
 | Step | State | What stands on the screen | The way on | Page |
 |---|---|---|---|---|
 | 3.1 | Items held | The grid and the bar | Tick, or sort | `account.html` |
-| 3.1 | Some values cannot be read | That line, `5.1-10`; the item says so and shows no figure. It is not sold while its value is unknown | Everything else | `account-degraded.html` |
+| 3.1 | Some values cannot be read | That line, `5.1-10`; the item says so and shows no figure. It is not sold, cashed out or sent while its value is unknown | Everything else | `account-degraded.html` |
 | 3.1 | Withdrawals are paused | The reason in words the person can copy. Send to Steam and Cash out refuse and say why, `D348-3`; the balance is frozen, `D348-1` | Appeal, or sell for coins, `D348-2` | `account-restricted.html` |
 | 3.1 | Nothing held | Why it is empty, `5.1-36` | The cases | `account-empty.html` |
 | 3.4 | The Cash out layer | Networks, address, sums, what happens after, `5.1-60` | Request, or close | `cashout-dialog.html` |
@@ -333,7 +333,7 @@ Twelve pages of node 5.
 | What is checked | When | What a failure does | Source |
 |---|---|---|---|
 | Something is ticked | On every act of the bar | The bar asks to tick first; nothing opens | `items.js` |
-| The value can be read | On Sell and on Cash out | Not sold and not cashed out; with several, the line asks to untick that one, `D364-7` | `items.js` |
+| The value can be read | On Sell, Cash out and Send to Steam | Nothing is sold, cashed out or sent; with several, the line asks to untick that one, `D364-7`, `D366-12`, `D366-13` | `items.js` |
 | Cash out: something is ticked, an address is there, it fits the network, the sum reaches the smallest | On Request, in this order | The reason stands in the layer and the address field is marked | `items.js` |
 | Something is going out | On Send | Refused, `5.3-110` | `copy-picker.js` |
 | The balance covers the difference | On Send | Refused with both sums and two ways out, `D329-1` | `copy-picker.js` |
@@ -363,7 +363,7 @@ It starts at a result, in History or outside the site, and ends when the person 
 | 4.1 | Opens Provably fair, or Check this round on a result | The page says what a proof shows and what it does not, `1.2-6`, `1.2-8`. From a result the four fields are already filled | Step 4.2 | `fair.html`, `fair-prefilled.html?round=`; `provably-fair.md` sections 2 and 3 |
 | 4.2 | Pastes the four fields, if they are empty | Nothing is computed while typing | Step 4.3 | `fair.html` |
 | 4.3 | Presses Recompute | The fields are checked for shape, then compared with the round that has this hash | A state below | `fair.js` |
-| 4.4 | Reads the answer | Our number, the number counted here and the ticket range it fell in | The public result, or the end | `fair-matched.html` |
+| 4.4 | Reads the answer | Our number, the number counted here and the ticket range it fell in | The page of this round, `D366-2`, or the end | `fair-matched.html` |
 
 ### The states of each step
 
@@ -375,8 +375,9 @@ Six pages of nodes 1.2 to 1.4. The three answers on a public result, node 7.1, a
 | 4.1 | Filled from a round | The four fields; nothing computed yet | Recompute | `fair-prefilled.html` |
 | 4.3 | The recount runs | Three steps ticked off, the ticket beside the last, `D357-6`, `D357-7`; the button is busy | None until the answer. The product adds no wait of its own | `fair-prefilled.html`, `fair.js`; `D-357` |
 | 4.3 | A field has the wrong shape | Each wrong field says what is wrong with it, `1.2-33`, `1.2-35`. Nothing is cleared | Correct it | `fair-malformed.html` |
+| 4.4 | The address names a round nobody knows | Empty fields, `D366-1` | Paste the four values | `fair.html?round=zzz` |
 | 4.4 | It matches | Both numbers and the range | The result | `fair-matched.html` |
-| 4.4 | No proof yet | The seed has not been revealed; the round is complete, `1.2-59` | Come back later | `fair-unavailable.html` |
+| 4.4 | No proof yet | The seed has not been revealed, and its field is empty and says so, `D366-4`; the round is complete, `1.2-59` | Come back later | `fair-unavailable.html` |
 | 4.4 | It does not match | Said as our failure, with a reference, `1.2-56`, `1.2-58` | Report it: a ticket with the round attached, Flow 6 | `fair-proof-failed.html` |
 
 ### Checks
@@ -446,7 +447,7 @@ Thirty pages of nodes 5.9, 5.10, 5.11 and 7.3.
 | 5.7 | Everything set | Trade link, its Save lit after a change, country, language, sound, limits, public profile, linked accounts, messages, an optional e-mail | Any of them | `settings.html` |
 | 5.7 | No trade link | What it stops right now, `5.11-58` | Paste it | `settings-no-trade.html` |
 | 5.7 | The trade link is refused | What is missing in it, `5.11-60` | A fresh link | `settings-refused.html` |
-| 5.7 | No Steam account | Items cannot leave; the rest works, `5.11-13`, `5.11-15` | Link Steam | `settings-no-steam.html` |
+| 5.7 | No Steam account | Items cannot leave; the rest works, `5.11-13`, `5.11-15`. Link Steam opens Steam and comes back, `D366-5` to `D366-7` | Link Steam, then the trade link | `settings-no-steam.html` |
 | 5.9 | A stranger looks | The items won | A round | `player.html`, `player.html?u=kestrel` |
 | 5.9 | Nothing opened yet | What will be listed, `7.3-11` | The cases | `player-empty.html` |
 | 5.9 | Not available | One text for "never existed" and "hidden", `7.3-14`: telling them apart would give a person away | Home, Provably fair | `player-gone.html` |
@@ -466,7 +467,7 @@ Thirty pages of nodes 5.9, 5.10, 5.11 and 7.3.
 
 | What can go wrong | What must happen | Drawn? | Source |
 |---|---|---|---|
-| The profile is hidden | A stranger gets the page that says there is none, its owner the hidden one, for the visit in the prototype, `D-350`. Rounds already shared stay up, and the name stays in the live drops until Make me anonymous is on, `5.11-33` | drawn | `settings.html`, `player-hidden.html` |
+| The profile is hidden | A stranger gets the page that says there is none, its owner the hidden one, for the visit in the prototype, `D-350`. Rounds already shared stay up, and the name stays in the live drops until Make me anonymous is on, `5.11-33`. Make me anonymous hides the profile too, `D-366`, and its switch says why it stays off, `D366-9` | drawn | `settings.html`, `player-hidden.html` |
 | Sound is switched in the rail and in Settings | One setting: either moves the other, and the next page keeps it | drawn | `settings.js` |
 | Delete all is pressed once and left | The question is taken back | drawn | `profile.js` |
 | The filters of Rounds and the length of the list | Paging is not drawn; no size is set | for the build | `history.md` section 9 |
@@ -540,7 +541,7 @@ Thirty three pages of nodes 0.3, 0.4, 0.9 and 0.10.
 
 | What can go wrong | What must happen | Drawn? | Source |
 |---|---|---|---|
-| Escape on the cookie band | It is not an answer: the band stays | drawn | `kit.js` |
+| Escape on the cookie band | Before an answer it is not one: the band stays. Once an answer exists, Escape and Close shut the purposes and change nothing, `D-366` | drawn | `kit.js` |
 | Try again is pressed and nothing changed | The line says it asked just now and that it is still us. No loop | drawn | `system-503-planned.html`, `kit.js` |
 | The end of planned work | The page prints the hour and how far it is, and the server sends the same moment. The hour in the node, section 0.6, is older than the page: the page wins | drawn | `system-503-planned.html`; `system.md` section 5; `design/kit/docs/rollout.md`, question 22 |
 | The reply arrives after a break | The deadline counts from when the ticket was sent, not from the reply | drawn | `support.js` |
@@ -565,7 +566,9 @@ The prototype has no server. What it remembers lives in the browser tab and is g
 | Everything the account did in this visit: the balance and the value held, the rounds opened, what was sold, sent and cashed out, withdrawals with a cancel, payments, the wager of the day | `cs2-visit`, read and written through `KitSession` | `kit.js`; `stage.js`, `items.js`, `copy-picker.js`, `pay.js` write it, `session.js` puts it into the lists; `D-345` |
 | The daily cases opened today | `cs2-daily` | `kit.js`, `stage.js` |
 | The e-mail for a late withdrawal | `cs2-mail` | `settings.js` |
-| Make me anonymous | `cs2-anon` | `settings.js`, `samples.js` |
+| Make me anonymous | `cs2-anon` | `settings.js`, `samples.js`, `kit.js` |
+| Public profile off | `cs2-public` | `settings.js`, `kit.js`, `samples.js` |
+| Round pages taken down | `cs2-revoked` | `samples.js` |
 
 **What does not travel:** a page drawn at a state of its own, such as an empty list, a declined payment or the interrupted open, prints its own figures. The public profile does not follow the visit. In the build one open changes the header, My items and History together, as it does here.
 
@@ -599,7 +602,7 @@ Nothing here may be guessed by the person who builds. The founder accepted the d
 | 13 | What does the address of a result look like? | A short word | the engineer | A random one: a running number tells a stranger how many rounds were played |
 | 18 | Where does a person go after a refused appeal? | The terms and our reason; the way ends | a lawyer | Name the outside body once the licence exists; until then say that none is named |
 | 19 | When is identity checked, from which page does a person enter the check, and what closes while it runs? With it: the method, how long the documents are kept, the time for an answer, a second attempt | No page asks for identity: the nodes 2.7 to 2.9 are `LATER` | the founder and a lawyer | None accepted. `D-26` puts it before the first withdrawal, and row `B2` of node 2.7 forbids it as a step of that withdrawal; both must hold |
-| 20 | How does an upgrade work: the chance and its return, the least and the most; does anything come back on a miss; which limits close it; what happens to it on a restricted account? | Nothing: node 8.3 is `LATER` | the founder; the restriction, a lawyer | None accepted yet. The baseline's public page was walked on 30 December 2026, `research/docs/baseline.md`, section 14. `research/docs/ux-patterns.md`, Pattern D: competitors give a small item back. A draft with a recommendation for each: `docs/brief-upgrade.md` |
+| 20 | What happens to an upgrade on a restricted account? The rest is answered, `D-366`: a return of 94.2%, a chance from 1% to 75%, nothing back on a miss, one item and no coins, only what can be sent to Steam | Nothing: node 8.3 is described and not built, `ia/docs/pages/upgrade.md` | a lawyer | Closed until the answer |
 | 21 | How does rakeback work: the rate, what it is counted from, the rounding, the start, the end? Is it a sum owed or a bonus, which node 4.1 may not show as a total built up? Does a limit or a restriction stop its move to the balance? Is the rate shown before a deposit? What is loyalty in the same node? | Nothing: node 8.5 is `LATER` | the founder; the restriction, a lawyer | None accepted. `research/docs/aarrr.md` holds competitors' rates only; `research/docs/personas.md` wants the rate before a deposit |
 | 22 | May the address given for a receipt or to Support be used for the letter about a late withdrawal? Must an address be confirmed by a link before we write to it? | Settings saves an address without confirming it; its line says which address is used, `D354-12` | a lawyer; the confirmation, the engineer | If the answer to the first is no, only the address in Settings is used and the second sentence of `D354-12` goes |
 | 23 | A person made an account with Google and linked Steam. May they sign in with Steam? | The pages say an account opens by the way it was made; no second way in is drawn, `D-137` | the founder, with the engineer | Yes for a linked Steam, once the build can prove it is the same person; then `D358-2` names it as the other way |
@@ -611,18 +614,18 @@ Answers the screens do not show yet, `D-331`; rows 14 to 17, `D-333`. The produc
 | # | Question | What the prototype does | The answer |
 |---|---|---|---|
 | 2 | Who tests the return of the cases, and when? | No page says it is tested, `D-355` | Nobody yet. The word may come back only with the tester's name and the date beside the figure |
-| 3 | The source of the footer's figures, the domain, the social addresses | Samples and links that lead nowhere | Do not show a figure without a live source |
+| 3 | The source of the footer's figures, the domain, the social addresses | Samples; a social mark in the footer says we have no page there yet, `D366-17` | Do not show a figure without a live source |
 | 4 | What is inside the five daily cases? | As decided, since `D-344`: each tier has its own case screen with items, chances and values. The tables are samples | Publish the same table as a paid case before release. A tier and those under it together give back less than the wager that opens it costs on average |
 | 5 | What does the event banner say after the event? | As decided, since `D-348`: `index.html?event=ended` has no banner; `?event=ending` shows an event ending in front of a person: Ended, the time and the link stay until the next visit | The banner leaves when the event ends |
 | 6 | Several items to Steam: one trade offer or one each? Does one item without a copy hold the others? | One offer for all | One offer; an item without a copy is left out and stays in My items |
 | 7 | How long may each step of a withdrawal take, and what does the published time measure? | Samples | Publish nothing until there are real withdrawals to measure |
 | 9 | Is a person told outside the site that a withdrawal is late? | Only on the site. The letter is drawn in `design/kit/late-letter.html`, and Settings takes an address, `D-354` | One e-mail, `D354-1` to `D354-10`: after 24 hours, later after the published time; hours waiting for the person do not count. None when the offer waits for the person, or is canceled, expired or held by a restriction. To the address in Settings, or else the one given for a receipt or to Support |
 | 10 | **Which doors to an account check the country?** Only Sign in on the case screen did, until `D-342` | Every sign in checks. An account's Open does not check again: that is the server's | Check at every sign in, and once more on the server when Open is pressed |
-| 12 | Which rounds get a public page, and may an owner hide their name? | As decided, since `D-343`: Make me anonymous in Settings hides the name in best drops and on the public result, and takes the link to the profile away. The owner still sees it | A page for every round; the name is hidden by a switch in Settings |
+| 12 | Which rounds get a public page, and may an owner hide their name? | As decided, since `D-343`: Make me anonymous in Settings hides the name in best drops and on the public result, and takes the link to the profile away. The owner still sees it. Since `D-366` it hides the public profile too | A page for every round; the name is hidden by a switch in Settings |
 | 14 | **What does Send to Steam do without a trade link?** It sent, until `D-342` | It refuses, as decided | Refuse beside the button and lead to the trade link in Settings, keeping the chosen items |
 | 15 | May a person cancel a withdrawal that is on its way? | As decided, since `D-343`: the button stands while our checks run and is gone after | Yes, until the copy is bought; after that, no |
 | 16 | What does a restriction, or a limit, do to selling and Cash out? | As decided, since `D-348`: `account-restricted.html` refuses Send to Steam and Cash out with the reason, and sells | A limit closes neither. A restriction closes Cash out and holds the balance; selling for coins may stay. A lawyer reads it before release |
-| 17 | Which country counts when the one in Settings differs from the one the check found? | As decided, since `D-348`: Settings and both refusals of the check say it | The check decides what is open; the choice in Settings only lists payment methods. A lawyer reads it before release |
+| 17 | Which country counts when the one in Settings differs from the one the check found? | As decided, since `D-348`: Settings and both refusals of the check say it | The check decides what is open; the choice in Settings is only the country Add funds shows, `D366-10`. A lawyer reads it before release |
 | 24 | What is the largest deposit by card or wallet in one payment? | As decided, since `D-362`: the line under the amount says it, and Pay refuses more, `D362-1`, `D362-2`. The figure is one attribute, `data-max` on the Payment panel | $1,000 in one payment, and a person may pay again. It is ours and provisional: if the payment provider's own ceiling is lower, the lower one stands in both places |
 
 ## Roll call

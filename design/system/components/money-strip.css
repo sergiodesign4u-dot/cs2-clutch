@@ -100,8 +100,6 @@
 .money-strip__hash-t { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .money-strip__hash-t code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .money-strip__ok { display: inline-flex; align-items: center; gap: var(--space-1-5); color: var(--text-match-on-plate); font-size: var(--size-chip); font-weight: 700; } /* wraps to a second line where the column is narrow: nowrap ran it 40px under Check at 1280, stage 07 step 6, I6 */
-.money-strip__ok svg { flex: none; width: var(--space-3-5); height: var(--space-3-5); fill: currentColor; }
-.money-strip__ok svg path { stroke: var(--text-on-accent); } /* the tick on the green disc, the page's dark ink; the screen's markup carries the same colour as an attribute */
 .money-strip__hash > .button { flex: none; margin: 0; }
 .money-strip__card { position: relative; isolation: isolate; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; min-height: var(--money-strip-card-min); padding: var(--money-strip-pad);
   border-radius: var(--radius-card); background: linear-gradient(120deg, var(--r1), var(--r2)); box-shadow: var(--line-lit-top), var(--shadow-card-drop);

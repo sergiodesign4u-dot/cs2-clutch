@@ -268,7 +268,8 @@
     next = spare.slice(0, count);
   }
   function hashes() { fix(); var h = next.map(function (x) { var v = KitRound(x.key).hash; return '<code class="copy-value__v" title="' + v + '">' + v.slice(0, 8) + '…' + v.slice(-8) + '</code>'; });
-    return '<div class="copy-value copy-value--inline commit__hash"><span class="copy-value__k">Server seed hash' + (count > 1 ? 'es' : '') + '</span>' + h.join('') + '</div>'; }
+    return '<div class="copy-value copy-value--inline commit__hash" data-copy><span class="copy-value__k">Server seed hash' + (count > 1 ? 'es' : '') + '</span><div class="copy-value__row">' + h.join('') + '<button class="button button--ghost button--s" type="button" aria-label="Copy the server seed hash' + (count > 1 ? 'es' : '') + '">Copy</button></div><span class="copy-value__said" role="status" aria-live="polite"></span></div>' +
+      '<p class="commit__line">Proves the round is fixed before the click. Whether the chances hold is below, <a class="link" href="#h2-observed">published against observed</a>.</p>'; }
   function drawCommit() {
     if (!account) return;
     if (DAY) {
@@ -386,7 +387,7 @@
     return '<div class="outcome outcome--' + x.r + (n > 1 ? ' outcome--batch' : '') + '" data-v="' + (no ? '' : x.v.toFixed(2)) + '" style="--i: ' + i + '"><div class="outcome__card">' +
       '<span class="outcome__odds"><b>' + x.ch.toFixed(3) + '%</b> <span>chance<span class="outcome__sr"> on this case</span></span></span>' +
       '<span class="media media--skin outcome__art"><span class="outcome__plate" aria-hidden="true"></span>' + ring('outcome__ring') + '<img src="' + x.art + '" alt=""></span>' +
-      '<span class="outcome__name"><span class="outcome__w">' + esc(x.w) + (wear ? '<span class="outcome__wear"><span class="outcome__sr">, wear </span>' + wear + '</span>' : '') + '</span><b class="outcome__s">' + esc(x.s) + '</b></span>' +
+      '<span class="outcome__name"><span class="outcome__w">' + esc(x.w) + (wear ? '<span class="outcome__wear"><span class="outcome__sr">, wear </span>' + wear + '</span>' : '') + '</span><b class="outcome__s">' + esc(x.s) + '</b><span class="outcome__sr">, ' + KitGrade.word(+x.r.replace(/\D/g, '')) + '</span></span>' +
       (no ? '<span class="fig fig--missing outcome__v"><span class="fig__v"><span class="outcome__sr">Value </span>Not available</span></span></div>' :
       '<span class="fig fig--win outcome__v"><span class="fig__v"><span class="icon icon--coin"></span>' + money(x.v) + '<span class="outcome__sr">&#160;coins</span></span></span>' +
       (DAY ? '' : '<span class="outcome__x' + (up ? ' is-up' : '') + '">×' + (x.v / PRICE).toFixed(2) + '<span class="outcome__sr"> of the price</span></span>') + '</div>') +
@@ -400,7 +401,7 @@
     stage.setAttribute('data-phase', 'won'); stage.className = 'case-stage case-stage--played is-landed case-stage--' + best.r;
     row.innerHTML = rs.map(function (x, i) { return prize(x, n, i); }).join('');
     requestAnimationFrame(function () { requestAnimationFrame(function () { row.querySelectorAll('.outcome').forEach(function (o) { o.classList.add('is-on'); }); }); });
-    live.textContent = rs.map(function (x) { return x.w + ' ' + x.s + (isNaN(x.v) ? '' : ', ' + money(x.v) + ' coins'); }).join('; ') + '.';
+    live.textContent = rs.map(function (x) { return x.w + ' ' + x.s + ', ' + KitGrade.word(+x.r.replace(/\D/g, '')) + (isNaN(x.v) ? '' : ', ' + money(x.v) + ' coins'); }).join('; ') + '.';
     var spent = PRICE * n, got = rs.reduce(function (a, x) { return a + x.v; }, 0), net = Math.round((got - spent) * 100) / 100;
     var facts = n === 1
       ? '<p class="commit__inst">As of ' + when() + ' · Float <b>' + rs[0].float + '</b> · Pattern <b>' + rs[0].pattern + '</b> · <a class="link" href="steam://rungame/730">Inspect in game</a></p>' +

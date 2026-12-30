@@ -37,7 +37,7 @@ None. Internal links are those of the header, rail, footer and content; the foot
 
 ### Open
 
-- **To be repaired:** titles join the brand in three ways, a bar, a hyphen and a full stop, and some carry no brand. The name is a placeholder.
+- **The brand in a title** joins by a bar, one way (`D-366`). A page whose title is its search line carries no brand. The name is a placeholder.
 - **Category addresses** wait on the catalogue's size; none is drawn.
 - **The canonical host** is not chosen.
 

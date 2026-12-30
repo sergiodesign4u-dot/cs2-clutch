@@ -10,7 +10,7 @@
 |---|---|
 | Address | `/provably-fair`, read without an account. With a round to check: `/provably-fair?round=<id>` |
 | Index | `index, follow`; every state of the form `noindex, follow` |
-| Title | Provably fair: check any round yourself, then a vertical bar and CS2 Clutch |
+| Title | Provably fair: check any round yourself \| CS2 Clutch |
 | Description | See what a commit-reveal proof does and does not show, then paste a round and recompute it yourself. Public page, no account, algorithm published in full. |
 | H1 | Provably fair: check any round yourself |
 | Breadcrumb and schema | Home, Provably fair; for the build: `WebPage`, canonical to itself |
@@ -36,7 +36,8 @@ Steps: `handoff/docs/behaviour.md`, Flow 4.
 | Check a round, Read the algorithm | Jump down the page | Never |
 | Recompute it yourself | Checks the four fields, finds the round by its hash, ticks three steps and opens the matched page | A bad field says why under itself, all at once, and the keyboard goes to the first. A hash no round published is said. A field that differs from that round's record is named, and nothing is computed. With no proof yet it says there is nothing to recompute; on a failed proof it recounts and says it still does not match |
 | Report this round, on a failed proof | Sends the report at once and opens its ticket in Support | Never |
-| Copy, on the reference of a report | Copies it and says Copied | When the browser refuses, it says Not copied. Select the address and copy it |
+| Copy, on the reference of a report | Copies it and says Copied | When the browser refuses, it says Not copied, select it by hand |
+| The page of this round, on a matched answer | Its public result (`D-366`) | Never |
 | Check this round, Its public page | The worked example in the form, and on its own page | Never |
 
 ### States
@@ -45,9 +46,10 @@ Steps: `handoff/docs/behaviour.md`, Flow 4.
 |---|---|---|
 | The verifier idle | Empty fields with labels | `fair.html` |
 | Prefilled from a round | Four fields filled, nothing computed | `fair-prefilled.html` |
+| A round nobody here knows | Empty fields, and a line that no round was found at this address (`D-366`) | `fair.html?round=zzz` |
 | The recount runs | The act is busy while three steps are ticked off (`D-357`) | `fair-prefilled.html`, press Recompute it yourself |
 | Matched | Ours, recomputed here, and the ticket range it landed in. No badge | `fair-matched.html` |
-| Proof not available yet | The server seed has not rotated; the round is settled and the item is real | `fair-unavailable.html` |
+| Proof not available yet | The server seed has not rotated; the round is settled and the item is real. The seed's field is empty and says so | `fair-unavailable.html` |
 | Malformed round, `1.3` | Each wrong field says what is wrong; nothing typed is cleared | `fair-malformed.html` |
 | Our proof failed, `1.4` | Both numbers, that it is ours to explain and we do not know why yet, Report this round, a reference, 72 hours | `fair-proof-failed.html` |
 
@@ -56,7 +58,7 @@ A signed in person reads the same page.
 ### Ways in and out
 
 - **In:** the footer on every page; Home; the case screen, from its rates and from the outcome; Check it in History; Check the round in Profile; a public profile; a public result; a result that is not available; the round on a report's ticket.
-- **Out:** Home, the public result of the worked example, Support from a failed proof, the footer.
+- **Out:** Home, the public result of the worked example or of a matched round, Support from a failed proof, the footer.
 
 ### Rules it keeps
 
@@ -71,10 +73,6 @@ A signed in person reads the same page.
 ### Open
 
 - **The scheme** is published as a sample. Who sets the client seed, and whether a person can rotate the server seed, is not decided. No row in `handoff/docs/behaviour.md` yet.
-- **To be repaired:** `fair-proof-failed.html` shows the fields of one round with the two numbers and the report of another.
-- **To be repaired:** `fair-unavailable.html` shows a server seed in its field while saying that the seed is not revealed.
-- **To be repaired:** a round the address names and the prototype does not know fills the fields of another round.
-- **To be repaired:** a matched answer has no link onward; `handoff/docs/behaviour.md`, Flow 4, 4.4, names the public result or the end.
 
 ---
 

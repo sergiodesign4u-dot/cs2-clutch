@@ -193,6 +193,8 @@
       tell((out.getAttribute('data-sel-act') === 'cash' ? 'Cash out' : 'Send to Steam') + ' is closed while withdrawals are paused. The reason is at the top of this page.'); return; }
     if (e.target.closest('[data-sel-all]')) { picks().forEach(function (i) { i.checked = true; }); drop(); tell(''); paint(); return; }
     if (e.target.closest('[data-sel-none]')) { picks().forEach(function (i) { i.checked = false; }); drop(); tell(''); paint(); return; }
+    var sd = e.target.closest('.item-card__acts a[href^="withdraw.html"]'); /* no price to settle at, nothing is sent (D-366) */
+    if (sd && blind(sd.closest('.item-card'))) { e.preventDefault(); e.stopPropagation(); drop(); say.classList.add('note--refuse'); tell('Not sent: the value of this item cannot be read right now, and that is on us. It stays in My items.'); return; }
     var a = e.target.closest('[data-sel-act]'); if (!a) return;
     var t = on(), kind = a.getAttribute('data-sel-act'); if (kind !== 'sell') drop(); say.classList.add('note--refuse');
     if (!t.length) { e.preventDefault(); e.stopPropagation(); tell('Tick an item first.'); return; }
@@ -205,6 +207,7 @@
       paint(); tell('Sold ' + t.length + (t.length === 1 ? ' item' : ' items') + ', +' + f2(got) + ' coins.'); say.classList.remove('note--refuse'); return;
     }
     say.classList.add('note--refuse'); tell('');
+    if (kind === 'steam' && t.some(function (i) { return blind(cardOf(i)); })) { e.preventDefault(); e.stopPropagation(); tell('Not sent: one item has a value that cannot be read right now. Untick it to send the rest.'); return; }
     if (kind === 'steam') { var ks = t.map(function (i) { return keyOf(cardOf(i)); }); a.setAttribute('href', (ks.length > 1 ? 'withdraw-many.html?items=' + ks.join(',') : 'withdraw.html?item=' + ks[0])); return; }
     if (kind === 'cash' && t.some(function (i) { return blind(cardOf(i)); })) { e.preventDefault(); e.stopPropagation(); tell(BLIND); return; } /* nothing leaves at a price nobody can read (D-364) */
     if (kind === 'cash') { st.net = 0; coPaint(); }

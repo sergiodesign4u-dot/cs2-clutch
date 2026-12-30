@@ -31,7 +31,7 @@ Every form names the weapon and the skin. What else it carries:
 | My items, the head | Value now | The best item held |
 | Public result | When won and now | Wear, StatTrak, grade, the case, the round's proof |
 
-Rarity is a colour on the cards; the drop table and the public result also say the grade in words. All figures are samples.
+Rarity is a colour on the cards, and a screen reader hears it in words on every one (`D-366`); the drop table and the public result print the word too. All figures are samples.
 
 ### Acts
 
@@ -73,7 +73,6 @@ Rarity is a colour on the cards; the drop table and the public result also say t
 
 ### Open
 
-- **Rarity by colour alone** on best drops, outcome and item cards: the node asks for it in words. To be repaired or decided.
 - **The Steam price and our price for a copy** share one field name in the node (`D-92`): the founder.
 
 ---

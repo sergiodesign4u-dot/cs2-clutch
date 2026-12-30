@@ -10,7 +10,7 @@
 |---|---|
 | Address | `/signin`. The dialog has none: it opens over the page the person is on |
 | Index | `noindex, follow` on every state |
-| Title | Sign in with Steam. CS2 Clutch. A refusal: The sign in did not go through. CS2 Clutch. A provider that does not answer: Steam is not answering. CS2 Clutch |
+| Title | Sign in with Steam \| CS2 Clutch. A refusal: The sign in did not go through \| CS2 Clutch. A provider that does not answer: Steam is not answering \| CS2 Clutch |
 | Description | Sign in with Steam OpenID. We never ask for your password and we never change anything on your Steam account. |
 | H1 | Sign in, on `/signin`. The dialog has none |
 | Breadcrumb and schema | None |
@@ -70,8 +70,7 @@ Steps: `handoff/docs/behaviour.md`, Flow 1, 1.3 to 1.5.
 
 - **An account made with Google that linked Steam:** may it sign in with Steam. `handoff/docs/behaviour.md`, row 23.
 - **One cause of refusal is drawn,** the answer we could not confirm. Others the record names have no page.
-- **To be repaired:** the short version of the Privacy policy says what we read from Steam and nothing of Google, Discord or X.
-- **An account with no Steam linked** is drawn in Settings, `settings-no-steam.html`; Add funds and Send to Steam draw no state for it.
+- **An account with no Steam linked** is drawn in Settings with Link Steam, `settings-no-steam.html`; Add funds and Send to Steam draw no state for it.
 
 ---
 

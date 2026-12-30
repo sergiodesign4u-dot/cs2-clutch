@@ -2,7 +2,7 @@
 
 ## As it is now
 
-Ten drawings of the finished product, 30 December 2026 (`D-364`). A drawing shows where a person can go; what each press does is in `handoff/docs/behaviour.md`, under the same number, and what stands on a screen is in its node. When a route changes, the drawing changes in the same step.
+Ten drawings of the finished product and an eleventh, Flow 7, of a mode that is planned and not built, 30 December 2026 (`D-364`). A drawing shows where a person can go; what each press does is in `handoff/docs/behaviour.md`, under the same number, and what stands on a screen is in its node. Flow 7 has no steps there until it is built. When a route changes, the drawing changes in the same step.
 
 **How to read it.** Green is a start or a job closed. Red is a place where this job cannot be closed from here; the ways on are drawn where there are any. Everything else is grey. A number in front of a name is the node of the map.
 
@@ -327,7 +327,46 @@ flowchart TD
 
 ### Where a new mode joins
 
-Upgrade (`8.3`) has no drawing yet. It would come in at `3.6` The outcome and `5.1` My items, where an item is held, and from the rail and Home; it must ask the same limits as Open, and its rounds need a place in `5.9`, `7.1` and `1.2`. These are the joints, not decisions: its brief decides them (`D-363`).
+Upgrade (`8.3`) is drawn below as Flow 7. It joins at `3.6` The outcome, `5.1` My items, the rail, the bottom bar and Home. The full list is under Joints in `ia/docs/pages/upgrade.md` (`D-366`).
+
+### Flow 7. Upgrade: planned, not built
+
+```mermaid
+flowchart TD
+    U0(["Comes from the rail, the bottom bar or Home"]) --> Up["8.3 Upgrade: two items, the chance, what a miss costs"]
+    U1(["Comes from 3.6 The outcome or 5.1 My items"]) -->|"the item already chosen"| Up
+    Up --> Acct{"Signed in?"}
+    Acct -->|"no: a sample pair"| SignIn(["Sign in, and back here"])
+    Acct -->|yes| Held{"Holds an item that can be put in?"}
+    Held -->|no| Cases(["Flow 1, the cases"])
+    Held -->|yes| Pair["Chooses one item of theirs and one dearer item with a copy on sale"]
+    Pair -->|"nothing fits"| Widen["Ways to widen, or another item"]
+    Widen --> Pair
+    Pair --> Ready["The chance, the return, the hash, and the words that a miss takes the item"]
+    Ready -->|"presses Upgrade"| LimitQ{"Is a cool down, a self exclusion or an ended session in force?"}
+    LimitQ -->|yes| LimitNo["Refused beside the button: which limit and its end"]
+    LimitNo --> RP(["6.1 Responsible play, flow 2a"])
+    LimitQ -->|no| Paused{"Are withdrawals paused?"}
+    Paused -->|"yes: closed until a lawyer answers"| Appeal(["The appeal, flow 3, paused"])
+    Paused -->|no| Same{"Are both values read, unchanged, and the copy still on sale?"}
+    Same -->|"no: says which"| Pair
+    Same -->|yes| Run["The movement. The round is settled at the press"]
+    Run -->|"it breaks off on this device"| Resume["The result in full, no replay"]
+    Run --> Hit{"Is the ticket inside the chance?"}
+    Resume --> Hit
+    Hit -->|yes| Won(["The new item is in 5.1 My items, flow 3"])
+    Hit -->|no| Miss["It missed: the item is gone, said once and calmly"]
+    Miss --> On(["My items, the cases, or another upgrade"])
+    Won --> Check(["Check this round, flow 4"])
+    Miss --> Check
+    classDef success fill:#12351f,stroke:#4ade80,color:#eafff9;
+    classDef dead fill:#3a1618,stroke:#e5484d,color:#ffd7d7;
+    classDef default fill:#0f0c35,stroke:#5a5a5a,color:#dddddd;
+    class U0,U1,SignIn,Cases,RP,Appeal,Won,On,Check success;
+```
+
+- **No balance is asked:** no coins are spent, so no deposit limit stands in the way.
+- **A value that moved** sends the person back to the pair with the new chance. Nothing is settled at a chance they did not see.
 
 ---
 

@@ -11,7 +11,7 @@
   }
   function slug(s) { return 'now-' + s.split('. ')[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function inline(s) { return esc(s).replace(/`([^`]+)`/g, code).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
-  function cells(l) { return l.trim().replace(/^\||\|$/g, '').split('|').map(function (c) { return inline(c.trim()); }); }
+  function cells(l) { return l.trim().replace(/\\\|/g, '\u0001').replace(/^\||\|$/g, '').split('|').map(function (c) { return inline(c.trim().replace(/\u0001/g, '|')); }); }
   function render(md) {
     var out = '', L = md.split('\n'), i = 0;
     while (i < L.length) {

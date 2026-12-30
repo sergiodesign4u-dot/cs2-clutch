@@ -64,10 +64,7 @@ No address and no H1.
 
 ### Open
 
-- **The day a new way to play goes live,** three things are not decided.
-- **Its row in the rail:** whether it leaves the heading Not launched yet, and in what order live rows stand (backlog 61).
-- **The bar on a phone:** whether it takes a third place.
-- **Its card on Home:** what a second live card looks like beside Cases.
+- **The day Upgrade goes live** (`D-366`): its row becomes a link under Cases, above the heading Not launched yet; the bar on a phone takes it third, after Home and Cases; its card on Home takes the form Cases has. Not built: `ia/docs/pages/upgrade.md`.
 - **The social addresses:** the rail's marks are not links. Backlog 37.
 
 ---

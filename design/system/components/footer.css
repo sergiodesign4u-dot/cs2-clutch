@@ -5,7 +5,7 @@
  * its layout (a container, as v4's: two columns under 1000px, one under 560px).
  * Page: design/kit/footer.html. Stands on all eight coloured screens: Home, the case screen, the catalogue, Deposit, My items, Provably fair,
  *   Responsible play, Sign in (design/kit/inventory.md, Footer), carrying Provably fair and Responsible play (CLAUDE.md, "Information architecture").
- * Holds: Figure (.fig--stat, the four counters), Logo (.logo--l), Button (.button--primary.button--m, Support; .button--icon, the social squares),
+ * Holds: Figure (.fig--stat, the three counters), Logo (.logo--l), Button (.button--primary.button--m, Support; .button--icon, the social squares),
  *   Icon (each counter's mark and the round plate's target, in their story form when motion.js dresses them), Popover menu (.popover--lang, the
  *   language). Its own: the band, the tiles, the columns and their links (.footer__link, the footer's own link form), the strip, the two plates,
  *   the payment cards, the foot.

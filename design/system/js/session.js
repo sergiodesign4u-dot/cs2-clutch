@@ -103,4 +103,5 @@
     c[2].textContent = x.net; c[3].textContent = x.to; c[4].lastChild.nodeValue = M(x.v);
     var s = r.querySelector('.data-table__state'); s.firstChild.nodeValue = 'Requested'; s.querySelector('.data-table__why').textContent = 'With us since 21 Aug 2026, ' + x.at + '. Nothing has been sent and nothing has been decided.';
   });
+  if (window.KitGrade) KitGrade(); /* the cards added here say their grade too (D-366) */
 })();
