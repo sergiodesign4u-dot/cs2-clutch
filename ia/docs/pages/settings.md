@@ -1,5 +1,84 @@
 # Node 5.11. Settings
 
+## As it is now
+
+30 December 2026. The account's switches, trade URL and linked accounts. No parent: a founder decision (`D-36`). The trade URL serves Send to Steam (`B8-2`, `B8-3`), the email for a late withdrawal `B8-2` (`D-354`).
+
+### Address and search
+
+| What | Value |
+|---|---|
+| Address | `/settings`, signed in; no state has its own |
+| Index | `noindex, follow` on every state |
+| Title | Settings. CS2 Clutch |
+| Description | None |
+| H1 | Settings, read out and not drawn |
+| Breadcrumb and schema | Home, My account, Settings; no schema |
+
+### What stands on the screen
+
+The account head and the four tabs, as on `5.10`, Profile. Then four groups, in one column, or two on a wide screen.
+
+1. **General:** Steam trade URL, with where to get it, Save trade URL and the date of the last change; Username, from the sign in account and not editable; Country with Save country; Language; Sound.
+2. **Security:** Your limits with Set limits; Public profile; Make me anonymous; Sign out.
+3. **Linked accounts:** Steam, Discord, X and Google, each Linked or Not linked. No row has an act.
+4. **Notifications:** the switch for promotions with Read your messages; messages about the person's own account, always on; Email, optional, with Save email; Confirmations, which says when a press is asked twice.
+
+The countries offered, Ukraine and Poland, are samples. So are the live drops, which hold no round of this account.
+
+### Acts
+
+Steps: `handoff/docs/behaviour.md`, Flow 5, 5.7.
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Save trade URL, or Enter | Saves and moves the date. After a refused Send it adds Back to the items you chose (`D-342`). The button lights after a change | Empty; not Steam's trade offer address; no partner number; no token. The line names all that is missing |
+| Save country | Saves it, for Add funds too, and says Saved with the date | Never |
+| Language | Lists nine; English is live | The other eight leave English chosen, and the line beside answers |
+| Sound | One setting with the rail's | Never |
+| Public profile | Off: a stranger gets the page that is not available, the owner the hidden view | Never |
+| Make me anonymous | Shows Anonymous for the name in live drops, Best drops and public results, without the profile link. The owner still sees the name | Never |
+| Promotions | Off: Profile lists none | Never |
+| Save email, or Enter | Saves the address; an emptied field removes a saved one | Nothing saved and nothing typed; not a whole address |
+| Set limits; Sign out | Responsible play; Home as a guest | Never |
+
+A switch acts at once. Sound, Public profile and Make me anonymous say in words what they now do.
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| Everything set | The saved trade URL and Steam linked | `settings.html` |
+| No trade URL | Never set, and a notice: nothing can be sent to Steam, everything else works | `settings-no-trade.html` |
+| Trade URL refused | The field is marked; the line under it says what is missing | `settings-refused.html` |
+| No Steam account | The head says none is linked. No trade URL field: a notice and Go to My items. The sample signs in with Google | `settings-no-steam.html` |
+
+### Ways in and out
+
+- **In:** the Account menu; the account tabs; the Steam account in the account head; the Steam state on My items; Check your settings on the case screen; Profile; the owner's views of the public profile; a Send to Steam refused for want of a trade URL.
+- **Out:** Responsible play, the public profile, the messages in Profile, Steam's page for the trade URL, Home by Sign out, My items, Send to Steam.
+
+### Rules it keeps
+
+- **Nothing typed is saved without a press.**
+- **The country opens and closes nothing.** Where a person is at sign in decides what is open (`D-348`); the ways to pay are the same for every country (`D-364`).
+- **Messages about the person's own account cannot be switched off.**
+- **No switch removes a confirmation before money moves.**
+- **The email is for one letter,** about a late withdrawal. Without one here, the address given for a receipt or to Support is used (`D-354`).
+
+### Open
+
+- **To be repaired:** Country says it sets the payment methods; Add funds answers that the ways to pay are the same for every country (`D-364`).
+- **To be repaired:** with no Steam linked the page asks to link one and nothing links it. `D-137` leaves linking out of round 1; `handoff/docs/behaviour.md`, 5.7, names Link Steam as the way on.
+- **To be repaired:** Confirmations names the one press sale after an open and not the one on Send to Steam, for an item with no copy on sale.
+- **May a receipt address serve for the letter, and is an address confirmed first:** `handoff/docs/behaviour.md`, row 22. The prototype sends nothing.
+- **May a linked Steam open a Google account:** row 23.
+- **The country and the check:** a lawyer reads it before release, row 17.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** page. **Group:** `account`. **Scope:** MVP. **Cluster:** 5, take out what I earned.
 
 **Purpose.** Hold the one thing a person has to set about their own account that is not held anywhere else on the map, and say plainly where everything else lives. **In round 1 that is one field: the Steam trade URL, without which the exit does not work.**

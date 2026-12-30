@@ -1,5 +1,81 @@
 # Node 3.1. Case catalogue
 
+## As it is now
+
+30 December 2026. The whole shelf of cases, narrowed by a person to what they can afford and want to risk (nodes `3.1` and `3.2`). Parents: the Main Job and Related Job 1.
+
+### Address and search
+
+| What | Value |
+|---|---|
+| Address | `/cases`, read without an account |
+| Index | Yes, canonical itself. Filtered, searched and the other states: `noindex, follow`; a filtered address names `/cases` as canonical |
+| Title | All CS2 cases, with published chances and values |
+| Description | Every case here shows what is inside before you open it: the price, the risk, and every item with its published chance and its value. |
+| H1 | All CS2 cases, with published chances and values |
+| Breadcrumb and schema | Home, Cases; `CollectionPage` and `ItemList` |
+
+### What stands on the screen
+
+In this order at every width, under the header and the live drops.
+
+1. **Breadcrumb and H1.**
+2. **The category bar,** which stays on screen: Daily, Featured, Community, Classic, then Search and Filters.
+3. **What is in force,** only on a narrowed shelf: how many cases match, a chip for each filter, Clear all.
+4. **Daily cases,** the same block as on Home, `1.0`.
+5. **Featured, Community, Classic:** thirteen case tiles (`case-tile.md`), five, four and four. Names, prices and counts are samples.
+6. **One paragraph** on what the figures on a tile mean, with the three risk thresholds (`D-327`).
+
+### Acts
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Press a category | Scrolls to its section. It hides nothing | Never |
+| Search, Filters | Open one drawer; Search puts the keyboard on Case name | Never |
+| Change a field in the drawer | Only its button changes: how many cases would be shown (`D-246`) | Never |
+| Show n cases, or Enter in Case name | Applies the draft and writes it into the address | Never. Closing the drawer any other way leaves the shelf unchanged |
+| Take a chip off, Clear all | Widens the shelf. Clear all keeps the sort | Never |
+| Clear all in the drawer | Empties the draft, the sort too; Show applies it | Never |
+| Press a tile, a tier, its Open case, a heart | As on Home, `1.0` | As on Home |
+
+The drawer holds: case name, a price range, risk (Low, Medium, High), case type (All, Featured, Community, Classic) and sort (Date, newest first; Price, low to high; Price, high to low). An account also has Favorites and Sufficient funds to open, read from the header's balance. Sorting works inside each section. Steps: `handoff/docs/behaviour.md`, Flow 1a.
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| Guest, unfiltered | The tiers show what each needs | `catalogue.html` |
+| Account | The tiers say what is opened and ready; favorites are marked | `catalogue-account.html` |
+| Filter drawer open | A draft, nothing applied yet | `catalogue-filter.html` |
+| Filtered | The Daily section and every emptied section leave, with their categories | `catalogue-filtered.html` |
+| Loading | The shelf stands; only the favorite counts are being read, and a line says so | `catalogue-loading.html` |
+| Degraded | A tile says which figure is not available; the case still opens | `catalogue-degraded.html` |
+| Nothing matches, `3.2` | Names what met nowhere and offers ways to widen; the categories leave | `catalogue-empty.html` |
+
+A figure that cannot be read is never zero: the case matches no filter on it and sorts last.
+
+### Ways in and out
+
+- **In:** Cases in the rail, the bottom bar and the footer; Open a case and All cases on Home; breadcrumbs and See the cases elsewhere.
+- **Out:** case screens, sign in, Home.
+
+### Rules it keeps
+
+- **The risk band is counted from the case's own table** (`D-327`): the chance that one open gives back its price or more. Under 15 in 100 is High, 15 to under 30 Medium, 30 and over Low.
+- **Every tile shows its price,** or says it is not available.
+- **No way to widen an empty shelf is a deposit.**
+- **No tile for a daily case:** the tiers are the whole Daily section.
+- **No pagination and no line under the H1.** The peg is not printed beside the tiles.
+
+### Open
+
+- **A category view,** `/cases/category/<category-slug>`, stands in `ia/docs/pages/seo.md`, conditional on `D-D`. No page draws it.
+- **The canonical link and the schema** are for the build: the coloured pages carry none.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** page. **Group:** `pages`. **Scope:** MVP. **Cluster:** 3, choose what to open and open it. **Alias:** `S-C1`. **Page type:** T2, listing with an empty state.
 
 **URL:** `/cases`. **Category view:** `/cases/category/<category-slug>`, conditional on `D-D`. **Filtered or searched:** `/cases?...`, `noindex, follow`, canonical to `/cases`. All three inherited from `0.13`, section 3, not re-decided here.

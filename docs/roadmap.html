@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS2 Clutch - What comes next</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,900&display=swap">
+<link rel="stylesheet" href="../design/system/index.css">
+<link rel="stylesheet" href="../_nav.css">
+<link rel="stylesheet" href="../design/kit/_page.css">
+<style>
+  @media (width >= 56.25rem) { .kt-main { margin-left: var(--nav-w); } }
+  .md p, .md ul > li, .md ol > li { max-width: 68ch; }
+  .md .kt-tbl, .md .kt-list { margin-top: 16px; }
+  .md td { vertical-align: top; overflow-wrap: break-word; }
+  .md .kt-tbl + p { margin-top: 24px; }
+  .md td:nth-child(n+2) { min-width: 8rem; }
+</style>
+</head>
+<body class="kt">
+<aside id="sidebar"></aside>
+<!-- Every section is read at load from docs/roadmap.md, so the page and the file cannot part. -->
+<main class="kt-main"><div class="kt-wrap">
+<header class="kt-head">
+  <span class="kt-eyebrow">Product &middot; 30 December 2026</span>
+  <h1>What comes next</h1>
+  <p class="kt-lead">What is made next, in which order and why, and how a new way to play is made from a brief to the finished screens. <a href="brief-upgrade.html">The brief of Upgrade</a> is the first by this form.</p>
+</header>
+<section class="kt-sec" id="the-order"><h2>The order</h2><div class="md" data-h="The order"></div></section>
+<section class="kt-sec" id="what-goes-on-beside-it"><h2>What goes on beside it</h2><div class="md" data-h="What goes on beside it"></div></section>
+<section class="kt-sec" id="how-a-new-mode-is-made"><h2>How a new mode is made</h2><div class="md" data-h="How a new mode is made"></div></section>
+<section class="kt-sec" id="the-form-of-a-brief"><h2>The form of a brief</h2><div class="md" data-h="The form of a brief"></div></section>
+</div></main>
+<script>
+(function () {
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function inline(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+  function cells(l) { return l.trim().replace(/^\||\|$/g, '').split('|').map(function (c) { return inline(c.trim()); }); }
+  function render(md) {
+    var out = '', L = md.split('\n'), i = 0;
+    while (i < L.length) {
+      var l = L[i];
+      if (/^\|/.test(l)) {
+        out += '<div class="kt-tbl" tabindex="0"><table><thead><tr><th>' + cells(l).join('</th><th>') + '</th></tr></thead><tbody>'; i += 2;
+        while (i < L.length && /^\|/.test(L[i])) { out += '<tr><td>' + cells(L[i]).join('</td><td>') + '</td></tr>'; i++; }
+        out += '</tbody></table></div>'; continue;
+      }
+      if (/^- /.test(l)) { out += '<ul class="kt-list">'; while (i < L.length && /^- /.test(L[i])) { out += '<li>' + inline(L[i].slice(2)) + '</li>'; i++; } out += '</ul>'; continue; }
+      if (/^\d+\. /.test(l)) { out += '<ol class="kt-list">'; while (i < L.length && /^\d+\. /.test(L[i])) { out += '<li>' + inline(L[i].replace(/^\d+\. /, '')) + '</li>'; i++; } out += '</ol>'; continue; }
+      if (/^### /.test(l)) out += '<h3>' + inline(l.slice(4)) + '</h3>'; else if (l.trim()) out += '<p>' + inline(l) + '</p>';
+      i++;
+    }
+    return out;
+  }
+  var at = [].slice.call(document.querySelectorAll('.md'));
+  fetch('roadmap.md', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
+    var by = {}; t.split(/^## /m).slice(1).forEach(function (s) { var n = s.indexOf('\n'); by[s.slice(0, n).trim()] = s.slice(n + 1); });
+    at.forEach(function (d) { d.innerHTML = render(by[d.getAttribute('data-h')] || 'This section is missing from the file.'); });
+    if (location.hash) { var to = document.getElementById(location.hash.slice(1)); if (to) to.scrollIntoView(); }
+  }).catch(function () { at.forEach(function (d) { d.innerHTML = '<p>The text did not load. Open roadmap.md, or start the local server from README.</p>'; }); });
+})();
+window.NAV_BASE = '../';
+window.NAV_ACTIVE = 'docs/roadmap.html';
+window.NAV_SECTIONS = [
+  { id: 'the-order', label: 'The order' },
+  { id: 'what-goes-on-beside-it', label: 'What goes on beside it' },
+  { id: 'how-a-new-mode-is-made', label: 'How a new mode is made' },
+  { id: 'the-form-of-a-brief', label: 'The form of a brief' }
+];
+</script>
+<script src="../_nav.js"></script>
+</body>
+</html>

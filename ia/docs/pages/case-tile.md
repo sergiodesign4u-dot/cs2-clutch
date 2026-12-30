@@ -1,5 +1,67 @@
 # Node 0.7. Canonical case tile
 
+## As it is now
+
+30 December 2026. One case on a shelf, enough to decide whether to open its screen (node `0.7`). Parents: the Main Job, Related Job 1, barrier `B7-1`, design principle 3.
+
+### Where it stands
+
+Home, Featured cases (`1.0`, `1.1`), and the three sections of the catalogue (`3.1`), with every page that is a copy of these two. The daily tiers are not case tiles. The case screen has its own head. On the stand: `design/kit/case-tile.html`.
+
+### What stands on the screen
+
+Seen, from the picture down, with the heart over it:
+
+1. **The case's picture,** the largest thing, lit in the case's colour.
+2. **The name.**
+3. **The risk band** as bolts: one lit for Low, two for Medium, three for High. The band's words are for a screen reader and show beside the bolts under a pointer.
+4. **The price of one open,** in coins.
+5. **The heart with its count,** in the top right corner, above the picture.
+
+Spoken, the tile is its name, price and risk band. Prices and counts are samples.
+
+### Acts
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Press the tile | Opens that case's screen, `3.3` | Never |
+| Press the heart | Marks or unmarks a favorite; the count moves by one. One list for the shelf, Home and the case screen, kept for the visit | A guest gets sign in |
+
+With a mouse the heart appears on hover or keyboard focus of the tile (`D-173`); a marked one stays. On touch it always shows.
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| Resting | Picture, name, bolts, price | `catalogue.html` |
+| Under a pointer or keyboard focus | A plate in the case's colour rises; under a pointer the picture grows too | `catalogue.html` |
+| Favorite on | The heart and its count turn pink and stay | `catalogue-account.html` |
+| Favorite counts being read | The heart is busy and takes no press | `catalogue-loading.html` |
+| Risk and price not available | Words stand in their places, never a zero or a default band | `catalogue-degraded.html` |
+| Favorite count not available | The heart is gone and a line says so | `catalogue-degraded.html` |
+
+For less motion nothing grows or strikes. In a very narrow place, such as a phone with large text, one tile takes the row.
+
+### Ways in and out
+
+- **In:** it is part of the page that holds it.
+- **Out:** the case screen; sign in from a guest's heart.
+
+### Rules it keeps
+
+- **The risk band is counted from the case's own list of items** (`D-327`); the thresholds are on the catalogue, `3.1`.
+- **The cost is on the tile,** not one screen later (design principle 3).
+- **No chance, value, RTP, stock marker or daily marker** is on a tile, and no peg beside it.
+- **The heart is a person's own mark,** never a ranking or a sort.
+
+### Open
+
+- **A favorite that cannot be saved:** no page draws the heart going back; for the build.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** component. **Group:** `global`. **Scope:** MVP. **Cluster:** 0, global shell.
 
 **Purpose.** One rendering of one Case, at two sites, carrying enough for a person to decide whether to open the case screen at all. It is the first object of the main job and it is tap one of three.

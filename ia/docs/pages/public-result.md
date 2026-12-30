@@ -1,5 +1,87 @@
 # Node 7.1. Public result
 
+## As it is now
+
+30 December 2026. One round on its own page, for anyone who has the link. It holds `7.2`, a result that is not available. It serves Emotional Job 2, a win worth telling, and Related Job 3, checking it (`D-20`).
+
+### Address and search
+
+| What | Value |
+|---|---|
+| Address | `/r/<id>`, read without an account. The form of the id is not decided |
+| Index | No: `noindex, follow`, on every state |
+| Title | <Weapon> <Skin>, <Wear>, from <Case>. Not available: This result is not available |
+| Description | The round proof for this open is on the page and needs no account to check. With no proof: This round has no published proof, and the page says why. Not available: The round can still be checked without this page. |
+| H1 | <Weapon>, <Skin>, won from <Case>, for a screen reader only, with a vertical bar between weapon and skin. Not available: This result is not available. |
+| Breadcrumb and schema | None |
+| Share card | The title, the description and a picture 1200 by 630: the skin, its marks, the case, the logo |
+
+### What stands on the screen
+
+The live drops stand under the header. On a wide screen the result and the proof stand in two columns.
+
+1. **The prize:** picture, weapon, skin, wear, StatTrak, rarity; **Value when it was won** with its moment, and **Value now** with when it was read.
+2. **The case:** picture, name, when it was opened. It leads to the case.
+3. **Yours,** for the owner only: Copy the link, Revoke this page, and what revoking cannot do.
+4. **The round, and how to check it:** the full panel of `0.14`, the round proof.
+5. **Won by:** picture and name, leading to the winner's public page.
+6. Provably fair and What this place is.
+
+Every round, value and name is a sample (`D-124`).
+
+### Acts
+
+Steps: `handoff/docs/behaviour.md`, Flow 1, 1.15 and 1.16.
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Copy, on the hash and the seed | Copies the whole value and says Copied | When the browser refuses, it says Not copied. Select the address and copy it |
+| Copy the link | Copies this round's address | When the browser refuses, it says to select it by hand |
+| Revoke this page | One press opens the page of `7.2`. The prototype stores nothing, so the link still opens the round; in the build every copy leads to `7.2` | Never |
+| Recompute it yourself | Opens the verifier with the round filled in; on a mismatch, the empty verifier | Never |
+| published against observed | The case's table of both rates | Never |
+| Report this round, on a mismatch | Sends the report at once and opens its ticket in Support | Never |
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| A stranger looks | The panel says Settled | `result.html` |
+| Another round | Its own prize, case, proof and winner | `result.html?round=fawp` |
+| Recomputed, it matches | Recomputed: matches. No act on this page recounts: the recount runs on Provably fair | `result-checked.html` |
+| Recomputed, it does not match | The recomputed result, that it is our failure and not yours, the response deadline, Report this round | `result-mismatched.html` |
+| No proof was kept | The round is older than the ledger, which begins on 12 January 2026. No fields; Read what the proof covers | `result-noproof.html` |
+| The owner looks | Yours stands under the case | `result-owner.html` |
+| Not available, `7.2` | Taken down, or the link never pointed at one, and we do not say which. No name, no skin. Check a round, and what it needs | `result-gone.html` |
+
+**Make me anonymous,** in Settings, puts Anonymous in Won by, with no picture and no link. The owner still reads the name, with a line that says what others see (`D-343`). A winner with no public page is a name in plain text.
+
+### Ways in and out
+
+- **In:** a live drop; Best drops on a case screen; Public page and Check this round in History; Share this round after an open and on an item; a card on a public profile.
+- **Out:** the case, the case's table of rates, the verifier, the winner's page, Support, Home.
+
+### Rules it keeps
+
+- **No account, no age declaration and no country check** to read a result or its proof.
+- **Nothing in the result sells:** no Open, no deposit, no other case put forward. It leads to its own case only, by the name and by published against observed. Add funds stands in the signed in header and the footer.
+- **The two values are two figures,** each with its moment, never merged.
+- **The share card carries no value, no multiplier and no verified mark** (`D-345`).
+- **One text for every reason a result is gone,** so a stranger learns nothing about a person. In the build the server answers not found.
+- **Every round has a page.**
+
+### Open
+
+- **To be repaired:** on a mismatch, Recompute it yourself opens the verifier empty, without this round.
+- **Publishing a revoked page again** restores the same address by `handoff/docs/behaviour.md`, 1.16; no act for it is drawn.
+- **A proof that cannot be read this minute** is drawn in History and not on this page.
+- **The share picture:** the prototype has one for all rounds; the build makes one for each.
+- **The form of the address:** the engineer. `handoff/docs/behaviour.md`, Not decided, row 13.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** page. **Group:** `pages`. **Scope:** MVP. **Cluster:** 7, tell someone.
 
 **Purpose.** Carry one open, with its skin, its case and its round proof, into a stranger's browser, and require no account to check any of it.

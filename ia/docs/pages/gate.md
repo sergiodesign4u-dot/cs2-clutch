@@ -1,5 +1,81 @@
 # Node 2.1. Geo gate
 
+## As it is now
+
+30 December 2026. The country check before sign in. It asks nothing: it answers whether we serve the place the person is in. Parents: the closed by default allowlist in `CLAUDE.md` (`D-23`) and barrier `B8-4`.
+
+### Address and search
+
+| What | Value |
+|---|---|
+| Address | None: a layer over the page the person is on |
+| Index | Nothing of its own. The five drawn pages are a case screen with the layer open, `noindex, follow` |
+| Title, description and H1 | None of its own |
+| Breadcrumb and schema | None |
+
+### What stands on the screen
+
+One dialog over the dimmed page, in one of three forms.
+
+1. **The check:** one line, Checking whether we serve your country. No control.
+2. **Open with one cap:** the cap in words, then Continue to sign in and Not now, two buttons of equal weight.
+3. **A refusal:** a heading that says which case it is, one reason, You can still browse, and three ways on.
+
+Two refusals, closed by law and not launched, also say that the check goes by where the person is now and that the country in Settings does not change it. The one closed by law adds its ground in one sentence and how to say the check is wrong.
+
+No form has a close button or shows a balance. The capped one adds that sending to Steam is available.
+
+### Acts
+
+Steps: `handoff/docs/behaviour.md`, Flow 1, 1.3.
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Any press that opens sign in | Runs the check. An open country goes on to sign in with no press | A country that is closed or not launched, or a check that failed |
+| A provider on `/signin`, after the two declarations | Runs the check, then leaves for the provider | The same |
+| Escape, a press outside | Closes the layer. Nothing is remembered and the next press checks again. Closed during the check, nothing follows | Never |
+| Continue to sign in | Opens sign in | Never |
+| Not now | Closes the layer | Never |
+| Appeal this, on the refusal by law | Opens the appeal of Support with this decision filled in; no account is needed | Never |
+| Support, on the two other refusals | Opens Support | Never |
+| Provably fair, Keep browsing | Open the verifier and the cases | Never |
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| The check runs | No control | `gate.html` |
+| Open, no limit | Nothing more is drawn; sign in follows | `case.html`, press Sign in |
+| Open with one cap | Available here, with one cap: a weekly deposit cap, the sum a sample | `gate-staged.html` |
+| `2.2`, closed by law | We cannot serve this region. Appeal this, answered within 72 hours, a sample | `gate-blocked.html` |
+| Not launched yet | We do not serve this country yet: every country with no signed row. Our fact, not a verdict on the law | `gate-notlaunched.html` |
+| The check failed | We could not check your country. Not a refusal of the country; closed until we can | `gate-unavailable.html` |
+
+In the prototype every check answers open; the other answers are these pages. On a refusal page, Sign in brings the same refusal back.
+
+### Ways in and out
+
+- **In:** every control that opens sign in.
+- **Out:** sign in, `2.4`; the appeal or Support; Provably fair; the cases.
+
+### Rules it keeps
+
+- **Closed by default:** a country with no signed row is not launched, and a failed check is closed too (`D-23`, `D-138`).
+- **Never on arrival.** Every public page reads without the check.
+- **The check decides, not Settings:** the country there changes nothing about what is open (`D-348`), and the ways to pay are the same for every country (`D-364`).
+- **No age is asked here:** the 18+ declaration is in sign in (`D-26`).
+- **For the build:** a refusal is an ordinary page and never an error, and the server checks once more when Open is pressed (`D-331`). An account's Open shows no layer.
+
+### Open
+
+- **No country is signed,** so every one is closed by default. A lawyer decides: `handoff/docs/behaviour.md`, row 8.
+- **Samples:** the cap, the 72 hours, and the ground on `gate-blocked.html`, which is one row of the register, `0.12`. No verdict there is signed.
+- **A market that closes on a person with an account:** every sign in passes the check, the record says this person does not meet it, and `0.12` keeps Send to Steam open. No page draws how they get in. The founder and a lawyer.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** dialog. **Group:** `pages`. **Scope:** MVP. **Cluster:** 2, get through the door. **Alias:** `S-B1`.
 
 **Rescoped on 18 August 2026 by `D-26`. The 18+ declaration left this node.** It now lives in the consent gate of `2.4`, as two separate checkboxes with ~~the provider control inert until both are set~~ **no press going through until both are set, the controls live since `D-58` so the refusal can say what is missing**. **What this node keeps is the market question**, which `D-23` requires a surface for, and the reasoning below is unchanged for that half. The paragraphs that argued the two questions belong together are kept and marked, because the argument was sound and the founder overrode it knowingly, and a deleted argument cannot be reread when the decision is revisited.

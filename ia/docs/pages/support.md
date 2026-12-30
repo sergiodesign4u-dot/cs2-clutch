@@ -1,5 +1,94 @@
 # Node 0.10. Support and contact
 
+## As it is now
+
+30 December 2026. Questions, appeals and their tickets, without an account. Parents: the contact route the law asks for, `B8-3` for the appeal, `B3-1` for the questions.
+
+### Address and search
+
+| What | Value |
+|---|---|
+| Address | `/support`. The appeal has a page of its own, with no public address set |
+| Index | Support and the appeal: yes. Tickets, answers and the rest: `noindex, follow` |
+| Title | Support and appeals - CS2 Clutch, on every state |
+| Description | Contact us or appeal a decision, with a published deadline for an answer. Every restriction comes with a written reason and a way to appeal it. |
+| H1 | Support; on the appeal, Appeal a decision |
+| Breadcrumb and schema | Home, Support, and on the appeal its name; `WebPage` and `ContactPage` |
+
+### What stands on the screen
+
+1. **The head:** the H1 and "Ask a question or appeal a decision. We answer within 72 hours." The 72 hours is a sample.
+2. **Questions and answers:** seven topics, each with one sample question, its answer and a link.
+3. **Write to us:** What it is about, Email for the answer, Your message, Send the message.
+4. **By email:** a sample address.
+5. **Your tickets,** for an account only. It says there are none.
+
+On a wide screen the questions stand beside the form.
+
+**The appeal page:** the decision and our reason, the round or transaction, the version of the terms, Your appeal, optional evidence, the email, Send the appeal.
+
+**A ticket** (sent, waiting, answered, late): whose turn it is, the time run beside our deadline, the ID with Copy, then the questions.
+
+### Acts
+
+Steps: `handoff/docs/behaviour.md`, Flow 6, 6.7 to 6.10.
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| A topic, then its question | Opens the sample answer and its link | Never |
+| The address under By email | Starts a letter to it | Never |
+| Choose Appeal a decision we took | Opens the appeal page. Another subject changes nothing on the form | Never; no subject is required |
+| Send the message | Opens the ticket of a question | No message; no whole email. The reason stands under each field |
+| Send the appeal | Opens the ticket of the appeal | The same; for a country, where the person is; for a guest, the decision |
+| Choose a file | Names the file chosen | Never: no limit is set |
+| Send the reply | Stays on the ticket, turns it to Waiting on us; the deadline still counts from the first send | An empty reply |
+| Copy | Copies the ticket ID and says whether it did | Never |
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| Support | Questions and the form; an account's email is filled in | `support.html?account` |
+| Appeal, a restriction | The decision, reason, transaction and terms filled in | `support-appeal.html?account` |
+| Appeal, a country closed by mistake | The check's decision and reason; asks where the person is (`D-358`) | `support-appeal.html?d=region` |
+| Appeal, any decision, no account | The person names the decision | `support-appeal.html?d=other` |
+| Sent | Waiting on us; the balance frozen, not reduced | `support-submitted.html?account` |
+| Sent, about a country or another decision | No line about a balance | `support-submitted.html?d=region` |
+| A question sent; a round reported | Its own ID; a report names the round and links the verifier | `support-submitted.html?q=1`, `support-submitted.html?r=mp9n` |
+| Waiting on you | What we asked for, and Send the reply | `support-waiting.html` |
+| Answered | Our answer with its reason, kept 12 months, a sample | `support-answered.html` |
+| Past our deadline | How late we are; the clock runs on | `support-deadline.html` |
+| Appeal refused | The restriction stays, with its reason and terms | `support-refused.html` |
+| Restriction lifted | Balance, value held, nothing frozen; Send to Steam, Cases | `support-upheld.html` |
+| Nothing to appeal | Says no decision stands on this account; the form | `support-nodispute.html` |
+| No such ticket | The ID may be mistyped or belong to another email; the form | `support-notfound.html` |
+
+### Ways in and out
+
+- **In:** the footer; Appeal this on a closed country or a pause; Report this round on a proof that does not match; Support on Home, Add funds, Send to Steam, Responsible play, a refused Steam sign in, a late withdrawal, the 500 and Profile with Steam unreadable; Ask us on the documents.
+- **Out:** Sign in, Provably fair, History, My items, Responsible play, the documents, the restriction, the closed country page, the cases.
+
+### Rules it keeps
+
+- **No account and no identity document** to ask or to appeal.
+- **The deadline counts from the send;** a missed one stays on screen.
+- **The form never changes under a person.**
+- **A question is never an appeal.**
+- **No limit closes Support.**
+
+### Open
+
+- **To be repaired:** on the ticket of a question, a round report, or an appeal about a country or another named decision, My items in the answers leads to the page of paused withdrawals.
+- **To be repaired:** the appeal is indexed with the title and description of Support and has no row in the URL map.
+- **The deadline, and whether it runs on non-working days:** the founder.
+- **After a refused appeal:** `handoff/docs/behaviour.md`, row 18. **An upheld restriction:** row 1.
+- **Evidence size and kind, and how long a ticket is kept:** production and a lawyer.
+- **A list holding a ticket** is not drawn.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** page. **Group:** `global`. **Scope:** MVP. **Cluster:** 0, global shell.
 
 **Purpose.** Carry the contact route the law asks for and the appeal route row `G4` requires, with a published response deadline, so that a restriction, a failed check or a broken proof has somewhere to go that answers inside a stated time.

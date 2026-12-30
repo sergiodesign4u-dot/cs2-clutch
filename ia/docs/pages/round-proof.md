@@ -1,5 +1,91 @@
 # Node 0.14. Canonical round proof block
 
+## As it is now
+
+30 December 2026. The evidence of one round: what was published before the press, what was drawn, and the way to work it out again. It serves Related Job 3 and design principle 1.
+
+### Where it stands
+
+| Screen | Form | What it shows |
+|---|---|---|
+| `3.3`, the case screen, before the press | The hash | Signed in: server seed hash, or hashes, one for each case: the first and last eight characters |
+| `3.3`, the outcome and the interrupted reveal | The link | Check this round, or Check each of the rounds |
+| `5.9`, History, Rounds | The hash and the link | The first eight characters and Check it |
+| `5.10`, Profile, an open that did not finish | The hash and the link | The first eight characters and Check the round |
+| `0.10`, a report's ticket | The link | The round |
+| `7.1`, the public result | The panel | Every field, with Copy on the long ones |
+| `1.2`, Provably fair | The list and the form | What each field is; four of them as fields to fill |
+| `1.0`, Home, Every round | The hash and a link | A sample round's hash, Recomputed: matches with a tick, and Check |
+
+On the stand: `design/kit/proof-block.html`, `design/kit/proof-fields.html`, `design/kit/verify-form.html`.
+
+### What stands on the screen
+
+The fields, in one order. The list on Provably fair names the last two Ticket range and The drop table in force at that round, versioned.
+
+| Field | On the panel | In the form |
+|---|---|---|
+| Server seed hash, published before the round | Yes, with Copy | Yes |
+| Server seed, revealed on rotation | Yes, with Copy | Yes |
+| Client seed | Yes | Yes |
+| Nonce | Yes | Yes |
+| Settled result | Yes | No: it is what the form works out |
+| Ticket range it landed in, with the item | Yes | No: shown with a match |
+| Drop table version | Yes | No |
+
+A mismatch adds the recomputed result to the panel.
+
+**The scope line** stands on the settled panel: "Proves the round was fixed before the click. Whether the chances hold is on the case screen, published against observed." Provably fair says both halves at its head.
+
+### Acts
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Check this round, Check it | On the case screen, History Rounds and Profile, opens the verifier with the round filled in; nothing is computed. In History Items and on a public profile, opens the public result | A History round with no proof, or whose proof does not match, has no Check it |
+| Recompute it yourself | On the panel, opens the verifier; in the form, runs the recount | The form's refusals: `1.2`, Provably fair |
+| Copy | Copies the whole value | When the browser refuses, it says Not copied. Select the address and copy it |
+| published against observed | The case's table of both rates | Never |
+| Report this round | Sends the report and opens its ticket; stands where our proof failed | Never |
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| Before the press | The hash alone, no result | `case.html?account` |
+| Settled | Every field, Settled, the scope line | `result.html` |
+| Matches | The two numbers agree | `result-checked.html`, `fair-matched.html` |
+| Does not match | Said as our failure, with Report this round | `result-mismatched.html`, `fair-proof-failed.html` |
+| Not revealed yet | The seed has not rotated | `fair-unavailable.html` |
+| No proof was kept | A result says the round is older than the ledger, with its date; History says no seed or nonce was kept | `result-noproof.html`, `history-no-seed.html` |
+| Cannot be read this minute | The proofs are kept; Try again | `history-unreadable.html` |
+| Malformed | Each wrong field says why | `fair-malformed.html` |
+
+### Ways in and out
+
+- **In:** it travels with a round: the case screen, History, a public result, Profile, a report's ticket.
+- **Out:** the verifier, the public result, the case's table of rates, Support.
+
+### Rules it keeps
+
+- **The hash is printed before the press and the result is already fixed** (`D-327`). The reveal shows it and computes nothing.
+- **It proves the round, not the chances.** No form of it says more.
+- **No verified mark:** no tick and no word verified on the panel or the form. A state is said in words.
+- **No account** to read a panel or to check a round.
+- **Always text,** never a picture, so it can be pasted into another tool.
+- **No counter of checks,** no streak, no score.
+- **Every round, seed and hash is a sample** (`D-124`); a real one answers the published recipe.
+
+### Open
+
+- **To be repaired:** the case screen cuts the hash, has no Copy and carries no scope line beside it. The whole value shows only under a pointer, so on a phone it cannot be kept before the press.
+- **To be repaired:** Home shows Recomputed: matches with a tick, the mark that `D-245` leaves off Provably fair, and its Check opens the verifier without that round.
+- **The scheme and who sets the client seed** are not decided; `1.2`, Open. No row in `handoff/docs/behaviour.md` yet.
+- **A round names no algorithm version.** One version is published; a second one needs the field.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** component. **Group:** `global`. **Scope:** MVP. **Cluster:** 0, global shell.
 
 **Purpose.** One rendering of one object, the round proof, in four variants across ~~four sites~~ **five sites, `5.9` the fifth, struck in round 16 by `D-158`**, so that the thing the product offers as evidence looks and behaves identically everywhere it appears.

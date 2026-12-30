@@ -1,5 +1,80 @@
 # Node 7.3. Public profile
 
+## As it is now
+
+30 December 2026. What one account has won, for a stranger, with the round behind each item that has a proof. No account is needed to read it. It has no parent: a founder decision (`D-90`).
+
+### Address and search
+
+| What | Value |
+|---|---|
+| Address | `/u/<public-id>`. The public ID is not the account ID |
+| Index | `noindex, follow`; the owner's two views `noindex` |
+| Title | <name>, what this account has won; <name>, no cases opened yet; This page is not available; Your public profile, as a stranger sees it; Your public profile, hidden |
+| Description | Every item this account has won, each with the round anyone can recompute. With nothing won: This account has not opened a case yet, so nothing is listed here. Not available: There is nothing at this address to show. The owner's views have none |
+| H1 | The account's name; This page is not available |
+| Breadcrumb and schema | None for a stranger; the owner's views draw Home, My account, Profile; no schema |
+
+### What stands on the screen
+
+1. **The player's band:** picture, name, public ID. Its blue keeps it apart from the owner's own account head.
+2. **What this account has won:** a card for each item with what became of it (Still held, Sending to Steam, Sold), weapon, skin, wear, **Value when won**, the case, the date and Check this round, or No proof to check where the round has none.
+3. **One line:** everything won is listed, including items sent to Steam or sold.
+4. **Two buttons:** Provably fair, What this place is.
+
+The owner's two views add above the band the account head with its tabs, a strip that says whose page this is, and whether it is on.
+
+Items, values and names are samples. Another winner's page lists only the rounds the live drops show for them, each as Still held.
+
+### Acts
+
+Steps: `handoff/docs/behaviour.md`, Flow 5, 5.8 and 5.9.
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Check this round | Opens the public result of that round | Never |
+| No proof to check | Opens Provably fair at how a round is fixed | Never |
+| See the cases, on an empty page | Opens the catalogue | Never |
+| Provably fair; What this place is | The verifier; Home | Never |
+| Back to your profile, the owner | Opens Profile | Never |
+| Public profile in Settings; Change this in Settings | Opens Settings, where the one switch is | Never |
+| A shared round looks like this, on the hidden view | Opens a public result | Never |
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| A stranger looks | The items won | `player.html` |
+| Another winner | Their name, ID and picture, and their rounds | `player.html?u=kestrel` |
+| Nothing opened yet | Says what will be listed, with See the cases | `player-empty.html` |
+| Not available | One text for an address with no account and for a hidden page. Home and Provably fair; a result link still works | `player-gone.html` |
+| The owner looks | This is what a stranger sees; the page is on | `player-owner.html` |
+| Hidden by the owner | Nobody but the owner can open it. The items stay below, so the switch is not a guess. Two things stay public | `player-hidden.html` |
+
+### Ways in and out
+
+- **In:** a winner's name on the back of a live drop's tile and on a public result; See it as a stranger does in Profile; See what is on it right now in Settings.
+- **Out:** the public result of a round, Provably fair, Home, the cases; for the owner, Profile and Settings.
+
+### Rules it keeps
+
+- **A stranger is never told that a page is hidden** (`D-93`, `D-350`).
+- **On by default.** Switched off, the name stays in the live drops unless Make me anonymous is on, and pages for rounds already shared stay up.
+- **No total, no count and no rank** (`D-142`).
+- **No money of the account:** no balance, no value held, no Steam account on the stranger's page.
+- **Every item carries its round,** or says there is no proof to check.
+- **A bot has a name and no page.**
+
+### Open
+
+- **Make me anonymous and a public profile that is on.** The profile names the account and lists its rounds, while each of those results says Anonymous. Not decided whether one switch closes the other: the founder. No row in `handoff/docs/behaviour.md`.
+- **The public page does not follow the visit:** what the visit opens or sells is not added. `handoff/docs/behaviour.md`, What travels between the pages, records what does not.
+- **The format of the public ID, and whether a long shelf is split into pages:** production.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** page. **Group:** `pages`. **Scope:** MVP. **Cluster:** 7, tell someone.
 
 **Purpose.** Carry what one account has won into a stranger's browser, with the round behind every line of it, and require no account to read or to check any of it.

@@ -1,5 +1,80 @@
 # Node 0.4. Cookie consent
 
+## As it is now
+
+30 December 2026. The question about what may be stored on a person's device, and the place to change the answer. Parents: barrier `B1-1` and design principle 1; the data protection law is quoted in the record.
+
+### Where it stands
+
+A card at the foot of the window: above the bottom bar on a phone, in the page's column beside the rail on a computer. On a wide screen the purposes card is narrower than the question. The page under it reads and scrolls. It asks on arrival, and Cookie settings in the footer opens it again on any page that has one. No address. The eight drawn pages are Home, `noindex`. In the prototype only they ask by themselves. Component: `design/kit/cookie-consent.html`.
+
+### What stands on the screen
+
+**The question**
+
+1. Before we store anything on your device, and one short paragraph.
+2. Accept all and Reject all.
+3. Manage purposes and Cookie policy, as links.
+
+**The purposes**
+
+1. **Strictly necessary,** marked ON and stated, not a switch: signing in, staying signed in, security, remembering this answer.
+2. **Analytics** and **Marketing,** a box each, empty until the person ticks it.
+3. **The record:** the answer as we have it, the time it is saved and under which version of the Cookie policy; or that nothing is recorded yet.
+4. Accept all, Reject all, Save my choices, Cookie policy. The rows scroll and these stay at the foot.
+
+### Acts
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Accept all, Reject all | Saves at once and the card leaves. A line read aloud says the choice is saved; the keyboard goes back to Cookie settings or to the page | Never. In a browser that stores nothing the line read aloud says we will ask again (`D-318`); nothing is shown |
+| Manage purposes | Shows the purposes in the same card | Never |
+| Save my choices | Saves what is ticked | The same as Accept all |
+| Cookie settings, in the footer | Opens the purposes with the answer we have | Never |
+| Cookie policy | Opens the document, before an answer or after | Never |
+| Escape, a press outside | Nothing: neither is an answer. There is no close button | Always |
+
+The prototype keeps an answer for the visit.
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| No answer yet | The question | `cookie.html` |
+| The purposes, nothing chosen | Both boxes empty, nothing recorded | `cookie-manage.html` |
+| Everything accepted | The purposes with the record; the date is a sample | `cookie-accepted.html` |
+| Everything rejected | Both boxes empty, the record says off | `cookie-rejected.html` |
+| One on, one off | Analytics on, marketing off | `cookie-partial.html` |
+| The answer just changed | The new one applies from Save and undoes nothing before | `cookie-changed.html` |
+| The answer ran out | The question, with why we ask again: after 12 months, a sample | `cookie-expired.html` |
+| The answer could not be saved | The question, saying this browser does not let the site store it | `cookie-nostore.html` |
+
+### Ways in and out
+
+- **In:** a first arrival; Cookie settings in the footer.
+- **Out:** the Cookie policy, `/legal/cookies`; otherwise the person stays on the page.
+
+### Rules it keeps
+
+- **Refusing costs what accepting costs:** the two buttons have one form, one size and one line.
+- **Nothing is ticked before a press,** and browsing or scrolling is not an answer.
+- **Before an answer, only the strictly necessary set** is stored.
+- **A region, not a wall:** no dimming, and the keyboard is not held.
+- **It never covers the bottom bar.**
+- **The way back stands open in the footer** at every width.
+
+### Open
+
+- **To be repaired:** the purposes opened from the footer, with an answer saved, close only by saving again or by leaving the page.
+- **How long an answer lasts.** 12 months is a sample. A lawyer: `cookie.md` section 9.
+- **Which law applies in each market,** and whether the 18+ declaration counts as strictly necessary: a lawyer.
+- **Whether any marketing tool exists at launch,** and the names of the vendors. The card offers Marketing already. The founder.
+- **A new version of the Cookie policy** has no state that asks again.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** dialog. **Group:** `global`. **Scope:** MVP. **Cluster:** 0, global shell.
 
 **Purpose.** Ask before storing, offer refusal at the same cost as acceptance, keep analytics and marketing off until somebody opts in, and leave a route back to change the answer. It is the first interactive object a visitor meets, and this product's first barrier is that the visitor already suspects the category.

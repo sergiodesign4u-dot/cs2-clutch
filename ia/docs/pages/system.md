@@ -1,5 +1,78 @@
 # Node 0.3. System pages
 
+## As it is now
+
+30 December 2026. One template for a request the product cannot answer: a wrong address (404), our failure (500), a stop (503). Parents: barriers `B3-1` and `B8-2`, design principle 5.
+
+### Address and search
+
+| What | Value |
+|---|---|
+| Address | None of its own: the answer stands at the address asked for. In the build the server sends 404, 500 or 503; planned work also sends `Retry-After` with the hour the page prints |
+| Index | `noindex` |
+| Title | This address has nothing at it; <case> has been retired; Something on our side failed; This is planned maintenance; Something is overloaded, and it is us |
+| Description | None |
+| H1 | The same words as the title |
+| Breadcrumb and schema | None |
+
+### What stands on the screen
+
+1. **The shell and the footer,** without live drops.
+2. **One card:** the code and its name on a plate, the H1 and a sentence. The 500 and 503 say who this is waiting on: us. The 500 gives a reference with Copy; the 503 has Try again.
+3. **The ways out:** Home and All cases; on the 500 also Support. Without the shell they are two rows that say where they lead.
+
+On a wide screen the plate stands at the right of the card.
+
+### Acts
+
+Steps: `handoff/docs/behaviour.md`, Flow 6, 6.4 and 6.5.
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Home; All cases | Opens the page | Never |
+| Copy, on the 500 | Copies the reference and says Copied, or Not copied. Select the address and copy it | Never |
+| Try again, on a 503 | Says it asked just now, that it is still us, and counts the attempts | Never. Nothing reloads by itself |
+| Support, on the 500 | Opens Support | Never |
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| A wrong address | The link is wrong or what stood here is gone; nothing of ours is broken | `system.html` |
+| Our own broken link | Says the mistake is ours | `system-404-internal.html` |
+| A retired case | The address is right; the case is off the shelf. The name is a sample | `system-404-retired.html` |
+| Our failure | We know; a sample reference; Support | `system-500.html` |
+| Our failure, no menu or header | No rail, header or bar; two ways out as rows; the footer stays | `system-500-noshell.html` |
+| Planned maintenance | The hour it comes back and how far off that is, both samples | `system-503-planned.html` |
+| Overloaded | No end time, and none is invented. Support is at the foot | `system-503-unplanned.html` |
+
+### Ways in and out
+
+- **In:** any address.
+- **Out:** Home, All cases, Support, the footer's links and, where the shell stands, its menu.
+
+### Rules it keeps
+
+- **The words are the heading,** the number is second.
+- **A wrong address strands nobody:** the shell stays.
+- **No figure from a source that failed.** On the 500 and both 503 the header's money and the footer's three counters say Not available, never zero, and Add funds and its badge are off. On the 404 they stand.
+- **Nothing reloads by itself.**
+- **No live drops, no promotion line and no search** on these pages; the search by `D-82`.
+- **The 500 must render without the backend.** A rule for the build.
+
+### Open
+
+- **To be repaired:** a refused copy calls the reference an address.
+- **A retired case, 404 or 410:** the founder, on whether a case can return. No row in `handoff/docs/behaviour.md`.
+- **Where the three answers are served from, and whether a 500 can draw the shell:** production.
+- **The format of the reference:** production.
+- **How a person learns about planned work before it starts:** no channel exists. The founder.
+- **The pages are drawn signed in only.** What a guest's header shows on them is not drawn.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** page. **Group:** `global`. **Scope:** MVP. **Cluster:** 0, global shell.
 
 **Purpose.** Three failure surfaces on one template, 404, 500 and 503, so that a request this product cannot answer still gets an answer: what happened, in words a person reads, an honest status code for the machine reading the same response, and a route onward that is inside the body rather than only in the footer.

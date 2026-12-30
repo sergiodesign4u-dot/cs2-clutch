@@ -1,5 +1,85 @@
 # Node 1.2. Provably fair, public, with the verifier
 
+## As it is now
+
+30 December 2026. The public page that says what a round proof shows and what it does not, and lets anyone recompute a round. It holds `1.3`, a malformed round, and `1.4`, our own proof failing. It serves Related Job 3 and barrier `B2-1`.
+
+### Address and search
+
+| What | Value |
+|---|---|
+| Address | `/provably-fair`, read without an account. With a round to check: `/provably-fair?round=<id>` |
+| Index | `index, follow`; every state of the form `noindex, follow` |
+| Title | Provably fair: check any round yourself, then a vertical bar and CS2 Clutch |
+| Description | See what a commit-reveal proof does and does not show, then paste a round and recompute it yourself. Public page, no account, algorithm published in full. |
+| H1 | Provably fair: check any round yourself |
+| Breadcrumb and schema | Home, Provably fair; for the build: `WebPage`, canonical to itself |
+
+### What stands on the screen
+
+The live drops stand under the header, then, in order:
+
+1. **The head:** breadcrumb, H1, that no account is needed, Check a round and Read the algorithm. Beside them **What this proves**, **What this does not prove** and, under the second, three places that answer it, named as text.
+2. **How a round is fixed before you click:** four steps, a ruler with one round's ticket, and the two reasons a round may have no proof yet.
+3. **What a round proof is made of:** the field list of `0.14`, the round proof.
+4. **Check a round:** four fields and one act. It stands beside block 3 on a wide screen, under it on a narrow one.
+5. **If your check does not match ours:** report it from the result; an answer within 72 hours, a sample.
+6. **The algorithm, published in full:** the version with its date, the computation, the version history, and a worked example with Check this round and Its public page.
+7. **Questions:** two.
+
+### Acts
+
+Steps: `handoff/docs/behaviour.md`, Flow 4.
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Check a round, Read the algorithm | Jump down the page | Never |
+| Recompute it yourself | Checks the four fields, finds the round by its hash, ticks three steps and opens the matched page | A bad field says why under itself, all at once, and the keyboard goes to the first. A hash no round published is said. A field that differs from that round's record is named, and nothing is computed. With no proof yet it says there is nothing to recompute; on a failed proof it recounts and says it still does not match |
+| Report this round, on a failed proof | Sends the report at once and opens its ticket in Support | Never |
+| Copy, on the reference of a report | Copies it and says Copied | When the browser refuses, it says Not copied. Select the address and copy it |
+| Check this round, Its public page | The worked example in the form, and on its own page | Never |
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| The verifier idle | Empty fields with labels | `fair.html` |
+| Prefilled from a round | Four fields filled, nothing computed | `fair-prefilled.html` |
+| The recount runs | The act is busy while three steps are ticked off (`D-357`) | `fair-prefilled.html`, press Recompute it yourself |
+| Matched | Ours, recomputed here, and the ticket range it landed in. No badge | `fair-matched.html` |
+| Proof not available yet | The server seed has not rotated; the round is settled and the item is real | `fair-unavailable.html` |
+| Malformed round, `1.3` | Each wrong field says what is wrong; nothing typed is cleared | `fair-malformed.html` |
+| Our proof failed, `1.4` | Both numbers, that it is ours to explain and we do not know why yet, Report this round, a reference, 72 hours | `fair-proof-failed.html` |
+
+A signed in person reads the same page.
+
+### Ways in and out
+
+- **In:** the footer on every page; Home; the case screen, from its rates and from the outcome; Check it in History; Check the round in Profile; a public profile; a public result; a result that is not available; the round on a report's ticket.
+- **Out:** Home, the public result of the worked example, Support from a failed proof, the footer.
+
+### Rules it keeps
+
+- **Public, with no account.**
+- **The claim has its limit beside it:** the result was fixed before the click and not changed afterwards. That the published chances are the ones the round used is not proven.
+- **No verified mark,** in any state.
+- **A round in the address fills the fields and computes nothing:** the person presses.
+- **The algorithm is published,** so another tool gives the same answer: HMAC-SHA256 of the server seed, keyed with `client seed:nonce`; the first eight hex characters as a number, modulo 100 000, plus one, is the ticket. The hash published before the round is the SHA-256 of the server seed.
+- **Nothing in the page's own blocks sells:** none opens a case or adds funds. Add funds stands in the signed in header and the footer.
+- **Rounds, seeds and dates are samples** (`D-124`). The prototype plays the recount and hashes nothing; the build computes it in the browser.
+
+### Open
+
+- **The scheme** is published as a sample. Who sets the client seed, and whether a person can rotate the server seed, is not decided. No row in `handoff/docs/behaviour.md` yet.
+- **To be repaired:** `fair-proof-failed.html` shows the fields of one round with the two numbers and the report of another.
+- **To be repaired:** `fair-unavailable.html` shows a server seed in its field while saying that the seed is not revealed.
+- **To be repaired:** a round the address names and the prototype does not know fills the fields of another round.
+- **To be repaired:** a matched answer has no link onward; `handoff/docs/behaviour.md`, Flow 4, 4.4, names the public result or the end.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** page. **Group:** `pages`. **Scope:** MVP. **Cluster:** 1, decide whether this place is real. **Alias:** `S-A2`.
 
 **States that are numbered nodes:** `1.3` verifier, malformed round, and `1.4` verifier, our own proof failed. Both are specified in section 5 under their own anchors, per the file granularity rule in `ia/docs/sitemap.md`, "Detailed node map".

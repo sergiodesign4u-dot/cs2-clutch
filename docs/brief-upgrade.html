@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS2 Clutch - Brief: Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,900&display=swap">
+<link rel="stylesheet" href="../design/system/index.css">
+<link rel="stylesheet" href="../_nav.css">
+<link rel="stylesheet" href="../design/kit/_page.css">
+<style>
+  @media (width >= 56.25rem) { .kt-main { margin-left: var(--nav-w); } }
+  .md p, .md ul > li, .md ol > li { max-width: 68ch; }
+  .md .kt-tbl, .md .kt-list { margin-top: 16px; }
+  .md td { vertical-align: top; overflow-wrap: break-word; }
+  .md .kt-tbl + p { margin-top: 24px; }
+  .md td:nth-child(n+2) { min-width: 8rem; }
+</style>
+</head>
+<body class="kt">
+<aside id="sidebar"></aside>
+<!-- Every section is read at load from docs/brief-upgrade.md, so the page and the file cannot part. -->
+<main class="kt-main"><div class="kt-wrap">
+<header class="kt-head">
+  <span class="kt-eyebrow">Brief &middot; node 8.3 &middot; draft of 30 December 2026</span>
+  <h1>Upgrade</h1>
+  <p class="kt-lead">A person puts in one item they hold and presses once for a dearer one, with the exact chance in front of them. A proposal: seven questions in part 10 wait for an answer.</p>
+</header>
+<section class="kt-sec" id="in-one-sentence"><h2>1. In one sentence</h2><div class="md" data-h="1. In one sentence"></div></section>
+<section class="kt-sec" id="for-whom"><h2>2. For whom</h2><div class="md" data-h="2. For whom"></div></section>
+<section class="kt-sec" id="what-we-know"><h2>3. What we know</h2><div class="md" data-h="3. What we know"></div></section>
+<section class="kt-sec" id="the-rules"><h2>4. The rules</h2><div class="md" data-h="4. The rules"></div></section>
+<section class="kt-sec" id="money-and-limits"><h2>5. Money and limits</h2><div class="md" data-h="5. Money and limits"></div></section>
+<section class="kt-sec" id="what-is-honest-here"><h2>6. What is honest here</h2><div class="md" data-h="6. What is honest here"></div></section>
+<section class="kt-sec" id="states"><h2>7. States</h2><div class="md" data-h="7. States"></div></section>
+<section class="kt-sec" id="joints"><h2>8. Joints</h2><div class="md" data-h="8. Joints"></div></section>
+<section class="kt-sec" id="not-in-the-first-version"><h2>9. Not in the first version</h2><div class="md" data-h="9. Not in the first version"></div></section>
+<section class="kt-sec" id="questions"><h2>10. Questions</h2><div class="md" data-h="10. Questions"></div></section>
+<section class="kt-sec" id="ready-when"><h2>11. Ready when</h2><div class="md" data-h="11. Ready when"></div></section>
+</div></main>
+<script>
+(function () {
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function inline(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+  function cells(l) { return l.trim().replace(/^\||\|$/g, '').split('|').map(function (c) { return inline(c.trim()); }); }
+  function render(md) {
+    var out = '', L = md.split('\n'), i = 0;
+    while (i < L.length) {
+      var l = L[i];
+      if (/^\|/.test(l)) {
+        out += '<div class="kt-tbl" tabindex="0"><table><thead><tr><th>' + cells(l).join('</th><th>') + '</th></tr></thead><tbody>'; i += 2;
+        while (i < L.length && /^\|/.test(L[i])) { out += '<tr><td>' + cells(L[i]).join('</td><td>') + '</td></tr>'; i++; }
+        out += '</tbody></table></div>'; continue;
+      }
+      if (/^- /.test(l)) { out += '<ul class="kt-list">'; while (i < L.length && /^- /.test(L[i])) { out += '<li>' + inline(L[i].slice(2)) + '</li>'; i++; } out += '</ul>'; continue; }
+      if (/^\d+\. /.test(l)) { out += '<ol class="kt-list">'; while (i < L.length && /^\d+\. /.test(L[i])) { out += '<li>' + inline(L[i].replace(/^\d+\. /, '')) + '</li>'; i++; } out += '</ol>'; continue; }
+      if (/^### /.test(l)) out += '<h3>' + inline(l.slice(4)) + '</h3>'; else if (l.trim()) out += '<p>' + inline(l) + '</p>';
+      i++;
+    }
+    return out;
+  }
+  var at = [].slice.call(document.querySelectorAll('.md'));
+  fetch('brief-upgrade.md', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
+    var by = {}; t.split(/^## /m).slice(1).forEach(function (s) { var n = s.indexOf('\n'); by[s.slice(0, n).trim()] = s.slice(n + 1); });
+    at.forEach(function (d) { d.innerHTML = render(by[d.getAttribute('data-h')] || 'This section is missing from the file.'); });
+    if (location.hash) { var to = document.getElementById(location.hash.slice(1)); if (to) to.scrollIntoView(); }
+  }).catch(function () { at.forEach(function (d) { d.innerHTML = '<p>The text did not load. Open brief-upgrade.md, or start the local server from README.</p>'; }); });
+})();
+window.NAV_BASE = '../';
+window.NAV_ACTIVE = 'docs/roadmap.html';
+window.NAV_ACTIVE_LABEL = 'Brief: Upgrade';
+window.NAV_SECTIONS = [
+  { id: 'in-one-sentence', label: 'In one sentence' },
+  { id: 'for-whom', label: 'For whom' },
+  { id: 'what-we-know', label: 'What we know' },
+  { id: 'the-rules', label: 'The rules' },
+  { id: 'money-and-limits', label: 'Money and limits' },
+  { id: 'what-is-honest-here', label: 'What is honest here' },
+  { id: 'states', label: 'States' },
+  { id: 'joints', label: 'Joints' },
+  { id: 'not-in-the-first-version', label: 'Not in the first version' },
+  { id: 'questions', label: 'Questions' },
+  { id: 'ready-when', label: 'Ready when' }
+];
+</script>
+<script src="../_nav.js"></script>
+</body>
+</html>

@@ -135,7 +135,7 @@
     <div><div class="hero-stat-value">69</div><div class="hero-stat-label">Nodes</div></div>
     <div><div class="hero-stat-value">53</div><div class="hero-stat-label">Of them MVP</div></div>
     <div><div class="hero-stat-value">30</div><div class="hero-stat-label">File-level nodes</div></div>
-    <div><div class="hero-stat-value">3</div><div class="hero-stat-label">Taps to the main job</div></div>
+    <div><div class="hero-stat-value">2</div><div class="hero-stat-label">Presses to the main job, with an account</div></div>
   </div>
 
   <div class="card is-note" style="margin-top:26px">
@@ -143,6 +143,8 @@
     <p>The pack's example puts Home into a cluster 0 together with the navigation. <code>CLAUDE.md</code> locks the seven clusters to intent rather than to site section, and Home's intent is deciding whether this place is real, so Home stays in cluster 1. Cluster 0 holds only what every intent cluster inherits: the shell and the canonical components.</p>
   </div>
 </div>
+
+<section id="now" data-src="docs/sitemap.md"></section>
 
 <!-- CLUSTER MAP -->
 <section id="d147">
@@ -715,6 +717,7 @@ flowchart LR
 window.NAV_BASE = '../';
 window.NAV_SECTIONS = [
   { id: 'overview',   label: 'Overview' },
+  { id: 'now', label: 'As it is now' },
   { id: 'd147', label: 'D-147 catch-up' },
   { id: 'clustermap', label: 'How clusters connect' },
   { id: 'tree',       label: 'The node tree' },
@@ -727,6 +730,7 @@ window.NAV_SECTIONS = [
   { id: 'limits',     label: 'What it does not draw' },
 ];
 </script>
+<script src="_now.js"></script>
 <script src="../_nav.js"></script>
 </body>
 </html>

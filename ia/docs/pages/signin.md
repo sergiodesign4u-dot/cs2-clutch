@@ -1,5 +1,82 @@
 # Node 2.4. Sign in with Steam
 
+## As it is now
+
+30 December 2026. The door into an account: four providers, two declarations, no password. Parents: barriers `B3-1` and `B3-2`; Google, Discord and X by `D-55`.
+
+### Address and search
+
+| What | Value |
+|---|---|
+| Address | `/signin`. The dialog has none: it opens over the page the person is on |
+| Index | `noindex, follow` on every state |
+| Title | Sign in with Steam. CS2 Clutch. A refusal: The sign in did not go through. CS2 Clutch. A provider that does not answer: Steam is not answering. CS2 Clutch |
+| Description | Sign in with Steam OpenID. We never ask for your password and we never change anything on your Steam account. |
+| H1 | Sign in, on `/signin`. The dialog has none |
+| Breadcrumb and schema | None |
+
+### What stands on the screen
+
+1. **A picture panel,** CS2 case opening with published odds. In a wide dialog or page it stands beside the form with three lines: every chance is shown, every round is checkable without an account, withdrawals go to Steam commission free. On a narrow screen it stands above, without them.
+2. **Sign in,** the heading.
+3. **Two declarations:** I agree to the Terms of use and the Privacy policy, both linked; I declare that I am 18 or over. The line under them stays empty until there is something to say.
+4. **Sign in with Steam,** the main button, then Google, Discord and X.
+5. **Two lines:** we never ask for your password or change your Steam profile; to send items to Steam, link your Steam account, any time.
+6. **On `/signin` only:** the way to keep looking around, to the cases or Home.
+
+The page has the header, rail and footer and no live drops. The dialog has a close button and no item 6.
+
+### Acts
+
+Steps: `handoff/docs/behaviour.md`, Flow 1, 1.3 to 1.5.
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Open sign in: the header, the heart, the Open block of a case, the Daily ladder, a payment mark in the footer, Sign in in an answer, a link into an account | The country check of `2.1` runs, then the dialog opens | A country that is closed or not launched, or a check that failed |
+| Press a provider, both declarations made | On `/signin` the country check runs first. The button turns busy, a line says the person comes back, a second press does nothing. Ten seconds without an answer lead to `2.6`, our starting number (`D-357`) | On `/signin` only: a country that is closed or not launched, or a check that failed |
+| Press a provider, a declaration missing | Nobody is signed in. The missing box is marked, the line names it, the keyboard goes to the first | Always |
+| A link inside a declaration | Opens the document and ticks nothing | Never |
+| Close, Escape, a press outside the dialog | Closes it; the keyboard goes back to the control that opened it | Never |
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| The dialog | Drawn over a case screen | `signin-dialog.html` |
+| The page | Nothing declared | `signin.html` |
+| One declaration made | The line names the missing one | `signin-consent-partial.html` |
+| Pressed with nothing declared | Both marked: Tick both to continue | `signin-blocked.html` |
+| Both made | The line says so | `signin-consent-given.html` |
+| `2.5`, Steam's answer is not confirmed | It is on our side; a reference for support (a sample) with Copy; Try again, Support. No provider buttons; the two declarations stay, ticked | `signin-steam-refused.html` |
+| The same for Google, Discord or X | Names the provider (`D-358`) | `signin-steam-refused.html?by=google` |
+| `2.6`, Steam does not answer | It is on Steam's side; See the cases, Provably fair, and Home under them. No provider buttons, no promised time; the two declarations stay, ticked | `signin-steam-unavailable.html` |
+| The same for Google, Discord or X | An account opens only with the provider that made it; Try again, See the cases | `signin-steam-unavailable.html?by=google` |
+
+### Ways in and out
+
+- **In:** those controls; the address; Try again.
+- **Out:** after the dialog, the page under it, signed in, at the same address: the same case, the same round. After `/signin`, Home.
+- **For the build:** a signed in person who opens `/signin` is sent on; a person who turns back at the provider returns where they were, with no failure shown.
+
+### Rules it keeps
+
+- **Nobody gets in without both declarations,** and no button is disabled for it (`D-26`, `D-58`).
+- **No password field and no email field,** in any state.
+- **Every sign in passes the country check** (`D-331`, `D-342`).
+- **A failure says whose side it is on.**
+- **Only Steam receives items,** so it is the one main button.
+
+### Open
+
+- **An account made with Google that linked Steam:** may it sign in with Steam. `handoff/docs/behaviour.md`, row 23.
+- **One cause of refusal is drawn,** the answer we could not confirm. Others the record names have no page.
+- **To be repaired:** the short version of the Privacy policy says what we read from Steam and nothing of Google, Discord or X.
+- **An account with no Steam linked** is drawn in Settings, `settings-no-steam.html`; Add funds and Send to Steam draw no state for it.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** dialog, with an address. **Group:** `pages`. **Providers:** four since `D-55`, one of them the act. **Scope:** MVP. **Cluster:** 2, get through the door. **Alias:** `S-B2`.
 
 **Purpose.** Take a person out to Steam OpenID and back, and state, before they leave, exactly what this product will and will not read from their Steam account.

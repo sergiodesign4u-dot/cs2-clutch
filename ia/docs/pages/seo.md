@@ -1,5 +1,50 @@
 # Node 0.13. SEO and indexation register
 
+## As it is now
+
+30 December 2026. A register, not a screen: address rules, indexation, schema, the H1 rule, breadcrumbs and internal links, held once. `CLAUDE.md` puts this layer in the architecture.
+
+### Address and search
+
+None of its own. Titles, descriptions and H1 of a screen are in that screen's node.
+
+### What stands on the screen
+
+No screen. The build reads it. What the coloured pages carry today:
+
+- **Indexed, `index, follow`:** Home, the catalogue, the case screen, Provably fair, Responsible play, Support, the appeal form and the four legal pages. Every other page asks not to be indexed.
+- **Breadcrumbs** are drawn on the catalogue, the case screen and its gate, Provably fair, Responsible play, Support, the legal pages and the four account pages: Home, My account, the page.
+- **Not in the prototype:** canonical addresses, structured data, `hreflang`, a sitemap, a robots file. They are for the build.
+
+### Acts
+
+None.
+
+### States
+
+None: a register has no states.
+
+### Ways in and out
+
+None. Internal links are those of the header, rail, footer and content; the footer has no separate interlinking block, and its Cases column is All cases, Daily cases, Featured cases.
+
+### Rules it keeps
+
+- **Addresses:** lowercase, hyphens, no trailing slash, no language prefix. A state has no address unless a person can arrive at it from outside. Each node states its own.
+- **One H1 on a page.**
+- **No rating markup and no review markup.**
+- **No `hreflang`** until a translation exists.
+
+### Open
+
+- **To be repaired:** titles join the brand in three ways, a bar, a hyphen and a full stop, and some carry no brand. The name is a placeholder.
+- **Category addresses** wait on the catalogue's size; none is drawn.
+- **The canonical host** is not chosen.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** register. **Group:** `global`. **Scope:** MVP. **Cluster:** 0, global shell.
 
 **Purpose.** Hold the structural SEO layer once: URL and slug conventions, one indexation row per node, the schema map, the single H1 rule, breadcrumbs and the internal linking planes. Every A to E block on every node inherits from here instead of deriving it a second time.

@@ -1,5 +1,66 @@
 # Node 0.8. Live drop ticker
 
+## As it is now
+
+30 December 2026. The live drops: a strip of wins, each a link to a round that can be checked (node `0.8`). Parents: Social Job 2 and Related Job 1, row `A3`; design principle 2 for the rare drop.
+
+### Where it stands
+
+Under the header, across the page's column. Under 900 px the case screen, and the layers drawn over it, put it after the content instead. Pages without it: Responsible play, the sign in pages other than the dialog, the system pages, `deposit-ceiling-reached.html`. On the stand: `design/kit/ticker.html`.
+
+### What stands on the screen
+
+1. **A label, Live drops,** with its Pause control.
+2. **One row of tiles,** newest first: weapon, skin, picture, rarity colour, a mode mark.
+3. **The back of a tile:** the case and the winner. A bot is marked as one; a bot or a hidden profile is text, not a link.
+
+No value, multiplier or crowd figure. A drop with a chance of 5 % or less in its case carries a mark, stronger from 2.5 % down and again from 1 % down. A rare drop arrives with an effect, its chance printed large. The drops are samples; a new one arrives at the front at an uneven pace, and the row moves only then.
+
+### Acts
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Pause, Resume | Stops and restarts arrivals | Never |
+| Press a tile | The round's public page | Never |
+| Press the case on the back | That case's screen | Never |
+| Press a winner's name | Their public profile | A bot or a hidden profile has no link |
+
+The back turns under a pointer or when the keyboard reaches its links (`D-177`). A turned tile covers the round's link, so a mouse reaches the case and the player; a touch always reaches the round. Spoken, a tile is its case, item, rarity and winner, a rare one too (`D-364`).
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| Running | New drops arrive | `index.html` |
+| Paused by the control | Says Resume; tiles stay linked | `index.html` |
+| Less motion | Starts paused; nothing slides or flashes | `index.html` |
+| Pointed at, holding focus, or in a hidden tab | No arrival | `index.html` |
+| A case is being opened | Stands still from the press on Open until the outcome is left (`D-364`) | `case.html?account` |
+
+Tiles cut off by the strip's end are not keyboard stops. With a pointer, the Pause control shows on hover and focus; on touch and while paused it is always there.
+
+### Ways in and out
+
+- **In:** it is part of the page.
+- **Out:** public result `7.1`, case screen `3.3`, public profile `7.3`.
+
+### Rules it keeps
+
+- **A strip, never a table:** no sorting, no tabs, no ranking.
+- **Every tile opens its own round** (`D-140`).
+- **It never stands on a limits page.**
+- **In the product an event is never repeated to fill the row.** The prototype repeats its samples to reach the strip's end (`D-359`).
+
+### Open
+
+- **No page draws an empty feed, a feed that stopped updating, or too few drops to move.** The node asks for all three, with a minimum of eight tiles; for the build.
+- **How long a silent feed waits before it is called stale:** with the feed.
+- **Make me anonymous on the strip:** `behaviour.md` has the name leave the live drops. The sample strip never names the account, so no page shows it; for the build.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** component. **Group:** `global`. **Scope:** MVP. **Cluster:** 0, global shell.
 
 **Purpose.** A continuous strip of real wins, ~~on two surfaces only~~ **on every page that does not refuse it on its own parent, `D-59` and `D-77`, section 3.3**, where every tile is a link to a checkable object. It is the product's evidence that drops actually happen, and it is the one component whose whole value dies the moment anything in it is invented.

@@ -1,5 +1,139 @@
 # Information architecture, base layer
 
+## As it is now
+
+The map of the finished product, 30 December 2026 (`D-364`): nine clusters by intent, one row for each node. What stands on a screen, its acts and every way in and out are in the node's own block; the routes are in `ia/docs/flows.md`; every coloured state is in `design/_nav.js`. The number of a node never changes and is never given again: `2.3` and `3.4` are empty.
+
+### Cluster 0. The shell every page inherits
+
+| No | Node | What it is | Page |
+|---|---|---|---|
+| 0.1 | Navigation | The rail, the header, the bottom bar on a phone, the account menu | every page |
+| 0.2 | Footer | Links, documents, Support, the 18+ plate, counters, payment marks, language | every page |
+| 0.3 | System pages | A 404 for three causes, a 500, two kinds of 503 | `system.html`, `system-500.html`, `system-503-planned.html` |
+| 0.4 | Cookie consent | A band and its purposes; it blocks nothing | `cookie.html` |
+| 0.5 | Toasts | Not used: an answer stands beside its control (`D-363`) | none |
+| 0.6 | Skin card | One item: its wear, value and chance | on the case, My items, results |
+| 0.7 | Case tile | One case: its cover, price, risk and heart | on Home and Cases |
+| 0.8 | Live drops | The strip of what others win | most pages; which, in its node |
+| 0.9 | Legal and policy | Terms, privacy, cookies, refund and payments | `legal.html`, `legal-privacy.html`, `legal-cookie.html`, `legal-refund.html` |
+| 0.10 | Support and contact | A question, an appeal, the ticket and its answer | `support.html`, `support-appeal.html` |
+| 0.11 | Published numbers | A register: every number the product says about itself | none |
+| 0.12 | Markets | A register: one row for each country | none |
+| 0.13 | SEO and indexation | A register: address, index and schema of each node | none |
+| 0.14 | Round proof | The hash, seeds and nonce of a round, in one form | on the case, Provably fair, a result |
+| 0.15 | Daily tiers | Five tiers, each opens its own daily case (`D-344`) | on Home and Cases |
+
+### Cluster 1. Decide whether this place is real
+
+| No | Node | What it is | Page |
+|---|---|---|---|
+| 1.0 | Home | What the place is, featured cases, daily tiers, four ways to play, answers | `index.html` |
+| 1.1 | Home with an account | The same page; the header holds the money | `index.html?account` |
+| 1.2 | Provably fair | What a proof shows and what it does not, and the verifier | `fair.html` |
+| 1.3 | A malformed round | Names each wrong field | `fair-malformed.html` |
+| 1.4 | Our own proof failed | Said as our failure, with a report | `fair-proof-failed.html` |
+
+### Cluster 2. Get through the door
+
+| No | Node | What it is | Page |
+|---|---|---|---|
+| 2.1 | Country check | At every sign in; an open country passes with no press (`D-342`) | `gate.html`, `gate-staged.html`, `gate-notlaunched.html`, `gate-unavailable.html` |
+| 2.2 | Closed by law | The ground, and three ways on | `gate-blocked.html` |
+| 2.4 | Sign in | Two declarations; Steam, Google, Discord or X | `signin.html`, `signin-dialog.html` |
+| 2.5 | The provider refused | Its answer could not be confirmed | `signin-steam-refused.html` |
+| 2.6 | The provider is unavailable | It does not answer; reading stays open | `signin-steam-unavailable.html` |
+| 2.7, 2.8, 2.9 | Identity: the check, under review, failed | LATER. When it is asked is not decided | none |
+
+### Cluster 3. Choose what to open, and open it
+
+| No | Node | What it is | Page |
+|---|---|---|---|
+| 3.1 | Cases | The daily tiers, the shelf, search and filters | `catalogue.html` |
+| 3.2 | Nothing matches | Ways to widen | `catalogue-empty.html` |
+| 3.3 | Case screen | Chances, values, return, the count, Open. A daily case is the same screen | `case.html`, `case.html?case=nova` |
+| 3.5 | The open | The reveal of a round already settled | `case.html?account&count=5` |
+| 3.6 | The outcome | What was spent, what the items are worth; Sell, Open again, Check, Share | `case.html?account&land=8` |
+| 3.7 | Interrupted | The outcome in full, no replay | `case-interrupted.html` |
+
+### Cluster 4. Put money in
+
+| No | Node | What it is | Page |
+|---|---|---|---|
+| 4.1 | Add funds | The list, and four routes: card or wallet, crypto, gift card, skins | `deposit.html`, `deposit-dialog.html` |
+| 4.2 | Deposit limit reached | The person's own limit, when it resets, what still works | `deposit-ceiling-reached.html` |
+| 4.3 | A raise is waiting | Both limits; paying inside the present one stays open | `deposit-ceiling-pending.html` |
+| 4.4 | Crediting | Who the wait is on, then the balance | `deposit-crediting.html` |
+| 4.5 | Declined | Nothing left the account | `deposit-declined.html` |
+
+### Cluster 5. Take out what I earned
+
+| No | Node | What it is | Page |
+|---|---|---|---|
+| 5.1 | My items | The grid; Sell, Cash out, Send to Steam | `account.html`, `cashout-dialog.html`, `account-restricted.html` |
+| 5.2 | No items yet | Leads to the cases | `account-empty.html` |
+| 5.3 | Send to Steam | The copy, the settlement, five steps, cancel until the copy is bought | `withdraw.html`, `withdraw-many.html`, `withdraw-checks.html`, `withdraw-clock.html` |
+| 5.4 | Not eligible | Whose limit it is; nothing bought | `withdraw-not-eligible.html` |
+| 5.5 | Steam degraded | It keeps its place; the wait is Steam's | `withdraw-steam-degraded.html` |
+| 5.6 | Withdrawals paused | The reason, the appeal, the balance frozen and whole | `withdraw-restricted.html` |
+| 5.7 | The restriction stays | The answer to the appeal, and Support | `withdraw-restriction-upheld.html` |
+| 5.8 | The offer expired | Today's price before it is sent again | `withdraw-offer-expired.html` |
+| 5.9 | History | Rounds, Items, Deposits, Withdrawals, Cash out | `history.html` |
+| 5.10 | Profile | The daily case, messages, the public profile | `profile.html` |
+| 5.11 | Settings | The trade link, country, sound, what others see, linked accounts, e-mail, sign out | `settings.html` |
+
+### Cluster 6. Keep myself in check
+
+| No | Node | What it is | Page |
+|---|---|---|---|
+| 6.1 | Responsible play | Deposit limit, session limit, cool down, self exclusion | `responsible.html` |
+| 6.2 | Self exclusion, asked once | When it ends, what closes, what stays open | `responsible-confirm.html` |
+| 6.3 | In force | Each limit with its end as a date | `responsible-in-force.html`, `responsible-session.html`, `responsible-excluded.html` |
+
+### Cluster 7. Tell someone
+
+| No | Node | What it is | Page |
+|---|---|---|---|
+| 7.1 | Public result | One round for a stranger, and for its owner | `result.html`, `result-owner.html` |
+| 7.2 | Not available | One text for every cause | `result-gone.html` |
+| 7.3 | Public profile | Every item won, no total | `player.html`, `player-owner.html` |
+
+### Cluster 8. LATER
+
+Thirteen places with a number and no screen. A parent is the reason a person would want it; seven have none.
+
+| No | Node | Parent |
+|---|---|---|
+| 8.1, 8.2 | Battle list, battle lobby | Social Job 1 |
+| 8.3 | Upgrade | Related Job 4. **The first to be made** (`D-363`) |
+| 8.4 | Exchange | Hypothesis Job A |
+| 8.5 | Rakeback and loyalty | Emotional Job 3 |
+| 8.6 | Leaderboard | Hypothesis Job C |
+| 8.7 to 8.13 | Showdowns, Giveaways, Race, Rewards hub, Top wins, Gift cards, Referral | None |
+
+### Counts
+
+| Cluster | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | All |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Nodes | 15 | 5 | 8 | 6 | 5 | 11 | 3 | 3 | 13 | 69 |
+| Of them made | 15 | 5 | 5 | 6 | 5 | 11 | 3 | 3 | 0 | 53 |
+
+Sixteen are LATER: cluster 8 and the three of identity. `0.5` is counted as made and is not used.
+
+### How a node leaves LATER
+
+1. **Its brief is accepted** by the founder.
+2. **Here:** its row moves to the cluster of its intent or gets columns of its own in cluster 8, its states get numbers, the counts move.
+3. **Its file** in `ia/docs/pages/` and its page, by `ia/CLAUDE.md`; a record in `ia/_nav.js`; the numbers on `ia/structure.html`.
+4. **Its drawing** in `ia/docs/flows.md`, with the edges from the screens a person comes from.
+5. **The carriers:** its row in the rail, its card on Home, the footer, the bottom bar if the founder says so; its row in the SEO register and in the published numbers.
+6. **What it touches:** the limits it asks, its rows in History, its proof, its public result.
+7. **Its screens,** in `design/_nav.js`, and it leaves the `later` list there.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more, but for a parent or an entity that changes. Where it differs from the map above, the map is right.
+
 Stages 03a and 03b. This file grows one section per step: Entities, then the node map, then navigation, then the tracing matrix. The detail layer replaced the concept sitemap with the node map in place, so there is one list of screens in this project and not two. Flows live in `flows.md`.
 
 **Visible place.** Every section of this file is rendered as a section of `ia/concept-map.html`, which stage 03a step 5 assembles once the flows have refined the map. The Entities section written by step 1 is named here as the first section of that page and it is registered in its `NAV_SECTIONS` when the page is built. Naming the destination is the requirement; building it is step 5's job.

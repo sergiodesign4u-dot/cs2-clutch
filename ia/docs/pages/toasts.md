@@ -1,5 +1,48 @@
 # Node 0.5. Toasts and notifications
 
+## As it is now
+
+30 December 2026. Not used. The product has no toast: an answer stands beside its control (`D-363`). It serves barriers `B3-1`, `B4-3` and `B8-2` and design principle 2 that way.
+
+### Address and search
+
+None.
+
+### What stands on the screen
+
+Nothing. No page, style or script of the product draws a toast. Where an answer stands instead:
+
+- **A copy:** the answer stands on the control or under it: Copied, or Not copied with what to do (`D-317`).
+- **A refused act:** the reason stands beside the control that was pressed.
+- **A lasting state,** such as a pause, a limit or a payment on its way: it stands on the page it touches.
+
+A message that leaves by itself cannot be found again. One does: the answer of Copy on the account ID, after about two seconds.
+
+### Acts
+
+None.
+
+### States
+
+None. The record below describes a component the product does not have.
+
+### Ways in and out
+
+None.
+
+### Rules it keeps
+
+- **The answer stands beside its control.**
+- **A state that lasts is drawn where it stands.**
+
+### Open
+
+- **A lost connection** is answered only during the reveal, by the interrupted page (`handoff/docs/behaviour.md`, Flow 1). Elsewhere nothing is drawn.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** component. **Group:** `global`. **Scope:** MVP. **Cluster:** 0, global shell.
 
 **Purpose.** One live region and one transient message shape, for confirmations and failures that need to be noticed and do not need to be kept. Its specification is mostly a list of what may not go in it, and that is the correct shape for this node in this product.

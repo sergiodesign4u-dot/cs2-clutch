@@ -1,5 +1,92 @@
 # Node 1.0. Home, with node 1.1 Home with an account
 
+## As it is now
+
+30 December 2026. The first screen of the product, one page for a guest (node `1.0`) and for an account (node `1.1`). Parents: the Main Job, Related Job 1, Social Job 2, barriers `B1-1`, `B1-2`, `B2-1`, `B8-2`, design principles 1 and 3. The event banner, the mode cards, Daily cases, Questions and answers and About Clutch are in by founder decision alone.
+
+### Address and search
+
+| What | Value |
+|---|---|
+| Address | `/`, read without an account |
+| Index | Yes, canonical itself |
+| Title | Open CS2 cases with published odds and payout times |
+| Description | Every paid case shows the chance and value of each item, plus RTP and expected value at that cost. Withdrawals go to Steam, commission free. |
+| H1 | CS2 case opening with published odds |
+| Breadcrumb and schema | No breadcrumb; `Organization` and `WebSite` |
+
+### What stands on the screen
+
+In this order at every width, under the header and the live drops (`ticker.md`).
+
+1. **Event banner:** one sample event, its countdown, its end in UTC and one link to its case.
+2. **The H1.** A guest also reads one sample rating from a review service; an account does not.
+3. **Ways to play:** Cases, and three cards marked Not launched yet: Case battles, Showdowns, Upgrade.
+4. **Featured cases:** five tiles (`case-tile.md`) and All cases.
+5. **Daily cases:** five tiers, each opening its case at a sum wagered in a day, and the reset at 00:00 UTC.
+6. **Before you spend:** the RTP and expected value of one case, the median time to Steam with the nine in ten figure, and our commission on withdrawals; under them a round hash that reads "Recomputed: matches" and two won items. All of these are samples.
+7. **What opening a case here involves.**
+8. **Questions and answers:** seven, the first open, one open at a time.
+9. **About Clutch.**
+
+The footer closes the page.
+
+### Acts
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| See the event's case | Opens its case screen, `3.3` | Never |
+| Open a case, All cases | The catalogue, `3.1` | Never |
+| Press a tile, or a tier's name | That case's screen | Never |
+| Heart on a tile | Marks a favorite | A guest gets sign in |
+| Sign in to see your tier | Sign in over the page | Never; a guest's act only |
+| Open case on a reached tier | Leads to the tier's screen, where it opens (`D-344`) | A self exclusion, a cool down or an ended session: a line under the tiers names it and its end |
+| What this case pays | The list of the case's items on its screen | Never |
+| How a withdrawal settles, What this settles at | Sign in over the page, signed in too; it ends on Home (to be repaired) | Never |
+| Check, beside the hash | The verifier, with nothing filled in | Never |
+| Check this round, on a won item | That round's public page | Never |
+| Open a question | Shows its answer and closes the other | Never |
+| Every round, Provably fair, Support, links in the answers | The page they name, or sign in | Never |
+
+Steps: `handoff/docs/behaviour.md`, Flow 1 and Flow 1a.
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| Guest, `1.0` | Sign in in the header; the tiers show what each needs | `index.html` |
+| Signed in, `1.1` | Money and the account in the header; the sample wager of the day; Silver opened today, Nova ready to open | `index.html?account` |
+| No event running | The banner does not render and the page opens on the H1 (`D-348`) | `index.html?event=ended` |
+| An event ends in front of a person | The picture and the link stay; "Ended" and the time replace the countdown | `index.html?event=ending` |
+
+No strip of the person's status stands above the page (`D-169`).
+
+### Ways in and out
+
+- **In:** the address, the logo, breadcrumbs, Home in the bottom bar on a phone.
+- **Out:** case screens, the catalogue, Provably fair, public results, My items, Responsible play, Support, Privacy policy, sign in.
+
+### Rules it keeps
+
+- **No figure needs an account to be read.**
+- **One event at a time,** never a carousel. The next one takes its place.
+- **No RTP claims an outside check** (`D-355`). The strip says whose RTP it prints.
+- **The Daily cases are a table of tiers** (`D-220`): no track, no sum left to the next tier.
+- **The peg of the coin is not printed beside the tiles.**
+
+### Open
+
+- **The canonical link and the schema** are for the build.
+- **To be repaired: both settlement panels open sign in,** signed in too, and reach neither page. `D-364` sends them to My items; the second still links to `withdraw.html`.
+- **To be repaired: Sign in in the last answer** opens sign in again for a signed in person, and **a guest's My items** in two answers opens an account's page.
+- **To be repaired: Check, beside the hash, fills nothing in** the verifier.
+- **To be repaired: with a limit set, the tiers here and on the catalogue still print the sum wagered.** The case screen withholds it, and Profile hides the daily case.
+- **The starter credit offer** is off the page until its amount exists: the founder.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** page. **Group:** `pages`. **Scope:** MVP. **Cluster:** 1, decide whether this place is real.
 
 **Purpose.** Let a visitor who arrived pre-suspected decide that this place is real, and put the entry to the main job on the same screen, so that the decision and the first open are one surface rather than two.

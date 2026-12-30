@@ -6,6 +6,20 @@
 
 **Read by:** steps 5 and 6 of this stage, which take each node's block composition from here rather than from the model's memory. After that the bank is not read again, but its consequence is carried by everything downstream: denser pages give denser wireframes at 04 and a bigger component inventory at 07.
 
+**Verdicts turned round since, to 30 December 2026.** The rows below keep their day's wording; where one is named here, this is what the product does. The node decides, not the bank.
+
+| Row below | What is true now | By |
+|---|---|---|
+| Mode hub, LEAVE | Home carries a row of four ways to play, one of them live | `D-27` |
+| Online count and cumulative totals, LEAVE | The footer prints Cases opened, Total users and Online now | node `0.2` |
+| A stock marker on the case tile; zero-stock items, TAKE | No stock is shown | `D-60` |
+| Multi-open, LEAVE | One to five cases open in one press | `D-31` |
+| Sign-in modal, "ours fires at the first case interaction" | The dialog holds two declarations and four providers, and the country is checked at every sign in | `D-26`, `D-58`, `D-342` |
+| "A persistent entry inside the balance control" | Responsible play is in the account menu and in the footer | node `0.1`, `D-363` |
+| 404 with search and quick links | Two ways on, Home and All cases, and no search field | node `0.3` |
+
+The count in section 0 is that of 12 August 2026; the map counts its files today, `ia/docs/sitemap.md`.
+
 ---
 
 ## 0. Method, and what it cost
@@ -28,7 +42,7 @@
 | **T4 has no competitor screens at all** | Deposit, withdrawal and identity verification are behind login on all five hard competitors, and this project never logs in | **Public documentation of the same mechanics**, which turned out to carry the domain rules in plain words: Hellcase's public FAQ states the deposit crediting window and the thirty day withdrawal deadline. Plus Refero for the craft and the As-Is barriers for what is missing |
 | **CSGORoll refused this environment** | HTTP 403 on the whole domain, the second time today. It is the competitor with the fullest public provably fair documentation | Key-Drop and Hellcase and skin.club carried every type it would have covered |
 | **Refero holds no live-event detail page** | No auction, no draw, no gacha, no page whose centre is an outcome happening now. The reveal itself has no external craft reference | Named in T3 rather than papered over. What Refero did give for T3 is the **risk-moment confirmation** pattern, which is the half of that screen this project cares most about |
-| **The rarity ladder was `[?]` and is now walked** | Node `0.6` could not be specified without it | Walked live on two Hellcase case pages, section 9 below |
+| **The rarity ladder was `[?]` and is now walked** | Node `0.6` could not be specified without it | Walked live on two Hellcase case pages, section 10 below |
 
 **One type was deliberately cut to a reduced pass and it is said out loud:** T8 got one competitor and one Refero set instead of two and three, because it is a single node and the 404 is the most settled composition in the craft. That is a cost cut, not a finding of sufficiency.
 

@@ -1,5 +1,66 @@
 # Node 0.2. Footer
 
+## As it is now
+
+30 December 2026. The band at the foot of every coloured screen: what the product has done, who runs it, where to go, and the legal lines. It serves barriers `B1-1` and `B8-3`, row `G4` and the compliance lines of `CLAUDE.md`.
+
+### Where it stands
+
+Every coloured screen, the gate and system pages included. It is the same for a guest and an account, and stays dark. On the stand: `design/kit/footer.html`.
+
+### What stands on the screen
+
+In order:
+
+1. **Three counters:** Cases opened, leading to the catalogue; Total users; Online now. All are samples (`D-124`).
+2. **Help:** the logo, leading Home; the operating company, its registration number and address, as placeholders; Need help? with Support; seven social marks (Discord, Telegram, X, YouTube, TikTok, Instagram, Facebook).
+3. **Links.** **Play:** Cases. **Platform,** under it: Provably fair, Support, Responsible play. **Cases:** All cases, Daily cases, Featured cases. **Company:** Terms of use, Privacy policy, Cookie policy, Refund and payments policy, Cookie settings.
+4. **Two plates:** **18+ Play responsibly,** for people 18 or over; **Every round,** checkable without an account.
+5. **Six payment marks:** Visa, Mastercard, Google Pay, Bitcoin, Ethereum, Tether.
+6. **Legal lines:** for people 18 or over; opening a case is a paid chance, never an investment; set a deposit or session limit before you start. Then: available only in the countries we have cleared, and anywhere else the site says so before anything can be paid. The language control stands beside them, on a row of its own on a phone.
+7. **Last row:** the rights line, and Prices are in coins, 1 coin = $1.00.
+
+### Acts
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Support, the column links, the plates | Open their pages | Never |
+| Cookie settings | Opens the cookie purposes on the same page | Never |
+| A payment mark | Signed in, each of the six opens Add funds at its list of ways to pay. Under a deposit limit used up, a self exclusion, a cool down or a session that has ended, it leads to what is in force | A guest is asked to sign in first |
+| The language control | Opens nine languages; English is the live one and the list says so (`D-42`) | The other eight choose nothing |
+| A social mark | No address yet: the press only jumps to the top of the page | Not applicable |
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| Standard | All the parts above | `index.html` |
+| The figures cannot be read | Each counter says Not available, with when it was last read | `system-500.html`, `system-503-unplanned.html` |
+
+**Widths.** The columns follow the footer's own width: the counters and the strip stack as it narrows, the links stand in two columns on a phone. No accordion at any width, so every link is one press.
+
+### Ways in and out
+
+- **In:** it is on the page.
+- **Out:** Home, the catalogue, Provably fair, Responsible play, Support, the four legal pages, Add funds, sign in.
+
+### Rules it keeps
+
+- **The 18+ line, the market line and the responsible play route are on every page,** the country refusal included. The market line reads the same there; the ground of a refusal stands in the refusal itself.
+- **A counter that cannot be read says so** and shows no figure.
+- **No verified mark** on the Every round plate.
+- **No subscription form and no promotion.**
+
+### Open
+
+- **The company's identification block:** the founder and counsel.
+- **The figures of the counters** need a live source before launch, and **the social addresses** do not exist. `handoff/docs/behaviour.md`, Decided for the build, row 3.
+- **The payment providers** behind the six marks: the contract.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** global element. **Group:** `global`. **Scope:** MVP. **Cluster:** 0, global shell.
 
 **Purpose.** Carry the product's proof of scale, its legal identity, its compliance statements, its support route and its second interlinking plane on every screen, in one account state, at two widths.

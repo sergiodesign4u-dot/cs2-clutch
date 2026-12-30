@@ -1,5 +1,83 @@
 # Node 0.9. Legal and policy pages
 
+## As it is now
+
+30 December 2026. One template for four documents: Terms of use, Privacy policy, Cookie policy, Refund and payments policy. Parents: barriers `B8-3`, `B4-1` and `B4-3`, design principle 1 and the compliance constraint in `CLAUDE.md`.
+
+### Address and search
+
+| What | Value |
+|---|---|
+| Address | `/legal/terms`, `/legal/privacy`, `/legal/cookies`, `/legal/refunds`, all read without an account |
+| Index | `index, follow` for a current document. Changed, earlier and unpublished: `noindex, follow` |
+| Title | Terms of use - CS2 Clutch; Privacy policy - CS2 Clutch; Cookie policy - CS2 Clutch; Refund and payments policy - CS2 Clutch. Two states: Terms of use, changed since you agreed; Terms of use, an earlier version |
+| Description, Terms | The rules between you and CS2 Clutch, in plain words above the full text, with every past version and the date each one took effect. |
+| Description, Privacy | What data CS2 Clutch collects, why, and what you can ask us to do with it. A plain summary above the full policy, and every past version kept. |
+| Description, Cookie | Which cookies CS2 Clutch sets, what each one is for, and how to change your choices at any time. A plain summary above the full policy. |
+| Description, Refund | How payments, refunds and chargebacks work on CS2 Clutch, and what happens to money that moves the wrong way. Plain summary above the policy. |
+| H1 | The name of the document |
+| Breadcrumb and schema | Home, Legal, the document; Legal has no page of its own. For the build: `WebPage` |
+
+### What stands on the screen
+
+1. **The head:** breadcrumb, H1, version, effective from, published on.
+2. **In short:** what the document covers, a few lines, and that where the two differ the document governs.
+3. **Contents,** beside the clauses on a wide screen and above them on a narrow one.
+4. **The clauses.** Their text is counsel's; each is a placeholder.
+5. **Version history,** newest first: what changed in words, the dates, whether it required a new agreement.
+6. **Who we are:** company, address, email, register, supervisory authority, VAT number, all placeholders.
+7. **Questions about this document:** Ask us, and the other three documents.
+
+### Acts
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| A line of Contents | Jumps to the clause; the clause being read is marked | Never |
+| Contents, Version history | Open and close; they start closed on a narrow screen | Never |
+| Read this version, Read the current version, Read v3, the one you agreed to | Move between the versions of the Terms | Never |
+| Send to Steam, on the changed state | Opens My items | Never |
+| Ask us | Opens Support | Never |
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| Terms, a guest | Version v4 | `legal.html` |
+| Terms, signed in | The same text | `legal.html?account` |
+| Privacy policy | Version v1 | `legal-privacy.html?account` |
+| Cookie policy | Version v1 | `legal-cookie.html?account` |
+| Refund and payments policy | Version v1 | `legal-refund.html?account` |
+| Changed after the person agreed | Which version they agreed to, what changed; nothing is blocked; both versions read; Send to Steam stays open | `legal-changed.html` |
+| An earlier version | Says it is not current and when it governed. `?v=` picks v1, v2 or v3 | `legal-superseded.html?account` |
+| Not published yet | Nothing to read and nothing agreed; Ask us. No link in the product leads here | `legal-unpublished.html?account` |
+
+Every version and date is a sample.
+
+### Ways in and out
+
+- **In:** the footer on every page; the declarations of sign in; the consent beside Pay; Cookie policy on the cookie card; Privacy from the answer about the Steam password; Terms from the appeal and a refused appeal.
+- **Out:** the other documents, Support, My items.
+
+### Rules it keeps
+
+- **The document is never behind an accordion and never a file to download.**
+- **Reading is never blocked and agreement is never asked here:** the next act that depends on it asks.
+- **Sending to Steam stays open,** agreed or not.
+- **A guest reads as a guest** (`D-161`).
+- **No reading progress and no mark of having read.**
+
+### Open
+
+- **The text of the clauses:** counsel. The short versions of Privacy and Cookie state the product's own facts, and counsel confirms them (`D-329`).
+- **Who we are:** every value. The founder and counsel.
+- **Where a new agreement is asked** is not drawn, and whether it is recorded per version is the engineer's.
+- **To be repaired:** the short version of the Privacy policy speaks of Steam alone, while Google, Discord and X open an account too.
+- **The newest line of the Terms history** speaks of a published deadline for an appeal. Screens print 72 hours, a sample; none is set (`handoff/docs/behaviour.md`, samples).
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** page. **Group:** `global`. **Scope:** MVP. **Cluster:** 0, global shell.
 
 **Purpose.** One template rendering four documents, each at its own URL and its own indexation, so that a person can read what they are agreeing to in plain words, read the document itself on the same page, and see what changed since they agreed.

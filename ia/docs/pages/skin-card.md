@@ -1,5 +1,85 @@
 # Node 0.6. Canonical skin item card
 
+## As it is now
+
+30 December 2026. One skin, as the product shows it to compare, win, hold and take out (node `0.6`). Parents: the Main Job, Related Job 5, barriers `B7-1`, `B7-2`, design principle 3.
+
+### Where it stands
+
+It is not one component but a family of forms.
+
+- **Case screen, `3.3`:** the drop table (`design/kit/drop-card.html`), best drops (`design/kit/recent-drop-card.html`), the moving run, and the outcome (`design/kit/outcome-card.html`).
+- **My items `5.1`, History's Items `5.9`, public profile `7.3`:** the item card (`design/kit/item-card.html`).
+- **Send to Steam, `5.3` to `5.8`:** the item on its way (`design/kit/withdraw-item.html`) and the copy on sale (`design/kit/copy-card.html`).
+- **Public result, `7.1`:** its own layout of the won item.
+
+The tiles of the live drops belong to `ticker.md`.
+
+### What stands on the screen
+
+Every form names the weapon and the skin. What else it carries:
+
+| Form | Value | Besides |
+|---|---|---|
+| Drop table | Value now | Wear, grade, chance, ticket range; a dated Steam price on the first item of the table |
+| Best drops | Value | The round's time, who won it |
+| Outcome | Value when won | Chance, wear, the multiple of the price (none on a daily case) |
+| Item card, My items | Value now | Wear; cheapest copy, copies on sale and what sending adds or takes |
+| Item card, History and public profile | Value when won | Wear, the case, the date, a band such as Sold |
+| Item on its way out | Value now, dated | Wear, the Steam account, the float of the copy |
+| Home, Before you spend | None | Two won items: grade in words, ticket, time |
+| My items, the head | Value now | The best item held |
+| Public result | When won and now | Wear, StatTrak, grade, the case, the round's proof |
+
+Rarity is a colour on the cards; the drop table and the public result also say the grade in words. All figures are samples.
+
+### Acts
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Sell, on the outcome | Sells in one press; with several items each has its own and Sell all carries the sum | Not offered when the value cannot be read |
+| Tick (or press the card), Sell for coins, Send to Steam, on My items | As on `5.1` | As on `5.1` |
+| Share this round, on My items | The owner's page of that round | Never |
+| Check this round, on History and public profile | That round | Never |
+| Press a best drop | That round's public page | Never |
+| Remove, on Send to Steam | Takes the item out of the send | Never |
+| Exchange, on My items | Nothing | Always: Exchange is not here yet |
+| Choose a copy | Changes the sum of the send | As on `5.3` |
+
+### States
+
+| Form or state | What is particular | Page |
+|---|---|---|
+| Drop table | Cards; rows in a narrow place; where four or more fit a line, no card stands alone in the last (`D-359`) | `case.html` |
+| Value not available | Words, never a zero | `case-degraded.html`, `account-degraded.html` |
+| Held, ticked or not | Acts and market figures | `account.html` |
+| On its way to Steam | The card stays in My items with a dated band (`D-364`) | `account.html` |
+| Held while withdrawals are paused | A band says so | `account-restricted.html` |
+| Sold or gone | On My items a band with the sum; in History and on a profile, with the date | `history-items.html`, `player.html` |
+| Won, after Open | Chance over the skin, value and multiple under it | `case.html?account&land=8` |
+| On its way out | The same card in the steps of a send | `withdraw-checks.html` |
+
+### Ways in and out
+
+- **In:** it is part of the screen that holds it.
+- **Out:** the public result, the owner's page of a round, Send to Steam.
+
+### Rules it keeps
+
+- **Never a zero for a value nobody read.**
+- **Which moment a value is:** My items says Value now, History and the public profile Value when won, the public result both. Best drops, the run and the drop table name no moment.
+- **The drop table and the outcome print chance beside value.** Best drops, the moving run, held and sent items and the public result print a value with no chance; for the run that is `D-220`.
+- **No repeat or upgrade act sits on a card,** and none has a key.
+
+### Open
+
+- **Rarity by colour alone** on best drops, outcome and item cards: the node asks for it in words. To be repaired or decided.
+- **The Steam price and our price for a copy** share one field name in the node (`D-92`): the founder.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** component. **Group:** `global`. **Scope:** MVP. **Cluster:** 0, global shell.
 
 **Purpose.** One rendering of one thing, the skin, at five sites, so that the item a person compares, wins, holds and takes out is recognisably the same object every time and never gains or loses a field on the way.

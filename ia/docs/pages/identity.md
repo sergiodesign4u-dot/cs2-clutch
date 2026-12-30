@@ -1,5 +1,46 @@
 # Node 2.7. Identity verification
 
+## As it is now
+
+30 December 2026. Identity verification, `LATER`: it has no screen and it is not in round 1 (`D-26`). Parent when it comes: barrier `B8-4`.
+
+### Address and search
+
+`/verify-identity`, kept for it, not indexed. No title, description or H1 is drawn.
+
+### What stands on the screen
+
+Nothing. No screen asks a person for an identity document, and the appeal page says that we never ask for one there.
+
+### Acts
+
+None.
+
+### States
+
+`2.8`, pending review, and `2.9`, failed with its appeal and exit, are `LATER` with it and have no page.
+
+### Ways in and out
+
+None: nothing in the product leads to it.
+
+### Rules it keeps
+
+- **When it returns it stands before the first withdrawal** (`D-26`).
+- **It is never a step of that withdrawal** (row `B2`).
+- **Its submit button stays live** and refuses with the reason beside it (`D-337`).
+- **The 18+ declaration is not part of it:** sign in asks it, and `2.1` checks the country alone.
+
+### Open
+
+- **What brings it back:** the licence route of `D-23`, or the first market row that requires it.
+- **When identity is checked, from which page, and what closes while it runs,** with the method, how long documents are kept, the time for an answer and a second attempt: `handoff/docs/behaviour.md`, row 19. The founder and a lawyer. The two rules above must both hold.
+- **Until then no account is checked before a withdrawal.**
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** page. **Group:** `pages`. **Scope:** `LATER`. **Cluster:** 2, get through the door. **Alias:** `S-B3`.
 
 > **Out of round 1 by `D-26`, 18 August 2026, and kept on the map rather than deleted.** The founder's ground is a walked fact: `research/docs/baseline-account.md` section 7 records the entire settings surface of the live product and there is no identity step anywhere in it. **The specification below is not withdrawn. It is parked**, and four costs travel with it in the open:

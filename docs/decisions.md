@@ -9780,3 +9780,19 @@ The atoms keep their places for their own reason: a component measures its neare
 **Built.** A rare live drop names its winner and rarity and leads to its round. The live drops stand still from the press on Open until the outcome is left. "as of" beside a header figure that could not be read afresh. `history-unreadable.html`.
 
 **Rejected.** A deposit row for every refused press: a missing email is not a payment. A frozen strip for the length of the run alone: node `0.4` holds it until the outcome is left.
+
+## D-365. The whole architecture says what the product is, and what comes next has a page
+
+30 December 2026. **The founder's yes to the plan** (translated: yes, do it), given to: the blocks of the other nodes, the map and the flows, then the roadmap and the brief of Upgrade.
+
+**Done.**
+
+1. **All 30 nodes open with "As it is now".** The 23 of this round were checked by four readers who had not written them.
+2. **The map and the flows open the same way.** The flows are ten drawings of what the product does. Red is a job that cannot be closed from there, grey a stop with a way on. The old drawings stand in `ia/docs/flows.md` under the line and no longer on the page.
+3. **A node leaves LATER in seven steps,** written on the map.
+4. **`docs/roadmap.md`** holds the order of what is made next and the form of a brief, eleven parts on one page. Its order is a proposal until the founder accepts it.
+5. **`docs/brief-upgrade.md`** is the first brief, a draft: seven questions wait, six for the founder and one for a lawyer. Nothing in it is a rule before the answers.
+
+**Found.** Sixteen places where the product breaks its own rule and five questions with no rule: `ia/docs/ui-audit.md`, "Second round". None is repaired.
+
+**Rejected.** Filling the unknowns of Upgrade from the baseline: its chance, return and bounds stand behind a sign in, and they are marked `[?]`. Repairing the sixteen in this step: the founder chooses first.

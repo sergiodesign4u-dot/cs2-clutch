@@ -422,6 +422,7 @@ window.NAV = [
   // Root level pages: they belong to no stage and are reachable from every page.
   [
     { label: 'Project roadmap', page: 'index.html' },
+    { label: 'What comes next', page: 'docs/roadmap.html' },
     { label: 'Decision records', page: 'docs/decisions.html' }
   ].forEach(function (r) {
     var a = el('a', 'nav-home' + (r.page === active && !isSatellite ? ' is-current' : ''), r.label);

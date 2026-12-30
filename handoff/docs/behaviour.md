@@ -16,7 +16,7 @@ Its visible place is `handoff/handoff.html`, which reads this file.
 
 ## Flow 1: open a case and see the result
 
-The main job. It starts on Home and ends when the person has the item, has sold it, or has opened again. Source of the route: `ia/docs/flows.md`, Flow 1, with its amendments of 23 December.
+The main job. It starts on Home and ends when the person has the item, has sold it, or has opened again. Source of the route: `ia/docs/flows.md`, Flow 1, and its door, Sign in.
 
 ### The steps
 
@@ -108,7 +108,7 @@ Every page of the four nodes of this flow, 29 in all.
 | Some of several items were sold | Sell all counts only what is left. When all are sold it says so | drawn | `stage.js`; `3.3-69` |
 | An outcome is opened again after a sale or a send | Each item says what became of it | for the build | `case.md`, amendment `D-161` |
 | A session limit runs out while the case is open | The next press of Open is refused; a round already running finishes | drawn | `kit.js`, `stage.js` |
-| The run before the result | No dearer item may pass the line while the run slows. A near miss is forbidden | drawn | `case.md` section 7.1; `D-253` |
+| The run before the result | Nothing rarer and nothing dearer may pass the line, or stand next to the result, while the run slows. A near miss is forbidden | drawn | `case.md` section 7.1; `D-253` |
 
 ### The keyboard and what is read aloud
 
@@ -290,7 +290,7 @@ Source: `kit.js`, `rp.js`; `6.1-8`, `6.1-10`; `D-327`, `D-329`. Whether selling 
 
 ## Flow 3: send an item to Steam, or cash it out
 
-It starts in My items and ends when the item is in the Steam inventory, sold or on its way to a wallet. Source of the route: `ia/docs/flows.md`, Flow 3. Cash out, `D-118`, is drawn on the same page and has no route there.
+It starts in My items and ends when the item is in the Steam inventory, sold or on its way to a wallet. Source of the route: `ia/docs/flows.md`, Flow 3. Cash out is `D-118`.
 
 ### The steps
 
@@ -333,7 +333,7 @@ Twelve pages of node 5.
 | What is checked | When | What a failure does | Source |
 |---|---|---|---|
 | Something is ticked | On every act of the bar | The bar asks to tick first; nothing opens | `items.js` |
-| The value can be read | On Sell | Not sold; with several, the line asks to untick that one | `items.js` |
+| The value can be read | On Sell and on Cash out | Not sold and not cashed out; with several, the line asks to untick that one, `D364-7` | `items.js` |
 | Cash out: something is ticked, an address is there, it fits the network, the sum reaches the smallest | On Request, in this order | The reason stands in the layer and the address field is marked | `items.js` |
 | Something is going out | On Send | Refused, `5.3-110` | `copy-picker.js` |
 | The balance covers the difference | On Send | Refused with both sums and two ways out, `D329-1` | `copy-picker.js` |
@@ -473,7 +473,7 @@ Thirty pages of nodes 5.9, 5.10, 5.11 and 7.3.
 
 ## Flow 6: a wrong address, a document, a person to ask
 
-It starts with any address and ends back in the product, in a document or with a ticket. Source of the route: `ia/docs/flows.md`, Flow 6. **Its diagram still says that the privacy and cookie policies are not published; they are drawn since `D-329`.**
+It starts with any address and ends back in the product, in a document or with a ticket. Source of the route: `ia/docs/flows.md`, Flow 6.
 
 ### The steps
 
@@ -599,7 +599,7 @@ Nothing here may be guessed by the person who builds. The founder accepted the d
 | 13 | What does the address of a result look like? | A short word | the engineer | A random one: a running number tells a stranger how many rounds were played |
 | 18 | Where does a person go after a refused appeal? | The terms and our reason; the way ends | a lawyer | Name the outside body once the licence exists; until then say that none is named |
 | 19 | When is identity checked, from which page does a person enter the check, and what closes while it runs? With it: the method, how long the documents are kept, the time for an answer, a second attempt | No page asks for identity: the nodes 2.7 to 2.9 are `LATER` | the founder and a lawyer | None accepted. `D-26` puts it before the first withdrawal, and row `B2` of node 2.7 forbids it as a step of that withdrawal; both must hold |
-| 20 | How does an upgrade work: the chance and its return, the least and the most; does anything come back on a miss; which limits close it; what happens to it on a restricted account? | Nothing: node 8.3 is `LATER` | the founder; the restriction, a lawyer | None accepted. First walk the baseline's own page: nobody has, `research/docs/baseline.md` holds its address only. `research/docs/ux-patterns.md`, Pattern D: competitors give a small item back |
+| 20 | How does an upgrade work: the chance and its return, the least and the most; does anything come back on a miss; which limits close it; what happens to it on a restricted account? | Nothing: node 8.3 is `LATER` | the founder; the restriction, a lawyer | None accepted yet. The baseline's public page was walked on 30 December 2026, `research/docs/baseline.md`, section 14. `research/docs/ux-patterns.md`, Pattern D: competitors give a small item back. A draft with a recommendation for each: `docs/brief-upgrade.md` |
 | 21 | How does rakeback work: the rate, what it is counted from, the rounding, the start, the end? Is it a sum owed or a bonus, which node 4.1 may not show as a total built up? Does a limit or a restriction stop its move to the balance? Is the rate shown before a deposit? What is loyalty in the same node? | Nothing: node 8.5 is `LATER` | the founder; the restriction, a lawyer | None accepted. `research/docs/aarrr.md` holds competitors' rates only; `research/docs/personas.md` wants the rate before a deposit |
 | 22 | May the address given for a receipt or to Support be used for the letter about a late withdrawal? Must an address be confirmed by a link before we write to it? | Settings saves an address without confirming it; its line says which address is used, `D354-12` | a lawyer; the confirmation, the engineer | If the answer to the first is no, only the address in Settings is used and the second sentence of `D354-12` goes |
 | 23 | A person made an account with Google and linked Steam. May they sign in with Steam? | The pages say an account opens by the way it was made; no second way in is drawn, `D-137` | the founder, with the engineer | Yes for a linked Steam, once the build can prove it is the same person; then `D358-2` names it as the other way |
@@ -627,7 +627,7 @@ Answers the screens do not show yet, `D-331`; rows 14 to 17, `D-333`. The produc
 
 ## Roll call
 
-`ia/docs/flows.md` holds 8 flows. Described: 8. To come: 0. Left out on purpose: 0. The registry `design/_nav.js` holds 136 states and every one stands in a flow above.
+`ia/docs/flows.md` holds 8 flows. Described: 8. To come: 0. Left out on purpose: 0. The registry `design/_nav.js` holds 149 states. Each stands in a flow above, by its own page or as the guest, signed-in or limited view of a page that does.
 
 | Flow | What it is | Here |
 |---|---|---|

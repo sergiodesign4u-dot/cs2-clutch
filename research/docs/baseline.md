@@ -656,3 +656,13 @@ Read from the gradient on every `.product-box` of four case pages, Heroic, Silve
 ### 13.6 What this walk did not reach
 
 Computed values of the signed-in surfaces: deposit, inventory, settings and history exist only as the founder's captures in `research/screens/baseline-account/`, which are pixels, not styles. Hover, focus, pressed and disabled states were not measured. There is no light theme to read.
+
+## 14. Eighth walk, 30 December 2026: Upgrade
+
+Public page `/en/upgrade` and the public questions page `/en/faq`, no account, for the brief of node `8.3` (`docs/brief-upgrade.md`). Shots: `walk_upgrade_1440.png`, `walk_upgrade_390.png`, taken after its welcome popup was closed.
+
+**What stands on the page, top to bottom.** Back and the breadcrumb Home / Upgrade. A link to a how-to video at the left and to Upgrade history at the right. H1 "Upgrade CS2 (CSGO) skins", H2 "Upgrade your CS2 (CSGO) Inventory". A scale with Roll under at one end and Roll over at the other, reading "1 - 1" while nothing is chosen. A dial in the middle with Sign in where the act would be; at its left "Add skins for upgrade", at its right "Add skins I want"; the markup holds x2, x5, x10 and x20 on both sides. Under it two shelves, each with search, a price from and to and a skin type: "Add my skins", with offers on the market marked No, Few or High, and "Skins I want to get", with In stock, Few and High. For a guest both are empty and ask to sign in. On a phone the shelf of wanted skins stands above one's own.
+
+**What its questions page says.** The feature lets a person "try your luck and get more expensive item instead of one you put"; "You are allowed to use balance to increase your chance"; "If you win, you get the item you picked from system inventory. If you lose the game, you lose the item you put from your own inventory".
+
+**Not known, `[?]`:** the chance and how it is shown, the return, the least and the most, how many items may be put in, the movement, the history. They stand behind its sign in. Its Provably fair page still leads to sign in. The counter of upgrades read 3 399 246; on 11 August it read 3 328 108.

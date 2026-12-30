@@ -1,5 +1,54 @@
 # Node 0.12. Market and jurisdiction register
 
+## As it is now
+
+30 December 2026. The register of countries and regions: may we serve this place, and on what ground. Parents: the closed by default allowlist in `CLAUDE.md` (`D-23`) and row `B4`.
+
+### Address and search
+
+A register: no address, no title, nothing indexed.
+
+### What stands on the screen
+
+No screen. One row per market: verdict, ground and source, confidence, minimum age and method, last check and its trigger, signature.
+
+The record holds eleven rows, each recommending that the market is blocked. They are research, not legal advice, and none is signed. A market with no row is not launched.
+
+### Acts
+
+None. The country check, `2.1`, reads it. In the prototype no page does: the ground on `gate-blocked.html` is one row typed in as a sample, and the footer prints one fixed line about cleared countries (`D-146`).
+
+### States
+
+| Verdict | What a person meets |
+|---|---|
+| Open | Nothing; sign in follows |
+| Staged | The limit in words, `gate-staged.html` |
+| Blocked | The refusal with its ground, `gate-blocked.html` |
+| Not launched | We do not serve this country yet, `gate-notlaunched.html` |
+| Under review | What the previous verdict showed; no page of its own |
+| Closing | No page |
+
+### Ways in and out
+
+Counsel writes a row and the founder signs it.
+
+### Rules it keeps
+
+- **No row, no access** (`D-23`).
+- **Not launched is never worded as a legal verdict.**
+- **The check decides by where the person is;** never the country in Settings (`D-348`). The ways to pay are the same for every country (`D-364`).
+
+### Open
+
+- **Settled:** closed by default. The licence of `D-23` is a direction, not a filing.
+- **Not decided:** every verdict. A licensed lawyer confirms each before a market opens or closes: `handoff/docs/behaviour.md`, row 8. Three grounds, Nevada, Idaho and Lithuania, rest on search results whose texts were not opened.
+- **A market that closes on people with money inside:** the record keeps withdrawal open, and no page draws it.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** register. **Group:** `global`. **Scope:** MVP. **Cluster:** 0, global shell.
 
 **Purpose.** Hold one row per market: the verdict, the cited ground, the minimum age, the age method that market requires, the evidence the verdict rests on, and the date it was last verified. Described once, read by seven nodes, and never re-derived at any of them.

@@ -1,5 +1,75 @@
 # Node 5.10. Profile
 
+## As it is now
+
+30 December 2026. The account's own page: the daily case open to it now, the messages we send, and the way to the public profile. No capability or job asks for the page: it is a founder decision (`D-36`, `D-87`).
+
+### Address and search
+
+| What | Value |
+|---|---|
+| Address | `/profile`, signed in; no state has its own |
+| Index | `noindex, follow` on every state |
+| Title | Profile |
+| Description | None |
+| H1 | Profile, read out and not drawn: the open tab names the page |
+| Breadcrumb and schema | Home, My account, Profile; no schema |
+
+### What stands on the screen
+
+1. **The account head and the four tabs,** as on `5.1`, My items, without the most valuable item: picture, name, ID, Steam account, Balance, Value of items held, Add funds. The Steam account leads to its place in Settings. A phone keeps the picture and the name.
+2. **Your daily case:** how many daily cases can be opened now, what is wagered today, the daily reset at 00:00 UTC, and one button to the daily cases. The figures are samples, and what the visit wagers and opens counts.
+3. **Your messages:** two tabs, Promo and System, each with its unread count. A message has a title, a text, its time, an Unread mark while unread, and one link.
+4. **Your public profile:** what it shows, See it as a stranger does, and the way to Settings, where it is switched off.
+
+On a phone they stand in this order. On a wide screen the messages take the right column.
+
+### Acts
+
+Steps: `handoff/docs/behaviour.md`, Flow 5, 5.5, 5.6 and 5.8.
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| A tab of messages | Shows its list; the arrow keys move between the two | Never |
+| Mark all as read | Clears the unread marks of the open tab | Not drawn when nothing is unread |
+| Delete all messages, Promo only | The first press asks with the count, the second deletes. Leaving the button takes the question back | Not drawn when there is nothing to delete |
+| A message's link | The shelf, the daily cases, a withdrawal in History, a round in the verifier, a declined payment | Never |
+| See the daily case | Opens the daily section of the catalogue. It reads See daily cases when none or several are available | Never |
+| See it as a stranger does | Opens the owner's view of the public profile | Never. Switched off, it opens the hidden view |
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| Messages waiting | System opens first while it holds something unread (`D-350`) | `profile.html` |
+| No messages | Each tab says why it is empty. Promo says the channel can be switched off in Settings | `profile-quiet.html` |
+| Steam unreadable | No name and no picture. A notice says items, rounds, messages and withdrawals still work, with Support and My items. A line says the public profile shows neither; no such state of the public profile is drawn | `profile-steam-down.html` |
+| Any limit set | Your daily case is not shown. Promo is empty and says no promotions are sent while the limit is in force (`D-329`) | `profile.html`, after a limit is saved |
+| Promotions switched off | Promo is empty and says the person switched them off (`D-350`) | `profile.html`, after the switch |
+
+### Ways in and out
+
+- **In:** the Account menu, the account tabs, Read your messages in Settings, Back to your profile on the public profile.
+- **Out:** the daily cases, the message links, Settings, the public profile, Add funds, My items, History; Support while Steam cannot be read.
+
+### Rules it keeps
+
+- **No score.** No level, no count of cases opened and no creation date.
+- **A limit hides what invites play:** the daily case and the promotions. Messages about the person's own account stay.
+- **Product messages are kept and never deleted** (`D-87`).
+- **A control with nothing to act on is not drawn.**
+- **Balance and Value of items held** are never summed.
+
+### Open
+
+- **Read and deleted messages.** The prototype forgets both when the page is left. Whether the build keeps them has no row in `handoff/docs/behaviour.md`.
+- **Whether a person can change the display name:** the founder. It needs a backlog row first.
+- **The format of the account ID:** production, then a lawyer.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** page. **Group:** `pages`. **Scope:** MVP. **Cluster:** 5, take out what I earned.
 
 **Written 22 August 2026, two days after `D-36` put it on the map.** The same record that added it said what it is: "**`5.10` Profile has no parent in the three legal classes.** No capability in `cjm-to-be.md` asks for it and no job in `jtbd.md` needs it. **It ships with the empty cell printed**, the treatment `D6` the favourite got."

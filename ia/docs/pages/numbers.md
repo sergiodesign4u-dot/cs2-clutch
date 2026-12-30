@@ -1,5 +1,53 @@
 # Node 0.11. Published numbers register
 
+## As it is now
+
+30 December 2026. A register, not a screen: every figure the product publishes about itself, how it is counted and what happens when it cannot be. It serves design principle 1.
+
+### Address and search
+
+None: a register has no address.
+
+### What stands on the screen
+
+No screen. The figures it holds are read by Home, the catalogue, Provably fair, the case screen, Add funds, My items, Send to Steam and the footer. Where they stand today:
+
+| Figures | State |
+|---|---|
+| Chance, value and ticket range of an item; average return, expected value, chance to get the price back, risk band | Counted from each case's table. The tables are samples; `design/kit/tools/samples-check.js` checks the return and the risk band |
+| The peg, 1 coin = $1.00; a card payment from $5 to $1,000 | Set by decision |
+| Commission on withdrawals, 0 per cent; the answer to a report within 72 hours | Printed on the screens; the 72 hours is a sample |
+| Observed rates, the Home rating, withdrawal times, the footer's three counters, favourite counts | Samples (`D-124`) |
+
+No return is called tested.
+
+### Acts
+
+None.
+
+### States
+
+A figure that cannot be read is not guessed. The footer says Not available with the last reading. The header says as of when a stale figure was read. A case whose values cannot be read shows no value, no return, no expected value and no risk.
+
+### Ways in and out
+
+None: screens read it; nobody opens it.
+
+### Rules it keeps
+
+- **A figure of a case or a round has one source,** `samples.js`, and a limit has another. The footer's counters are typed into each page.
+- **An unknown figure is drawn as a sample** and marked as one in its node.
+
+### Open
+
+- **No row yet** for the $1,000 maximum, the 5 per cent deposit bonus up to 100 coins, the cash out network fees and minimums, or the wager each daily case asks. To be added.
+- **Live sources** for the counters, the rating and the withdrawal times: `handoff/docs/behaviour.md`, Decided for the build, rows 3 and 7.
+- **Since when observed rounds are published.** Who tests the return: nobody yet, the same section, row 2.
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** register. **Group:** `global`. **Scope:** MVP. **Cluster:** 0, global shell.
 
 **Purpose.** Hold every number this product publishes about itself in one place, with its computation, its refresh, its behaviour when the data is missing, and the surfaces that read it, so that a figure is defined once instead of five times.

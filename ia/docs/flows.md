@@ -1,5 +1,338 @@
 # User flows
 
+## As it is now
+
+Ten drawings of the finished product, 30 December 2026 (`D-364`). A drawing shows where a person can go; what each press does is in `handoff/docs/behaviour.md`, under the same number, and what stands on a screen is in its node. When a route changes, the drawing changes in the same step.
+
+**How to read it.** Green is a start or a job closed. Red is a place where this job cannot be closed from here; the ways on are drawn where there are any. Everything else is grey. A number in front of a name is the node of the map.
+
+### Flow 1. Open a case and see the result
+
+```mermaid
+flowchart TD
+    Start(["Comes from a clip, a link or a search"]) --> Shelf["1.0 Home or 3.1 Cases"]
+    Shelf -->|"does not believe it"| Leave["Leaves, or buys the skin on the Steam Market"]
+    Shelf -->|"presses a case"| Case["3.3 Case screen: chances, values, return, best drops. Read without an account"]
+    Shelf -->|"presses a daily tier"| Daily["3.3 A daily case: opens at its wager, once a day, nothing spent"]
+    Case -->|"does not believe it"| Leave
+    Case --> Acct{"Signed in?"}
+    Acct -->|no| SignIn(["Sign in, the next drawing, and back to this case"])
+    Acct -->|yes| Count["Chooses one to five; a hash stands for each before the press"]
+    Daily -->|"reached, signed in"| LimitQ
+    Count -->|"presses Open"| LimitQ{"Is a limit in force?"}
+    LimitQ -->|yes| LimitNo["Refused beside the button: which limit and its end"]
+    LimitNo --> RP(["6.1 Responsible play, flow 2a"])
+    LimitQ -->|no| Funds{"Does the balance cover the total?"}
+    Funds -->|"no: refused, with both sums"| Short(["Add funds, flow 2"])
+    Funds -->|yes| Reveal["3.5 The reveal. The round is settled and the item credited at the press"]
+    Reveal -->|"it breaks off on this device"| Resume["3.7 Interrupted: the outcome in full, no replay"]
+    Reveal --> Outcome["3.6 The outcome: what was spent, what the items are worth"]
+    Resume --> Outcome
+    Outcome -->|"no press"| Keep(["Kept in 5.1 My items, flow 3"])
+    Outcome -->|"Sell"| Sold(["Sold for coins at once"])
+    Outcome -->|"Open again, nothing spent"| Count
+    Outcome -->|"Check this round"| Check(["Flow 4"])
+    Outcome -->|"Share this round"| Owner["7.1 The round's page as its owner sees it: copy the link, or take it down"]
+    Owner --> Stranger["A stranger opens the link"]
+    Stranger --> Alive{"Is the page there?"}
+    Alive -->|yes| Story(["7.1 Public result: the item, its value, its proof"])
+    Alive -->|no| Gone["7.2 Not available: one text for every cause"]
+    Gone --> Check
+    classDef success fill:#12351f,stroke:#4ade80,color:#eafff9;
+    classDef dead fill:#3a1618,stroke:#e5484d,color:#ffd7d7;
+    classDef default fill:#0f0c35,stroke:#5a5a5a,color:#dddddd;
+    class Start,SignIn,RP,Short,Keep,Sold,Check,Story success;
+    class Leave dead;
+```
+
+- **The first value lands at the outcome.** An account needs two presses to get there, the case and Open. A first visit adds Sign in, two declarations and the provider.
+- **Limits are asked before the balance.** A daily case spends nothing and asks no balance; its outcome leads to the daily cases, not to Open again.
+
+### Flow 1, the door. Sign in
+
+```mermaid
+flowchart TD
+    Any(["A guest presses Sign in, a heart or a link into an account"]) --> Check["2.1 The country is checked, at every sign in"]
+    Check --> Geo{"What is the answer?"}
+    Geo -->|"open: passes with no press"| Block["2.4 Sign in: two declarations and four providers, Steam, Google, Discord, X"]
+    Geo -->|"open with a cap: Continue"| Block
+    Geo -->|"open with a cap: Not now"| Read
+    Geo -->|"closed by law, not launched, or the check failed"| Blocked["2.1, 2.2 Refused, and why"]
+    Blocked -->|"Keep browsing"| Read(["Reading stays open"])
+    Blocked -->|"Appeal"| Appeal(["0.10 An appeal, no account needed"])
+    Blocked -->|"Provably fair"| Fair(["1.2 Provably fair"])
+    Block -->|"presses a provider"| Both{"Both declarations made?"}
+    Both -->|no| Refuse["Refused: names the missing one, stores nothing"]
+    Refuse --> Block
+    Both -->|yes| Wait["The provider's own page"]
+    Wait -->|"its answer could not be confirmed"| Err["2.5 Refused, with a reference for Support"]
+    Err -->|"Try again"| Block
+    Wait -->|"it does not answer"| Down["2.6 Unavailable: no promised time"]
+    Down -->|"Cases"| Read
+    Wait -->|confirmed| Back(["Back on the page it was opened over; Home if it was opened by its address"])
+    classDef success fill:#12351f,stroke:#4ade80,color:#eafff9;
+    classDef dead fill:#3a1618,stroke:#e5484d,color:#ffd7d7;
+    classDef default fill:#0f0c35,stroke:#5a5a5a,color:#dddddd;
+    class Any,Read,Appeal,Fair,Back success;
+    class Blocked dead;
+```
+
+- **An open country passes with no press** (`D-342`). Reading asks for nothing, ever.
+- **An account's Open passes no gate:** the gate was passed at sign in.
+
+### Flow 1a. Browse the catalogue
+
+```mermaid
+flowchart TD
+    K0(["Comes from Home, the rail or the bottom bar"]) --> Cat["3.1 Cases: the daily tiers first, then the shelf by category"]
+    Cat -->|"a category"| Cat
+    Cat -->|"Search or Filters"| Drawer["The drawer: a draft; its button says how many cases it would show"]
+    Drawer -->|"its button"| Any{"Anything left?"}
+    Any -->|yes| Shelf["The shelf, narrowed. Every filter stands above it and comes off alone"]
+    Shelf -->|"takes a filter off"| Cat
+    Any -->|no| None["3.2 Nothing matches: ways to widen, or the whole shelf"]
+    None --> Cat
+    Cat -->|"the heart"| Heart{"Signed in?"}
+    Heart -->|no| SignIn(["Sign in, over the shelf"])
+    Heart -->|yes| Fav["The case is a favorite, on every screen"]
+    Fav --> Cat
+    Cat -->|"a case or a daily tier"| Pick(["3.3 Its case screen, flow 1"])
+    Shelf --> Pick
+    classDef success fill:#12351f,stroke:#4ade80,color:#eafff9;
+    classDef dead fill:#3a1618,stroke:#e5484d,color:#ffd7d7;
+    classDef default fill:#0f0c35,stroke:#5a5a5a,color:#dddddd;
+    class K0,SignIn,Pick success;
+```
+
+- **A figure that cannot be read** is named on its tile, and the case still opens.
+- **The empty result never offers Add funds.**
+
+### Flow 2. Add funds inside the limit
+
+```mermaid
+flowchart TD
+    D0(["Short of the price, or presses Add funds"]) --> Shut{"Does a limit close adding funds?"}
+    Shut -->|"a cool down, a self exclusion or an ended session"| InForce["6.3 What is in force and until when"]
+    Shut -->|"the deposit limit is used up"| Stop["4.2 Deposit limit reached: the person's own limit and when it resets"]
+    Stop -->|"open from the balance"| Cases(["Flow 1"])
+    Stop -->|"Send to Steam"| Out(["Flow 3"])
+    Stop -->|"a lower limit"| Limits(["Flow 2a"])
+    InForce --> Out
+    Shut -->|no| Method["4.1 Chooses a method"]
+    Method --> Card["Card or wallet: provider, amount, email, one declaration"]
+    Method --> Crypto["Crypto: network and address; sends from their own wallet"]
+    Method --> Gift["Gift card: a reseller's code"]
+    Method --> Skins["CS2 skins: ticks items in Steam"]
+    Card -->|"Pay"| Ok{"Does it pass?"}
+    Gift -->|"Redeem"| Ok
+    Skins -->|"Add"| Ok
+    Ok -->|no| No["Refused beside the button, one reason at a time. The deposit limit's refusal gets a row in 5.9 History"]
+    No --> Method
+    Ok -->|yes| Pending["4.4 Crediting: who it waits on. Listed in 5.9 History"]
+    Crypto -->|"Done, I have sent it"| Pending
+    Pending -->|"it is late"| Support(["0.10 Support"])
+    Ok -->|"yes, but the provider declines the card"| Declined["4.5 Declined: nothing left the account, the form keeps what was typed"]
+    Declined -->|"Try again, or another method"| Method
+    Pending -->|"the coins arrive"| Bal(["The same page: the balance, Cases, Send to Steam"])
+    classDef success fill:#12351f,stroke:#4ade80,color:#eafff9;
+    classDef dead fill:#3a1618,stroke:#e5484d,color:#ffd7d7;
+    classDef default fill:#0f0c35,stroke:#5a5a5a,color:#dddddd;
+    class D0,Cases,Out,Limits,Support,Bal success;
+    class InForce,Stop dead;
+```
+
+- **A raise that waits its day** changes no route: `4.3` is the card form, and paying inside the present limit stays open.
+- **A transfer from a person's own wallet cannot be stopped.** It is credited and counts toward the limit under every limit.
+
+### Flow 2a. Set a limit and stop
+
+```mermaid
+flowchart TD
+    R0(["Decides to put a boundary on this, or a refusal names one"]) --> RP["6.1 Responsible play, from the footer, the account menu, Settings or a refusal"]
+    RP --> Who{"Signed in?"}
+    Who -->|no| Guest["Nothing is set: a limit belongs to an account"]
+    Guest --> SignIn(["Sign in"])
+    Who -->|yes| Which{"Which limit?"}
+    Which -->|"deposit or session limit"| Dir{"First, tighter or looser?"}
+    Dir -->|"first or tighter"| Force["6.3 In force: each limit with its end as a date"]
+    Dir -->|looser| Wait["Waits 24 hours; the present one holds"]
+    Dir -->|"looser, under a self exclusion"| Ref["Refused beside the button"]
+    Wait --> Force
+    Ref --> Force
+    Which -->|"cool down"| Cool["At once. It can be made longer, never shorter"]
+    Cool --> Force
+    Which -->|"self exclusion"| Ask{"6.2 Asked once: when it ends, what closes, what stays open"}
+    Ask -->|Cancel| RP
+    Ask -->|starts| Excl["At once. A raise that was waiting falls away. Nobody ends it early"]
+    Excl --> Force
+    Force --> Out(["Send to Steam, Support and reading stay open"])
+    classDef success fill:#12351f,stroke:#4ade80,color:#eafff9;
+    classDef dead fill:#3a1618,stroke:#e5484d,color:#ffd7d7;
+    classDef default fill:#0f0c35,stroke:#5a5a5a,color:#dddddd;
+    class R0,SignIn,Out success;
+```
+
+- **No red here:** a limit is the job of this flow, not a wall in it.
+- **What each limit closes** is one table for the whole product: `handoff/docs/behaviour.md`, Flow 2a.
+
+### Flow 3. Take out what was won
+
+```mermaid
+flowchart TD
+    W0(["Wants to see or take what they hold"]) --> Inv["5.1 My items"]
+    Inv -->|"nothing held"| Empty["5.2 No items yet"]
+    Empty --> Cases(["3.1 Cases"])
+    Inv -->|"Sell for coins, asked once"| Sold(["Sold: the coins are on the balance"])
+    Inv -->|"Cash out"| Cash["The Cash out layer: network, address, fee, what arrives"]
+    Cash -->|"Request cash out"| Req(["Requested: 5.9 History, Cash out"])
+    Inv -->|"Send to Steam"| Copy["5.3 Each item with its cheapest copy on sale; another can be chosen; an item with none stays behind"]
+    Copy --> Elig{"Can Steam take it?"}
+    Elig -->|no| NotYet["5.4 Not eligible: whose limit it is; nothing bought"]
+    NotYet --> Inv
+    Elig -->|"yes, presses Send"| Link{"Is there a trade link?"}
+    Link -->|no| Set["5.11 Settings, the trade link"]
+    Set -->|"the choice is kept"| Copy
+    Link -->|yes| Cover{"Does the balance cover a dearer copy?"}
+    Cover -->|"no: a cheaper copy, or sell"| Copy
+    Cover -->|yes| Checks["5.3 Our checks: no copy bought yet"]
+    Checks -->|"Cancel"| Inv
+    Checks -->|"passed: the copy is bought, no cancel"| Offer["5.3 The offer is sent: opens it in Steam"]
+    Offer -->|"Steam is slow or down"| Slow["5.5 It keeps its place; the wait is Steam's"]
+    Slow --> Done
+    Offer -->|"not accepted in time"| Exp["5.8 Expired: today's price is shown before the press"]
+    Exp -->|"sends again"| Offer
+    Offer -->|accepted| Done(["The item is in the Steam inventory"])
+    Checks -->|"withdrawals are paused"| Paused(["The next drawing"])
+    Inv -->|"withdrawals are paused"| Paused
+    classDef success fill:#12351f,stroke:#4ade80,color:#eafff9;
+    classDef dead fill:#3a1618,stroke:#e5484d,color:#ffd7d7;
+    classDef default fill:#0f0c35,stroke:#5a5a5a,color:#dddddd;
+    class W0,Cases,Sold,Req,Done,Paused success;
+```
+
+- **No limit a person set closes this flow,** and no identity check stands in it.
+
+### Flow 3, paused. We stop withdrawals and the person answers
+
+```mermaid
+flowchart TD
+    P0(["We pause withdrawals on an account, with a reason in words"]) --> Inv["5.1 My items: Send to Steam and Cash out refuse and say why"]
+    P0 --> Rec["5.6 The withdrawal under way: our checks wait, no copy is bought, the balance is frozen and whole"]
+    Inv -->|"Sell for coins stays"| Frozen(["The coins join the frozen balance"])
+    Inv -->|"Appeal"| Appeal["0.10 An appeal, answered by a published deadline"]
+    Rec -->|"Appeal"| Appeal
+    Appeal -->|"lifted"| Free(["What was frozen is free: Send to Steam again"])
+    Appeal -->|"refused"| Stays["5.7 The restriction stays, with its reason"]
+    Stays --> Support(["0.10 Support"])
+    classDef success fill:#12351f,stroke:#4ade80,color:#eafff9;
+    classDef dead fill:#3a1618,stroke:#e5484d,color:#ffd7d7;
+    classDef default fill:#0f0c35,stroke:#5a5a5a,color:#dddddd;
+    class P0,Frozen,Free,Support success;
+    class Stays dead;
+```
+
+- **What happens to money and items at `5.7`** is not decided: `handoff/docs/behaviour.md`, "Not decided", row 1.
+
+### Flow 4. Check a round
+
+```mermaid
+flowchart TD
+    V0(["Check this round: the outcome, History or a public result"]) --> Filled["1.2 Provably fair with the four fields filled, nothing computed"]
+    V1(["Comes from outside, no account"]) --> PF["1.2 Provably fair: what a proof shows and what it does not"]
+    PF --> Paste["Pastes the hash, both seeds and the nonce"]
+    Filled --> Rec{"Recompute: do the fields hold?"}
+    Paste --> Rec
+    Rec -->|"a field is wrong"| Bad["1.3 Each wrong field says what is wrong; nothing is cleared"]
+    Bad --> Paste
+    Rec -->|"no proof yet"| NoYet["1.2 Not available yet: the round is complete, the seed is not out"]
+    NoYet --> Later(["Comes back later"])
+    Rec -->|"they hold"| Match{"The same result?"}
+    Match -->|yes| Yes["1.2 It matches: both numbers and the range"]
+    Yes --> Pub(["7.1 The round's public page"])
+    Yes -->|"doubts the chances, not the round"| Odds(["3.3 The case: published chances beside observed ones"])
+    Match -->|no| Broken["1.4 Our own proof failed, said as our failure"]
+    Broken -->|"Report this round"| Ticket(["0.10 A ticket with the round attached"])
+    classDef success fill:#12351f,stroke:#4ade80,color:#eafff9;
+    classDef dead fill:#3a1618,stroke:#e5484d,color:#ffd7d7;
+    classDef default fill:#0f0c35,stroke:#5a5a5a,color:#dddddd;
+    class V0,V1,Later,Pub,Odds,Ticket success;
+    class Broken dead;
+```
+
+- **A proof shows that a round was not changed after the press.** It does not show that the chances are the published ones, and the page says so (`D-14`). That doubt has its own way out, to the case.
+- **A round with no proof** has no such link: History and the public result say why.
+
+### Flow 5. The account's own pages, and a stranger's view
+
+```mermaid
+flowchart LR
+    A0(["Opens the account menu"]) --> Menu["0.1 The menu"]
+    Menu -->|"My items"| Items(["Flow 3"])
+    Menu -->|"History or Withdrawals"| Hist["5.9 History: Rounds, Items, Deposits, Withdrawals, Cash out"]
+    Hist -->|"Check it"| Check(["Flow 4"])
+    Hist -->|"Public page"| Res(["7.1 The round's public page"])
+    Hist -->|"a withdrawal"| Wd(["5.3 Its record"])
+    Menu -->|"Profile"| Prof["5.10 Profile: the daily case, messages, the public profile"]
+    Prof -->|"your public profile"| Own["7.3 The page as its owner sees it"]
+    Menu -->|"Settings"| Set["5.11 Settings: the trade link, country, sound, what others see, linked accounts, e-mail"]
+    Set -->|"a trade link saved"| Ready(["Send to Steam can send"])
+    Set -->|"hides the profile"| Hidden["7.3 Hidden: only its owner opens it"]
+    Menu -->|"Responsible play"| RP(["Flow 2a"])
+    Menu -->|"Sign out"| Home(["1.0 Home, as a guest"])
+    T0(["A stranger presses a winner's name"]) --> Shown{"Is there a page to show?"}
+    Shown -->|yes| Pub["7.3 Every item won, each with a way to its round. No total"]
+    Pub --> Res
+    Shown -->|"no account, or hidden"| None["7.3 Not available: one text for both"]
+    None --> Fair(["1.0 Home or 1.2 Provably fair"])
+    classDef success fill:#12351f,stroke:#4ade80,color:#eafff9;
+    classDef dead fill:#3a1618,stroke:#e5484d,color:#ffd7d7;
+    classDef default fill:#0f0c35,stroke:#5a5a5a,color:#dddddd;
+    class A0,T0,Items,Check,Res,Wd,Ready,RP,Home,Fair success;
+```
+
+- **One text for a hidden page and for none,** so a stranger is never told that someone hides.
+
+### Flow 6. A wrong address, a document, a person to ask
+
+```mermaid
+flowchart TD
+    S0(["Comes to any address"]) --> Ans{"Can the product answer it?"}
+    S0 -.->|"first visit"| Cookie["0.4 A band asks what may be stored; it blocks nothing"]
+    Cookie -->|"Cookie policy"| Doc
+    Ans -->|"no such page, a wrong link of ours, a retired case"| NF["0.3 A 404 that says which of the three it is"]
+    Ans -->|"we failed"| Err["0.3 A 500 with a reference to quote"]
+    Ans -->|"a stop"| Stop["0.3 A 503: planned, with its end, or overloaded, with none"]
+    NF --> Back(["1.0 Home or 3.1 Cases"])
+    Err --> Back
+    Err -->|Support| Sup
+    Stop -->|"Try again"| Ans
+    Ans -->|yes| Foot["0.2 The footer, on every page"]
+    Foot -->|"a document"| Doc["0.9 Terms, privacy, cookies, refund and payments: short version, full text, earlier versions"]
+    Doc --> Read(["Read, with what changed since it was agreed to"])
+    Doc -->|"a version not published yet"| Unpub["0.9 Nothing to read, nothing agreed. Never placeholder law"]
+    Unpub --> Sup
+    Foot -->|Support| Sup["0.10 Support: a question, or an appeal against any decision, with or without an account"]
+    F0(["Sent by a refusal in another flow"]) --> Sup
+    Sup --> Ticket["0.10 A ticket with a number and our deadline"]
+    Ticket -->|"waiting on the person"| Reply["0.10 What we asked for; the reply passes the turn to us"]
+    Reply --> Ticket
+    Ticket --> Answered(["0.10 Answered; an appeal is lifted or refused, with the reason"])
+    classDef success fill:#12351f,stroke:#4ade80,color:#eafff9;
+    classDef dead fill:#3a1618,stroke:#e5484d,color:#ffd7d7;
+    classDef default fill:#0f0c35,stroke:#5a5a5a,color:#dddddd;
+    class S0,F0,Back,Read,Answered success;
+```
+
+- **After a refused appeal** the person has the terms and our reason; where they go next is not decided: "Not decided", row 18.
+
+### Where a new mode joins
+
+Upgrade (`8.3`) has no drawing yet. It would come in at `3.6` The outcome and `5.1` My items, where an item is held, and from the rail and Home; it must ask the same limits as Open, and its rounds need a place in `5.9`, `7.1` and `1.2`. These are the joints, not decisions: its brief decides them (`D-363`).
+
+---
+
+**Below is the record, to 30 December 2026.** It is not edited any more. Where it differs from the drawings above, the drawings are right.
+
 Stage 03a, step 4, written on 11 August 2026. **Revised at step 6** after the two instrument critique: nine defects fixed, one screen code namespace renamed, one flow added.
 
 **Traced onto the To-Be phases, not derived from jobs alone.** The skeleton of every route below is the eight phase path in `research/docs/cjm-to-be.md`, T1 to T8. The decision points and the dead ends are the As-Is barriers from `research/docs/cjm-as-is.md`, because a barrier is exactly a place where a real person stopped. Screen names come from the concept sitemap in `sitemap.md` and no flow introduces a screen that does not exist there.

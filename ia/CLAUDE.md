@@ -10,3 +10,4 @@
 8. **The page in `ia/` reads the block from the file:** `<section id="now" data-node="case"></section>` as the first section of `main` after the hero, `_now.js` before `_nav.js`, and `{ id: 'now', label: 'As it is now' }` in `NAV_SECTIONS`. No text of the block is typed into html.
 9. **A new node** has the block and, under it, its baseline row and its parents. It has no record yet.
 10. **An unverified line is not written.** What the product does is read in `design/` and `design/system/js/`, then in the decisions; a sample is called a sample (`D-124`); what nobody decided goes to Open with its row in `handoff/docs/behaviour.md`.
+11. **The map and the flows open the same way:** `ia/docs/sitemap.md` and `ia/docs/flows.md`; their pages read the block with `data-src`. A route that changes is redrawn there in the same step; a node that leaves LATER follows the steps at the end of the map's block.
