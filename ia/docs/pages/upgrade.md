@@ -2,7 +2,7 @@
 
 ## As it is now
 
-**Planned, not built.** Written 30 December 2026 from the accepted brief, `docs/brief-upgrade.md` (`D-366`). The product shows Upgrade as a row and a card marked Not launched yet. The grey flow is drawn, `wireframes/upgrade.html`; nothing is in colour. This block says what will be made, accepted by the founder. Figures are samples.
+**Planned, not built.** Written 30 December 2026 from the accepted brief, `docs/brief-upgrade.md` (`D-366`). The product shows Upgrade as a row and a card marked Not launched yet. The grey flow is `wireframes/upgrade.html`; nothing is in colour. Figures are samples.
 
 Upgrade: a person puts in one item they hold, chooses a dearer one, sees the chance, and presses once. A hit gives the chosen item. On a miss the item put in is gone. Parent: Related Job 4.
 
@@ -19,15 +19,15 @@ Upgrade: a person puts in one item they hold, chooses a dearer one, sees the cha
 
 ### What stands on the screen
 
-In this order on a phone. On a wide screen the two items stand side by side with the chance between them, and the two shelves side by side under them.
+In this order. On a phone the two items stand side by side over the dial, and the shelves are two tabs. On a wide screen the dial stands between the items, the shelves side by side under them.
 
-1. The breadcrumb, the H1, one line on what a hit gives and a miss takes.
+1. The breadcrumb, the H1.
 2. **The pair:** Your item, with its value; The item you want, with its value. An empty side says what to choose.
-3. **The chance** in percent, two decimals, the largest figure of the page. Under it the return, 94.2%, and the date of the values.
-4. **What a miss costs:** "If it misses, your {item} is gone and nothing comes back." It stands above the act, in the size of the text.
-5. **Upgrade,** the one main act. Under it the server seed hash with Copy, and the line on what it proves.
-6. **Your items:** what the person holds, dearest first. An item that cannot be put in stays, with its reason.
-7. **Items you can get:** search, a price from and to, and x2, x5, x10, which narrow it to about that many times the value put in. Each shows its value and, once an item of yours is chosen, its chance. Until then the shelf holds everything with a copy on sale and no chance.
+3. **The dial:** a ring of 100,000 tickets, the winning part filled. In it the chance, two decimals, the largest figure, and **Upgrade,** the one main act.
+4. **What a miss costs:** "If it misses, your {item} is gone and nothing comes back." Right under the dial.
+5. A line: the winning tickets, the return, the date of the values, the server seed hash with Copy.
+6. **Your items:** what the person holds, dearest first. One that cannot be put in stays, with its reason. Each shelf has a search, a price from and to, a type and a sort, folded on a phone; only its list scrolls.
+7. **Items you can get:** x1.5, x2, x5, x10 narrow it to about that many times the value put in. Each shows its value and, once an item of yours is chosen, its chance. Until then the shelf holds everything with a copy on sale and no chance.
 8. **Published against observed:** the hits seen beside the chances printed, once there are rounds to count. Until then one line says so.
 
 ### Acts
@@ -36,12 +36,13 @@ In this order on a phone. On a wide screen the two items stand side by side with
 |---|---|---|
 | Choose your item | Puts it in the pair; the other shelf shows what it can reach. Another press changes it | Its value cannot be read; it is on its way to Steam |
 | Choose the item you want | Puts it in the pair and prints the chance | No item of yours is chosen: it asks for that first |
-| Search, price | Narrow the shelf | Never. With nothing left it offers ways to widen |
-| x2, x5, x10 | Narrow it to about that many times your item's value | No item of yours is chosen: it asks for that first |
+| Search, price, type | Narrow the shelf; Clear filters | Never. With nothing left it offers ways to widen |
+| x1.5, x2, x5, x10 | Narrow it to about that many times your item's value | No item of yours is chosen: it asks for that first |
 | Upgrade | Settles the round at the press: the item leaves My items, then the movement shows the result. On a hit the new item is in My items | Beside the button, one reason at a time, in this order: a limit in force with its end, withdrawals paused, a side not chosen, a value that cannot be read, no copy on sale any more, a value that has moved. A guest has Sign in here instead |
 | Copy | Takes the whole hash | The browser refuses: Not copied, select it by hand |
 | Check this round | The verifier with that round filled in | Never |
 | Share this round, on a hit | The owner's page of the round | Never |
+| Back to the pair | In a line with the pair and its chance, once the dial is off the screen | Never |
 | Upgrade another | Empties the pair. It never repeats the round and never stands where Upgrade stood | Never |
 
 When a value has moved, the new chance replaces the old and the person presses again. Nothing is settled at a chance they did not see.
@@ -80,7 +81,7 @@ Grey pages: 8.3 in `wireframes/overview.html`.
 - **One item, no coins.** The balance does not move and no deposit limit is asked.
 - **Only an item with a copy on sale can be chosen,** so that what is won can be sent to Steam.
 - **The hash stands before the press** and the round is proved by the recipe of `0.14`, with one more field, the winning tickets.
-- **The movement stops at the real ticket.** Its length and speed do not depend on the result or on how near it came.
+- **The movement stops at the real ticket.** One length and one curve for every round, slowing to its end, whatever the result and however near it came.
 - **Nothing tells the result early:** the live drops stand still from the press until the outcome is left, and the header's value of items held changes with the outcome.
 - **A miss is calm:** no minus, no red, no sum of losses, no Add funds, no automatic repeat, no streak.
 - **An unread value is never zero** and gives no chance.
@@ -107,10 +108,12 @@ Seven things the brief did not say. The founder accepted them with the node, 30 
 
 The grey flow added four more, accepted the same day (`D-367`):
 
-1. The movement is a scale of 100,000 tickets, the winning part filled, and a mark that runs at one speed and stops at the ticket.
+1. The movement stops at the ticket. Its first form, a flat scale at one speed, was replaced by the dial (`D-368`).
 2. A choice moves the screen on: from the person's own item to the items to get, and from there back to the pair. Change stays under both.
 3. x2, x5 and x10 show items from 0.7 to 1.4 of the exact sum.
 4. After a miss, See the cases stands beside My items and Check this round.
+
+The second grey flow, 31 December 2026 (`D-368`): the dial with the act in it, filters on both shelves, x1.5, the pair in one line while the dial is off the screen.
 
 ## Joints
 

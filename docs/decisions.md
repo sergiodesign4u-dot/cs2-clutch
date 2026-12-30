@@ -9829,3 +9829,24 @@ The atoms keep their places for their own reason: a component measures its neare
 **Change stays under both items of the pair.** Its cost: at 360px the Upgrade button stands just under the first screen, and a person scrolls to it.
 
 **Rejected.** Taking Change away and pressing the item's card in its place, which would lift the button by about 50px.
+
+## D-368. Upgrade is built around a dial
+
+31 December 2026. **The founder on the first grey flow** (translated: it does not look much like reality), with nine captures of upgrade pages, then three more of the closest one: make something near to it, but our own and more convenient. Then yes to every recommendation. The captures stay on the founder's machine: some show an account.
+
+**What was wrong.** Every capture that shows the playing field has a dial in the middle, one's own item at its left, the wanted one at its right and two shelves under them. The eighth walk of the baseline had written that dial down, and the grey flow drew a flat scale in its place.
+
+**Decided.**
+
+1. **The dial replaces the flat scale of `D-367`.** A ring of 100,000 tickets, the winning part filled, the chance and Upgrade inside it. The pointer makes four turns and the rest of the way to the ticket.
+2. **The pointer slows to its end,** which amends the one speed of `D-367`. The length and the curve are the same for every round. The cost: in its last moment the result can be guessed.
+3. **What a miss costs stands under the dial,** no longer above the act. The cost: it is read after the button and not before it, though both are on one screen.
+4. **Both shelves have a search, a price from and to, a type and a sort.** Only the list scrolls. A card shows its wear, name and value with no hover, and the chance once an item is put in.
+5. **On a phone the shelves are two tabs** and the filters fold.
+6. **x1.5 joins x2, x5 and x10.**
+7. **The pair and its chance stay in one line** while the dial is off the screen. The line leads back and never upgrades.
+8. **The grey pages of Upgrade show the product's skins, taken grey.** An exception to `wireframes/docs/conventions.md`.
+
+**Later.** Several items of one's own at once. Buttons by chance, about 25% and about 50%, are looked at again in colour.
+
+**Rejected.** Coins added to raise the chance, a prize for taking part and a fast mode, all seen in the captures: `D-366` stands.

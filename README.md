@@ -16,7 +16,7 @@ New to the project? Open **[the handoff page](https://sergiodesign4u-dot.github.
 | Which component do I take, and what may I not do? | [System guide](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html) and [Architecture](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/architecture.html) |
 | How does it behave on a computer, and how does it move? | [Responsive](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/responsive.html) and [Motion](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/motion.html) |
 | Which words stand on the screen? | [Voice](https://sergiodesign4u-dot.github.io/cs2-clutch/voice/voice.html), every string in `voice/docs/microcopy.md` |
-| Why is it so? | [Decision records](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html), 367 so far |
+| Why is it so? | [Decision records](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html), 368 so far |
 | What is left undone on purpose? | [The backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog), source `design/kit/docs/backlog.md` |
 
 ## What this package is
@@ -48,7 +48,7 @@ python3 handoff/tools/serve.py
 
 **After the handoff, 23 to 30 December 2026:** twenty-two small batches are done and published. They corrected what the handoff had left as debts, on a phone above all: the account, opening several cases, withdrawals, signing in, appeals, larger text, lighter pages, wide screens. Each has its record, `D-341` to `D-364`, in [the decisions](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html).
 
-**Now:** the sixteen product defects of [the audit](https://sergiodesign4u-dot.github.io/cs2-clutch/ia/ui-audit.html) are repaired (`D-366`), and Upgrade, the first new mode in [the accepted order](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/roadmap.html), has [its node](https://sergiodesign4u-dot.github.io/cs2-clutch/ia/upgrade.html). **Waits for the founder:** a walk through [its grey flow](https://sergiodesign4u-dot.github.io/cs2-clutch/wireframes/upgrade.html) on a phone; colour comes after it.
+**Now:** the sixteen product defects of [the audit](https://sergiodesign4u-dot.github.io/cs2-clutch/ia/ui-audit.html) are repaired (`D-366`), and Upgrade, the first new mode in [the accepted order](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/roadmap.html), has [its node](https://sergiodesign4u-dot.github.io/cs2-clutch/ia/upgrade.html). **Waits for the founder:** the word to begin its colour, after a walk through [its grey flow](https://sergiodesign4u-dot.github.io/cs2-clutch/wireframes/upgrade.html) on a phone.
 
 **Next:** the questions for a lawyer are written, thirteen of them, and wait for the founder to send them; the document is private and is not in this repository. One look by the founder is still open: does Home and the opening of a case move smoothly in an ordinary Firefox? The rest is in [the backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog).
 
