@@ -1,5 +1,109 @@
 # Node 3.3. Case screen
 
+## As it is now
+
+29 December 2026. The page where a person reads a case, opens it and sees what came out. It holds `3.5` the open, `3.6` the outcome, `3.7` the interrupted reveal, and the daily case, which is this screen with no price. It serves the Main Job. Selling (`D-38`), the daily case (`D-15`) and the heart (`D-24`) have no parent: founder decisions.
+
+### Address and search
+
+| What | Value |
+|---|---|
+| Address | `/cases/<case-slug>`, read without an account. The three states have none |
+| Index | `index, follow`; the state pages `noindex` |
+| Title | <Case name>: drop chances, values and RTP |
+| Description | Every item in <Case name> with its chance, its value and its ticket range, plus the RTP and the expected value at this price. |
+| H1 | The case's name |
+| Daily title | <Tier> daily case: items, chances and values |
+| Daily description | Every item in the <Tier> daily case with its chance, its value and its ticket range, and the wager that opens it once a day. |
+| Breadcrumb and schema | Home, Cases, the case. For the build: `BreadcrumbList`, `Product` with one `Offer`, the case. A skin is never an offer |
+
+### What stands on the screen
+
+In this order at every width. The live drops stand under the header; under 900 px, after the content.
+
+1. **The head:** breadcrumb, How it works, name, number of items, heart.
+2. **The Case stage:** the case over a strip of its items, each with its value and no chance (`D-220`). Two to five cases stand side by side.
+3. **The Commit block.** A guest: price, Sign in, risk, 1 coin = $1.00, RTP, expected value. Signed in: the count from 1 to 5, Open with the total, risk, the balance after, the same three figures, and a server seed hash for each case.
+4. **Before you open:** how values settle against a real copy, and what Steam must have set.
+5. **Best drops:** up to six of its dearest items, each leading to its round. Winner and time show on hover or focus; on touch, the time.
+6. **What is in this case:** every item by rarity, with value, chance, wear and tickets, and the date of the values. The dearest links to the Steam Market.
+7. **What this case pays:** RTP, expected value, the chance to get back the price, our values against a real copy.
+8. **Published against observed:** both rates and the rounds counted, by rarity. The color says whom a change favors.
+9. **How this case works.**
+
+**A daily case** has no risk, RTP, count or heart. A chance of a round sum replaces the chance to get back the price. The wager that opens it replaces the price, and the page says reaching it costs more than it returns (`D-344`).
+
+Every price, chance, value, rate and winner is a sample (`D-124`).
+
+### Acts
+
+Steps: `handoff/docs/behaviour.md`, Flow 1.
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Sign in | Checks the country, opens Sign in, returns to this case | The country is closed, not launched or not checked |
+| Heart | Adds to favorites or removes | A guest is asked to sign in |
+| Choose the count | Moves the stage, the total, the balance after and the expected value. A hash already printed stays | While a case rolls |
+| Open | One press takes the total and starts the reveal. Coins, round and item are on the account from the press (`D-345`) | A limit in force, named with its end; then a short balance, with both sums and Add funds. Nothing is spent |
+| Open, a daily case | Costs nothing, once a day | A limit in force. A tier not reached or already opened has no Open |
+| Sell, Sell all | One press sells for coins; the page says it cannot be undone | No Sell while values cannot be read |
+| Open again | Spends nothing: the case returns to rest at the same count. Escape does the same | A daily case has See daily cases instead |
+| Check this round | Opens the verifier with the round filled in. Several cases: a check for each, in Round details | Never |
+| Share this round | Opens the owner's page of the round. Several cases: the dearest item's (`D-364`) | Never |
+
+Keeping needs no press: the item is in My items, where sending to Steam starts (`D-219`).
+
+Where the content is narrower than 830 px, a bar at the foot holds the act and its sum while the act is off the screen (`D-357`).
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| Guest | Every figure is readable | `case.html` |
+| Signed in; another case | Open is ready; each case has its own items | `case.html?account`, `case.html?case=warsteel` |
+| Several cases | One total, a hash for each | `case.html?account&count=2`, `case.html?account&count=5` |
+| Short of the price | Open stays live and refuses | `case.html?case=nightfall&account&count=3` |
+| Limit in force | Press Open: the refusal leads to what is in force | `case.html?account&session=over` |
+| Daily, guest | The wager and Sign in | `case.html?case=nova` |
+| Daily, ready | Open, and what was wagered since 00:00 UTC | `case.html?account&case=nova` |
+| Daily, not reached; opened today | The wager, with no count of what is left; when it opens again | `case.html?account&case=guardian`, `case.html?account&case=silver` |
+| The open, `3.5` | The act says Rolling. One case runs sideways; more run down and stop one by one | `case.html?account&count=5`, press Open |
+| A gain, `3.6` | The gain with a plus, then what was spent and what the items are worth | `case.html?case=nightfall&account&land=k`, press Open |
+| A loss, `3.6` | The same two sums: no minus, no red (`D-221`) | `case.html?account&land=8`, press Open |
+| Daily, the outcome | Nothing spent, what the item is worth, Sell, See daily cases; no gain and no multiple | `case.html?account&case=nova`, press Open |
+| Interrupted, `3.7` | One line on why, then the outcome in full; no replay | `case-interrupted.html` |
+| Values cannot be read | When they were last read; no value, expected value, RTP, risk or Sell (`D-343`, `D-364`). Best drops keep what each item was worth when it was won. Opening stays possible | `case-degraded.html` |
+| No observed rate | One line and Provably fair in place of the table | `case-nocounter.html` |
+
+**An outcome prints** each item's chance and value, and in a paid case the value as a multiple of the price. One case adds float, pattern, Inspect in game and the price of a copy on sale. Several cases print the same for each round, except the price of a copy.
+
+### Ways in and out
+
+- **In:** case tiles, the event banner on Home, the daily ladder, the live drops, History, a shared result, a return from Sign in.
+- **Out:** Sign in, Add funds, My items, Provably fair, a round's page, Send to Steam, Settings, the Steam Market, Responsible play from a refusal.
+
+### Rules it keeps
+
+- **The result is fixed before the press.** The hash under Open belongs to the round that opens; the reveal only shows it (`D-327`).
+- **No near miss.** Once the run slows, nothing rarer and nothing dearer than the result may pass the line or stand on the next card (`D-253`, `D-364`).
+- **Live drops stand still** from the press on Open until the outcome is left (`D-364`).
+- **No fast mode, no skip, no automatic opening.** The count starts at one on each visit.
+- **Less motion** in the system settings stills the run and changes no result.
+- **The risk is counted from the table:** the chance that one open gives back its price or more. Under 15 in 100 High, under 30 Medium, 30 and over Low (`D-327`).
+- **RTP is counted** from the published chances and values; no page claims a test (`D-355`).
+- **A daily case is not a way to win:** a tier and those under it give back less, on average, than the wager costs. With any limit set, the page does not say what was wagered (`D-344`).
+- **Make me anonymous** takes a winner's name off Best drops (`D-343`).
+
+### Open
+
+- **How an interrupted reveal is noticed:** the engineer. `handoff/docs/behaviour.md`, Not decided, row 11.
+- **Opening from a frozen balance during a review:** the founder and a lawyer, row 1.
+- **For the build:** the server checks the country at Open; daily cases publish their real tables. Decided for the build, rows 10 and 4.
+
+---
+
+**Below is the record, to 29 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** page. **Group:** `pages`. **Scope:** MVP. **Cluster:** 3, choose what to open and open it. **Alias:** `S-C2`. **Page type:** T3, object detail with a live event.
 
 **URL:** `/cases/<case-slug>`. Inherited from `0.13`, section 2, not re-decided here.

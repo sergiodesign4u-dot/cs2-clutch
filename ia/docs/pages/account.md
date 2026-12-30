@@ -1,5 +1,82 @@
 # Node 5.1. Account and inventory
 
+## As it is now
+
+29 December 2026. What a person holds, and three ways out for it: Send to Steam, Sell for coins, Cash out. Parents: Related Job 5; barriers `B7-1` and `B8-4`. Sell for coins (`D-38`) and Cash out (`D-118`) have no parent: founder decisions.
+
+### Address and search
+
+| What | Value |
+|---|---|
+| Address | `/my-items`, signed in; no state has its own |
+| Index | `noindex, follow` on every state |
+| Title | My items; My items, values degraded; My items, withdrawals paused. The layer: Cash out from My items. CS2 Clutch |
+| Description | None |
+| H1 | My items, not drawn: the open tab names the page |
+| Breadcrumb and schema | Home, My account, My items; no schema |
+
+### What stands on the screen
+
+1. **The account head:** picture, name, ID, Steam account, Balance, Value of items held, Add funds, and the most valuable item held with its value. A phone keeps the picture, the name and that skin (`D-350`).
+2. **Four tabs:** My items, History, Profile, Settings.
+3. **The heading My items** with the count held, and the Steam state, which a phone hides.
+4. **Two sort keys:** Newest first and Highest value. Pressed again, a key turns its order round.
+5. **The grid.** A card carries the item, wear and Value now; then Cheapest copy and Copies on sale, or that none is on sale. The signed change Send to Steam makes to the balance shows on hover, focus or a tick. On a phone these lines show only on a ticked card. Share this round opens the round that won it.
+6. **An item on its way to Steam** stays with its date and Its clock, without a tick, outside the count and the value held.
+7. **One line:** when the prices were read, what Steam asks, the peg.
+8. **The selection bar** at the window's foot. With nothing ticked it sums all that can be ticked; on a phone it is then one row.
+
+A wide screen shows a card's acts on hover, focus or a tick, and Exchange disabled. On a phone the bar alone holds the acts, without Exchange.
+
+### Acts
+
+Steps: `handoff/docs/behaviour.md`, Flow 3, 3.1 to 3.5.
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Press a card, its tick, Select all | The bar counts and sums | Never |
+| Sell for coins, in the bar | The first press names the count and the sum, the second sells. Five seconds, a changed selection or another act takes the question back (`D-350`) | Nothing ticked; a ticked item whose value cannot be read |
+| Sell for coins, on a card | The second press sells | Its value cannot be read |
+| Send to Steam, Cash out | Open node 5.3 with the ticked items or the card's; open the layer | Nothing ticked; withdrawals paused |
+| Request cash out | The ticked items are sold to us, the money goes to the person's wallet. Each is a row in History, Cash out | A ticked item whose value cannot be read, already at the press on Cash out; no address; one that does not fit the network; a sum under the smallest |
+
+**The Cash out layer** offers Ethereum, Litecoin and Tether on Tron (TRC-20). It shows the value, the blockchain fee, the smallest cash out and what arrives. The sum is read from the ticks, never typed. A typed address is kept for its network until the page is left (`D-361`). We review a request before sending. Fees, rates and minimums are samples.
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| Items held | The grid and the bar | `account.html` |
+| Some values cannot be read | The item shows Not available, not a zero; the header says when the value held was last read | `account-degraded.html` |
+| The figures could not be read afresh | The header says as of when (`D-364`) | `account.html?stale` |
+| Withdrawals paused | The reason to copy, the appeal, Balance, frozen. The item of the paused withdrawal has no tick (`D-348`) | `account-restricted.html` |
+| The Cash out layer | Open over the grid | `cashout-dialog.html` |
+| Nothing held, `5.2` | No items yet, See the cases. No sort, no bar, no free case | `account-empty.html` |
+| Nothing left to tick | Says so; what is on its way stays (`D-361`) | `account.html`, when every item has left |
+
+### Ways in and out
+
+- **In:** the Account menu, the tabs, the outcome of an open, History, Send to Steam, answers on Home and in Support, Settings and Profile without Steam; while paused, the appeal and History, Withdrawals.
+- **Out:** Send to Steam, Add funds, an item's round, History, Profile, Settings, the cases; while paused, the appeal and the restriction.
+
+### Rules it keeps
+
+- **An item joins from the press on Open** and leaves when it is sold or cashed out. Sent to Steam, it stays as on its way; a canceled withdrawal gives it back its acts (`D-345`, `D-364`).
+- **Balance and Value of items held** are never summed.
+- **Cheapest copy is our own price** for a real copy (`D-92`).
+- **No limit a person set closes a way out.** A restriction closes Send to Steam and Cash out; selling stays and pays into the frozen balance.
+
+### Open
+
+- **An item whose value cannot be read.** Cash out and Sell refuse it (`D-364`). Not decided what Send to Steam does with it: today it takes it at a value it can read. No row in `handoff/docs/behaviour.md` yet.
+- **An account with no Steam linked** has no state here; it is owed (`D-150`).
+- **A deadline for holding an item; whether a cash out costs the deposit bonus:** the founder.
+- **Selling and Cash out under a restriction:** a lawyer reads it before release: `handoff/docs/behaviour.md`, row 16.
+
+---
+
+**Below is the record, to 29 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** page. **Group:** `pages`. **Scope:** MVP. **Cluster:** 5, take out what I earned. **Base layer code:** `S-E1`.
 
 **URL:** `/my-items`, from `0.13`. **Indexed:** no. **Schema:** none. **Breadcrumb:** none. All four inherited from the indexation register, section 3, and not re-derived here.

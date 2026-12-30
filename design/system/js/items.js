@@ -24,6 +24,7 @@
     { name: 'Litecoin', tick: 'LTC', chain: 'Litecoin', fee: 0.05, rate: 84.20, dp: 6, min: 2, re: /^(ltc1[0-9a-z]{25,60}|[LM][1-9A-HJ-NP-Za-km-z]{26,33})$/, saved: '' },
     { name: 'Tether', tick: 'USDT', chain: 'Tron (TRC-20)', fee: 1.00, rate: 1, dp: 2, min: 5, re: /^T[1-9A-HJ-NP-Za-km-z]{33}$/, saved: '' }
   ];
+  var BLIND = 'Not cashed out: one item has a value that cannot be read right now. Untick it to cash out the rest.';
   var f2 = KitMoney; /* rounded as pay.js rounds, and never -0.00: selling everything held left a float's -0.00 on the head, found at D-242 */
   function sp(s) { return s.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
   function an(n) { return /^[AEIOU]/.test(n) ? 'an ' : 'a '; }
@@ -158,6 +159,7 @@
       if (!e.target.closest('[data-co-go]')) return;
       var n = NETS[st.net], t = on(), v = t.reduce(function (a, i) { return a + val(i); }, 0), addr = q('[data-co-in]').value.trim(), s = q('[data-co-say]'), m;
       if (!t.length) m = 'Nothing is ticked. Cashing out needs at least one item, chosen on the grid behind this.';
+      else if (t.some(function (i) { return blind(cardOf(i)); })) m = BLIND;
       else if (!addr) m = an(n.name).charAt(0).toUpperCase() + an(n.name).slice(1) + n.name + ' address is needed. Nothing is sent anywhere without one.';
       else if (!n.re.test(addr)) m = 'That is not ' + an(n.name) + n.name + ' address. Check it and paste it whole: coins sent to a wrong address are lost.';
       else if (v < n.min) m = 'The smallest cash out on ' + n.name + ' is ' + f2(n.min) + ' coins. Tick more, or sell instead.';
@@ -181,7 +183,7 @@
     var one = e.target.closest('[data-item-sell]');
     if (one) {
       drop(); var c = one.closest('.item-card');
-      if (blind(c)) { one.textContent = 'Not sold: its value cannot be read right now'; return; }
+      if (blind(c)) { if (one.hasAttribute('data-no')) return; var was0 = one.textContent; one.setAttribute('data-no', ''); one.textContent = 'Not sold: its value cannot be read right now'; setTimeout(function () { one.removeAttribute('data-no'); one.textContent = was0; }, 5000); return; }
       if (armed(one)) { var got1 = sell(c), nx = picks()[0]; paint(); tell('Sold, +' + f2(got1) + ' coins.'); if (say) say.classList.remove('note--refuse'); (nx || d.querySelector('[data-sel-all]') || list).focus({ preventScroll: true }); }
       return;
     }
@@ -204,6 +206,7 @@
     }
     say.classList.add('note--refuse'); tell('');
     if (kind === 'steam') { var ks = t.map(function (i) { return keyOf(cardOf(i)); }); a.setAttribute('href', (ks.length > 1 ? 'withdraw-many.html?items=' + ks.join(',') : 'withdraw.html?item=' + ks[0])); return; }
+    if (kind === 'cash' && t.some(function (i) { return blind(cardOf(i)); })) { e.preventDefault(); e.stopPropagation(); tell(BLIND); return; } /* nothing leaves at a price nobody can read (D-364) */
     if (kind === 'cash') { st.net = 0; coPaint(); }
   }, true);
 

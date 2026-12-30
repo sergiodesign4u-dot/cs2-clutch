@@ -120,7 +120,7 @@ window.DESIGN_NAV = {
         { node: '3.6', label: 'A loss, press Open: the P250',    file: 'case.html?account&land=8',     grey: null },
         { node: '3.3', label: 'Values degraded',                 file: 'case-degraded.html',           grey: 'case-degraded.html' },
         { node: '3.3', label: 'No observed counter',             file: 'case-nocounter.html',          grey: 'case-nocounter.html' },
-        { node: '3.6', label: 'Reveal interrupted',              file: 'case-interrupted.html',        grey: 'case-interrupted.html' }
+        { node: '3.7', label: 'Reveal interrupted',              file: 'case-interrupted.html',        grey: 'case-interrupted.html' }
       ] },
     { node: '4.1', name: 'Deposit', page: 'design/deposit-dialog.html',
       about: 'Add funds in colour since D-237, accepted at its gate on 20 Nov 2026 after D-238, assembled from the kit: the Payment panel, the Status notice and the Dialog, the ways to pay and two blocks of its own as one-offs, played by design/system/js/pay.js. Every Add funds now leads here: on Home and the case screen it opens this layer over the page, as the grey does; at its own addresses each route is a page, the method in ?m=. Drawn only in grey before, so built from its nearest relatives in colour. Corrected at its gate by D-238: the bonus as a strip, the Select menu for the country and the network, each way to pay its own mark, step 2 headed by Back and the chosen name, provider tiles, the dock with the rate on a chip and the terms over Pay.',
@@ -144,6 +144,7 @@ window.DESIGN_NAV = {
       states: [
         { node: '5.1', label: 'Items held',              file: 'account.html',          grey: 'account.html' },
         { node: '5.1', label: 'Values degraded',         file: 'account-degraded.html', grey: 'account-degraded.html' },
+        { node: '5.1', label: 'Balance not read afresh', file: 'account.html?stale', grey: null },
         { node: '5.1', label: 'Withdrawals paused',      file: 'account-restricted.html', grey: null },
         { node: '5.1', label: 'Cash out, the layer',     file: 'cashout-dialog.html',   grey: 'cashout-dialog.html' },
         { node: '5.2', label: 'Inventory empty',         file: 'account-empty.html',    grey: 'account-empty.html' }
@@ -197,6 +198,7 @@ window.DESIGN_NAV = {
         { node: '5.9', label: 'Rounds', file: 'history.html', grey: 'history.html' },
         { node: '5.9', label: 'No rounds yet', file: 'history-empty.html', grey: 'history-empty.html' },
         { node: '5.9', label: 'A proof that does not match', file: 'history-mismatch.html', grey: 'history-mismatch.html' },
+        { node: '5.9', label: 'Proofs that cannot be read right now', file: 'history-unreadable.html', grey: null },
         { node: '5.9', label: 'Nothing to check', file: 'history-no-seed.html', grey: 'history-no-seed.html' },
         { node: '5.9', label: 'An open that did not finish', file: 'history-unfinished.html', grey: 'history-unfinished.html' },
         { node: '5.9', label: 'Items', file: 'history-items.html', grey: 'history-items.html' },
@@ -221,7 +223,7 @@ window.DESIGN_NAV = {
         { node: '7.1', label: 'Recomputed, it does not match', file: 'result-mismatched.html', grey: 'result-mismatched.html' },
         { node: '7.1', label: 'No proof was kept', file: 'result-noproof.html', grey: 'result-noproof.html' },
         { node: '7.1', label: 'The owner looks', file: 'result-owner.html', grey: 'result-owner.html' },
-        { node: '7.1', label: 'Not available', file: 'result-gone.html', grey: 'result-gone.html' }
+        { node: '7.2', label: 'Not available', file: 'result-gone.html', grey: 'result-gone.html' }
       ] },
     { node: '0.3', name: 'System pages', page: 'design/system.html',
       about: 'What a wrong address, a failure of ours and a maintenance window say: what happened, who it waits on, two ways out. In colour since D-318, batch 3 of the rollout, built by a builder from the system alone.',
@@ -254,7 +256,7 @@ window.DESIGN_NAV = {
       states: [
         { node: '2.1', label: 'The check runs', file: 'gate.html', grey: 'gate.html' },
         { node: '2.1', label: 'Open with one cap', file: 'gate-staged.html', grey: 'gate-staged.html' },
-        { node: '2.1', label: 'Blocked, with its ground', file: 'gate-blocked.html', grey: 'gate-blocked.html' },
+        { node: '2.2', label: 'Blocked, with its ground', file: 'gate-blocked.html', grey: 'gate-blocked.html' },
         { node: '2.1', label: 'Not launched yet', file: 'gate-notlaunched.html', grey: 'gate-notlaunched.html' },
         { node: '2.1', label: 'The check failed', file: 'gate-unavailable.html', grey: 'gate-unavailable.html' }
       ] },

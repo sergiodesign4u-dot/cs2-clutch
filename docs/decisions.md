@@ -9740,3 +9740,43 @@ The atoms keep their places for their own reason: a component measures its neare
 **Where it lives.** `data-max` on the Payment panel, read by `pay.js`; the line is `D362-1`, the refusal `D362-2`. On the screen the figure is written as every sum of the product is, with a space: $1 000.
 
 **Rejected.** $49,999: it invites a very large spend in one press. No maximum of our own: the person would meet the provider's refusal after leaving us. A cap for the day: that is the deposit limit's work, and the person sets it.
+
+## D-363. The architecture is brought up to the product, and the order of new work
+
+29 December 2026. **The founder's yes to the recommendations** (translated), twice: to the order of work and to the four questions of `ia/ui-audit.html`.
+
+**Given.** `ia/` read against the finished product: 174 places where the two part, 29 of them high. Most are one cause: a new rule was written on top and the old one left below it.
+
+**Decided.**
+
+1. **Every node opens with "As it is now":** what stands on the screen, the acts, the refusals, the states, the ways in and out. It is the only part that is edited. All below it is a record to this day. The page in `ia/` reads the block from the file. The form: `ia/CLAUDE.md`.
+2. **The product is right where it went its own way with no record.** Responsible play stands under Platform in the footer, with the 18+ plate; this reverses the column of its own, `D-45`. There are no toasts: an answer stands beside its control. A round in History leads to the verifier and opens no panel. Each menu marks its own current item, so a page may hold more than one mark. The registry of screens takes the map's numbers 2.2, 3.7 and 7.2.
+3. **Four repairs of the product, one batch, not built yet.** A rare live drop says its winner and rarity and leads to its round. The live drops stand still while a case is being opened. The header says when a balance could not be read afresh. History has a state for a proof that cannot be read this minute.
+4. **The order of new work.** A new mode: a brief of one page, its node, a grey flow, colour, with the founder's yes after each. A small change: its node, then colour. The 133 grey pages of stage 04 are not brought up to date. This amends `D-330`, answer 1.
+5. **A roadmap of one page and a brief for each mode, in place of a large product document.** The first mode is Upgrade, node 8.3.
+6. **`CLAUDE.md` corrected in five places,** with no line added: the header, the toggle, the country check, the footer, who writes `map.md`.
+
+**Assumption, to be confirmed by the founder.** The grey flow of a new mode lies in `wireframes/`, beside the old pages and in the same registry.
+
+**Rejected.** Striking 174 rows one by one: the files stay as hard to read. Rebuilding `ia/*.html` whole from the files: their drawings would be lost. Redrawing the old grey pages: the same work twice. A large product document: it would repeat the personas, the jobs, the scope and the behaviour, and age apart from them.
+
+## D-364. The twelve defects and the four repairs, in one batch, and six answers
+
+30 December 2026. **The founder's yes to the recommendations** (translated: yes, all as you recommend).
+
+**Given.** `ia/docs/ui-audit.md`, "Product defects": twelve places where the product broke its own rule, four repairs owed since `D-363`, six questions with no rule.
+
+**The six answers.**
+
+1. **The deposit limit used up:** every way into Add funds leads to its page, `4.2`, which says the person's own limit. The card route says a raise that waits. This amends `D-327`, where the list opened and Pay refused.
+2. **The country in Add funds** stays, and its answer says the ways to pay are the same for every country, until a provider gives a list.
+3. **Share after several cases** takes the dearest item. The stage keeps the colour of the rarest.
+4. **Values cannot be read:** no RTP and no risk either, since both are counted from values. This amends `D-343`.
+5. **Send to Steam with no item named** leads to My items. So do the two links that ask how a withdrawal settles: the sum for each item stands there.
+6. **A payment refused by the deposit limit** has a row in History with its reason. The same refusal pressed again is one row.
+
+**Repaired.** The reveal passes nothing rarer and nothing dearer than the result; rarity alone was compared. Cash out refuses an item with no readable value. The header under a limit leads to that limit with its own end, and the offer comes off Add funds on every page. A sent item stays in My items as on its way. A refused appeal leads to `5.7`. The two pages of a withdrawal name one owner of the wait. One figure for a skins deposit. The rail's choice above 1440 px is kept for the visit. A cool down stays listed under a self exclusion.
+
+**Built.** A rare live drop names its winner and rarity and leads to its round. The live drops stand still from the press on Open until the outcome is left. "as of" beside a header figure that could not be read afresh. `history-unreadable.html`.
+
+**Rejected.** A deposit row for every refused press: a missing email is not a payment. A frozen strip for the length of the run alone: node `0.4` holds it until the outcome is left.

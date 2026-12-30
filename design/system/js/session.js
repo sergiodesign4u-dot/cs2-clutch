@@ -18,6 +18,7 @@
   if (first) {
     var top = grid.firstChild, share = grid.querySelector('.item-card__share'), tpl = share ? share.closest('li') : first; /* a card with its tick and acts: one in a paused withdrawal has none (D-348) */
     V.opens.slice().reverse().forEach(function (o, i) {
+      if (V.gone[o.k] === 'sending') { grid.insertBefore(going(o.w, o.s, o.wear, o.art, o.tier, o.v), top); return; }
       if (V.gone[o.k]) return;
       var li = tpl.cloneNode(true), c = li.querySelector('.item-card'), n = o.w + ' ' + o.s, box = c.querySelector('input'), kv = c.querySelectorAll('.item-card__facts .kv__v'), out = o.v - o.of[0][0];
       li.setAttribute('data-key', o.k); li.setAttribute('data-v', o.v.toFixed(2)); li.setAttribute('data-won', '2026-08-21T09:31:' + ('000' + (V.opens.length - i)).slice(-4)); tier(c, o);
@@ -28,7 +29,15 @@
       kv[0].textContent = M(o.of[0][0]) + NB + 'coins'; kv[1].textContent = o.of.length; kv[2].textContent = (out < 0 ? '\u2212' : '+') + M(Math.abs(out)) + NB + 'coins';
       grid.insertBefore(li, top);
     });
-    Object.keys(V.gone).forEach(function (k) { var li = grid.querySelector('li[data-key="' + k + '"]'); if (li) li.remove(); });
+    Object.keys(V.gone).forEach(function (k) { var li = grid.querySelector('li[data-key="' + k + '"]'); if (!li) return;
+      if (V.gone[k] !== 'sending') { li.remove(); return; }
+      var c = li.querySelector('.item-card'), x = function (q) { return c.querySelector(q).textContent; }, t = /rarity-(\d)/.exec(c.style.getPropertyValue('--item-tier'));
+      li.replaceWith(going(x('.item-card__w'), x('.item-card__s'), x('.item-card__wear'), c.querySelector('.item-card__art img').getAttribute('src'), t ? t[1] : 5, +li.getAttribute('data-v'))); });
+  }
+  /* sent to Steam, it stays in My items as on its way until it is delivered (D-150, D-364): no tick, no act but its clock, outside the count and the value */
+  function going(w, s, wear, art, tierN, v) {
+    var li = d.createElement('li'); li.innerHTML = '<article class="item-card is-sending"><span class="item-card__band">On its way to Steam, since ' + DAY + '</span><span class="item-card__art"><span class="media media--skin"><img alt="" loading="lazy"></span></span><p class="item-card__w"></p><p class="item-card__s"></p><p class="item-card__wear"></p><span class="fig fig--money fig--title"><span class="fig__v"><span class="icon icon--coin" role="img" aria-label="coins"></span>0</span></span><p class="item-card__k">Value now</p><div class="item-card__acts"><a class="button button--ghost button--s" href="history-withdrawals.html">Its clock</a></div></article>';
+    var c = li.firstChild; tier(c, { tier: tierN }); c.querySelector('img').src = art; text(c, '.item-card__w', w); text(c, '.item-card__s', s); text(c, '.item-card__wear', wear); figure(c, v); return li;
   }
 
   /* History, Rounds */
@@ -44,8 +53,7 @@
       link.textContent = kase(o); link.href = 'case.html?' + (o.ck === 'ironbound' ? '' : 'case=' + o.ck + '&') + 'account';
       sub[0].textContent = o.day ? 'Nothing spent' : 'Price ' + M(o.price) + NB + 'coins'; sub[1].textContent = DAY + ',' + NB + '09:31';
       r.querySelector('.round__art img').src = o.art; text(r, '.round__w', o.w); text(r, '.round__s', o.s); text(r, '.round__wear', o.wear);
-      f[0].lastChild.nodeValue = M(o.v); f[1].textContent = o.ch.toFixed(2) + '%'; text(r, '.round__id', o.hash.slice(0, 8));
-      a[0].href = 'fair-prefilled.html?round=' + o.k + '&account'; a[1].href = 'result.html?round=' + o.k;
+      f[0].lastChild.nodeValue = M(o.v); f[1].textContent = o.ch.toFixed(2) + '%'; if (a.length > 1) { text(r, '.round__id', o.hash.slice(0, 8)); a[0].href = 'fair-prefilled.html?round=' + o.k + '&account'; } a[a.length - 1].href = 'result.html?round=' + o.k; /* one act where the proofs cannot be read (D-364) */
       if (V.gone[o.k]) state(r, V.gone[o.k]); rounds.insertBefore(r, at);
       if (list && ![].some.call(list.querySelectorAll('.popover__opt'), function (x) { return x.textContent.trim() === kase(o); })) {
         var li = list.lastElementChild.cloneNode(true), b = li.querySelector('.popover__opt'); b.textContent = kase(o); b.setAttribute('aria-selected', 'false'); list.appendChild(li); }
@@ -78,6 +86,10 @@
     counted(id, body.rows.length, one);
   }
   ledger('h2-deposits', V.dep, 'payment', function (r, c, x) {
+    if (x.no) { /* the player's own deposit limit refused it (D-364) */
+      if (x.none) c[1].textContent = x.none; else c[1].lastChild.nodeValue = M(x.a);
+      var p0 = r.querySelector('.data-table__pic'), s0 = r.querySelector('.data-table__state'), y0 = d.createElement('span'); if (x.skin) p0.classList.remove('data-table__pic--mark'); p0.querySelector('img').src = x.pic; r.querySelector('.data-table__what > span:last-child').textContent = x.m;
+      s0.textContent = 'Refused by your deposit limit'; y0.className = 'data-table__why'; y0.textContent = x.no; s0.appendChild(y0); c[4].textContent = x.ref; c[5].textContent = 'Not issued'; return; }
     if (x.why) { /* it waits on the network, the reseller or Steam (D-361) */
       if (x.none) c[1].textContent = x.none; else c[1].lastChild.nodeValue = M(x.a);
       var pic = r.querySelector('.data-table__pic'), st = r.querySelector('.data-table__state'), nm = r.querySelector('.data-table__what > span:last-child'), y = d.createElement('span'); if (x.skin) pic.classList.remove('data-table__pic--mark'); pic.querySelector('img').src = x.pic; nm.textContent = x.m;

@@ -37,9 +37,9 @@ let rows = 0; const cut = (h, re) => h.slice(h.indexOf('<main'), h.indexOf('</ma
 function hold(f, list, got, want) { if (got.length !== list.length) bad.push(f + ': ' + got.length + ' rows, declared ' + list.length);
   list.forEach(([k, st], i) => { if (!got[i]) return; rows++; want(rec(k), st, k).forEach(w => { if (!plain(got[i]).includes(w) && !got[i].includes(w)) bad.push(f + ', row ' + (i + 1) + ': no "' + w + '", ' + k); }); }); }
 const sold = { sold: 'Sold, ', sending: 'Sending to Steam', held: '' };
-['history.html', 'history-mismatch.html', 'history-unfinished.html'].forEach(f => { hold(f, mine.rounds, cut(page(f), /(?=<li class="round[ "])/), (r, st, k) => {
+['history.html', 'history-mismatch.html', 'history-unfinished.html', 'history-unreadable.html'].forEach(f => { hold(f, mine.rounds, cut(page(f), /(?=<li class="round[ "])/), (r, st, k) => {
     const half = f === 'history-unfinished.html' && k === 'glock';
-    return [r.w + ' ' + r.s + ' ' + wearOf(r), r.kase + ' Case', 'Price ' + C[r.kase.toLowerCase()].p.toFixed(2) + ' coins', r.at, r.won + ' Value when won', chance(r)].concat(half ? [] : ['data-state="' + st + '"', sold[st]], r.hash ? [r.hash.slice(0, 8)] : []); });
+    return [r.w + ' ' + r.s + ' ' + wearOf(r), r.kase + ' Case', 'Price ' + C[r.kase.toLowerCase()].p.toFixed(2) + ' coins', r.at, r.won + ' Value when won', chance(r)].concat(half ? [] : ['data-state="' + st + '"', sold[st]], r.hash ? [f === 'history-unreadable.html' ? 'Proof unreadable right now' : r.hash.slice(0, 8)] : []); });
   if (!page(f).includes('data-count>' + mine.rounds.length + ' rounds<')) bad.push(f + ': the count beside the title'); });
 /* the same account before the ledger began: the last ten, with no proof and other dates */
 hold('history-no-seed.html', mine.rounds.slice(4), cut(page('history-no-seed.html'), /(?=<li class="round[ "])/), () => []);

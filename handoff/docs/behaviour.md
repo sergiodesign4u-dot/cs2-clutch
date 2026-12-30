@@ -178,15 +178,15 @@ It starts at Add funds in the header or at a balance that is too small, and ends
 
 | Step | What the person does | What happens | Where it leads | Source |
 |---|---|---|---|---|
-| 2.1 | Presses Add funds | A Dialog opens over the page they are on; the same list has its own address | Step 2.2 | `deposit-dialog.html`, `deposit.html`; `deposit.md` |
-| 2.2 | Chooses the country | The methods of that country are listed, and Settings keeps the same country, `4.1-101` | Stays | `pay.js`, `settings.js` |
+| 2.1 | Presses Add funds | A Dialog opens over the page they are on; the same list has its own address. With the deposit limit used up, every way in leads to the page that says so, `D-364` | Step 2.2 | `deposit-dialog.html`, `deposit.html`; `deposit.md` |
+| 2.2 | Chooses the country | The choice is saved, and Settings keeps the same country. The answer says that the ways to pay are the same for every country, `D364-1`: nobody has set which methods a country has | Stays | `pay.js`, `settings.js` |
 | 2.3 | Types a promo or partner code | An empty field is refused beside the button. No code exists yet, so every code answers that it was not issued | Stays | `deposit.html`, `pay.js` |
 | 2.4 | Chooses a method | Its form replaces the list in the same place, with a way back | One of 2.5 to 2.8 | `pay.js` |
 | 2.5 | By card or wallet: provider, amount, email, one declaration, then Pay | Coins, bonus and the charge follow the amount. One payment is from $5 to $1,000, `D-362`; a lower deposit limit answers first. After Pay the button waits, names the provider and locks the fields, `4.1-106` | Step 2.9 | `deposit-card.html`, `pay.js` |
-| 2.6 | By crypto: chooses the network, copies the address, sends from their own wallet | Nothing is paid here. The network changes the address, the rate and the minimum. The bonus is counted when the coins arrive | Step 2.9 | `deposit-crypto.html`, `pay.js` |
+| 2.6 | By crypto: chooses the network, copies the address, sends from their own wallet | Nothing is paid here. The coin changes the networks, the rate and the minimum; the network changes the address and the warning. The bonus is counted when the coins arrive | Step 2.9 | `deposit-crypto.html`, `pay.js` |
 | 2.7 | By gift card: buys a code from a reseller, types it here | The reseller is an outside page. The code is redeemed here | Step 2.9 | `deposit-giftcards.html`, `pay.js` |
-| 2.8 | By skins: ticks items from their Steam inventory | The sum follows the ticks. Each item is credited at our value once Steam completes the trade | Step 2.9 | `deposit-skins.html`, `pay.js` |
-| 2.9 | Waits | The deposit is listed with its amount, its method and who the wait is on: the provider, the network, the reseller or Steam. It stands in History, Deposits, from the press on, as Crediting; a sum nobody knows yet reads `D361-2`. A second press while the page leaves adds nothing | Step 2.10 | `deposit-crediting.html`, `pay.js`, `session.js` |
+| 2.8 | By skins: ticks items from their Steam inventory | The sum follows the ticks. Each item is credited at our value once Steam completes the trade. The amount on Crediting and in History is the value of the skins; the bonus is said beside it | Step 2.9 | `deposit-skins.html`, `pay.js` |
+| 2.9 | Waits | The deposit is listed with its amount, its method and who the wait is on: the provider, the network, the reseller or Steam. Skins, crypto and gift cards stand in History, Deposits, from the press on, as Crediting; a card payment stands there once it lands, as Complete. A sum nobody knows yet reads `D361-2`. A payment the deposit limit refused has a row too, `D364-5`. A second press while the page leaves adds nothing | Step 2.10 | `deposit-crediting.html`, `pay.js`, `session.js` |
 | 2.10 | The coins arrive | The same page says so and shows the balance, `4.1-107` | Cases, Send to Steam | `deposit-crediting.html?landed`, `pay.js` |
 
 ### The states of each step
@@ -197,7 +197,7 @@ Eleven pages of node 4.
 |---|---|---|---|---|
 | 2.1 | The layer | Methods, bonus, promo code, country | A method, or close | `deposit-dialog.html` |
 | 2.1 | Its own page | The same | The same | `deposit.html` |
-| 2.1 | The deposit limit is used up | When the period resets, and what still works, `4.1-45` to `4.1-49` | Open from the balance, Send to Steam, lower the limit | `deposit-ceiling-reached.html` |
+| 2.1 | The deposit limit is used up | The person's own limit, what counts toward it, a raise that waits, `D364-2` to `D364-4`; when the period resets, and what still works, `4.1-45` to `4.1-49` | Open from the balance, Send to Steam, lower the limit | `deposit-ceiling-reached.html` |
 | 2.5 | Card and wallets | The form and the sum | Pay | `deposit-card.html` |
 | 2.5 | A raise of the limit is waiting | Both limits and the moment the higher one starts, `4.1-37`. Paying inside the present limit stays open | Pay, or cancel the raise at once | `deposit-ceiling-pending.html` |
 | 2.5 | Declined | Nothing left the account, no reason was given, the limit is unchanged, `4.1-76` to `4.1-78`. The form keeps what was typed | Try again, or another method | `deposit-declined.html` |
@@ -212,7 +212,7 @@ Eleven pages of node 4.
 | What is checked | When | What a failure does | Source |
 |---|---|---|---|
 | A limit that closes adding funds: self exclusion, cool down, session | On every route's act | Nothing goes through; the line names the limit and its end, `D329-7` | `pay.js`, `kit.js` |
-| Card: the declaration, then the smallest deposit, then the limit used up, then the amount over what the limit leaves, then the email | On Pay, in this order, one at a time | The reason stands above the button, the field is marked invalid and has the keyboard | `pay.js` |
+| Card: the declaration, then the smallest deposit, then the limit used up, then the largest payment, `D-362`, then the amount over what the limit leaves, then the email | On Pay, in this order, one at a time | The reason stands above the button, the field is marked invalid and has the keyboard | `pay.js` |
 | The amount as typed | While typing | Digits and one point; a comma becomes a point | `pay.js` |
 | Gift card: the code is empty, too short, or the limit is used up | On Redeem | Said beside the button | `pay.js` |
 | Skins: something is ticked, and the sum fits the limit | On the act | Said beside the button | `pay.js` |
@@ -392,7 +392,7 @@ Six pages of nodes 1.2 to 1.4. The three answers on a public result, node 7.1, a
 | What can go wrong | What must happen | Drawn? | Source |
 |---|---|---|---|
 | The round is older than the ledger | No seed was kept, and the page says since when they are, `1.2-20`, `D327-8` | drawn | `result-noproof.html`, `history-no-seed.html` |
-| The source of proofs is out of reach for a minute | Different from "never kept": the round still counts, try again later, `5.9-113`. The same round can be readable on another page | said in words | `history.md` section 4; `design/kit/docs/rollout.md`, question 19 |
+| The source of proofs is out of reach for a minute | Different from "never kept": the round still counts, try again later, `5.9-113`. The same round can be readable on another page | drawn, `D364-6` | `history-unreadable.html`; `history.md` section 4 |
 | The mismatch is found by us first | It is reported without the person, and stands above their rounds in History, `5.9-65` | drawn | `history-mismatch.html` |
 | The person doubts the chances, not the round | The page sends them to the case: published chances beside observed ones | drawn | `fair.html`, `case.html` |
 
@@ -419,13 +419,14 @@ It starts in the account menu, or with a stranger pressing a winner's name. Sour
 
 ### The states of each step
 
-Twenty nine pages of nodes 5.9, 5.10, 5.11 and 7.3.
+Thirty pages of nodes 5.9, 5.10, 5.11 and 7.3.
 
 | Step | State | What stands on the screen | The way on | Page |
 |---|---|---|---|---|
 | 5.2 | Rounds | Case, price, item, its chance and value then, its proof. On a phone the item, its figures and Check it; Details or a press on the row opens the rest, `D-350` | Check it, the public page | `history.html` |
 | 5.2 | No rounds yet | What will be listed here | The cases | `history-empty.html` |
 | 5.2 | One proof does not match | A Status notice above the list: it is our failure and already reported, `5.9-65` | The round | `history-mismatch.html` |
+| 5.2 | Proofs that cannot be read right now | A notice; each row says so where its proof stood, `D364-6` | Try again | `history-unreadable.html` |
 | 5.2 | Nothing to check | Old rounds without a seed, `5.9-73` | None needed | `history-no-seed.html` |
 | 5.2 | An open that did not finish | What it was and what came out, `5.9-81` | Check this round | `history-unfinished.html` |
 | 5.2 | Items | Every item won and where it went | Its round | `history-items.html` |
@@ -556,6 +557,7 @@ The prototype has no server. What it remembers lives in the browser tab and is g
 | The limits the person set | `cs2-limits` | `kit.js`, `rp.js` |
 | What was paid in this visit, so the deposit limit counts it | `cs2-paid` | `kit.js`, `pay.js` |
 | The cookie answer | `cs2-cookie` | `kit.js` |
+| The rail open or closed above 1440 px | `cs2-rail` | `kit.js` |
 | The number of the next round, so two opens never share a proof | `cs2-seq` | `stage.js` |
 | The country chosen in Settings | `wf-country` | `settings.js` |
 | Whether there is a trade URL, as the last Settings page seen showed it | `cs2-trade` | `settings.js` |

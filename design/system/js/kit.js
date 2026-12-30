@@ -28,6 +28,7 @@
      exclusion closes opening (stage.js asks here) and every way to add funds: a way in goes to what is in force, an act that pays refuses beside itself. A
      deposit limit caps what a payment may be; what is already in this period is the sample History prints. Sending items to Steam is never closed */
   window.KitMoney = window.KitMoney || function (n) { return (Math.round(n * 100) / 100 || 0).toFixed(2).replace(/\B(?=(\d{3})+\.)/g, '\u00a0'); }; /* D-329, samples.js has the same */
+  var FULL = 'deposit-ceiling-reached.html'; /* where a way in leads while the deposit limit is used up (D-364) */
   var IN = { 'per day': 0, 'per week': 50, 'per month': 119.6 };
   window.KitLimits = {
     get: function () { try { return JSON.parse(sessionStorage.getItem('cs2-limits') || '{}') || {}; } catch (e) { return {}; } },
@@ -44,6 +45,7 @@
       return !!(L.session && L.sessionAt && Date.now() - L.sessionAt >= parseFloat(L.session) * (/hour/.test(L.session) ? 36e5 : 6e4));
     },
     left: function () { var D = account && this.get().dep; return D ? Math.max(0, Math.round((D.amt - (IN[D.per] || 0) - this.spent()) * 100) / 100) : null; },
+    used: function (per) { return (IN[per] || 0) + this.spent(); },
     /* what this visit has paid in counts too, whichever period the limit has (D-327) */
     spent: function () { try { return parseFloat(sessionStorage.getItem('cs2-paid')) || 0; } catch (e) { return 0; } },
     paid: function (n) { try { if (n > 0) sessionStorage.setItem('cs2-paid', this.spent() + n); } catch (e) {} }
@@ -79,8 +81,9 @@
     held: function () { var L = KitLimits.get(); return !!(KitLimits.shut() || L.dep || L.session); }
   };
   if (account) d.addEventListener('click', function (e) {
-    var S = KitLimits.shut(); if (!S) return;
+    var S = KitLimits.shut(); if (!S && KitLimits.left() !== 0) return;
     var pay = e.target.closest('.pay-panel__route .dock__act .button, .pay-panel__side .field__acts .button, .copy-value__row a[href*="deposit-crypto"], a[href*="deposit-crediting"]');
+    if (!S && pay) return; /* a limit used up is refused by the pay act itself, pay.js */
     if (pay && pay.closest('.pay-panel')) {
       e.preventDefault(); e.stopPropagation(); var at = pay.closest('.dock__act, .field__acts, .copy-value__row') || pay, p = at.previousElementSibling;
       if (!p || !p.hasAttribute('data-shut')) { p = d.createElement('p'); p.className = 'note note--refuse'; p.setAttribute('data-shut', ''); p.setAttribute('role', 'status'); at.before(p); }
@@ -89,13 +92,23 @@
     }
     var way = e.target.closest('[data-layer="deposit-layer"], a[href^="deposit"]');
     if (!way || way.closest('.pay-panel') || /deposit-(crediting|declined)/.test(way.getAttribute('href') || '')) return;
-    e.preventDefault(); e.stopPropagation(); location.href = S.route;
+    e.preventDefault(); e.stopPropagation(); location.href = S ? S.route : FULL;
   }, true);
 
   var shell = d.querySelector('.shell');
   var rail = shell && shell.querySelector('.rail'), toggle = rail && rail.querySelector('.rail__toggle'), menu = shell && shell.querySelector('.header__menu');
   var wide = matchMedia('(width >= 56.25rem)'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (shell && account) { var tp = d.getElementById('shell-account'), end = shell.querySelector('.header__end'); if (tp && end) end.innerHTML = tp.innerHTML; }
+  /* adding funds is closed by a limit: the offer comes off every Add funds, and the button and the balance lead to that limit with its own end (D-154, D-364) */
+  var CLOSED = account && LIVE && (KitLimits.shut() || (KitLimits.left() === 0 ? { route: FULL } : null));
+  if (CLOSED) {
+    d.querySelectorAll('.header__money .button--fold, .account-head__add').forEach(function (a) { var pin = a.querySelector('.button__pin'); if (pin) pin.remove(); a.setAttribute('href', CLOSED.route); a.removeAttribute('data-layer'); a.setAttribute('aria-label', 'Adding funds is closed for now. Your limits'); });
+    d.querySelectorAll('a.header__fig').forEach(function (a) { if (!/^account/.test(a.getAttribute('href'))) a.setAttribute('href', CLOSED.route); });
+  }
+  /* a figure of the header that could not be read afresh says when it was read last (node 0.1, D-364): data-asof on the figure, and ?stale shows both so */
+  if (/[?&]stale\b/.test(location.search)) d.querySelectorAll('.header__end a.header__fig').forEach(function (a) { a.setAttribute('data-asof', '09:12'); });
+  d.querySelectorAll('.header__end .header__fig[data-asof]').forEach(function (a) {
+    var s = d.createElement('span'), at = a.getAttribute('data-asof'); s.className = 'header__asof'; s.setAttribute('aria-hidden', 'true'); s.textContent = 'as of ' + at; a.appendChild(s); a.setAttribute('aria-label', a.getAttribute('aria-label') + ', as of ' + at + '. It could not be read since'); });
   if (LIVE) KitSession.draw();
   /* sound is one setting for the visit (D-136), so the next page keeps it (D-361) */
   var amb = rail && rail.querySelector('.rail__amb .button[aria-pressed]');
@@ -127,7 +140,9 @@
     toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Collapse the menu' : 'Expand the menu');
   }
   function shut() { setRail(false); (wide.matches ? toggle : menu).focus(); }
-  function settle() { rail.classList.remove('is-open', 'is-overlay'); menu.setAttribute('aria-expanded', 'false'); setRail(wide.matches && !compact()); }
+  /* where the open rail stands beside the page and not over it, the person's choice goes with them to the next page (D-364) */
+  function kept() { try { return LIVE ? sessionStorage.getItem('cs2-rail') : null; } catch (e) { return null; } }
+  function settle() { rail.classList.remove('is-open', 'is-overlay'); menu.setAttribute('aria-expanded', 'false'); setRail(wide.matches && !compact() && kept() !== '0'); }
   if (rail) { settle(); wide.addEventListener('change', settle); }
 
   /* the account menu answers under its own name (.account-menu, rename map row 2, D-269); the screens wear it since their markup moved at
@@ -189,7 +204,7 @@
     }
     function arrive() {
       var wait = 3000;
-      if (SAMPLE.length && !(d.hidden || ticker.classList.contains('is-held') || ticker.matches(':hover') || ticker.contains(d.activeElement))) {
+      if (SAMPLE.length && !(d.hidden || ticker.classList.contains('is-held') || ticker.matches(':hover') || ticker.contains(d.activeElement) || d.querySelector('.case-stage[data-phase]'))) { /* it stands still from the press on Open until the outcome is left (node 0.4, D-364) */
         var p = pace(), li = p.li, tile = li.querySelector('.feed-tile'), M = window.KitMotion;
         li.classList.add('is-new');
         li.addEventListener('animationend', function f(e) { if (e.target === li) { li.classList.remove('is-new'); li.removeEventListener('animationend', f); } });
@@ -414,7 +429,7 @@
       x.setAttribute('aria-pressed', String(on));
       if (c) { var n = parseInt(c.textContent.replace(/\D/g, ''), 10) || 0; c.textContent = String(n + (on ? 1 : -1)); } return; }
     /* a list opens on a page with no rail too, the kit's own pages among them (D-315) */
-    x = rail && e.target.closest('.rail__toggle, .header__menu'); if (x) { setRail(!isOpen()); return; }
+    x = rail && e.target.closest('.rail__toggle, .header__menu'); if (x) { setRail(!isOpen()); if (LIVE && wide.matches && !compact()) try { sessionStorage.setItem('cs2-rail', isOpen() ? '1' : '0'); } catch (err) {} return; }
     if (rail && e.target.closest('.rail__scrim')) { shut(); return; }
     x = e.target.closest('.popover--select .popover__opt'); if (x) { pick(x); return; }
     x = e.target.closest('.popover__trigger, .account-menu__trigger'); if (x) { closePops(x); var op = x.getAttribute('aria-expanded') !== 'true'; x.setAttribute('aria-expanded', String(op));

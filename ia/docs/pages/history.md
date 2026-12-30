@@ -1,5 +1,101 @@
 # Node 5.9. History
 
+## As it is now
+
+29 December 2026. The account's own record, in five ledgers: rounds, items, deposits, withdrawals and cash out. Its parent is Related Job 3 in `jtbd.md`, verify the outcome after I open; Deposits answers barrier `B4-3`, Withdrawals `B8-2`.
+
+### Address and search
+
+| What | Value |
+|---|---|
+| Address | `/history`. Each ledger is a page of its own |
+| Index | No: `noindex, follow` on every ledger and state |
+| Title | History. A ledger or a state adds its name after a comma: "History, deposits" |
+| Description | None |
+| H1 | History, on every ledger, for a screen reader. The H2 is the ledger's name with its count |
+| Breadcrumb and schema | Home, My account, History; no schema |
+
+### What stands on the screen
+
+The breadcrumb, the account head, the four account tabs, the five ledgers as a second row of tabs, then the ledger, newest first.
+
+| Ledger | A row holds |
+|---|---|
+| **Rounds** | The case, its price then, the time; the skin, its wear and where it went; its value when won and the chance of this skin; the first eight characters of its hash, Check it, Public page. A skin still held says nothing |
+| **Items** | A card for every skin won: where it is now, its value when won, the case, the day, Check this round |
+| **Deposits** | When, amount in coins, method, state with its reason, our reference, the payment reference |
+| **Withdrawals** | When, the item, its value then, the state with its reason, who it waits on, our reference |
+| **Cash out** | When, what was sold, network, wallet, amount, the state with its reason |
+
+**The states of a row:**
+
+- **Rounds and Items:** Sold, Sending to Steam, Sent to Steam, Cash out requested. Sending to Steam leads to the withdrawal.
+- **Deposits:** Crediting, Complete, Declined, Refused by your deposit limit, Refused by your cool down. Skins, crypto and gift cards stand as Crediting from the press; a sum nobody knows yet reads "Not known yet" (`D-361`).
+- **Withdrawals:** Our checks, which can be canceled until the copy is bought (`D-343`); Offer sent; With Steam; Past the time we publish; Trade offer expired; Canceled by you; Held while withdrawals are paused. An offer sent again takes the row and the reference of the expired one (`D-361`).
+- **Cash out:** Requested, Blocked, Sent.
+
+**On a phone** a round is two lines; Details or a press on the row opens the rest (`D-350`). The three money ledgers turn from a table into cards when their place is under 960px (`D-327`).
+
+### Acts
+
+Steps: `handoff/docs/behaviour.md`, Flow 5, 5.2 to 5.4.
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Case, Date, Still held | Narrow Rounds; the count follows. The other ledgers have no filters | Never. With nothing left, Show all rounds puts every filter back |
+| Check it | Opens the verifier with the round filled in. No panel opens here (`D-363`) | A round with no proof, one that cannot be read, or one that does not match has no such act and says why |
+| Public page | Opens the round's public result | A round with no proof, or whose proof does not match |
+| Check this round, on an item | Opens the public result | An item with no proof reads "No proof to check" and leads to Nothing to check |
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| Rounds | Fourteen rounds, a sample | `history.html` |
+| No rounds yet | Cases | `history-empty.html` |
+| No rounds match the filters | Show all rounds, in the place of the list | `history.html` |
+| A proof that does not match | A notice and the row say it is our failure, already reported; the row leads to the ticket | `history-mismatch.html` |
+| Proofs that cannot be read right now | A notice with Try again; each row says so in place of its proof. The rounds and results stand (`D-364`) | `history-unreadable.html` |
+| Nothing to check | The rounds are real; no seed was kept | `history-no-seed.html` |
+| An open that did not finish | The round was settled before the animation | `history-unfinished.html` |
+| Items | Also the ones that left | `history-items.html` |
+| No items yet | See the cases | `history-items-empty.html` |
+| Deposits | Every attempt, also the failed and refused | `history-deposits.html` |
+| No deposits yet | Add funds | `history-deposits-empty.html` |
+| Deposits, a limit in force | Which limit and until when; Your limits | `history-deposits-blocked.html` |
+| Withdrawals | Each with who it waits on | `history-withdrawals.html` |
+| Nothing sent to Steam | My items | `history-withdrawals-empty.html` |
+| Past our published time | It is on us; Support already has it | `history-withdrawals-overdue.html` |
+| Withdrawals paused | The reason, to copy; the row is held; Appeal this | `history-withdrawals-restricted.html` |
+| Cash out | Each request with its state | `history-cashout.html` |
+| No cash out yet | My items | `history-cashout-empty.html` |
+
+### Ways in and out
+
+- **In:** History and Withdrawals in the account menu; the History tab on the account pages; Your deposits in Support; an item on its way to Steam; a Profile message about a withdrawal.
+- **Out:** the verifier, the public result, a round's case, a withdrawal's record, My items, Cases, Add funds, Your limits, Support.
+
+### Rules it keeps
+
+- **A payment the deposit limit refused has a row** with its reason (`D-364`). A press refused for another reason, such as no email, has none.
+- **A row stays,** whatever happens to the item or the payment after it.
+- **Every figure is as it was on the day of the round.**
+- **No verdict on a row that is fine.** Only our own mismatch is said.
+- **No total, no profit or loss, no best drop, no sort by value.** The grade of a skin lights its picture, never the row.
+- **A round without a proof says so with its reason.** Proofs begin on 12 January 2026.
+- **No limit closes reading.**
+- **The page belongs to an account.** Nothing is drawn for a guest.
+
+### Open
+
+- **The length of the list.** Paging is not drawn and no size is set: `handoff/docs/behaviour.md`, Flow 5, Edge cases.
+- **The published time of a withdrawal** is a sample: `handoff/docs/behaviour.md`, "Decided for the build", row 7.
+- **A withdrawal that has arrived** has no row drawn; its own record says Delivered, a round says Sent to Steam. No row in `handoff/docs/behaviour.md` yet.
+
+---
+
+**Below is the record, to 29 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** page. **Group:** `pages`. **Scope:** MVP. **Cluster:** 5, take out what I earned.
 
 **Written 22 August 2026, twenty days after the map closed and two days after this node was added to it.** `D-36` put `5.9`, `5.10` and `5.11` on the map on 20 August so the account menu could carry live rows instead of dead ones, and it named the cost in the same record: "stage 04 owes three more screens". **It did not write them.** Three registered destinations went two days with a file in the wireframe registry, a 404 behind it, and no specification anywhere. This node closes one of the three.

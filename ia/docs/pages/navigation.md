@@ -1,5 +1,79 @@
 # Node 0.1. Navigation
 
+## As it is now
+
+29 December 2026. The shell round every screen: a rail, a header, a bottom bar on a phone and the Account menu. The rail and the bar hold the ways to play, the header the money and the account.
+
+### Where it stands
+
+| Part | On a computer, from 900 px | On a phone, under 900 px |
+|---|---|---|
+| **Header** | A strip over the full width that stays on scroll. The logo in its middle and the toggle at its left are the rail's (`D-209`) | The menu button at its left, no logo. It scrolls away with the page (`D-218`, `D-291`) |
+| **Rail** | At the left. Open beside a page wider than 1440 px; at 1440 and under, closed to marks, opening over the dimmed page (`D-171`) | A drawer behind the menu button; the logo is its first row |
+| **Bottom bar** | Not drawn | Fixed at the foot, under the open drawer |
+| **Account menu** | Drops from the header | A sheet from the foot, with its own Close |
+
+No address and no H1.
+
+### What stands on the screen
+
+1. **The rail, the same for a guest and an account (`D-40`).** The logo, which leads home; **Cases**, the one link; the heading **Not launched yet** over eight rows that are not links: Case battles, Showdowns, Upgrade, Giveaways, Rewards hub, Top wins, Affiliate program, Exchange (`D-197`, `D-199`). At the foot: Sound, Language, seven social marks.
+2. **The bottom bar, the same for both:** Home and Cases.
+3. **The header of a guest:** Sign in.
+4. **The header of an account:** the balance with a coin mark; under it, smaller, the value of items held with a pistol mark, which opens My items; Add funds with a 5% badge; the account. The figures stand in one column at every width, with no caption and no word "coins": the words are in each link's accessible name (`D-204`). From 600 px the account is a picture, a name and an arrow; under 600 the picture alone, and Add funds is a plus.
+5. **The Account menu:** the name, the ID with Copy, My items, History, Withdrawals, Profile, Settings, Responsible play, Sign out.
+
+### Acts
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| The toggle or the menu button | Opens and closes the rail. Where it lies over the page, the dimmed page and Escape close it too. It starts as the width asks; above 1440 px the choice is kept for the visit (`D-364`) | Never |
+| A row not launched | Nothing; Tab passes it. The closed rail shows its name and Not launched yet under the pointer | Always |
+| Sign in | Checks the country, then opens Sign in over the page. On the sign in pages the check comes at the provider's button | In a country we do not serve or have not launched, or when the country cannot be checked |
+| The balance, Add funds | The balance opens the Add funds page. Add funds opens it as a layer over this page | Under a cool down, an ended session, a self exclusion or a used up deposit limit: they lead to that limit, with its own end (`D-364`) |
+| The account | Opens the menu on a press, not on hover. Escape, a press outside or Close shuts it | Never |
+| Sound | One setting with Settings, kept for the visit (`D-361`) | Never |
+| Language | Lists nine and says only English is available (`D-42`) | The other eight change nothing |
+| Sign out | Opens Home as a guest | Never |
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| Guest | Sign in | `index.html` |
+| Signed in | The figures, Add funds, the account | `index.html?account` |
+| A limit closes adding funds | The balance and Add funds lead to the limit; no badge | `responsible-in-force.html` |
+| The deposit limit is used up | The balance and Add funds lead to this page; no badge. On it, Add funds leads to Responsible play | `deposit-ceiling-reached.html` |
+| The money could not be read afresh | "as of" and the time beside each figure, and in its accessible name (`D-364`) | `account.html?stale` |
+| The money cannot be read | Not available for both figures; no Add funds | `system-500.html`, `system-503-planned.html`, `system-503-unplanned.html` |
+| The shell cannot be drawn | No rail, header or bar | `system-500-noshell.html` |
+| Steam, Google, Discord or X does not answer (`D-358`) | The shell stays; the page says it | `signin-steam-unavailable.html` |
+
+### Ways in and out
+
+- **In:** every page.
+- **Out:** Home, Cases, Sign in, Add funds, the pages of the Account menu. Provably fair and Support are the footer's.
+
+### Rules it keeps
+
+- **Whatever the bar holds, the rail holds too.**
+- **The two figures are never summed.**
+- **One current mark in each menu:** on Home, the logo and Home in the bar; on the catalogue and a case, Cases. The Account menu marks nothing.
+- **The badge never travels without its cap,** which the accessible name says (`D-94`). It is off on Responsible play, on every page while adding funds is closed (`D-154`), on the 500 and both 503. It stands on the three 404.
+- **The open drawer holds the keyboard;** Escape gives it back to the menu button.
+
+### Open
+
+- **The day a new way to play goes live,** three things are not decided.
+- **Its row in the rail:** whether it leaves the heading Not launched yet, and in what order live rows stand (backlog 61).
+- **The bar on a phone:** whether it takes a third place.
+- **Its card on Home:** what a second live card looks like beside Cases.
+- **The social addresses:** the rail's marks are not links. Backlog 37.
+
+---
+
+**Below is the record, to 29 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** global element. **Group:** `global`. **Scope:** MVP. **Cluster:** 0, global shell.
 
 **Purpose.** Carry the product's destinations, its money figures and its account control on every screen, in two account states and at two widths, in the carrier model the baseline runs plus one shortcut layer on mobile, without ever advertising a destination that does not exist yet.

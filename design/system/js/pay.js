@@ -53,6 +53,11 @@
     if (away) { e.preventDefault(); return false; } away = true;
     KitSession.change(function (s) { var n = s.dep.length; rec.at = '09:31'; rec.ref = 'dep-4c1d' + (30 + n); s.dep.push(rec); }); return true;
   }
+  /* refused by the deposit limit, it stands in History with its reason (D-364); the same refusal pressed again is one row */
+  function refused(rec, left) {
+    KitSession.change(function (s) { var l = s.dep[s.dep.length - 1], n = s.dep.length; if (l && l.no && l.a === rec.a && l.m === rec.m) return;
+      rec.at = '09:31'; rec.ref = 'dep-4c1d' + (30 + n); rec.no = (left > 0 ? 'Your limit left $' + money(left) + ' this period. ' : 'Your limit left nothing this period. ') + 'Nothing was charged.'; s.dep.push(rec); });
+  }
   function method(pane) { var c = pane.querySelector('.chosen__v'); return c ? c.textContent : ''; }
   /* the figure of a money line whose text sits after its coin mark, a Bonus word after it (.dock__bonus-v) */
   function numAt(el, text) { if (!el) return; for (var k = el.firstChild; k; k = k.nextSibling) if (k.nodeType === 3 && k.textContent.trim()) { k.textContent = text; return; } el.insertBefore(d.createTextNode(text), el.querySelector('small')); }
@@ -123,6 +128,7 @@
               : ceil !== null && v > ceil ? 'Nothing went through: your deposit limit leaves $' + money(ceil) + ' this period.'
               : mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim()) ? 'Nothing went through: the receipt needs an email address it can reach.' : '';
       var needTerms = box && !box.checked;
+      if (!needTerms && v >= 5 && /deposit limit/.test(why) && !go.getAttribute('aria-busy')) refused({ a: v, m: method(pane), pic: 'system/marks/' + slug(method(pane)) + '.svg' }, ceil);
       if (go.getAttribute('aria-busy')) { e.preventDefault(); return; }
       if (!why && !needTerms) { go.setAttribute('href', 'deposit-crediting.html?a=' + raw(v) + '&m=' + encodeURIComponent(method(pane))); if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); send(v); return; }
       e.preventDefault();
@@ -175,7 +181,7 @@
     var go = pane.querySelector('.field__acts .button'), inp = pane.querySelector('.pay-panel__side input'), acts = go && go.parentNode; if (!go || !inp) return;
     go.addEventListener('click', function (e) {
       var v = inp.value.trim();
-      if (v.length >= 8 && LIM.left() === 0) { e.preventDefault(); say(acts, 'Nothing went through: your deposit limit is reached for this period.', true, true); return; }
+      if (v.length >= 8 && LIM.left() === 0) { e.preventDefault(); refused({ m: 'Gift Cards', none: 'Not known yet', pic: 'system/marks/gift-cards.svg' }, 0); say(acts, 'Nothing went through: your deposit limit is reached for this period.', true, true); return; }
       if (v.length >= 8) { go.setAttribute('href', 'deposit-crediting.html?m=' + encodeURIComponent('Gift Cards')); waits(e, { m: 'Gift Cards', pic: 'system/marks/gift-cards.svg', none: 'Not known yet', why: 'Waiting on the reseller to confirm the code.' }); return; }
       e.preventDefault();
       say(acts, v ? 'That is not a whole card code. Paste it as printed on the card.' : 'Nothing went through: paste the code from the card first.', true, true);
@@ -196,14 +202,14 @@
       numAt(pane.querySelector('.dock__bonus-v'), money(b));
       var c = pane.querySelector('.dock__rate'); if (c) c.textContent = k;
       go.textContent = on.length ? 'Add ' + k : 'Pick a skin';
-      go.setAttribute('href', 'deposit-crediting.html?a=' + raw(sum + b) + '&m=' + encodeURIComponent('CS2 skins'));
+      go.setAttribute('href', 'deposit-crediting.html?a=' + raw(sum) + '&m=' + encodeURIComponent('CS2 skins'));
       if (on.length) unsay(act);
     }
     picks.forEach(function (i) { i.addEventListener('change', paint); });
     go.addEventListener('click', function (e) {
       var on = picks.filter(function (i) { return i.checked; }), sum = on.reduce(function (a, i) { return a + val(i); }, 0), left = LIM.left();
       var why = !on.length ? 'Nothing went through: no skin is ticked.' : left === null || sum <= left ? '' : left ? 'Nothing went through: your deposit limit leaves $' + money(left) + ' this period.' : 'Nothing went through: your deposit limit is reached for this period.';
-      if (why) { e.preventDefault(); say(act, why, true, true); return; }
+      if (why) { e.preventDefault(); if (on.length) refused({ m: 'CS2 skins', a: sum, pic: 'concept/assets/skins/glock-18-vogue.webp', skin: true }, left); say(act, why, true, true); return; }
       if (waits(e, { m: 'CS2 skins', a: sum, pic: 'concept/assets/skins/glock-18-vogue.webp', skin: true, why: 'Waiting on Steam to complete the trade.' }) && LIM.paid) LIM.paid(sum); /* skins count toward the limit as a card does (D-329) */ });
     paint();
   }
@@ -219,7 +225,7 @@
     if (cty) {
       try { var was = sessionStorage.getItem('wf-country'), all = [].map.call(cty.querySelectorAll('.popover__opt'), function (o) { return o.textContent.trim(); });
         if (was && all.indexOf(was) > -1) setSel(cty, all.indexOf(was)); } catch (e) {}
-      cty.addEventListener('pick', function (e) { try { sessionStorage.setItem('wf-country', e.detail.value); } catch (x) {} say(cty, 'Saved. Settings shows the same country.'); });
+      cty.addEventListener('pick', function (e) { try { sessionStorage.setItem('wf-country', e.detail.value); } catch (x) {} say(cty, 'Saved, and Settings shows it too. The ways to pay are the same for every country.'); });
     }
     var cr = panel.querySelector('.notice__acts .button');
     if (cr && /Cancel the raise/.test(cr.textContent)) cr.addEventListener('click', function () {
@@ -245,8 +251,8 @@
 
   function wire(panel) {
     /* the limit in force, where the pane said there was none (D-327) */
-    var D = LIM.get().dep, left = LIM.left();
-    if (left !== null) panel.querySelectorAll('.pay-panel__facts li').forEach(function (li) { if (/^No deposit limit set/.test(li.textContent)) li.innerHTML = 'Deposit limit <strong>$' + D.amt + ' ' + D.per + '</strong>, <strong>$' + money(left) + '</strong> left this period. <a class="link" href="responsible.html?account">Your limits</a>'; });
+    var D = LIM.get().dep, N = LIM.get().depNext, left = LIM.left();
+    if (left !== null) panel.querySelectorAll('.pay-panel__facts li').forEach(function (li) { if (/^No deposit limit set/.test(li.textContent)) li.innerHTML = 'Deposit limit <strong>$' + D.amt + ' ' + D.per + '</strong>, <strong>$' + money(left) + '</strong> left this period.' + (N ? ' The raise to <strong>$' + N.amt + ' ' + N.per + '</strong> waits until 22 Aug 2026, 09:31.' : '') + ' <a class="link" href="responsible.html?account">Your limits</a>'; });
     head(panel);
     panel.querySelectorAll('.pay-panel__route').forEach(function (pane) {
       var k = kindOf(pane);
@@ -299,12 +305,21 @@
     }, true);
   }
 
+  /* the deposit limit is used up (4.2): the page a way in leads to says the player's own limit; opened by its address with none stored it keeps its sample (D-364) */
+  var full = d.getElementById('h2-reached'), own = LIM.get();
+  if (full && own.dep && LIM.left() === 0) {
+    var W = { 'per day': ['a day', 'today', 'the day', '22\u00a0Aug\u00a02026, 00:00'], 'per week': ['a week', 'this week', 'the week', '24\u00a0Aug\u00a02026, 00:00'], 'per month': ['a month', 'this month', 'the month', '1\u00a0Sep\u00a02026, 00:00'] }[own.dep.per], used = LIM.used(own.dep.per), box0 = full.closest('.notice__body');
+    box0.querySelector('.notice__p').innerHTML = 'You set a deposit limit of <strong>$' + money(+own.dep.amt) + ' ' + W[0] + '</strong>. Your deposits ' + W[1] + ', <strong>$' + money(used) + '</strong>, ' + (used > own.dep.amt ? 'already pass it' : 'reach it') + ', so adding funds is closed until ' + W[2] + ' resets.';
+    box0.querySelector('.fig__v').textContent = W[3];
+    if (own.depNext) d.querySelector('.works > .note').textContent = 'Your raise to $' + money(+own.depNext.amt) + ' ' + own.depNext.per + ' applies 22 Aug 2026, 09:31. The limit you have now holds until then.';
+  }
+
   /* crediting, mountCrediting: what was paid and by which route, and whom the wait is on (round 16 of the grey) */
   var amtCell = d.querySelector('[data-cred-amt]');
   if (amtCell) {
     var a = q('a'), cm = q('m') || '', isCoin = Object.prototype.hasOwnProperty.call(COINS, cm);
     var who = d.querySelector('.notice .steps__who'), when = d.querySelector('.notice .steps__t'), lead = d.querySelector('.notice .notice__p'), mCell = d.querySelector('[data-cred-m]');
-    var get = d.querySelector('[data-cred-get]'), n0 = parseFloat(a); if (get && (isCoin || cm === 'Gift Cards' || cm === 'CS2 skins')) get.hidden = true; else if (get && !isNaN(n0)) { var b0 = Math.min(n0 * .05, 100); get.querySelector('.kv__v').textContent = money(n0 + b0) + ' coins, ' + money(b0) + ' of it bonus'; }
+    var get = d.querySelector('[data-cred-get]'), n0 = parseFloat(a); if (get && (isCoin || cm === 'Gift Cards')) get.hidden = true; else if (get && !isNaN(n0)) { var b0 = Math.min(n0 * .05, 100); get.querySelector('.kv__v').textContent = money(n0 + b0) + ' coins, ' + money(b0) + ' of it bonus'; }
     var missing = function (t) { amtCell.innerHTML = '<span class="fig fig--missing"><span class="fig__v">' + t + '</span></span>'; };
     if (a && !isNaN(parseFloat(a))) amtCell.textContent = cm === 'CS2 skins' ? money(parseFloat(a)) + ' coins' : '$' + money(parseFloat(a));
     if (cm && mCell) mCell.textContent = cm;
@@ -317,10 +332,10 @@
        else for longer than a visit, so they stay crediting. The figures are samples (D-124). */
     var paid = parseFloat(a), seen = /[?&]landed\b/.test(location.search); if (seen && isNaN(paid)) paid = 40;
     if (!isNaN(paid) && !isCoin && cm !== 'CS2 skins' && cm !== 'Gift Cards') setTimeout(function () {
-      var bonus = Math.min(paid * .05, 100), sum = paid + bonus, dep = KitSession.get().dep, mine = KitSession.land() || dep.filter(function (x) { return x.a === paid && x.m === cm; }).pop(), was = mine ? mine.was : KitSession.balance(), n = d.querySelector('.notice'), b = n.querySelector('.notice__body'), rec = d.querySelector('.payment-record__acts');
+      var bonus = Math.min(paid * .05, 100), sum = paid + bonus, dep = KitSession.get().dep, mine = KitSession.land() || dep.filter(function (x) { return !x.no && x.a === paid && x.m === cm; }).pop(), was = mine ? mine.was : KitSession.balance(), n = d.querySelector('.notice'), b = n.querySelector('.notice__body'), rec = d.querySelector('.payment-record__acts');
       var line = function (k, v, more) { return '<div class="kv kv--m' + more + '"><span class="kv__k">' + k + '</span><span class="kv__v">' + v + ' coins</span></div>'; };
       n.classList.remove('notice--progress'); n.classList.add('notice--landed'); n.querySelector('.notice__mark').innerHTML = '<span class="icon icon--coin"></span>';
-      b.innerHTML = '<h2 class="notice__h" id="h2-crediting">' + money(sum) + ' coins are on your balance</h2><p class="notice__p">' + money(paid) + ' from your payment and a ' + money(bonus) + ' bonus.</p><div class="settle__lines">' + line('Balance before', money(was), '') + line('Balance now', money(was + sum), ' kv--total kv--money') + '</div><ol class="steps"><li class="steps__i is-done"><span class="steps__n">Credited</span><span class="steps__t">in 2 min</span><span class="steps__who">21 Aug 2026, 09:32</span></li></ol><div class="notice__acts"><a class="button button--primary button--m" href="catalogue-account.html">Cases</a><a class="button button--ghost button--m" href="withdraw.html">Send to Steam</a></div>';
+      b.innerHTML = '<h2 class="notice__h" id="h2-crediting">' + money(sum) + ' coins are on your balance</h2><p class="notice__p">' + money(paid) + ' from your payment and a ' + money(bonus) + ' bonus.</p><div class="settle__lines">' + line('Balance before', money(was), '') + line('Balance now', money(was + sum), ' kv--total kv--money') + '</div><ol class="steps"><li class="steps__i is-done"><span class="steps__n">Credited</span><span class="steps__t">in 2 min</span><span class="steps__who">21 Aug 2026, 09:32</span></li></ol><div class="notice__acts"><a class="button button--primary button--m" href="catalogue-account.html">Cases</a><a class="button button--ghost button--m" href="' + KitLink('account.html') + '">Send to Steam</a></div>';
       if (rec) rec.hidden = true; if (nt) nt.hidden = true;
       var bal = d.querySelector('[data-money="balance"]'); if (bal) { bal.lastChild.textContent = money(mine ? KitSession.balance() : was + sum); var l = bal.closest('[aria-label]'); if (l) l.setAttribute('aria-label', 'Balance, ' + bal.lastChild.textContent + ' coins'); if (window.KitAppear) KitAppear(bal, 'soft'); }
       if (window.KitAppear) KitAppear(b);

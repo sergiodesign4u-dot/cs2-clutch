@@ -1,5 +1,88 @@
 # Node 5.3. Withdrawal, with the public clock
 
+## As it is now
+
+29 December 2026. Sends items to Steam, then shows who the wait is on. Sending means buying a real copy: the difference between the item's value and the copy's price settles on the balance (`D-91`). Parents: Related Job 5, Core Job 3; barriers `B8-2`, `B8-3`, `B8-4`.
+
+### Address and search
+
+| What | Value |
+|---|---|
+| Address | `/withdraw`, signed in; no state has its own |
+| Index | `noindex, follow` on every state |
+| Title | As the H1; two are longer: Send to Steam, several items; Withdrawal in progress, Steam degraded |
+| Description | None |
+| H1 | Send to Steam; then the state: Withdrawal in progress, Withdrawal canceled, This one cannot go yet, Withdrawals are paused, The restriction stays, The trade offer expired |
+| Breadcrumb and schema | None; no schema |
+
+### What stands on the screen
+
+**Before the press.** Items at the left; the settlement at the right, held in view. A narrow page is one column, with the sum and Send in a bar at its foot (`D-323`).
+
+1. **A card for each item:** Your skin price, Market skin price, Your balance impact, the copy (the cheapest at first), Change, Remove.
+2. **The shelf behind Change:** copies on sale, cheapest first; filters by float and stickers.
+3. **Two published times:** the median, and what nine in ten arrive within. Samples.
+4. **What can stop it,** four rows. Ours: a country we do not serve, payment methods in different names (`D-329`). Steam's: a trade hold, a ban on the Steam account.
+5. **What this settles at:** the direction in words, the sum, Balance now, Our commission 0.00, Balance after, Send, Cancel.
+
+**After the press.** Five steps with their owners: Requested and Our checks, us; Trade offer sent, the person; Steam completing the trade, Steam; Delivered, closed. Beside them, what this settled at.
+
+### Acts
+
+Steps: `handoff/docs/behaviour.md`, Flow 3, 3.5 to 3.9.
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Choose a copy, narrow the shelf | The sum follows. If a filter hides the chosen copy, the cheapest shown is chosen | No copy fits: the choice stays |
+| Remove | The item stays in My items | Never |
+| Sell for coins, on an item with no copy on sale | One press sells | Never |
+| Send | Settles the sum and leads to Our checks. It does not move before delivery, unless canceled. A second press does nothing (`D-361`) | Nothing is going out; no Steam trade URL: a link to Settings, the choice is kept (`D-342`); the balance does not cover the difference: both sums and two ways out (`D-329`) |
+| Cancel this withdrawal | One press, while our checks run. The difference and the items go back, History keeps the record (`D-343`) | Once the copy is bought: no button. `withdraw-clock.html` says why |
+| Send to Steam again, after an expired offer | Settles at the price of the day, said before the press; only the difference moves. The same record goes on, past our checks | No trade URL; an item that has already left |
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| One item | The card and the settlement | `withdraw.html` |
+| Several items | One sum. An item with no copy does not hold the others | `withdraw-many.html` |
+| An item already gone | Where it went, and the way back (`D-345`) | `withdraw.html`, for such an item |
+| Our checks | Cancel, and until when | `withdraw-checks.html` |
+| Canceled | Two steps, what went back, Send to Steam again | `withdraw-checks.html`, after Cancel |
+| The offer is sent | Open the offer in Steam; no cancel | `withdraw-clock.html` |
+| Not eligible, `5.4` | Whose limit it is; nothing bought or settled | `withdraw-not-eligible.html` |
+| Steam degraded, `5.5` | The offer is accepted and the wait is on Steam; our time cap is off; the price stands; no cancel, and why | `withdraw-steam-degraded.html` |
+| Paused, `5.6` | Our checks is the step that waits, and it waits on us; the reason to copy, the appeal, the balance frozen and whole, no copy bought | `withdraw-restricted.html` |
+| The restriction stays, `5.7` | The answer to copy, the appeal with its dates, Support | `withdraw-restriction-upheld.html` |
+| The offer expired, `5.8` | The old settlement, today's price | `withdraw-offer-expired.html` |
+
+### Ways in and out
+
+- **In:** My items, where the item is chosen: every other Send to Steam in the product leads there first (`D-364`); History, Withdrawals; an appeal sent (to `5.6`) or refused (to `5.7`).
+- **Out:** My items, Support, Settings, Steam, the appeal.
+
+### Rules it keeps
+
+- **No limit a person set closes this page,** a self exclusion included.
+- **A restriction closes Send to Steam and Cash out.** Selling for coins stays (`D-348`).
+- **No identity check stands on this route.**
+- **The page shows time spent, the cap and the owner of the wait,** never an estimate of time left.
+- **A late withdrawal is told in History and by one e-mail** (`D-354`); the prototype sends none.
+
+### Open
+
+Rows of `handoff/docs/behaviour.md`:
+
+- **Money and items after an upheld restriction:** "Not decided", row 1, the founder and a lawyer.
+- **Where a person goes after a refused appeal:** row 18, a lawyer.
+- **When identity is checked:** row 19, the founder and a lawyer.
+- **Our times:** those shown are samples; none is published before real withdrawals are measured, "Decided for the build", row 7.
+- **An account with no Steam linked** has no state here; it is owed (`D-150`).
+
+---
+
+**Below is the record, to 29 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** page. **Group:** `pages`. **Scope:** MVP. **Cluster:** 5, take out what I earned. **Base layer code:** `S-E2`.
 
 **URL:** `/withdraw`, from `0.13`. **Indexed:** no. **Schema:** none. **Breadcrumb:** none. Inherited from the indexation register, section 3.

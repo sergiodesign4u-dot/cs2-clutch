@@ -15,16 +15,19 @@ TWO MOVES, IN THIS ORDER
 1. In a screen's file you invent nothing.
 2. What is missing appears in the system first, whole, and only then on the screen.
 You may grow the system. You may not grow it inside a page.
-The whole feature is one step: build it to the end, show it, then wait for the founder.
+A small change is one step: build it to the end, show it, then wait for the founder. A new mode is four, with the
+founder's yes after each: a brief of one page, the node, a grey flow, colour (D-363).
 
 READ FIRST, FROM DISK
 - CLAUDE.md and design/system/CLAUDE.md: the rules.
 - The documents are long. Search them by the node's number and the screen's name; read whole only what this
   prompt calls whole. Struck text is history: the rule is the sentence left standing.
 - A decision cited as D-<number> is one record: grep -n -A25 "^## D-<number>" docs/decisions.md
-- The node, ia/docs/pages/<node>.md: blocks, states, title, H1, and its own list of what it does not decide.
-  An open item there is not yours to answer either. No node file yet? Write it first, in the shape
-  of its neighbours, with a parent from research/docs/. A grey page in wireframes/ is not needed (D-330).
+- ia/CLAUDE.md, then the node, ia/docs/pages/<node>.md. A node that opens with "As it is now" is read in that block:
+  the screen, the acts, the states, title, H1 and what is open. Below it stands the record; where they differ, the block
+  is right. A node with no block yet: check each line against design/. An open item is not yours to answer.
+  No node file yet? Write its block first, with a parent from research/docs/. A grey page is drawn for a new
+  mode only (D-363).
 - The node is marked LATER? Only the founder takes the mark off: no word from them, ask first. Once they
   asked for it, the mark reads "built, not MVP" unless they call it MVP. ia/docs/pages/home.md, the row of
   modes, says what its card on Home gains that day. In ia/docs/sitemap.md the mark is written so:

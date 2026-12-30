@@ -136,7 +136,7 @@
        back together stays under what that wager costs on average, 5.8% of it, so reaching a tier is never a way to win; samples-check.js holds them to
        that. `over` is the round figure the page gives a chance for, `n0` the opens counted so far */
     silver: { n: 'Silver', p: 0, daily: 5, over: 1, n0: 48610,
-      rows: [["SG 553", "Cyrex", "Field-Tested", 2, 0.5, 1.4, 1, 500],
+      rows: [["SG 553", "Cyrex", "Field-Tested", 2, 0.5, 1.4, 1, 500, "1.49"],
         ["USP-S", "Ticket to Hell", "Field-Tested", 2, 1, 0.9, 501, 1500],
         ["AK-47", "Elite Build", "Field-Tested", 3, 1, 1.15, 1501, 2500],
         ["MP9", "Goo", "Battle-Scarred", 3, 80, 0.09, 2501, 82500],
@@ -149,14 +149,14 @@
         ["AK-47", "Elite Build", "Field-Tested", 3, 8, 1.15, 5851, 13850],
         ["P250", "Sand Dune", "Battle-Scarred", 4, 86.15, 0.31, 13851, 100000]] },
     guardian: { n: 'Guardian', p: 0, daily: 100, over: 4, n0: 24480,
-      rows: [["M4A1-S", "Hyper Beast", "Field-Tested", 1, 0.3, 29.9, 1, 300],
+      rows: [["M4A1-S", "Hyper Beast", "Field-Tested", 1, 0.3, 29.9, 1, 300, "31.87"],
         ["Five-SeveN", "Monkey Business", "Minimal Wear", 1, 3, 3.6, 301, 3300],
         ["USP-S", "Kill Confirmed", "Minimal Wear", 2, 1, 14.2, 3301, 4300],
         ["Glock-18", "Water Elemental", "Field-Tested", 2, 6, 4.2, 4301, 10300],
         ["MP9", "Rose Iron", "Battle-Scarred", 3, 20, 1.86, 10301, 30300],
         ["AK-47", "Elite Build", "Field-Tested", 3, 69.7, 1.15, 30301, 100000]] },
     legend: { n: 'Legend', p: 0, daily: 500, over: 10, n0: 17905,
-      rows: [["AWP", "Asiimov", "Field-Tested", 0, 0.3, 66.05, 1, 300],
+      rows: [["AWP", "Asiimov", "Field-Tested", 0, 0.3, 66.05, 1, 300, "70.41"],
         ["AK-47", "Vulcan", "Field-Tested", 0, 0.4, 52.4, 301, 700, "55.86"],
         ["Desert Eagle", "Blaze", "Factory New", 1, 3, 21.8, 701, 3700],
         ["USP-S", "Cortex", "Minimal Wear", 1, 8, 7.35, 3701, 11700],
@@ -215,6 +215,9 @@
     fbuild: {"w": "AK-47", "s": "Elite Build", "axes": ["Field-Tested", "Mil-Spec"], "won": "1.15", "now": "1.15", "at": "21 Aug 2026, 09:30", "hash": "f248386657c072ea5f39c670544f7b51aeb485c41ddacdf37eaa4d3591b097e9", "seed": "db91f82bc4c80a73ba421f39e2db14ff665d62e1cfb5e31e5051f384e2b82a38", "client": "3fd01c7e", "nonce": "18 220", "ticket": "41 417", "range": "16 996 to 44 995", "kase": "Halfmoon"},
     fsand: {"w": "P250", "s": "Sand Dune", "axes": ["Battle-Scarred", "Consumer Grade"], "won": "0.31", "now": "0.31", "at": "21 Aug 2026, 09:27", "hash": "09b7d41f68d76a6be185b266a86003eeb29de9198ae6b1c6b01195d6fc3010dc", "seed": "d7800bad946ffe49f481247e82bf9fd0dea4a63155f37fc979b8827ce10c17a4", "client": "7d547aec", "nonce": "20 509", "ticket": "91 341", "range": "36 706 to 100 000", "kase": "Warsteel"},
     fkoi: {"w": "Nova", "s": "Koi", "axes": ["Minimal Wear", "Mil-Spec"], "won": "7.10", "now": "7.10", "at": "21 Aug 2026, 09:13", "hash": "1815ddc4651f64ce85064b96723659c9f5d9e1605f7b0056a301b9e754a0f995", "seed": "0f07cb6b3c9c5e6aa4132ab14b2348450fd68495f7a611a9d3061a5d766ed1c9", "client": "5b366554", "nonce": "45 091", "ticket": "92 483", "range": "65 562 to 100 000", "kase": "Tinderbox"},
+    femp: {"w": "M4A4", "s": "The Emperor", "axes": ["Field-Tested", "Covert"], "won": "33.60", "now": "33.60", "at": "21 Aug 2026, 09:31", "hash": "489f954761db2f3f4e73612cfafb16b8caf6c7b876906ac4b798f93153683657", "seed": "52bafff9271919f994e436351cd1e5ac74448c415feeed66a8e9a63655513c40", "client": "e9305f97", "nonce": "41 580", "ticket": "4 451", "range": "3 843 to 6 242", "kase": "Nightfall"},
+    farab: {"w": "AK-47", "s": "Gold Arabesque", "axes": ["Battle-Scarred", "Covert"], "won": "240.00", "now": "240.00", "at": "21 Aug 2026, 09:31", "hash": "00c1e4ffe428071a7bff5cab35f3a1c135b7ec411c89583a9b0247dc0cdc129a", "seed": "72449bad8e7ffbe2fc2e35c453b7397e679d6023587de4feaaa52d507143d637", "client": "6cd47b01", "nonce": "31 047", "ticket": "393", "range": "1 to 420", "kase": "Warsteel"},
+    fkara: {"w": "★ Karambit", "s": "Tiger Tooth", "axes": ["Factory New", "Extraordinary"], "won": "1940.00", "now": "1940.00", "at": "21 Aug 2026, 09:31", "hash": "455d4ef493b465a7684c8862716463468fa6c3ad3bbe0e15ad18e63e996541df", "seed": "3fec5880deedecc50a207245f7c21286fe2432a84ce5465dd7c3e01dd5aadbaa", "client": "9ca2de06", "nonce": "34 558", "ticket": "4", "range": "1 to 8", "kase": "Coldfront"},
     iawp: {"w": "AWP", "s": "Asiimov", "axes": ["Well-Worn", "Covert"], "won": "38.90", "now": "38.90", "at": "19 Aug 2026, 11:07", "hash": "3a030dc5de21fefc26704f2f8b5d40330e9dcd7195d630176400a1fb76ad663f", "seed": "9c1ab3df5a6d3d1abcfe20632913ec656d184f25a5aa1cc65829b6339b040a12", "client": "c41e90aa", "nonce": "18 092", "ticket": "1 204", "range": "641 to 1 790", "kase": "Ironbound"}
   };
   /* the sample person's rounds, newest first, and what became of each item (D-355): the source of History, My items and the public profile, whose rows stand in the
@@ -222,7 +225,7 @@
   var MINE = [['tmp9', 'sold'], ['tp250', 'sold'], ['tglock', 'sold'], ['tkoi', 'sold'], ['mp9n', 'sending'], ['awp', 'held'], ['glockfn', 'held'], ['wak', 'held'],
     ['glock', 'sold'], ['ak', 'sold'], ['uspc', 'held'], ['m4ft', 'held'], ['deagle', 'held'], ['old', 'sold']];
   var OLD = { w: 'P250', s: 'Sand Dune', axes: ['Battle-Scarred', 'Consumer Grade'], won: '0.31', now: '0.31', at: '9 Jan 2026, 22:57', kase: 'Nightfall' };
-  var WHO = { ex: 'tallowcs', iawp: 'saltyfox', m4: 'duskrunner', usp: 'tallowcs', nova: 'kovalskii', mp9: 'mira_fps', p250: 'deadeye_ua', fawp: 'kestrel', fglock: 'quill', fusp: 'mira_cs', fm4: 'vandal88', fdeagle: 'frostbyte', fmp9: 'okapi', fp250: 'lynx_cs', fawpnn: 'duskrunner', fvulcan: 'saltyfox', ffive: 'emberjay', fsg: 'ghostline', fbuild: 'okapi', fsand: 'kestrel', fkoi: 'duskrunner' }; /* a round not named here is the account's own */
+  var WHO = { ex: 'tallowcs', iawp: 'saltyfox', m4: 'duskrunner', usp: 'tallowcs', nova: 'kovalskii', mp9: 'mira_fps', p250: 'deadeye_ua', fawp: 'kestrel', fglock: 'quill', fusp: 'mira_cs', fm4: 'vandal88', fdeagle: 'frostbyte', fmp9: 'okapi', fp250: 'lynx_cs', fawpnn: 'duskrunner', fvulcan: 'saltyfox', ffive: 'emberjay', fsg: 'ghostline', fbuild: 'okapi', fsand: 'kestrel', fkoi: 'duskrunner', femp: 'lynx_cs', farab: 'vandal88', fkara: 'frostbyte' }; /* a round not named here is the account's own */
   var PEOPLE = { "tallowcs": ["a1"], "kovalskii": ["a2"], "mira_fps": ["a4"], "deadeye_ua": ["a6"], "kestrel": ["a6", "p-e254b9"], "quill": ["bot"], "mira_cs": ["a1"], "vandal88": ["a2", "p-51cb45"], "frostbyte": ["a3", "p-cbf447"], "okapi": ["a4", "p-dddc36"], "lynx_cs": ["a6", "p-34519a"], "duskrunner": ["a1"], "saltyfox": ["a2", "p-7ef1ee"], "emberjay": ["a3", "p-efa00a"], "ghostline": ["bot"] }; /* the picture, and the ID of whoever has a public page */
   var ME = 'nightjar_cs', TIERS = [['Covert', 2], ['Classified', 3], ['Restricted', 4], ['Mil-Spec', 5], ['Consumer Grade', 7], ['Extraordinary', 1]];
   var NUM = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];

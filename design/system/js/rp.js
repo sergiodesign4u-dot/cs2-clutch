@@ -57,6 +57,7 @@
     if (!li) { li = d.createElement('li'); li.className = 'limits__item'; li.setAttribute('data-rp-force', 'session'); li.innerHTML = '<span class="limits__n">Session limit</span><span class="limits__e"></span>'; list.appendChild(li); }
     li.querySelector('.limits__e').textContent = v;
   }
+  function showCool(t) { var list = d.querySelector('.limits__list'), li = d.createElement('li'); if (!list || d.querySelector('[data-rp-force="cool"]')) return; li.className = 'limits__item'; li.setAttribute('data-rp-force', 'cool'); li.innerHTML = '<span class="limits__n">Cool down</span><span class="limits__e">Ends ' + fmt(t) + '</span>'; list.appendChild(li); }
   /* a state reached by an act reads this session's limits (D-152); opened by its address it keeps its sample */
   if (state === 'cool' && q('c') && COOL[q('c')]) {
     var L1 = get(), end1 = L1.cool ? Date.parse(L1.cool + ':00Z') : NOW + COOL[q('c')] * 864e5;
@@ -66,6 +67,7 @@
   if (state === 'excl' && q('x') && EX_END[q('x')]) {
     var L2 = get(); if (exEnds) exEnds.textContent = 'Ends ' + EX_END[q('x')];
     showDep(L2.dep); showSession(L2.session);
+    if (L2.cool && Date.parse(L2.cool + ':00Z') > NOW) showCool(Date.parse(L2.cool + ':00Z')); /* it goes on under the exclusion (D-364) */
   }
   if (state === 'over' && get().session) { showDep(get().dep); showSession(get().session); } /* the player's own limits, the sample only where none is stored (D-152) */
   /* the status line where nothing is drawn as set: what this session set, said once, with the way to what is in force */

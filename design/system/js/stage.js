@@ -51,7 +51,7 @@
   if (!ITEMS.length) return;
   var SKINS = ITEMS[0].art.replace(/[^/]*$/, '');
   var SPAN = { 'Factory New': [0, .07], 'Minimal Wear': [.07, .15], 'Field-Tested': [.15, .38], 'Well-Worn': [.38, .45], 'Battle-Scarred': [.45, 1] }; /* the game's own five wears */
-  function value(x) { return RANK[x.r] * 1e6 + (x.v || 0); }
+  var RISK0 = '<div class="commit__risk"><span class="commit__band">Risk not available</span></div>';
   function blank(l) { return l.some(function (x) { return isNaN(x.v); }); } /* values cannot be read (node 3.3): no figure is made of what is not known, neither an expected value nor a worth nor a price to sell at (D-343) */
   function dress(x) { var f = SPAN[x.wear.split(' · ')[0]] || [0, 1]; /* a float inside the wear it is printed with (D-326) */
     return Object.assign({}, x, { float: (f[0] + .001 + Math.random() * (f[1] - f[0] - .002)).toFixed(4), pattern: 1 + Math.floor(Math.random() * 999) }); }
@@ -74,7 +74,7 @@
     var t = Math.random() * total; for (var i = 0; i < c.length; i++) { t -= c[i].ch > 0 ? c[i].ch : 0; if (t <= 0) return c[i]; } return c[c.length - 1];
   }
   function strip(res) {
-    var cards = [], floor = ITEMS.filter(function (x) { return value(x) <= value(res); });
+    var cards = [], floor = ITEMS.filter(function (x) { return RANK[x.r] <= RANK[res.r] && (x.v || 0) <= (res.v || 0); }); /* neither rarer nor dearer: a rarity alone let a dearer item of a lower one pass (D-364) */
     if (!floor.length) floor = [res];
     for (var i = 0; i < LEN; i++) {
       if (i === AT) { cards.push(res); continue; }
@@ -229,15 +229,18 @@
   }
 
   /* ---- the commit block signed in: the count, the act with the total riding in it, the risk, the money line, the hashes ---- */
-  var risk = commit.querySelector('.commit__risk'), riskHTML = risk ? risk.outerHTML : '';
+  var risk = commit.querySelector('.commit__risk'), riskHTML = blank(ITEMS) ? RISK0 : risk ? risk.outerHTML : riskOf(); /* counted from the values, so there is none while they cannot be read (D-364) */
+  function riskOf() { var r = !DAY && (KitCases[KitCase.key] || {}).risk, n = { Low: 1, Medium: 2, High: 3 }[r]; if (!n) return ''; /* a page drawn at its outcome holds no risk of its own, and Open again brings the case back whole */
+    return '<div class="commit__risk" data-risk="' + r.toLowerCase() + '"><span class="commit__sr">Risk</span><span class="commit__band">' + r + '</span><span class="commit__bolts" aria-hidden="true">' + [0, 1, 2, 3].map(function (i) { return '<span class="icon icon--bolt' + (i < n ? ' is-on' : '') + '"></span>'; }).join('') + '</span></div>'; }
   var rtpM = (commit.querySelector('.commit__line a') || { textContent: '' }).textContent.match(/RTP ([\d.]+)\s*%/), RTP = rtpM ? rtpM[1] + '%' : 'not available';
   var EV = Math.round(ITEMS.reduce(function (a, x) { return a + x.ch / 100 * x.v; }, 0) * 100) / 100;
+  if (blank(ITEMS)) RTP = 'not available'; else if (!rtpM && PRICE) RTP = (EV / PRICE * 100).toFixed(1) + '%';
   function seg() { var h = '<div class="seg commit__count" role="group" aria-label="Cases to open"><span class="commit__sr">Cases to open</span>';
     for (var n = 1; n <= 5; n++) h += '<button class="seg__opt" type="button" aria-pressed="' + (n === count) + '">' + n + '</button>';
     return h + '</div>'; }
   function priced(words, total, label, extra) {
     return '<button class="button button--primary button--l button--priced commit__go" type="button" aria-label="' + label + '"' + (extra || '') + '><span>' + words + '</span><span class="button__price"><span class="icon icon--coin" aria-hidden="true"></span>' + money(total) + '</span></button>'; }
-  function moneyLine() { var ev = blank(ITEMS) ? 'below' : count > 1 ? coins(EV * count) + ' for ' + count + ' opens' : coins(EV);
+  function moneyLine() { var ev = blank(ITEMS) ? 'not available' : count > 1 ? coins(EV * count) + ' for ' + count + ' opens' : coins(EV);
     return '1 coin = $1.00 · <a class="link" href="#h2-pays">RTP ' + RTP + ', expected value ' + ev + '</a>'; }
   /* THE ROUND IS FIXED BEFORE THE OPEN (D-327): what comes out is decided when the commit is drawn, the hash printed under it is that round's own, and
      Check this round shows the same one. A changed count keeps the rounds already printed and adds to them */
@@ -392,6 +395,7 @@
   function round(x) { return '?round=' + x.key; } /* the round just struck, samples.js (D-325) */
   function when() { return KitRound(next[0].key).at.replace(/ /g, '&#160;'); } /* the round's own time, the one its page prints (D-327) */
   function outcome(rs) {
+    var dear = rs.slice().sort(function (a, b) { return (b.v || 0) - (a.v || 0) || RANK[b.r] - RANK[a.r]; })[0]; /* what Share takes: the dearest, while the stage wears the rarest's colour (D-364) */
     var n = rs.length, dark = blank(rs), best = rs.slice().sort(function (a, b) { return RANK[b.r] - RANK[a.r] || (b.v || 0) - (a.v || 0); })[0];
     stage.setAttribute('data-phase', 'won'); stage.className = 'case-stage case-stage--played is-landed case-stage--' + best.r;
     row.innerHTML = rs.map(function (x, i) { return prize(x, n, i); }).join('');
@@ -409,7 +413,7 @@
       '<div class="commit__acts">' + (dark ? '' : '<button class="button button--primary button--l button--priced commit__wide" type="button" data-sell></button>') + (DAY ? '<a class="button button--ghost button--l commit__wide" href="catalogue-account.html#cat-daily">See daily cases</a>' : '<button class="button button--ghost button--l commit__wide" type="button" data-again>Open again</button>') + '</div>' + facts +
       '<p class="commit__saved">' + (n > 1 ? 'All ' + n + ' saved' : 'Saved') + ' to <a class="link" href="account.html">My items</a>, where ' + (n > 1 ? 'they' : 'it') + ' can be sent to Steam. ' + (dark ? (n > 1 ? 'They' : 'It') + ' can be sold once values can be read again.' : '<strong>Selling cannot be undone.</strong>') + '</p>' +
       '<p class="commit__links"><a class="link link--arrow" href="' + (n > 1 ? '#commit-rounds' : KitLink('fair-prefilled.html' + round(rs[0]))) + '"' + (n > 1 ? ' data-rounds' : '') + '>' + (n > 1 ? 'Check each of the ' + n + ' rounds' : 'Check this round') + '</a>' +
-      '<a class="link link--arrow" href="' + KitLink('result-owner.html' + round(best)) + '">' + (n > 1 ? 'Share a round' : 'Share this round') + '</a>' +
+      '<a class="link link--arrow" href="' + KitLink('result-owner.html' + round(dear)) + '">' + (n > 1 ? 'Share a round' : 'Share this round') + '</a>' +
       '<a class="link link--arrow" href="https://steamcommunity.com/market/" rel="external nofollow">See it on the Steam Market</a></p>';
     if (!dark) setHeld(held + got); seq += n; spare.splice(0, n);
     busy = false; wire(); if (!d.activeElement || d.activeElement === d.body || commit.contains(d.activeElement) || d.activeElement === commit) { var sb = commit.querySelector('[data-sell]') || commit.querySelector('[data-again]'); if (sb) sb.focus({ preventScroll: true }); }
@@ -480,7 +484,7 @@
     if (eye) { eye.disconnect(); eye = null; }
     bar.hidden = !go || /^(open|outcome|interrupted|done|locked)$/.test(st); if (bar.hidden) { bar.classList.add('is-off'); return; }
     var link = go.tagName === 'A', sum = link ? num((commit.querySelector('.commit__act .fig__v') || {}).textContent) : PRICE * count, lack = sum - balance;
-    var say = DAY ? 'Daily case' : st === 'short' ? coins(lack) + ' short' : count + ' case' + (count > 1 ? 's' : '') + (rtpM ? ' · RTP ' + RTP : '');
+    var say = DAY ? 'Daily case' : st === 'short' ? coins(lack) + ' short' : count + ' case' + (count > 1 ? 's' : '') + (RTP !== 'not available' ? ' · RTP ' + RTP : '');
     bar.innerHTML = '<div class="settle-bar__sum"><span>' + say + '</span><span class="fig fig--title"><span class="fig__v">' + (DAY && !link ? 'Costs nothing' : '<span class="icon icon--coin" role="img" aria-label="coins"></span>' + money(sum)) + '</span></span></div>' +
       (link ? '<a class="button button--primary button--m" href="' + go.getAttribute('href') + '"' + (go.dataset.layer ? ' data-layer="' + go.dataset.layer + '"' : '') + '>' + go.textContent + '</a>'
         : '<button class="button button--primary button--m" type="button"' + (go.getAttribute('aria-label') ? ' aria-label="' + go.getAttribute('aria-label') + '"' : '') + '>' + (DAY ? 'Open' : 'Open ' + count + ' case' + (count > 1 ? 's' : '')) + '</button>');

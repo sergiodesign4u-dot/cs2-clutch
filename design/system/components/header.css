@@ -56,6 +56,8 @@
 .header__figs { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-hair); }
 .header__fig { display: flex; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .header__fig > .fig--missing .fig__v, .header__fig.fig--missing .fig__v { font-size: var(--size-chip); } /* a figure that cannot be read, on a failure's page (node 0.3, D-317): the word in its place, not a link, no plus beside it */
+.header__fig:has(> .header__asof) { align-self: stretch; }
+.header__asof { align-self: center; margin-left: auto; padding-left: var(--space-2); color: var(--text-meta); font-size: var(--size-chip); font-weight: 500; line-height: 1; white-space: nowrap; } /* when a figure that could not be read afresh was read last (D-364) */
 /* from 600px each figure is a press of 24 and more, the balance upward and the value of items downward, parting at the middle of their gap, so neither
    covers the other; nothing drawn moves (WCAG 2.5.8, D-341; both reached 5px each way before and lay over one another) */
 @media (width >= 37.5rem) {

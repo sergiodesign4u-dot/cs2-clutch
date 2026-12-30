@@ -1960,3 +1960,19 @@ The word "tested" leaves the product: nobody outside has tested the return. The 
 | D361-4 | Profile, a message | The {item} was in your items and the round is checkable | "is" became "was" in `5.10-38`: the sample item is sold since |
 | D362-1 | Add funds, card or wallet, under the amount | From $5 to $1 000 per payment | the field is described by it |
 | D362-2 | Add funds, card or wallet, an amount above the largest | Nothing went through: the largest single payment is $1 000. You can pay again after it. | beside Pay, as `R13`; a deposit limit lower than that answers first, `R15` |
+
+## Written for D-364, 30 December 2026
+
+| Id | Where | String | Note |
+|---|---|---|---|
+| D364-1 | Add funds, the country saved | Saved, and Settings shows it too. The ways to pay are the same for every country. | in place of `4.1-101` |
+| D364-2 | Deposit limit reached, the person's own limit | You set a deposit limit of ${sum} a week. Your deposits this week, ${sum}, reach it, so adding funds is closed until the week resets. | also a day and a month; "already pass it" where they are over |
+| D364-3 | Deposit limit reached, a raise that waits | Your raise to ${sum} per week applies {date}. The limit you have now holds until then. | in place of the general line |
+| D364-4 | Add funds, card, the limit in force | The raise to ${sum} per week waits until {date}. | after what the limit leaves |
+| D364-5 | History, Deposits, refused by the deposit limit | Your limit left ${sum} this period. Nothing was charged. | "left nothing" when it is used up; the state is Refused by your deposit limit |
+| D364-6 | History, Rounds, proofs out of reach | The proofs cannot be read right now. The rounds happened and their proofs are kept. Nothing about a result changes while they cannot be read. Try again | a row says `R28` |
+| D364-7 | My items, Cash out with an item of no readable value | Not cashed out: one item has a value that cannot be read right now. Untick it to cash out the rest. | as Sell answers |
+| D364-8 | Header, a figure not read afresh | as of {time} | accessible name: ", as of {time}. It could not be read since" |
+| D364-9 | Case screen, values cannot be read | Risk not available. RTP not available, expected value not available. | the stamp under the table: "so this table shows none." |
+| D364-10 | Withdrawal paused, the step Our checks | Paused since {date}, the 2 h does not apply | waiting on us |
+| D364-11 | Withdrawal, Steam degraded | You accepted it in Steam. No cap while Steam is degraded. The copy is bought, so this can no longer be canceled. | two steps and the note under them |

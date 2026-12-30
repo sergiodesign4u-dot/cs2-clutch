@@ -15,7 +15,7 @@
     var p = r.querySelector('.round__proof'), a = p.querySelector('.acts'), b = d.createElement('button');
     if (!a) { a = d.createElement('div'); a.className = 'acts'; p.appendChild(a); }
     b.type = 'button'; b.className = 'button button--ghost button--s round__more'; b.textContent = 'Details'; b.setAttribute('aria-expanded', 'false');
-    var id = r.querySelector('.round__id'); b.setAttribute('aria-label', 'Details, ' + (id ? 'round ' + id.textContent.trim() : r.querySelector('.round__s').textContent.trim())); a.appendChild(b);
+    var id = r.querySelector('.round__id'); b.setAttribute('aria-label', 'Details, ' + (id && id.tagName === 'CODE' ? 'round ' + id.textContent.trim() : r.querySelector('.round__s').textContent.trim())); a.appendChild(b);
   });
   list.addEventListener('click', function (e) {
     var r = e.target.closest('.round'), b = r && r.querySelector('.round__more'); if (!b || (e.target.closest('a, button, code') && !b.contains(e.target)) || !b.offsetParent) return;

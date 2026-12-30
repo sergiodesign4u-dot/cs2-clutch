@@ -1,5 +1,78 @@
 # Node 6.1. Responsible play
 
+## As it is now
+
+29 December 2026. The room where a person sets four limits on their own money and time. No job stands behind it: the parents are barrier `B7-4` and the compliance constraint in `CLAUDE.md`.
+
+### Address and search
+
+| What | Value |
+|---|---|
+| Address | `/responsible-play`, read without an account |
+| Index | Yes for the page itself. The states with a limit in force and the confirmation: `noindex, follow` |
+| Title | Responsible play: limits, cool down and self exclusion |
+| Description | Set a deposit limit, a session limit, a cool down or a self exclusion. Sending items to Steam stays open under every one. No account needed to read. |
+| H1 | Responsible play |
+| Breadcrumb and schema | Home, Responsible play; `WebPage` |
+
+### What stands on the screen
+
+In this order at every width; on a wide screen the two sections of the third stand side by side.
+
+1. **The status line** under the H1: no limits are set, or which are and until when. A guest reads that setting one needs an account.
+2. **What is in force now**, on the three pages of `6.3` only: the cool down, the ended session or the self exclusion with its date, the deposit and session limits with their size, and Send to Steam. On the page itself the status line names what is in force and leads there.
+3. **What these tools do** and **What a limit closes, and what it never closes.** Both stand above the controls: a person reads the price before the press.
+4. **Four limits, each a row with its own act:** Deposit limit (a sum per day, week or month), Session limit (30 minutes to 4 hours), Cool down (24 hours, 7 or 30 days), Self exclusion (6 months, 1 or 5 years). The periods are samples: the law of a market may set the shortest.
+5. **Support that is not a limit:** Gambling Therapy, and our own Support.
+
+There are no live drops, no bonus and no promotion on this page.
+
+### Acts
+
+Every act answers under its own row. Steps: `handoff/docs/behaviour.md`, Flow 2a.
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Save a deposit limit | The first or a tighter one applies at once. A looser one waits 24 hours and the present one holds until then; a longer period cannot carry a raise past the wait (`D-329`) | No sum, a sum of zero or less; a looser one under a self exclusion |
+| Save a session limit | The same rule. The clock runs from the first Save and a second Save does not start it again | A longer one under a self exclusion |
+| Start a cool down | Applies at once. A running one can be made longer | A shorter one; any, while a self exclusion runs |
+| Self exclude | Asks once in a Dialog, then applies at once. A raise of a limit that was waiting falls away (`D-361`) | A second one while one runs |
+| Any act of a guest | Nothing is set | Always: a limit belongs to an account |
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| Guest | The whole page reads; Sign in stands in the status line | `responsible.html` |
+| Signed in, nothing set | The status line says so | `responsible.html?account` |
+| Signed in, a limit saved | The status line names it, and a looser one that waits with its start | `responsible.html?account`, after Save |
+| The question before a self exclusion, `6.2` | When it ends, what closes, what stays open, that nobody ends it early. Cancel and the act weigh the same | `responsible-confirm.html` |
+| A cool down runs, `6.3` | Its end; the other limits can still be tightened | `responsible-in-force.html` |
+| The session has ended, `6.3` | Until when opening and adding funds are closed | `responsible-session.html` |
+| Self excluded, `6.3` | Its end; nothing can be loosened. A cool down that also runs is listed with its own end (`D-364`) | `responsible-excluded.html` |
+
+### Ways in and out
+
+- **In:** the footer on every page; Responsible play in the Account menu; Your limits in Add funds; the refusals of Open and Add funds; Set limits in Settings.
+- **Out:** Send to Steam, Support, Gambling Therapy, Home, Sign in for a guest.
+
+### Rules it keeps
+
+- **What each limit closes, for the whole product:** the deposit limit closes adding funds once it is used up. An ended session, a cool down and a self exclusion close opening and adding funds until the printed date (`D-327`, `D-329`). Every screen asks `KitLimits` and never decides by itself: `shut()` for the three that close until a date, `left()` for the deposit limit.
+- **What no limit closes:** Send to Steam, Cash out, selling an item for coins, Support, reading.
+- **A transfer from a person's own crypto wallet cannot be stopped.** It arrives and counts toward the limit, under every limit.
+- **A limit is not a game:** no countdown, no streak, no score, no praise.
+- **While any limit is in force** no promotion is sent and Profile shows no daily case.
+
+### Open
+
+- **A save that fails.** With a server it can; the page must then say that the limit was not set. For the build, `handoff/docs/behaviour.md`, Flow 2a, Edge cases.
+- **The periods and the help organisations by market:** the founder with a lawyer.
+
+---
+
+**Below is the record, to 29 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** page. **Group:** `pages`. **Scope:** MVP. **Cluster:** 6, keep myself in check.
 
 **Purpose.** Hold the four brakes this product gives a person over their own spending and their own time, in the room where the spending happens, in a form that keeps working without ever becoming a thing to engage with.

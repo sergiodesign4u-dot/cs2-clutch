@@ -1,5 +1,104 @@
 # Node 4.1. Deposit
 
+## As it is now
+
+29 December 2026. The place where money becomes coins: a person chooses a way to pay, sees what it costs and what arrives, and pays. No job stands behind it. The parents are barriers `B4-1`, `B4-3` and `B7-4` and the compliance constraint in `CLAUDE.md`; the skins route has no parent (`D-129`). This block covers `4.1` and its states `4.2` to `4.5`.
+
+### Address and search
+
+| What | Value |
+|---|---|
+| Address | `/deposit`. Inside the product it opens as a Dialog over the page a person is on |
+| Index | No: `noindex, follow` on every route and state |
+| Title | Add funds. A route or a state adds its name after a comma: cards and wallets; crypto; crypto, no address yet; gift cards; CS2 skins; deposit limit reached; limit raise pending; crediting; payment declined |
+| Description | None |
+| H1 | Add funds on the list, on crediting and on a limit that is reached. On a chosen route, the name of the method. In the Dialog, Add funds is an H2 |
+| Breadcrumb and schema | None |
+
+### What stands on the screen
+
+**Step 1, the list,** in this order at every width:
+
+1. **The bonus:** +5.00% on every deposit, up to 100 coins per 24 hours, no conditions. The figures are samples.
+2. **Promo or partner code, and the country** beside it, on a phone under it. The country is one value with Settings. It does not filter the list.
+3. **Cards, wallets and more:** 27 methods, CS2 Skins and Gift Cards among them.
+4. **Crypto:** 8 tiles.
+
+**Step 2, the route,** takes the place of the list. Its head is Back, the mark and the name of the method; the bonus strip, the code and the country stay on step 1.
+
+| Route | What it holds |
+|---|---|
+| Card or wallet | Provider; amount in US dollars, with "From $5 to $1 000 per payment" under it and six presets; billing email; three facts: the minimum for sending to Steam, the usual crediting time, the deposit limit and what it leaves. Beside them the dock: coins, bonus, the rate 1 coin = $1.00, the total charged, one declaration, Pay, and the own name rule |
+| Crypto | Network, the warning about a wrong network, QR code, address, Copy, minimum, rate with its time, the bonus on arrival, and that a deposit limit cannot stop a transfer |
+| Gift cards | Six resellers with six sums each, all outside links, then the code field. The resellers are samples |
+| CS2 skins | The Steam account, its items with our value for each, the sum and the bonus |
+
+On the card route at its address, where the place is narrow, a bar at the foot carries the total and Pay while the dock's own Pay is off the screen (`D-326`).
+
+### Acts
+
+Steps: `handoff/docs/behaviour.md`, Flow 2. A refusal stands beside its act, says why, and leaves when its cause does.
+
+| Act | What it does | When it refuses |
+|---|---|---|
+| Apply code | Answers that no code has been issued yet | An empty field |
+| Choose the country | Saves it at once, for Settings too, and says that the ways to pay are the same for every country (`D-364`) | Never |
+| Pay | The form is locked and a line names the provider that has the money; then crediting (`D-323`) | One reason at a time, in this order: the declaration is not accepted; under $5; the deposit limit is used up; over $1,000; over what the limit leaves; no usable email. A limit under $1,000 answers before the largest payment does (`D-362`) |
+| Done, I have sent it | Lists the transfer as crediting | Only under the three limits below; the transfer itself cannot be refused |
+| Create my address | Gives an address on that network | The same |
+| Copy the address | Answers Copied | When it could not copy: it says to select the address |
+| Redeem | Waits for the reseller to confirm the code | An empty or short code; the deposit limit is used up |
+| Add the ticked skins | Lists them as crediting until Steam completes the trade | Nothing ticked; the deposit limit is used up, or the sum is over what it leaves |
+| Cancel the raise, `4.3` | Applies at once; the present limit stays | Never |
+
+A cool down, a self exclusion and an ended session close **every** route: the act refuses with the limit's name and its end (`D-327`, `D-329`). One press is one payment: a second press while the page waits adds nothing.
+
+### States
+
+| State | What is particular | Page |
+|---|---|---|
+| The Dialog, `4.1` | Opens at the list; closes by its close button, the dimmed page or Escape | `deposit-dialog.html` |
+| The list at its address | The same list on a page | `deposit.html` |
+| Card or wallet | One page for every such method | `deposit-card.html` |
+| Crypto | The coin changes the network, address, rate and minimum | `deposit-crypto.html` |
+| Crypto, no address yet | Create my address stands where the address will be | `deposit-crypto-nowallet.html` |
+| Gift cards | The code is redeemed here, the payment and refunds are the reseller's | `deposit-giftcards.html` |
+| CS2 skins | The sum follows the ticks | `deposit-skins.html` |
+| Deposit limit reached, `4.2` | The person's own limit, what counts toward it, the date it resets, and what still works: opening from the balance, Send to Steam, a lower limit. No bonus, no live drops | `deposit-ceiling-reached.html` |
+| A raise is waiting, `4.3` | Both limits and the moment the higher one starts. Paying inside the present one stays open | `deposit-ceiling-pending.html` |
+| Crediting, `4.4` | The amount, the method, the start, and who the wait is on: the provider, the network, the reseller or Steam. A sum nobody knows yet is said to be unknown | `deposit-crediting.html` |
+| Credited, the end of `4.4` | The same page: coins and bonus, balance before and now | `deposit-crediting.html?landed` |
+| Payment declined, `4.5` | Nothing left the account; no reason was given, and the page says so. The form stays, Pay reads Try again | `deposit-declined.html` |
+
+### Ways in and out
+
+- **In, for an account:** Add funds in the header and in the head of the account pages; the shortfall line beside Open on the case screen; the payment marks in the footer; the balance in the header, to the address; Add funds in History when it holds no deposits; Try again in a Profile message about a declined payment.
+- **A guest** has no Add funds. A payment mark in the footer asks them to sign in first.
+- **While a cool down, a self exclusion or an ended session runs,** every way in leads to what is in force instead. Try again in Profile alone opens the declined payment, and the act there refuses. With the deposit limit used up, every way in leads to `4.2` (`D-364`).
+- **Out:** Cases and Send to Steam after a payment; Support when it is late; Your limits; the two documents of the declaration; the resellers' sites.
+
+### Rules it keeps
+
+- **The price stands before the press:** the rate, the bonus, the total and the largest payment are read before Pay.
+- **The own name rule stands under Pay:** "Pay with a method in your own name. Deposits from other people's can pause your withdrawals." (`D-329`)
+- **A limit is set on Responsible play,** never here. The card route says what it leaves, and that a raise waits and until when; skins and gift cards say it when they refuse.
+- **A transfer from a person's own wallet cannot be stopped.** It is credited and counts toward the limit, under every limit.
+- **A deposit never loses its name.** Skins, crypto and gift cards stand in History, Deposits, as Crediting from the press (`D-361`); a card payment stands there once it lands. A payment the deposit limit refused stands there with its reason (`D-364`).
+- **A reached limit is not a game:** a date and no countdown, no bar, no praise, no other way to pay.
+- **No limit closes Send to Steam.** Its minimum is printed before Pay and never rises, and a declined payment does not change it.
+
+### Open
+
+- **The figures are samples:** the $5 minimum, the bonus, the crediting time, the coin rates and minimums (`handoff/docs/behaviour.md`, "Figures that are samples"). The two providers are drawn as Provider A and Provider B.
+- **The largest payment of $1,000 is provisional.** If the provider's own is lower, the lower one stands (`handoff/docs/behaviour.md`, "Decided for the build", row 24).
+- **Which methods a country has.** Nobody has set it, so every country shows the same list.
+- **When `4.3` and the page with no address are shown.** No way in leads to them. The card route says in one line that a raise waits. No row in `handoff/docs/behaviour.md` yet.
+- **A guest who opens the address** has no state here.
+
+---
+
+**Below is the record, to 29 December 2026.** It is not edited any more. Where it differs from the block above, the block is right.
+
 **Type:** page. **Group:** `pages`. **Scope:** MVP. **Cluster:** 4, put money in.
 **States specified inside this file:** `4.2` ceiling reached this period, `4.3` ceiling raise pending 24 hours, `4.4` crediting with a named timer, `4.5` payment declined.
 
