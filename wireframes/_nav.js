@@ -31,7 +31,8 @@ window.WF_NAV = {
     { key: '4', label: 'Put money in' },
     { key: '5', label: 'Take out what I earned' },
     { key: '6', label: 'Keep myself in check' },
-    { key: '7', label: 'Tell someone' }
+    { key: '7', label: 'Tell someone' },
+    { key: '8', label: 'New ways to play, after round 1' }
   ],
 
   // Flows, from ia/docs/flows.md. `screens` lists node codes in the order the flow walks them.
@@ -41,7 +42,8 @@ window.WF_NAV = {
     { id: 'f2',  label: 'Flow 2. Funding the account and setting the ceiling', screens: ['4.1','3.3'] },
     { id: 'f2a', label: 'Flow 2a. Setting a limit and stopping',          screens: ['6.1','4.1'] },
     { id: 'f3',  label: 'Flow 3. Withdraw and get what I earned',         screens: ['5.1','5.3'] },
-    { id: 'f4',  label: 'Flow 4. Verify the outcome after I open',        screens: ['3.6','1.2','7.1'] }
+    { id: 'f4',  label: 'Flow 4. Verify the outcome after I open',        screens: ['3.6','1.2','7.1'] },
+    { id: 'f7',  label: 'Flow 7. Upgrade an item',                        screens: ['3.6','5.1','8.3','1.2','7.1'] }
   ],
 
   // One entry per screen. `states` are pages too: the base file is the success state,
@@ -388,6 +390,31 @@ window.WF_NAV = {
         { node: '7.3', label: 'Nothing won yet',             file: 'player-empty.html', status: 'built' },
         { node: '7.3', label: 'No page to show',             file: 'player-gone.html',  status: 'built' },
         { node: '7.3', label: 'Hidden, the owner looking at it', file: 'player-hidden.html', status: 'built' }
+      ] },
+
+    // The first new mode, D-363 and D-366: brief, node, this grey flow, colour. Drawn by _upgrade.js. The joints show what other screens gain;
+    // the old grey pages of those screens stay as they are.
+    { node: '8.3',  cluster: '8', name: 'Upgrade',             file: 'upgrade.html',    ia: 'upgrade.html',       status: 'built',
+      base: 'Guest',
+      states: [
+        { node: '8.3', label: 'Signed in, nothing chosen', file: 'upgrade-account.html', status: 'built' },
+        { node: '8.3', label: 'Ready: both items chosen', file: 'upgrade-ready.html', status: 'built' },
+        { node: '8.3', label: 'Nothing held', file: 'upgrade-empty.html', status: 'built' },
+        { node: '8.3', label: 'No item fits', file: 'upgrade-nofit.html', status: 'built' },
+        { node: '8.3', label: 'A limit in force', file: 'upgrade-limit.html', status: 'built' },
+        { node: '8.3', label: 'Withdrawals paused', file: 'upgrade-paused.html', status: 'built' },
+        { node: '8.3', label: 'One value cannot be read, one item on its way', file: 'upgrade-unread.html', status: 'built' },
+        { node: '8.3', label: 'No value can be read', file: 'upgrade-dark.html', status: 'built' },
+        { node: '8.3', label: 'A value moved', file: 'upgrade-moved.html', status: 'built' },
+        { node: '8.3', label: 'The wanted item sold out', file: 'upgrade-soldout.html', status: 'built' },
+        { node: '8.3', label: 'It hit', file: 'upgrade-hit.html', status: 'built' },
+        { node: '8.3', label: 'It missed', file: 'upgrade-miss.html', status: 'built' },
+        { node: '8.3', label: 'Interrupted', file: 'upgrade-interrupted.html', status: 'built' },
+        { node: '8.3', label: 'Joint: the outcome of a case, 3.6', file: 'upgrade-outcome.html', status: 'built' },
+        { node: '8.3', label: 'Joint: My items, 5.1', file: 'upgrade-items.html', status: 'built' },
+        { node: '8.3', label: 'Joint: History, 5.9', file: 'upgrade-history.html', status: 'built' },
+        { node: '8.3', label: 'Joint: the verifier, 1.2', file: 'upgrade-proof.html', status: 'built' },
+        { node: '8.3', label: 'Joint: public result, 7.1', file: 'upgrade-result.html', status: 'built' }
       ] }
   ]
 };
@@ -1053,9 +1080,11 @@ window.WF_PAY = window.WF_PAY || {
   // they are, a row that is not a link and says so beside its name, the way the mode
   // cards on Home have said it since D-27. Not a precedent for any other carrier.
   function railItems() {
-    return [{ label: WF_STR.cases, file: 'catalogue.html' }]
+    /* a page of node 8.3 shows the carriers as they will be, D-366: Upgrade under Cases, above the heading; every other grey page keeps the old rail */
+    var up = window.WF_SHELL && window.WF_SHELL.upgrade;
+    return [{ label: WF_STR.cases, file: 'catalogue.html' }].concat(up ? [{ label: 'Upgrade', file: 'upgrade.html' }] : [])
       .concat(['Case battles', 'Showdowns', 'Upgrade', 'Giveaways', 'Rewards hub', 'Top wins', 'Affiliate program', 'Exchange']
-        .map(function (l) { return { label: l, later: true }; }));
+        .filter(function (l) { return !(up && l === 'Upgrade'); }).map(function (l) { return { label: l, later: true }; }));
   }
 
   // The bar is a subset of the rail plus Home, and it never holds money.
@@ -1063,13 +1092,14 @@ window.WF_PAY = window.WF_PAY || {
     return [
       { label: WF_STR.home,  file: 'index.html' },
       { label: WF_STR.cases, file: 'catalogue.html' }
+    ].concat(window.WF_SHELL && window.WF_SHELL.upgrade ? [{ label: 'Upgrade', file: 'upgrade.html' }] : [
       // The superset rule holds: every bar item exists in the rail. D-29 took Provably
       // fair out of the rail and it left the bar in the same step; D-40 does the same to
       // My items. THE BAR IS NOW TWO ITEMS IN BOTH STATES, below Material's floor of
       // three for a signed-in person as well as for a guest. D-29 printed that cost when
       // it applied to one state; it now applies to both, and the decision record says so
       // rather than the shell quietly carrying it.
-    ];
+    ]);
   }
 
   // THE LANGUAGE CONTROL. NINE OPTIONS SINCE D-42, ONE OF THEM LIVE.
@@ -2886,6 +2916,7 @@ window.WF_PAY = window.WF_PAY || {
     var q = location.search;
     if (/^case/.test(f) || /^gate/.test(f)) return 'case-account.html' + (/[?&]case=/.test(q) ? '?case=' + caseKey() : '');
     if (/^catalogue/.test(f)) return 'catalogue-account.html';
+    if (/^upgrade/.test(f)) return 'upgrade-account.html' + q;
     if (/^(fair|result|player)/.test(f)) return f + q;
     return 'index-account.html';
   }

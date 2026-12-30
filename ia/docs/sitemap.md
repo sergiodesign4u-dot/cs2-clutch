@@ -105,7 +105,7 @@ Thirteen places with a number and no screen; one of them, `8.3`, has its node. A
 | No | Node | Parent |
 |---|---|---|
 | 8.1, 8.2 | Battle list, battle lobby | Social Job 1 |
-| 8.3 | Upgrade | Related Job 4. **The first to be made** (`D-363`). Described in `ia/docs/pages/upgrade.md` (`D-366`), not drawn |
+| 8.3 | Upgrade | Related Job 4. **The first to be made** (`D-363`). Described in `ia/docs/pages/upgrade.md` (`D-366`), drawn in grey, not in colour |
 | 8.4 | Exchange | Hypothesis Job A |
 | 8.5 | Rakeback and loyalty | Emotional Job 3 |
 | 8.6 | Leaderboard | Hypothesis Job C |

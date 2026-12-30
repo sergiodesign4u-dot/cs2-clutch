@@ -2,7 +2,7 @@
 
 ## As it is now
 
-**Planned, not built.** Written 30 December 2026 from the accepted brief, `docs/brief-upgrade.md` (`D-366`). The product shows Upgrade as a row and a card marked Not launched yet. No screen exists, grey or coloured. This block says what will be made, accepted by the founder. Figures are samples.
+**Planned, not built.** Written 30 December 2026 from the accepted brief, `docs/brief-upgrade.md` (`D-366`). The product shows Upgrade as a row and a card marked Not launched yet. The grey flow is drawn, `wireframes/upgrade.html`; nothing is in colour. This block says what will be made, accepted by the founder. Figures are samples.
 
 Upgrade: a person puts in one item they hold, chooses a dearer one, sees the chance, and presses once. A hit gives the chosen item. On a miss the item put in is gone. Parent: Related Job 4.
 
@@ -48,7 +48,7 @@ When a value has moved, the new chance replaces the old and the person presses a
 
 ### States
 
-No page is drawn yet. The grey flow draws each of these.
+Grey pages: 8.3 in `wireframes/overview.html`.
 
 | State | What is particular |
 |---|---|
@@ -90,7 +90,6 @@ No page is drawn yet. The grey flow draws each of these.
 What this node adds to the brief stands below, under "Beyond the brief".
 
 - **A restricted account:** a lawyer. `handoff/docs/behaviour.md`, row 20.
-- **The form of the movement:** a dial, a strip or another. The grey flow proposes, colour decides.
 - **After how many rounds the observed rate is shown, and in which bands of chance:** the founder, with the first real figures.
 - **Whether a chosen copy is held** between the choice and the press: the engineer. Until then the press checks it again.
 
@@ -105,6 +104,13 @@ Seven things the brief did not say. The founder accepted them with the node, 30 
 5. An item lost on a miss reads Lost in an upgrade in Items. In Rounds the item put in and its value stand where a case and its price stand.
 6. The proof shows the winning tickets in the place of the ticket range, both values as they were at the press, and no drop table version.
 7. After several cases, Upgrade stands on each item of the outcome, as Sell does. It is a third act beside the two of `D-219`.
+
+The grey flow added four more, accepted the same day (`D-367`):
+
+1. The movement is a scale of 100,000 tickets, the winning part filled, and a mark that runs at one speed and stops at the ticket.
+2. A choice moves the screen on: from the person's own item to the items to get, and from there back to the pair. Change stays under both.
+3. x2, x5 and x10 show items from 0.7 to 1.4 of the exact sum.
+4. After a miss, See the cases stands beside My items and Check this round.
 
 ## Joints
 

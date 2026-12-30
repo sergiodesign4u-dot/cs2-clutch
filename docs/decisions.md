@@ -9816,3 +9816,16 @@ The atoms keep their places for their own reason: a component measures its neare
 **Repaired.** The sixteen of `ia/docs/ui-audit.md`, "Second round": the verifier no longer fills in another round than the one asked for, a proof that is not revealed shows no seed, a failed proof speaks of one round; a guest is asked to sign in before an account's page and a signed in person is not asked again; the hash on the case screen can be copied whole; the sum wagered is hidden under any limit; the purposes of the cookie band close; a hidden profile is nowhere a link; the Privacy policy names Google, Discord and X; a refused copy has one answer; titles join the brand one way.
 
 **Rejected.** A small item back on a miss: it would be paid for by a lower chance. Coins added to raise the chance: it would become a purchase. A visible word of rarity on every card. A link that comes back after it was revoked.
+
+## D-367. Four choices of the grey flow of Upgrade, and Change stays
+
+30 December 2026. **The founder's answers to the grey flow of node `8.3`** (translated: no, we do not remove Change; I accept the four).
+
+1. **The movement is a scale of 100,000 tickets** with the winning part filled. A mark runs at one speed for about three seconds and stops at the ticket. Neither its speed, nor its start, nor its length tells the result before it stops.
+2. **A choice moves the screen on.** After the person's own item it goes to the items to get, after the wanted one back to the pair.
+3. **x2, x5 and x10 are a range, not a point:** items from 0.7 to 1.4 of the exact sum, inside the bounds of 1% and 75%.
+4. **After a miss the acts are My items, See the cases and Check this round,** with Upgrade another apart from them. Add funds is not offered.
+
+**Change stays under both items of the pair.** Its cost: at 360px the Upgrade button stands just under the first screen, and a person scrolls to it.
+
+**Rejected.** Taking Change away and pressing the item's card in its place, which would lift the button by about 50px.

@@ -28,6 +28,14 @@ The map holds 26 file-level nodes and **not all of them are screens.** The rule 
 
 ~~**One page per row.**~~ **Since round 15 a row is a map code, and it names each page `wireframes/_nav.js` registers for it**, and a state the registry holds under a parent node is listed in that parent's row or in the row of the map code it draws. Job column is the job or barrier the node names as its parent, shortened. Flow column is where `flows.md` puts it. **A row marked `unnumbered` is a state its own spec declares and the map does not number**, so it gets a page here and no code: inventing a map code at stage 04 would be the defect this file exists to avoid.
 
+### Cluster 8, new ways to play, after round 1
+
+Added 30 December 2026 by `D-366`: a new mode brings its own grey pages, and the table under this one stays as stage 04 left it.
+
+| Node | Screen or state | Job or parent | In the flow |
+|---|---|---|---|
+| `8.3` | Upgrade, fourteen pages: **guest**, **nothing chosen**, **ready**, **nothing held**, **no item fits**, **a limit in force**, **withdrawals paused**, **one value cannot be read**, **no value can be read**, **a value moved**, **the wanted item sold out**, **it hit**, **it missed**, **interrupted**. Five joints: the outcome of a case, My items, History, the verifier, the public result | Related Job 4 | Flow 7. Drawn by `wireframes/_upgrade.js` |
+
 ### Cluster 0, the shell surfaces that are screens
 
 | Node | Screen or state | Job or parent | In the flow |

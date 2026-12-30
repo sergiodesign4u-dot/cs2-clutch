@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upgrade: Signed in, nothing chosen</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="stylesheet" href="_wf.css">
+</head>
+<body>
+<!-- Node 8.3, Upgrade. State: Signed in, nothing chosen. Spec: ia/docs/pages/upgrade.md. The body is drawn by _upgrade.js from the state named below. -->
+<button class="wfp-toggle" type="button" aria-label="Screens and states" aria-expanded="false">&#8801;</button>
+<aside id="wf-panel"></aside>
+<div class="wf-screen-body">
+  <div class="wf-shell" id="wf-shell"></div>
+  <main class="wf-main wf-up"></main>
+  <footer class="wf-footer" id="wf-footer"></footer>
+  <nav class="wf-bar" id="wf-bar"></nav>
+</div>
+<script>
+window.WF_BASE = '';
+window.WF_IA_BASE = '../ia/';
+window.WF_SHELL = { account: true, active: 'upgrade.html', upgrade: true };
+window.UPG = { state: 'pick' };
+</script>
+<script src="_nav.js"></script>
+<script src="_upgrade.js"></script>
+</body>
+</html>
