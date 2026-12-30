@@ -46,17 +46,17 @@ python3 handoff/tools/serve.py
 
 **All thirteen stages are closed.** The whole product is in colour: 19 of 19 screens, 133 of 133 grey pages. [The last stage and its contract](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#contract) · [the last audit](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/audit-close.html)
 
-**After the handoff, 23 to 30 December 2026:** twenty-two small batches are done and published. They corrected what the handoff had left as debts, on a phone above all: the account, opening several cases, withdrawals, signing in, appeals, larger text, lighter pages, wide screens. Each has its record, `D-341` to `D-364`, in [the decisions](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html).
+**After the handoff, 23 to 31 December 2026:** small batches, all published. They corrected what the handoff had left as debts, on a phone above all: the account, opening several cases, withdrawals, signing in, appeals, larger text, lighter pages, wide screens. Each has its record, `D-341` to `D-368`, in [the decisions](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/decisions.html).
 
-**Now:** the sixteen product defects of [the audit](https://sergiodesign4u-dot.github.io/cs2-clutch/ia/ui-audit.html) are repaired (`D-366`), and Upgrade, the first new mode in [the accepted order](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/roadmap.html), has [its node](https://sergiodesign4u-dot.github.io/cs2-clutch/ia/upgrade.html). **Waits for the founder:** the word to begin its colour, after a walk through [its grey flow](https://sergiodesign4u-dot.github.io/cs2-clutch/wireframes/upgrade.html) on a phone.
+**Now:** the sixteen product defects of [the audit](https://sergiodesign4u-dot.github.io/cs2-clutch/ia/ui-audit.html) are repaired (`D-366`), and Upgrade, the first new mode in [the accepted order](https://sergiodesign4u-dot.github.io/cs2-clutch/docs/roadmap.html), has [its node](https://sergiodesign4u-dot.github.io/cs2-clutch/ia/upgrade.html). **Waits for the founder:** the word to begin its colour, after a walk through [its grey flow](https://sergiodesign4u-dot.github.io/cs2-clutch/wireframes/upgrade.html) on a phone. The colour starts with one screen, both items chosen, and goes on after a yes to it.
 
 **Next:** the questions for a lawyer are written, thirteen of them, and wait for the founder to send them; the document is private and is not in this repository. One look by the founder is still open: does Home and the opening of a case move smoothly in an ordinary Firefox? The rest is in [the backlog](https://sergiodesign4u-dot.github.io/cs2-clutch/design/kit/why.html#backlog).
 
 **Waiting for the founder:**
 - the real domain (40), a live source for the footer's figures (35), the social addresses (37);
 - whether an account made with Google may open with a linked Steam;
-- how upgrades and rakeback work;
-- with a lawyer: money and items when a restriction is upheld (36), which countries open, the identity check, where an appeal goes after a refusal, which address a letter may use.
+- how rakeback works (its rate and rules);
+- with a lawyer: money and items when a restriction is upheld (36), which countries open, the identity check, where an appeal goes after a refusal, which address a letter may use, what a restricted account may do with Upgrade.
 
 Ten questions in all, two of them for the engineer alone, in [Not decided](https://sergiodesign4u-dot.github.io/cs2-clutch/handoff/handoff.html#open).
 
